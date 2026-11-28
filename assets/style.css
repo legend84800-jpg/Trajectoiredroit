@@ -5647,7 +5647,8 @@ html[data-theme="dark"] .article-produit-inline { background: rgba(94,139,218,0.
   .sticky-cta-bar__choices:has(> .btn ~ .btn ~ .btn) .tjd-panier-lien { display: none; }
 
   /* ----- Cibles tactiles trop petites (17 à 25px de haut) ----- */
-  html .tjd-panier-lien { padding: 9px 0; margin-top: 2px; }
+  html .tjd-panier-lien { min-width: 44px; min-height: 44px; padding: 9px 0; margin-top: 0; }
+  .card--product .product__body > [data-tjd-produit] + .tjd-panier-lien { margin-top: -9px; }
   .apercu-link { padding-top: 10px; padding-bottom: 10px; }
   .article-breadcrumb a, .breadcrumb a { padding: 10px 0; }
   .post-card__link, .post-card__read { padding-top: 10px; padding-bottom: 10px; }
