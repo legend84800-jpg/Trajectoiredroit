@@ -893,6 +893,7 @@
       '.tjd-panier-item__prix{font-weight:700;color:var(--navy,#1A2851);white-space:nowrap}' +
       '.tjd-panier-item__retirer{background:none;border:none;color:var(--danger,#EF4444);cursor:pointer;' +
       'font-size:1.1rem;min-height:44px;padding:4px 8px}' +
+      '.tjd-panier-item__retirer:focus-visible{outline-offset:-2px}' +
       '@media(max-width:420px){.tjd-panier-panel{padding:20px}.tjd-panier-item{grid-template-columns:minmax(0,1fr) 44px;gap:3px 8px}' +
       '.tjd-panier-item__nom{grid-area:1/1}.tjd-panier-item__prix{grid-area:2/1}' +
       '.tjd-panier-item__retirer{grid-area:1/2/span 2}}' +
@@ -1093,10 +1094,11 @@
   }
 
   function panierActiverRetraits(conteneur, cta) {
-    conteneur.querySelectorAll('[data-tjd-panier-retirer]').forEach(function (btn) {
+    conteneur.querySelectorAll('[data-tjd-panier-retirer]').forEach(function (btn, index) {
       btn.disabled = !!cta.tjdPaiementEnCours;
       btn.addEventListener('click', function () {
         if (btn.disabled || cta.tjdPaiementEnCours) return;
+        var avaitFocus = document.activeElement === btn;
         var indisponible = btn.hasAttribute('data-tjd-panier-retrait-indisponible');
         panierRetirer(btn.getAttribute('data-tjd-panier-retirer'));
         panierRendreListe();
@@ -1104,6 +1106,15 @@
         var continuerBouton = document.getElementById('tjdPanierContinuer');
         if (continuerBouton && !continuerBouton.hidden) continuerBouton.focus({ preventScroll: true });
         else if (indisponible) panierFocusApresIndisponibilite(cta);
+        else if (avaitFocus) {
+          var retraits = Array.from(conteneur.querySelectorAll('[data-tjd-panier-retirer]'));
+          var cible = retraits.slice(index).find(function (bouton) { return !bouton.disabled; })
+            || retraits.slice(0, index).reverse().find(function (bouton) { return !bouton.disabled; });
+          if (cible) {
+            cible.focus({ preventScroll: true });
+            cible.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+          }
+        }
       });
     });
   }

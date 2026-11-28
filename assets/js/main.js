@@ -728,6 +728,7 @@ window.tjdDialogues = (function () {
         // Le bandeau d'urgence peut décaler l'en-tête quand la page est en haut.
         var headerEl = document.querySelector('.site-header');
         if (headerEl) mobileNav.style.top = headerEl.getBoundingClientRect().bottom + 'px';
+        mobileNav.scrollTop = 0;
       } else {
         document.body.style.overflow = defilementAvantMenu;
       }

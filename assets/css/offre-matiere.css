@@ -48,6 +48,17 @@
   color: var(--muted);
   text-decoration-thickness: 2px;
 }
+.offre-matiere__total-unite {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-inline-end: 8px;
+  white-space: nowrap;
+}
+.offre-matiere__total-unite s { margin-right: 0; }
+.offre-matiere__prix:has(.tjd-prix-remise) > .offre-matiere__total-unite {
+  display: none;
+}
 .offre-matiere__detail {
   margin: 0;
   color: var(--body);

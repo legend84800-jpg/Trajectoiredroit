@@ -26,6 +26,8 @@ function bouton(id) {
     hasAttribute() { return false; },
     setAttribute(nom, valeur) { this[nom] = valeur; },
     addEventListener(nom, action) { if (nom === 'click') this.action = action; },
+    focus() { this.aLeFocus = true; },
+    scrollIntoView() {},
   };
 }
 
@@ -90,7 +92,7 @@ function navigateur(reponse = () => ({ ok: true, json: async () => donnees })) {
   };
   vm.runInNewContext(scenario, { window, document, URLSearchParams, localStorage: stockage, sessionStorage: stockage, fetch });
   return {
-    elements, lignes, requetes, panier: window.panier,
+    document, elements, lignes, requetes, panier: window.panier,
     ajouter(id, prixCentimes = PRODUITS[id].prix) {
       window.panier.ajouter([{ id, nom: 'Titre captÃ© sur la page', prixCentimes }]);
     },
@@ -270,4 +272,21 @@ test('le panier vide affiche une sortie et retrouve les commandes de paiement dÃ
   assert.equal(continuer.hidden, false);
   assert.equal(continuer.aLeFocus, true);
   assert.deepEqual(b.ids(), []);
+});
+
+
+test('un retrait au clavier rend le focus au bouton actif le plus proche', () => {
+  const b = navigateur();
+  for (const id of [fiche, autreFiche, pack]) b.ajouter(id);
+  b.panier.rendre();
+
+  b.document.activeElement = b.lignes.get(autreFiche).retrait;
+  b.document.activeElement.action();
+  assert.equal(b.lignes.get(pack).retrait.aLeFocus, true);
+  assert.deepEqual(b.ids(), [fiche, pack]);
+
+  b.document.activeElement = b.lignes.get(pack).retrait;
+  b.document.activeElement.action();
+  assert.equal(b.lignes.get(fiche).retrait.aLeFocus, true);
+  assert.deepEqual(b.ids(), [fiche]);
 });

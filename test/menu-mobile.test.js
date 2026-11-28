@@ -92,6 +92,17 @@ test('Tab boucle sur la croix et les seules commandes visibles du menu', () => {
   assert.equal(e.touche('Enter'), false);
 });
 
+test('rouvrir le menu remet son défilement en haut', () => {
+  const e = environnement();
+  e.bouton.click();
+  e.menu.scrollTop = 450;
+  e.bouton.click();
+  assert.equal(e.menu.scrollTop, 450);
+  e.bouton.click();
+  assert.equal(e.menu.scrollTop, 0);
+  assert.equal(e.bouton.getAttribute('aria-expanded'), 'true');
+});
+
 test('liens, recherche et passage à la navigation desktop libèrent le défilement', () => {
   const e = environnement();
   e.bouton.click();
