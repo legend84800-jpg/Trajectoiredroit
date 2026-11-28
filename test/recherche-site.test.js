@@ -164,6 +164,42 @@ test('les cas pratiques ouvrent le sélecteur public avec le bon semestre', () =
   assert.deepEqual(Array.from(rechercher(index, 'droit administratif L2 S2').slice(0, 2), (entree) => entree.c), ['Flashcards + QCM', 'Fiche complète']);
 });
 
+test('les commentaires et dissertations en vente ont chacun une offre indexée au bon niveau', () => {
+  for (const [prefixe, categorie] of [
+    ['commentaire-arret-', 'Commentaires d’arrêt corrigés'],
+    ['dissertation-', 'Dissertations corrigées'],
+  ]) {
+    const produits = Object.entries(PRODUITS).filter(([id, produit]) => id.startsWith(prefixe) && !produit.venteSuspendue);
+    const offres = index.filter((entree) => entree.c === categorie);
+    assert.ok(produits.length > 0);
+    assert.deepEqual(offres.map((offre) => offre.u).sort(), produits.map(([id]) => '/corriges.html#' + id).sort());
+    for (const [id, produit] of produits) {
+      const niveau = produit.nom.match(/L[123](?: S[12])?$/)?.[0];
+      const offre = offres.find((entree) => entree.u === '/corriges.html#' + id);
+      assert.ok(niveau && offre.t.endsWith(' · ' + niveau), id);
+    }
+  }
+});
+
+test('la recherche de commentaires et dissertations distingue les deux semestres', () => {
+  for (const [requete, id] of [
+    ['commentaire droit administratif S2', 'commentaire-arret-da-l2-s2'],
+    ['commentaires d’arrêt de droit administratif L2S2', 'commentaire-arret-da-l2-s2'],
+    ['dissertation constit S2', 'dissertation-constit-l1-s2'],
+    ['dissertations corrigées droit constitutionnel licence 1 semestre 2', 'dissertation-constit-l1-s2'],
+  ]) {
+    assert.equal(rechercher(index, requete)[0]?.u, '/corriges.html#' + id, requete);
+  }
+  for (const [requete, categorie, prefixe] of [
+    ['commentaire droit administratif', 'Commentaires d’arrêt corrigés', 'commentaire-arret-da-l2-'],
+    ['dissertation droit constitutionnel', 'Dissertations corrigées', 'dissertation-constit-l1-'],
+  ]) {
+    const offres = Array.from(rechercher(index, requete)).filter((entree) => entree.c === categorie);
+    assert.deepEqual(offres.map((entree) => entree.u).sort(), ['s1', 's2'].map((semestre) => '/corriges.html#' + prefixe + semestre), requete);
+  }
+  assert.ok(!rechercher(index, 'commentaire droit des personnes S2').some((offre) => offre.c === 'Commentaires d’arrêt corrigés'));
+});
+
 test('les recherches de guides ou d’arrêts conservent le classement des pages', () => {
   const pages = index.filter((p) => !p.u.includes('#'));
   for (const requete of ['droit administratif', 'droit pénal', 'arrêt KPMG', 'Portalis', 'droit administratif L2']) {

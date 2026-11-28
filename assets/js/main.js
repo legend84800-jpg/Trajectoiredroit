@@ -165,16 +165,16 @@ window.tjdDialogues = (function () {
     trigger.setAttribute('aria-haspopup', 'dialog');
     trigger.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
     host.insertBefore(trigger, host.firstChild);
-    function ouvrir() {
-      if (window.tjdOuvrirRecherche) { window.tjdOuvrirRecherche(); return; }
+    function ouvrir(reprendre) {
+      if (window.tjdOuvrirRecherche) { window.tjdOuvrirRecherche(reprendre === true); return; }
       if (chargement) return;
       trigger.setAttribute('aria-busy', 'true');
       chargement = document.createElement('script');
-      chargement.src = '/assets/js/recherche.js?v=cbaab852';
+      chargement.src = '/assets/js/recherche.js?v=f9eb0bc4';
       chargement.onload = function () {
         trigger.removeAttribute('aria-busy');
         var erreur = document.querySelector('.search-load-error'); if (erreur) erreur.remove();
-        if (window.tjdOuvrirRecherche) window.tjdOuvrirRecherche();
+        if (window.tjdOuvrirRecherche) window.tjdOuvrirRecherche(reprendre === true);
       };
       chargement.onerror = function () {
         trigger.removeAttribute('aria-busy'); chargement.remove(); chargement = null;
@@ -198,6 +198,9 @@ window.tjdDialogues = (function () {
         else ouvrir();
       }
     });
+    if (window.history.state?.tjdRechercheRetour && window.performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+      ouvrir(true);
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialiser);
   else initialiser();

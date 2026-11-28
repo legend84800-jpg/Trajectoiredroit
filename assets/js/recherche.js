@@ -37,11 +37,18 @@
     }) : [];
     var sectionCitationsIndexee = demandeCitations && pages.some(function (item) { return item.u === ancreCitations; });
     var casPratiques = /\bcas\s+pratiques\b/.test(requete) || (/\bcas\s+pratique\b/.test(requete) && /\bs[12]\b/.test(requeteCarte));
+    var demandeCommentaires = /\bcommentaires?\b/.test(requete);
+    var demandeDissertations = /\bdissertations?\b/.test(requete);
+    var motsCorriges = motsCarte.filter(function (mot) {
+      return !/^(?:commentaires?|dissertations?|corriges?|arrets?|d|de|du|des|l|le|la|les|en|pour|sur|pdf)$/.test(mot);
+    });
     var formatCherche = demandeCitations ? 'Fiches de citations'
       : /\b(?:flashcards?|qcms?)\b/.test(requete) ? 'Flashcards + QCM'
       : demandeFichesArret ? 'Fiches d’arrêt'
       : /\bfiches?\b/.test(requete) ? 'Fiche complète'
       : /\bmajeures?\b/.test(requete) ? 'Majeures préparées'
+      : demandeCommentaires ? 'Commentaires d’arrêt corrigés'
+      : demandeDissertations ? 'Dissertations corrigées'
       : casPratiques ? 'Cas pratiques corrigés' : '';
     return pages.map(function (item) {
       if (item.u === ancreCitations) {
@@ -52,13 +59,18 @@
       if (citation && (!demandeCitations || !motsCitations.length)) return null;
       var ficheArret = item.c === 'Fiches d’arrêt';
       if (ficheArret && (!demandeFichesArret || !motsFichesArret.length)) return null;
+      var commentaire = item.c === 'Commentaires d’arrêt corrigés';
+      var dissertation = item.c === 'Dissertations corrigées';
+      if (commentaire && (!demandeCommentaires || !motsCorriges.length)) return null;
+      if (dissertation && (!demandeDissertations || !motsCorriges.length)) return null;
       var avecAncre = item.u.indexOf('#') !== -1;
       var sectionGuide = item.g === true && avecAncre;
       var guide = demandeGuide && (sectionGuide || (matiereGuide.length && typeof item.g === 'string'));
       if (sectionGuide && !guide) return null;
       var arret = motsArret && item.c === 'Arrêt expliqué';
       var carte = avecAncre && !sectionGuide;
-      var motsCherches = citation ? motsCitations : ficheArret ? motsFichesArret : guide ? motsGuide : arret ? motsArret : carte ? motsCarte : mots;
+      var motsCherches = citation ? motsCitations : ficheArret ? motsFichesArret : commentaire || dissertation ? motsCorriges
+        : guide ? motsGuide : arret ? motsArret : carte ? motsCarte : mots;
       var titre = normalize(item.t), contenu = titre + ' ' + normalize(item.k) + ' ' + normalize(item.c);
       var intituleGuide = guide && !sectionGuide ? normalize(item.g) : '';
       if (intituleGuide) contenu += ' guide gratuit guides gratuits ' + intituleGuide;
@@ -93,6 +105,7 @@
             || /^\/revisions\.html#(?:citations(?:-[a-z0-9]+)*|fiche-arret-[a-z0-9]+(?:-[a-z0-9]+)*)$/.test(item.u)
             || /^\/flashcards-qcm\.html#flashcards-qcm-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.u)
             || /^\/formations\.html#(?:cours-)?fiche-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.u)
+            || /^\/corriges\.html#(?:commentaire-arret|dissertation)-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.u)
             || /^\/majeures-preparees\.html\?niveau=l[123]#maj-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.u)
             || /^\/cas-pratiques-corriges\.html\?matiere=cas-pratique-[a-z0-9]+(?:-[a-z0-9]+)*#recueils-cas-pratiques$/.test(item.u);
         });
@@ -141,10 +154,32 @@
         results.appendChild(plus);
       }
     }
-    function open() {
-      input.value = ''; results.innerHTML = ''; nombreAffiche = 20;
+    // L'état suit seulement l'entrée d'historique depuis laquelle le résultat a été ouvert.
+    function enregistrerEtat(etat) {
+      try { window.history.replaceState(etat, ''); } catch (_) {}
+    }
+    function prendreRechercheDeRetour() {
+      var etat = window.history.state;
+      var retour = etat?.tjdRechercheRetour;
+      if (!retour || retour.adresse !== window.location.href) return null;
+      var reste = { ...etat };
+      delete reste.tjdRechercheRetour;
+      enregistrerEtat(reste);
+      return retour;
+    }
+    function declencheurVisible() {
+      return Array.from(document.querySelectorAll('.search-trigger, #burgerBtn')).find(function (bouton) {
+        return bouton.getClientRects().length > 0;
+      });
+    }
+    function open(reprendre) {
+      var retour = reprendre === true ? prendreRechercheDeRetour() : null;
+      if (reprendre === true && !retour) return;
+      input.value = retour ? retour.requete : '';
+      results.innerHTML = '';
+      nombreAffiche = retour ? retour.nombreAffiche : 20;
       status.textContent = index ? 'Écris le nom d’une matière ou d’un arrêt.' : 'Chargement de la recherche…';
-      window.tjdDialogues.ouvrir(overlay, input, document.activeElement);
+      window.tjdDialogues.ouvrir(overlay, input, retour ? declencheurVisible : document.activeElement, { preventScroll: true });
       charger().then(render).catch(function () {
         if (!overlay.classList.contains('open')) return;
         status.textContent = 'La recherche est indisponible pour le moment. Tu peux ouvrir le catalogue ou le blog.';
@@ -156,10 +191,18 @@
     results.addEventListener('click', function (e) {
       var lien = e.target.closest('a.search-result');
       if (!lien || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      close();
-      if (lien.origin !== window.location.origin || lien.pathname !== window.location.pathname || !lien.hash) return;
+      var memeOrigine = lien.origin === window.location.origin;
+      var memePage = memeOrigine && lien.pathname === window.location.pathname;
       // Une fiche masquée par un filtre doit redevenir visible même si son ancre est déjà active.
-      if (lien.pathname === '/formations.html' && lien.hash === window.location.hash) {
+      var rouvrirFiche = memePage && lien.pathname === '/formations.html' && lien.hash && lien.hash === window.location.hash;
+      if (!e.defaultPrevented && memeOrigine && !rouvrirFiche && lien.href !== window.location.href && input.value.trim() && index) {
+        enregistrerEtat({ ...window.history.state, tjdRechercheRetour: {
+          adresse: window.location.href, requete: input.value, nombreAffiche: nombreAffiche
+        } });
+      }
+      close();
+      if (!memePage || !lien.hash) return;
+      if (rouvrirFiche) {
         e.preventDefault();
         window.dispatchEvent(new Event('hashchange'));
       }
@@ -183,6 +226,8 @@
     });
     overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
     window.tjdOuvrirRecherche = open;
+    window.addEventListener('popstate', function () { open(true); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) open(true); });
     input.addEventListener('input', function () { nombreAffiche = 20; render(); });
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { var first = results.querySelector('.search-result'); if (first) first.click(); }

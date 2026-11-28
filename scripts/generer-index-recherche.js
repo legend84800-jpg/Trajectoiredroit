@@ -28,7 +28,7 @@ const FORMATS_CARTES = {
   'majeures-preparees.html': 'Majeure préparée',
 };
 
-function cartesCatalogue(html, page, formatAttendu) {
+function cartesCatalogue(html, page, formatAttendu, categorieRecherche) {
   const cartes = [];
   const citation = formatAttendu === 'Citations';
   const ficheArret = formatAttendu === "Fiche d'arrêt";
@@ -55,7 +55,8 @@ function cartesCatalogue(html, page, formatAttendu) {
     const sujet = semestres.length === 1 && semestreTitre === semestres[0] ? titre.replace(/ \([^()]+\)$/, '') : titre;
     const repere = [libelleNiveaux || 'Complément', semestres.map((semestre) => 'S' + semestre).join(' ou ')].filter(Boolean).join(' ');
     const licence = [...niveauxMeta.map((niveau) => 'Licence ' + niveau.slice(1)), ...semestres.map((semestre) => 'semestre ' + semestre)].filter(Boolean).join(' ');
-    const categorieCarte = majeure ? 'Majeures préparées' : citation ? 'Fiches de citations' : ficheArret ? 'Fiches d’arrêt' : format;
+    const categorieCarte = categorieRecherche
+      || (majeure ? 'Majeures préparées' : citation ? 'Fiches de citations' : ficheArret ? 'Fiches d’arrêt' : format);
     const motsFormat = format === 'Fiche complète' ? 'Fiche complète fiche de révision PDF' : categorieCarte.replace(' + ', ' et ');
     const adresse = '/' + page + (majeure ? '?niveau=' + niveaux[0].toLowerCase() : '') + '#' + ancre;
     cartes.push({ t: sujet + ' · ' + repere, u: adresse, c: categorieCarte, k: [motsFormat + ' de ' + sujet, licence].filter(Boolean).join(' ') });
@@ -159,6 +160,14 @@ function construireIndex(racine) {
         const titreCitations = 'Fiches de citations';
         index.push({ t: titreCitations, u: '/revisions.html#citations', c: 'Cours et fiches', k: titreCitations });
         index.push(...cartesCatalogue(section, nom, 'Citations'));
+      }
+    }
+    if (nom === 'corriges.html') {
+      for (const [ancre, badge, categorie] of [
+        ['commentaires-arret', 'Commentaire corrigé', 'Commentaires d’arrêt corrigés'],
+        ['dissertations', 'Dissertation corrigée', 'Dissertations corrigées'],
+      ]) {
+        index.push(...cartesCatalogue(sectionAvecAncre(html, ancre), nom, badge, categorie));
       }
     }
     if (nom === 'cas-pratiques-corriges.html') index.push(...choixCasPratiques(html));

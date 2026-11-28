@@ -55,6 +55,18 @@
     <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
   <link rel="stylesheet" href="assets/style.css?v=cbb0ff00">
   <link rel="stylesheet" href="assets/css/catalogue-semestres.css?v=b3be758b">
+  <style>
+    #lien-flashcards-qcm {
+      background-color: #dce8fc;
+      border-color: #8eaadb;
+      color: #203a68;
+    }
+    html[data-theme="dark"] #lien-flashcards-qcm {
+      background-color: #39577f;
+      border-color: #6e92c7;
+      color: #f2f7ff;
+    }
+  </style>
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
   <script>
