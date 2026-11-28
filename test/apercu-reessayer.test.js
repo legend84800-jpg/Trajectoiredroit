@@ -117,6 +117,34 @@ test('la modale masque le sous-titre vide et retrouve le texte informatif à l�
   assert.equal(sousTitre.hidden, true);
 });
 
+test('la galerie annonce le chargement et ouvre seulement les extraits prêts', () => {
+  const { noeuds, modal, visionneuse, historique } = environnement();
+  const [premier, second] = noeuds.apercuImgs.children;
+  const chargement = modal.querySelector('.apercu-chargement');
+  const aide = modal.querySelector('.apercu-hint');
+  assert.equal(chargement.hidden, false);
+  assert.equal(aide.classList.contains('apercu-hint--attente'), true);
+  assert.equal(premier.disabled, true);
+  assert.equal(second.disabled, true);
+  assert.equal(premier.children[0].loading, 'eager');
+  assert.equal(second.children[0].loading, 'lazy');
+  premier.emettre('click');
+  assert.equal(visionneuse.classList.contains('open'), false);
+  assert.equal(historique.length, 2);
+
+  premier.children[0].emettre('load');
+  assert.equal(chargement.hidden, true);
+  assert.equal(aide.classList.contains('apercu-hint--attente'), false);
+  assert.equal(premier.disabled, false);
+  assert.equal(second.disabled, true);
+  premier.emettre('click');
+  const suivante = visionneuse.querySelector('.apercu-zoom__suivante');
+  assert.equal(suivante.getAttribute('aria-disabled'), 'false');
+  suivante.emettre('click');
+  assert.equal(visionneuse.querySelector('.apercu-zoom__compteur').textContent, 'Page 2 sur 2');
+  assert.equal(visionneuse.querySelector('img').src, second.children[0].src);
+});
+
 test('réessayer conserve le même extrait, le focus et les autres images après échec répété', () => {
   const { images, noeuds, modal, visionneuse, focus } = environnement();
   const [premier, second] = noeuds.apercuImgs.children;
@@ -169,6 +197,7 @@ test('un extrait indisponible garde sa place dans la navigation et la réouvertu
   const [premier, second] = noeuds.apercuImgs.children;
   const imageEnEchec = second.children[0];
   imageEnEchec.emettre('error');
+  premier.children[0].emettre('load');
   premier.emettre('click');
   assert.equal(visionneuse.querySelector('.apercu-zoom__compteur').textContent, 'Page 1 sur 2');
   visionneuse.querySelector('.apercu-zoom__suivante').emettre('click');
@@ -188,6 +217,8 @@ test('la fermeture du zoom rend le focus à la page affichée après navigation'
   const [premier, second] = noeuds.apercuImgs.children;
   const fermer = visionneuse.querySelector('.apercu-zoom__close');
 
+  premier.children[0].emettre('load');
+  second.children[0].emettre('load');
   premier.emettre('click');
   visionneuse.querySelector('.apercu-zoom__suivante').emettre('click');
   fermer.emettre('click');
@@ -227,6 +258,7 @@ test('un lien vers un extrait public ouvre directement le zoom et conserve le d�
 
 test('les retours et avances du navigateur suivent chaque niveau de l’aperçu', () => {
   const { declencheur, lien, noeuds, modal, visionneuse, focus, historique, parcourir } = environnement();
+  noeuds.apercuImgs.children.forEach(bouton => bouton.children[0].emettre('load'));
   noeuds.apercuImgs.children[0].emettre('click');
   visionneuse.querySelector('.apercu-zoom__suivante').emettre('click');
   assert.equal(historique.length, 3);
@@ -261,6 +293,7 @@ test('les retours et avances du navigateur suivent chaque niveau de l’aperçu'
 
 test('des demandes de fermeture rapprochées ne consomment qu’une entrée', () => {
   const { document, noeuds, modal, visionneuse, parcourir, differerRetour, retoursDemandes } = environnement();
+  noeuds.apercuImgs.children[0].children[0].emettre('load');
   noeuds.apercuImgs.children[0].emettre('click');
   const fermer = visionneuse.querySelector('.apercu-zoom__close');
   differerRetour();

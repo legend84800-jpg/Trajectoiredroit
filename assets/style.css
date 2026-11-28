@@ -4995,7 +4995,10 @@ html[data-theme="dark"] .tag-high  { color: #34D399; }
 .apercu-head p { color: var(--muted); font-size: .85rem; margin: 4px 0 0 }
 .apercu-close { background: none; border: none; color: var(--muted); cursor: pointer; display: flex; align-items: center; padding: 4px }
 /* La zone des pages garde la même hauteur avant et après leur chargement. */
-.apercu-imgs { padding: 18px 24px; display: flex; flex-direction: column; gap: 16px; min-height: 0; height: 60vh; overflow-y: auto; background: var(--slate-50) }
+.apercu-imgs-cadre { position: relative; min-height: 0; height: 60vh; background: var(--slate-50) }
+.apercu-imgs { height: 100%; padding: 18px 24px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto }
+.apercu-chargement:not([hidden]) { position: absolute; inset: 0; margin: 0; padding: 12px; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: .9rem; pointer-events: none }
+.apercu-page:disabled, .apercu-hint--attente span { visibility: hidden }
 .apercu-imgs img { width: 100%; border: 1px solid var(--border); border-radius: var(--r-md); box-shadow: var(--sh-1) }
 .apercu-page--indisponible { min-height: 44px; padding: 8px 12px; color: var(--navy); background: var(--white); border: 1px solid var(--border); border-radius: var(--r-md); font: 600 .9rem var(--font-body); cursor: pointer }
 .apercu-page--indisponible[aria-disabled="true"] { cursor: wait }
@@ -5015,7 +5018,8 @@ html[data-theme="dark"] .tag-high  { color: #34D399; }
 @media (max-width: 600px) {
   .apercu-backdrop { padding: 12px 8px }
   .apercu-head { padding: 14px 16px }
-  .apercu-imgs { padding: 12px; height: 66vh }
+  .apercu-imgs-cadre { height: 66vh }
+  .apercu-imgs { padding: 12px }
   .apercu-foot { padding: 14px 16px }
   .apercu-foot .price { display: none }
 }

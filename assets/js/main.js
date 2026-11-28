@@ -230,9 +230,12 @@ window.tjdDialogues = (function () {
       '<div><h3 id="apercuTitle"></h3><p id="apercuSub" hidden></p></div>' +
       '<button class="apercu-close" data-apercu-close aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5L19 19"/><path d="M19 5L5 19"/></svg></button>' +
       '</div>' +
+      '<div class="apercu-imgs-cadre">' +
       '<div class="apercu-imgs" id="apercuImgs"></div>' +
+      '<p class="apercu-chargement" role="status" hidden>Chargement de l’aperçu…</p>' +
+      '</div>' +
       '<p class="sr-only" id="apercuEtat" role="status"></p>' +
-      '<p class="apercu-hint">Tu peux agrandir chaque page.</p>' +
+      '<p class="apercu-hint apercu-hint--attente"><span>Tu peux agrandir chaque page.</span></p>' +
       '<div class="apercu-foot">' +
       '<span class="price" id="apercuPrice"></span>' +
       '<a class="btn btn--primary" id="apercuCta" href="#" target="_blank" rel="noopener">Acheter le PDF</a>' +
@@ -268,6 +271,8 @@ window.tjdDialogues = (function () {
     var viewerStatus = viewer.querySelector('.apercu-zoom__compteur');
     var imgsBox = document.getElementById('apercuImgs');
     var etatApercu = document.getElementById('apercuEtat');
+    var chargementApercu = modal.querySelector('.apercu-chargement');
+    var aideApercu = modal.querySelector('.apercu-hint');
     var pagesViewer = [];
     var positionViewer = 0;
     var typeVisionneuse = 'direct';
@@ -339,7 +344,9 @@ window.tjdDialogues = (function () {
     function openViewer(im, bouton) {
       var pages = Array.from(imgsBox.querySelectorAll('.apercu-page img'));
       ouvrirVisionneuse(pages, pages.indexOf(im), function () {
-        return pagesViewer[positionViewer]?.parentElement || bouton;
+        var cible = pagesViewer[positionViewer]?.parentElement;
+        if (cible && !cible.disabled) return cible;
+        return bouton.disabled ? modal.querySelector('.apercu-close') : bouton;
       }, 'zoom');
     }
     function ouvrirApercuDirect(lien) {
@@ -407,16 +414,28 @@ window.tjdDialogues = (function () {
       cta.textContent = 'Acheter ' + (libelles[format] || 'le PDF') + (price ? ' · ' + price : '');
       imgsBox.innerHTML = '';
       etatApercu.textContent = '';
+      chargementApercu.hidden = imgs.length === 0;
+      aideApercu.classList.add('apercu-hint--attente');
+      var pagesEnAttente = imgs.length;
+      function terminerAttente(bouton, imageChargee) {
+        if (bouton.disabled) {
+          bouton.disabled = false;
+          pagesEnAttente--;
+        }
+        if (imageChargee) aideApercu.classList.remove('apercu-hint--attente');
+        if (imageChargee || !pagesEnAttente) chargementApercu.hidden = true;
+      }
       imgs.forEach(function (src, position) {
         var im = document.createElement('img');
         var detail = /-zoom\.(jpg|webp|png)$/.test(src);
         var numero = position + 1;
         var texteAction = document.createElement('span');
         texteAction.hidden = true;
-        im.loading = 'lazy';
+        im.loading = position === 0 ? 'eager' : 'lazy';
         im.alt = detail ? 'Gros plan sur une page' : 'Extrait ' + (position + 1) + ' du document';
         if (detail) im.setAttribute('data-detail', '1');
         var bouton = document.createElement('button'); bouton.type = 'button'; bouton.className = 'apercu-page';
+        bouton.disabled = true;
         var nomAgrandir = 'Agrandir l’extrait ' + numero;
         bouton.setAttribute('aria-label', nomAgrandir);
 
@@ -429,20 +448,24 @@ window.tjdDialogues = (function () {
           bouton.removeAttribute('aria-disabled');
           bouton.setAttribute('aria-label', 'Réessayer de charger l’extrait ' + numero);
           etatApercu.textContent = 'Impossible de charger l’extrait ' + numero + '.';
+          terminerAttente(bouton, false);
         });
         im.addEventListener('load', function () {
-          if (!im.hidden || !bouton.isConnected) return;
-          var defilement = imgsBox.scrollTop;
-          im.hidden = false;
-          texteAction.hidden = true;
-          bouton.classList.remove('apercu-page--indisponible');
-          bouton.removeAttribute('aria-disabled');
-          bouton.setAttribute('aria-label', nomAgrandir);
-          imgsBox.scrollTop = defilement;
-          etatApercu.textContent = 'L’extrait ' + numero + ' est chargé.';
+          if (!bouton.isConnected) return;
+          if (im.hidden) {
+            var defilement = imgsBox.scrollTop;
+            im.hidden = false;
+            texteAction.hidden = true;
+            bouton.classList.remove('apercu-page--indisponible');
+            bouton.removeAttribute('aria-disabled');
+            bouton.setAttribute('aria-label', nomAgrandir);
+            imgsBox.scrollTop = defilement;
+            etatApercu.textContent = 'L’extrait ' + numero + ' est chargé.';
+          }
+          terminerAttente(bouton, true);
         });
         bouton.addEventListener('click', function (e) {
-          if (retourEnCours) return;
+          if (retourEnCours || bouton.disabled) return;
           if (!im.hidden) {
             var etat = etatHistorique();
             if (etat?.type === 'apercu') ajouterHistorique({ type: 'zoom', index: etat.index, page: position });
