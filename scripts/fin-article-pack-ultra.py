@@ -188,13 +188,14 @@ def encart_milieu(cle, sid):
     dimensions = ' width="60" height="80"' if admin_s2 else ""
     libelle_achat = "Acheter la fiche complète" if admin_s2 else "Acheter"
     lien_detail = f'\n    <a class="article-produit-inline__more" href="{lien}">{bouton}</a>' if pid else ""
+    prix_meta = "" if pid else f" · <strong>{prix}</strong>"
     return f'''<!-- fin-article:encart-milieu -->
 <div class="article-produit-inline">
   <img class="article-produit-inline__thumb" src="{img}"{dimensions} alt="{alt}" loading="lazy">
   <div class="article-produit-inline__body">
     <p class="article-produit-inline__label">{label}</p>
     <p class="article-produit-inline__title">{titre}</p>
-    <p class="article-produit-inline__meta">{meta} · <strong>{prix}</strong></p>
+    <p class="article-produit-inline__meta">{meta}{prix_meta}</p>
   </div>
   <div class="article-produit-inline__actions">
     {actions(cle, sid, libelle=libelle_achat)}{lien_detail}

@@ -74,7 +74,7 @@ def encart(n, phrase):
   <div class="article-produit-inline__body">
     <p class="article-produit-inline__label">Cours en images</p>
     <p class="article-produit-inline__title"><a href="droit-des-contrats-en-images.html">Le droit des contrats en images</a></p>
-    <p class="article-produit-inline__meta">{meta} · <strong>19,99 €</strong></p>
+    <p class="article-produit-inline__meta">{meta}</p>
   </div>
   <div class="article-produit-inline__actions">
     <button type="button" class="apercu-link" data-apercu='{apercu(n)}' data-apercu-title="Le droit des contrats en images · L2 S1" data-apercu-price="19,99 €" data-apercu-cta="{ID}">{voir}</button>

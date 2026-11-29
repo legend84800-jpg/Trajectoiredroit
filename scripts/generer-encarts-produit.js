@@ -34,7 +34,7 @@ function construireEncart(matiereSlug) {
   <div class="article-produit-inline__body">
     <p class="article-produit-inline__label">Fiche complète</p>
     <p class="article-produit-inline__title">${m.nom}</p>
-    <p class="article-produit-inline__meta">Tout le cours en PDF, avec cet arrêt et tous les autres · <strong>${s.prix}</strong></p>
+    <p class="article-produit-inline__meta">Tout le cours en PDF, avec cet arrêt et tous les autres</p>
   </div>
   <div class="article-produit-inline__actions">
     ${apercuBtn}
