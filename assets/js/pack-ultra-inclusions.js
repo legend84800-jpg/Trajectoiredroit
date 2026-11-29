@@ -219,14 +219,37 @@
     navigationClavier(semestres);
     navigationClavier(matieres);
     selectMatiere.addEventListener('change', () => afficherMatiere(Number(selectMatiere.value)));
+    liste.addEventListener('click', event => {
+      const lien = event.target.closest('a[data-produit-inclus]');
+      if (!lien || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const pack = packs[semestreActif];
+      history.replaceState({
+        ...history.state,
+        tjdRetourUltra: { pack: pack.id, matiere: matiereActive[pack.semestre], produit: lien.dataset.produitInclus },
+      }, '');
+    });
     if (mediaMatiere.addEventListener) mediaMatiere.addEventListener('change', associerPanneauMatiere);
     else mediaMatiere.addListener(associerPanneauMatiere);
     racine.classList.add('ultra-inclusions--enhanced');
     const hash = window.location.hash.slice(1);
     const cible = packs.findIndex(pack => pack.id === hash);
+    const pack = packs[cible >= 0 ? cible : 0];
+    const retour = history.state?.tjdRetourUltra;
+    if (retour?.pack === pack.id && pack.matieres[retour.matiere]) {
+      matiereActive[pack.semestre] = retour.matiere;
+    }
     afficherSemestre(cible >= 0 ? cible : 0, false);
     sources.forEach(source => source.remove());
-    if (cible >= 0) requestAnimationFrame(() => semestres.querySelectorAll('[role="tab"]')[cible].scrollIntoView({ block: 'start' }));
+    const lienRetour = retour?.pack === pack.id && Array.from(liste.querySelectorAll('a[data-produit-inclus]'))
+      .find(lien => lien.dataset.produitInclus === retour.produit);
+    if (lienRetour) {
+      requestAnimationFrame(() => {
+        lienRetour.focus({ preventScroll: true });
+        lienRetour.scrollIntoView({ block: 'center', behavior: 'instant' });
+      });
+    } else if (cible >= 0) {
+      requestAnimationFrame(() => semestres.querySelectorAll('[role="tab"]')[cible].scrollIntoView({ block: 'start' }));
+    }
     window.addEventListener('hashchange', () => {
       const index = packs.findIndex(pack => pack.id === window.location.hash.slice(1));
       if (index >= 0) afficherSemestre(index, false);

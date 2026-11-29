@@ -11,7 +11,7 @@ const cartes = Array.from(page("packs-partiels.html").matchAll(/<article\b[^>]*i
 function contenuParMatiere(carte) {
   return Array.from(carte.matchAll(/<div class="partiels-supports__matiere">([\s\S]*?)<\/div>/g), ([, bloc]) => ({
     extrait: bloc.match(/href="(assets\/apercus\/[^"]+\.webp)"/)?.[1],
-    libelles: Array.from(bloc.matchAll(/<li>([^<]+)<\/li>/g), ([, texte]) => texte),
+    libelles: Array.from(bloc.matchAll(/<li>(?:<a\b[^>]*>)?([^<]+)(?:<\/a>)?<\/li>/g), ([, texte]) => texte),
   }));
 }
 
@@ -51,7 +51,7 @@ test("les cinq packs fixes montrent la composition et le nombre de fichiers rée
 test("les aperçus des packs réemploient les images publiques des fiches correspondantes", () => {
   const formations = page("formations.html");
   for (const [carte, id] of cartes) {
-    const liens = Array.from(carte.matchAll(/<a\b[^>]+href="([^"]+)"[^>]*>/g), ([, href]) => href);
+    const liens = Array.from(carte.matchAll(/<a\b[^>]+href="([^"]+)"[^>]*\bdata-apercu-direct\b[^>]*>/g), ([, href]) => href);
     assert.deepEqual(liens, contenuParMatiere(carte).map(({ extrait }) => extrait), id);
     for (const extrait of liens) {
       const matiere = extrait.split("/").at(-2);
