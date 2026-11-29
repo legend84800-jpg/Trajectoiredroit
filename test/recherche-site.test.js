@@ -130,6 +130,32 @@ test('la recherche QCM reconnaît aussi les années et semestres séparés par u
   }
 });
 
+test('les semestres universitaires 3 à 6 retrouvent le bon niveau et le bon semestre', () => {
+  for (const [numero, matiere, produit] of [
+    [3, 'droit administratif', 'fiche-da-l2-s1'],
+    [4, 'droit administratif', 'fiche-da-l2-s2'],
+    [5, 'droit des sociétés', 'fiche-societes-l3-s1'],
+    [6, 'droit des sociétés', 'fiche-societes-l3-s2'],
+  ]) {
+    for (const repere of ['semestre ' + numero, 'S' + numero, 'S-' + numero]) {
+      const requete = 'fiche ' + matiere + ' ' + repere;
+      const fiches = Array.from(rechercher(index, requete))
+        .filter((entree) => entree.c === 'Fiche complète');
+      assert.deepEqual(fiches.map((fiche) => fiche.u), ['/formations.html#' + produit], requete);
+    }
+  }
+  assert.equal(rechercher(index, 'fiché drôit des societes l3s6')[0]?.u, '/formations.html#fiche-societes-l3-s2');
+  assert.equal(rechercher(index, 'fiche droit administratif licence 2 S4')[0]?.u, '/formations.html#fiche-da-l2-s2');
+  assert.equal(rechercher(index, 'QCM droit administratif semestre 4')[0]?.u, '/flashcards-qcm.html#flashcards-qcm-da-l2-s2');
+  for (const requete of ['fiche droit administratif L1 S4', 'fiche droit administratif S40', 'fiche droit des sociétés S4']) {
+    assert.ok(!rechercher(index, requete).some((entree) => entree.c === 'Fiche complète'), requete);
+  }
+  for (const numero of [1, 2]) {
+    const requete = 'fiche droit constitutionnel semestre ' + numero;
+    assert.equal(rechercher(index, requete)[0]?.u, '/formations.html#fiche-constit-l1-s' + numero);
+  }
+});
+
 test('les majeures de droit administratif ouvrent la carte du semestre demandé', () => {
   assert.equal(index.filter((entree) => entree.c === 'Majeures préparées').length, 18);
   for (const [semestre, requetes] of [

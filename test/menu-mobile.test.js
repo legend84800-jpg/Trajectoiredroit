@@ -32,6 +32,7 @@ function environnement() {
   const menu = cible();
   const media = Object.assign(cible(), { matches: true });
   const recherche = cible(), declencheurRecherche = cible(), sommaire = cible(), dernier = cible();
+  const rubriques = [{ open: true }, { open: false }, { open: false }];
   const invisible = cible(), masque = cible(), inactif = cible();
   invisible.getClientRects = () => [];
   masque.visibility = 'hidden';
@@ -50,7 +51,9 @@ function environnement() {
   });
   menu.hidden = true;
   menu.querySelector = selecteur => selecteur === '[data-mobile-search]' ? recherche : null;
-  menu.querySelectorAll = () => [recherche, sommaire, invisible, masque, inactif, dernier];
+  menu.querySelectorAll = selecteur => selecteur === 'details.mobile-nav__group[open]'
+    ? rubriques.filter(rubrique => rubrique.open)
+    : [recherche, sommaire, invisible, masque, inactif, dernier];
   const window = { matchMedia: () => media, tjdDialogues: { estOuvert: () => dialogueOuvert } };
   const getComputedStyle = el => ({ visibility: el.visibility || 'visible' });
   runInNewContext(code, { document, window, getComputedStyle });
@@ -60,7 +63,7 @@ function environnement() {
     clavier.emettre('keydown', evenement);
     return evenement.defaultPrevented === true;
   }
-  return { bouton, menu, media, recherche, sommaire, dernier, document, touche, retourRecherche: () => retourRecherche };
+  return { bouton, menu, media, recherche, sommaire, dernier, rubriques, document, touche, retourRecherche: () => retourRecherche };
 }
 
 test('Échap ferme le menu, remet le nom d’ouverture et rend le focus au bouton', () => {
@@ -92,13 +95,16 @@ test('Tab boucle sur la croix et les seules commandes visibles du menu', () => {
   assert.equal(e.touche('Enter'), false);
 });
 
-test('rouvrir le menu remet son défilement en haut', () => {
+test('ouvrir ou rouvrir le menu replie ses rubriques et remet son défilement en haut', () => {
   const e = environnement();
   e.bouton.click();
+  assert.deepEqual(e.rubriques.map(rubrique => rubrique.open), [false, false, false]);
+  e.rubriques[1].open = true;
   e.menu.scrollTop = 450;
   e.bouton.click();
   assert.equal(e.menu.scrollTop, 450);
   e.bouton.click();
+  assert.deepEqual(e.rubriques.map(rubrique => rubrique.open), [false, false, false]);
   assert.equal(e.menu.scrollTop, 0);
   assert.equal(e.bouton.getAttribute('aria-expanded'), 'true');
 });

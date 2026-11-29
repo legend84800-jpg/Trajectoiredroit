@@ -14,9 +14,13 @@
     var motsArret = referenceArret ? referenceArret[1].replace(/^sur\s+/, '').match(/[\p{L}\p{N}]+/gu) : null;
     var demandeGuide = /\bguides?\b/.test(requete);
     var requeteCarte = requete
-      .replace(/\bl([123])s([12])\b/g, 'l$1 s$2')
+      .replace(/\bl([123])s([1-6])\b/g, 'l$1 s$2')
       .replace(/\b(?:licence|l)[\s.-]*([123])\b/g, 'l$1')
-      .replace(/\b(?:semestre|s)[\s.-]*([12])\b/g, 's$1');
+      .replace(/\b(?:semestre|s)[\s.-]*([1-6])\b/g, function (_, semestre) {
+        var numero = Number(semestre);
+        if (numero <= 2) return 's' + semestre;
+        return 'l' + Math.ceil(numero / 2) + ' s' + (1 + (numero - 1) % 2);
+      });
     var motsGuide = demandeGuide ? (requeteCarte.match(/[\p{L}\p{N}]+/gu) || []).filter(function (mot) {
       return !/^(?:d|de|du|des|l|le|la|les|en)$/.test(mot);
     }) : [];

@@ -170,7 +170,7 @@ window.tjdDialogues = (function () {
       if (chargement) return;
       trigger.setAttribute('aria-busy', 'true');
       chargement = document.createElement('script');
-      chargement.src = '/assets/js/recherche.js?v=f9eb0bc4';
+      chargement.src = '/assets/js/recherche.js?v=265d3ec2';
       chargement.onload = function () {
         trigger.removeAttribute('aria-busy');
         var erreur = document.querySelector('.search-load-error'); if (erreur) erreur.remove();
@@ -725,6 +725,9 @@ window.tjdDialogues = (function () {
       if (ouvert) {
         defilementAvantMenu = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
+        mobileNav.querySelectorAll('details.mobile-nav__group[open]').forEach(function (rubrique) {
+          rubrique.open = false;
+        });
         // Le bandeau d'urgence peut décaler l'en-tête quand la page est en haut.
         var headerEl = document.querySelector('.site-header');
         if (headerEl) mobileNav.style.top = headerEl.getBoundingClientRect().bottom + 'px';
