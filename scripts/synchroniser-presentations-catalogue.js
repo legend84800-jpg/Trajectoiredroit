@@ -115,7 +115,7 @@ function presentationPack(id) {
   };
   const titre = id === "pack-complet" ? "Pack Licence complète" : `Pack Licence ${niveau.slice(-1)}`;
   const inclusions = fiches.map(([cle, p]) =>
-    `<li data-produit-inclus="${escape(cle)}">${escape(p.nom.replace(/^Fiche complète /, ""))}</li>`).join("");
+    `<li data-produit-inclus="${escape(cle)}"><a href="#${escape(cle)}-sommaire" style="color:var(--blue-700);text-decoration:underline;text-underline-offset:3px">${escape(p.nom.replace(/^Fiche complète /, ""))}</a></li>`).join("");
   const economie = Math.round((1 - produit.prix / totalUnite) * 100);
   const titreHtml = id === "pack-l2" ? `<a href="pack-fiches-droit-l2.html">${titre}</a>` : titre;
   const prixUnite = id === "pack-l2" || id === "pack-complet"

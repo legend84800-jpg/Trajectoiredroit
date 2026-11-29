@@ -68,6 +68,24 @@ test("les sept listes annuelles repliées correspondent aux fichiers réellement
   assert.equal(controles, 7);
 });
 
+test("les fiches incluses dans les quatre packs ouvrent leur propre sommaire", () => {
+  const html = fs.readFileSync(path.join(ROOT, "formations.html"), "utf8");
+  const fiches = new Map([...html.matchAll(/<article\b[^>]*\bid="([^"]+)"[^>]*>[\s\S]*?<\/article>/g)]
+    .map(([carte, id]) => [id, carte]));
+  const packs = [...html.matchAll(/<details\b[^>]*data-pack-inclus="[^"]+"[^>]*>[\s\S]*?<\/details>/g)];
+  assert.equal(packs.length, 4);
+  let liens = 0;
+  for (const [pack] of packs) {
+    for (const [, produit, ancre] of pack.matchAll(/<li data-produit-inclus="([^"]+)"><a href="#([^"]+)"/g)) {
+      assert.equal(ancre, produit + "-sommaire");
+      assert.ok(fiches.get(produit)?.includes(`<summary id="${ancre}"`), ancre);
+      assert.equal([...html.matchAll(new RegExp(`\\bid="${ancre}"`, "g"))].length, 1, ancre);
+      liens++;
+    }
+  }
+  assert.equal(liens, 44);
+});
+
 test("les présentations générées restent à jour avec le catalogue de livraison", () => {
   for (const fichier of ["index.html", "formations.html"]) {
     const html = fs.readFileSync(path.join(ROOT, fichier), "utf8");

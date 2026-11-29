@@ -5475,6 +5475,11 @@ html[data-theme="dark"] .search-trigger:hover { background: rgba(255,255,255,0.0
 .search-result__title { font-size: .95rem; }
 html[data-theme="dark"] .search-panel { background: var(--white); }
 html[data-theme="dark"] .search-result:hover, html[data-theme="dark"] .search-result:focus { background: var(--slate-100); }
+@media (max-width: 768px) {
+  .search-panel__status { padding-inline: 22px; }
+  .search-result { display: grid; align-items: start; gap: 2px; }
+  .search-result__cat { min-width: 0; }
+}
 
 /* ===== Encart produit inline (vague 2, trafic SEO -> vente) ===== */
 .article-produit-inline {
