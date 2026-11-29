@@ -23,7 +23,15 @@ for (const page of pages) {
       assert.ok(dims, `${page}, balise de l'extrait ${file}`);
       const ratio = Number(dims[2]) / Number(dims[1]);
       assert.ok(ratio > 1.40 && ratio < 1.43, `${page}, extrait au format A4 (${dims[1]}x${dims[2]})`);
-      assert.match(html, new RegExp(`href="${fichier}(\\?v=[0-9]+)?" target="_blank" rel="noopener"`));
+      const agrandissements = html.match(/<a class="format-comparison__(?:paper\b[^"\n]*|enlarge)"[^>]*>/g) || [];
+      assert.equal(agrandissements.length, 2, `${page}, vignette et lien d’agrandissement`);
+      for (const lien of agrandissements) {
+        assert.match(lien, new RegExp(`href="${fichier}(?:\\?v=[0-9]+)?"`));
+        assert.match(lien, /\bdata-apercu-direct\b/);
+        assert.doesNotMatch(lien, /\btarget=/);
+        assert.match(lien, /aria-label="Agrandir l’extrait de droit des contrats"/);
+      }
+      assert.match(html, /class="format-comparison__enlarge"[^>]*>Agrandir l’extrait<\/a>/);
       assert.ok(html.includes(`${extrait.total} pages au total, extrait p. ${extrait.pagePDF} du PDF`));
     }
     const prixComparateur = [...html.matchAll(/format-comparison__price">([^<]+)/g)].map(m => m[1]);

@@ -70,6 +70,10 @@ function environnement() {
   const entrees = [{ filtre: 'L2' }];
   let position = 0, retoursDemandes = 0, attendreRetour = false;
   const fenetre = element();
+  fenetre.location = { href: document.baseURI + '#extrait' };
+  fenetre.scrollX = 0;
+  fenetre.scrollY = 0;
+  fenetre.scrollTo = ({ left, top }) => { fenetre.scrollX = left; fenetre.scrollY = top; };
   fenetre.setTimeout = fn => fn();
   function parcourir(sens) {
     if (position + sens < 0 || position + sens >= entrees.length) return;
@@ -91,7 +95,7 @@ function environnement() {
   return {
     declencheur, lien, document, images, noeuds, modal: document.body.children[0],
     visionneuse: document.body.children[1], focus: () => focus, optionsRetour: () => optionsRetour,
-    historique: fenetre.history, parcourir,
+    historique: fenetre.history, fenetre, parcourir,
     differerRetour: () => { attendreRetour = true; },
     retoursDemandes: () => retoursDemandes
   };
@@ -240,8 +244,9 @@ test('la fermeture du zoom rend le focus à la page affichée après navigation'
 });
 
 test('un lien vers un extrait public ouvre directement le zoom et conserve le défilement au retour', () => {
-  const { document, lien, modal, visionneuse, focus, optionsRetour } = environnement();
+  const { document, lien, modal, visionneuse, focus, optionsRetour, fenetre, differerRetour, parcourir } = environnement();
   document.emettre('keydown', { key: 'Escape' });
+  fenetre.scrollY = 540;
   assert.equal(lien.getAttribute('aria-haspopup'), 'dialog');
   assert.equal(lien.emettre('click', { metaKey: true }).defaultPrevented, undefined);
   assert.equal(visionneuse.classList.contains('open'), false);
@@ -251,9 +256,20 @@ test('un lien vers un extrait public ouvre directement le zoom et conserve le d�
   assert.equal(visionneuse.querySelector('img').src, lien.href);
   assert.equal(visionneuse.querySelector('img').alt, 'Extrait de la fiche complète · Droit administratif');
   assert.equal(visionneuse.querySelector('.apercu-zoom__navigation').hidden, true);
+  differerRetour();
   document.emettre('keydown', { key: 'Escape' });
+  fenetre.scrollY = 410;
+  parcourir(-1);
   assert.equal(focus(), lien);
   assert.equal(optionsRetour().preventScroll, true);
+  assert.equal(fenetre.scrollY, 540);
+
+  fenetre.scrollY = 780;
+  lien.emettre('click');
+  fenetre.location.href = document.baseURI + '#autre-section';
+  fenetre.scrollY = 200;
+  parcourir(-1);
+  assert.equal(fenetre.scrollY, 200);
 });
 
 test('les retours et avances du navigateur suivent chaque niveau de l’aperçu', () => {

@@ -276,6 +276,7 @@ window.tjdDialogues = (function () {
     var pagesViewer = [];
     var positionViewer = 0;
     var typeVisionneuse = 'direct';
+    var defilementAvantApercuDirect = null;
     var groupes = new Map();
     triggers.forEach(function (bouton) {
       var nom = bouton.getAttribute('data-apercu-groupe');
@@ -357,6 +358,7 @@ window.tjdDialogues = (function () {
       reglerZoom(false);
       var matiere = document.getElementById(lien.getAttribute('aria-describedby'));
       var alt = lien.querySelector('img')?.alt || 'Extrait de la fiche complète' + (matiere ? ' · ' + matiere.textContent.trim() : '');
+      defilementAvantApercuDirect = { adresse: window.location.href, gauche: window.scrollX, haut: window.scrollY };
       window.tjdDialogues.ouvrir(viewer, viewerClose, lien, { preventScroll: true }, closeViewer);
       afficherImage(lien.href, alt, false);
     }
@@ -495,7 +497,15 @@ window.tjdDialogues = (function () {
     function afficherHistorique() {
       retourEnCours = false;
       var etat = etatHistorique();
-      if (etat?.type !== typeVisionneuse) window.tjdDialogues.fermer(viewer);
+      if (etat?.type !== typeVisionneuse) {
+        var defilementRetour = !etat && typeVisionneuse === 'direct' && viewer.classList.contains('open')
+          ? defilementAvantApercuDirect : null;
+        window.tjdDialogues.fermer(viewer);
+        defilementAvantApercuDirect = null;
+        if (defilementRetour && defilementRetour.adresse === window.location.href) {
+          window.scrollTo({ left: defilementRetour.gauche, top: defilementRetour.haut, behavior: 'instant' });
+        }
+      }
 
       var bouton = etat?.type === 'apercu' || etat?.type === 'zoom' ? triggers[etat.index] : null;
       if (!bouton) window.tjdDialogues.fermer(modal);

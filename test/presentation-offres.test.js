@@ -68,6 +68,22 @@ test("les sept listes annuelles repliées correspondent aux fichiers réellement
   assert.equal(controles, 7);
 });
 
+test("les séries des packs de majeures ouvrent leur carte publique dans la bonne année", () => {
+  const html = fs.readFileSync(path.join(ROOT, "majeures-preparees.html"), "utf8");
+  const niveauParCarte = new Map([...html.matchAll(/<article\b[^>]*\bid="(maj-[^"]+)"[^>]*\bdata-niveau="([^"]+)"/g)]
+    .map(([, id, niveaux]) => [id, niveaux.toLowerCase().split(",")]));
+  let liens = 0;
+  for (const [pack, niveau] of html.matchAll(/<details\b[^>]*data-pack-inclus="pack-majeures-(l[123])"[^>]*>[\s\S]*?<\/details>/g)) {
+    for (const [, produit, niveauLien, ancre] of pack.matchAll(/<li data-produit-inclus="([^"]+)"><a href="\?niveau=(l[123])#([^"]+)"/g)) {
+      assert.equal(niveauLien, niveau);
+      assert.equal(ancre, produit);
+      assert.ok(niveauParCarte.get(ancre)?.includes(niveau), ancre);
+      liens++;
+    }
+  }
+  assert.equal(liens, 18);
+});
+
 test("les fiches incluses dans les quatre packs ouvrent leur propre sommaire", () => {
   const html = fs.readFileSync(path.join(ROOT, "formations.html"), "utf8");
   const fiches = new Map([...html.matchAll(/<article\b[^>]*\bid="([^"]+)"[^>]*>[\s\S]*?<\/article>/g)]

@@ -5476,6 +5476,9 @@ html[data-theme="dark"] .search-trigger:hover { background: rgba(255,255,255,0.0
 html[data-theme="dark"] .search-panel { background: var(--white); }
 html[data-theme="dark"] .search-result:hover, html[data-theme="dark"] .search-result:focus { background: var(--slate-100); }
 @media (max-width: 768px) {
+  .search-panel__head { padding-block: 8px; padding-inline-end: 10px; }
+  .search-panel__input { min-width: 0; }
+  .search-panel__close { width: 44px; height: 44px; flex-shrink: 0; }
   .search-panel__status { padding-inline: 22px; }
   .search-result { display: grid; align-items: start; gap: 2px; }
   .search-result__cat { min-width: 0; }
