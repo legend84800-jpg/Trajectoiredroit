@@ -339,7 +339,7 @@
         </div>
 
         <div class="card" style="margin-top:24px">
-          <div id="complementsListe" style="display:flex; flex-direction:column; gap:10px"></div>
+          <div id="complementsListe" data-apercus-dynamiques style="display:flex; flex-direction:column; gap:10px"></div>
           <p id="complementsVide" style="margin:0" hidden>Ce lien ne contient aucun achat reconnu. Toutes les fiches restent classées par année sur la page des formations.</p>
           <p style="margin:20px 0 0"><a class="btn btn--outline" href="formations.html">Voir toutes les fiches</a></p>
         </div>
@@ -451,6 +451,7 @@
             (s.explication ? '<span style="display:block; margin-top:4px; font-size:.86rem; line-height:1.5; color:var(--muted)">' + echapper(s.explication) + '</span>' : '') +
             '</span>' +
           '<button type="button" class="btn btn--primary btn--sm" style="white-space:nowrap" data-tjd-produit="' + echapper(s.id) + '"' + codePaiement + '>Acheter · ' + prix + '</button>' +
+          (s.extrait ? '<a class="apercu-link" href="' + echapper(s.extrait.url) + '" data-apercu-direct aria-haspopup="dialog" target="_blank" rel="noopener" data-apercu-alt="' + echapper(s.nom) + '">' + echapper(s.extrait.libelle) + '</a>' : '') +
         '</div>';
       }).join('');
     }).catch(function () { vide.hidden = false; });

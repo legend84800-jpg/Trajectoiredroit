@@ -27,6 +27,8 @@
         if(!r.ok)throw new Error(d.error||'L’envoi a échoué. Tu peux réessayer dans quelques minutes.');
         carte.textContent='';carte.appendChild(el('h3',{'class':'tjd-co__titre'},'Ton corrigé est envoyé.'));
         carte.appendChild(el('p',null,'Tu vas recevoir le PDF de « '+bloc.dataset.titre+' » à l’adresse '+email+'. Tu peux aussi vérifier les spams et l’onglet Promotions.'));
+        var suite = bloc.dataset.tjdSuite && document.getElementById(bloc.dataset.tjdSuite);
+        if (suite && suite.content) carte.appendChild(suite.content.cloneNode(true));
         if(!interne()&&window._paq)window._paq.push(['trackEvent','Lead','CorrigeExercice',id]);
         if(!interne()&&typeof window.gtag==='function')window.gtag('event','generate_lead',{lead_source:'corrige-exercice',exercice:id});
       });}).catch(function(e){button.disabled=false;button.textContent='M’inscrire et recevoir ce corrigé';status.textContent=e.message;});

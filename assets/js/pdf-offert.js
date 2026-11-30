@@ -44,6 +44,8 @@
     '.tjd-po__statut button{margin:6px 6px 0 0;padding:6px 10px;font:inherit;font-size:.85rem;border:1px solid var(--navy,#1A2851);border-radius:6px;background:#fff;color:var(--navy,#1A2851);cursor:pointer}',
     '.tjd-po__succes strong{display:block;margin-bottom:4px;font-size:1rem;color:var(--emerald,#257952)}',
     '.tjd-po__succes p{margin:0;font-size:.92rem;line-height:1.5;color:var(--body,#475569)}',
+    '.tjd-po__suite{margin-top:10px}',
+    '.tjd-po__suite a{color:var(--blue-600);font-weight:600;text-decoration:underline;text-underline-offset:2px}',
     '@container (min-width:520px){.tjd-po__form{grid-template-columns:1fr auto}.tjd-po__form--menu{grid-template-columns:1fr 1fr auto}.tjd-po__rgpd,.tjd-po__statut{grid-column:1 / -1}}'
   ].join('\n');
 
@@ -166,6 +168,9 @@
         var succes = el('div', { 'class': 'tjd-po__succes', role: 'status', 'aria-live': 'polite' });
         succes.appendChild(el('strong', null, TEXTES.succesTitre));
         succes.appendChild(el('p', null, TEXTES.succes.replace('{email}', email)));
+        var idSuite = bloc.getAttribute('data-tjd-suite');
+        var suite = idSuite && document.getElementById(idSuite);
+        if (suite && suite.content) succes.appendChild(suite.content.cloneNode(true));
         form.replaceWith(succes);
       }).catch(function (erreur) {
         bouton.disabled = false;

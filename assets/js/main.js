@@ -213,8 +213,8 @@ window.tjdDialogues = (function () {
 (function () {
   function init() {
     var triggers = document.querySelectorAll('[data-apercu]');
-    var liensDirects = document.querySelectorAll('a[data-apercu-direct]');
-    if (!triggers.length && !liensDirects.length) return;
+    function liensDirects() { return document.querySelectorAll('a[data-apercu-direct]'); }
+    if (!triggers.length && !liensDirects().length && !document.querySelector('[data-apercus-dynamiques]')) return;
     if (document.getElementById('apercuModal')) return;
 
     var modal = document.createElement('div');
@@ -259,7 +259,8 @@ window.tjdDialogues = (function () {
         '<button type="button" class="apercu-zoom__precedente" aria-label="Page précédente" aria-controls="apercuZoomPage"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Précédente</button>' +
         '<span class="apercu-zoom__compteur" role="status"></span>' +
         '<button type="button" class="apercu-zoom__suivante" aria-label="Page suivante" aria-controls="apercuZoomPage">Suivante<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>' +
-      '</div>';
+      '</div>' +
+      '<div class="apercu-zoom__achat" hidden data-emplacement="apercu-agrandi"><a class="btn btn--primary" href="#"></a></div>';
     document.body.appendChild(viewer);
     var viewerImg = viewer.querySelector('img');
     var viewerScroll = viewer.querySelector('.apercu-zoom__scroll');
@@ -269,6 +270,8 @@ window.tjdDialogues = (function () {
     var viewerPrevious = viewer.querySelector('.apercu-zoom__precedente');
     var viewerNext = viewer.querySelector('.apercu-zoom__suivante');
     var viewerStatus = viewer.querySelector('.apercu-zoom__compteur');
+    var viewerAchat = viewer.querySelector('.apercu-zoom__achat');
+    var viewerCta = viewerAchat.querySelector('a');
     var imgsBox = document.getElementById('apercuImgs');
     var etatApercu = document.getElementById('apercuEtat');
     var chargementApercu = modal.querySelector('.apercu-chargement');
@@ -276,6 +279,7 @@ window.tjdDialogues = (function () {
     var pagesViewer = [];
     var positionViewer = 0;
     var typeVisionneuse = 'direct';
+    var offreGalerie = null;
     var defilementAvantApercuDirect = null;
     var groupes = new Map();
     triggers.forEach(function (bouton) {
@@ -332,12 +336,22 @@ window.tjdDialogues = (function () {
         } catch (_) {}
       }
     }
-    function ouvrirVisionneuse(pages, position, retourFocus, type) {
+    function reglerAchatZoom(offre) {
+      var visible = !!offre && reglerAchatApercu(viewerCta, offre);
+      viewerAchat.hidden = !visible;
+      viewer.classList.toggle('apercu-zoom--achat', visible);
+      if (!visible) {
+        viewerCta.removeAttribute('data-tjd-produit');
+        viewerCta.textContent = '';
+      }
+    }
+    function ouvrirVisionneuse(pages, position, retourFocus, type, offre) {
       if (!pages[position]) return;
       pagesViewer = pages;
       typeVisionneuse = type;
       viewerNav.hidden = pagesViewer.length < 2;
       viewer.classList.toggle('apercu-zoom--plusieurs', !viewerNav.hidden);
+      reglerAchatZoom(offre);
       reglerZoom(false);
       window.tjdDialogues.ouvrir(viewer, viewerClose, retourFocus, undefined, closeViewer);
       afficherPage(position);
@@ -348,16 +362,18 @@ window.tjdDialogues = (function () {
         var cible = pagesViewer[positionViewer]?.parentElement;
         if (cible && !cible.disabled) return cible;
         return bouton.disabled ? modal.querySelector('.apercu-close') : bouton;
-      }, 'zoom');
+      }, 'zoom', offreGalerie);
     }
     function ouvrirApercuDirect(lien) {
       typeVisionneuse = 'direct';
       pagesViewer = [];
       viewerNav.hidden = true;
       viewer.classList.remove('apercu-zoom--plusieurs');
+      reglerAchatZoom(null);
       reglerZoom(false);
       var matiere = document.getElementById(lien.getAttribute('aria-describedby'));
-      var alt = lien.querySelector('img')?.alt || 'Extrait de la fiche complète' + (matiere ? ' · ' + matiere.textContent.trim() : '');
+      var alt = lien.querySelector('img')?.alt || lien.getAttribute('data-apercu-alt') ||
+        'Extrait de la fiche complète' + (matiere ? ' · ' + matiere.textContent.trim() : '');
       defilementAvantApercuDirect = { adresse: window.location.href, gauche: window.scrollX, haut: window.scrollY };
       window.tjdDialogues.ouvrir(viewer, viewerClose, lien, { preventScroll: true }, closeViewer);
       afficherImage(lien.href, alt, false);
@@ -382,16 +398,8 @@ window.tjdDialogues = (function () {
       afficherPage(positionViewer + (e.key === 'ArrowLeft' ? -1 : 1));
     });
 
-    function open(btn) {
-      var imgs;
-      try { imgs = JSON.parse(btn.getAttribute('data-apercu') || '[]'); } catch (e) { imgs = []; }
-      document.getElementById('apercuTitle').textContent = btn.getAttribute('data-apercu-title') || 'Aperçu';
-      var sousTitre = document.getElementById('apercuSub');
-      sousTitre.textContent = btn.getAttribute('data-apercu-sub')?.trim() || '';
-      sousTitre.hidden = !sousTitre.textContent;
+    function reglerAchatApercu(cta, btn) {
       var price = btn.getAttribute('data-apercu-price') || '';
-      document.getElementById('apercuPrice').textContent = price;
-      var cta = document.getElementById('apercuCta');
       var ctaVal = btn.getAttribute('data-apercu-cta') || '#';
       if (ctaVal && !ctaVal.startsWith('http')) {
         cta.href = '#';
@@ -403,7 +411,7 @@ window.tjdDialogues = (function () {
       var libelles = {
         'cas-pratique-': 'les cas pratiques corrigés',
         'coma-': 'le commentaire d’arrêt corrigé',
-        'commentaire-arret-': 'les commentaires corrigés',
+        'commentaire-arret-': 'les commentaires d’arrêt corrigés',
         'dissertation-': 'les dissertations corrigées',
         'fiche-arret-': 'les fiches d’arrêt',
         'fiche-': 'la fiche complète',
@@ -414,6 +422,18 @@ window.tjdDialogues = (function () {
       };
       var format = Object.keys(libelles).find(function (prefixe) { return ctaVal.startsWith(prefixe); });
       cta.textContent = 'Acheter ' + (libelles[format] || 'le PDF') + (price ? ' · ' + price : '');
+      return Boolean(price) && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(ctaVal);
+    }
+    function open(btn) {
+      offreGalerie = btn;
+      var imgs;
+      try { imgs = JSON.parse(btn.getAttribute('data-apercu') || '[]'); } catch (e) { imgs = []; }
+      document.getElementById('apercuTitle').textContent = btn.getAttribute('data-apercu-title') || 'Aperçu';
+      var sousTitre = document.getElementById('apercuSub');
+      sousTitre.textContent = btn.getAttribute('data-apercu-sub')?.trim() || '';
+      sousTitre.hidden = !sousTitre.textContent;
+      document.getElementById('apercuPrice').textContent = btn.getAttribute('data-apercu-price') || '';
+      reglerAchatApercu(document.getElementById('apercuCta'), btn);
       imgsBox.innerHTML = '';
       etatApercu.textContent = '';
       chargementApercu.hidden = imgs.length === 0;
@@ -516,12 +536,13 @@ window.tjdDialogues = (function () {
         var image = imgsBox.querySelectorAll('.apercu-page img')[etat.page];
         if (image) openViewer(image, image.parentElement);
         else demanderRetour(viewer, 'zoom');
-      } else if (etat?.type === 'direct' && liensDirects[etat.index]) {
-        ouvrirApercuDirect(liensDirects[etat.index]);
+      } else if (etat?.type === 'direct') {
+        var lien = liensDirects()[etat.index];
+        if (lien) ouvrirApercuDirect(lien);
       } else if (etat?.type === 'groupe' && triggers[etat.index]) {
         var declencheur = triggers[etat.index];
         var groupe = groupes.get(declencheur.getAttribute('data-apercu-groupe'));
-        if (groupe) ouvrirVisionneuse(groupe, etat.page, declencheur, 'groupe');
+        if (groupe) ouvrirVisionneuse(groupe, etat.page, declencheur, 'groupe', declencheur);
       }
     }
     triggers.forEach(function (bouton, index) {
@@ -531,7 +552,7 @@ window.tjdDialogues = (function () {
         var page = groupe ? groupe.indexOf(bouton.querySelector('img')) : -1;
         if (page >= 0) {
           ajouterHistorique({ type: 'groupe', index: index, page: page });
-          ouvrirVisionneuse(groupe, page, bouton, 'groupe');
+          ouvrirVisionneuse(groupe, page, bouton, 'groupe', bouton);
         } else {
           ajouterHistorique({ type: 'apercu', index: index });
           open(bouton);
@@ -539,16 +560,16 @@ window.tjdDialogues = (function () {
         try { if (window.gtag) gtag('event', 'apercu_open', { matiere: bouton.getAttribute('data-apercu-title') || '' }); } catch (_) {}
       });
     });
-    liensDirects.forEach(function (lien, index) {
-      lien.setAttribute('aria-haspopup', 'dialog');
-      lien.addEventListener('click', function (e) {
-        if (e.defaultPrevented || e.button || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-        e.preventDefault();
-        if (retourEnCours || viewer.classList.contains('open')) return;
-        ajouterHistorique({ type: 'direct', index: index });
-        ouvrirApercuDirect(lien);
-        try { if (window.gtag) gtag('event', 'apercu_zoom', { image: lien.pathname.split('/').pop() }); } catch (_) {}
-      });
+    liensDirects().forEach(function (lien) { lien.setAttribute('aria-haspopup', 'dialog'); });
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      var lien = e.target.closest('a[data-apercu-direct]');
+      if (!lien) return;
+      e.preventDefault();
+      if (retourEnCours || viewer.classList.contains('open')) return;
+      ajouterHistorique({ type: 'direct', index: Array.from(liensDirects()).indexOf(lien) });
+      ouvrirApercuDirect(lien);
+      try { if (window.gtag) gtag('event', 'apercu_zoom', { image: lien.pathname.split('/').pop() }); } catch (_) {}
     });
     modal.addEventListener('click', function (e) {
       if (e.target === modal || e.target.closest('[data-apercu-close]')) close();

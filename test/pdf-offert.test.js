@@ -14,6 +14,18 @@ const { CORRIGES_OFFERTS } = lead;
 
 const racine = path.join(__dirname, '..');
 
+test('la confirmation du corrigé de constitutionnel ouvre la liste des intitulés de la compilation payante', () => {
+  const sujets = 'sujets-droit-constitutionnel-l1.html';
+  for (const [fichier, lien] of [[sujets, '#sujets-pdf'], ['dissertation-separation-des-pouvoirs-corrige.html', sujets + '#sujets-pdf']]) {
+    const page = fs.readFileSync(path.join(racine, fichier), 'utf8');
+    assert.match(page, /data-id="dissertation-separation-des-pouvoirs-corrige" data-tjd-suite="suite-corrige-constitutionnel"/);
+    if (fichier !== sujets) assert.match(page, /data-exercice="dissertation-separation-des-pouvoirs-corrige" data-tjd-suite="suite-corrige-constitutionnel"/);
+    const suite = page.match(/<template id="suite-corrige-constitutionnel">([\s\S]*?)<\/template>/)[1];
+    assert.ok(suite.includes(`href="${lien}">Voir les dix intitulés de la compilation</a>`));
+    assert.match(suite, /14,99 €<\/span> contient les dix corrigés complets/);
+  }
+});
+
 test('chaque fiche d’arrêt offerte renvoie vers sa page, son PDF et un produit vendu', () => {
   assert.ok(Object.keys(fiches).length >= 90);
   for (const [slug, fiche] of Object.entries(fiches)) {

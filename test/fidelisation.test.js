@@ -10,6 +10,16 @@ const sessionInfo = require("../api/session-info");
 
 const RACINE = path.join(__dirname, "..");
 
+test("la fiche recommandée après la compilation de dissertations montre un extrait public de la bonne référence", () => {
+  const suggestions = suggererComplements(["dissertation-constit-l1-s1"]);
+  const [fiche] = suggestions;
+  assert.equal(fiche.id, "fiche-constit-l1-s1");
+  assert.equal(fiche.extrait.libelle, "Voir un extrait de la fiche complète");
+  assert.match(fiche.extrait.url, /^\/assets\/apercus\/[^/]+\/fiche-constit-l1-s1\/[\w.-]+\.webp$/);
+  assert.ok(fs.existsSync(path.join(RACINE, fiche.extrait.url.slice(1))));
+  assert.equal(suggestions.find(s => s.id === "flashcards-qcm-constit-l1-s1").extrait, undefined);
+});
+
 test("une majeure propose d'abord le recueil de la même matière, puis d'autres majeures", () => {
   const s = suggererComplements(["maj-da-l2-s1"], 4);
   const ids = s.map((x) => x.id);

@@ -538,7 +538,7 @@
           <div class="card" id="suggestionsCard" style="margin-top:24px; max-width:520px; margin-left:auto; margin-right:auto; text-align:center; display:none">
             <h2 class="h4" style="margin-top:0" id="suggestionsTitre">Ce qui complète ton achat</h2>
             <p style="margin:8px 0 16px; font-size:.95rem" id="suggestionsIntro">Je te propose ces documents à partir de ce que tu viens d'acheter.</p>
-            <div id="suggestionsListe" style="display:flex; flex-direction:column; gap:10px; text-align:left"></div>
+            <div id="suggestionsListe" data-apercus-dynamiques style="display:flex; flex-direction:column; gap:10px; text-align:left"></div>
           </div>
 
           <div class="card" id="emailsCard" style="margin-top:24px; max-width:520px; margin-left:auto; margin-right:auto; text-align:center" hidden>
@@ -918,6 +918,7 @@
       var carte = document.getElementById('suggestionsCard');
       var liste = document.getElementById('suggestionsListe');
       var fallback = document.getElementById('suggestionsFallback');
+      function echapper(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
       var pourcentage = remise && remise.pourcentage ? remise.pourcentage : 0;
       if (pourcentage) {
         document.getElementById('suggestionsIntro').textContent =
@@ -932,10 +933,11 @@
         return '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:12px 0; border-top:1px solid var(--blue-100)">' +
           '<span style="flex:1 1 100%; font-size:.92rem; color:var(--body)">' +
             (libelle ? '<span style="display:block; font-size:.75rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted)">' + libelle + '</span>' : '') +
-            s.nom +
+          echapper(s.nom) +
             (s.explication ? '<span style="display:block; margin-top:4px; font-size:.86rem; line-height:1.5; color:var(--muted)">' + String(s.explication).replace(/[<>&]/g, '') + '</span>' : '') +
             '</span>' +
-          '<button type="button" class="btn btn--primary btn--sm" style="white-space:nowrap" data-tjd-produit="' + s.id + '">Acheter · ' + prixTexte + '</button>' +
+          '<button type="button" class="btn btn--primary btn--sm" style="white-space:nowrap" data-tjd-produit="' + echapper(s.id) + '">Acheter · ' + prixTexte + '</button>' +
+          (s.extrait ? '<a class="apercu-link" href="' + echapper(s.extrait.url) + '" data-apercu-direct aria-haspopup="dialog" target="_blank" rel="noopener" data-apercu-alt="' + echapper(s.nom) + '">' + echapper(s.extrait.libelle) + '</a>' : '') +
         '</div>';
       }).join('');
       carte.style.display = 'block';

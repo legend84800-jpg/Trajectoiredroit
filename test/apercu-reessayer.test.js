@@ -8,7 +8,7 @@ const source = readFileSync(join(__dirname, '../assets/js/main.js'), 'utf8');
 const dialogues = source.slice(source.indexOf('window.tjdDialogues ='), source.indexOf('/* ----- RECHERCHE SITE-WIDE'));
 const controleur = source.slice(source.indexOf('/* ----- APERÇU PDF'), source.indexOf('/* Sur téléphone, la barre basse'));
 
-function environnement() {
+function environnement({ recommandation = false } = {}) {
   let focus, optionsRetour;
   function element() {
     const attributs = new Map(), classes = new Set(), ecouteurs = new Map(), controles = new Map();
@@ -59,11 +59,14 @@ function environnement() {
   lien.href = 'https://example.test/assets/apercus/extrait-public.webp';
   lien.pathname = new URL(lien.href).pathname;
   lien.setAttribute('aria-describedby', 'matiere');
+  lien.closest = selecteur => selecteur === 'a[data-apercu-direct]' ? lien : null;
+  const liens = recommandation ? [] : [lien];
   const noeuds = Object.fromEntries(['Title', 'Sub', 'Imgs', 'Etat', 'Price', 'Cta'].map(id => ['apercu' + id, element()]));
   noeuds.matiere = { textContent: 'Droit administratif' };
   const document = Object.assign(element(), {
     baseURI: 'https://example.test/fiche.html', body: element(), createElement: element,
-    querySelectorAll: selecteur => selecteur === '[data-apercu]' ? [declencheur] : [lien],
+    querySelector: selecteur => selecteur === '[data-apercus-dynamiques]' && recommandation ? {} : null,
+    querySelectorAll: selecteur => selecteur === '[data-apercu]' ? (recommandation ? [] : [declencheur]) : liens,
     getElementById: id => noeuds[id] || null,
     dispatchEvent() {}
   });
@@ -91,12 +94,14 @@ function environnement() {
     }
   };
   runInNewContext(dialogues + controleur, { document, window: fenetre, URL, CustomEvent: Event });
-  declencheur.emettre('click');
+  if (!recommandation) declencheur.emettre('click');
   return {
     declencheur, lien, document, images, noeuds, modal: document.body.children[0],
     visionneuse: document.body.children[1], focus: () => focus, optionsRetour: () => optionsRetour,
     historique: fenetre.history, fenetre, parcourir,
     differerRetour: () => { attendreRetour = true; },
+    cliquerLien: (options = {}) => document.emettre('click', { target: lien, ...options }),
+    ajouterLien: () => liens.push(lien),
     retoursDemandes: () => retoursDemandes
   };
 }
@@ -244,13 +249,13 @@ test('la fermeture du zoom rend le focus à la page affichée après navigation'
 });
 
 test('un lien vers un extrait public ouvre directement le zoom et conserve le défilement au retour', () => {
-  const { document, lien, modal, visionneuse, focus, optionsRetour, fenetre, differerRetour, parcourir } = environnement();
+  const { document, lien, cliquerLien, modal, visionneuse, focus, optionsRetour, fenetre, differerRetour, parcourir } = environnement();
   document.emettre('keydown', { key: 'Escape' });
   fenetre.scrollY = 540;
   assert.equal(lien.getAttribute('aria-haspopup'), 'dialog');
-  assert.equal(lien.emettre('click', { metaKey: true }).defaultPrevented, undefined);
+  assert.equal(cliquerLien({ metaKey: true }).defaultPrevented, undefined);
   assert.equal(visionneuse.classList.contains('open'), false);
-  assert.equal(lien.emettre('click').defaultPrevented, true);
+  assert.equal(cliquerLien().defaultPrevented, true);
   assert.equal(visionneuse.classList.contains('open'), true);
   assert.equal(modal.classList.contains('open'), false);
   assert.equal(visionneuse.querySelector('img').src, lien.href);
@@ -265,7 +270,7 @@ test('un lien vers un extrait public ouvre directement le zoom et conserve le d�
   assert.equal(fenetre.scrollY, 540);
 
   fenetre.scrollY = 780;
-  lien.emettre('click');
+  cliquerLien();
   fenetre.location.href = document.baseURI + '#autre-section';
   fenetre.scrollY = 200;
   parcourir(-1);
@@ -273,7 +278,7 @@ test('un lien vers un extrait public ouvre directement le zoom et conserve le d�
 });
 
 test('les retours et avances du navigateur suivent chaque niveau de l’aperçu', () => {
-  const { declencheur, lien, noeuds, modal, visionneuse, focus, historique, parcourir } = environnement();
+  const { declencheur, lien, cliquerLien, noeuds, modal, visionneuse, focus, historique, parcourir } = environnement();
   noeuds.apercuImgs.children.forEach(bouton => bouton.children[0].emettre('load'));
   noeuds.apercuImgs.children[0].emettre('click');
   visionneuse.querySelector('.apercu-zoom__suivante').emettre('click');
@@ -295,7 +300,7 @@ test('les retours et avances du navigateur suivent chaque niveau de l’aperçu'
   assert.equal(visionneuse.querySelector('.apercu-zoom__compteur').textContent, 'Page 2 sur 2');
 
   parcourir(-2);
-  lien.emettre('click');
+  cliquerLien();
   assert.equal(historique.length, 2);
   assert.equal(visionneuse.classList.contains('open'), true);
   parcourir(-1);
@@ -324,4 +329,32 @@ test('des demandes de fermeture rapprochées ne consomment qu’une entrée', ()
   assert.equal(retoursDemandes(), 2);
   parcourir(-1);
   assert.equal(modal.classList.contains('open'), false);
+});
+
+test('le zoom d’une offre garde le bon bouton d’achat et le retire sur un extrait direct', () => {
+  const { document, noeuds, visionneuse, cliquerLien, parcourir } = environnement();
+  const page = noeuds.apercuImgs.children[0];
+  const achat = visionneuse.querySelector('.apercu-zoom__achat');
+  const bouton = achat.querySelector('a');
+  page.children[0].emettre('load');
+  page.emettre('click');
+  assert.equal(achat.hidden, false);
+  assert.equal(bouton.getAttribute('data-tjd-produit'), 'fiche-da-l2-s1');
+  assert.equal(bouton.textContent, 'Acheter la fiche complète · 19,99 €');
+
+  parcourir(-2);
+  document.emettre('keydown', { key: 'Escape' });
+  cliquerLien();
+  assert.equal(achat.hidden, true);
+  assert.equal(bouton.getAttribute('data-tjd-produit'), null);
+});
+
+test('une recommandation ajoutée après le chargement ouvre son extrait public', () => {
+  const { ajouterLien, cliquerLien, lien, visionneuse, historique } = environnement({ recommandation: true });
+  ajouterLien();
+  lien.setAttribute('data-apercu-alt', 'Fiche complète Droit constitutionnel L1 S1');
+  assert.equal(cliquerLien().defaultPrevented, true);
+  assert.equal(visionneuse.querySelector('img').src, lien.href);
+  assert.equal(visionneuse.querySelector('img').alt, 'Fiche complète Droit constitutionnel L1 S1');
+  assert.equal(historique.state.tjdApercu.type, 'direct');
 });

@@ -5064,6 +5064,15 @@ html[data-theme="dark"] .tag-high  { color: #34D399; }
 .apercu-zoom__navigation button:focus-visible { outline: 2px solid #fff; outline-offset: 2px }
 .apercu-zoom__scroll:focus-visible { outline: 2px solid #fff; outline-offset: -2px }
 .apercu-zoom__compteur { font-size: .8125rem; font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap }
+.apercu-zoom--achat.open { display: grid; grid-template-rows: minmax(0, 1fr) auto auto }
+.apercu-zoom--achat .apercu-zoom__scroll { position: relative; inset: auto; min-width: 0; padding-bottom: 12px }
+.apercu-zoom--achat .apercu-zoom__hint, .apercu-zoom__achat[hidden] { display: none }
+.apercu-zoom--achat .apercu-zoom__navigation { position: static; height: auto; padding-bottom: 8px }
+.apercu-zoom__achat {
+  display: flex; justify-content: center; gap: 8px;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); background: #121e3b;
+}
+.apercu-zoom__achat .btn { min-height: 44px; height: auto; white-space: normal; text-align: center }
 .apercu-foot .price { font-family: var(--font-display); font-weight: 800; color: var(--navy); font-size: 1.3rem }
 html[data-theme="dark"] .apercu-panel { background: var(--white); }
 

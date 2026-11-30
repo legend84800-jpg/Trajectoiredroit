@@ -12,6 +12,7 @@
 
 const PRODUITS = require("./_produits");
 const { selectionner } = require("./_supabase");
+const { produits: APERCUS } = require("../scripts/apercus-produits.json");
 
 const FAMILLES = [
   { prefixe: "Pack ", famille: "pack", priorite: 1 },
@@ -154,7 +155,15 @@ function proposable(p) {
 function detailComplement(id) {
   const produit = PAR_ID.get(id);
   if (!proposable(produit)) return null;
-  return { id: produit.id, nom: produit.nom, prix: produit.prix };
+  const detail = { id: produit.id, nom: produit.nom, prix: produit.prix };
+  const image = APERCUS[id]?.images?.[0];
+  if (typeof image === "string" && /^assets\/apercus\/(?:[\w-]+\/)*[\w.-]+\.(?:webp|avif|png|jpe?g)$/i.test(image)) {
+    detail.extrait = {
+      url: "/" + image,
+      libelle: produit.famille === "fiche-complete" ? "Voir un extrait de la fiche complète" : "Voir un extrait",
+    };
+  }
+  return detail;
 }
 
 function inventaireAchete(ids) {
@@ -275,8 +284,9 @@ function suggererComplements(produitIdsAchetes, max = 4, historique = [], niveau
       vus.add(suivant.id);
       famillesProposeesParGroupe.set(`${suivant.groupe}|${suivant.famille}`, true);
       const texte = raison === "meme-matiere" ? explication(suivant) : "";
-      resultat.push(texte ? { id: suivant.id, nom: suivant.nom, prix: suivant.prix, raison, explication: texte }
-        : { id: suivant.id, nom: suivant.nom, prix: suivant.prix, raison });
+      const detail = { ...detailComplement(suivant.id), raison };
+      if (texte) detail.explication = texte;
+      resultat.push(detail);
       ajoutDansTour = true;
     }
   }
