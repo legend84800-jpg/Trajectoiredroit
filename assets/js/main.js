@@ -1505,11 +1505,15 @@ window.tjdDialogues = (function () {
     var bloc = document.createElement('section');
     bloc.className = 'card canal-whatsapp';
     bloc.setAttribute('aria-labelledby', 'canalWhatsappTitre');
-    bloc.style.cssText = 'margin-top:24px;text-align:center';
+    bloc.style.cssText = 'text-align:center';
     bloc.innerHTML = "<h2 class=\"h4\" id=\"canalWhatsappTitre\" style=\"margin:0 0 8px\">Trajectoire Droit · Actus et astuces</h2>"
-      + "<p class=\"article-pack-ligne__texte\">Chaque semaine, j’explique de manière très claire un arrêt pour t’aider dans ta licence de droit. Je donne aussi plusieurs astuces par semaine qui m’ont aidé à être major de promotion à plus de deux reprises.</p>"
+      + "<p class=\"article-pack-ligne__texte\">Chaque semaine, j’explique de manière très claire un arrêt pour t’aider dans ta licence de droit. Je donne aussi plusieurs astuces par semaine qui m’ont aidé à être major de promotion à deux reprises.</p>"
       + "<p style=\"margin:16px 0 0\"><a class=\"btn btn--outline\" href=\"https://whatsapp.com/channel/0029Vb9a3KIFsn0mFSNjE52b\" target=\"_blank\" rel=\"noopener\">Suivre sur WhatsApp</a></p>";
-    contenu.appendChild(bloc);
+    var enveloppe = document.createElement('div');
+    enveloppe.className = 'container container--narrow';
+    enveloppe.style.cssText = 'margin-top:40px;margin-bottom:48px';
+    enveloppe.appendChild(bloc);
+    contenu.appendChild(enveloppe);
     lien = bloc.querySelector('a');
   }
 
