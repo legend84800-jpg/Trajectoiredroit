@@ -68,6 +68,11 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
   <link rel="stylesheet" href="assets/style.css?v=6c0e8726">
+  <style>
+    .arrets-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+    .arrets-nav .btn { min-height: 44px; }
+    .arrets-matiere { scroll-margin-top: calc(var(--header-h, 80px) + 16px); }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -373,12 +378,17 @@
         <span class="eyebrow">Gratuit · sans inscription</span>
         <h1 class="h1" style="margin-top:12px">Les grands arrêts, expliqués simplement</h1>
         <p class="lead">Ces dix arrêts reviennent presque à chaque partiel, en cas pratique comme en commentaire. Pour chacun, tu retrouves les faits et la solution du juge, puis ce que l'arrêt change encore dans le droit qui s'applique aujourd'hui.</p>
+        <nav class="arrets-nav" aria-label="Arrêts par matière">
+          <a class="btn btn--outline btn--sm" href="#droit-administratif" aria-label="Droit administratif">Administratif</a>
+          <a class="btn btn--outline btn--sm" href="#droit-du-travail" aria-label="Droit du travail">Travail</a>
+          <a class="btn btn--outline btn--sm" href="#droit-des-obligations" aria-label="Droit des obligations">Obligations</a>
+        </nav>
       </div>
     </section>
 
     <section class="section--sm" style="padding-top:0">
       <div class="container container--narrow">
-        <h2 class="h3" style="margin-bottom:16px">Droit administratif</h2>
+        <h2 class="h3 arrets-matiere" id="droit-administratif" tabindex="-1" style="margin-bottom:16px">Droit administratif</h2>
         <div class="grid-2" style="gap:16px; margin-bottom:40px">
           <a class="card" href="arret-blanco-explique.html" style="text-decoration:none; color:inherit; display:block">
             <span class="badge" style="margin-bottom:8px; display:inline-flex">TC, 1873</span>
@@ -422,7 +432,7 @@
           </a>
         </div>
 
-        <h2 class="h3" style="margin-bottom:16px">Droit du travail</h2>
+        <h2 class="h3 arrets-matiere" id="droit-du-travail" tabindex="-1" style="margin-bottom:16px">Droit du travail</h2>
         <div class="grid-2" style="gap:16px">
           <a class="card" href="arret-nikon.html" style="text-decoration:none; color:inherit; display:block">
             <span class="badge" style="margin-bottom:8px; display:inline-flex">Cass. soc., 2001</span>
@@ -431,7 +441,7 @@
           </a>
         </div>
 
-        <h2 class="h3" style="margin-bottom:16px; margin-top:40px">Droit des obligations</h2>
+        <h2 class="h3 arrets-matiere" id="droit-des-obligations" tabindex="-1" style="margin-bottom:16px; margin-top:40px">Droit des obligations</h2>
         <div class="grid-2" style="gap:16px">
           <a class="card" href="arret-chronopost-explique.html" style="text-decoration:none; color:inherit; display:block">
             <span class="badge" style="margin-bottom:8px; display:inline-flex">Cass. com., 1996</span>
