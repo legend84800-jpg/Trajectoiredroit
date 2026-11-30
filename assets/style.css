@@ -490,6 +490,20 @@ section + section:not(.section--alt):not(.section--blue):not(.section--dark):not
 .btn--secondary:hover { background: #1F2937; color: var(--white) }
 .btn--outline { background: var(--white); color: var(--blue-700); border-color: var(--border-strong) }
 .btn--outline:hover { background: var(--blue-50); border-color: var(--blue-500); color: var(--blue-700) }
+.btn:is(.btn--primary, .btn--outline)[data-tjd-produit^="pack-matiere-"] {
+  color: #63400e;
+  background: #fbe0a3;
+  border-color: #b98525;
+}
+.btn:is(.btn--primary, .btn--outline)[data-tjd-produit^="pack-matiere-"]:hover {
+  color: #63400e;
+  background: #f6d38b;
+  border-color: #a46d16;
+}
+.btn:is(.btn--primary, .btn--outline)[data-tjd-produit^="pack-matiere-"] .tjd-prix-remise {
+  --prix-remise-ancien: #765622;
+  --prix-remise-nouveau: currentColor;
+}
 .btn--ghost { background: transparent; color: var(--ink); padding: 8px 14px }
 .btn--ghost:hover { background: var(--slate-100); color: var(--ink) }
 .btn--lg { padding: 16px 28px; font-size: 1.05rem; border-radius: var(--r-md) }
