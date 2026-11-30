@@ -79,11 +79,11 @@ test('chaque PDF est envoyé par le site avant le déclenchement du suivi', asyn
       res = await demander(demande);
       assert.equal(res.code, 200);
       assert.deepEqual(res.data, { ok: true, envoye: true });
-      const routes = ['/v3/contacts', '/v3/contacts/' + encodeURIComponent(demande.email), '/v3/smtp/email'];
+      const routes = ['/v3/contacts/' + encodeURIComponent(demande.email), '/v3/contacts', '/v3/smtp/email'];
       if (listesExistantes.length === 0) routes.push('/v3/contacts');
       assert.deepEqual(appels.map(appel => appel.route), routes);
 
-      const [contact, , mail, suivi] = appels.map(appel => appel.corps);
+      const [, contact, mail, suivi] = appels.map(appel => appel.corps);
       assert.equal(contact.attributes.LIVRAISON_PDF_SITE, true);
       assert.equal(contact.listIds, undefined);
       assert.ok(contact.attributes[clePdf].endsWith(finDuLien));
@@ -115,14 +115,14 @@ test('chaque PDF est envoyé par le site avant le déclenchement du suivi', asyn
     res = await demander({ email: 'erreur@example.org', exercice });
     assert.equal(res.code, 500);
     assert.equal(res.data.envoye, undefined);
-    assert.deepEqual(appels.map(appel => appel.route), ['/v3/contacts', '/v3/contacts/erreur%40example.org', '/v3/smtp/email']);
+    assert.deepEqual(appels.map(appel => appel.route), ['/v3/contacts/erreur%40example.org', '/v3/contacts', '/v3/smtp/email']);
     assert.equal(erreurs.length, 1);
 
     res = await demander({ email: 'guide@example.org', source: 'newsletter' });
     assert.equal(res.code, 200);
-    assert.equal(appels.length, 1);
-    assert.deepEqual(appels[0].corps.attributes, { SOURCE: 'newsletter', LIVRAISON_PDF_SITE: false });
-    assert.deepEqual(appels[0].corps.listIds, [3]);
+    assert.deepEqual(appels.map(appel => appel.route), ['/v3/contacts/guide%40example.org', '/v3/contacts']);
+    assert.deepEqual(appels[1].corps.attributes, { SOURCE: 'newsletter', LIVRAISON_PDF_SITE: false, SOURCE_INITIALE: 'newsletter' });
+    assert.deepEqual(appels[1].corps.listIds, [3]);
 
     res = await demander({ email: 'eleve@example.org', exercice: 'inconnu' });
     assert.equal(res.code, 400);

@@ -56,7 +56,7 @@ const CORRIGES_OFFERTS = {
   "cas-pratique-contrats-speciaux-l3": { cas: 15, partiels: 6 },
   "cas-pratique-societes-l3": { cas: 12, partiels: 4 },
   "cas-pratique-societes-l3-s2": { cas: 12, partiels: 4 },
-  "cas-pratique-travail-l3": { cas: 10, partiels: 3 },
+  "cas-pratique-travail-l3": { cas: 12, partiels: 3 },
   "cas-pratique-procedure-penale-l3": { cas: 10, partiels: 3 },
 };
 
@@ -115,7 +115,21 @@ function attributsCorrige(matiere) {
   };
 }
 
-async function inscrireContact(email, attributs, apiKey, listes) {
+// Première source d'inscription, gardée pour toujours (décision de Julien du 30/11/2026).
+// SOURCE est réécrite à chaque nouveau formulaire, SOURCE_INITIALE ne l'est jamais.
+// Un contact ancien sans SOURCE_INITIALE reçoit sa SOURCE précédente, la plus ancienne connue.
+async function avecSourceInitiale(email, attributs, apiKey, profil) {
+  if (!attributs || typeof attributs.SOURCE !== "string" || attributs.SOURCE_INITIALE) return attributs;
+  if (profil === undefined) profil = await lireProfil(email, apiKey);
+  // Brevo injoignable : on ne devine pas, la source initiale sera posée à la prochaine inscription.
+  if (profil === null) return attributs;
+  const existant = profil.attributes || {};
+  if (existant.SOURCE_INITIALE) return attributs;
+  return { ...attributs, SOURCE_INITIALE: existant.SOURCE || attributs.SOURCE };
+}
+
+async function inscrireContact(email, attributs, apiKey, listes, profil) {
+  attributs = await avecSourceInitiale(email, attributs, apiKey, profil);
   const payload = { email, updateEnabled: true, attributes: attributs };
   const listId = parseInt(process.env.BREVO_LIST_ID || "", 10);
   if (listes === undefined && !Number.isNaN(listId)) payload.listIds = [listId];
@@ -147,20 +161,38 @@ async function lireContactBrevo(email, apiKey) {
   return reponse.json();
 }
 
+// Contact lu une seule fois avant l'inscription. {} = contact inconnu de Brevo (404),
+// null = Brevo n'a pas répondu.
+async function lireProfil(email, apiKey) {
+  try {
+    const reponse = await fetch(`https://api.brevo.com/v3/contacts/${encodeURIComponent(email)}`, {
+      headers: { "api-key": apiKey, accept: "application/json" },
+      signal: AbortSignal.timeout(2500),
+    });
+    if (reponse.status === 404) return {};
+    if (!reponse.ok) return null;
+    return await reponse.json();
+  } catch {
+    return null;
+  }
+}
+
 function prenomDuContact(attributs) {
   return [attributs?.PRENOM, attributs?.FIRSTNAME]
     .find(v => typeof v === "string" && v.trim() && v.trim().length <= 80)
     ?.trim() ?? "";
 }
 
-async function livrerPdf(email, attributs, apiKey, envoyer) {
+async function livrerPdf(email, attributs, apiKey, envoyer, profilLu) {
+  // Le contact est lu avant l'inscription : son prénom, ses listes et sa première source
+  // ne changent pas avec l'inscription qui suit.
+  const profil = profilLu === undefined ? await lireProfil(email, apiKey) : profilLu;
   // Le scénario de bienvenue lit ce marqueur après l'ajout à sa liste.
   // On prépare le contact avant de déclencher le scénario.
-  const contact = await inscrireContact(email, { ...attributs, LIVRAISON_PDF_SITE: true }, apiKey, []);
+  const contact = await inscrireContact(email, { ...attributs, LIVRAISON_PDF_SITE: true }, apiKey, [], profil);
   if (!contact.ok) return false;
 
   // Le formulaire peut ne demander que l'email. Le prénom fiable vient du contact.
-  const profil = await lireContactBrevo(email, apiKey).catch(() => null);
   await envoyer({ ...attributs, PRENOM: prenomDuContact(profil?.attributes) });
 
   const listId = parseInt(process.env.BREVO_LIST_ID || "", 10);
@@ -181,6 +213,23 @@ async function livrerPdf(email, attributs, apiKey, envoyer) {
     }
   }
   return true;
+}
+
+// Un seul corrigé offert par adresse (décision de Julien du 30/11/2026). Le même corrigé
+// peut être redemandé, par exemple après la perte de l'email. Un autre corrigé est refusé,
+// et l'élève apprend lequel il a déjà reçu. Si Brevo ne répond pas, l'envoi passe.
+const ADRESSES_SANS_LIMITE = new Set(["julien.prof1@gmail.com"]);
+function corrigeDejaRecu(email, attributs, profil) {
+  if (ADRESSES_SANS_LIMITE.has(email)) return null;
+  const a = profil?.attributes || {};
+  if (!a.CORRIGE_PDF || a.CORRIGE_PDF === attributs.CORRIGE_PDF) return null;
+  return a.CORRIGE_MATIERE || "un autre exercice";
+}
+
+function messageCorrigeDejaRecu(titre) {
+  return `Tu as déjà reçu un corrigé offert avec cette adresse, celui de « ${titre} ». `
+    + "Il se trouve dans ta boîte mail, sous le titre « Ton corrigé offert ». "
+    + "Pour t’entraîner sur d’autres exercices, tu trouveras les corrigés réunis dans le recueil de chaque matière.";
 }
 
 async function envoyerCorrigeOffert(email, attributs, tags, apiKey) {
@@ -564,12 +613,12 @@ async function handler(req, res) {
       const { ESSAI_URL_DA, ...attributs } = ESSAI.attributsEssai(remise);
       // Liste 9 « Essai majeures préparées ». Elle déclenche sa propre séquence de
       // bienvenue dans Brevo, sans le premier email générique de la liste 3 (08/11/2026).
-      const inscription = await inscrireContact(email, attributs, apiKey, [ESSAI.LISTE_BREVO]);
+      const profil = await lireProfil(email, apiKey);
+      const inscription = await inscrireContact(email, attributs, apiKey, [ESSAI.LISTE_BREVO], profil);
       if (!inscription.ok) {
         console.error("Brevo error:", inscription.status, inscription.detail);
         return res.status(502).json({ error: "Inscription impossible pour le moment." });
       }
-      const profil = await lireContactBrevo(email, apiKey).catch(() => null);
       await ESSAI.envoyerEssai(email, {
         ...attributs,
         ESSAI_URL_DA,
@@ -585,8 +634,11 @@ async function handler(req, res) {
       if (!attributs) return res.status(400).json({ error: 'Exercice inconnu.' });
       if (typeof body.site === 'string' && body.site.trim()) return res.status(200).json({ ok: true });
       if (limiteAtteinte(ipVisiteur(req)) || limiteAtteinte('email:' + email)) return res.status(429).json({ error: 'Trop de demandes. Réessaie dans quelques minutes.' });
+      const profilExercice = await lireProfil(email, apiKey);
+      const dejaExercice = corrigeDejaRecu(email, attributs, profilExercice);
+      if (dejaExercice) return res.status(403).json({ error: messageCorrigeDejaRecu(dejaExercice), dejaRecu: true });
       const envoye = await livrerPdf(email, attributs, apiKey, a =>
-        envoyerCorrigeOffert(email, a, ["corrige-exercice", String(body.exercice)], apiKey));
+        envoyerCorrigeOffert(email, a, ["corrige-exercice", String(body.exercice)], apiKey), profilExercice);
       if (!envoye) return res.status(502).json({ error: "Inscription impossible pour le moment." });
       return res.status(200).json({ ok: true, envoye: true });
     }
@@ -647,8 +699,11 @@ async function handler(req, res) {
     }
 
     const attributs = attributsCorrige(matiere);
+    const profilMatiere = await lireProfil(email, apiKey);
+    const dejaMatiere = corrigeDejaRecu(email, attributs, profilMatiere);
+    if (dejaMatiere) return res.status(403).json({ error: messageCorrigeDejaRecu(dejaMatiere), dejaRecu: true });
     const envoye = await livrerPdf(email, attributs, apiKey, a =>
-      envoyerCorrigeOffert(email, a, ["corrige-offert", matiere], apiKey));
+      envoyerCorrigeOffert(email, a, ["corrige-offert", matiere], apiKey), profilMatiere);
     if (!envoye) return res.status(502).json({ error: "Inscription impossible pour le moment." });
     res.status(200).json({ ok: true, envoye: true });
   } catch (err) {

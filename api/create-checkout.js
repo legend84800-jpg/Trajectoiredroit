@@ -44,9 +44,12 @@ const donneesProduit = (p, estStage) => (estStage || nombreFichiers(p) === 0
 // message sur l'adresse email. Le stage en est exclu et garde son propre texte.
 // Stripe limite chaque texte personnalisé à 1 200 caractères.
 const URL_GARANTIE = "https://trajectoiredroit.com/garantie-reussite.html";
-const TEXTE_GARANTIE = "Si tu n'as pas la moyenne à l'examen, je te rembourse, à condition "
-  + "d'avoir acheté au moins 14 jours avant l'examen. "
-  + `[Lire les conditions de la garantie](${URL_GARANTIE})`;
+// Depuis le 30/11/2026, le texte rappelle aussi la garantie de 7 jours annoncée sur les
+// pages produit (article 4 des CGU), pour que la page et le paiement disent la même chose.
+const TEXTE_GARANTIE = "Si le contenu ne te convient pas, je te rembourse en entier pendant 7 jours "
+  + "après ton achat, sur simple email. Si tu n'as pas la moyenne à l'examen, je te rembourse aussi, "
+  + "à condition d'avoir acheté au moins 14 jours avant l'examen. "
+  + `[Lire les conditions de la garantie réussite](${URL_GARANTIE})`;
 const avecGarantie = (customText) => ({ ...(customText || {}), after_submit: { message: TEXTE_GARANTIE } });
 
 // Codes promo (chantier conversion du 10/10/2026). Le champ « Ajouter un code

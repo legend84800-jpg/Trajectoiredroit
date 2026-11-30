@@ -28,6 +28,12 @@ const FENETRE_H = [72, 124];
 const LISTE_LEADS = 3;
 const RESERVE_CREDITS = 100;
 const MAX_ENVOIS = 40;
+// Depuis le 30/11/2026, les inscrits du corrigé offert ajoutés à la liste 17 reçoivent dans Brevo
+// la séquence de trois mails sur le recueil de leur matière (automatisation 6, J+2, J+5, J+9).
+// La relance J+3 ne leur est plus envoyée, pour éviter un doublon. Les contacts déjà inscrits à la
+// newsletter avant leur demande n'entrent pas dans la liste 17 et gardent donc cette relance.
+const LISTE_SUIVI_PDF = 17;
+const DEBUT_SEQUENCE_BREVO = Date.parse("2026-11-30T23:00:00Z");
 const SITE = "https://trajectoiredroit.com";
 
 const euros = c => (c / 100).toFixed(2).replace(".", ",") + " €";
@@ -225,6 +231,7 @@ function eligible(contact, maintenant) {
   if (contact.emailBlacklisted) return "desinscrit";
   if (!(contact.listIds || []).includes(LISTE_LEADS) || (contact.listUnsubscribed || []).includes(LISTE_LEADS)) return "hors-liste";
   if (a.RELANCE_RECUEIL) return "deja-relance";
+  if ((contact.listIds || []).includes(LISTE_SUIVI_PDF) && new Date(contact.createdAt).getTime() >= DEBUT_SEQUENCE_BREVO) return "sequence-brevo";
   return "";
 }
 

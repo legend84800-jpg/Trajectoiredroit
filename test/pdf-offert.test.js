@@ -188,8 +188,8 @@ test('les trois plans hors compilation livrent leur PDF avant le suivi, par un e
 
     assert.equal(res.code, 200, slug);
     assert.deepEqual(res.data, { ok: true, envoye: true });
-    assert.deepEqual(appels.map(a => a.route), ['/v3/contacts', '/v3/contacts/' + encodeURIComponent(email), '/v3/smtp/email', '/v3/contacts']);
-    const [contact, , envoi, suivi] = appels.map(a => a.corps);
+    assert.deepEqual(appels.map(a => a.route), ['/v3/contacts/' + encodeURIComponent(email), '/v3/contacts', '/v3/smtp/email', '/v3/contacts']);
+    const [, contact, envoi, suivi] = appels.map(a => a.corps);
     assert.equal(contact.attributes.LIVRAISON_PDF_SITE, true);
     assert.equal(contact.attributes.PLAN_PDF, plans[slug].pdf);
     assert.equal(contact.listIds, undefined);

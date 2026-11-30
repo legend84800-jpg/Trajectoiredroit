@@ -1022,6 +1022,7 @@ test("l'écran Stripe garde le message sur l'email et ajoute la garantie dans le
   }
   assert.match(TEXTE_GARANTIE, /\[[^\]]+\]\(https:\/\/trajectoiredroit\.com\/garantie-reussite\.html\)/);
   assert.match(TEXTE_GARANTIE, /14 jours/);
+  assert.match(TEXTE_GARANTIE, /7 jours/);
   assert.doesNotMatch(TEXTE_GARANTIE, /[–—]/);
   for (const { params } of [unique, pack, panier]) {
     assert.equal(params.custom_fields, undefined);

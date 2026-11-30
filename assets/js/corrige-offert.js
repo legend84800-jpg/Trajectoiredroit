@@ -220,7 +220,7 @@
           if (!reponse.ok) {
             var e = new Error('lead');
             e.suggestion = donnees.suggestion;
-            e.message429 = reponse.status === 429 && donnees && donnees.error;
+            e.message429 = (reponse.status === 429 || reponse.status === 403) && donnees && donnees.error;
             throw e;
           }
           return donnees;
