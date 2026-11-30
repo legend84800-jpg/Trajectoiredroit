@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '../assets/js/catalogue.js'), 'utf8');
 
-function environnement({ url = 'https://trajectoiredroit.com/formations.html', memoire = new Map(), stockageRefuse = false, format = 'fiches', cartesReelles = null } = {}) {
+function environnement({ url = 'https://trajectoiredroit.com/formations.html', memoire = new Map(), stockageRefuse = false, format = 'fiches', cartesReelles = null, etatHistorique = null, typeNavigation = 'navigate' } = {}) {
   let actif = null;
   function element(attributs = {}, texte = '') {
     const classes = new Set();
@@ -68,7 +68,14 @@ function environnement({ url = 'https://trajectoiredroit.com/formations.html', m
   const ecouteurs = {};
   const window = {
     location: new URL(url),
-    history: { state: null, replaceState(_etat, _titre, adresse) { window.location.href = new URL(adresse, window.location.href).href; } },
+    history: {
+      state: etatHistorique,
+      replaceState(etat, _titre, adresse) {
+        this.state = etat;
+        if (adresse !== undefined) window.location.href = new URL(adresse, window.location.href).href;
+      }
+    },
+    performance: { getEntriesByType: () => [{ type: typeNavigation }] },
     addEventListener(nom, fn) { (ecouteurs[nom] ||= []).push(fn); }
   };
   const document = {
@@ -545,6 +552,32 @@ test('une ancre de fiche rend sa carte visible malgré les filtres et place le f
   assert.equal(depuisCatalogue.recherche.value, '');
   assert.equal(depuisCatalogue.actif().id, ancre);
   assert.equal(depuisCatalogue.window.location.searchParams.get('niveau'), 'l2');
+});
+
+test('le retour du pack rétablit la recherche de la fiche et les filtres de son entrée d’historique', () => {
+  const cartesReelles = cartesPage('formations.html');
+  const e = environnement({ cartesReelles, etatHistorique: { autreCle: true } });
+  e.niveau('L2');
+  e.matiere('public');
+  e.chercher('droit administratif S2');
+
+  const lien = { closest: () => null, target: '' };
+  const clic = { target: { closest: () => lien }, button: 0 };
+  const memoriser = e.racine.evenements.click[0];
+  memoriser({ ...clic, ctrlKey: true });
+  assert.equal(e.window.history.state.tjdRetourPackFiches, undefined);
+  memoriser(clic);
+  assert.equal(e.window.history.state.autreCle, true);
+
+  const options = { cartesReelles, etatHistorique: e.window.history.state, url: e.window.location.href };
+  const retour = environnement({ ...options, typeNavigation: 'back_forward' });
+  assert.equal(retour.recherche.value, 'droit administratif S2');
+  assert.equal(retour.selectMatiere.value, 'public');
+  assert.deepEqual(retour.visibles(), ['fiche-da-l2-s2']);
+
+  const ouverture = environnement(options);
+  assert.equal(ouverture.recherche.value, '');
+  assert.equal(ouverture.selectMatiere.value, 'tous');
 });
 
 const cleRetourPaiement = 'tjd_catalogue_retour_paiement';

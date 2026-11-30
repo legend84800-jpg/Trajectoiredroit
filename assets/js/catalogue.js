@@ -321,7 +321,37 @@
       return Array.from(groupes).filter(function (groupe) { return groupe.actif() === groupe.articles[1]; })
         .map(function (groupe) { return groupe.articles[1].id; });
     }
+    function reprendreRetourPack() {
+      if (!catalogueFiches || window.location.hash === ANCRE_RETOUR_PAIEMENT
+          || window.performance?.getEntriesByType('navigation')[0]?.type !== 'back_forward') return false;
+      var reprise = window.history.state?.tjdRetourPackFiches;
+      if (!reprise || reprise.adresse !== window.location.href
+          || typeof reprise.recherche !== 'string' || !NIVEAUX.includes(reprise.niveau)
+          || !valeursMatieres.includes(reprise.matiere) || !Array.isArray(reprise.semestres)) return false;
+
+      recherche.value = reprise.recherche;
+      etat.niveau = reprise.niveau;
+      etat.matiere = reprise.matiere;
+      appliquerFiltres(false, reprise.semestres);
+      var sommaire = cartes.find(function (carte) { return carte.sommaire?.id === reprise.sommaire; })?.sommaire;
+      if (sommaire) sommaire.parentElement.open = true;
+      actualiserAdresse(true);
+      return true;
+    }
     if (catalogueFiches && window.location.pathname === '/formations.html') {
+      racine.addEventListener('click', function (evenement) {
+        var lien = evenement.target.closest('a.product__pack-link');
+        if (!lien || evenement.defaultPrevented || evenement.button !== 0 || evenement.ctrlKey
+            || evenement.metaKey || evenement.shiftKey || evenement.altKey || (lien.target && lien.target !== '_self')) return;
+        var sommaire = lien.closest('article')?.querySelector('.product__sommaire[open] > summary[id]');
+        window.history.replaceState({
+          ...window.history.state,
+          tjdRetourPackFiches: {
+            adresse: window.location.href, recherche: recherche.value, niveau: etat.niveau,
+            matiere: etat.matiere, semestres: secondsSemestresChoisis(), sommaire: sommaire?.id
+          }
+        }, '');
+      });
       var adresseReprise = 'formations.html' + ANCRE_RETOUR_PAIEMENT;
       window.tjdRetourCatalogue = {
         adresse: function () {
@@ -402,7 +432,7 @@
       return true;
     }
     window.addEventListener('hashchange', appliquerHash);
-    if (!appliquerHash()) { appliquerFiltres(); actualiserAdresse(true); }
+    if (!reprendreRetourPack() && !appliquerHash()) { appliquerFiltres(); actualiserAdresse(true); }
     niveaux.concat(matieres, selectMatiere || [], recherche, reset || []).forEach(function (controle) {
       controle.disabled = false;
     });
