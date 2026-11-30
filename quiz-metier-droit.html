@@ -395,7 +395,7 @@
           <div class="quiz-card">
             <div class="quiz-progress"><div class="quiz-progress__bar" id="progressBar"></div></div>
             <div class="quiz-progress__label"><span id="progressText">Question 1 sur 8</span></div>
-            <p class="quiz-q" id="questionText"></p>
+            <h2 class="quiz-q" id="questionText" tabindex="-1"></h2>
             <div class="quiz-opts" id="optionsBox"></div>
             <button class="quiz-back" id="backBtn" hidden>← Revenir à la question précédente</button>
           </div>
@@ -405,7 +405,7 @@
         <div class="quiz-wrap" id="screen-result" hidden>
           <div class="quiz-card">
             <div class="quiz-result__badge" id="resultBadge"></div>
-            <h2 class="quiz-result__title" id="resultTitle"></h2>
+            <h2 class="quiz-result__title" id="resultTitle" tabindex="-1"></h2>
             <p class="quiz-result__lead" id="resultLead"></p>
 
             <div class="quiz-trait">
@@ -637,12 +637,13 @@
     var elIntro = document.getElementById('screen-intro');
     var elQuiz = document.getElementById('screen-quiz');
     var elResult = document.getElementById('screen-result');
+    var question = document.getElementById('questionText');
 
     function show(el){ [elIntro,elQuiz,elResult].forEach(function(s){ s.hidden = (s!==el); }); window.scrollTo({top:0,behavior:'smooth'}); }
 
     function render(){
       var Q = QUESTIONS[idx];
-      document.getElementById('questionText').textContent = Q.q;
+      question.textContent = Q.q;
       document.getElementById('progressText').textContent = 'Question ' + (idx+1) + ' sur ' + QUESTIONS.length;
       document.getElementById('progressBar').style.width = ((idx)/QUESTIONS.length*100) + '%';
       var box = document.getElementById('optionsBox');
@@ -656,6 +657,7 @@
         box.appendChild(b);
       });
       document.getElementById('backBtn').hidden = (idx === 0);
+      question.focus();
     }
 
     function next(){
@@ -721,9 +723,10 @@
       document.getElementById('progressBar').style.width = '100%';
       if (window.gtag) gtag('event', 'quiz_metier_complete', { profil: prof.key });
       show(elResult);
+      document.getElementById('resultTitle').focus();
     }
 
-    document.getElementById('startBtn').addEventListener('click', function(){ idx=0; answers.fill(null); render(); show(elQuiz); });
+    document.getElementById('startBtn').addEventListener('click', function(){ idx=0; answers.fill(null); show(elQuiz); render(); });
     document.getElementById('backBtn').addEventListener('click', function(){ if (idx>0){ idx--; render(); } });
     document.getElementById('restartBtn').addEventListener('click', function(){ idx=0; answers.fill(null); show(elIntro); });
   })();

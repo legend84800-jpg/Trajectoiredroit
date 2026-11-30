@@ -396,7 +396,7 @@
           <div class="quiz-card">
             <div class="quiz-progress"><div class="quiz-progress__bar" id="progressBar"></div></div>
             <div class="quiz-progress__label"><span id="progressText">Question 1 sur 4</span></div>
-            <p class="quiz-q" id="questionText"></p>
+            <h2 class="quiz-q" id="questionText" tabindex="-1"></h2>
             <div class="quiz-opts" id="optionsBox"></div>
             <button class="quiz-back" id="backBtn" hidden>← Revenir à la question précédente</button>
           </div>
@@ -408,7 +408,7 @@
             <div class="text-center" style="margin-bottom:8px">
               <span class="eyebrow" id="resultEyebrow"></span>
             </div>
-            <h2 class="quiz-result__title" id="resultTitle"></h2>
+            <h2 class="quiz-result__title" id="resultTitle" tabindex="-1"></h2>
             <p class="quiz-result__lead" id="resultLead"></p>
 
             <div class="quiz-cta">
@@ -556,6 +556,7 @@
     var elIntro = document.getElementById('screen-intro');
     var elQuiz = document.getElementById('screen-quiz');
     var elResult = document.getElementById('screen-result');
+    var question = document.getElementById('questionText');
 
     function show(el){ [elIntro,elQuiz,elResult].forEach(function(s){ s.hidden = (s!==el); }); window.scrollTo({top:0,behavior:'smooth'}); }
 
@@ -582,7 +583,7 @@
     }
 
     function render(){
-      document.getElementById('questionText').textContent = questionPourEtape(idx);
+      question.textContent = questionPourEtape(idx);
       document.getElementById('progressText').textContent = 'Question ' + (idx+1) + ' sur ' + TOTAL;
       document.getElementById('progressBar').style.width = (idx/TOTAL*100) + '%';
       var box = document.getElementById('optionsBox');
@@ -595,6 +596,7 @@
         box.appendChild(b);
       });
       document.getElementById('backBtn').hidden = (idx === 0);
+      question.focus();
     }
 
     function repondre(v){
@@ -706,9 +708,10 @@
       document.getElementById('hiddenObjectif').value = obj;
 
       show(elResult);
+      document.getElementById('resultTitle').focus();
     }
 
-    document.getElementById('startBtn').addEventListener('click', function(){ idx = 0; render(); show(elQuiz); });
+    document.getElementById('startBtn').addEventListener('click', function(){ idx = 0; show(elQuiz); render(); });
     document.getElementById('restartBtn').addEventListener('click', function(){
       reponses = {niveau:null, matiere:null, echeance:null, objectif:null};
       idx = 0;

@@ -419,7 +419,7 @@
           <div class="quiz-card">
             <div class="quiz-progress"><div class="quiz-progress__bar" id="progressBar"></div></div>
             <div class="quiz-progress__label"><span id="progressText">Question 1 sur 10</span><span id="exoLabel"></span></div>
-            <p class="quiz-q" id="questionText"></p>
+            <h2 class="quiz-q" id="questionText" tabindex="-1"></h2>
             <div class="quiz-opts" id="optionsBox"></div>
             <button class="quiz-back" id="backBtn" hidden>← Revenir à la question précédente</button>
           </div>
@@ -429,10 +429,10 @@
         <div class="quiz-wrap" id="screen-result" hidden>
           <div class="quiz-card">
             <div class="quiz-score">
-              <div class="quiz-score__num"><span id="scoreNum">0</span><small> / 30</small></div>
+              <div class="quiz-score__num" id="resultScore"><span id="scoreNum">0</span><small> / 30</small></div>
               <div class="quiz-score__tag" id="scoreTag"></div>
             </div>
-            <h2 class="quiz-result__title" id="resultTitle"></h2>
+            <h2 class="quiz-result__title" id="resultTitle" tabindex="-1" aria-describedby="resultScore"></h2>
             <p class="quiz-result__lead" id="resultLead"></p>
 
             <div class="quiz-todo" id="todoBox">
@@ -650,13 +650,14 @@
     var elIntro = document.getElementById('screen-intro');
     var elQuiz = document.getElementById('screen-quiz');
     var elResult = document.getElementById('screen-result');
+    var question = document.getElementById('questionText');
 
     function show(el){ [elIntro,elQuiz,elResult].forEach(function(s){ s.hidden = (s!==el); }); window.scrollTo({top:0,behavior:'smooth'}); }
 
     function render(){
       var Q = QUESTIONS[idx];
       document.getElementById('exoLabel').textContent = Q.exo;
-      document.getElementById('questionText').textContent = Q.q;
+      question.textContent = Q.q;
       document.getElementById('progressText').textContent = 'Question ' + (idx+1) + ' sur ' + QUESTIONS.length;
       document.getElementById('progressBar').style.width = ((idx)/QUESTIONS.length*100) + '%';
       var box = document.getElementById('optionsBox');
@@ -670,6 +671,7 @@
         box.appendChild(b);
       });
       document.getElementById('backBtn').hidden = (idx === 0);
+      question.focus();
     }
 
     function next(){
@@ -734,9 +736,10 @@
       document.getElementById('progressBar').style.width = '100%';
       if (window.gtag) gtag('event', 'quiz_complete', { score: score, profil: prof.profil, matiere: matiereKey || 'non_precise' });
       show(elResult);
+      document.getElementById('resultTitle').focus();
     }
 
-    document.getElementById('startBtn').addEventListener('click', function(){ idx=0; answers.fill(null); render(); show(elQuiz); });
+    document.getElementById('startBtn').addEventListener('click', function(){ idx=0; answers.fill(null); show(elQuiz); render(); });
     document.getElementById('backBtn').addEventListener('click', function(){ if (idx>0){ idx--; render(); } });
     document.getElementById('restartBtn').addEventListener('click', function(){ idx=0; answers.fill(null); show(elIntro); });
   })();

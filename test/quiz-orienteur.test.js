@@ -18,6 +18,7 @@ function quiz() {
       enfants: [],
       listeners: {},
       style: {},
+      focus() {},
       addEventListener(nom, callback) { this.listeners[nom] = callback; },
       appendChild(enfant) { this.enfants.push(enfant); },
       set innerHTML(value) { this.html = value; this.enfants = []; },
