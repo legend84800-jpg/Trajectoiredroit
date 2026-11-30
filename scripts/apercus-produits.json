@@ -114,12 +114,12 @@
       }
     },
     "fiche-da-l2-s1": {
-      "sha256": "507acea54720145d65bf99c77b5721635d11c3d3bae4b723283ca20b7d3a8c77",
+      "sha256": "7d87caa1318d57729b574db0b4de12ae0d9c23f678c2368cec230c22ec7015ed",
       "pages_pdf": 122,
       "famille": "fiches",
       "fichier_pdf": "fiche-da-l2-s1.pdf",
       "images": [
-        "assets/apercus/finition-20261114/fiche-da-l2-s1/507acea54720-p089.webp",
+        "assets/apercus/2026-11-30/fiche-da-l2-s1/7d87caa1318d-p089.webp",
         "assets/apercus/finition-20261114/fiche-da-l2-s1/507acea54720-p119.webp",
         "assets/apercus/finition-20261114/fiche-da-l2-s1/507acea54720-p012.webp"
       ],
@@ -140,7 +140,7 @@
             119
           ],
           "images": [
-            "assets/apercus/finition-20261114/fiche-da-l2-s1/507acea54720-p089.webp",
+            "assets/apercus/2026-11-30/fiche-da-l2-s1/7d87caa1318d-p089.webp",
             "assets/apercus/finition-20261114/fiche-da-l2-s1/507acea54720-p119.webp"
           ],
           "versions_precedentes": [
@@ -18267,6 +18267,11 @@
       "produit": "maj-da-l2-s1",
       "page": 66,
       "image": "assets/apercus/2026-11-28/maj-da-l2-s1/5426b80d767e-p066.webp"
+    },
+    "assets/apercus/finition-20261114/fiche-da-l2-s1/507acea54720-p089.webp": {
+      "produit": "fiche-da-l2-s1",
+      "page": 89,
+      "image": "assets/apercus/2026-11-30/fiche-da-l2-s1/7d87caa1318d-p089.webp"
     }
   },
   "decomptes": {
