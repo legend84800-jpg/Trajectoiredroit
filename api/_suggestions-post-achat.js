@@ -12,6 +12,8 @@
 
 const PRODUITS = require("./_produits");
 const { selectionner } = require("./_supabase");
+const { recueils } = require("./_corriges-exercices");
+const { POURCENTAGE_REMISE_POST_ACHAT } = require("./_remise-post-achat");
 const { produits: APERCUS } = require("../scripts/apercus-produits.json");
 
 const FAMILLES = [
@@ -125,6 +127,9 @@ function analyserProduit(id, produit) {
 
 const CATALOGUE_ANALYSE = Object.entries(PRODUITS).map(([id, p]) => analyserProduit(id, p));
 const PAR_ID = new Map(CATALOGUE_ANALYSE.map((p) => [p.id, p]));
+const NOMBRES_DISSERTATIONS = new Map(recueils()
+  .filter((produit) => produit.type === "dissertations")
+  .map((produit) => [produit.id, produit.nombre]));
 
 // Les fiches d'arrêt n'indiquent pas toujours l'année dans leur identifiant : on
 // reprend l'année la plus fréquente des autres produits de la même matière.
@@ -372,4 +377,30 @@ async function attributsRecommandationsPostAchat(email, dernierAchat, lireAchats
   };
 }
 
-module.exports = { suggererComplements, CATALOGUE_ANALYSE, suggererMajeuresPostAchat, attributsRecommandationsPostAchat, detailComplement };
+function attributsObjetPostAchat(complementId, remise, maintenant = Date.now()) {
+  const produit = PAR_ID.get(complementId);
+  const expiration = remise?.expireLe;
+  if (!proposable(produit) || !/^POSTA-[A-F0-9]{8}$/.test(remise?.code || "")
+    || remise.pourcentage !== POURCENTAGE_REMISE_POST_ACHAT
+    || !Number.isSafeInteger(expiration) || expiration * 1000 <= maintenant) {
+    return { OBJET_J8: "", FIN_J8: "" };
+  }
+
+  const nombre = NOMBRES_DISSERTATIONS.get(complementId);
+  const libelle = nombre > 1 ? nombre + " dissertations corrigées" : produit.nom;
+  const montant = Math.round(produit.prix * (100 - remise.pourcentage) / 100);
+  const prix = (montant / 100).toFixed(2).replace(".", ",") + " €";
+  return {
+    OBJET_J8: libelle + " · " + prix,
+    FIN_J8: new Date(expiration * 1000).toISOString(),
+  };
+}
+
+module.exports = {
+  suggererComplements,
+  CATALOGUE_ANALYSE,
+  suggererMajeuresPostAchat,
+  attributsRecommandationsPostAchat,
+  attributsObjetPostAchat,
+  detailComplement,
+};

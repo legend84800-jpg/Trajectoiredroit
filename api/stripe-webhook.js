@@ -14,7 +14,7 @@ const { creerClientStripe } = require("./_stripe");
 const parrainage = require("./_parrainage");
 const { diagnostiquerRelance } = require("./_relance-diagnostic");
 const { bornerAbonnement } = require("./_echeances");
-const { attributsRecommandationsPostAchat } = require("./_suggestions-post-achat");
+const { attributsRecommandationsPostAchat, attributsObjetPostAchat } = require("./_suggestions-post-achat");
 const {
   cadeauDepuisMetadata,
   formaterNomOffrant,
@@ -160,7 +160,8 @@ async function creerContactBrevoAchat(email, produits, montantEuros, brevoKey, a
     && Array.isArray(options.produitIds)
     ? options.produitIds
     : [];
-  Object.assign(payload.attributes, await attributsRecommandationsPostAchat(email, produitsPourRecommandations));
+  const recommandations = await attributsRecommandationsPostAchat(email, produitsPourRecommandations);
+  Object.assign(payload.attributes, recommandations, attributsObjetPostAchat(recommandations.COMPLEMENT_J8_1_ID, remisePostAchat));
 
   const resp = await fetch("https://api.brevo.com/v3/contacts", {
     method: "POST",

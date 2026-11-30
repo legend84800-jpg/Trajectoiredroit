@@ -4,11 +4,28 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { suggererComplements, suggererMajeuresPostAchat, attributsRecommandationsPostAchat } = require("../api/_suggestions-post-achat");
+const { suggererComplements, suggererMajeuresPostAchat, attributsRecommandationsPostAchat, attributsObjetPostAchat } = require("../api/_suggestions-post-achat");
 const remise = require("../api/_remise-post-achat");
 const sessionInfo = require("../api/session-info");
 
 const RACINE = path.join(__dirname, "..");
+
+test("l’objet du J+8 annonce le prix avec la remise seulement pour une recommandation éligible et un code encore valable", () => {
+  const maintenant = Date.UTC(2026, 10, 30, 12);
+  const reduction = { code: "POSTA-ABC01234", expireLe: maintenant / 1000 + 86400, pourcentage: 15 };
+  assert.deepEqual(
+    attributsObjetPostAchat("dissertation-constit-l1-s1", reduction, maintenant),
+    { OBJET_J8: "10 dissertations corrigées · 12,74 €", FIN_J8: "2026-12-01T12:00:00.000Z" }
+  );
+  assert.equal(
+    attributsObjetPostAchat("fiche-constit-l1-s1", reduction, maintenant).OBJET_J8,
+    "Fiche complète Droit constitutionnel L1 S1 · 12,74 €"
+  );
+  const vide = { OBJET_J8: "", FIN_J8: "" };
+  assert.deepEqual(attributsObjetPostAchat("", reduction, maintenant), vide);
+  assert.deepEqual(attributsObjetPostAchat("dissertation-constit-l1-s1", null, maintenant), vide);
+  assert.deepEqual(attributsObjetPostAchat("dissertation-constit-l1-s1", reduction, reduction.expireLe * 1000), vide);
+});
 
 test("la fiche recommandée après la compilation de dissertations montre un extrait public de la bonne référence", () => {
   const suggestions = suggererComplements(["dissertation-constit-l1-s1"]);

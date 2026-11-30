@@ -151,6 +151,19 @@
    sinon il écrase le bouton dans la même rangée (15/11/2026). */
 .conversion-offer__choices .btn { white-space: normal; }
 .conversion-offer__choices .tjd-panier-lien { flex: 0 0 100%; margin: -3px 0 4px; text-align: left; }
+.conversion-offer__option {
+  flex: 1 1 170px;
+  align-self: stretch;
+  min-width: 0;
+}
+.conversion-offer__option .btn { width: 100%; }
+.conversion-offer__objectif {
+  margin: 7px 0 0;
+  color: var(--body);
+  font-size: .875rem;
+  line-height: 1.4;
+}
+.conversion-offer__choices .conversion-offer__option .tjd-panier-lien { margin: 6px 0 0; }
 .conversion-offer__note {
   margin: 12px 0 0;
   color: var(--muted);
