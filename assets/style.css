@@ -6000,3 +6000,18 @@ html[data-theme="dark"] {
     background: var(--slate-100);
   }
 }
+
+/* CLS, 30/11/2026 : place réservée au composant du PDF offert avant que pdf-offert.js le remplisse.
+   Mesures en ligne une fois rempli : 325 à 378 px à 390 px de large, 186 à 208 px sur ordinateur.
+   Les pages d'arrêts (type « fiche ») sont exclues, car le test A/B peut y retirer le bloc. */
+[data-tjd-pdf-offert="exercice"]:not([data-tjd-po-pret]),
+[data-tjd-pdf-offert="matiere"]:not([data-tjd-po-pret]) {
+  display: block;
+  max-width: 680px;
+  min-height: 340px;
+  margin: 18px auto 6px;
+}
+@media (min-width: 720px) {
+  [data-tjd-pdf-offert="exercice"]:not([data-tjd-po-pret]),
+  [data-tjd-pdf-offert="matiere"]:not([data-tjd-po-pret]) { min-height: 168px; }
+}

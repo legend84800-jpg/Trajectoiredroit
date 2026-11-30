@@ -15,7 +15,7 @@
 
 .cookie-banner__actions {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   inline-size: 100%;
   gap: 0;
   border-block-start: 1px solid var(--border);
@@ -41,6 +41,9 @@
 
 .cookie-banner .cookie-choice + .cookie-choice {
   border-inline-start: 1px solid var(--border);
+}
+
+.cookie-banner .cookie-choice:last-child {
   border-end-end-radius: 7px;
 }
 

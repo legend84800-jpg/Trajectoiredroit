@@ -23,7 +23,21 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', { 'analytics_storage': 'denied', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied' });
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
   </script>
 
   <meta charset="utf-8">
@@ -93,7 +107,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
     <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
-  <link rel="stylesheet" href="assets/style.css?v=cbb0ff00">
+  <link rel="stylesheet" href="assets/style.css?v=6c0e8726">
   <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
   <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
   <!-- Google Analytics (GA4) -->
@@ -469,6 +483,14 @@
             <p style="margin-bottom:0; color:var(--body); line-height:1.7">Le dernier thème présente les façons de contester une décision de l'administration devant le juge, avec le <strong>recours pour excès de pouvoir</strong> et le <strong>recours de plein contentieux</strong>. L'arrêt <strong>Dame Lamotte</strong> intervient dans ce thème.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="resume-tableau">
+      <div class="container container--narrow">
+        <h2 class="h2" style="margin-bottom:8px">Résumé du cours de droit administratif L2 et tableau de jurisprudence</h2>
+        <p style="color:var(--body); line-height:1.75">Cette fiche sert de résumé du cours de droit administratif L2. Elle reprend les sept thèmes présentés plus haut, de la naissance du droit administratif jusqu'aux recours devant le juge, et donne pour chacun les règles et les arrêts qui s'y rattachent.</p>
+        <p style="color:var(--body); line-height:1.75; margin-bottom:0">Pour apprendre la jurisprudence, le <a href="tableau-grands-arrets-droit-administratif-l2.html">tableau des grands arrêts du droit administratif L2</a> classe les arrêts par thème. Chaque ligne indique quand et par quelle formation l'arrêt a été rendu, puis ce qu'il faut en retenir. Ainsi, un étudiant qui doit citer l'arrêt Cadot retrouve sur une seule ligne que le Conseil d'État l'a rendu en 1889 et qu'il s'y reconnaît juge de droit commun de l'administration.</p>
       </div>
     </section>
 

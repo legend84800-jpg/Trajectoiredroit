@@ -23,7 +23,21 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', { 'analytics_storage': 'denied', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied' });
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
   </script>
 
   <meta charset="utf-8">
@@ -95,7 +109,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
     <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
-  <link rel="stylesheet" href="assets/style.css?v=cbb0ff00">
+  <link rel="stylesheet" href="assets/style.css?v=6c0e8726">
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
   <script>
@@ -505,6 +519,9 @@
             <p style="margin-bottom:0; color:var(--body); line-height:1.7"><strong>B. Les mesures de police face à une crise sanitaire, deux illustrations récentes.</strong> Les mesures prises pendant la crise sanitaire de 2020 montrent comment ce pouvoir de police s'exerce en pratique, sous le contrôle permanent du juge des référés. Par une ordonnance du 23 octobre 2020, le Conseil d'État rejette la demande de suspension du couvre-feu instauré de 21 heures à 6 heures dans plusieurs départements par un décret du 16 octobre 2020. Il estime que cette mesure, moins restrictive qu'un confinement et assortie de dérogations, ne porte pas une atteinte manifestement illégale aux libertés fondamentales, compte tenu de l'aggravation de l'épidémie à cette période. Par ailleurs, quelques semaines plus tôt, par une ordonnance du 14 septembre 2020, il avait de la même façon validé l'arrêté préfectoral qui imposait le port du masque dans l'espace public à Toulouse. Il avait en effet jugé la mesure proportionnée à la progression du taux d'incidence, à condition que son périmètre reste clair et cohérent. Ces deux décisions montrent que le juge continue d'appliquer, même face à une crise inédite, le triple test posé depuis Benjamin. La mesure doit être nécessaire, adaptée et proportionnée au trouble à éviter. Le juge administratif vérifie ainsi, décision après décision, que ni la liberté ni l'ordre public ne l'emportent sans une raison qui tienne aux faits.</p>
           </div>
 
+          <div data-tjd-pdf-offert="matiere" data-id="cas-pratique-da-l2-s1" data-titre="Un cas pratique corrigé en droit administratif L2 S1, en PDF" data-texte="Je t&#x27;envoie par email l&#x27;énoncé et sa correction complète, rédigée comme une copie de partiel. Tu peux ainsi t&#x27;entraîner sur papier, puis comparer ta réponse avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+          <p>Les deux plans ci-dessus citent les grands arrêts du programme, comme l'arrêt Benjamin pour la police administrative. La <a href="fiche-revision-droit-administratif-l2.html">fiche de révision de droit administratif L2</a> reprend ces arrêts avec les notions du cours, rangés en sept thèmes. Un étudiant qui a compris ces deux plans peut donc réviser dans cette fiche les arrêts qu'il devra citer dans sa propre dissertation.</p>
+
           <h2 id="banque">Banque de sujets classiques, semestre par semestre</h2>
           <p>Les deux sujets corrigés plus haut reviennent souvent, sous une formulation proche, dans les partiels de droit administratif L2. D'autres sujets qui tombent régulièrement suivent ci-dessous, avec la piste de plan à suivre pour chacun.</p>
           <div class="grid-2" style="gap:20px">
@@ -662,5 +679,6 @@
   })();
   </script>
   <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+<script src="/assets/js/pdf-offert.js?v=04fbc7ad" defer></script>
 </body>
 </html>

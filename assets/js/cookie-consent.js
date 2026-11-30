@@ -14,6 +14,10 @@
   var lastFocusedElement = null;
   var behaviorScript = null;
   var dismissOnScroll = null;
+  // Un choix est redemandé après six mois, durée recommandée par la CNIL.
+  var CONSENT_MAX_AGE_MS = 183 * 24 * 60 * 60 * 1000;
+  // Vrai dès que la page courante a été mesurée par GA4 avec cookies.
+  var analyticsPageViewSent = false;
 
   function safeGet(key) {
     try {
@@ -43,6 +47,8 @@
           typeof parsed.analytics === "boolean" &&
           typeof parsed.advertising === "boolean"
         ) {
+          var savedAt = Date.parse(parsed.updatedAt);
+          if (!isNaN(savedAt) && Date.now() - savedAt > CONSENT_MAX_AGE_MS) return null;
           return {
             analytics: parsed.analytics,
             advertising: parsed.advertising,
@@ -153,7 +159,13 @@
         ad_user_data: activePreferences.advertising ? "granted" : "denied",
         ad_personalization: activePreferences.advertising ? "granted" : "denied",
       });
+      // La page vue avant l'accord est partie sans cookie et GA4 ne la compte pas.
+      // On la renvoie une seule fois quand la mesure devient autorisée sur cette page.
+      if (activePreferences.analytics && !analyticsPageViewSent && !window.tjdTestInterne) {
+        window.gtag("event", "page_view");
+      }
     }
+    analyticsPageViewSent = activePreferences.analytics;
 
     if (activePreferences.advertising) {
       loadMetaPixel();
@@ -354,6 +366,7 @@
       '<p class="cookie-banner__text" id="cookieBannerDescription">Ces cookies mesurent les visites et les clics.</p>' +
       '<div class="cookie-banner__actions">' +
         '<button type="button" class="btn cookie-choice" data-cookie-accept>J’accepte</button>' +
+        '<button type="button" class="btn cookie-choice" data-cookie-refuse>Je refuse</button>' +
         '<button type="button" class="btn cookie-choice" data-cookie-preferences>Je choisis</button>' +
       '</div>';
 
@@ -361,6 +374,11 @@
 
     banner.querySelector("[data-cookie-accept]").addEventListener("click", function () {
       savePreferences({ analytics: true, advertising: false, behavior: false });
+      closeBanner();
+    });
+
+    banner.querySelector("[data-cookie-refuse]").addEventListener("click", function () {
+      savePreferences({ analytics: false, advertising: false, behavior: false });
       closeBanner();
     });
 
@@ -407,6 +425,8 @@
   };
 
   var storedPreferences = readPreferences();
+  // Le bloc tjd-consent-default du <head> a déjà appliqué ce choix avant la première page vue.
+  analyticsPageViewSent = Boolean(storedPreferences && storedPreferences.analytics);
   if (storedPreferences) applyPreferences(storedPreferences);
 
   window.addEventListener("storage", function (event) {
@@ -418,7 +438,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     var compactStyles = document.createElement("link");
     compactStyles.rel = "stylesheet";
-    compactStyles.href = "/assets/css/cookie-compact.css?v=9fb8151f";
+    compactStyles.href = "/assets/css/cookie-compact.css?v=601ce3df";
     document.head.appendChild(compactStyles);
     addManageLink();
     if (storedPreferences) return;

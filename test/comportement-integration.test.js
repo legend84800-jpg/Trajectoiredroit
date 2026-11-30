@@ -145,7 +145,7 @@ test('le bandeau présente la mesure d’audience et les réglages décrivent la
   assert.match(b.banner().html, /Ces cookies mesurent les visites et les clics/);
   const boutons = Array.from(b.banner().html.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/g),
     ([, texte]) => texte.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
-  assert.deepEqual(boutons, ['J’accepte', 'Je choisis']);
+  assert.deepEqual(boutons, ['J’accepte', 'Je refuse', 'Je choisis']);
   assert.equal(b.stylesheetLinks.length, 1);
   assert.match(b.stylesheetLinks[0].href, /^\/assets\/css\/cookie-compact\.css\?v=[a-f0-9]{8}$/);
   assert.match(b.banner().html, /href="\/confidentialite\.html#cookies"/);
@@ -205,8 +205,34 @@ test('J’accepte active uniquement la mesure annoncée', () => {
   assert.deepEqual(b.preferences(), { analytics: true, advertising: false, behavior: false });
   assert.equal(b.storage.get('tjd_consent'), 'denied');
   assert.equal(b.scripts.length, 0);
-  assert.equal(b.ga.at(-1)[2].analytics_storage, 'granted');
-  assert.equal(b.ga.at(-1)[2].ad_storage, 'denied');
+  const consentement = b.ga.filter((call) => call[0] === 'consent').at(-1);
+  assert.equal(consentement[2].analytics_storage, 'granted');
+  assert.equal(consentement[2].ad_storage, 'denied');
+  // La page d'arrivée, partie sans cookie, est renvoyée une seule fois après l'accord.
+  assert.deepEqual(b.ga.filter((call) => call[0] === 'event').map((call) => call[1]), ['page_view']);
+});
+
+test('Je refuse enregistre le refus en un clic, sans mesure ni Meta', () => {
+  const b = browser();
+  b.load(); b.choose('refuse');
+  assert.deepEqual(b.preferences(), { analytics: false, advertising: false, behavior: false });
+  assert.equal(b.storage.get('tjd_consent'), 'denied');
+  assert.equal(b.ga.filter((call) => call[0] === 'event').length, 0);
+  assert.ok(!b.meta.some((call) => call[1] === 'grant'));
+});
+
+test('un accord déjà enregistré ne renvoie pas de page vue en double', () => {
+  const b = browser({ stored: { version: 2, analytics: true, advertising: false, behavior: false, updatedAt: new Date().toISOString() } });
+  b.load();
+  assert.equal(b.ga.filter((call) => call[0] === 'event').length, 0);
+});
+
+test('un choix de plus de six mois est redemandé', () => {
+  const ancien = new Date(Date.now() - 200 * 24 * 60 * 60 * 1000).toISOString();
+  const b = browser({ stored: { version: 2, analytics: true, advertising: false, behavior: false, updatedAt: ancien } });
+  b.load();
+  assert.equal(b.preferences(), null);
+  assert.ok(b.banner());
 });
 
 test('une autorisation de relecture charge une seule IIFE', () => {
