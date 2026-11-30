@@ -1491,3 +1491,33 @@ window.tjdDialogues = (function () {
 })();
 
 // Empreinte renouvelée le 23/11/2026.
+
+// Invitation à suivre la chaîne WhatsApp sur les pages d’arrêts.
+(function () {
+  'use strict';
+  var chemin = window.location.pathname.replace(/\/$/, '').replace(/\.html$/, '');
+  var lien = document.querySelector('#canalCard a');
+
+  if (/^\/(?:arret|decision)-[a-z0-9-]+$/.test(chemin)) {
+    var contenu = document.querySelector('main article') || document.querySelector('main');
+    if (!contenu) return;
+
+    var bloc = document.createElement('section');
+    bloc.className = 'card canal-whatsapp';
+    bloc.setAttribute('aria-labelledby', 'canalWhatsappTitre');
+    bloc.style.cssText = 'margin-top:24px;text-align:center';
+    bloc.innerHTML = "<h2 class=\"h4\" id=\"canalWhatsappTitre\" style=\"margin:0 0 8px\">Trajectoire Droit · Actus et astuces</h2>"
+      + "<p class=\"article-pack-ligne__texte\">Chaque semaine, j’explique de manière très claire un arrêt pour t’aider dans ta licence de droit. Je donne aussi plusieurs astuces par semaine qui m’ont aidé à être major de promotion à plus de deux reprises.</p>"
+      + "<p style=\"margin:16px 0 0\"><a class=\"btn btn--outline\" href=\"https://whatsapp.com/channel/0029Vb9a3KIFsn0mFSNjE52b\" target=\"_blank\" rel=\"noopener\">Suivre sur WhatsApp</a></p>";
+    contenu.appendChild(bloc);
+    lien = bloc.querySelector('a');
+  }
+
+  if (!lien) return;
+  var page = chemin.split('/').pop();
+  lien.addEventListener('click', function () {
+    if (window._paq && !window.tjdTestInterne) {
+      window._paq.push(['trackEvent', 'Canal', 'Clic', page]);
+    }
+  });
+})();
