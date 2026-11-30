@@ -428,6 +428,9 @@ window.tjdDialogues = (function () {
       offreGalerie = btn;
       var imgs;
       try { imgs = JSON.parse(btn.getAttribute('data-apercu') || '[]'); } catch (e) { imgs = []; }
+      var legendes;
+      try { legendes = JSON.parse(btn.getAttribute('data-apercu-legendes') || '[]'); } catch (_) { legendes = []; }
+      if (!Array.isArray(legendes)) legendes = [];
       document.getElementById('apercuTitle').textContent = btn.getAttribute('data-apercu-title') || 'Aperçu';
       var sousTitre = document.getElementById('apercuSub');
       sousTitre.textContent = btn.getAttribute('data-apercu-sub')?.trim() || '';
@@ -451,14 +454,16 @@ window.tjdDialogues = (function () {
         var im = document.createElement('img');
         var detail = /-zoom\.(jpg|webp|png)$/.test(src);
         var numero = position + 1;
+        var legende = typeof legendes[position] === 'string' ? legendes[position].trim() : '';
         var texteAction = document.createElement('span');
         texteAction.hidden = true;
         im.loading = position === 0 ? 'eager' : 'lazy';
-        im.alt = detail ? 'Gros plan sur une page' : 'Extrait ' + (position + 1) + ' du document';
+        im.alt = legende || (detail ? 'Gros plan sur une page' : 'Extrait ' + numero + ' du document');
         if (detail) im.setAttribute('data-detail', '1');
         var bouton = document.createElement('button'); bouton.type = 'button'; bouton.className = 'apercu-page';
         bouton.disabled = true;
-        var nomAgrandir = 'Agrandir l’extrait ' + numero;
+        var nomExtrait = 'l’extrait ' + numero + (legende ? ' · ' + legende : '');
+        var nomAgrandir = 'Agrandir ' + nomExtrait;
         bouton.setAttribute('aria-label', nomAgrandir);
 
         im.addEventListener('error', function () {
@@ -468,7 +473,7 @@ window.tjdDialogues = (function () {
           texteAction.textContent = 'Réessayer';
           bouton.classList.add('apercu-page--indisponible');
           bouton.removeAttribute('aria-disabled');
-          bouton.setAttribute('aria-label', 'Réessayer de charger l’extrait ' + numero);
+          bouton.setAttribute('aria-label', 'Réessayer de charger ' + nomExtrait);
           etatApercu.textContent = 'Impossible de charger l’extrait ' + numero + '.';
           terminerAttente(bouton, false);
         });
@@ -507,6 +512,12 @@ window.tjdDialogues = (function () {
         });
         bouton.appendChild(im);
         bouton.appendChild(texteAction);
+        if (legende) {
+          var texteLegende = document.createElement('span');
+          texteLegende.className = 'apercu-page__legende';
+          texteLegende.textContent = legende;
+          bouton.appendChild(texteLegende);
+        }
         imgsBox.appendChild(bouton);
         im.src = src;
       });

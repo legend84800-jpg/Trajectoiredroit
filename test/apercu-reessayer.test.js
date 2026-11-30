@@ -126,6 +126,27 @@ test('la modale masque le sous-titre vide et retrouve le texte informatif à l�
   assert.equal(sousTitre.hidden, true);
 });
 
+test('chaque extrait nommé affiche sa légende et conserve un libellé lisible pendant un réessai', () => {
+  const { declencheur, document, noeuds } = environnement();
+  document.emettre('keydown', { key: 'Escape' });
+  declencheur.setAttribute('data-apercu-legendes', JSON.stringify(['Sommaire']));
+  declencheur.emettre('click');
+
+  const [premier, second] = noeuds.apercuImgs.children;
+  const image = premier.children[0];
+  assert.equal(premier.children[2].className, 'apercu-page__legende');
+  assert.equal(premier.children[2].textContent, 'Sommaire');
+  assert.equal(image.alt, 'Sommaire');
+  assert.equal(premier.getAttribute('aria-label'), 'Agrandir l’extrait 1 · Sommaire');
+  assert.equal(second.children.length, 2);
+  assert.equal(second.getAttribute('aria-label'), 'Agrandir l’extrait 2');
+
+  image.emettre('error');
+  assert.equal(premier.getAttribute('aria-label'), 'Réessayer de charger l’extrait 1 · Sommaire');
+  image.emettre('load');
+  assert.equal(premier.getAttribute('aria-label'), 'Agrandir l’extrait 1 · Sommaire');
+});
+
 test('la galerie annonce le chargement et ouvre seulement les extraits prêts', () => {
   const { noeuds, modal, visionneuse, historique } = environnement();
   const [premier, second] = noeuds.apercuImgs.children;

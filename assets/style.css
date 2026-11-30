@@ -4983,6 +4983,7 @@ html[data-theme="dark"] .tag-mid   { color: #AEC8F5; }
 html[data-theme="dark"] .tag-high  { color: #34D399; }
 
 /* --- Aperçu PDF (modale) : catalogue + pages matière --- */
+.apercu-page__legende { display: block; margin-top: 6px; color: var(--text); font: 600 .875rem/1.4 var(--font-body); text-align: left }
 .apercu-link { display: inline-flex; align-items: center; gap: 6px; background: none; border: none; color: var(--navy); font-family: var(--font-body); font-size: .9rem; font-weight: 600; cursor: pointer; padding: 2px 0; margin: 0 0 6px; text-decoration: underline; text-underline-offset: 3px }
 .apercu-link:hover, .apercu-link:focus-visible { color: var(--accent-soft) }
 .apercu-link svg { flex: none }
