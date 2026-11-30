@@ -404,7 +404,7 @@
       if (pack && ancre !== '#packs-annee') pack.focus({ preventScroll: true });
       (pack || racine).scrollIntoView({ behavior: 'auto', block: 'start' });
     }
-    function appliquerHash() {
+    function appliquerHash(recalerAuChargement) {
       var hash = window.location.hash;
       if (catalogueFiches && hash === ANCRE_RETOUR_PAIEMENT) {
         reprendreRetourPaiement();
@@ -418,7 +418,27 @@
         appliquerFiltres(false, [cible.element.id]); actualiserAdresse(true);
         var sommaire = correspondAncre(cible.sommaire, hash.slice(1)) ? cible.sommaire : null;
         if (sommaire) sommaire.parentElement.open = true;
-        var focus = sommaire || cible.element;
+        var titre = catalogueFiches && sommaire && cible.element.querySelector('.product__title');
+        if (titre) {
+          // L'ancre reste sur le sommaire. Sa marge aligne aussi les recalages natifs et du bandeau sur le titre.
+          function mesurerMarge() {
+            var distanceAuTitre = sommaire.getBoundingClientRect().top - titre.getBoundingClientRect().top;
+            sommaire.style.scrollMarginTop = 'calc(var(--header-h) + 16px + ' + Math.max(0, distanceAuTitre) + 'px)';
+          }
+          mesurerMarge();
+          titre.setAttribute('tabindex', '-1');
+          if (recalerAuChargement === true && document.readyState !== 'complete') {
+            window.addEventListener('pageshow', function () {
+              window.requestAnimationFrame(function () {
+                if (window.location.hash !== hash || ![titre, sommaire, document.body].includes(document.activeElement)) return;
+                mesurerMarge();
+                titre.focus({ preventScroll: true });
+                sommaire.scrollIntoView({ behavior: 'instant', block: 'start' });
+              });
+            }, { once: true });
+          }
+        }
+        var focus = titre || sommaire || cible.element;
         focus.focus({ preventScroll: true });
         var groupe = groupeParArticle.get(cible.element);
         (sommaire || groupe?.element || focus).scrollIntoView({ behavior: 'auto', block: 'start' });
@@ -432,7 +452,7 @@
       return true;
     }
     window.addEventListener('hashchange', appliquerHash);
-    if (!reprendreRetourPack() && !appliquerHash()) { appliquerFiltres(); actualiserAdresse(true); }
+    if (!reprendreRetourPack() && !appliquerHash(true)) { appliquerFiltres(); actualiserAdresse(true); }
     niveaux.concat(matieres, selectMatiere || [], recherche, reset || []).forEach(function (controle) {
       controle.disabled = false;
     });

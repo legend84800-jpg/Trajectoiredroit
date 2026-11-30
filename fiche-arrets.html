@@ -171,6 +171,12 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
     <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
   <link rel="stylesheet" href="assets/style.css?v=6c0e8726">
+  <style>
+    @media (max-width: 480px) {
+      #stickyCta .sticky-cta-bar__choices { flex-wrap: nowrap; }
+      #stickyCta .sticky-cta-bar__choices .btn { min-width: 0; padding-inline: 4px; white-space: nowrap; }
+    }
+  </style>
   <link rel="stylesheet" href="assets/css/acces-catalogue.css?v=4530186e">
   <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
   <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
@@ -851,6 +857,17 @@
     </section>
 
   </main>
+
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Packs de fiches d’arrêt</strong>
+    </div>
+    <div class="sticky-cta-bar__choices" role="group" aria-label="Packs de fiches d’arrêt par année">
+      <button type="button" class="btn btn--primary" data-tjd-produit="pack-fiches-arret-l1">Pack L1 · 45 €</button>
+      <button type="button" class="btn btn--primary" data-tjd-produit="pack-fiches-arret-l2">Pack L2 · 38 €</button>
+      <button type="button" class="btn btn--primary" data-tjd-produit="pack-fiches-arret-l3">Pack L3 · 38 €</button>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container">
