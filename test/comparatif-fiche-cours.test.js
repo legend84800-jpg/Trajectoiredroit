@@ -61,9 +61,14 @@ test('les métadonnées reprennent la fiche livrée et republiée en novembre', 
   assert.equal(COMPARAISON_DOL[0].sha256PDF, '9ead53d18be7d4cb7757d1a3c3696fc471c0e4202336d79e9528e84df2bbf538');
 });
 
-test('le lien catalogue ouvre les fiches vendues', () => {
+test('le lien sous l’extrait ouvre la carte de la fiche présentée', () => {
+  const produit = COMPARAISON_DOL[0].produit;
   const catalogue = fs.readFileSync(path.join(root, pages[0]), 'utf8');
-  assert.match(catalogue, /class="format-comparison__catalogue" href="#a-l-unite"/);
+  const lien = catalogue.match(/class="format-comparison__catalogue" href="#([^"]+)"/);
+  assert.equal(lien?.[1], produit);
+  const carte = catalogue.match(new RegExp('<article id="' + produit + '"[^>]*>([\\s\\S]*?)</article>'));
+  assert.ok(carte, produit);
+  assert.ok(carte[1].includes('data-tjd-produit="' + produit + '"'));
   const matiere = fs.readFileSync(path.join(root, pages[1]), 'utf8');
-  assert.match(matiere, /data-tjd-produit="fiche-contrats-l2-s1"/);
+  assert.ok(matiere.includes('data-tjd-produit="' + produit + '"'));
 });
