@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { 'analytics_storage': 'denied', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied' });
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>Cas pratique corrigé : retrait et abrogation d’un acte (L2)</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="Cas pratique corrigé de droit administratif L2 sur le retrait et l’abrogation d’un acte. Trois situations, avec les articles du CRPA et le délai de quatre mois.">
+  <link rel="canonical" href="https://trajectoiredroit.com/cas-pratique-retrait-acte-administratif-corrige.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cas pratique corrigé : retrait et abrogation d’un acte (L2)">
+  <meta property="og:description" content="Cas pratique corrigé de droit administratif L2 sur le retrait et l’abrogation d’un acte. Trois situations, avec les articles du CRPA et le délai de quatre mois.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/cas-pratique-retrait-acte-administratif-corrige.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/cas-pratique-retrait-acte-administratif-corrige.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cas pratique corrigé : retrait et abrogation d’un acte (L2)">
+  <meta name="twitter:description" content="Cas pratique corrigé de droit administratif L2 sur le retrait et l’abrogation d’un acte. Trois situations, avec les articles du CRPA et le délai de quatre mois.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/cas-pratique-retrait-acte-administratif-corrige.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Cas pratique corrigé : retrait et abrogation d’un acte administratif (L2)",
+   "description": "Cas pratique corrigé de droit administratif L2 sur le retrait et l’abrogation d’un acte. Trois situations, avec les articles du CRPA et le délai de quatre mois.",
+   "inLanguage": "fr-FR",
+   "datePublished": "2026-11-29",
+   "dateModified": "2026-11-29",
+   "author": {
+    "@type": "Person",
+    "name": "Julien",
+    "jobTitle": "Professeur de droit",
+    "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+    "url": "https://trajectoiredroit.com/a-propos.html",
+    "worksFor": {
+     "@type": "EducationalOrganization",
+     "name": "TrajectoireDroit"
+    }
+   },
+   "publisher": {
+    "@type": "EducationalOrganization",
+    "name": "TrajectoireDroit",
+    "url": "https://trajectoiredroit.com",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+    }
+   },
+   "about": {
+    "@type": "Thing",
+    "name": "Cas pratique corrigé de droit administratif L2 sur le retrait et l’abrogation des actes administratifs, avec la méthode en trois questions, le délai de quatre mois du CRPA compté depuis la signature, l’obligation d’abroger un règlement dépourvu d’objet, le retrait d’une subvention dont les conditions ne sont pas respectées et un tableau des régimes selon la situation."
+   },
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://trajectoiredroit.com/cas-pratique-retrait-acte-administratif-corrige.html"
+   },
+   "image": "https://trajectoiredroit.com/assets/blog/cas-pratique-retrait-acte-administratif-corrige.webp"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://trajectoiredroit.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Cas pratique de retrait et d’abrogation d’un acte, exemple corrigé",
+     "item": "https://trajectoiredroit.com/cas-pratique-retrait-acte-administratif-corrige.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Quelle différence y a-t-il entre le retrait et l’abrogation d’un acte administratif ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "L’abrogation fait disparaître l’acte pour l’avenir seulement, alors que le retrait le fait disparaître pour l’avenir comme pour le passé (article L. 240-1 du CRPA). Après une abrogation, l’acte a produit ses effets jusqu’à cette date. Après un retrait, l’acte est réputé n’avoir jamais existé, si bien que ses effets passés disparaissent aussi."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Dans quel délai l’administration peut-elle retirer une décision illégale qui crée des droits ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "L’administration dispose de quatre mois à partir de la prise de la décision, soit de sa signature (article L. 242-1). La même règle s’applique à l’abrogation d’une telle décision. Passé ce délai, la décision illégale reste en vigueur, car l’administration ne peut plus la retirer. Des exceptions existent toutefois, comme la fraude (article L. 241-2) ou la subvention dont les conditions ne sont pas respectées (article L. 242-2, 2°). Le permis de construire suit un texte spécial, qui fixe un délai de trois mois (article L. 424-5 du Code de l’urbanisme)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Un règlement illégal doit-il toujours être abrogé ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Oui, tant que l’illégalité dure. En effet, l’article L. 243-2 oblige l’administration à abroger un règlement illégal ou dépourvu d’objet, même sans demande. Quand une personne le lui demande, elle doit en outre accepter cette demande, comme le Conseil d’État l’a jugé le 3 février 1989 dans l’arrêt Compagnie Alitalia. L’obligation disparaît en revanche si l’illégalité a cessé, et le juge qui examine le refus d’abroger se place à la date où il statue. Le refus d’abroger se conteste ensuite par un recours pour excès de pouvoir."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=cbb0ff00">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="portalis.html" role="menuitem">🤖 Portalis IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 199 € au lieu de 209,83 €, 5 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-5 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 31 ressources, 199 € au lieu de 384,69 €, 48 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-48 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">384,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 38 ressources, 229 € au lieu de 479,62 €, 52 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-52 %</span></span>
+                    <span class="megamenu__pack-tile-meta">38 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">479,62 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="portalis.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>Portalis IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">Cas pratique corrigé : retrait et abrogation d’un acte administratif (L2)</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">Un acte administratif retiré est effacé comme s’il n’avait jamais existé, alors qu’un acte abrogé disparaît seulement pour l’avenir. Une décision favorable à quelqu’un ne se retire en principe que si elle est illégale et dans les quatre mois suivant sa signature (article L. 242-1 du Code des relations entre le public et l’administration). Un règlement (une règle générale) s’abroge en revanche à tout moment. Ce cas pratique corrigé applique ainsi ces règles à trois situations.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--primary btn--lg" href="#enonce">Lire l’énoncé →</a>
+<a class="btn btn--outline btn--lg" href="#corrige">Le corrigé</a>
+</div>
+<div data-tjd-pdf-offert="matiere" data-id="cas-pratique-da-l2-s1" data-titre="Un autre cas pratique corrigé de droit administratif, offert en PDF" data-texte="Je t’envoie par email un autre cas que celui de cette page. Il porte sur la compétence de la juridiction administrative, avec un énoncé de L2 et sa correction complète rédigée comme une copie de partiel." data-bouton="Recevoir le cas pratique"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-cas-retrait-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/exercices-20260923/cas-pratique-da-l2-s1.webp?v=c40b3e6a" alt="Couverture de la compilation de cas pratiques corrigés de droit administratif L2 S1, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async">
+</div>
+<div>
+<p class="conversion-offer__eyebrow">Cas pratiques corrigés de droit administratif L2 S1</p>
+<h2 class="conversion-offer__title" id="offre-cas-retrait-titre">Droit administratif L2 S1, neuf cas pratiques corrigés et trois sujets de partiel en 158 pages</h2>
+<p class="conversion-offer__summary">Le PDF corrige en entier neuf cas pratiques, un pour chaque grand thème du semestre, puis trois sujets de partiel qui mélangent plusieurs thèmes. Le sixième cas porte sur le retrait et l’abrogation des actes administratifs, avec d’autres faits que ceux de cette page.</p>
+<ul class="conversion-offer__benefits">
+<li>Accès à vie au PDF</li>
+<li>Les cas pratiques servent à s’entraîner à rédiger sur un énoncé, alors que les majeures préparées, vendues à part, donnent la règle de droit déjà rédigée</li>
+<li>Le pack à 29,98 € couvre les deux semestres. Il réunit les fiches complètes et les cas pratiques corrigés, avec les flashcards et les fiches d’arrêt de la matière</li>
+</ul>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/cas-pratique-da-l2-s1/6fddaf8442c3-p001.webp","assets/apercus/recueils-20261115/cas-pratique-da-l2-s1/6fddaf8442c3-p002.webp","assets/apercus/recueils-20261115/cas-pratique-da-l2-s1/6fddaf8442c3-p003.webp","assets/apercus/recueils-20261115/cas-pratique-da-l2-s1/6fddaf8442c3-p008.webp"]' data-apercu-title="Cas pratiques corrigés Droit administratif L2 S1" data-apercu-price="14,99 €" data-apercu-cta="cas-pratique-da-l2-s1" data-apercu-sub="Le sommaire, puis le début du premier cas pratique corrigé, avec son énoncé."><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des cas pratiques corrigés</button>
+<div class="conversion-offer__choices">
+<button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="cas-pratique-da-l2-s1">Cas pratiques corrigés · 14,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="maj-da-l2-s1">Majeures préparées · 14,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="pack-matiere-da-l2">Pack Droit administratif L2 · 29,98 €</button>
+</div>
+<p class="conversion-offer__note">Paiement sécurisé. Pour revoir le cours avant de t’entraîner, la page de <a href="droit-administratif-l2.html">droit administratif L2</a> présente le programme et les notions à connaître.</p>
+<div data-tjd-avis data-matiere="da-l2"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="methode">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#methode-titre">Comment raisonner sur le retrait ou l’abrogation</a></li>
+<li><a href="#enonce">L’énoncé du cas pratique</a></li>
+<li><a href="#corrige">Le corrigé en trois questions</a></li>
+<li><a href="#erreurs">Les erreurs qui font perdre des points</a></li>
+<li><a href="#adapter">Adapter la méthode à un autre énoncé</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/cas-pratique-retrait-acte-administratif-corrige.webp" srcset="assets/blog/cas-pratique-retrait-acte-administratif-corrige-640.webp 640w, assets/blog/cas-pratique-retrait-acte-administratif-corrige.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Un tampon sur son encreur ouvert, à côté d’une écharpe tricolore pliée sur un bureau en bois." width="1200" height="675" decoding="async"></figure>
+<h2 id="methode-titre">Comment raisonner sur le retrait ou l’abrogation d’un acte administratif ?</h2>
+<p>Un acte administratif unilatéral est une décision que l’administration prend seule, sans l’accord de la personne concernée. Pour le faire disparaître, elle dispose de deux outils que définit l’article L. 240-1 du Code des relations entre le public et l’administration, le CRPA. L’abrogation le fait disparaître pour l’avenir seulement, et le retrait le fait disparaître pour l’avenir comme pour le passé.</p>
+<p>Prenons une commune qui abroge au 1er juin un arrêté interdisant de stationner devant l’école. Une amende dressée en mai reste valable, car l’arrêté s’appliquait encore à cette date. Si la commune retire l’arrêté, il est au contraire réputé n’avoir jamais existé, et l’amende de mai n’a plus de justification.</p>
+<p>Un règlement, aussi appelé acte réglementaire, pose une règle générale pour toutes les personnes placées dans la même situation. Une décision individuelle vise au contraire une ou plusieurs personnes désignées. Cette distinction change les règles de retrait et d’abrogation. Dans un cas pratique, tu te poses donc trois questions dans cet ordre.</p>
+<ol>
+<li><strong>L’acte crée-t-il des droits ?</strong> Un acte crée des droits quand il donne à une personne un avantage sur lequel elle peut compter, par exemple une titularisation (l’acte qui fait d’un agent un fonctionnaire titulaire) ou une subvention. Un règlement ne donne de droit à personne, puisque personne ne peut exiger qu’une règle générale reste en vigueur.</li>
+<li><strong>L’administration agit-elle dans les conditions et dans le délai que la loi impose ?</strong> Elle ne peut retirer ou abroger une décision qui crée des droits que si cette décision est illégale. Elle doit en outre agir dans les quatre mois suivant la signature de la décision (article L. 242-1), car le bénéficiaire doit pouvoir compter sur son avantage au bout d’un délai court. Cette règle s’applique dans les deux cas, que l’administration agisse de sa propre initiative ou à la demande d’une personne autre que le bénéficiaire (un tiers).</li>
+<li><strong>Une exception s’applique-t-elle ?</strong> La loi écarte la règle des quatre mois dans plusieurs situations. Elle le fait par exemple pour une décision obtenue par fraude (article L. 241-2) ou pour une subvention dont les conditions n’ont pas été respectées (article L. 242-2, 2°).</li>
+</ol>
+<p>Un règlement est beaucoup moins protégé qu’une décision qui crée des droits. L’administration peut l’abroger à tout moment et pour tout motif (article L. 243-1), et elle doit même l’abroger quand il est illégal ou dépourvu d’objet (article L. 243-2). Un règlement est dépourvu d’objet quand la situation qui justifiait la règle a disparu, par exemple quand les travaux qui motivaient une interdiction de circuler sont terminés. L’administration ne peut en revanche retirer un règlement que s’il est illégal et dans les quatre mois suivant sa signature (article L. 243-3). Une décision légale qui crée des droits est en revanche protégée, car, en principe, l’administration ne peut pas la retirer de sa propre initiative, même le lendemain de sa signature.</p>
+<p>La règle des quatre mois vient de la jurisprudence. Le Conseil d’État est la plus haute juridiction administrative. L’Assemblée du contentieux et la section du contentieux sont ses formations de jugement les plus solennelles, réservées aux affaires importantes. Pendant longtemps, le Conseil d’État a lié le retrait au délai du recours contentieux, soit au délai pendant lequel la décision peut être attaquée devant le juge. Dans l’arrêt Dame Cachet du 3 novembre 1922, il a ainsi jugé qu’un ministre peut annuler lui-même une décision illégale qui crée des droits tant que ce délai n’est pas expiré. L’arrêt Ternon du 26 octobre 2001 a ensuite fixé un délai de quatre mois, et l’article L. 242-1 du CRPA, en vigueur depuis le 1er juin 2016, reprend cette règle.</p>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="enonce">
+<div class="container container--narrow">
+<div class="prose">
+<h2>L’énoncé du cas pratique</h2>
+<p>Valmerie est une commune de 6 000 habitants. En novembre 2026, trois situations lui posent des questions.</p>
+<p>Le 12 février 2026, le premier adjoint au maire signe l’arrêté qui titularise Léa Maillard comme adjointe administrative. Le maire, M. Lefèvre, ne lui avait donné aucune délégation de signature pour cet acte. Léa reçoit l’arrêté le 2 mars et exerce ensuite ses fonctions de titulaire. Le 8 juin 2026, la préfecture signale l’irrégularité à la commune. Le 11 juin, le maire signe un arrêté qui retire la titularisation. Léa reçoit cet arrêté le 17 juin et soutient qu’il est trop tard, puisqu’elle l’a reçu plus de quatre mois après le 12 février.</p>
+<p>Le 3 mai 2024, le maire interdit par arrêté le passage des véhicules de plus de 7,5 tonnes sur le pont de la rue du Pont-Vieux, pendant les travaux de consolidation de l’ouvrage. Cet arrêté est publié le jour même. Il s’applique « jusqu’à nouvel ordre ». Les travaux se terminent le 30 mars 2026, si bien que le pont supporte de nouveau tous les véhicules. Antoine Vidal dirige une scierie de la commune voisine, dont les camions font depuis deux ans un détour de douze kilomètres. Le maire reçoit le 5 septembre 2026 le courrier par lequel Antoine lui demande d’abroger l’arrêté, mais il ne lui répond pas et n’envoie pas non plus d’accusé de réception. Antoine soutient d’abord que l’arrêté n’a plus de raison d’être. Il ajoute ensuite que le maire aurait dû consulter le conseil départemental avant de le prendre, ce qu’un décret imposerait selon lui.</p>
+<p>Le 20 janvier 2026, le conseil municipal vote une subvention de 2 400 € au club de boules de Valmerie. La délibération réserve cette somme au financement du tournoi que le club organise le 4 juillet 2026. Le club encaisse la somme en février. En revanche, le tournoi n’a finalement pas lieu, faute de bénévoles, et le club utilise alors cet argent pour acheter de nouvelles boules et une tente. Le 9 novembre 2026, la commune veut retirer la subvention et récupérer les 2 400 €.</p>
+<ol>
+<li>Le retrait de la titularisation de Léa est-il légal ?</li>
+<li>Le maire doit-il abroger l’arrêté du 3 mai 2024 ?</li>
+<li>La commune peut-elle retirer la subvention plus de neuf mois après son vote ?</li>
+</ol>
+</div>
+</div>
+</section>
+<section class="section" id="corrige">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Le corrigé du cas pratique en trois questions</h2>
+<p>Pour chaque situation, ta copie suit les cinq temps de la <a href="methode-cas-pratique.html">méthode du cas pratique</a>, comme dans un partiel.</p>
+<ol>
+<li>Les faits qualifiés disent à quelle notion du droit correspond chaque fait.</li>
+<li>Le problème de droit pose la question à trancher.</li>
+<li>La majeure donne la règle.</li>
+<li>La mineure applique la règle aux faits de l’énoncé.</li>
+<li>La conclusion répond à la question.</li>
+</ol>
+<h3>I. Le retrait de la titularisation de Léa est-il légal ?</h3>
+<p><strong>Les faits qualifiés.</strong> L’arrêté du 12 février 2026 titularise Léa. Il vise une personne désignée et lui donne la qualité de fonctionnaire. Léa peut compter sur cet avantage. C’est donc une décision individuelle qui crée des droits. L’arrêté est pourtant illégal pour incompétence, car le premier adjoint l’a signé sans délégation du maire et n’avait pas le pouvoir de le prendre.</p>
+<p><strong>Le problème de droit.</strong> Le retrait signé par le maire le 11 juin 2026 est-il légal ? Léa avait été titularisée le 12 février par une autorité incompétente et elle reçoit l’arrêté de retrait après la fin des quatre mois.</p>
+<p><strong>La majeure.</strong> Selon l’article L. 242-1 du CRPA, l’administration ne peut retirer une décision créatrice de droits que si cette décision est illégale et si le retrait intervient dans les quatre mois suivant sa signature. Le retrait suppose donc trois conditions, qui doivent toutes être réunies.</p>
+<ol>
+<li><strong>Une décision créatrice de droits.</strong> La décision donne à une personne un avantage sur lequel elle peut compter, comme une titularisation. En effet, le 26 octobre 2001, l’Assemblée du contentieux du Conseil d’État a jugé dans l’arrêt Ternon que l’arrêté de titularisation confère à l’agent la qualité de fonctionnaire territorial. Son retrait obéit donc à la règle des quatre mois.</li>
+<li><strong>Une décision illégale.</strong> L’illégalité s’apprécie à la date où la décision a été prise. Elle peut tenir par exemple à une incompétence ou à une erreur de droit.</li>
+<li><strong>Un retrait dans les quatre mois.</strong> Le délai court à partir de la prise de la décision, soit de sa signature, sans attendre le moment où le bénéficiaire la reçoit (sa notification). Le 21 décembre 2007, la section du contentieux du Conseil d’État a jugé dans l’arrêt Société Bretim qu’un retrait signé avant la fin des quatre mois reste légal, car la date de signature suffit.</li>
+</ol>
+<p><strong>La mineure.</strong> D’abord, l’arrêté du 12 février 2026 crée des droits, puisqu’il confère à Léa la qualité de fonctionnaire, comme l’arrêté de titularisation de l’arrêt Ternon. Le maire ne peut donc le retirer que dans le cadre de l’article L. 242-1. Ensuite, l’arrêté est illégal, car le premier adjoint l’a signé sans délégation et n’avait pas compétence pour le prendre.</p>
+<p>Enfin, le retrait respecte le délai. Les quatre mois commencent le 12 février, jour de la signature, et prennent fin le 12 juin. Le maire signe le retrait le 11 juin, donc un jour avant la fin du délai. La réception de l’arrêté de retrait par Léa le 17 juin ne change rien au respect du délai, puisque seule la date de signature compte (arrêt Société Bretim). Le signalement de la préfecture le 8 juin ne fait pas repartir le délai, car le délai court depuis la signature de la décision, quelle que soit la date où l’illégalité est découverte.</p>
+<p><strong>La conclusion.</strong> Le retrait de la titularisation de Léa est légal. L’arrêté du 12 février est une décision illégale qui crée des droits, et le retrait est signé dans les quatre mois. L’argument de Léa est écarté, puisque la date de notification n’influe pas sur la légalité du retrait. Comme le retrait efface la décision pour le passé, Léa est réputée n’avoir jamais été titularisée. Un retrait signé le 13 juin serait arrivé trop tard, et Léa aurait alors gardé son poste malgré l’illégalité de sa titularisation.</p>
+<p>Si le juge annulait ce retrait pour une irrégularité de forme ou de procédure, par exemple une formalité oubliée, la titularisation de Léa serait rétablie à la date du jugement. Le maire ne pourrait alors plus la retirer, car les quatre mois suivant le 12 février sont écoulés et l’annulation ne fait pas repartir un délai de quatre mois. Le Conseil d’État l’a précisé le 26 juillet 2018 dans un avis, la réponse qu’il a donnée à un tribunal qui l’interrogeait sur cette question.</p>
+<h3>II. Le maire doit-il abroger l’arrêté du 3 mai 2024 ?</h3>
+<p><strong>Les faits qualifiés.</strong> L’arrêté du 3 mai 2024 interdit le pont à tous les véhicules de plus de 7,5 tonnes, sans désigner personne. Il pose donc une règle générale et impersonnelle, ce qui en fait un règlement. Les travaux de consolidation qui justifiaient l’interdiction se sont terminés le 30 mars 2026. Antoine demande l’abrogation le 5 septembre 2026 et le maire garde le silence.</p>
+<p><strong>Le problème de droit.</strong> Le maire doit-il abroger un règlement quand une personne le lui demande, alors que les travaux qui le justifiaient sont terminés ? Antoine peut-il aussi invoquer l’absence de consultation du conseil départemental ?</p>
+<p><strong>La majeure.</strong> Selon l’article L. 243-1 du CRPA, l’administration peut abroger un règlement à tout moment et pour tout motif, puisque personne ne peut exiger qu’une règle générale reste en vigueur. L’article L. 243-2 l’oblige pourtant à abroger expressément un règlement illégal ou dépourvu d’objet, soit par un acte qui dit clairement qu’il l’abroge. Peu importe que cette situation existe dès la signature du règlement ou qu’elle apparaisse après cette signature, par exemple après un changement de loi ou la fin de travaux. Cette obligation suppose trois conditions.</p>
+<ol>
+<li><strong>Un règlement.</strong> L’acte pose une règle générale et impersonnelle, comme un arrêté municipal de stationnement.</li>
+<li><strong>Un acte illégal ou dépourvu d’objet.</strong> Cette situation peut exister dès l’origine ou apparaître après. Le 3 février 1989, l’Assemblée du contentieux du Conseil d’État a ainsi jugé dans l’arrêt Compagnie Alitalia que l’administration doit accepter la demande d’abroger un règlement illégal. Cette règle s’applique en effet aussi bien à un règlement illégal dès sa signature qu’à un règlement devenu illégal après.</li>
+<li><strong>Une situation qui dure encore.</strong> L’obligation disparaît si l’illégalité a cessé. Le juge qui examine le refus d’abroger apprécie donc la situation à la date où il statue. Si le règlement est redevenu légal entre-temps, annuler le refus ne servirait plus à rien, puisque l’administration n’aurait plus à l’abroger. L’Assemblée du contentieux du Conseil d’État l’a jugé le 19 juillet 2019 dans l’arrêt Association des Américains accidentels.</li>
+</ol>
+<p>Cette obligation s’explique par la permanence du règlement, qui continue de s’appliquer tant qu’il n’est pas abrogé. Un recours contre un refus d’abroger permet donc de critiquer les règles fixées par l’acte, ainsi que la compétence de son auteur. Un vice de forme ou de procédure est une irrégularité dans la manière de préparer ou de prendre l’acte, par exemple une consultation obligatoire oubliée. Il ne peut en revanche être invoqué que dans un recours dirigé contre le règlement lui-même, formé avant la fin du délai de recours. L’Assemblée du contentieux du Conseil d’État l’a jugé le 18 mai 2018 dans l’arrêt Fédération des finances et affaires économiques de la CFDT.</p>
+<p><strong>La mineure.</strong> D’abord, l’arrêté du 3 mai 2024 est un règlement, puisqu’il interdit le pont à tous les véhicules de plus de 7,5 tonnes sans viser personne. Ensuite, il est dépourvu d’objet depuis le 30 mars 2026. Il interdisait le passage pendant les travaux de consolidation, et ces travaux sont terminés. Cette situation vient de la fin des travaux, qui est postérieure à l’arrêté. Elle suffit pour appliquer l’article L. 243-2, y compris si l’arrêté était légal à l’origine. Enfin, rien n’a fait renaître un besoin d’interdiction depuis la fin des travaux, donc la situation dure encore.</p>
+<p>Antoine avance deux arguments. La fin des travaux enlève sa raison d’être à l’arrêté, et elle suffit pour obtenir l’abrogation. L’absence de consultation du conseil départemental est en revanche un vice de procédure. Elle ne peut pas servir ici, car l’arrêté date de 2024 et le délai pour l’attaquer directement est expiré (arrêt CFDT de 2018).</p>
+<p><strong>La conclusion.</strong> Le maire doit abroger l’arrêté, parce qu’il est dépourvu d’objet depuis la fin des travaux (article L. 243-2). Le silence que le maire a gardé pendant deux mois est devenu un refus le 5 novembre 2026. En général, le silence de l’administration pendant deux mois est une acceptation (article L. 231-1). Il est au contraire un refus lorsque la demande ne vise pas une décision individuelle, comme ici (article L. 231-4, 1°). Antoine peut donc attaquer ce refus devant le tribunal administratif.</p>
+<p>L’accusé de réception est le document par lequel l’administration confirme qu’elle a reçu la demande. Elle doit en principe l’envoyer pour toute demande (article L. 112-3). Quand son silence est un refus, il indique aussi les délais et les voies de recours (article R. 112-5). Le maire n’en a envoyé aucun à Antoine, si bien que le délai de recours de deux mois ne peut pas lui être reproché (articles L. 112-6 et R. 421-2 du Code de justice administrative). Un délai raisonnable d’un an peut toutefois lui être reproché, mais seulement s’il est établi qu’Antoine a connu le refus, car le seul passage du temps ne le prouve pas (Conseil d’État, 18 mars 2019).</p>
+<p>Le juge apprécie la situation à la date où il statue. Si le maire doit encore abroger l’arrêté à cette date, le juge annule le refus. L’abrogation produit ensuite ses effets pour l’avenir seulement, donc les infractions constatées avant elle restent punissables.</p>
+<h3>III. La commune peut-elle retirer la subvention plus de neuf mois après son vote ?</h3>
+<p><strong>Les faits qualifiés.</strong> La délibération du 20 janvier 2026 attribue une subvention de 2 400 € au club de boules. Cette décision donne un avantage financier au club et crée donc des droits. Elle réserve en outre la somme au financement du tournoi du 4 juillet 2026. Or le club n’a pas organisé ce tournoi et il a dépensé la somme pour autre chose.</p>
+<p><strong>Le problème de droit.</strong> La commune peut-elle retirer une subvention plus de quatre mois après son vote, alors que l’énoncé ne signale aucune irrégularité de la délibération ?</p>
+<p><strong>La majeure.</strong> La règle normale reste celle de l’article L. 242-1 du CRPA, qui limite le retrait d’une décision créatrice de droits aux décisions illégales et aux quatre premiers mois. Selon le 2° de l’article L. 242-2, l’administration peut pourtant retirer, sans condition de délai, une décision qui attribue une subvention lorsque les conditions mises à son octroi (son attribution) n’ont pas été respectées. Cette exception suppose donc trois conditions.</p>
+<ol>
+<li><strong>Une décision qui attribue une subvention.</strong> La décision accorde une somme d’argent à un bénéficiaire. Le 6 novembre 2002, la section du contentieux du Conseil d’État a jugé dans l’arrêt Soulier qu’une décision qui accorde un avantage financier crée des droits au profit de son bénéficiaire. Cette règle s’applique ainsi y compris quand l’administration aurait dû refuser cet avantage. Son erreur rend en effet la décision illégale, mais la décision crée quand même des droits.</li>
+<li><strong>Une condition mise à l’attribution.</strong> L’administration a fixé, au moment de l’attribution, une obligation que le bénéficiaire doit respecter, par exemple l’usage qu’il doit faire de la somme.</li>
+<li><strong>Une condition non respectée.</strong> Le bénéficiaire n’a pas respecté cette obligation. La décision d’origine peut être légale, car le texte vise le non-respect de la condition, quelle que soit la régularité de la décision au départ.</li>
+</ol>
+<p><strong>La mineure.</strong> D’abord, la délibération du 20 janvier 2026 attribue une subvention, ce qui entre dans le 2° de l’article L. 242-2. Ensuite, une condition a été mise à l’attribution, puisque la délibération réserve la somme au financement du tournoi du 4 juillet 2026. Enfin, le club n’a pas respecté cette condition, car il n’a pas organisé le tournoi et il a utilisé la somme pour acheter du matériel. La commune peut donc retirer la subvention sans condition de délai. Peu importe que la délibération soit légale et que neuf mois se soient écoulés, puisque la règle des quatre mois ne s’applique pas ici.</p>
+<p>La commune doit pourtant respecter deux formalités. D’une part, elle doit motiver la décision de retrait, en rappelant la condition et son non-respect (article L. 211-2, 4°). D’autre part, elle doit laisser au club la possibilité de présenter ses observations avant de décider (articles L. 121-1 et L. 122-1).</p>
+<p><strong>La conclusion.</strong> La commune peut retirer la subvention sans être limitée par le délai de quatre mois, parce que le club n’a pas respecté la condition posée à l’attribution (article L. 242-2, 2°). Puisque le retrait efface la décision pour le passé et pour l’avenir (article L. 240-1, 2°), la commune peut ensuite réclamer au club le remboursement des 2 400 €.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Récapitulatif des trois réponses du cas pratique" style="overflow-x:auto">
+<table style="width:100%;min-width:560px;border-collapse:collapse">
+<thead><tr><th scope="col">Situation</th><th scope="col">Règle appliquée</th><th scope="col">Réponse</th></tr></thead>
+<tbody>
+<tr><th scope="row">Titularisation de Léa</th><td>Décision illégale qui crée des droits, retrait possible dans les quatre mois suivant la signature (article L. 242-1)</td><td>Retrait légal, car signé le 11 juin avant le 12 juin, et la notification du 17 juin est sans effet sur la légalité du retrait</td></tr>
+<tr><th scope="row">Arrêté sur le pont</th><td>Règlement dépourvu d’objet, abrogation obligatoire (article L. 243-2)</td><td>Le maire doit abroger l’arrêté. Antoine peut contester le refus implicite, et le délai de recours de deux mois ne peut pas lui être reproché faute d’accusé de réception. Le vice de procédure ne lui sert à rien.</td></tr>
+<tr><th scope="row">Subvention au club</th><td>Exception de l’article L. 242-2, 2°, sans condition de délai</td><td>Retrait possible, avec une décision motivée et les observations du club avant la décision</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="container container--narrow">
+<div class="article-produit-inline" data-emplacement="milieu-majeures">
+<img class="article-produit-inline__thumb" src="assets/majeures/administratif-l2s1-couleur.webp" width="60" height="80" alt="Couverture des majeures préparées de droit administratif L2 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Majeures préparées</p>
+<p class="article-produit-inline__title">Droit administratif L2 S1, 241 pages</p>
+<p class="article-produit-inline__meta">Une majeure préparée donne la règle de droit déjà rédigée, condition par condition. Le thème 9 consacre d’abord une majeure au retrait d’un acte administratif, puis une autre à son abrogation. Une majeure sur la distinction entre acte créateur de droits et acte qui n’en crée pas les complète en outre. Chaque condition est numérotée, avec ses exceptions et les décisions qui les appliquent.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="maj-da-l2-s1">Acheter les majeures préparées · 14,99 €</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="erreurs">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quelles erreurs font perdre des points sur un cas pratique de retrait ou d’abrogation ?</h2>
+<h3>Exiger que le retrait soit notifié avant la fin des quatre mois</h3>
+<p>Si tu juges le retrait tardif parce que Léa le reçoit le 17 juin, après la fin des quatre mois, tu perds les points de la question. En effet, l’article L. 242-1 compte le délai depuis la prise de la décision, soit sa signature. La date de notification du retrait ne change donc rien à sa légalité, comme le juge l’a décidé dans l’arrêt Société Bretim.</p>
+<h3>Appliquer le même délai à tous les actes</h3>
+<p>L’article L. 242-1 vise les décisions qui créent des droits. Un règlement s’abroge en effet à tout moment (article L. 243-1), y compris s’il est légal, et il ne se retire que s’il est illégal et dans les quatre mois (article L. 243-3). La subvention dont les conditions ne sont pas respectées se retire, elle, sans délai. Une copie qui applique les quatre mois à la commune du club de boules oublie donc l’exception de l’article L. 242-2. Avant d’écrire un délai, tu qualifies l’acte, puis tu cherches l’exception qui le concerne.</p>
+<h3>Invoquer un vice de procédure contre un refus d’abroger</h3>
+<p>Antoine soutient que le maire aurait dû consulter le conseil départemental. Cet argument porte sur la manière dont l’arrêté a été pris, et le délai pour l’attaquer est expiré depuis 2024. Une copie qui fonde l’abrogation sur ce seul vice de procédure perd donc les points de la question, car le juge écarte ce moyen dans un recours contre un refus d’abroger. Tu gardes ta démonstration pour la fin des travaux, qui rend l’arrêté dépourvu d’objet.</p>
+</div>
+</div>
+</section>
+<section class="section" id="adapter">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Comment adapter cette méthode à un autre énoncé de retrait ou d’abrogation ?</h2>
+<p>Avec un autre énoncé, tu gardes les trois mêmes questions. Dans les faits, tu cherches la nature de l’acte et sa date de signature. Tu regardes ensuite qui demande sa disparition.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Le régime à appliquer selon la situation de l’énoncé" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Situation de l’énoncé</th><th scope="col">Règle à appliquer</th><th scope="col">Texte ou décision</th></tr></thead>
+<tbody>
+<tr><th scope="row">Une autorisation obtenue avec un faux document</th><td>L’administration peut la retirer ou l’abroger à tout moment, car la fraude écarte le délai de quatre mois. Une personne directement concernée par la décision, autre que le bénéficiaire, peut aussi lui demander de le faire à tout moment, puis contester son refus devant le juge dans le délai de recours.</td><td>Article L. 241-2, Conseil d’État, 5 février 2018, SCI Cora, n° 407149</td></tr>
+<tr><th scope="row">Une décision dont le maintien dépend d’une condition qui n’est plus remplie</th><td>L’administration peut l’abroger sans condition de délai.</td><td>Article L. 242-2, 1°</td></tr>
+<tr><th scope="row">Le bénéficiaire demande lui-même le retrait d’une décision illégale</th><td>L’administration doit la retirer si le retrait peut intervenir dans les quatre mois suivant sa signature.</td><td>Article L. 242-3</td></tr>
+<tr><th scope="row">Le bénéficiaire demande le retrait d’une décision légale pour en obtenir une plus favorable</th><td>L’administration peut la retirer sans délai, si le retrait ne porte pas atteinte aux droits d’autres personnes.</td><td>Article L. 242-4</td></tr>
+<tr><th scope="row">Une somme versée chaque mois sans décision écrite</th><td>Le Conseil d’État peut y voir une décision qui crée des droits, révélée par les circonstances. Une simple erreur de calcul ou de paiement ne crée aucun droit.</td><td>Conseil d’État, 13 décembre 2017, Centre communal d’action sociale d’Aimargues, n° 393466</td></tr>
+<tr><th scope="row">Une autorisation née du silence de l’administration pendant deux mois</th><td>Elle suit le régime de toute décision créatrice de droits, car l’article L. 242-1 s’applique aussi bien à une décision écrite qu’à une décision née du silence. Faute de signature, les quatre mois courent du jour où le silence l’a fait naître.</td><td>Articles L. 231-1 et L. 242-1</td></tr>
+<tr><th scope="row">Un recours administratif préalable obligatoire, soit un recours que la loi impose de former devant l’administration avant de saisir le juge</th><td>Le retrait ou l’abrogation de la décision reste possible jusqu’à la fin du délai laissé à l’administration pour répondre à ce recours.</td><td>Article L. 242-5</td></tr>
+<tr><th scope="row">Une décision individuelle (un acte non réglementaire) qui ne crée pas de droits, comme un refus d’autorisation</th><td>L’administration peut abroger cette décision à tout moment. Elle doit l’abroger quand elle devient illégale ou dépourvue d’objet à cause de circonstances postérieures. Elle ne peut la retirer que si elle est illégale et dans les quatre mois suivant sa signature.</td><td>Articles L. 243-1, L. 243-2 et L. 243-3</td></tr>
+<tr><th scope="row">Un retrait que le juge annule</th><td>La décision initiale est rétablie à la date du jugement, et l’annulation ne fait pas repartir un délai de quatre mois pour la retirer.</td><td>Conseil d’État, avis, 26 juillet 2018, n° 419204</td></tr>
+<tr><th scope="row">Une sanction infligée par l’administration</th><td>L’administration peut toujours la retirer.</td><td>Article L. 243-4</td></tr>
+<tr><th scope="row">Un permis de construire</th><td>Un texte spécial fixe trois mois au lieu de quatre et écarte l’article L. 242-1. Le retrait doit être notifié au bénéficiaire avant la fin de ces trois mois, alors que la signature suffit dans le CRPA. Pour une lettre recommandée, c’est le jour où le facteur présente la lettre pour la première fois qui compte.</td><td>Article L. 424-5 du Code de l’urbanisme. Conseil d’État, Société protectrice des animaux de Vannes, 13 février 2012, n° 351617, puis décisions des 18 juillet 2025 (n° 497128) et 21 octobre 2026 (n° 512240)</td></tr>
+<tr><th scope="row">Un décret qui désigne une personnalité pour une mission d’expertise dont il fixe la durée et l’objet</th><td>Ce décret vise une seule personne et constitue donc une décision individuelle qui crée des droits. Une personne autre que le bénéficiaire ne peut en obtenir l’abrogation que dans les quatre mois, si le décret est illégal.</td><td>Conseil d’État, 26 mars 2018, n° 406356</td></tr>
+</tbody>
+</table>
+</div>
+<aside class="key-callout" data-emplacement="pour-aller-plus-loin">
+<div class="key-callout__label">Pour aller plus loin</div>
+<ul>
+<li><a href="recours-exces-de-pouvoir-droit-administratif.html">Le recours pour excès de pouvoir</a>, par lequel Antoine conteste le refus du maire</li>
+<li><a href="difference-acte-unilateral-contrat-administratif.html">La différence entre un acte unilatéral et un contrat administratif</a>, pour qualifier l’acte avant de chercher son régime</li>
+<li><a href="exemple-cas-pratique-corrige-droit-administratif.html">Un autre cas pratique corrigé de droit administratif</a>, sur la police administrative</li>
+</ul>
+</aside>
+<div class="author-box">
+<img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">167 avis 5/5</a>. J'aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, je leur apprends une méthode qu'ils réutilisent ensuite seuls, à chaque copie. Sur TrajectoireDroit, j'ai donc réuni mes fiches complètes et mes majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir mon profil LinkedIn &#8594;</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur le retrait et l’abrogation d’un acte administratif</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">Quelle différence y a-t-il entre le retrait et l’abrogation d’un acte administratif ?</summary><div class="accordion__body"><p>L’abrogation fait disparaître l’acte pour l’avenir seulement, alors que le retrait le fait disparaître pour l’avenir comme pour le passé (article L. 240-1 du CRPA). Après une abrogation, l’acte a produit ses effets jusqu’à cette date. Après un retrait, l’acte est réputé n’avoir jamais existé, si bien que ses effets passés disparaissent aussi.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Dans quel délai l’administration peut-elle retirer une décision illégale qui crée des droits ?</summary><div class="accordion__body"><p>L’administration dispose de quatre mois à partir de la prise de la décision, soit de sa signature (article L. 242-1). La même règle s’applique à l’abrogation d’une telle décision. Passé ce délai, la décision illégale reste en vigueur, car l’administration ne peut plus la retirer. Des exceptions existent toutefois, comme la fraude (article L. 241-2) ou la subvention dont les conditions ne sont pas respectées (article L. 242-2, 2°). Le permis de construire suit un texte spécial, qui fixe un délai de trois mois (article L. 424-5 du Code de l’urbanisme).</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Un règlement illégal doit-il toujours être abrogé ?</summary><div class="accordion__body"><p>Oui, tant que l’illégalité dure. En effet, l’article L. 243-2 oblige l’administration à abroger un règlement illégal ou dépourvu d’objet, même sans demande. Quand une personne le lui demande, elle doit en outre accepter cette demande, comme le Conseil d’État l’a jugé le 3 février 1989 dans l’arrêt Compagnie Alitalia. L’obligation disparaît en revanche si l’illégalité a cessé, et le juge qui examine le refus d’abroger se place à la date où il statue. Le refus d’abroger se conteste ensuite par un recours pour excès de pouvoir.</p></div></details>
+</div>
+</div>
+</section>
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L2 semestre 1 réunit les ressources du premier semestre de L2 pour 199 €. <a href="pack-ultra.html#pack-ultra-l2-s1">Voir les supports inclus →</a></p></div></section>
+
+</main>
+
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Droit administratif L2 S1, cas pratique sur le retrait et l’abrogation d’un acte administratif">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Droit administratif L2 S1, cas pratique sur le retrait et l’abrogation d’un acte administratif">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Droit administratif L2 S1</strong>
+      <small>Neuf cas pratiques corrigés · 158 pages</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="cas-pratique-da-l2-s1" aria-label="Acheter les cas pratiques corrigés · 14,99 €">Acheter les cas pratiques · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=81a894f1" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=00564c99" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=04fbc7ad" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+</body>
+</html>
