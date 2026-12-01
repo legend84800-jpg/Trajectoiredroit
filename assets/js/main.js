@@ -1517,11 +1517,11 @@ window.tjdDialogues = (function () {
     lien = bloc.querySelector('a');
   }
 
-  if (!lien) return;
-  var page = chemin.split('/').pop();
-  lien.addEventListener('click', function () {
-    if (window._paq && !window.tjdTestInterne) {
-      window._paq.push(['trackEvent', 'Canal', 'Clic', page]);
-    }
+  var page = chemin.split('/').pop() || 'accueil';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="whatsapp.com/channel/"]');
+    if (!a || !window._paq || window.tjdTestInterne) return;
+    var emplacement = a.getAttribute('data-canal') || (a === lien ? 'carte' : 'autre');
+    window._paq.push(['trackEvent', 'Canal', 'Clic', page + ' · ' + emplacement]);
   });
 })();
