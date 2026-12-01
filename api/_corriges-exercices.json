@@ -106,5 +106,206 @@
     "produit": "cas-pratique-intro-droit-l1",
     "page": "cas-pratiques-corriges.html",
     "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/loyaute-preuve-intro-l1.pdf"
+  },
+  "dissertation-effets-du-contrat-corrigee": {
+    "titre": "Dissertation corrigée sur les effets du contrat",
+    "produit": "cas-pratique-contrats-l2-s1",
+    "page": "dissertation-effets-du-contrat-corrigee.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-effets-du-contrat-corrigee.pdf",
+    "hors_compilation": true
+  },
+  "dissertation-faute-lourde-franchise-responsabilite-corrigee": {
+    "titre": "Dissertation corrigée, la faute lourde est-elle une franchise de responsabilité ?",
+    "produit": "cas-pratique-da-l2-s2",
+    "page": "dissertation-faute-lourde-franchise-responsabilite-corrigee.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-faute-lourde-franchise-responsabilite-corrigee.pdf",
+    "hors_compilation": true
+  },
+  "cas-pratique-bail-commercial-corrige": {
+    "titre": "Cas pratique corrigé sur le bail commercial, du congé à l’indemnité d’éviction",
+    "produit": "cas-pratique-commercial-l3-s1",
+    "page": "cas-pratique-bail-commercial-corrige.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/cas-pratique-bail-commercial-corrige.pdf",
+    "hors_compilation": true
+  },
+  "dissertations-corrigees-droit-administratif-l2-1": {
+    "titre": "Dissertation corrigée, le juge administratif est-il un juge comme les autres ?",
+    "produit": "cas-pratique-da-l2-s1",
+    "page": "dissertations-corrigees-droit-administratif-l2.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertations-corrigees-droit-administratif-l2-1.pdf",
+    "hors_compilation": true
+  },
+  "dissertations-corrigees-droit-administratif-l2-2": {
+    "titre": "Dissertation corrigée, la police administrative entre liberté et ordre public",
+    "produit": "cas-pratique-da-l2-s1",
+    "page": "dissertations-corrigees-droit-administratif-l2.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertations-corrigees-droit-administratif-l2-2.pdf",
+    "hors_compilation": true
+  },
+  "dissertation-formation-du-contrat-corrigee": {
+    "titre": "Dissertation corrigée sur la formation du contrat",
+    "produit": "cas-pratique-contrats-l2-s1",
+    "page": "dissertation-formation-du-contrat-corrigee.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-formation-du-contrat-corrigee.pdf",
+    "hors_compilation": true
+  },
+  "dissertation-service-public-corrigee": {
+    "titre": "Dissertation corrigée, service public et intérêt général",
+    "produit": "cas-pratique-da-l2-s1",
+    "page": "dissertation-service-public-corrigee.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-service-public-corrigee.pdf",
+    "hors_compilation": true
+  },
+  "dissertation-sources-du-droit-corrigee": {
+    "titre": "Dissertation corrigée sur les sources du droit",
+    "produit": "dissertation-intro-droit-l1",
+    "page": "dissertation-sources-du-droit-corrigee.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-sources-du-droit-corrigee.pdf",
+    "hors_compilation": true
+  },
+  "dissertation-le-juge-et-la-loi-corrigee": {
+    "titre": "Dissertation corrigée, le juge et la loi",
+    "produit": "dissertation-intro-droit-l1",
+    "page": "dissertation-le-juge-et-la-loi-corrigee.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-le-juge-et-la-loi-corrigee.pdf",
+    "hors_compilation": true
+  },
+  "dissertation-police-administrative-police-judiciaire-corrigee": {
+    "titre": "Dissertation corrigée, police administrative et police judiciaire",
+    "produit": "cas-pratique-da-l2-s1",
+    "page": "dissertation-police-administrative-police-judiciaire-corrigee.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-police-administrative-police-judiciaire-corrigee.pdf",
+    "hors_compilation": true
+  },
+  "dissertation-fondements-du-contrat-corrigee": {
+    "titre": "Dissertation corrigée sur les fondements du contrat",
+    "produit": "cas-pratique-contrats-l2-s1",
+    "page": "dissertation-fondements-du-contrat-corrigee.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-fondements-du-contrat-corrigee.pdf",
+    "hors_compilation": true
+  },
+  "dissertation-possession-droit-des-biens-corrigee": {
+    "titre": "Dissertation corrigée sur la possession en droit des biens",
+    "produit": "cas-pratique-biens-l2",
+    "page": "dissertation-possession-droit-des-biens-corrigee.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-possession-droit-des-biens-corrigee.pdf",
+    "hors_compilation": true
+  },
+  "dissertation-conseil-etat-et-la-loi-corrigee": {
+    "titre": "Dissertation corrigée, le Conseil d’État et la loi",
+    "produit": "cas-pratique-da-l2-s1",
+    "page": "dissertation-conseil-etat-et-la-loi-corrigee.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-conseil-etat-et-la-loi-corrigee.pdf",
+    "hors_compilation": true
+  },
+  "dissertation-distinction-meuble-immeuble-corrigee": {
+    "titre": "Dissertation corrigée sur la distinction des meubles et des immeubles",
+    "produit": "cas-pratique-biens-l2",
+    "page": "dissertation-distinction-meuble-immeuble-corrigee.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-distinction-meuble-immeuble-corrigee.pdf",
+    "hors_compilation": true
+  },
+  "dissertation-controle-juge-administratif-corrige": {
+    "titre": "Dissertation corrigée sur le contrôle du juge administratif",
+    "produit": "cas-pratique-da-l2-s1",
+    "page": "dissertation-controle-juge-administratif-corrige.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-controle-juge-administratif-corrige.pdf",
+    "hors_compilation": true
+  },
+  "dissertation-cession-de-dette-corrigee": {
+    "titre": "Dissertation corrigée sur la cession de dette",
+    "produit": "dissertation-obligations-l2-s2",
+    "page": "dissertation-cession-de-dette-corrigee.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-cession-de-dette-corrigee.pdf",
+    "hors_compilation": true
+  },
+  "cas-pratique-cdd-requalification-corrige": {
+    "titre": "Cas pratique corrigé sur le CDD, de la requalification en CDI aux indemnités",
+    "produit": "cas-pratique-travail-l3",
+    "page": "cas-pratique-cdd-requalification-corrige.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/cas-pratique-cdd-requalification-corrige.pdf",
+    "hors_compilation": true
+  },
+  "cas-pratique-complicite-droit-penal-corrige": {
+    "titre": "Cas pratique corrigé de droit pénal général sur la complicité",
+    "produit": "cas-pratique-penal-general-l1",
+    "page": "cas-pratique-complicite-droit-penal-corrige.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/cas-pratique-complicite-droit-penal-corrige.pdf",
+    "hors_compilation": true
+  },
+  "cas-pratique-retrait-acte-administratif-corrige": {
+    "titre": "Cas pratique corrigé sur le retrait et l’abrogation d’un acte administratif",
+    "produit": "cas-pratique-da-l2-s1",
+    "page": "cas-pratique-retrait-acte-administratif-corrige.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/cas-pratique-retrait-acte-administratif-corrige.pdf",
+    "hors_compilation": true
+  },
+  "cas-pratique-corrige-preuve-droit-civil": {
+    "titre": "Cas pratique corrigé sur la preuve en droit civil",
+    "produit": "cas-pratique-intro-droit-l1",
+    "page": "cas-pratique-corrige-preuve-droit-civil.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/cas-pratique-corrige-preuve-droit-civil.pdf",
+    "hors_compilation": true
+  },
+  "cas-pratique-corrige-droit-des-societes-l3": {
+    "titre": "Cas pratique corrigé de droit des sociétés, l’abus de majorité et l’abus de minorité",
+    "produit": "cas-pratique-societes-l3",
+    "page": "cas-pratique-corrige-droit-des-societes-l3.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/cas-pratique-corrige-droit-des-societes-l3.pdf",
+    "hors_compilation": true
+  },
+  "exemple-cas-pratique-corrige-plusieurs-questions": {
+    "titre": "Cas pratique corrigé à plusieurs questions en droit des biens",
+    "produit": "cas-pratique-biens-l2",
+    "page": "exemple-cas-pratique-corrige-plusieurs-questions.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/exemple-cas-pratique-corrige-plusieurs-questions.pdf",
+    "hors_compilation": true
+  },
+  "exemple-cas-pratique-corrige-droit-administratif": {
+    "titre": "Cas pratique corrigé sur la police administrative",
+    "produit": "cas-pratique-da-l2-s1",
+    "page": "exemple-cas-pratique-corrige-droit-administratif.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/exemple-cas-pratique-corrige-droit-administratif.pdf",
+    "hors_compilation": true
+  },
+  "cas-pratique-legitime-defense-corrige": {
+    "titre": "Cas pratique corrigé sur la légitime défense",
+    "produit": "cas-pratique-penal-l2-s1",
+    "page": "cas-pratique-legitime-defense-corrige.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/cas-pratique-legitime-defense-corrige.pdf"
+  },
+  "cas-pratique-responsabilite-sans-faute-corrige": {
+    "titre": "Cas pratique corrigé sur la responsabilité sans faute de l’administration",
+    "produit": "cas-pratique-da-l2-s2",
+    "page": "cas-pratique-responsabilite-sans-faute-corrige.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/cas-pratique-responsabilite-sans-faute-corrige.pdf"
+  },
+  "dissertations-corrigees-droit-des-obligations-l2": {
+    "titre": "Dissertation corrigée sur l’obligation naturelle",
+    "produit": "dissertation-obligations-l2-s2",
+    "page": "dissertations-corrigees-droit-des-obligations-l2.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertations-corrigees-droit-des-obligations-l2.pdf",
+    "hors_compilation": true
+  },
+  "td-droit-administratif-l2-corrige": {
+    "titre": "Commentaire corrigé de la décision GISTI du 12 juin 2020",
+    "produit": "commentaire-arret-da-l2-s2",
+    "page": "td-droit-administratif-l2-corrige.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/td-droit-administratif-l2-corrige.pdf",
+    "hors_compilation": true
+  },
+  "commentaire-texte-histoire-du-droit-philippe-le-bel-corrige": {
+    "titre": "Commentaire de texte corrigé, la lettre de Philippe le Bel à l’empereur",
+    "produit": "dissertation-hist-droit-l1",
+    "page": "commentaire-texte-histoire-du-droit-philippe-le-bel-corrige.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/commentaire-texte-histoire-du-droit-philippe-le-bel-corrige.pdf",
+    "hors_compilation": true
+  },
+  "commentaire-article-1124-code-civil-corrige": {
+    "titre": "Commentaire corrigé de l’article 1124 du Code civil",
+    "produit": "commentaire-arret-contrats-l2-s1",
+    "page": "commentaire-article-1124-code-civil-corrige.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/commentaire-article-1124-code-civil-corrige.pdf",
+    "hors_compilation": true
   }
 }

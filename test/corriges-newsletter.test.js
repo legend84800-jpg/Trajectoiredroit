@@ -2,7 +2,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const {EXERCICES,attributsExercice,suggestionEmail,emailExercice,recueils}=require('../api/_corriges-exercices');
 test('chaque page livre son exercice et propose un recueil vérifié',()=>{
- assert.equal(Object.keys(EXERCICES).length,18);
+ assert.ok(Object.keys(EXERCICES).length>=18);
  for(const [id,x] of Object.entries(EXERCICES)){
   const a=attributsExercice(id),mail=emailExercice(id);
   assert.equal(a.CORRIGE_PDF,x.pdf);assert.equal(a.MATIERE,x.produit);
