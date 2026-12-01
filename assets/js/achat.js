@@ -576,8 +576,7 @@
     initReassurance();
   }
 
-  // Garantie réussite (décision de Julien du 10/10/2026) : une ligne discrète sous
-  // chaque bloc d'achat, une seule fois par bloc, avec le lien vers les conditions.
+  // Garantie réussite : un rappel par bloc d'achat, sauf si les 7 jours y sont déjà annoncés.
   // Le stage et Portalis en sont exclus, comme la barre d'achat collante (trop
   // étroite) et la modale d'aperçu. Style injecté ici pour ne pas toucher style.css.
   var TEXTE_GARANTIE = 'Si tu n’as pas la moyenne à l’examen, je te rembourse. ';
@@ -624,13 +623,15 @@
       if (!produitAvecGarantie(btn.getAttribute('data-tjd-produit'))) return;
       if (btn.id === 'apercuCta' || btn.closest('.sticky-cta-bar, [data-tjd-sans-garantie], #tjdPanierBackdrop')) return;
       var bloc = btn.closest(SELECTEUR_BLOC_ACHAT) || btn.parentElement;
-      if (!bloc || bloc.getAttribute('data-tjd-garantie') === '1') return;
+      if (!bloc || bloc.getAttribute('data-tjd-garantie') === '1' || bloc.querySelector('.tjd-reassurance')) return;
+      var apres = bloc.classList.contains('conversion-offer__choices');
+      var note = apres && bloc.parentElement?.querySelector(':scope > .conversion-offer__note');
+      if (note && /satisfait\s+ou\s+remboursé\s+(?:sous|dure)\s+7\s+jours/i.test(note.textContent)) return;
       bloc.setAttribute('data-tjd-garantie', '1');
       if (!styleInjecte) { injecterStyleGarantie(); styleInjecte = true; }
       var ligne = creerLigneGarantie();
       // Les choix en ligne (boutons côte à côte) reçoivent la mention juste après la
       // rangée. Les cartes la reçoivent tout en bas, sous le dernier bouton.
-      var apres = bloc.classList.contains('conversion-offer__choices');
       // L'encart d'article est une rangée flex (vignette, texte, boutons) : la mention
       // va sous le texte, sinon elle devient une 4e colonne et écrase le texte.
       var corpsEncart = bloc.classList.contains('article-produit-inline')

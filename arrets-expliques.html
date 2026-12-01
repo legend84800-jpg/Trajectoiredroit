@@ -71,6 +71,14 @@
   <style>
     .arrets-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
     .arrets-nav .btn { min-height: 44px; }
+    @media (max-width: 420px) {
+      .arrets-nav { gap: 6px; }
+      .arrets-nav .btn { padding-inline: 5px; white-space: nowrap; }
+    }
+    @media (max-width: 360px) {
+      .arrets-nav { gap: 5px; }
+      .arrets-nav .btn { padding-inline: 4px; font-size: .84rem; }
+    }
     .arrets-matiere { scroll-margin-top: calc(var(--header-h, 80px) + 16px); }
   </style>
   <script type="application/ld+json">
@@ -379,9 +387,9 @@
         <h1 class="h1" style="margin-top:12px">Les grands arrêts, expliqués simplement</h1>
         <p class="lead">Ces dix arrêts reviennent presque à chaque partiel, en cas pratique comme en commentaire. Pour chacun, tu retrouves les faits et la solution du juge, puis ce que l'arrêt change encore dans le droit qui s'applique aujourd'hui.</p>
         <nav class="arrets-nav" aria-label="Arrêts par matière">
-          <a class="btn btn--outline btn--sm" href="#droit-administratif" aria-label="Droit administratif">Administratif</a>
-          <a class="btn btn--outline btn--sm" href="#droit-du-travail" aria-label="Droit du travail">Travail</a>
-          <a class="btn btn--outline btn--sm" href="#droit-des-obligations" aria-label="Droit des obligations">Obligations</a>
+          <a class="btn btn--outline btn--sm" href="#droit-administratif">D. administratif</a>
+          <a class="btn btn--outline btn--sm" href="#droit-du-travail">D. travail</a>
+          <a class="btn btn--outline btn--sm" href="#droit-des-obligations">D. obligations</a>
         </nav>
       </div>
     </section>
