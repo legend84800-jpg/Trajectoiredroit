@@ -229,7 +229,7 @@ function corrigeDejaRecu(email, attributs, profil) {
 function messageCorrigeDejaRecu(titre) {
   return `Tu as déjà reçu un corrigé offert avec cette adresse, celui de « ${titre} ». `
     + "Il se trouve dans ta boîte mail, sous le titre « Ton corrigé offert ». "
-    + "Pour t’entraîner sur d’autres exercices, tu trouveras les corrigés réunis dans le recueil de chaque matière.";
+    + "Pour t’entraîner sur d’autres exercices, tu trouveras les corrigés réunis dans la compilation de chaque matière.";
 }
 
 async function envoyerCorrigeOffert(email, attributs, tags, apiKey) {

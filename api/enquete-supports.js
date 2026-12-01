@@ -21,7 +21,7 @@ const FAMILLES = [
   ["maj-", "Majeures préparées"],
   ["cas-pratique-", "Cas pratiques corrigés"],
   ["dissertation-", "Dissertations corrigées"],
-  ["commentaire-arret-", "Recueils de commentaires d’arrêt"],
+  ["commentaire-arret-", "Compilations de commentaires d’arrêt"],
   ["coma-", "Commentaires d’arrêt à l’unité"],
   ["citations-", "Fiches de citations"],
   ["cours-images-", "Cours en images"],

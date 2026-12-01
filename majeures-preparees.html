@@ -891,7 +891,7 @@
       var page = pages.filter(function(x){ var n = (x.match(/-p0*(\d+)\.webp$/) || [])[1]; return n && +n >= 4; })[0] || pages[pages.length - 1];
       var numero = (page.match(/-p0*(\d+)\.webp$/) || [])[1];
       var titre = (source.getAttribute('data-apercu-title') || '').split(' · ').slice(0, 2).join(' ');
-      return [page, 'Page ' + (numero || '') + ' des majeures préparées ' + titre, 'Extrait réel, ' + titre + (numero ? ', page ' + numero + ' du recueil.' : '.'), '', ''];
+      return [page, 'Page ' + (numero || '') + ' des majeures préparées ' + titre, 'Extrait réel, ' + titre + (numero ? ', page ' + numero + ' de la compilation.' : '.'), '', ''];
     }
     function choisirMatiere(bouton){
       if (achatChoisi === bouton) return;
