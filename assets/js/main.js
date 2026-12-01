@@ -1507,7 +1507,7 @@ window.tjdDialogues = (function () {
     bloc.setAttribute('aria-labelledby', 'canalWhatsappTitre');
     bloc.style.cssText = 'text-align:center';
     bloc.innerHTML = "<h2 class=\"h4\" id=\"canalWhatsappTitre\" style=\"margin:0 0 8px\">Trajectoire Droit · Actus et astuces</h2>"
-      + "<p class=\"article-pack-ligne__texte\">Chaque semaine, j’explique de manière très claire un arrêt pour t’aider dans ta licence de droit. Je donne aussi plusieurs astuces par semaine qui m’ont aidé à être major de promotion à deux reprises.</p>"
+      + "<p class=\"article-pack-ligne__texte\">Chaque semaine, je t’explique un arrêt de ta licence de droit, en quelques lignes et avec des mots simples. Plusieurs fois par semaine, je partage aussi les astuces qui m’ont permis de finir major de promotion à deux reprises.</p>"
       + "<p style=\"margin:16px 0 0\"><a class=\"btn btn--outline\" href=\"https://whatsapp.com/channel/0029Vb9a3KIFsn0mFSNjE52b\" target=\"_blank\" rel=\"noopener\">Suivre sur WhatsApp</a></p>";
     var enveloppe = document.createElement('div');
     enveloppe.className = 'container container--narrow';
