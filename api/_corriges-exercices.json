@@ -307,5 +307,12 @@
     "page": "commentaire-article-1124-code-civil-corrige.html",
     "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/commentaire-article-1124-code-civil-corrige.pdf",
     "hors_compilation": true
+  },
+  "cas-pratique-licenciement-economique-corrige": {
+    "titre": "Cas pratique corrigé sur le licenciement économique dans un groupe",
+    "produit": "cas-pratique-travail-l3",
+    "page": "cas-pratique-licenciement-economique-corrige.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/cas-pratique-licenciement-economique-corrige.pdf",
+    "hors_compilation": true
   }
 }

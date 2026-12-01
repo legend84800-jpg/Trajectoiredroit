@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>Cas pratique licenciement économique corrigé (L3, 2026)</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="Cas pratique corrigé de licenciement économique en L3. Un technicien conteste son licenciement, et la correction examine le motif économique dans le groupe.">
+  <link rel="canonical" href="https://trajectoiredroit.com/cas-pratique-licenciement-economique-corrige.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cas pratique licenciement économique corrigé (L3, 2026)">
+  <meta property="og:description" content="Cas pratique corrigé de licenciement économique en L3. Un technicien conteste son licenciement, et la correction examine le motif économique dans le groupe.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/cas-pratique-licenciement-economique-corrige.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/cas-pratique-licenciement-economique-corrige.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cas pratique licenciement économique corrigé (L3, 2026)">
+  <meta name="twitter:description" content="Cas pratique corrigé de licenciement économique en L3. Un technicien conteste son licenciement, et la correction examine le motif économique dans le groupe.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/cas-pratique-licenciement-economique-corrige.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Cas pratique licenciement économique corrigé, le motif dans un groupe",
+      "description": "Cas pratique corrigé de licenciement économique en L3. Un technicien conteste son licenciement, et la correction examine le motif économique dans le groupe.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Cas pratique corrigé de droit du travail L3 sur le motif d’un licenciement économique dans un groupe"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/cas-pratique-licenciement-economique-corrige.html"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/cas-pratique-licenciement-economique-corrige.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cas pratique de licenciement économique, exemple corrigé",
+          "item": "https://trajectoiredroit.com/cas-pratique-licenciement-economique-corrige.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Comment apprécie-t-on les difficultés économiques quand l’entreprise appartient à un groupe ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les difficultés économiques s’apprécient au niveau du secteur d’activité commun à l’entreprise et aux autres entreprises du groupe établies en France, selon l’article L. 1233-3 du Code du travail. L’arrêt Vidéocolor du 5 avril 1995 avait déjà retenu le secteur d’activité du groupe auquel appartient l’entreprise, et l’ordonnance du 22 septembre 2017 a limité ce secteur aux entreprises établies en France, sauf fraude."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Une société du groupe située à l’étranger compte-t-elle dans l’appréciation du motif économique ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non, car l’article L. 1233-3 retient seulement les entreprises du groupe établies sur le territoire national, sauf fraude. Le bénéfice d’une société étrangère du groupe ne compense donc pas les difficultés du secteur d’activité en France."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dans quel délai contester un licenciement pour motif économique ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le salarié dispose de douze mois à compter de la notification du licenciement pour saisir le conseil de prud’hommes, selon l’article L. 1235-7 du Code du travail. S’il a adhéré au contrat de sécurisation professionnelle, ces douze mois courent à compter de son adhésion (article L. 1233-67), et ce délai ne lui est opposable que si la proposition de contrat l’a mentionné."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=6c0e8726">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="portalis.html" role="menuitem">🤖 Portalis IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 199 € au lieu de 209,83 €, 5 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-5 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 31 ressources, 199 € au lieu de 384,69 €, 48 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-48 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">384,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 38 ressources, 229 € au lieu de 479,62 €, 52 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-52 %</span></span>
+                    <span class="megamenu__pack-tile-meta">38 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">479,62 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="portalis.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>Portalis IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">Cas pratique licenciement économique corrigé, le motif dans un groupe</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">Un licenciement pour motif économique repose sur une cause réelle et sérieuse, appréciée au niveau de l’entreprise ou, si elle appartient à un groupe, du secteur d’activité commun aux entreprises du groupe établies en France, puis sur une recherche sérieuse de reclassement. Ce cas pratique corrigé de licenciement économique applique le premier de ces deux contrôles à un technicien de maintenance. Le corrigé complet de ce cas, avec les deux autres questions, arrive par email.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--primary btn--lg" href="#enonce">Lire l’énoncé →</a>
+<a class="btn btn--outline btn--lg" href="#corrige">Le corrigé</a>
+</div>
+<div data-tjd-pdf-offert="exercice" data-id="cas-pratique-licenciement-economique-corrige" data-titre="Le sujet et son corrigé en PDF" data-texte="Je t&#x27;envoie par email « Cas pratique corrigé sur le licenciement économique dans un groupe », avec le sujet et la correction complète. Tu peux ainsi traiter l&#x27;exercice sur papier, puis comparer ta copie avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-cas-licenciement-economique-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/exercices-20260923/cas-pratique-travail-l3.webp" alt="Couverture des cas pratiques corrigés de droit du travail L3, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async">
+</div>
+<div>
+<h2 class="conversion-offer__title" id="offre-cas-licenciement-economique-titre">Droit du travail L3, douze cas pratiques et trois partiels corrigés en 150 pages</h2>
+<p class="conversion-offer__summary">Chaque correction qualifie d’abord les faits et pose le problème de droit, puis énonce la règle de droit, appelée la majeure. Elle l’applique ensuite aux faits dans la mineure, puis elle conclut. Les douze cas suivent la vie du contrat de travail, de sa naissance à sa rupture, et ajoutent les conditions de travail. De plus, trois partiels types complètent la compilation. La compilation traite d’autres cas que celui de cette page, mais avec la même méthode.</p>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/cas-pratique-travail-l3/f3a7cab5b137-p001.webp","assets/apercus/recueils-20261115/cas-pratique-travail-l3/f3a7cab5b137-p002.webp","assets/apercus/recueils-20261115/cas-pratique-travail-l3/f3a7cab5b137-p003.webp","assets/apercus/recueils-20261115/cas-pratique-travail-l3/f3a7cab5b137-p005.webp"]' data-apercu-title="Cas pratiques corrigés Droit du travail L3" data-apercu-price="14,99 €" data-apercu-cta="cas-pratique-travail-l3" data-apercu-sub="Le sommaire, puis le début du premier cas pratique corrigé, avec son énoncé."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Voir un aperçu des cas pratiques corrigés</button>
+<div class="conversion-offer__choices">
+<button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="cas-pratique-travail-l3">Cas pratiques corrigés · 14,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="fiche-travail-l3-s1">Fiche complète · 14,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="pack-matiere-travail-l3">Pack complet droit du travail L3 · 29,98 €</button>
+</div>
+<p class="conversion-offer__note">Paiement sécurisé. Les cas pratiques corrigés servent à s’entraîner à rédiger sur un énoncé. La fiche complète sert en revanche à revoir le cours de <a href="droit-du-travail-l3.html">droit du travail L3</a>, dont le chapitre 16 sur le licenciement pour motif économique. Le pack complet réunit ces deux PDF et y ajoute les fiches d’arrêt. Il comprend en outre les flashcards et le QCM, pour mémoriser le cours.</p>
+<div data-tjd-avis data-matiere="travail-l3"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="methode">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#methode-titre">Comment résoudre ce cas pratique</a></li>
+<li><a href="#enonce">L’énoncé du cas pratique</a></li>
+<li><a href="#corrige">Le corrigé de la première question</a></li>
+<li><a href="#erreurs">L’erreur qui fait perdre des points</a></li>
+<li><a href="#adapter">Adapter la méthode à un autre énoncé</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/cas-pratique-licenciement-economique-corrige.webp" srcset="assets/blog/cas-pratique-licenciement-economique-corrige-640.webp 640w, assets/blog/cas-pratique-licenciement-economique-corrige.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Fenêtres en bois peintes en blanc, empilées dans un atelier de menuiserie vide." width="1200" height="675" decoding="async"></figure>
+<h2 id="methode-titre">Comment résoudre un cas pratique de licenciement économique ?</h2>
+<p>Un licenciement pour motif économique est un licenciement que l’employeur justifie par une raison qui ne tient pas à la personne du salarié, par exemple la suppression de son poste après une baisse d’activité. La loi exige que cette raison soit réelle et sérieuse, et cette raison s’appelle la cause économique. Elle oblige aussi l’employeur à chercher un autre poste pour le salarié avant de le licencier.</p>
+<p>Le conseil de prud’hommes est le tribunal qui juge les litiges entre un salarié et son employeur. Dans un cas pratique, il contrôle donc la cause économique, puis le reclassement. Si l’un de ces deux contrôles échoue, le licenciement est sans cause réelle et sérieuse, et le juge peut proposer la réintégration ou, si l’une des parties la refuse, accorder une indemnité comprise dans la fourchette de l’article L. 1235-3. Ta copie répond à trois questions, dans cet ordre. Les deux premières portent sur ces deux contrôles, et la troisième sur ce que le salarié obtient et sur le délai pour agir. Cette page corrige la première, et le corrigé complet envoyé par email corrige les deux autres.</p>
+<ol>
+<li><strong>La cause économique est-elle réelle ?</strong> On vérifie d’abord qu’elle correspond à l’une des quatre causes que l’article L. 1233-3 du Code du travail énumère après le mot « notamment ». Lorsque la cause invoquée est une difficulté économique mesurée par une baisse des commandes ou du chiffre d’affaires, le chiffre d’affaires étant le montant des ventes, on contrôle ensuite que cette baisse dure assez longtemps pour l’effectif de l’entreprise. Enfin, on choisit le niveau auquel on regarde les difficultés. Une entreprise seule se regarde à son propre niveau. Pour une entreprise qui appartient à un groupe, on regarde le secteur d’activité du groupe, en ne comptant que les entreprises établies en France.</li>
+<li><strong>L’employeur a-t-il cherché à reclasser le salarié ?</strong> Il doit rechercher les emplois disponibles en France dans l’entreprise et dans le groupe, puis proposer des offres écrites et précises, qui indiquent notamment l’intitulé du poste et son descriptif, soit une par une, soit par une liste diffusée à tous les salariés concernés (articles L. 1233-4 et D. 1233-2-1).</li>
+<li><strong>Que peut obtenir le salarié, et dans quel délai ?</strong> Le juge accorde une indemnité comprise entre le minimum et le maximum du barème de l’article L. 1235-3. Pour l’obtenir, le salarié doit agir dans les douze mois, qui courent à compter de la notification de son licenciement (article L. 1235-7) ou, s’il adhère au contrat de sécurisation professionnelle, l’accompagnement vers un nouvel emploi que l’employeur lui propose, à compter de son adhésion (article L. 1233-67).</li>
+</ol>
+<p>Traite chaque question, y compris quand la première donne tort au salarié, car le reclassement peut conduire à une conclusion contraire. En effet, les manquements reprochés à l’employeur relèvent de textes différents selon qu’ils portent sur la cause économique, sur le reclassement ou sur la procédure. De plus, le juge contrôle aussi la procédure, avec l’entretien préalable, le délai d’expédition de la lettre et, lorsque le projet est un licenciement collectif de moins de dix salariés dans une même période de trente jours, la consultation du comité social et économique, l’instance qui représente les salariés, dans les entreprises d’au moins onze salariés (article L. 1233-8). Le tableau suivant associe chaque contrôle au texte à citer.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Les contrôles d’un licenciement pour motif économique" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Contrôle</th><th scope="col">Ce que le juge vérifie</th><th scope="col">Texte</th></tr></thead>
+<tbody>
+<tr><th scope="row">La cause économique</th><td>La suppression ou la transformation de l’emploi, ou la modification refusée d’un élément essentiel du contrat, est consécutive notamment à l’une des quatre causes prévues par la loi. Pour les difficultés économiques, les mutations technologiques et la sauvegarde de la compétitivité, la cause s’apprécie au niveau de l’entreprise ou, dans un groupe, du secteur d’activité commun en France.</td><td>Articles L. 1233-2 et L. 1233-3</td></tr>
+<tr><th scope="row">Le reclassement</th><td>L’employeur a proposé par écrit et avec précision les emplois disponibles en France dans l’entreprise et dans le groupe.</td><td>Articles L. 1233-4 et D. 1233-2-1</td></tr>
+<tr><th scope="row">La procédure</th><td>L’employeur a convoqué le salarié à un entretien préalable, puis il a expédié la lettre de licenciement sept jours ouvrables au moins après la date prévue de cet entretien. De plus, la lettre énonce les motifs économiques invoqués. Enfin, il a proposé le contrat de sécurisation professionnelle, un accompagnement vers un nouvel emploi que le salarié peut accepter ou refuser.</td><td>Articles L. 1233-15, L. 1233-16 et L. 1233-66</td></tr>
+<tr><th scope="row">Les sanctions</th><td>Le juge accorde une indemnité comprise entre un minimum et un maximum, et le salarié agit dans les douze mois.</td><td>Articles L. 1235-3 et L. 1235-7</td></tr>
+</tbody>
+</table>
+</div>
+<p>La page sur la <a href="methode-cas-pratique.html">méthode du cas pratique</a> détaille ce raisonnement, de la règle à la conclusion. La page de <a href="droit-du-travail-l3.html">droit du travail L3</a> donne le programme de la matière, dont le chapitre sur le licenciement pour motif économique.</p>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="enonce">
+<div class="container container--narrow">
+<div class="prose">
+<h2>L’énoncé du cas pratique</h2>
+<p>Lucas Bertin, 44 ans, est technicien de maintenance depuis le 3 septembre 2014 chez Menuiseries du Vercors, une entreprise de Grenoble qui emploie 36 salariés et fabrique des fenêtres en bois. Son salaire brut mensuel s’élève à 3 100 €. Aucune convention collective ne fixe de règle propre sur le licenciement économique.</p>
+<p>Menuiseries du Vercors est détenue à 100 % par la société Habitat Alpes. Habitat Alpes détient aussi 100 % du capital de deux autres sociétés, Fenêtres Alpines et Isoterm Iberica. Fenêtres Alpines emploie 120 salariés à Annecy et fabrique des fenêtres en bois, vendues aux mêmes négociants. Menuiseries du Vercors se spécialise toutefois dans les fenêtres sur mesure, alors que Fenêtres Alpines fabrique surtout des modèles de série. Isoterm Iberica emploie 40 salariés à Valence, en Espagne, et fabrique les mêmes fenêtres pour le marché espagnol. Enfin, les deux sociétés françaises utilisent les mêmes machines, et deux techniciens de maintenance de Fenêtres Alpines ont déjà travaillé trois mois à Grenoble en 2024.</p>
+<p>En 2025, le chiffre d’affaires de Menuiseries du Vercors baisse de 18 %, de 22 % puis de 26 % sur les trois derniers trimestres, par rapport aux mêmes trimestres de 2024. L’entreprise enregistre une perte d’exploitation de 210 000 € sur l’année. Fenêtres Alpines suit la même évolution, avec des baisses de 15 %, de 19 % puis de 23 % sur les mêmes trimestres et une perte d’exploitation de 450 000 €. Isoterm Iberica augmente au contraire son chiffre d’affaires de 12 % et réalise un bénéfice de 900 000 €. Les comptes consolidés d’Habitat Alpes additionnent ceux des trois sociétés. Ils affichent donc un bénéfice de 240 000 €.</p>
+<p>Le 20 janvier 2026, en raison de la baisse d’activité de l’entreprise, la direction de Menuiseries du Vercors décide de supprimer le poste de technicien de maintenance de Lucas, dont un prestataire extérieur reprend les tâches. Lucas est convoqué à un entretien préalable le 12 février 2026. Il y reçoit la proposition de contrat de sécurisation professionnelle et la refuse.</p>
+<p>Le jour de l’entretien, la direction affiche sur l’intranet de l’entreprise une liste de trois postes disponibles dans l’entreprise, à savoir un agent logistique, un comptable et un opérateur sur machine à commande numérique. Cette liste fixe au 23 février la date limite des candidatures, et elle ne précise aucun critère pour départager plusieurs candidats. En revanche, Fenêtres Alpines cherche à la même date un technicien de maintenance et un agent d’atelier à Annecy, deux postes que la liste ne mentionne pas. Lucas ne répond pas à la liste, car aucun poste ne correspond à son métier.</p>
+<p>Par une lettre datée du 24 février 2026, que Lucas reçoit le 26 février, Menuiseries du Vercors lui notifie son licenciement pour motif économique, en invoquant la baisse de son chiffre d’affaires et sa perte d’exploitation. Lucas s’inscrit à France Travail et perçoit l’allocation de chômage depuis le 1er mai 2026. L’entretien préalable et le délai de notification sont réguliers.</p>
+<p>En décembre 2026, Lucas vous demande si son licenciement est justifié, ce qu’il peut obtenir de son employeur, et dans quel délai il doit agir.</p>
+</div>
+</div>
+</section>
+<section class="section" id="corrige">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Le corrigé de la première question du cas pratique</h2>
+<p>Tu rédiges chaque réponse en cinq temps, comme dans une copie de partiel. Les faits qualifiés disent d’abord à quelle notion du droit correspond chaque fait. Le problème de droit pose ensuite la question à trancher. La majeure donne la règle. La mineure applique cette règle aux faits, et la conclusion répond à la question posée.</p>
+<h3>I. Les difficultés de Menuiseries du Vercors caractérisent-elles un motif économique, alors qu’une société espagnole du groupe est bénéficiaire ?</h3>
+<p><strong>Les faits qualifiés.</strong> Menuiseries du Vercors licencie Lucas parce que son poste de technicien de maintenance est supprimé. Ce motif ne tient pas à la personne de Lucas, et l’employeur le notifie comme un motif économique, ce qu’il reste à vérifier. Il invoque des difficultés économiques, à savoir une baisse du chiffre d’affaires de 18 %, de 22 % puis de 26 % sur trois trimestres consécutifs de 2025, comparés aux mêmes trimestres de 2024, et une perte d’exploitation de 210 000 €. Menuiseries du Vercors appartient au groupe formé autour d’Habitat Alpes, qui compte deux autres sociétés de fenêtres en bois, Fenêtres Alpines à Annecy et Isoterm Iberica à Valence, en Espagne.</p>
+<p><strong>Le problème de droit.</strong> Une entreprise qui appartient à un groupe peut-elle licencier pour difficultés économiques lorsqu’une société du groupe, établie à l’étranger, réalise un bénéfice ?</p>
+<p><strong>La majeure.</strong> Ainsi, selon l’article L. 1233-3 du Code du travail, un licenciement pour motif économique repose sur un motif qui ne tient pas à la personne du salarié. Ce motif résulte d’une suppression ou d’une transformation d’emploi, ou d’une modification, refusée par le salarié, d’un élément essentiel du contrat de travail. Cette suppression, cette transformation ou cette modification est de plus consécutive notamment à l’une de ces quatre origines.</p>
+<ul>
+<li>Des difficultés économiques.</li>
+<li>Des mutations technologiques.</li>
+<li>Une réorganisation nécessaire à la sauvegarde de la compétitivité.</li>
+<li>La cessation d’activité de l’entreprise.</li>
+</ul>
+<p>L’article L. 1233-2 ajoute que le licenciement doit reposer sur une cause réelle et sérieuse, et l’employeur doit donc justifier de la cause qu’il invoque.</p>
+<p>1. D’abord, des difficultés économiques réelles. Le chiffre d’affaires est le montant des ventes d’une entreprise. L’article L. 1233-3 caractérise les difficultés économiques par l’évolution significative d’au moins un indicateur économique, par exemple une baisse du chiffre d’affaires ou des pertes d’exploitation. Pour une baisse des commandes ou du chiffre d’affaires, le texte fixe une durée minimale qui dépend de l’effectif. On compare chaque trimestre au même trimestre de l’année précédente. En revanche, le texte ne fixe aucun pourcentage de baisse, et seule la durée compte. Le tableau suivant donne ces durées.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Durée minimale de la baisse du chiffre d’affaires selon l’effectif de l’entreprise" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Effectif de l’entreprise</th><th scope="col">Durée minimale de la baisse</th><th scope="col">Texte</th></tr></thead>
+<tbody>
+<tr><th scope="row">Moins de onze salariés</th><td>Un trimestre</td><td>Article L. 1233-3, 1°, a)</td></tr>
+<tr><th scope="row">Au moins onze et moins de cinquante salariés</th><td>Deux trimestres consécutifs</td><td>Article L. 1233-3, 1°, b)</td></tr>
+<tr><th scope="row">Au moins cinquante et moins de trois cents salariés</th><td>Trois trimestres consécutifs</td><td>Article L. 1233-3, 1°, c)</td></tr>
+<tr><th scope="row">Trois cents salariés et plus</th><td>Quatre trimestres consécutifs</td><td>Article L. 1233-3, 1°, d)</td></tr>
+</tbody>
+</table>
+</div>
+<p>Selon le même article, tout autre élément de nature à justifier les difficultés peut aussi les caractériser. Pour un indicateur sans durée fixée par le texte, comme les pertes d’exploitation, le juge recherche si son évolution est significative, ce qui suppose de caractériser le caractère sérieux et durable de la perte. La chambre sociale de la Cour de cassation l’a jugé le 18 octobre 2023, dans le pourvoi n° 22-18.852.</p>
+<p>2. Ensuite, le bon périmètre. Le périmètre est l’ensemble des entreprises dont le juge examine les résultats. L’article L. 1233-3 distingue deux situations. Ainsi, pour une entreprise qui n’appartient pas à un groupe, le juge regarde cette entreprise seule. En revanche, pour une entreprise qui appartient à un groupe, il regarde le secteur d’activité qu’elle partage avec les autres entreprises du groupe. Seules comptent celles qui sont établies sur le territoire national, sauf fraude.</p>
+<p>Le groupe se compose d’une entreprise dominante et des entreprises qu’elle contrôle dans les conditions définies à l’article L. 233-1, aux I et II de l’article L. 233-3 et à l’article L. 233-16 du Code de commerce, par exemple lorsqu’elle possède plus de la moitié de leur capital (article L. 233-1) ou une fraction du capital qui lui confère la majorité des droits de vote dans leurs assemblées générales (article L. 233-3, I, 1°). Pour savoir si deux entreprises relèvent du même secteur d’activité, on compare notamment les produits ou les services délivrés, la clientèle ciblée, ainsi que les réseaux et modes de distribution, qui doivent se rapporter à un même marché. La spécialisation d’une entreprise ne suffit pas à l’exclure d’un secteur d’activité plus étendu du groupe, comme la chambre sociale l’a jugé le 26 juin 2024, dans le pourvoi n° 23-15.503.</p>
+<p>La chambre sociale de la Cour de cassation juge depuis l’arrêt Vidéocolor du 5 avril 1995 que les difficultés économiques s’apprécient au regard du secteur d’activité du groupe auquel appartient l’entreprise, ce qui élargit l’examen au-delà de l’entreprise qui licencie. L’ordonnance du 22 septembre 2017 a ensuite limité ce secteur aux entreprises du groupe établies en France.</p>
+<p>3. Enfin, une conséquence sur l’emploi. Selon l’article L. 1233-3, la suppression ou la transformation de l’emploi doit être consécutive à la cause économique invoquée, et sa matérialité s’apprécie au niveau de l’entreprise qui licencie. Le juge vérifie donc que la cause économique existe et que la suppression de l’emploi en est la conséquence. Lorsque la cause invoquée est une réorganisation nécessaire à la sauvegarde de la compétitivité, il ne lui appartient pas de contrôler le choix que l’employeur fait entre les solutions possibles, comme l’assemblée plénière de la Cour de cassation l’a jugé le 8 décembre 2000, dans l’arrêt SAT (pourvoi n° 97-44.219).</p>
+<p><strong>La mineure.</strong> D’abord, Menuiseries du Vercors connaît des difficultés économiques réelles, que l’employeur doit établir. L’entreprise emploie 36 salariés, un effectif d’au moins onze et de moins de cinquante salariés, et une baisse de chiffre d’affaires doit donc durer deux trimestres consécutifs. La baisse dure ici trois trimestres consécutifs, de 18 %, de 22 % puis de 26 %, ce qui dépasse les deux trimestres exigés. En outre, la perte d’exploitation de 210 000 € est un autre indicateur à examiner. Cette perte couvre une seule année, donc elle établit difficilement à elle seule un caractère durable. L’énoncé ne donne pas le chiffre d’affaires de l’année, et le corrigé ne tire donc pas du seul montant de la perte la preuve de son caractère sérieux. La baisse du chiffre d’affaires suffit ici à caractériser les difficultés, car sa durée atteint le seuil du texte. L’énoncé ne mentionne aucun autre élément de nature à justifier les difficultés.</p>
+<p>Ensuite, le périmètre dépasse celui de la seule entreprise, car Menuiseries du Vercors appartient à un groupe. Habitat Alpes possède plus de la moitié du capital de Menuiseries du Vercors, qui est donc sa filiale (article L. 233-1 du Code de commerce). Elle la contrôle aussi, puisque cette fraction du capital lui confère la majorité des droits de vote (article L. 233-3, I, 1°). Habitat Alpes détient également 100 % du capital de Fenêtres Alpines et d’Isoterm Iberica, et elle contrôle donc ces deux sociétés de la même façon. Menuiseries du Vercors et Fenêtres Alpines fabriquent des fenêtres en bois et les vendent aux mêmes négociants. Ces produits et cette clientèle se rapportent à un même marché, donc leur secteur d’activité commun est la fabrication de fenêtres en bois. La spécialisation de Menuiseries du Vercors dans les fenêtres sur mesure ne suffit pas à l’exclure de ce secteur, conformément à l’arrêt du 26 juin 2024, selon lequel la spécialisation ne suffit pas à exclure un secteur d’activité plus étendu.</p>
+<p>De plus, seules les entreprises du groupe établies en France comptent dans ce secteur. Isoterm Iberica est établie à Valence, en Espagne, donc hors de France, et elle est exclue du périmètre. Son bénéfice de 900 000 € et le bénéfice consolidé de 240 000 € ne compensent pas les difficultés constatées en France. Le texte prévoit une exception en cas de fraude, et l’énoncé n’en signale aucune.</p>
+<p>Dans le secteur ainsi retenu, Fenêtres Alpines connaît la même évolution que Menuiseries du Vercors, avec des baisses de chiffre d’affaires de 15 %, de 19 % puis de 23 % sur trois trimestres consécutifs et une perte d’exploitation de 450 000 €. La durée de trois trimestres dépasse le seuil de deux trimestres prévu pour 36 salariés et atteint celui de trois trimestres prévu pour 120 salariés, comme pour les 156 salariés des deux sociétés réunies. La réponse ne dépend donc pas de l’effectif retenu. Pour l’ensemble du secteur, la baisse de chiffre d’affaires dure donc aussi trois trimestres consécutifs, puisque chacune des deux sociétés la subit sur les mêmes trimestres.</p>
+<p>Enfin, la suppression du poste de technicien de maintenance est consécutive à ces difficultés, puisque la direction la décide le 20 janvier 2026, après trois trimestres de baisse du chiffre d’affaires, en raison de la baisse d’activité. Cette suppression est réelle au niveau de l’entreprise, car personne n’occupe plus ce poste. La reprise des tâches par un prestataire extérieur ne retire pas au poste sa réalité au niveau de l’entreprise, puisqu’il n’existe plus dans l’entreprise, et le corrigé n’examine pas d’autre qualification de cette reprise. L’employeur invoque des difficultés économiques, donc la règle de l’arrêt SAT sur le choix entre les solutions possibles, qui concerne la réorganisation nécessaire à la sauvegarde de la compétitivité, ne s’applique pas ici. Il s’agit en outre d’une suppression de poste, et l’énoncé ne mentionne aucune modification du contrat que Lucas aurait refusée.</p>
+<p><strong>La conclusion.</strong> Le motif économique est établi. En effet, les difficultés du secteur d’activité commun à Menuiseries du Vercors et à Fenêtres Alpines, les deux sociétés du groupe établies en France, sont réelles, et le bénéfice d’Isoterm Iberica ne compte pas dans leur appréciation. Lucas ne peut donc pas contester son licenciement sur ce premier point. Il reste à vérifier si l’employeur a cherché à le reclasser. La suite du corrigé, avec le reclassement, l’indemnité et le délai, arrive par email.</p>
+<h3>II. L’employeur a-t-il respecté son obligation de reclassement en diffusant cette liste de postes ?</h3>
+<h3>III. Que peut obtenir Lucas, et dans quel délai doit-il agir ?</h3>
+<h4>A. Quelle indemnité Lucas peut-il obtenir ?</h4>
+<h4>B. Dans quel délai Lucas doit-il agir ?</h4>
+</div>
+<!-- 30/11/2026 : questions suivantes retirées, corrigé complet par email et compilation de la matière -->
+<div data-exercice="cas-pratique-licenciement-economique-corrige" data-titre="Cas pratique corrigé sur le licenciement économique dans un groupe" data-tjd-corrige-offert=""></div>
+<aside class="conversion-offer" aria-label="Cas pratiques corrigés Droit du travail L3">
+  <div class="conversion-offer__card">
+    <div class="conversion-offer__visual">
+      <img src="assets/covers/exercices-20260923/cas-pratique-travail-l3.webp" alt="Couverture du PDF Cas pratiques corrigés Droit du travail L3" loading="lazy" width="960" height="540" decoding="async">
+    </div>
+    <div>
+      <p class="conversion-offer__eyebrow">Pour t'entraîner sur toute la matière</p>
+      <p class="conversion-offer__title">Cas pratiques corrigés Droit du travail L3</p>
+      <p class="conversion-offer__summary">La compilation contient douze cas pratiques et trois sujets de partiel corrigés de droit du travail. Les cas pratiques 1 et 2 portent sur la naissance du contrat de travail, et les cas pratiques 6 à 9 sur sa rupture. Tu t’entraînes ainsi sur les autres thèmes du programme avec la même méthode.</p>
+      <button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/cas-pratique-travail-l3/f3a7cab5b137-p001.webp", "assets/apercus/recueils-20261115/cas-pratique-travail-l3/f3a7cab5b137-p002.webp", "assets/apercus/recueils-20261115/cas-pratique-travail-l3/f3a7cab5b137-p003.webp", "assets/apercus/recueils-20261115/cas-pratique-travail-l3/f3a7cab5b137-p005.webp"]' data-apercu-title="Cas pratiques corrigés Droit du travail L3" data-apercu-price="14,99 €" data-apercu-cta="cas-pratique-travail-l3" data-apercu-sub="Le sommaire, puis le début du premier cas pratique corrigé, avec son énoncé."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des cas pratiques corrigés</button>
+      <div class="conversion-offer__choices">
+        <button type="button" class="btn btn--primary" data-tjd-produit="cas-pratique-travail-l3">Acheter les cas pratiques corrigés · 14,99 €</button>
+      </div>
+      <p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+      <p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+    </div>
+  </div>
+</aside>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="container container--narrow">
+<div class="article-produit-inline" data-emplacement="milieu-majeures">
+<img class="article-produit-inline__thumb" src="assets/majeures/travail-l3s1-couleur.webp" width="60" height="80" alt="Couverture des majeures préparées de droit du travail L3 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Majeures préparées</p>
+<p class="article-produit-inline__title">Droit du travail L3 S1, 160 pages</p>
+<p class="article-produit-inline__meta">Une majeure préparée donne la règle de droit déjà rédigée, condition par condition. La majeure 26 traite le licenciement pour motif économique. Elle examine la cause économique et le reclassement préalable, puis l’ordre dans lequel l’employeur choisit les salariés à licencier. Chaque condition est numérotée, avec ses exceptions et les décisions qui l’appliquent, car la majeure sert à rédiger la règle directement dans une copie.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="maj-travail-l3-s1">Acheter les majeures préparées · 14,99 €</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="erreurs">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quelle erreur fait perdre des points sur un cas pratique de licenciement économique ?</h2>
+<h3>Compter la société étrangère bénéficiaire dans le secteur d’activité</h3>
+<p>Le piège consiste à commencer par le bénéfice consolidé du groupe, 240 000 € ici, puis à conclure que le secteur d’activité va bien. L’article L. 1233-3 limite pourtant ce secteur aux entreprises du groupe établies en France, et les 900 000 € d’Isoterm Iberica n’entrent donc pas dans le calcul. Une copie qui les additionne donne une mauvaise réponse à la première question, même si toutes ses règles sont exactes.</p>
+<p>Pour éviter ce piège, tu notes d’abord chaque société du groupe avec son pays, puis tu écartes celles qui sont établies à l’étranger. Tu compares ensuite les chiffres des sociétés qui restent. Une copie qui s’arrête à Menuiseries du Vercors commet l’erreur inverse, car les chiffres de Fenêtres Alpines peuvent changer la réponse. Si le secteur d’activité en France ne connaissait plus de difficultés, l’employeur ne pourrait pas établir les difficultés économiques qu’il invoque, et le licenciement serait dépourvu de cause réelle et sérieuse.</p>
+</div>
+</div>
+</section>
+<section class="section" id="adapter">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Comment adapter cette méthode à un autre énoncé de licenciement économique ?</h2>
+<p>Avec un autre énoncé, tu poses les mêmes trois questions. En revanche, les réponses changent selon la cause que l’employeur invoque et selon les faits de l’énoncé. Pour la première question, un tableau donne les faits à vérifier selon la cause invoquée. Ensuite, un autre tableau relie chaque fait de l’énoncé à la réponse qu’il change.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Les causes du licenciement économique et les faits à vérifier" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Cause invoquée</th><th scope="col">Faits à vérifier</th><th scope="col">Texte</th></tr></thead>
+<tbody>
+<tr><th scope="row">Difficultés économiques</th><td>Un indicateur évolue de façon significative. Si cet indicateur est une baisse des commandes ou du chiffre d’affaires, elle dure au moins le nombre de trimestres prévu pour l’effectif. Le périmètre est celui de l’entreprise ou, dans un groupe, celui du secteur d’activité en France.</td><td>Article L. 1233-3, 1°</td></tr>
+<tr><th scope="row">Mutations technologiques</th><td>Un changement technique supprime ou transforme l’emploi du salarié, et il s’apprécie au niveau de l’entreprise ou, dans un groupe, du secteur d’activité commun en France.</td><td>Article L. 1233-3, 2°</td></tr>
+<tr><th scope="row">Réorganisation nécessaire à la sauvegarde de la compétitivité</th><td>La réorganisation est nécessaire à la sauvegarde de la compétitivité, appréciée au niveau de l’entreprise ou, dans un groupe, du secteur d’activité commun en France, et le juge ne contrôle pas le choix entre les solutions possibles.</td><td>Article L. 1233-3, 3°, et assemblée plénière, 8 décembre 2000, n° 97-44.219</td></tr>
+<tr><th scope="row">Cessation d’activité</th><td>L’entreprise cesse son activité.</td><td>Article L. 1233-3, 4°</td></tr>
+</tbody>
+</table>
+</div>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Variantes d’un énoncé de licenciement économique et réponse qui change" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Si l’énoncé indique</th><th scope="col">La réponse change ainsi</th><th scope="col">Texte ou décision à citer</th></tr></thead>
+<tbody>
+<tr><th scope="row">L’entreprise compte huit salariés</th><td>Une baisse du chiffre d’affaires d’un seul trimestre suffit, comparée au même trimestre de l’année précédente.</td><td>Article L. 1233-3, 1°, a)</td></tr>
+<tr><th scope="row">Toutes les autres sociétés du groupe sont établies à l’étranger</th><td>Le secteur d’activité à examiner se réduit à l’entreprise qui licencie, sauf fraude.</td><td>Article L. 1233-3</td></tr>
+<tr><th scope="row">La liste de postes diffusée ne mentionne pas les critères de départage</th><td>Le licenciement est sans cause réelle et sérieuse, car l’offre de reclassement est imprécise.</td><td>Chambre sociale, 8 janvier 2025, n° 22-24.724, et article D. 1233-2-1</td></tr>
+<tr><th scope="row">Le salarié adhère au contrat de sécurisation professionnelle</th><td>Son contrat est rompu par l’adhésion, et le délai de douze mois court à compter de l’adhésion et n’est opposable au salarié que si la proposition le mentionne.</td><td>Article L. 1233-67</td></tr>
+<tr><th scope="row">Le salarié refuse la modification d’un élément essentiel de son contrat de travail</th><td>Le licenciement qui suit ce refus est un licenciement pour motif économique si la modification repose sur un motif non inhérent à la personne du salarié et si elle est consécutive notamment à l’une des causes de l’article L. 1233-3.</td><td>Article L. 1233-3</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Pour aller plus loin</h3>
+<p>La <a href="fiche-revision-droit-du-travail-l3.html">fiche de révision de droit du travail L3</a> reprend le programme avec les décisions à connaître. Le <a href="cas-pratique-cdd-requalification-corrige.html">cas pratique sur le CDD</a> applique la même méthode à un autre contrat, et le <a href="cas-pratique-corrige-abandon-de-poste.html">cas pratique sur l’abandon de poste</a> traite une autre rupture. Les autres supports de la matière se trouvent dans la page des <a href="formations.html">formations</a>.</p>
+<div class="author-box">
+<img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">167 avis 5/5</a>. J'aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, je leur apprends une méthode qu'ils réutilisent ensuite seuls, à chaque copie. Sur TrajectoireDroit, j'ai donc réuni mes fiches complètes et mes majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir mon profil LinkedIn &#8594;</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur le cas pratique de licenciement économique</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">Comment apprécie-t-on les difficultés économiques quand l’entreprise appartient à un groupe ?</summary><div class="accordion__body"><p>Les difficultés économiques s’apprécient au niveau du secteur d’activité commun à l’entreprise et aux autres entreprises du groupe établies en France, selon l’article L. 1233-3 du Code du travail. L’arrêt Vidéocolor du 5 avril 1995 avait déjà retenu le secteur d’activité du groupe auquel appartient l’entreprise, et l’ordonnance du 22 septembre 2017 a limité ce secteur aux entreprises établies en France, sauf fraude.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Une société du groupe située à l’étranger compte-t-elle dans l’appréciation du motif économique ?</summary><div class="accordion__body"><p>Non, car l’article L. 1233-3 retient seulement les entreprises du groupe établies sur le territoire national, sauf fraude. Le bénéfice d’une société étrangère du groupe ne compense donc pas les difficultés du secteur d’activité en France.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Dans quel délai contester un licenciement pour motif économique ?</summary><div class="accordion__body"><p>Le salarié dispose de douze mois à compter de la notification du licenciement pour saisir le conseil de prud’hommes, selon l’article L. 1235-7 du Code du travail. S’il a adhéré au contrat de sécurisation professionnelle, ces douze mois courent à compter de son adhésion (article L. 1233-67), et ce délai ne lui est opposable que si la proposition de contrat l’a mentionné.</p></div></details>
+</div>
+</div>
+</section>
+<!-- fin-article:pack-ultra -->
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L3 semestre 1 réunit 38 ressources pour 229 €. <a href="pack-ultra.html#pack-ultra-l3-s1">Voir les supports inclus →</a></p></div></section>
+</main>
+
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Droit du travail L3, cas pratique sur le licenciement économique">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Droit du travail L3, cas pratique sur le licenciement économique">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Droit du travail L3</strong>
+      <small>Douze cas pratiques corrigés · 150 pages</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="cas-pratique-travail-l3" aria-label="Acheter les cas pratiques corrigés · 14,99 €">Acheter les cas pratiques corrigés · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=81a894f1" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=5341a4d8" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=04fbc7ad" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+<script src="assets/js/corrige-offert.js?v=302bc259" defer></script>
+<script src="assets/js/corrige-exercice.js?v=72a95c7b" defer></script>
+</body>
+</html>
