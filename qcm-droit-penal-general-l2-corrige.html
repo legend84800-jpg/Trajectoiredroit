@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>QCM droit pénal général L2 corrigé : 12 questions (PDF)</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="Douze QCM de droit pénal général L2 corrigés, avec le barème d’un examen réel et l’explication des propositions pièges. Le PDF complet contient 350 questions.">
+  <link rel="canonical" href="https://trajectoiredroit.com/qcm-droit-penal-general-l2-corrige.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="QCM droit pénal général L2 corrigé : 12 questions (PDF)">
+  <meta property="og:description" content="Douze QCM de droit pénal général L2 corrigés, avec le barème d’un examen réel et l’explication des propositions pièges. Le PDF complet contient 350 questions.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/qcm-droit-penal-general-l2-corrige.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/qcm-droit-penal-general-l2-corrige.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QCM droit pénal général L2 corrigé : 12 questions (PDF)">
+  <meta name="twitter:description" content="Douze QCM de droit pénal général L2 corrigés, avec le barème d’un examen réel et l’explication des propositions pièges. Le PDF complet contient 350 questions.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/qcm-droit-penal-general-l2-corrige.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "QCM droit pénal général L2 corrigé : 12 questions expliquées",
+   "description": "Douze QCM de droit pénal général L2 corrigés, avec le barème d’un examen réel et l’explication des propositions pièges. Le PDF complet contient 350 questions.",
+   "inLanguage": "fr-FR",
+   "datePublished": "2026-12-02",
+   "dateModified": "2026-12-02",
+   "author": {
+    "@type": "Person",
+    "name": "Julien",
+    "jobTitle": "Professeur de droit",
+    "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+    "url": "https://trajectoiredroit.com/a-propos.html",
+    "worksFor": {
+     "@type": "EducationalOrganization",
+     "name": "TrajectoireDroit"
+    }
+   },
+   "publisher": {
+    "@type": "EducationalOrganization",
+    "name": "TrajectoireDroit",
+    "url": "https://trajectoiredroit.com",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+    }
+   },
+   "about": {
+    "@type": "Thing",
+    "name": "QCM corrigés de droit pénal général L2, avec le barème d’un examen réel et l’explication des propositions pièges"
+   },
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://trajectoiredroit.com/qcm-droit-penal-general-l2-corrige.html"
+   },
+   "image": "https://trajectoiredroit.com/assets/blog/qcm-droit-penal-general-l2-corrige.webp"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://trajectoiredroit.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "QCM de droit pénal général L2 corrigés",
+     "item": "https://trajectoiredroit.com/qcm-droit-penal-general-l2-corrige.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Où trouver des QCM de droit pénal général L2 corrigés en PDF ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Cette page corrige gratuitement douze questions, avec la justification de la bonne réponse et des propositions les plus tentantes. Le PDF de QCM de droit pénal général L2 en contient 350, réparties en 20 fiches qui suivent le cours, avec un corrigé justifié pour chaque fiche. Il est vendu avec les flashcards et le paquet Anki dans le produit Flashcards + QCM à 9,99 €."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Combien de points une mauvaise réponse fait-elle perdre à un QCM de droit ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Chaque faculté fixe son barème. Dans l’examen de décembre 2024 pris en exemple, une bonne réponse rapporte 1 point et une mauvaise en retire 0,5. En revanche, l’absence de réponse rapporte 0. Répondre au hasard parmi cinq propositions fait donc perdre 0,2 point en moyenne, et répondre devient rentable dès qu’il reste deux propositions possibles."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Comment réviser avec un QCM de droit pénal ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tu caches d’abord les propositions et tu énonces la règle avec tes mots, puis tu la compares à chaque proposition. Quand tu te trompes, tu ouvres le chapitre correspondant du cours pour relire la règle avec son article."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=6c0e8726">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="portalis.html" role="menuitem">🤖 Portalis IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 199 € au lieu de 209,83 €, 5 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-5 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 31 ressources, 199 € au lieu de 384,69 €, 48 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-48 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">384,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 38 ressources, 229 € au lieu de 479,62 €, 52 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-52 %</span></span>
+                    <span class="megamenu__pack-tile-meta">38 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">479,62 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn, WhatsApp</small></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="portalis.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>Portalis IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">QCM droit pénal général L2 corrigé : 12 questions expliquées</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">Un QCM de droit pénal général teste des règles du Code pénal et du Code de procédure pénale, comme le délai pour poursuivre une infraction ou les conditions de la légitime défense. Chaque proposition se vérifie séparément, car une seule inexactitude suffit à la rendre fausse. Ainsi, ce QCM droit pénal général L2 corrigé contient douze questions et explique, pour chacune, pourquoi les propositions tentantes sont fausses. Le PDF complet réunit 350 questions corrigées.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--primary btn--lg" href="#temps-espace">Commencer les questions →</a>
+<a class="btn btn--outline btn--lg" href="#examen">Le barème d’un examen</a>
+</div>
+<div data-tjd-pdf-offert="matiere" data-id="cas-pratique-penal-general-l1" data-titre="Un cas pratique corrigé en droit pénal général L2, en PDF" data-texte="Je t&#x27;envoie par email l&#x27;énoncé et sa correction complète, rédigée comme une copie de partiel. Tu peux ainsi t&#x27;entraîner sur papier, puis comparer ta réponse avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-qcm-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/flashcards-qcm-penal-general-l1-collection.webp?v=7394d250" alt="Couverture des flashcards et QCM de droit pénal général L2, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async">
+</div>
+<div>
+<p class="conversion-offer__eyebrow">Flashcards et QCM de droit pénal général L2</p>
+<h2 class="conversion-offer__title" id="offre-qcm-titre">Droit pénal général L2, 350 questions de QCM corrigées, avec les flashcards et le paquet Anki</h2>
+<p class="conversion-offer__summary">Le PDF de QCM réunit 350 questions réparties en 20 fiches, de la notion de droit pénal jusqu’à l’extinction de la peine. La page en propose douze, inspirées de ce PDF. Tu peux ainsi juger le niveau des questions avant d’acheter.</p>
+<ul class="conversion-offer__benefits">
+<li>Accès à vie au PDF de QCM, aux flashcards et au paquet de cartes Anki, à importer dans l’application Anki</li>
+<li>Les 20 fiches suivent l’ordre du cours, donc un chapitre se teste juste après sa révision</li>
+</ul>
+<div class="conversion-offer__choices">
+<button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="flashcards-qcm-penal-general-l1">Flashcards + QCM · 9,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="fiche-penal-general-l1">Fiche complète · 14,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="pack-matiere-penal-general-l1">Pack Droit pénal général L2 · 29,98 €</button>
+</div>
+<p class="conversion-offer__note">Paiement sécurisé. Pour revoir le cours avant de t’entraîner, la page de <a href="droit-penal-general-l2.html">droit pénal général L2</a> présente le programme et les notions à connaître.</p>
+<div data-tjd-avis data-matiere="penal-general-l1"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="examen">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#examen">Comment fonctionne un QCM de droit pénal à l’examen</a></li>
+<li><a href="#themes">Les thèmes d’un examen réel</a></li>
+<li><a href="#temps-espace">La loi pénale et la prescription</a></li>
+<li><a href="#responsables">La tentative et la personne responsable d’une infraction</a></li>
+<li><a href="#fin-responsabilite">Ce qui supprime la responsabilité ou alourdit la peine</a></li>
+<li><a href="#pieges">Les propositions fausses qui paraissent vraies</a></li>
+<li><a href="#pdf">Le PDF de QCM</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/qcm-droit-penal-general-l2-corrige.webp" srcset="assets/blog/qcm-droit-penal-general-l2-corrige-640.webp 640w, assets/blog/qcm-droit-penal-general-l2-corrige.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Une grille de réponses de QCM aux cases noircies, posée à côté d’un feutre noir." width="1200" height="675" decoding="async"></figure>
+<h2 id="examen-titre">Comment fonctionne un QCM de droit pénal à l’examen ?</h2>
+<p>Chaque question d’un QCM de droit pénal donne plusieurs propositions, et tu dois repérer celle qui est exacte, ou celles qui le sont quand l’énoncé annonce « plusieurs réponses exactes ». Chaque proposition est une phrase de droit, que tu vérifies à part comme une règle de ton cours.</p>
+<p>L’examen réel de droit pénal général de L2 du 11 décembre 2024 compte 25 questions à traiter en une heure, soit 2 minutes 24 secondes par question. Chaque question comporte cinq propositions, de A à E, dont une seule est exacte. De plus, dix-sept questions offrent une proposition du type « Aucune des autres réponses n’est juste », ce qui oblige à écarter les quatre autres avant de la choisir.</p>
+<p>Vingt questions commencent par une situation, avec des personnes et des faits, et demandent de dire quelle infraction elle constitue ou quelle règle s’applique. Trois partent d’un article du Code pénal, une d’une décision (l’affaire Halimi) et une du cours. Ce QCM d’examen ressemble donc à un cas pratique en miniature.</p>
+<p>Le barème de cet examen donne 1 point pour une bonne réponse, retire 0,5 point pour une mauvaise et ne donne rien en l’absence de réponse. Ainsi, une réponse au hasard parmi cinq propositions fait perdre des points en moyenne. En effet, avec cinq propositions, tu gagnes 1 point une fois sur cinq, soit 0,2 point en moyenne, et tu perds 0,5 point quatre fois sur cinq, soit 0,4 point en moyenne, d’où une perte de 0,2 point. Le tableau donne ce gain moyen selon le nombre de propositions encore possibles, quand tu choisis au hasard parmi elles.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Gain moyen d’une réponse au hasard selon le nombre de propositions encore possibles" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Propositions encore possibles</th><th scope="col">Chance de bonne réponse</th><th scope="col">Gain moyen par question</th></tr></thead>
+<tbody>
+<tr><th scope="row">5 propositions possibles</th><td>1 sur 5</td><td>−0,20 point</td></tr>
+<tr><th scope="row">4 propositions possibles</th><td>1 sur 4</td><td>−0,125 point</td></tr>
+<tr><th scope="row">3 propositions possibles</th><td>1 sur 3</td><td>0 point</td></tr>
+<tr><th scope="row">2 propositions possibles</th><td>1 sur 2</td><td>+0,25 point</td></tr>
+</tbody>
+</table>
+</div>
+<p>Tu élimines donc d’abord les propositions fausses. Quand il t’en reste deux, tu réponds, car le gain moyen devient positif. À trois, tu peux hésiter, puisqu’il est nul. À quatre ou cinq, tu laisses la question blanche. Si l’une d’elles te paraît plus probable que les autres, ta chance dépasse celle du tableau. D’autres facultés ne retirent aucun point pour une mauvaise réponse, et il faut alors répondre à toutes les questions. La consigne placée en tête de l’énoncé donne le barème.</p>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="themes">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quels thèmes tombent dans un examen de droit pénal général de L2 ?</h2>
+<p>Dans l’examen du 11 décembre 2024, les 25 questions se répartissent entre neuf thèmes, d’après le classement que j’en fais.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Les thèmes des 25 questions d’un examen de droit pénal général de L2" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Thème</th><th scope="col">Questions</th></tr></thead>
+<tbody>
+<tr><th scope="row">Application de la loi dans l’espace</th><td>5</td></tr>
+<tr><th scope="row">Légitime défense et autres faits justificatifs</th><td>4</td></tr>
+<tr><th scope="row">Loi pénale dans le temps</th><td>3</td></tr>
+<tr><th scope="row">Complicité et tentative</th><td>3</td></tr>
+<tr><th scope="row">Irresponsabilité et minorité</th><td>3</td></tr>
+<tr><th scope="row">Responsabilité des dirigeants et fautes non intentionnelles</th><td>2</td></tr>
+<tr><th scope="row">Légalité et interprétation</th><td>2</td></tr>
+<tr><th scope="row">Qualification des infractions</th><td>2</td></tr>
+<tr><th scope="row">Droit de l’Union européenne</th><td>1</td></tr>
+</tbody>
+</table>
+</div>
+<p>Cet examen est un exemple unique, mais il montre que l’application de la loi dans l’espace et les faits justificatifs forment à eux deux plus du tiers du questionnaire, soit neuf questions sur vingt-cinq, et que les questions couvrent une grande partie du programme. C’est pourquoi les douze questions suivantes reprennent plusieurs de ces thèmes. Tu peux essayer d’y répondre avant d’ouvrir la justification.</p>
+</div>
+</div>
+</section>
+<section class="section" id="questions">
+<div class="container container--narrow">
+<div class="prose">
+<h2 id="temps-espace">Comment répondre aux QCM sur la loi pénale et la prescription ?</h2>
+<p>Ces quatre questions portent sur la loi pénale (ce qu’elle peut prévoir, quand et où elle s’applique) et sur le délai pour poursuivre. Avant de regarder les propositions, formule la règle avec tes mots, comme dans une question de cours.</p>
+<h3 id="question-1">Question 1. Un décret qui punit une contravention d’emprisonnement</h3>
+<p>Un décret du Premier ministre crée une contravention punie de six mois d’emprisonnement. Un homme est poursuivi pour cette contravention. Le juge peut-il le condamner à cette peine ?</p>
+<ol type="A">
+<li>Oui, car un décret peut créer toutes les infractions dès sa publication</li>
+<li>Oui, car le règlement détermine les contraventions et fixe leurs peines</li>
+<li>Non, car une peine d’emprisonnement ne peut pas être prévue par un règlement</li>
+<li>Non, car le juge ne peut jamais appliquer un décret en matière pénale</li>
+</ol>
+<details class="accordion__item"><summary class="accordion__trigger">Voir la réponse et la justification (fiche 9 du PDF)</summary><div class="accordion__body"><p><strong>Réponse : C.</strong></p>
+<p>Le principe de légalité (articles 111-2 et 111-3 du Code pénal) impose qu’un texte prévoie l’infraction et sa peine avant qu’on puisse punir quelqu’un. La loi est le texte voté par le Parlement. Elle détermine les crimes et les délits, plus graves que les contraventions, et fixe leurs peines. En revanche, le règlement est un texte pris par le gouvernement, comme un décret du Premier ministre. Il détermine seulement les contraventions et fixe leurs peines « dans les limites et selon les distinctions établies par la loi » (article 111-2). Or une contravention est une infraction que la loi punit d’une amende de 3 000 euros au maximum (article 131-13). De plus, la liste des peines prévues pour les contraventions ne contient pas l’emprisonnement (article 131-12). Un décret ne peut donc pas prévoir six mois d’emprisonnement (article 111-2, alinéa 2).</p>
+<p>La proposition B est la plus tentante, parce que le règlement fixe bien les peines des contraventions. Il le fait pourtant dans les limites que la loi établit, et ces limites excluent l’emprisonnement. La proposition A donne au règlement le pouvoir de créer des crimes et des délits, que l’article 111-2 réserve à la loi. La proposition D est fausse aussi, car le règlement détermine les contraventions et le juge pénal applique donc les décrets qui les créent.</p></div></details>
+<h3 id="question-2">Question 2. Jusqu’à quel moment une loi pénale plus douce peut-elle s’appliquer à des faits commis avant son entrée en vigueur ?</h3>
+<ol type="A">
+<li>Tant que le tribunal n’a pas rendu son jugement de première instance</li>
+<li>Tant qu’aucune condamnation n’est passée en force de chose jugée</li>
+<li>Tant que le procureur n’a pas engagé les poursuites</li>
+<li>Tant que le condamné n’a pas commencé à exécuter sa peine</li>
+</ol>
+<details class="accordion__item"><summary class="accordion__trigger">Voir la réponse et la justification (fiche 6 du PDF)</summary><div class="accordion__body"><p><strong>Réponse : B.</strong></p>
+<p>La loi pénale ne s’applique en principe qu’aux faits commis après son entrée en vigueur (article 112-1 du Code pénal, alinéas 1 et 2). L’exception concerne la loi plus douce, soit une loi nouvelle moins sévère, qui s’applique aux infractions commises avant son entrée en vigueur « n’ayant pas donné lieu à une condamnation passée en force de chose jugée » (alinéa 3). Une telle condamnation est définitive, car ni l’appel ni le pourvoi en cassation ne peuvent plus l’attaquer. Tant que l’appel ou le pourvoi en cassation reste ouvert, la loi plus douce profite donc au prévenu.</p>
+<p>La proposition A est la plus tentante, parce que le premier jugement semble clore l’affaire. Pourtant, il peut encore être attaqué en appel, et la cour d’appel applique alors la loi plus douce. Après une condamnation définitive, la loi plus douce ne réduit plus la peine prononcée. Une loi nouvelle qui supprime l’infraction arrête en revanche l’exécution de la peine (article 112-4, alinéa 2).</p></div></details>
+<h3 id="question-3">Question 3. Quand une infraction est-elle réputée commise sur le territoire de la République ?</h3>
+<ol type="A">
+<li>Dès que son résultat dommageable se produit en France</li>
+<li>Dès que son auteur est arrêté en France</li>
+<li>Dès que tous ses faits constitutifs ont eu lieu en France</li>
+<li>Dès qu’un seul de ses faits constitutifs a eu lieu en France</li>
+</ol>
+<details class="accordion__item"><summary class="accordion__trigger">Voir la réponse et la justification (fiche 7 du PDF)</summary><div class="accordion__body"><p><strong>Réponse : D.</strong></p>
+<p>La loi pénale française s’applique aux infractions commises sur le territoire de la République (article 113-2 du Code pénal, alinéa 1). Une infraction y est « réputée commise » dès « qu’un de ses faits constitutifs a eu lieu sur ce territoire » (alinéa 2). Un fait constitutif est un élément de l’infraction. Pour une escroquerie, ce sont par exemple les manœuvres qui trompent la victime et la remise de l’argent. Si l’escroc trompe sa victime depuis la France et que celle-ci lui remet l’argent à l’étranger, un seul fait constitutif, les manœuvres, a eu lieu en France. La loi française s’applique donc à l’infraction entière.</p>
+<p>La proposition A est tentante, car le résultat dommageable, quand il fait partie de l’infraction, la rattache bien à la France. Il n’est pourtant qu’un fait constitutif parmi d’autres, et n’importe lequel suffit. Cette proposition ne donne donc pas la règle générale de l’article 113-2, alinéa 2, que seule la proposition D énonce. La proposition C exige trop, puisqu’un seul fait en France suffit. Enfin, la proposition B confond le lieu de l’arrestation avec le lieu de l’infraction.</p></div></details>
+<h3 id="question-4">Question 4. Quels sont les délais de droit commun de prescription de l’action publique pour un crime, un délit et une contravention ?</h3>
+<ol type="A">
+<li>10 ans, 3 ans et 1 an</li>
+<li>20 ans, 6 ans et 3 ans</li>
+<li>30 ans, 10 ans et 1 an</li>
+<li>20 ans, 6 ans et 1 an</li>
+</ol>
+<details class="accordion__item"><summary class="accordion__trigger">Voir la réponse et la justification (fiche 8 du PDF)</summary><div class="accordion__body"><p><strong>Réponse : D.</strong></p>
+<p>L’action publique est le droit de poursuivre l’auteur d’une infraction devant un juge. Elle se prescrit, autrement dit le procureur ne peut plus poursuivre une fois le délai passé. Les articles 7, 8 et 9 du Code de procédure pénale fixent ce délai à vingt ans pour les crimes, six ans pour les délits et un an pour les contraventions, à compter du jour de l’infraction.</p>
+<p>La proposition A reprend l’ancien droit, car la loi du 27 février 2017 a doublé les délais des crimes et des délits. La proposition B donne les délais de prescription de la peine, une prescription qui court après la condamnation définitive (articles 133-2 à 133-4 du Code pénal). Cette prescription concerne l’exécution d’une peine déjà prononcée, alors que la prescription de l’action publique concerne le droit de poursuivre. Des délais particuliers existent pour certaines infractions. Par exemple, les crimes de terrorisme se prescrivent par trente ans, et le génocide comme les crimes contre l’humanité ne se prescrivent jamais.</p></div></details>
+</div></div></section>
+<section class="section" style="padding-top:0">
+<div class="container container--narrow">
+<div class="article-produit-inline" data-emplacement="milieu-fiche">
+<img class="article-produit-inline__thumb" src="assets/covers/fiche-penal-general-l1.webp?v=1a54d99c" width="60" height="80" alt="Couverture de la fiche complète de droit pénal général L2" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Fiche complète</p>
+<p class="article-produit-inline__title">Droit pénal général L2, 109 pages</p>
+<p class="article-produit-inline__meta">La fiche complète contient le cours que ces questions testent. Ses 20 chapitres portent les mêmes titres que les 20 fiches du PDF de QCM. Quand une question te surprend, le chapitre correspondant explique la règle qu’elle teste.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="fiche-penal-general-l1">Acheter la fiche complète · 14,99 €</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container container--narrow"><div class="prose">
+<h2 id="responsables">Comment répondre aux QCM sur la tentative et sur la personne responsable d’une infraction ?</h2>
+<p>La première question porte sur la tentative, soit une infraction commencée puis arrêtée par un obstacle extérieur. Les quatre autres portent sur la personne responsable de l’infraction, qu’il s’agisse du dirigeant, du chef d’entreprise, du complice ou de la personne morale. Pour chacune, tu cherches d’abord le texte qui pose la règle.</p>
+<h3 id="question-5">Question 5. Dans lesquelles de ces situations la tentative d’une infraction est-elle constituée ? (plusieurs réponses exactes)</h3>
+<ol type="A">
+<li>Un cambrioleur est entré dans une maison pour voler, puis il a renoncé de lui-même et il est ressorti sans rien prendre.</li>
+<li>Un cambrioleur n’arrive pas à ouvrir un coffre-fort, qui résiste, et il s’enfuit.</li>
+<li>Un voleur a déjà glissé la main dans le sac d’une passante quand un passant l’attrape par le bras.</li>
+<li>Un voleur, pris de remords, rend le portefeuille qu’il vient de prendre.</li>
+</ol>
+<details class="accordion__item"><summary class="accordion__trigger">Voir la réponse et la justification (fiche 10 du PDF)</summary><div class="accordion__body"><p><strong>Réponses : B et C.</strong></p>
+<p>Selon l’article 121-5 du Code pénal, la tentative suppose un commencement d’exécution. Elle doit aussi avoir été arrêtée ou avoir échoué à cause de circonstances extérieures, car elle « n’a été suspendue ou n’a manqué son effet qu’en raison de circonstances indépendantes de la volonté de son auteur ». Le commencement d’exécution est un acte qui tend directement à commettre l’infraction, comme forcer un coffre ou glisser la main dans un sac.</p>
+<p>Dans les situations B et C, tu constates qu’une cause extérieure arrête l’auteur, par exemple la résistance du coffre ou le passant qui l’attrape. La tentative est donc constituée. En revanche, dans la situation A, l’auteur s’arrête de lui-même avant la fin de l’infraction. Ce désistement volontaire efface la tentative, car l’arrêt vient de la seule volonté de l’auteur. Enfin, dans la situation D, le vol est déjà consommé (achevé), et le remords qui suit, appelé repentir actif, ne le supprime pas. Le juge peut en tenir compte pour fixer la peine. Une tentative constituée est punie pour un crime, ou pour un délit quand la loi le prévoit, comme pour le vol (articles 121-4 et 311-13), mais jamais pour une contravention. Le <a href="exemple-cas-pratique-corrige-droit-penal.html">cas pratique corrigé sur la tentative</a> applique ces règles à un énoncé complet.</p></div></details>
+<h3 id="question-6">Question 6. Un directeur de stade poursuivi pour homicide involontaire</h3>
+<p>Le directeur d’un stade a reçu plusieurs alertes écrites sur une rambarde de tribune mal fixée, mais il n’a pas fait fermer la tribune. Un spectateur est alors tombé et il est mort. Le directeur n’a pas causé lui-même la chute. Quelle faute faut-il établir pour le condamner pour homicide involontaire ?</p>
+<ol type="A">
+<li>Une simple faute d’imprudence ou de négligence</li>
+<li>Une faute délibérée ou une faute caractérisée</li>
+<li>Une faute intentionnelle de mettre le spectateur en danger</li>
+<li>Une faute lourde, au sens du droit de la responsabilité civile</li>
+</ol>
+<details class="accordion__item"><summary class="accordion__trigger">Voir la réponse et la justification (fiche 11 du PDF)</summary><div class="accordion__body"><p><strong>Réponse : B.</strong></p>
+<p>L’article 121-3 du Code pénal distingue deux situations. Quand la personne a causé directement le dommage, une simple faute d’imprudence ou de négligence suffit (alinéa 3), comme pour le chauffeur qui renverse un piéton par inattention. En revanche, quand elle a seulement créé ou contribué à créer la situation qui a permis le dommage, ou n’a pas pris les mesures pour l’éviter, la causalité est indirecte. La personne est alors un auteur indirect, et la loi exige une faute plus grave (alinéa 4). Le directeur du stade est dans ce cas, puisqu’il n’a pas pris les mesures qui auraient évité la chute, comme la fermeture de la tribune.</p>
+<p>Il faut donc établir soit une faute délibérée, soit une faute caractérisée. La faute délibérée est la violation manifestement délibérée d’une obligation particulière de prudence ou de sécurité prévue par la loi ou le règlement, que la personne a choisi de violer. La faute caractérisée, en revanche, est celle qui exposait autrui à un risque d’une particulière gravité que le directeur ne pouvait ignorer, et elle n’exige aucun texte précis. Les alertes ignorées servent ici à prouver qu’il connaissait le risque.</p>
+<p>Dans un <a href="arret-agent-forestier-faute-caracterisee-2002-explique.html">arrêt du 13 novembre 2002</a>, la chambre criminelle de la Cour de cassation approuve ainsi la condamnation, pour faute caractérisée, d’un agent forestier qui avait constaté qu’un tronc coupé était dangereux et n’avait rien fait pendant plusieurs heures, alors qu’un enfant en est mort. La proposition A suffit seulement contre l’auteur direct. La proposition C décrit une intention que l’homicide involontaire n’exige pas, et la faute lourde de la proposition D appartient au droit civil.</p>
+<p>Dans un cas pratique, tu examines le lien direct ou indirect entre le comportement et le dommage avec l’élément matériel de l’infraction, puis la gravité de la faute avec l’élément moral.</p></div></details>
+<h3 id="question-7">Question 7. Une délégation de pouvoirs qui décharge le chef d’entreprise de sa responsabilité</h3>
+<p>Un chef d’entreprise veut échapper à sa responsabilité pénale pour une infraction commise dans son entreprise, à laquelle il n’a pas personnellement pris part. Il invoque une délégation de pouvoirs. Il a confié une mission à un subordonné, qu’on appelle le délégataire. De quelles qualités le délégataire doit-il être pourvu ? (plusieurs réponses exactes)</p>
+<ol type="A">
+<li>La compétence nécessaire</li>
+<li>L’autorité nécessaire</li>
+<li>Les moyens nécessaires</li>
+<li>Un contrat de délégation écrit et enregistré</li>
+</ol>
+<details class="accordion__item"><summary class="accordion__trigger">Voir la réponse et la justification (fiche 12 du PDF)</summary><div class="accordion__body"><p><strong>Réponses : A, B et C.</strong></p>
+<p>Le chef d’entreprise est en principe responsable des infractions aux règles qu’il doit faire respecter dans son entreprise, comme celles de la réglementation économique. Dans deux arrêts du 11 mars 1993, la chambre criminelle de la Cour de cassation juge pourtant que, sauf si la loi en dispose autrement, le chef d’entreprise qui n’a pas personnellement pris part à l’infraction peut s’exonérer de sa responsabilité « s’il rapporte la preuve » qu’il a délégué ses pouvoirs à une personne « pourvue de la compétence, de l’autorité et des moyens nécessaires ».</p>
+<p>La compétence est la connaissance nécessaire pour accomplir la mission, l’autorité est le pouvoir de donner des ordres au personnel, et les moyens sont le budget et le matériel du délégataire. Le chef d’entreprise doit prouver ces trois éléments. Un responsable d’atelier chargé de la sécurité des machines, qui ne peut pas faire arrêter une machine dangereuse, n’est donc pas un délégataire valable. Enfin, la proposition D ajoute un écrit enregistré que la formule de ces arrêts ne mentionne pas.</p></div></details>
+<h3 id="question-8">Question 8. Lesquelles de ces conditions faut-il réunir pour retenir la complicité d’un crime ou d’un délit ? (plusieurs réponses exactes)</h3>
+<ol type="A">
+<li>Un fait principal punissable</li>
+<li>Un acte de complicité prévu par l’article 121-7</li>
+<li>L’intention de participer à l’infraction</li>
+<li>Un préjudice subi par une victime identifiée</li>
+</ol>
+<details class="accordion__item"><summary class="accordion__trigger">Voir la réponse et la justification (fiche 13 du PDF)</summary><div class="accordion__body"><p><strong>Réponses : A, B et C.</strong></p>
+<p>Le complice est puni comme l’auteur (article 121-6 du Code pénal), à trois conditions. La première est un fait principal punissable, soit une infraction que l’auteur a commise, ou qu’il a tentée quand la loi punit cette tentative, parce que la responsabilité du complice dépend de cette infraction. La deuxième est un acte de complicité prévu par l’article 121-7. Cet acte est soit l’aide ou l’assistance qui facilite la préparation ou la consommation (l’achèvement) de l’infraction, soit la provocation à la commettre par l’un des moyens que le texte énumère, comme une promesse ou une menace, soit les instructions données pour la commettre. Enfin, la troisième est l’intention, car le complice agit « sciemment » et sait qu’il participe à une infraction.</p>
+<p>La proposition D est fausse, car aucun préjudice n’est exigé. La complicité d’une tentative punissable est elle aussi punissable, même quand personne n’a subi de dommage. Le <a href="cas-pratique-complicite-droit-penal-corrige.html">cas pratique corrigé sur la complicité</a> applique ces trois conditions à quatre personnes.</p></div></details>
+<h3 id="question-9">Question 9. À quelles conditions une personne morale peut-elle être condamnée pénalement, selon l’article 121-2 du Code pénal ?</h3>
+<ol type="A">
+<li>Pour toute infraction commise par n’importe lequel de ses salariés, dans l’exercice de ses fonctions</li>
+<li>Pour une infraction commise par l’un de ses organes ou représentants, pour son compte</li>
+<li>Pour une faute propre à la personne morale, distincte de celle de ses dirigeants</li>
+<li>Pour une infraction dont la personne morale a effectivement tiré un profit</li>
+</ol>
+<details class="accordion__item"><summary class="accordion__trigger">Voir la réponse et la justification (fiche 14 du PDF)</summary><div class="accordion__body"><p><strong>Réponse : B.</strong></p>
+<p>Une personne morale est un groupement qui a une existence juridique propre, comme une société ou une association. C’est pourquoi l’article 121-2 du Code pénal rend les personnes morales, à l’exclusion de l’État, responsables des infractions commises « pour leur compte, par leurs organes ou représentants ». Un organe est une personne ou un groupe de personnes qui dirige la personne morale selon la loi ou les statuts, comme le gérant ou le conseil d’administration. Un représentant, en revanche, est une personne qui a reçu le pouvoir d’agir à la place de la personne morale, par exemple un salarié titulaire d’une délégation de pouvoirs.</p>
+<p>Un salarié sans délégation n’engage donc pas la responsabilité de la personne morale, ce qui rend la proposition A fausse. L’infraction doit aussi être commise pour le compte de la personne morale, par exemple en lui faisant économiser une dépense. Le profit de la proposition D est un indice que cette condition est remplie, mais la loi n’exige pas ce profit. La proposition C est fausse, car la personne morale est responsable de l’infraction de son organe ou de son représentant, sans qu’une faute lui soit propre.</p>
+<p>La responsabilité de la personne morale n’exclut pas celle des personnes physiques (les êtres humains) auteurs ou complices des mêmes faits (alinéa 3). La page sur la <a href="la-responsabilite-penale-des-personnes-morales.html">responsabilité pénale des personnes morales</a> détaille ces conditions.</p></div></details>
+<h2 id="fin-responsabilite">Quand la responsabilité pénale disparaît ou la peine s’alourdit ?</h2>
+<p>Les trois dernières questions portent sur ce qui supprime la responsabilité, comme la légitime défense, et sur ce qui alourdit la peine encourue, comme la récidive.</p>
+<h3 id="question-10">Question 10. En quoi la légitime défense des biens est-elle plus exigeante que celle des personnes ? (plusieurs réponses exactes)</h3>
+<ol type="A">
+<li>Elle exige que le propriétaire du bien soit présent sur les lieux.</li>
+<li>Elle s’applique seulement si le bien a une grande valeur.</li>
+<li>Elle permet seulement de répondre à un crime ou à un délit.</li>
+<li>L’acte de défense doit être « strictement nécessaire » au but poursuivi.</li>
+</ol>
+<details class="accordion__item"><summary class="accordion__trigger">Voir la réponse et la justification (fiche 15 du PDF)</summary><div class="accordion__body"><p><strong>Réponses : C et D.</strong></p>
+<p>L’article 122-5 du Code pénal contient deux règles. L’alinéa 1 protège les personnes. Il exige une atteinte injustifiée et une riposte accomplie « dans le même temps », commandée par la nécessité de la défense et proportionnée à la gravité de l’atteinte. En revanche, l’alinéa 2 protège les biens, avec des conditions plus fortes. Il vise l’acte qui interrompt l’exécution d’un « crime ou d’un délit contre un bien », comme un vol. Une simple contravention, comme un dégât léger, ne suffit donc pas (proposition C). De plus, l’acte doit être « strictement nécessaire au but poursuivi » (proposition D), avec des moyens proportionnés à la gravité de l’infraction. Enfin, il ne peut jamais être un homicide volontaire.</p>
+<p>La proposition B est fausse, car le texte ne fixe aucune valeur minimale pour le bien. La proposition A est fausse aussi. L’alinéa 2 vise un crime ou un délit « contre un bien » et n’exige ni que le bien appartienne à celui qui se défend, ni que son propriétaire soit présent. Celui qui défend le bien d’autrui est donc protégé comme le propriétaire. Si ton énoncé décrit un vol qu’une personne interrompt, la page sur la <a href="la-legitime-defense-en-droit-penal.html">légitime défense en droit pénal</a> détaille ces conditions.</p></div></details>
+<h3 id="question-11">Question 11. Après l’affaire Halimi, la loi du 24 janvier 2022 a modifié le Code pénal. Lesquelles de ces propositions sont exactes ? (plusieurs réponses exactes)</h3>
+<ol type="A">
+<li>La réduction de peine pour altération temporaire du discernement disparaît quand l’altération vient d’une consommation volontaire de substances psychoactives, de façon illicite ou manifestement excessive.</li>
+<li>Toute personne qui a consommé des stupéfiants avant les faits devient pénalement responsable.</li>
+<li>L’irresponsabilité est écartée quand la personne a consommé volontairement des substances psychoactives pour commettre l’infraction ou en faciliter la commission.</li>
+<li>Les affaires déjà jugées avant cette loi sont rejugées selon la nouvelle règle.</li>
+</ol>
+<details class="accordion__item"><summary class="accordion__trigger">Voir la réponse et la justification (fiche 16 du PDF)</summary><div class="accordion__body"><p><strong>Réponses : A et C.</strong></p>
+<p>L’article 122-1, alinéa 1, du Code pénal rend irresponsable la personne dont un trouble psychique ou neuropsychique a aboli le discernement ou le contrôle de ses actes au moment des faits. Dans l’<a href="arret-halimi-2021-explique.html">arrêt Halimi</a> du 14 avril 2021, un homme poursuivi pour avoir tué une femme pendant un délire (bouffée délirante) lié à une consommation régulière de cannabis est déclaré irresponsable. La chambre criminelle confirme cette irresponsabilité, car ces dispositions « ne distinguent pas selon l’origine du trouble psychique ». La chambre de l’instruction avait toutefois relevé que rien n’indiquait que cet homme savait que cet usage pouvait entraîner un tel délire.</p>
+<p>La loi du 24 janvier 2022 a notamment ajouté deux articles. L’article 122-1-1 refuse l’irresponsabilité pénale quand l’abolition temporaire du discernement vient d’une consommation volontaire de substances psychoactives, comme l’alcool ou le cannabis, faite peu avant l’action. Cette consommation doit aussi avoir eu pour but de commettre l’infraction, ou une infraction de même nature, ou d’en faciliter la commission (proposition C). Une altération du discernement est un trouble moins grave que l’abolition. La personne reste punissable, mais sa peine privative de liberté encourue est en principe réduite du tiers (article 122-1, alinéa 2). L’article 122-1-2 supprime cette réduction du tiers pour l’altération temporaire du discernement quand elle vient d’une consommation volontaire de ces substances, de façon illicite ou manifestement excessive (proposition A).</p>
+<p>La proposition B généralise à tort, car l’article 122-1-1 vise seulement la consommation faite pour commettre l’infraction ou en faciliter la commission. La proposition D est fausse aussi, puisque cette loi est plus sévère que le droit antérieur et que la loi pénale plus sévère ne s’applique pas aux faits commis avant son entrée en vigueur (article 112-1).</p></div></details>
+<h3 id="question-12">Question 12. Quelle différence sépare la récidive légale de la réitération d’infractions ?</h3>
+<ol type="A">
+<li>La réitération augmente la peine encourue, alors que la récidive la laisse inchangée.</li>
+<li>La récidive suppose deux infractions jugées dans la même procédure.</li>
+<li>La récidive augmente la peine encourue, alors que la réitération la laisse inchangée.</li>
+<li>La réitération suppose qu’aucune condamnation définitive ne précède la nouvelle infraction.</li>
+</ol>
+<details class="accordion__item"><summary class="accordion__trigger">Voir la réponse et la justification (fiche 18 du PDF)</summary><div class="accordion__body"><p><strong>Réponse : C.</strong></p>
+<p>Dans les deux cas, la personne a déjà été condamnée définitivement, puis elle commet une nouvelle infraction. La différence tient à cette nouvelle infraction, qui doit entrer dans l’un des cas et des délais que la loi prévoit pour la récidive légale (articles 132-8 et suivants du Code pénal). Par exemple, une personne condamnée définitivement pour un délit commet le même délit dans les cinq ans qui suivent l’expiration ou la prescription de sa précédente peine (article 132-10). Elle est en état de récidive légale, et le maximum des peines d’emprisonnement et d’amende encourues est doublé.</p>
+<p>Quand la nouvelle infraction ne répond pas à ces conditions, il y a seulement réitération (article 132-16-7). La peine encourue reste la même, mais la nouvelle peine s’ajoute aux peines déjà définitivement prononcées, sans plafond et sans que le juge puisse les fondre en une seule. La proposition B est fausse, car la récidive suppose au contraire une condamnation définitive avant la nouvelle infraction. La proposition D est fausse aussi, car elle décrit le concours d’infractions, où une personne commet une infraction avant d’avoir été définitivement condamnée pour une autre (article 132-2). La proposition A inverse les effets de la récidive et de la réitération. La page sur la <a href="la-recidive-en-droit-penal.html">récidive en droit pénal</a> détaille les cas et les délais.</p></div></details>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="pieges">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Comment repérer une proposition fausse qui paraît vraie ?</h2>
+<p>Les douze corrigés montrent quatre façons de rendre une proposition fausse tout en la faisant paraître exacte. Quand tu reconnais la façon utilisée, tu écartes la proposition plus vite.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Les quatre façons de rendre une proposition fausse" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Piège</th><th scope="col">Exemples dans cette page</th><th scope="col">Réflexe</th></tr></thead>
+<tbody>
+<tr><th scope="row">Un mot absolu</th><td>« Le juge ne peut jamais appliquer un décret en matière pénale » (question 1), « Toute personne qui a consommé des stupéfiants avant les faits devient pénalement responsable » (question 11)</td><td>Chercher dans le texte l’exception qui limite le mot absolu, comme les contraventions que l’article 111-2 confie au règlement.</td></tr>
+<tr><th scope="row">Deux notions voisines confondues</th><td>Les délais de prescription de la peine pris pour ceux de l’action publique (question 4), le concours d’infractions pris pour une réitération (question 12)</td><td>Dire d’abord quelle notion la proposition décrit, puis la comparer à celle que la question demande.</td></tr>
+<tr><th scope="row">Une condition qui n’existe pas</th><td>Un écrit enregistré pour la délégation de pouvoirs (question 7), un préjudice pour la complicité (question 8), une valeur minimale pour la légitime défense des biens (question 10)</td><td>Retrouver dans le texte, dans l’arrêt ou dans le cours le fondement de la condition. Si aucune de ces sources ne la pose, la proposition est fausse.</td></tr>
+<tr><th scope="row">Une règle étendue ou inversée</th><td>N’importe quel salarié qui engage la responsabilité de la personne morale (question 9), la réitération qui augmente la peine encourue à la place de la récidive (question 12)</td><td>Refaire le raisonnement avec les mots de la loi, sans se fier à l’impression que donne la proposition.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="pdf">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Que contient le PDF de QCM de droit pénal général L2 ?</h2>
+<p>Le PDF réunit 350 questions réparties en 20 fiches. Chaque fiche se termine par un corrigé justifié, qui donne la clé des réponses, puis explique pourquoi la bonne réponse est juste et pourquoi la proposition la plus tentante est fausse.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Le nombre de questions du PDF par bloc du programme" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Bloc du programme</th><th scope="col">Fiches</th><th scope="col">Questions</th></tr></thead>
+<tbody>
+<tr><th scope="row">Notion, histoire, sources et principe de légalité</th><td>Fiches 1 à 5</td><td>86</td></tr>
+<tr><th scope="row">Loi pénale dans le temps et dans l’espace, classification et élément légal</th><td>Fiches 6 à 9</td><td>70</td></tr>
+<tr><th scope="row">Élément matériel et tentative, élément moral, responsabilité personnelle, complicité et personnes morales</th><td>Fiches 10 à 14</td><td>88</td></tr>
+<tr><th scope="row">Faits justificatifs et non-imputabilité</th><td>Fiches 15 et 16</td><td>35</td></tr>
+<tr><th scope="row">Peines, détermination, exécution et extinction</th><td>Fiches 17 à 20</td><td>71</td></tr>
+</tbody>
+</table>
+</div>
+<p>Les flashcards et le paquet Anki, qui font partie du même produit, servent à mémoriser les règles que tu rates.</p>
+<aside class="key-callout" data-emplacement="pour-aller-plus-loin">
+<div class="key-callout__label">Pour aller plus loin</div>
+<ul>
+<li><a href="sujets-droit-penal-general-l2.html">Les sujets de droit pénal général L2 avec corrigé</a>, pour s’entraîner à la dissertation et au cas pratique</li>
+<li><a href="cas-pratique-legitime-defense-corrige.html">Un cas pratique corrigé sur la légitime défense</a>, qui applique l’article 122-5 à une situation complète</li>
+</ul>
+</aside>
+<div class="author-box">
+<img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">167 avis 5/5</a>. J'aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, je leur apprends une méthode qu'ils réutilisent ensuite seuls, à chaque copie. Sur TrajectoireDroit, j'ai donc réuni mes fiches complètes et mes majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir mon profil LinkedIn &#8594;</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur les QCM de droit pénal général</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">Où trouver des QCM de droit pénal général L2 corrigés en PDF ?</summary><div class="accordion__body"><p>Cette page corrige gratuitement douze questions, avec la justification de la bonne réponse et des propositions les plus tentantes. Le PDF de QCM de droit pénal général L2 en contient 350, réparties en 20 fiches qui suivent le cours, avec un corrigé justifié pour chaque fiche. Il est vendu avec les flashcards et le paquet Anki dans le produit Flashcards + QCM à 9,99 €.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Combien de points une mauvaise réponse fait-elle perdre à un QCM de droit ?</summary><div class="accordion__body"><p>Chaque faculté fixe son barème. Dans l’examen de décembre 2024 pris en exemple, une bonne réponse rapporte 1 point et une mauvaise en retire 0,5. En revanche, l’absence de réponse rapporte 0. Répondre au hasard parmi cinq propositions fait donc perdre 0,2 point en moyenne, et répondre devient rentable dès qu’il reste deux propositions possibles.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Comment réviser avec un QCM de droit pénal ?</summary><div class="accordion__body"><p>Tu caches d’abord les propositions et tu énonces la règle avec tes mots, puis tu la compares à chaque proposition. Quand tu te trompes, tu ouvres le chapitre correspondant du cours pour relire la règle avec son article.</p></div></details>
+</div>
+</div>
+</section>
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L2 semestre 1 réunit les ressources du premier semestre de L2 pour 199 €, dont les cas pratiques corrigés et la fiche complète de droit pénal général. <a href="pack-ultra.html#pack-ultra-l2-s1">Voir les supports inclus →</a></p></div></section>
+</main>
+
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+            <a href="https://whatsapp.com/channel/0029Vb9a3KIFsn0mFSNjE52b" aria-label="WhatsApp" target="_blank" rel="noopener" data-canal="pied-de-page"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.9L0 24l6.3-1.6A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Droit pénal général L2, QCM corrigés">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Droit pénal général L2, QCM corrigés">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Droit pénal général L2</strong>
+      <small>350 questions de QCM corrigées</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="flashcards-qcm-penal-general-l1" aria-label="Acheter les flashcards et QCM · 9,99 €">Acheter les flashcards et QCM · 9,99 €</button>
+  </div>
+
+  <script src="assets/js/achat.js?v=81a894f1" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=dd4b8c20" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=04fbc7ad" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+</body>
+</html>
