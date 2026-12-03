@@ -18,7 +18,9 @@ test('la confirmation du corrigé de constitutionnel ouvre la liste des intitul�
   const sujets = 'sujets-droit-constitutionnel-l1.html';
   for (const [fichier, lien] of [[sujets, '#sujets-pdf'], ['dissertation-separation-des-pouvoirs-corrige.html', sujets + '#sujets-pdf']]) {
     const page = fs.readFileSync(path.join(racine, fichier), 'utf8');
-    assert.match(page, /data-id="dissertation-separation-des-pouvoirs-corrige" data-tjd-suite="suite-corrige-constitutionnel"/);
+    // Depuis le 02/12, la page des sujets offre « La Constitution doit-elle toujours être écrite ? » (corrigé coupé sur la page).
+    const id = fichier === sujets ? 'sujets-droit-constitutionnel-l1' : 'dissertation-separation-des-pouvoirs-corrige';
+    assert.match(page, new RegExp('data-id="' + id + '" data-tjd-suite="suite-corrige-constitutionnel"'));
     if (fichier !== sujets) assert.match(page, /data-exercice="dissertation-separation-des-pouvoirs-corrige" data-tjd-suite="suite-corrige-constitutionnel"/);
     const suite = page.match(/<template id="suite-corrige-constitutionnel">([\s\S]*?)<\/template>/)[1];
     assert.ok(suite.includes(`href="${lien}">Voir les dix intitulés de la compilation</a>`));
