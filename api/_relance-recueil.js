@@ -129,8 +129,8 @@ function construireEmailRelance(d, lienStop) {
       gras: ["fait l’exercice sans regarder la correction"],
     },
     {
-      texte: `Pour progresser en ${d.EXERCICE}, il faut refaire ce travail sur d’autres sujets de la même matière afin de maîtriser les différents thèmes de cette dernière. Ainsi, en t’exerçant sur des exercices spécifiquement adaptés à tout ton cours, tu développes un niveau qui te permettra de viser plus de 15 sur 20 lors de ton partiel.`,
-      gras: ["viser plus de 15 sur 20"],
+      texte: `Pour progresser en ${d.EXERCICE}, il faut refaire ce travail sur d’autres sujets de la même matière afin de maîtriser les différents thèmes de cette dernière. Ainsi, en t’exerçant sur des exercices spécifiquement adaptés à tout ton cours, tu développes un niveau qui te permettra de viser plus de 15 sur 20 en ${d.EXERCICE}, pour faire partie du top 10 de ta promotion.`,
+      gras: ["viser plus de 15 sur 20", "top 10 de ta promotion"],
     },
     {
       texte: `C’est pour cela que j’ai créé et corrigé moi-même, étape par étape, de manière ultra complète et pédagogique, ${nombreExercices} sur les différents thèmes ${d.MATIERE_NIVEAU}. Je les vends dans ma compilation de corrigés.`,
