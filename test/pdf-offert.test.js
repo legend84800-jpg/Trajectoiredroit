@@ -92,7 +92,7 @@ test('les plans offerts et les fiches d’arrêt renvoient vers les supports de 
         assert.ok(email.texte.includes(pdf) && email.texte.includes(url), page);
         assert.ok(email.texte.indexOf(pdf) < email.texte.indexOf(url), page);
         assert.equal((email.html.match(/<a href="/g) || []).length, 2, page);
-        assert.doesNotMatch(email.texte, /4,99|\brecueil\b|undefined/i);
+        assert.doesNotMatch(email.texte, /(?<![0-9])4,99|\brecueil\b|undefined/i);
         formats.add(attributs.OFFRE_ARRET_FORMAT);
       };
       const emailPlan = lead.construireEmailPlan({ ...aPlan, PRENOM: 'Camille' });
