@@ -354,5 +354,12 @@
     "page": "dissertation-affectio-societatis-corrigee.html",
     "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-affectio-societatis-corrigee.pdf",
     "hors_compilation": true
+  },
+  "dissertation-realisme-liberalisme-relations-internationales-corrigee": {
+    "titre": "Dissertation corrigée sur le réalisme et le libéralisme",
+    "produit": "fiche-relations-internationales-l1",
+    "page": "dissertation-realisme-liberalisme-relations-internationales-corrigee.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-realisme-liberalisme-relations-internationales-corrigee.pdf",
+    "hors_compilation": true
   }
 }
