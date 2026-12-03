@@ -75,31 +75,36 @@
     "titre": "Exercice corrigé 1, quelle juridiction pour quel litige ?",
     "produit": "cas-pratique-intro-droit-l1",
     "page": "exercices-corriges-introduction-au-droit-l1.html",
-    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/exercices-corriges-introduction-au-droit-l1-1.pdf"
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/exercices-corriges-introduction-au-droit-l1-1.pdf",
+    "hors_compilation": true
   },
   "exercices-corriges-introduction-au-droit-l1-2": {
     "titre": "Exercice corrigé 2, comment prouver un prêt entre amis ?",
     "produit": "cas-pratique-intro-droit-l1",
     "page": "exercices-corriges-introduction-au-droit-l1.html",
-    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/exercices-corriges-introduction-au-droit-l1-2.pdf"
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/exercices-corriges-introduction-au-droit-l1-2.pdf",
+    "hors_compilation": true
   },
   "exercices-corriges-introduction-au-droit-l1-3": {
     "titre": "Exercice corrigé 3, un décret peut-il contredire une loi ?",
     "produit": "cas-pratique-intro-droit-l1",
     "page": "exercices-corriges-introduction-au-droit-l1.html",
-    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/exercices-corriges-introduction-au-droit-l1-3.pdf"
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/exercices-corriges-introduction-au-droit-l1-3.pdf",
+    "hors_compilation": true
   },
   "annales-corrigees-droit-civil-l1-1": {
-    "titre": "Exemple 1, la date de la mort et l'enfant à naître",
+    "titre": "Sujet 1, la date de la mort et l'enfant à naître",
     "produit": "cas-pratique-personnes-l1",
     "page": "annales-corrigees-droit-civil-l1.html",
-    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/annales-corrigees-droit-civil-l1-1.pdf"
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/annales-corrigees-droit-civil-l1-1.pdf",
+    "hors_compilation": true
   },
   "annales-corrigees-droit-civil-l1-2": {
-    "titre": "Exemple 2, la preuve d'un accord oral",
+    "titre": "Sujet 2, la réduction de prix promise à l'oral",
     "produit": "cas-pratique-intro-droit-l1",
     "page": "annales-corrigees-droit-civil-l1.html",
-    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/annales-corrigees-droit-civil-l1-2.pdf"
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/annales-corrigees-droit-civil-l1-2.pdf",
+    "hors_compilation": true
   },
   "loyaute-preuve-intro-l1": {
     "titre": "La loyauté de la preuve et le droit à la preuve",
