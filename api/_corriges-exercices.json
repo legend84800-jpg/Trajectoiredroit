@@ -347,5 +347,12 @@
     "page": "sujets-introduction-au-droit-l1.html",
     "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/sujets-introduction-au-droit-l1.pdf",
     "hors_compilation": true
+  },
+  "dissertation-affectio-societatis-corrigee": {
+    "titre": "Dissertation corrigée sur l’affectio societatis",
+    "produit": "cas-pratique-societes-l3",
+    "page": "dissertation-affectio-societatis-corrigee.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-affectio-societatis-corrigee.pdf",
+    "hors_compilation": true
   }
 }

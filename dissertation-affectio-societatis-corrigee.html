@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>L’affectio societatis, dissertation corrigée (L3, 2026)</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="Dissertation corrigée sur l’affectio societatis en droit des sociétés L3. Tu lis l’introduction en sept étapes et le plan détaillé, puis la partie I rédigée.">
+  <link rel="canonical" href="https://trajectoiredroit.com/dissertation-affectio-societatis-corrigee.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="L’affectio societatis, dissertation corrigée (L3, 2026)">
+  <meta property="og:description" content="Dissertation corrigée sur l’affectio societatis en droit des sociétés L3. Tu lis l’introduction en sept étapes et le plan détaillé, puis la partie I rédigée.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/dissertation-affectio-societatis-corrigee.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/dissertation-affectio-societatis-corrigee.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="L’affectio societatis, dissertation corrigée (L3, 2026)">
+  <meta name="twitter:description" content="Dissertation corrigée sur l’affectio societatis en droit des sociétés L3. Tu lis l’introduction en sept étapes et le plan détaillé, puis la partie I rédigée.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/dissertation-affectio-societatis-corrigee.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "L’affectio societatis, dissertation corrigée avec plan détaillé",
+      "description": "Dissertation corrigée sur l’affectio societatis en droit des sociétés L3. Tu lis l’introduction en sept étapes et le plan détaillé, puis la partie I rédigée.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Dissertation corrigée de droit des sociétés L3 sur l’affectio societatis"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/dissertation-affectio-societatis-corrigee.html"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/dissertation-affectio-societatis-corrigee.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dissertation corrigée sur l’affectio societatis",
+          "item": "https://trajectoiredroit.com/dissertation-affectio-societatis-corrigee.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qu’est-ce que l’affectio societatis ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L’affectio societatis est la volonté de s’associer. La chambre commerciale de la Cour de cassation indique, dans un arrêt du 3 juin 1986, que le juge doit rechercher une collaboration effective à l’entreprise, dans un intérêt commun et sur un pied d’égalité avec les autres associés. L’article 1832 du Code civil parle d’une entreprise commune, et la jurisprudence y rattache l’affectio societatis."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "L’affectio societatis est-elle une condition nécessaire de l’existence d’une société ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, le juge l’exige pour reconnaître qu’une société existe, par exemple entre concubins, selon l’arrêt du 23 juin 2004. La Cour de cassation l’écarte en revanche pour la cession de droits sociaux, selon l’arrêt du 11 juin 2013, et pour la revendication de la qualité d’associé par un époux, selon l’arrêt du 21 septembre 2022. Depuis le 1er octobre 2025, l’article 1844-10 du Code civil ne la retient pas non plus parmi les causes de nullité de la société."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "La disparition de l’affectio societatis entraîne-t-elle la dissolution de la société ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La disparition de l’affectio societatis ne dissout pas la société à elle seule. L’article 1844-7, 5°, du Code civil vise une mésentente entre associés qui paralyse le fonctionnement de la société, et l’arrêt du 16 mars 2011 en tire que la disparition de l’affectio societatis ne suffit pas à dissoudre la société."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=6c0e8726">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="portalis.html" role="menuitem">🤖 Portalis IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 199 € au lieu de 209,83 €, 5 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-5 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 31 ressources, 199 € au lieu de 384,69 €, 48 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-48 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">384,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 38 ressources, 229 € au lieu de 479,62 €, 52 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-52 %</span></span>
+                    <span class="megamenu__pack-tile-meta">38 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">479,62 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="portalis.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>Portalis IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">L’affectio societatis, dissertation corrigée avec plan détaillé</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">L’affectio societatis, dissertation corrigée de droit des sociétés L3, se traite en deux parties. La première établit que l’affectio societatis, la volonté de s’associer, sert à reconnaître un contrat de société. La seconde, en revanche, montre que ses effets restent limités, car la Cour de cassation l’écarte pour la cession de droits sociaux (la vente de parts ou d’actions) et pour la qualité d’associé du conjoint. Tu trouves ici l’introduction et le plan, avec la première partie rédigée.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--primary btn--lg" href="#sujet">L’analyse du sujet →</a>
+<a class="btn btn--outline btn--lg" href="#plan">Le plan détaillé</a>
+</div>
+<div data-tjd-pdf-offert="exercice" data-id="dissertation-affectio-societatis-corrigee" data-titre="Le sujet et son corrigé en PDF" data-texte="Je t’envoie par email « Dissertation corrigée sur l’affectio societatis ». Le PDF contient le sujet et sa correction complète. Tu peux donc traiter l’exercice sur papier, puis comparer ta copie avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-affectio-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/fiche-societes-l3-s1.webp" alt="Couverture de la fiche complète de droit des sociétés L3 S1, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async">
+</div>
+<div>
+<h2 class="conversion-offer__title" id="offre-affectio-titre">Droit des sociétés L3 S1, la fiche complète de 100 pages</h2>
+<p class="conversion-offer__summary">La fiche complète explique tout le programme du premier semestre, de la définition de la société à sa liquidation. Son chapitre 10 est consacré à l’affectio societatis, de sa définition jusqu’aux limites que la jurisprudence lui impose. Son chapitre 11 présente les nullités de la société après l’ordonnance de 2025.</p>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/finition-20261114/fiche-societes-l3-s1/633b43e2c1e8-p002.webp","assets/apercus/finition-20261114/fiche-societes-l3-s1/633b43e2c1e8-p003.webp","assets/apercus/finition-20261114/fiche-societes-l3-s1/633b43e2c1e8-p068.webp"]' data-apercu-title="Fiche complète Droit des sociétés L3 S1" data-apercu-price="14,99 €" data-apercu-cta="fiche-societes-l3-s1" data-apercu-sub="Le sommaire, puis deux pages de la fiche complète."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Voir un aperçu de la fiche complète</button>
+<div class="conversion-offer__choices">
+<button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="fiche-societes-l3-s1">Fiche complète · 14,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="cas-pratique-societes-l3">Cas pratiques corrigés · 14,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="pack-matiere-societes-l3">Pack complet droit des sociétés L3 · 29,98 €</button>
+</div>
+<p class="conversion-offer__note">Paiement sécurisé. Pour t’entraîner à rédiger sur d’autres thèmes du semestre, ajoute les cas pratiques corrigés. La <a href="droit-des-societes-l3.html">page du droit des sociétés L3</a> présente tous les supports.</p>
+<div data-tjd-avis data-matiere="societes-l3"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="sujet">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#sujet-titre">Que demande le sujet « L’affectio societatis » ?</a></li>
+<li><a href="#introduction">L’introduction rédigée en sept étapes</a></li>
+<li><a href="#plan">Le plan détaillé</a></li>
+<li><a href="#arrets">Les décisions à citer et leur place</a></li>
+<li><a href="#cas-pratique">L’affectio societatis dans un cas pratique</a></li>
+<li><a href="#copie">La première partie de la copie rédigée</a></li>
+<li><a href="#erreurs">Les erreurs qui font perdre des points</a></li>
+<li><a href="#autres">Adapter ce plan à un autre sujet</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/dissertation-affectio-societatis-corrigee.webp" srcset="assets/blog/dissertation-affectio-societatis-corrigee-640.webp 640w, assets/blog/dissertation-affectio-societatis-corrigee.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Un contrat de société ouvert sur une table sombre porte deux signatures à l’encre bleue sur chaque page et une ligne de signature restée vide, avec un stylo noir posé à côté." width="1200" height="675" decoding="async" style="width:100%;height:auto;border-radius:12px"></figure>
+<h2 id="sujet-titre">Que demande le sujet « L’affectio societatis » ?</h2>
+<p>Le sujet « L’affectio societatis » donne seulement une notion. Tu formules donc toi-même la question à laquelle la copie répond, et ce travail commence par le sens de l’expression latine. Affectio societatis signifie « volonté de s’associer ». En revanche, l’article 1832 du Code civil, qui définit la société, parle d’une entreprise commune. La jurisprudence y rattache la volonté de mener cette entreprise ensemble, et cette volonté est l’affectio societatis. Dans une copie, l’expression latine se souligne ou se met en italique.</p>
+<p>Prends deux concubins qui construisent une maison sur un terrain appartenant à l’un d’eux. À leur séparation, l’autre prétend qu’ils étaient associés et réclame une part de la maison. Le juge doit donc chercher si les deux voulaient réellement s’associer, car l’existence d’une société en dépend. Cette recherche de la volonté de s’associer est l’affectio societatis.</p>
+<h3>Les termes du sujet</h3>
+<p>Une société est un contrat. Elle naît donc d’un accord de volontés. D’après l’article 1832 du Code civil, deux personnes ou plus conviennent d’affecter à une entreprise commune des biens ou leur industrie, c’est-à-dire leur travail, en vue de partager le bénéfice ou de profiter de l’économie qui pourra en résulter. Une entreprise commune est une activité menée ensemble, par exemple l’exploitation d’un commerce. L’économie qui en résulte est une dépense évitée, par exemple quand deux médecins partagent les frais d’un cabinet. Les associés s’engagent en outre à contribuer aux pertes. Le deuxième alinéa du même article permet enfin à une seule personne d’instituer une société, dans les cas que la loi prévoit.</p>
+<p>L’affectio societatis s’ajoute à ces éléments. La chambre commerciale de la Cour de cassation, qui juge les litiges de sociétés et de commerce, en a fixé les contours le 3 juin 1986. Elle indique ce que le juge doit rechercher chez celui qui se prétend associé. Il s’agit d’une collaboration effective à l’entreprise, dans un intérêt commun et sur un pied d’égalité avec les autres, et d’une participation dans le même esprit aux pertes. L’article 1833 du Code civil reprend d’ailleurs l’intérêt commun, puisque toute société doit être constituée dans l’intérêt commun des associés.</p>
+<p>Une condition nécessaire est un élément sans lequel la société n’existe pas. La copie cherche si l’affectio societatis est nécessaire dans toutes les situations, ou seulement dans certaines.</p>
+<h3>L’opposition qui structure le sujet</h3>
+<p>La Cour de cassation traite l’affectio societatis de deux façons opposées. Elle l’exige quand un juge doit dire si un contrat est une société, par exemple entre concubins. Elle l’écarte en revanche pour des actes de la vie sociale, comme la cession de droits sociaux ou la revendication de la qualité d’associé par un époux, qui peut devenir associé, dans certaines sociétés, lorsque son conjoint utilise des biens communs pour un apport. Les deux parties du plan reprennent cette opposition. L’affectio societatis sert à qualifier le contrat (I), et ses effets restent limités ensuite (II).</p>
+<h3>Le piège du plan « la notion, puis les fonctions »</h3>
+<p>Un plan « I. La notion, II. Les fonctions » reprend les titres du chapitre du cours. La copie décrit alors la notion sans défendre d’idée, et la définition revient dans les deux parties. Le plan proposé ci-dessous, en revanche, oppose un critère utile (I) à un critère aux effets limités (II).</p>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="introduction">
+<div class="container container--narrow">
+<div class="prose">
+<h2>L’introduction rédigée en sept étapes</h2>
+<p>Le jour de l’examen, tu rédiges l’introduction dans le même ordre pour tous les sujets. Voici l’introduction complète de la copie sur l’affectio societatis, en sept paragraphes.</p>
+<h3>1. L’accroche</h3>
+<p>Une femme et son concubin construisent une maison sur un terrain qui appartient à l’homme. Quand ils se séparent, elle réclame le partage de l’immeuble en soutenant qu’ils avaient formé une société. La cour d’appel, qui juge l’affaire une seconde fois, lui donne raison, car cette femme a mis ses ressources en commun avec son concubin pour construire. Pourtant, le 23 juin 2004, la chambre commerciale de la Cour de cassation casse cette décision, autrement dit l’annule. Elle juge que l’intention de s’associer ne se déduit pas de la participation financière à un projet immobilier.</p>
+<p>Les juristes appellent cette intention l’affectio societatis. L’article 1832 du Code civil ne l’emploie pas.</p>
+<h3>2. La présentation du sujet et la définition des termes</h3>
+<p>Le sujet « L’affectio societatis » se présente sous la forme d’une notion, car il ne pose aucune question. L’expression latine signifie « volonté de s’associer ». La chambre commerciale de la Cour de cassation indique, dans un arrêt du 3 juin 1986, ce que le juge doit rechercher pour reconnaître l’affectio societatis, soit une collaboration effective à l’entreprise, dans un intérêt commun et sur un pied d’égalité avec les autres associés. L’affectio societatis concerne ainsi le contrat de société, que l’article 1832 du Code civil définit comme un contrat conclu pour mener une entreprise commune.</p>
+<h3>3. La délimitation du sujet</h3>
+<p>Le sujet porte sur l’affectio societatis comme élément de l’existence du contrat de société. Il laisse de côté le fonctionnement de la société, comme les pouvoirs des dirigeants ou les droits de chaque associé en assemblée, qui forment d’autres sujets. L’intérêt social, que l’article 1833 du Code civil place à côté de l’intérêt commun des associés, relève lui aussi d’un autre sujet.</p>
+<h3>4. Le contexte</h3>
+<p>L’article 1832 du Code civil n’emploie pas l’expression « affectio societatis », et les spécialistes du droit n’ont pas trouvé de définition qui fasse l’unanimité. La Cour de cassation en a donc précisé elle-même les éléments.</p>
+<p>Trois textes ont aussi modifié des règles du droit des sociétés qui touchent l’affectio societatis. La loi du 11 juillet 1985 permet à une seule personne d’instituer une société, dans les cas que la loi prévoit. Or un associé unique n’a personne avec qui collaborer, ce qui rend l’idée de collaboration difficile à appliquer. La loi du 22 mai 2019 a complété l’article 1833 en ajoutant l’intérêt social à l’intérêt commun des associés. Enfin, l’ordonnance du 12 mars 2025, applicable depuis le 1er octobre 2025, réduit à deux les causes de nullité de la société, alors que l’ancien article 1844-10 prévoyait la nullité en cas de violation de l’article 1832, qui définit la société. L’absence d’affectio societatis ne figure pas parmi ces deux causes.</p>
+<h3>5. L’intérêt du sujet</h3>
+<p>Le sujet a d’abord un intérêt pratique, car le juge s’en sert pour dire qui est associé. La concubine qui a contribué à financer une maison et le prêteur dont les intérêts suivent les résultats de l’entreprise posent chacun cette question. Le sujet a aussi un intérêt théorique. Il oppose deux conceptions de la société, celle d’un contrat qui repose sur la volonté de ceux qui le concluent et celle d’une organisation que le droit protège y compris quand cette volonté disparaît.</p>
+<h3>6. La problématique</h3>
+<p>La jurisprudence rattache l’affectio societatis à l’entreprise commune de l’article 1832. Ils l’exigent pour reconnaître une société et l’écartent pour certains actes de la vie sociale, comme la cession de droits sociaux ou la qualité d’associé du conjoint.</p>
+<p>L’affectio societatis est-elle alors une condition nécessaire de l’existence d’une société ?</p>
+<h3>7. L’annonce du plan</h3>
+<p>L’affectio societatis sert d’abord de critère de qualification, puisque le juge la recherche pour dire si un contrat est une société ou un autre contrat, comme un prêt (I). L’affectio societatis a toutefois des effets limités, car la Cour de cassation l’écarte pour certains actes de la vie sociale et refuse d’en faire à elle seule une cause de dissolution. De plus, l’article 1844-10 du Code civil ne la retient pas parmi les causes de nullité de la société (II).</p>
+</div>
+</div>
+</section>
+<section class="section" id="plan">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quel plan détaillé pour la dissertation sur l’affectio societatis ?</h2>
+<p>Au brouillon, tu écris chaque titre de ton plan sans verbe, comme le veut l’usage en dissertation de droit. Chaque sous-partie ci-dessous repose sur une décision ou un texte de référence, que le tableau suivant détaille.</p>
+<h3>I. Un critère de qualification de la société</h3>
+<h4>A. Une notion définie par la jurisprudence</h4>
+<ul>
+<li><strong>1. La collaboration effective sur un pied d’égalité</strong></li>
+<li><strong>2. Une intensité variable selon les sociétés</strong></li>
+</ul>
+<h4>B. Une fonction de qualification</h4>
+<ul>
+<li><strong>1. La qualification du contrat</strong></li>
+<li><strong>2. La société fictive</strong></li>
+</ul>
+<h3>II. Un critère aux effets limités</h3>
+<h4>A. Des actes indifférents à l’affectio societatis</h4>
+<ul>
+<li><strong>1. La cession de droits sociaux</strong></li>
+<li><strong>2. La qualité d’associé du conjoint</strong></li>
+</ul>
+<h4>B. Une société préservée de la perte de l’affectio societatis</h4>
+<ul>
+<li><strong>1. La dissolution pour mésentente</strong></li>
+<li><strong>2. La nullité de la société</strong></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="arrets">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quelles décisions citer dans la dissertation sur l’affectio societatis, et où les placer ?</h2>
+<p>Dans ta copie, tu présentes chaque décision par sa juridiction et sa date, puis tu dis ce qu’elle juge. Le tableau donne les onze références de ce sujet et la sous-partie où chacune se place.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Les décisions à citer sur l’affectio societatis, avec leur place dans le plan" style="overflow-x:auto">
+<table style="width:100%;min-width:700px;border-collapse:collapse">
+<thead><tr><th scope="col">Décision ou texte</th><th scope="col">Ce qu’elle juge ou ce qu’il dit</th><th scope="col">Où la placer</th></tr></thead>
+<tbody>
+<tr><th scope="row">Cour de cassation, chambre commerciale, 3 juin 1986, n° 85-12.118</th><td>La Cour casse l’arrêt qui avait reconnu une société parce que l’une des parties s’intéressait à la gestion du fonds. Les juges devaient rechercher une collaboration effective, dans un intérêt commun et sur un pied d’égalité, avec une participation aux pertes.</td><td>I.A.1</td></tr>
+<tr><th scope="row">Article 1832, alinéa 2, du Code civil, et articles L. 223-1 et L. 227-1 du Code de commerce</th><td>Une seule personne peut instituer une société dans les cas que la loi prévoit, notamment une société à responsabilité limitée ou une société par actions simplifiée.</td><td>I.A.2</td></tr>
+<tr><th scope="row">Cour de cassation, chambre commerciale, 23 juin 2004, n° 01-14.275</th><td>Entre concubins, l’affectio societatis ne se déduit pas de la participation financière à un projet immobilier. Les apports, l’intention de collaborer et l’intention de participer aux résultats se prouvent séparément.</td><td>I.B.1</td></tr>
+<tr><th scope="row">Cour de cassation, chambre commerciale, 9 octobre 2001, n° 98-20.394</th><td>La seule cohabitation, même prolongée, avec participation aux dépenses de la vie commune, ne suffit pas à établir une société de fait entre concubins.</td><td>I.B.1</td></tr>
+<tr><th scope="row">Cour de cassation, chambre commerciale, 16 juin 1992, n° 90-17.237</th><td>Une société fictive est « une société nulle et non inexistante ». Les juges doivent rechercher si le tiers, ici l’administration fiscale, est de bonne foi, car la nullité ne peut pas être opposée à un tiers de bonne foi.</td><td>I.B.2 et II.B.2</td></tr>
+<tr><th scope="row">Cour de cassation, chambre commerciale, 11 juin 2013, n° 12-22.296</th><td>L’affectio societatis n’est pas une condition requise pour la formation d’un acte emportant cession de droits sociaux, et son absence chez l’acheteur ne permet pas de révoquer la promesse de vente.</td><td>II.A.1</td></tr>
+<tr><th scope="row">Cour de cassation, chambre commerciale, 21 septembre 2022, n° 19-26.203</th><td>L’affectio societatis n’est pas une condition requise pour qu’un époux revendique la qualité d’associé sur le fondement de l’article 1832-2 du Code civil.</td><td>II.A.2</td></tr>
+<tr><th scope="row">Cour de cassation, troisième chambre civile, 16 mars 2011, n° 10-15.459</th><td>La mésentente entre associés, et par suite la disparition de l’affectio societatis, ne constitue un juste motif de dissolution qu’à la condition de se traduire par une paralysie du fonctionnement de la société.</td><td>II.B.1</td></tr>
+<tr><th scope="row">Cour de cassation, chambre commerciale, 19 mars 2013, n° 12-15.283</th><td>La Cour casse la dissolution prononcée pour « très grave mésintelligence », car ces motifs ne caractérisent pas la paralysie du fonctionnement de la société exigée par l’article 1844-7, 5°.</td><td>II.B.1</td></tr>
+<tr><th scope="row">Cour de cassation, chambre commerciale, 16 septembre 2014, n° 13-20.083</th><td>L’associé qui demande la dissolution et qui est à l’origine de la mésentente peut voir sa demande rejetée pour cette raison, mais sa demande reste recevable, ce qui oblige le juge à l’examiner.</td><td>II.B.1</td></tr>
+<tr><th scope="row">Article 1844-10 du Code civil, issu de l’ordonnance n° 2025-229 du 12 mars 2025</th><td>La nullité de la société ne peut résulter que de l’incapacité de tous les fondateurs ou de la violation des dispositions qui fixent un nombre minimal de deux associés.</td><td>II.B.2</td></tr>
+</tbody>
+</table>
+</div>
+<p>Les références de la partie I montrent ce qu’est l’affectio societatis et à quoi elle sert, et celles de la partie II montrent les limites de ses effets.</p>
+</div>
+</div>
+</section>
+<section class="section" id="cas-pratique">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Comment utiliser l’affectio societatis dans un cas pratique ?</h2>
+<p>Quand l’affectio societatis tombe dans un cas pratique, la question est presque toujours la même. L’énoncé décrit des personnes qui ont agi ensemble sans jamais écrire de statuts (le contrat qui organise la société), et le juge doit dire si elles étaient associées.</p>
+<p>Tu raisonnes en trois temps. D’abord, tu cherches les apports de chacun, soit ce qu’il met dans l’affaire, comme de l’argent ou son travail, et sa participation aux résultats. Des virements ou un partage des gains permettent de les prouver. Ensuite, tu cherches séparément l’affectio societatis, car la Cour de cassation interdit de la déduire des apports (23 juin 2004). Enfin, tu conclus sur l’existence d’une société créée de fait, qui est une société que personne n’a déclarée.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Quatre faits d’un énoncé et ce qu’ils prouvent sur la volonté de s’associer" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Fait de l’énoncé</th><th scope="col">Ce qu’il prouve</th><th scope="col">Décision</th></tr></thead>
+<tbody>
+<tr><th scope="row">Un concubin finance la moitié d’une maison construite sur un terrain appartenant à l’autre</th><td>Un apport, sans preuve de l’affectio societatis</td><td>23 juin 2004</td></tr>
+<tr><th scope="row">Deux concubins vivent ensemble depuis dix ans et se partagent les dépenses du ménage</th><td>Une vie commune, qui ne prouve pas une société</td><td>9 octobre 2001</td></tr>
+<tr><th scope="row">Une personne s’intéresse à la gestion du fonds de commerce d’une autre, sans collaborer à son exploitation</th><td>Un intérêt pour l’affaire, qui ne suffit pas à prouver une société</td><td>3 juin 1986</td></tr>
+<tr><th scope="row">Deux personnes décident ensemble des achats et du prix de vente, puis supportent ensemble les pertes</th><td>Une collaboration effective sur un pied d’égalité, avec une participation aux pertes</td><td>3 juin 1986</td></tr>
+</tbody>
+</table>
+</div>
+<p>Dans le quatrième cas, l’affectio societatis se montre dans les faits, puisque les deux personnes décident ensemble et supportent ensemble les pertes. Dans ta copie, tu cites d’abord la décision du 3 juin 1986, puis tu relèves dans l’énoncé ces deux faits, qui prouvent la collaboration effective et la participation aux pertes.</p>
+</div>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="container container--narrow">
+<div class="article-produit-inline" data-emplacement="milieu-majeures">
+<img class="article-produit-inline__thumb" src="assets/majeures/societes-l3s1-couleur.webp" width="60" height="80" alt="Couverture des majeures préparées de droit des sociétés L3 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Majeures préparées</p>
+<p class="article-produit-inline__title">Droit des sociétés L3 S1, 166 pages</p>
+<p class="article-produit-inline__meta">Une majeure préparée présente une règle de droit condition par condition, avec ses articles et ses arrêts, pour servir directement dans un cas pratique. La majeure 13 est consacrée à l’affectio societatis. Elle explique d’abord les conditions de l’affectio societatis et la qualification du contrat. Elle traite ensuite la société créée de fait et la société fictive, puis la cession de droits sociaux et la mésentente, avec plusieurs décisions à l’appui.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="maj-societes-l3-s1">Acheter les majeures préparées · 14,99 €</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="copie">
+<div class="container container--narrow">
+<div class="prose">
+<h2>La première partie de la copie rédigée</h2>
+<p>En rédigeant, tu construis chaque paragraphe de la même façon. En effet, une première phrase donne l’idée du paragraphe, puis la décision arrive pour la prouver, avec sa juridiction et sa date. Enfin, une dernière phrase prépare le paragraphe suivant. Les sous-parties de la partie I sont rédigées en entier ci-dessous.</p>
+<h3>Sous-partie I.A.1, la collaboration effective sur un pied d’égalité</h3>
+<p>Le juge recherche l’affectio societatis pour reconnaître une société, alors que l’article 1832 du Code civil n’emploie pas cette expression. L’article 1832 définit la société comme un contrat conclu pour mener une entreprise commune. La jurisprudence rattache l’affectio societatis à cette entreprise commune, et l’arrêt du 3 juin 1986 permet de distinguer deux éléments dans l’affectio societatis.</p>
+<p>Le premier élément est une collaboration effective. Dans l’arrêt du 3 juin 1986, deux personnes avaient convenu d’exploiter un fonds de commerce et de partager le bénéfice par moitié. La cour d’appel avait reconnu une société, parce que l’une d’elles s’était intéressée à la gestion du fonds et avait participé à ses dettes et à ses charges. La chambre commerciale casse cet arrêt. En effet, les juges n’avaient pas recherché si cette personne avait collaboré de façon effective à l’exploitation, dans un intérêt commun et sur un pied d’égalité avec son associé, tout en participant dans le même esprit aux pertes. Un intérêt pour l’affaire ne suffit donc pas pour reconnaître une société, car il faut une participation réelle à l’entreprise.</p>
+<p>Le second élément est l’égalité des associés. Un associé qui reçoit des ordres d’un autre associé, sous peine de sanction, travaille dans un lien de subordination, comme un salarié. Un associé qui dirige l’entreprise commune reste l’égal des autres associés, car diriger ne le place pas sous leurs ordres. Cette égalité laisse subsister les règles de majorité. Un associé qui détient 70 % des parts dispose de plus de voix qu’un associé à 30 %, et les deux restent associés. Cette définition s’applique toutefois avec plus ou moins de rigueur selon la forme de la société.</p>
+<h3>Sous-partie I.A.2, une intensité variable selon les sociétés</h3>
+<p>En effet, dans une société en nom collectif ou une société civile, les associés se sont choisis en raison de leur personnalité et répondent des dettes de la société sur leurs biens personnels, ce qui signifie que les créanciers peuvent saisir ces biens. Ils travaillent souvent ensemble, si bien que la collaboration effective y est la règle. Dans une grande société anonyme, en revanche, l’actionnaire ne participe presque jamais à la gestion. Si le juge exigeait de chaque actionnaire une participation réelle, il refuserait la qualité d’associé à la plupart d’entre eux. Le juge se contente donc d’une vocation à participer, c’est-à-dire du droit d’être informé et de voter si l’actionnaire le souhaite.</p>
+<p>L’article 1832, alinéa 2, du Code civil permet à une seule personne d’instituer une société dans les cas que la loi prévoit, et les articles L. 223-1 et L. 227-1 du Code de commerce l’admettent pour la société à responsabilité limitée et pour la société par actions simplifiée. Dans cette société unipersonnelle, qui n’a qu’un seul associé, l’idée de collaboration entre associés ne se conçoit pas. L’affectio societatis se réduit alors à un comportement d’associé. L’associé unique cherche à réaliser des bénéfices et respecte l’autonomie de la société, par exemple en séparant ses comptes personnels de ceux de la société. Cette explication reste artificielle, car l’associé unique agit souvent comme un entrepreneur individuel. L’affectio societatis s’adapte ainsi à chaque forme de société, et elle trouve son utilité dans la qualification du contrat.</p>
+<h3>Sous-partie I.B.1, la qualification du contrat</h3>
+<p>Le juge utilise l’affectio societatis pour dire de quel contrat il s’agit. Le prêt assorti d’une clause d’intéressement en donne un exemple. Les intérêts varient selon les résultats de l’emprunteur, mais le prêteur reste un créancier tant qu’il ne participe pas aux décisions de l’entreprise. Le prêteur qui prend part aux décisions importantes peut au contraire être regardé comme un associé. De même, une personne qui porte le titre d’associé mais reçoit des ordres d’un autre associé, sous peine de sanction, travaille dans un lien de subordination, et elle peut demander la requalification de sa situation en contrat de travail. Trois enfants qui héritent d’une maison en deviennent enfin propriétaires ensemble, sans l’avoir partagée, ce qu’on appelle être indivisaires, car leur situation résulte du décès de leur parent, sans aucune décision de s’associer.</p>
+<p>L’affectio societatis permet aussi de reconnaître une société que personne n’a déclarée, appelée société créée de fait. L’arrêt du 23 juin 2004 montre comment le juge vérifie l’existence d’une telle société. Après la fin de leur concubinage, une femme demande le partage d’une maison construite sur un terrain appartenant à son concubin. La cour d’appel retient une société, parce que cette femme a mis ses ressources en commun avec son concubin pour construire le logement de la famille. La chambre commerciale casse cet arrêt. Pour elle, trois éléments se cumulent. D’abord, il faut des apports, qui sont les biens ou le travail mis dans la société. Ensuite, il faut l’intention de collaborer sur un pied d’égalité. Enfin, il faut l’intention de participer aux bénéfices ou aux économies ainsi qu’aux pertes. Ces éléments « doivent être établis séparément et ne peuvent se déduire les uns des autres ». L’affectio societatis ne se déduit donc pas de la participation financière à un projet immobilier.</p>
+<h3>Sous-partie I.B.2, la société fictive</h3>
+<p>L’affectio societatis permet enfin de reconnaître la société fictive, dont les associés ne sont que des prête-noms. Ces associés figurent dans la société sans participer à l’affaire, et leur absence de volonté de collaborer montre qu’une seule personne dirige réellement l’affaire. Le 16 juin 1992, la chambre commerciale juge qu’une société fictive est « une société nulle et non inexistante », autrement dit une société qui a existé jusqu’à l’annulation.</p>
+<p>Dans cette affaire, l’administration fiscale réclamait des droits de mutation aux associés d’une société civile immobilière, une société qui possède un immeuble. Ces droits sont l’impôt dû quand un bien change de propriétaire. Ces associés avaient fait constater que leur société était fictive. Le tribunal en avait donc déduit que la société n’existait pas. La Cour de cassation casse ce jugement, car les juges devaient rechercher si l’administration était un tiers de bonne foi, c’est-à-dire une personne extérieure à la société qui n’avait pas connaissance de la fictivité. L’article 1844-16 du Code civil interdit en principe à la société et aux associés d’opposer une nullité à un tel tiers.</p>
+<p>La fictivité sert ainsi à qualifier le contrat, puisqu’elle prouve l’absence d’un véritable contrat de société. Cette fonction reste cependant limitée à la naissance de la société. Depuis le 1er octobre 2025, l’article 1844-10 ne retient pas la fictivité parmi les causes de nullité de la société, et les actes de la vie sociale ne requièrent pas toujours l’affectio societatis (II).</p>
+</div>
+<!-- 03/12/2026 : partie II retirée, corrigé complet par email et fiche complète de la matière -->
+<div data-exercice="dissertation-affectio-societatis-corrigee" data-titre="Dissertation corrigée sur l’affectio societatis" data-accroche="La partie II rédigée, offerte par mail" data-texte="La page donne l’introduction, le plan et la partie I rédigée. Le PDF envoyé par mail contient **la partie II rédigée** et **la conclusion**. Il est **gratuit**." data-bouton="Recevoir la partie II par mail" data-tjd-corrige-offert=""></div>
+<aside class="conversion-offer" aria-label="Fiche complète Droit des sociétés L3 S1">
+  <div class="conversion-offer__card">
+    <div class="conversion-offer__visual">
+      <img src="assets/covers/fiche-societes-l3-s1.webp" alt="Couverture du PDF Fiche complète Droit des sociétés L3 S1" loading="lazy" width="960" height="540" decoding="async">
+    </div>
+    <div>
+      <p class="conversion-offer__eyebrow">Pour réviser toute la matière</p>
+      <p class="conversion-offer__title">Fiche complète Droit des sociétés L3 S1</p>
+      <p class="conversion-offer__summary">Son <strong>chapitre 10</strong> traite l’affectio societatis, de sa définition jusqu’aux limites que la jurisprudence lui impose. Son <strong>chapitre 11</strong> présente les nullités de la société après l’ordonnance du 12 mars 2025. Tu y retrouves ainsi les règles de la partie II de la copie.</p>
+      <button type="button" class="apercu-link" data-apercu='["assets/apercus/finition-20261114/fiche-societes-l3-s1/633b43e2c1e8-p002.webp","assets/apercus/finition-20261114/fiche-societes-l3-s1/633b43e2c1e8-p003.webp","assets/apercus/finition-20261114/fiche-societes-l3-s1/633b43e2c1e8-p068.webp"]' data-apercu-title="Fiche complète Droit des sociétés L3 S1" data-apercu-price="14,99 €" data-apercu-cta="fiche-societes-l3-s1" data-apercu-sub="Le sommaire, puis deux pages de la fiche complète."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Voir un aperçu de la fiche complète</button>
+      <div class="conversion-offer__choices">
+        <button type="button" class="btn btn--primary" data-tjd-produit="fiche-societes-l3-s1">Acheter la fiche complète · 14,99 €</button>
+      </div>
+      <p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+      <p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+    </div>
+  </div>
+</aside>
+</div>
+</section>
+<section class="section section--alt" id="erreurs">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quelles erreurs font perdre des points sur ce sujet ?</h2>
+<h3>Écrire que l’article 1832 impose l’affectio societatis</h3>
+<p>Une copie écrit « l’article 1832 exige l’affectio societatis ». Or ce texte définit la société par une entreprise commune et n’emploie pas l’expression latine. Écris donc que la jurisprudence rattache l’affectio societatis à l’entreprise commune de l’article 1832.</p>
+<h3>Déduire l’affectio societatis d’un apport</h3>
+<p>Un financement prouve seulement un apport. Dans l’arrêt du 23 juin 2004, la concubine avait financé une partie de la maison, et la Cour de cassation exige de prouver séparément l’affectio societatis. En cas pratique, tu cherches donc un fait qui montre une collaboration sur un pied d’égalité, comme la participation aux décisions, avant de conclure à l’existence d’une société.</p>
+<h3>Présenter la perte de l’affectio societatis comme une cause de dissolution ou de nullité</h3>
+<p>L’article 1844-7, 5°, vise une mésentente qui paralyse le fonctionnement de la société. Une société est paralysée quand ses associés ou ses dirigeants ne peuvent plus prendre les décisions nécessaires. L’arrêt du 16 mars 2011 juge ainsi que la disparition de l’affectio societatis ne suffit pas à dissoudre la société. Depuis le 1er octobre 2025, l’article 1844-10 limite en outre à deux les causes de nullité de la société, et l’absence d’affectio societatis n’en fait pas partie. Avant cette date, l’article 1844-10 prévoyait la nullité en cas de violation de l’article 1832, et la phrase « sans affectio societatis, la société est nulle » pouvait se défendre. Aujourd’hui, une copie qui l’écrit sans signaler la réforme perd les points de la partie II.</p>
+<h3>Étendre l’arrêt du 11 juin 2013 à tous les actes de la vie sociale</h3>
+<p>L’arrêt du 11 juin 2013 écarte l’affectio societatis pour la cession de droits sociaux. Il laisse de côté l’apport en nature réalisé pendant la vie de la société, soit un bien autre que de l’argent que l’associé remet à la société.</p>
+<p>Le 13 mai 2024, la chambre commerciale refuse de transmettre au Conseil constitutionnel une question prioritaire de constitutionnalité qui contestait cette jurisprudence. Une telle question demande au Conseil constitutionnel de vérifier qu’une disposition de loi respecte les droits et libertés que la Constitution garantit. La chambre commerciale relève en effet que cette jurisprudence concerne les cessions de droits sociaux. Elle ajoute que les apports en nature réalisés pendant la vie sociale ne s’assimilent pas à des cessions et qu’aucune jurisprudence établie ne les concerne. Une copie qui applique la solution de 2013 à tous les actes de la vie sociale dépasse donc ce que la Cour a jugé.</p>
+</div>
+</div>
+</section>
+<section class="section" id="autres">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Comment adapter ce plan à un autre sujet ?</h2>
+<p>Si ton sujet d’examen est voisin, tu peux réutiliser ce plan. Il suffit de reprendre les sous-parties qui répondent à la nouvelle problématique.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Deux sujets voisins et les parties du plan à reprendre" style="overflow-x:auto">
+<table style="width:100%;min-width:560px;border-collapse:collapse">
+<thead><tr><th scope="col">Sujet</th><th scope="col">Problématique possible</th><th scope="col">Parties à reprendre</th></tr></thead>
+<tbody>
+<tr><th scope="row">La société créée de fait</th><td>Faut-il de l’affectio societatis pour qu’une société existe sans avoir été déclarée ?</td><td>I.A.1 et I.B.1</td></tr>
+<tr><th scope="row">La dissolution judiciaire de la société</th><td>Une mésentente entre associés suffit-elle à dissoudre une société ?</td><td>II.B.1</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Pour aller plus loin</h3>
+<ul>
+<li>La page sur <a href="affectio-societatis-explique.html">l’affectio societatis</a> détaille sa définition et ses fonctions comme dans un cours.</li>
+<li>La page sur <a href="la-dissolution-de-la-societe.html">la dissolution d’une société</a> présente les causes de dissolution et leurs effets.</li>
+<li>Le <a href="cas-pratique-corrige-droit-des-societes-l3.html">cas pratique corrigé de droit des sociétés L3</a> applique les règles de la société à des faits.</li>
+<li>La page des <a href="sujets-droit-des-societes-l3.html">sujets de droit des sociétés L3</a> propose d’autres exercices.</li>
+</ul>
+<div class="author-box">
+<img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">167 avis 5/5</a>. J'aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, je leur apprends une méthode qu'ils réutilisent ensuite seuls, à chaque copie. Sur TrajectoireDroit, j'ai donc réuni mes fiches complètes et mes majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir mon profil LinkedIn &#8594;</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur l’affectio societatis</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">Qu’est-ce que l’affectio societatis ?</summary><div class="accordion__body"><p>L’affectio societatis est la volonté de s’associer. La chambre commerciale de la Cour de cassation indique, dans un arrêt du 3 juin 1986, que le juge doit rechercher une collaboration effective à l’entreprise, dans un intérêt commun et sur un pied d’égalité avec les autres associés. L’article 1832 du Code civil parle d’une entreprise commune, et la jurisprudence y rattache l’affectio societatis.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">L’affectio societatis est-elle une condition nécessaire de l’existence d’une société ?</summary><div class="accordion__body"><p>Oui, le juge l’exige pour reconnaître qu’une société existe, par exemple entre concubins, selon l’arrêt du 23 juin 2004. La Cour de cassation l’écarte en revanche pour la cession de droits sociaux, selon l’arrêt du 11 juin 2013, et pour la revendication de la qualité d’associé par un époux, selon l’arrêt du 21 septembre 2022. Depuis le 1er octobre 2025, l’article 1844-10 du Code civil ne la retient pas non plus parmi les causes de nullité de la société.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">La disparition de l’affectio societatis entraîne-t-elle la dissolution de la société ?</summary><div class="accordion__body"><p>La disparition de l’affectio societatis ne dissout pas la société à elle seule. L’article 1844-7, 5°, du Code civil vise une mésentente entre associés qui paralyse le fonctionnement de la société, et l’arrêt du 16 mars 2011 en tire que la disparition de l’affectio societatis ne suffit pas à dissoudre la société.</p></div></details>
+</div>
+</div>
+</section>
+<!-- fin-article:pack-ultra -->
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L3 semestre 1 réunit 38 ressources pour 229 €. <a href="pack-ultra.html#pack-ultra-l3-s1">Voir les supports inclus →</a></p></div></section>
+</main>
+
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Droit des sociétés L3, dissertation sur l’affectio societatis">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Droit des sociétés L3, dissertation sur l’affectio societatis">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Droit des sociétés L3</strong>
+      <small>Fiche complète · 100 pages</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="fiche-societes-l3-s1" aria-label="Acheter la fiche complète · 14,99 €">Acheter la fiche complète · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=81a894f1" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=5341a4d8" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=04fbc7ad" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+<script src="assets/js/corrige-offert.js?v=302bc259" defer></script>
+<script src="assets/js/corrige-exercice.js?v=72a95c7b" defer></script>
+</body>
+</html>
