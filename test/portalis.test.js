@@ -404,17 +404,23 @@ test('le résultat du modèle est affiché comme texte et les sessions suivent l
   const account=lire('assets/js/compte.js');new vm.Script(account);
   for(const [,id]of account.matchAll(/document\.getElementById\("([^"]+)"\)/g))assert.ok(lire('mon-compte.html').includes(`id="${id}"`),id);
 });
-function pdfFixture(pages,vides=[]){
+function pdfFixture(pages,vides=[],image){
   const objects=['<< /Type /Catalog /Pages 2 0 R >>',''];
   const kids=[];
+  const indexImage=4+pages*2;
+  const imageRessource=image?` /XObject << /Im1 ${indexImage} 0 R >>`:'';
   for(let i=0;i<pages;i++){
     const num=objects.length+1;kids.push(`${num} 0 R`);
-    objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 600 800] /Resources << /Font << /F1 ${3+pages*2} 0 R >> >> /Contents ${num+1} 0 R >>`);
-    const text=vides.includes(i+1)?'':`BT /F1 12 Tf 40 740 Td (Document juridique de test suffisamment long. Page ${i+1}.) Tj ET`;
+    objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 600 800] /Resources << /Font << /F1 ${3+pages*2} 0 R >>${imageRessource} >> /Contents ${num+1} 0 R >>`);
+    const text=vides.includes(i+1)?'':image?'q 600 0 0 300 0 500 cm /Im1 Do Q':`BT /F1 12 Tf 40 740 Td (Document juridique de test suffisamment long. Page ${i+1}.) Tj ET`;
     objects.push(`<< /Length ${Buffer.byteLength(text)} >>\nstream\n${text}\nendstream`);
   }
   objects[1]=`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${pages} >>`;
   objects.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+  if(image){
+    const donnees=image.toString('hex')+'>';
+    objects.push(`<< /Type /XObject /Subtype /Image /Width 1200 /Height 600 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter [/ASCIIHexDecode /DCTDecode] /Length ${donnees.length} >>\nstream\n${donnees}\nendstream`);
+  }
   let text='%PDF-1.4\n';const offsets=[0];
   objects.forEach((obj,i)=>{offsets.push(Buffer.byteLength(text));text+=`${i+1} 0 obj\n${obj}\nendobj\n`;});
   const xref=Buffer.byteLength(text);text+=`xref\n0 ${objects.length+1}\n0000000000 65535 f \n`;
@@ -430,6 +436,23 @@ test('le lecteur PDF accepte 15 pages et refuse 16 pages dans le worker isolé',
   const vide=await extrairePDF(pdfFixture(3,[1,3]));
   assert.equal(vide.texte.split('\f').length,3);assert.equal(vide.texte.split('\f')[0],'');assert.equal(vide.texte.split('\f')[2],'');assert.match(vide.texte.split('\f')[1],/Page 2\./);
   await assert.rejects(extrairePDF(pdfFixture(16)),{message:'pages'});
+});
+
+test('le lecteur PDF reconnaît le texte français d’une page scannée',async()=>{
+  const {createCanvas}=require('@napi-rs/canvas');
+  const {extrairePDF}=require('../api/_portalis-generation');
+  const canvas=createCanvas(1200,600);
+  const contexte=canvas.getContext('2d');
+  contexte.fillStyle='white';
+  contexte.fillRect(0,0,1200,600);
+  contexte.fillStyle='black';
+  contexte.font='42px sans-serif';
+  contexte.fillText('La Cour de cassation confirme la décision.',70,140);
+  const scan=await extrairePDF(pdfFixture(2,[1],canvas.toBuffer('image/jpeg')));
+  assert.equal(scan.pages,2);
+  const [blanche,lue]=scan.texte.split('\f');
+  assert.equal(blanche,'');
+  assert.match(lue,/La Cour de cassation confirme la décision\./);
 });
 
 test('une offre fermée ne crée aucun paiement même avec un compte confirmé',async()=>{

@@ -6,7 +6,10 @@
     "test": "node --test"
   },
   "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "@tesseract.js-data/fra": "1.0.0",
     "stripe": "22.6.1",
+    "tesseract.js": "7.0.0",
     "unpdf": "1.8.1"
   }
 }

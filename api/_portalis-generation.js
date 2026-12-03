@@ -186,9 +186,14 @@ async function generer(body,user) {
 function extrairePDF(buffer) {
   return new Promise((resolve,reject)=>{
     const worker=new Worker(require.resolve('./_portalis-pdf-worker'),{workerData:buffer,resourceLimits:{maxOldGenerationSizeMb:128}});
-    const timeout=setTimeout(()=>{worker.terminate();reject(new Error('delai'));},15000);
-    let settled=false;
-    worker.once('message',result=>{settled=true;clearTimeout(timeout);worker.terminate();result.erreur?reject(new Error(result.erreur)):resolve(result);});
+    const interrompre=()=>{worker.terminate();reject(new Error('delai'));};
+    let timeout=setTimeout(interrompre,15000),settled=false;
+    worker.on('message',result=>{
+      clearTimeout(timeout);
+      if(result.ocr){timeout=setTimeout(interrompre,60000);return;}
+      settled=true;worker.terminate();
+      result.erreur?reject(new Error(result.erreur)):resolve(result);
+    });
     worker.once('error',error=>{settled=true;clearTimeout(timeout);reject(error);});
     worker.once('exit',code=>{if(!settled){clearTimeout(timeout);reject(new Error(`pdf_${code}`));}});
   });
@@ -203,15 +208,24 @@ async function importer(user,id) {
     const length=Number(response.headers.get('content-length'));
     if (length>LIMITES.octetsPDF) throw new Error('taille');
     const buffer=Buffer.from(await response.arrayBuffer());
-    if (buffer.length>LIMITES.octetsPDF||buffer.subarray(0,1024).indexOf('%PDF-')<0) throw new Error('format');
+    if (buffer.length>LIMITES.octetsPDF) throw new Error('taille');
+    if (buffer.subarray(0,1024).indexOf('%PDF-')<0) throw new Error('format');
     const result=await extrairePDF(buffer);
     await service(`/rest/v1/portalis_documents?id=eq.${id}&user_id=eq.${user}`,{
       method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(result)
     });
     return {id,pages:result.pages,caracteres:result.texte.length};
   } catch(error) {
-    const explications={pages:'Ce PDF dépasse 15 pages.',caracteres:'Ce PDF dépasse 30 000 caractères.',sans_texte:'Le PDF ne contient pas de texte lisible. Colle le texte ou importe un PDF avec du texte.',taille:'Le PDF dépasse 20 Mo.'};
-    throw new ErreurPortalis('pdf',explications[error.message]||'Ce PDF ne peut pas être lu. Vérifie qu’il est lisible et sans mot de passe.');
+    const explications={
+      pages:'Ce PDF dépasse 15 pages.',
+      caracteres:'Ce PDF dépasse 30 000 caractères.',
+      sans_texte:'Le texte de ce PDF est illisible pour Portalis IA. Tu peux ajouter un scan plus net ou coller le texte dans le formulaire.',
+      taille:'Le PDF dépasse 20 Mo.',
+      delai:'La lecture du PDF a pris trop de temps. Joins seulement les pages à étudier et réessaie.'
+    };
+    const raison=Object.hasOwn(explications,error.message)?error.message:error.message==='format'?'format':'lecture';
+    console.warn('Portalis PDF', {raison});
+    throw new ErreurPortalis('pdf',explications[raison]||'Ce PDF ne peut pas être lu. Vérifie qu’il est lisible et sans mot de passe.');
   } finally { try {await retirerObjet(doc.chemin);}catch(_){console.error('Portalis suppression PDF à reprendre');} }
 }
 module.exports={generer,importer,preparer,validerCorps,extrairePDF};

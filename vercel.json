@@ -25,7 +25,7 @@
     },
     "api/generer.js": {
       "maxDuration": 800,
-      "includeFiles": "api/_portalis-pdf-worker.js"
+      "includeFiles": "{api/_portalis-pdf-worker.js,node_modules/@napi-rs/canvas*/**/*,node_modules/@tesseract.js-data/fra/4.0.0_best_int/*.gz,node_modules/tesseract.js/src/**/*,node_modules/tesseract.js-core/*.wasm}"
     },
     "api/personnaliser-pdf.py": {
       "maxDuration": 60,
