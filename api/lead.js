@@ -537,7 +537,7 @@ function construireEmailFiche(a) {
   const paragraphes = [
     SALUT_PDF(a),
     `Tu as demandé la fiche ${a.FICHE_DE}. Le PDF reprend toute l’explication de la page, des faits de l’affaire jusqu’à la façon de t’en servir dans une copie.`,
-    { lien: a.FICHE_PDF, texte: "Télécharger la fiche", format: "telechargement" },
+    { lien: a.FICHE_PDF, texte: "Télécharger la fiche d’arrêt offerte", format: "telechargement" },
     "Pour que la fiche te serve en TD, le mieux est de relire d’abord le problème de droit et la solution. Ensuite, redis-les à voix haute sans regarder le PDF, en expliquant pourquoi le juge a tranché ainsi. Si tu y arrives de mémoire, tu sais déjà te servir de l’arrêt dans un cas pratique ou dans un commentaire.",
     ...recommandation,
     "Si tu as une question sur l’arrêt, tu peux répondre à cet email. Je lis moi-même les réponses.",
