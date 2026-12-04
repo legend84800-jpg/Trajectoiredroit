@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>Syllogisme juridique : définition et exemple corrigé (2026)</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="Syllogisme juridique : la majeure pose la règle, la mineure l’applique aux faits. Un exemple corrigé montre les trois temps, puis les limites de la méthode.">
+  <link rel="canonical" href="https://trajectoiredroit.com/syllogisme-juridique.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Syllogisme juridique : définition et exemple corrigé (2026)">
+  <meta property="og:description" content="Syllogisme juridique : la majeure pose la règle, la mineure l’applique aux faits. Un exemple corrigé montre les trois temps, puis les limites de la méthode.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/syllogisme-juridique.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/syllogisme-juridique.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Syllogisme juridique : définition et exemple corrigé (2026)">
+  <meta name="twitter:description" content="Syllogisme juridique : la majeure pose la règle, la mineure l’applique aux faits. Un exemple corrigé montre les trois temps, puis les limites de la méthode.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/syllogisme-juridique.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Syllogisme juridique : définition, méthode et exemple corrigé",
+      "description": "Syllogisme juridique : la majeure pose la règle, la mineure l’applique aux faits. Un exemple corrigé montre les trois temps, puis les limites de la méthode.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Le syllogisme juridique, avec un exemple corrigé en cas pratique"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/syllogisme-juridique.html"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/syllogisme-juridique.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Syllogisme juridique, définition et exemple corrigé",
+          "item": "https://trajectoiredroit.com/syllogisme-juridique.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Comment faire un syllogisme juridique dans un cas pratique ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La majeure pose la règle de droit applicable, avec ses conditions numérotées. La mineure vérifie ensuite chaque condition en la comparant à un fait de l’énoncé. La conclusion répond à la question posée. Chaque question ou sous-question de l’énoncé reçoit ainsi ses trois temps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle différence entre le syllogisme de logique et le syllogisme juridique ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La logique prend la mineure comme acquise, par exemple « Socrate est un homme ». En droit, la mineure doit démontrer que les faits remplissent les conditions de la règle. Elle qualifie donc les faits, c’est-à-dire qu’elle les range dans une catégorie du droit, avant de conclure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un arrêt de la Cour de cassation est-il un syllogisme ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, un arrêt de cassation rédigé avec un chapeau suit l’ordre du syllogisme. Le chapeau est le début du raisonnement de la Cour, qui commence par « Vu l’article… » et pose la règle. La Cour rappelle ensuite ce que la cour d’appel a retenu, puis elle juge que la cour d’appel a violé le texte."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=6c0e8726">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="portalis.html" role="menuitem">🤖 Portalis IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 199 € au lieu de 209,83 €, 5 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-5 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 31 ressources, 199 € au lieu de 384,69 €, 48 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-48 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">384,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 38 ressources, 229 € au lieu de 479,62 €, 52 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-52 %</span></span>
+                    <span class="megamenu__pack-tile-meta">38 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">479,62 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn, WhatsApp</small></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="portalis.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>Portalis IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">Syllogisme juridique : définition, méthode et exemple corrigé</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">Le syllogisme juridique est un raisonnement en trois temps. La majeure pose la règle de droit applicable, la mineure applique ensuite cette règle aux faits du cas, et la conclusion donne donc la solution. Un cas pratique est un exercice où tu appliques le droit à une histoire inventée, qu’on appelle l’énoncé. Tu écris le syllogisme au moins une fois par question de l’énoncé. Un exemple corrigé te montre chaque temps rédigé, puis les limites du raisonnement.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--outline btn--lg" href="#exemple">Lire l’exemple corrigé →</a>
+<a class="btn btn--primary btn--lg" href="#erreurs">Les erreurs à éviter</a>
+</div>
+<div data-tjd-pdf-offert="matiere" data-id="cas-pratique-intro-droit-l1" data-titre="Un cas pratique corrigé offert, en PDF" data-texte="Je t&#x27;envoie par email un cas pratique d’introduction au droit avec son énoncé et sa correction complète, rédigée comme une copie de partiel." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-syllogisme-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/exercices-20260923/cas-pratique-intro-droit-l1.webp" alt="Couverture des cas pratiques corrigés d’introduction au droit L1, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async">
+</div>
+<div>
+<h2 class="conversion-offer__title" id="offre-syllogisme-titre">Introduction au droit L1 S1, onze cas pratiques et trois partiels corrigés</h2>
+<p class="conversion-offer__summary">Dans chaque cas pratique corrigé, tu lis plusieurs syllogismes rédigés en entier, de la majeure à la conclusion. Tu peux donc t’entraîner sur toute la matière, car les énoncés suivent le programme du premier semestre. Le cas 2 traite des actes et faits juridiques, puis de l’admissibilité de la preuve. Le cas 3 traite de la loyauté de la preuve, puis du droit à la preuve. De plus, trois sujets de partiel complets terminent le PDF.</p>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/cas-pratique-intro-droit-l1/7a210d8fb49b-p001.webp","assets/apercus/recueils-20261115/cas-pratique-intro-droit-l1/7a210d8fb49b-p002.webp","assets/apercus/recueils-20261115/cas-pratique-intro-droit-l1/7a210d8fb49b-p003.webp","assets/apercus/recueils-20261115/cas-pratique-intro-droit-l1/7a210d8fb49b-p005.webp"]' data-apercu-title="Cas pratiques corrigés Introduction au droit L1 S1" data-apercu-price="14,99 €" data-apercu-cta="cas-pratique-intro-droit-l1" data-apercu-sub="Le sommaire, puis le début du premier cas pratique corrigé, avec son énoncé."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des cas pratiques corrigés</button>
+<div class="conversion-offer__choices">
+<button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="cas-pratique-intro-droit-l1">Cas pratiques corrigés · 14,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="fiche-intro-droit-l1">Fiche complète · 14,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="pack-l1-revision">Les 8 fiches de L1 · 87 €</button>
+</div>
+<p class="conversion-offer__note">Paiement sécurisé. Si tu hésites entre les deux PDF, prends les cas pratiques pour t’entraîner à rédiger, et la fiche complète pour revoir le cours d’<a href="introduction-au-droit-l1.html">introduction au droit L1</a>.</p>
+<div data-tjd-avis data-matiere="intro-droit-l1"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="syllogisme">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#definition">C’est quoi un syllogisme juridique ?</a></li>
+<li><a href="#majeure">Comment écrire la majeure ?</a></li>
+<li><a href="#mineure">Comment écrire la mineure ?</a></li>
+<li><a href="#exemple">Un exemple de syllogisme corrigé</a></li>
+<li><a href="#enchainer">Enchaîner plusieurs syllogismes</a></li>
+<li><a href="#limites">Les limites du syllogisme juridique</a></li>
+<li><a href="#erreurs">Les erreurs qui font perdre des points</a></li>
+<li><a href="#entrainement">S’entraîner avant le partiel</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/syllogisme-juridique.webp" srcset="assets/blog/syllogisme-juridique-640.webp 640w, assets/blog/syllogisme-juridique.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Sur un bureau en bois clair, une feuille blanche porte trois paragraphes écrits à la main et reliés par deux flèches à l’encre bleue, à côté d’un gros livre à couverture rouge." width="1200" height="675" decoding="async"></figure>
+<h2 id="definition">C’est quoi un syllogisme juridique ?</h2>
+<p>Un syllogisme est un raisonnement qui tire une conclusion de deux affirmations posées avant elle. La majeure pose une affirmation générale, par exemple « tous les hommes sont mortels ». La mineure rattache un cas à cette affirmation, « Socrate est un homme ». La conclusion en découle, « Socrate est donc mortel ».</p>
+<p>Le syllogisme juridique garde ces trois temps, qui deviennent trois étapes de rédaction. La première étape est la majeure, la règle de droit applicable, par exemple un article de loi. La deuxième étape est la mineure. Elle range d’abord les faits du cas dans la catégorie que la règle vise, puis elle applique la règle à ces faits. La troisième étape est la conclusion, qui donne la solution du cas. De plus, cette méthode de raisonnement s’apprend dès le premier semestre, dans les cours d’introduction au droit et de méthodologie juridique.</p>
+<p>Prends l’article 221-1 du Code pénal : « Le fait de donner volontairement la mort à autrui constitue un meurtre. Il est puni de trente ans de réclusion criminelle. » Cet article est ta majeure. Quentin pousse son voisin du haut d’un pont, et le voisin meurt de sa chute. Des témoins ont entendu Quentin dire qu’il voulait tuer son voisin. Dans la mineure, tu écris que Quentin a donné la mort à autrui, puisque la chute a causé le décès, et qu’il l’a fait volontairement, puisqu’il avait dit à des témoins qu’il voulait tuer son voisin. Tu conclus donc que Quentin a commis un meurtre, puni de trente ans de réclusion criminelle.</p>
+<p>La mineure fait ainsi deux choses. Elle rappelle les faits utiles, et elle les qualifie, c’est-à-dire qu’elle traduit des mots de la vie courante en mots du droit. Ici, « pousser son voisin du haut d’un pont en disant vouloir le tuer » devient « donner volontairement la mort à autrui ».</p>
+<p>Le raisonnement tient seulement si la mineure rattache bien le cas à la majeure. Un contre-exemple le montre. « Tous les chiens sont mortels. Socrate est mortel. Donc Socrate est un chien. » Les deux premières affirmations sont vraies, et pourtant la conclusion est fausse, car la majeure parle des chiens alors que la mineure ne dit nulle part que Socrate en est un. En droit, le même défaut apparaît quand la mineure ne vérifie pas les conditions que la majeure vient de poser. La conclusion n’est alors plus démontrée, y compris quand elle est juste.</p>
+
+<h2 id="majeure">Comment écrire la majeure ?</h2>
+<p>Tu écris la majeure en répondant à la question « quelle règle de droit s’applique à ce cas ? ». La réponse vient d’un article de loi, et souvent aussi d’une décision de justice. Cette décision compte, car une partie des règles se lit seulement dans la jurisprudence, soit dans les décisions rendues par les juges. Quand le sens d’une condition peut se discuter, tu cites donc au moins un arrêt qui montre comment les juges l’appliquent. La majeure retient seulement les règles utiles au problème posé et laisse de côté le reste du cours sur le thème.</p>
+<p>Tu reformules ensuite l’article avec tes mots, de façon à faire apparaître ses conditions une par une. L’article 1359 du Code civil parle d’acte juridique. Un acte juridique est une manifestation de volonté faite pour produire des effets de droit (article 1100-1), comme un contrat de prêt. L’article 1359 dit que l’acte juridique portant sur une somme supérieure à un montant fixé par décret doit être prouvé par écrit, soit un écrit signé par les parties ou reçu par un officier public comme un notaire. La majeure tirée de l’article 1359 devient donc une règle à deux conditions. Il faut d’abord un acte juridique, puis une somme supérieure à 1 500 euros, le montant que le décret fixe. Quand ces deux conditions sont réunies, la preuve de l’acte se fait par écrit.</p>
+<p>Les conditions se présentent de deux façons. Elles sont cumulatives quand toutes doivent être réunies, comme les deux conditions de l’article 1359. Elles sont alternatives en revanche quand une seule suffit. Ainsi, l’article 1360 écarte l’exigence d’écrit dans l’une des trois situations suivantes.</p>
+<ul>
+<li>L’impossibilité matérielle ou morale de se procurer un écrit.</li>
+<li>L’usage de ne pas établir d’écrit.</li>
+<li>La perte de l’écrit par force majeure.</li>
+</ul>
+<p>Tu poses enfin la règle normale avant ses exceptions, pour que le correcteur voie d’abord ce qui s’applique en général. Tu introduis la majeure par « selon l’article… » ou « en vertu de l’article… », et un arrêt par « dans un arrêt du… ».</p>
+<div class="article-produit-inline" data-emplacement="milieu-majeures">
+<img class="article-produit-inline__thumb" src="assets/majeures/intro-droit-l1s1-couleur.webp" width="60" height="80" alt="Couverture des majeures préparées d’introduction au droit L1 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Majeures préparées</p>
+<p class="article-produit-inline__title">Introduction au droit L1 S1, 45 pages</p>
+<p class="article-produit-inline__meta">Une majeure préparée présente une règle de droit condition par condition, avec ses articles et ses arrêts, pour servir directement dans un cas pratique. Le thème 6 est consacré à la preuve et contient six majeures, dont la charge de la preuve et l’admissibilité de la preuve.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="maj-intro-droit-l1">Acheter les majeures préparées · 14,99 €</button>
+</div>
+</div>
+<h2 id="mineure">Comment écrire la mineure ?</h2>
+<p>Je compare souvent la mineure à un texte à trous. La majeure a posé les conditions une par une, et la mineure remplit chacune avec un fait de l’énoncé. Tu ouvres la mineure par « en l’espèce », qui signifie « dans ce cas-ci », puis tu vérifies les conditions dans l’ordre de la majeure, avec des connecteurs d’ordre, « d’abord » puis « ensuite ».</p>
+<p>Chaque condition reçoit son paragraphe. Ce paragraphe rappelle la condition, l’applique à un fait de l’énoncé, puis se ferme par une phrase qui dit si la condition est remplie. Une condition qui n’a pas son propre paragraphe risque de compter pour une condition oubliée, y compris quand la conclusion est juste, parce que le correcteur note la démonstration que tu fournis.</p>
+<p>Tu analyses aussi chaque fait. Un virement de 2 400 euros, par exemple, prouve que l’argent a quitté un compte pour en rejoindre un autre. Ce fait ne dit pas si cet argent a été prêté ou offert, et la mineure doit signaler cette limite en s’appuyant sur la règle de la majeure.</p>
+
+<h2 id="exemple">Un exemple de syllogisme juridique corrigé : prouver un prêt de 2 400 euros</h2>
+<p>Voici un cas pratique que tu peux résoudre toi-même avant de lire la suite. Il se traite en deux syllogismes, et la page du <a href="cas-pratique-corrige-preuve-droit-civil.html">cas pratique sur la preuve</a> en corrige une version plus complète.</p>
+<p><strong>L’énoncé.</strong> Capucine prête 2 400 euros à son ami Aurélien le 12 mars 2025. Elle lui verse la somme par virement, et les deux amis ne signent aucun contrat. Le jour même, Aurélien lui remet pourtant une feuille écrite à la main, où on lit « Reçu de Capucine 2400 € à rendre en septembre », puis sa signature. De plus, la somme y figure en chiffres seulement. En septembre, Aurélien ne rembourse rien, mais le 2 octobre il envoie à Capucine ce SMS, « Désolé pour le retard, je te rends tout dès que ma paie tombe. » Aucun remboursement ne suit. En janvier 2026, Capucine saisit donc le tribunal judiciaire avec le relevé de son compte, et Aurélien répond qu’elle lui a offert cet argent. Capucine peut-elle obtenir le remboursement ?</p>
+<h3>Premier syllogisme, un écrit est-il nécessaire pour prouver ce prêt ?</h3>
+<p>Avant la majeure, tu poses la problématique, c’est-à-dire le problème de droit à résoudre. Elle formule la question à laquelle les trois temps du syllogisme vont répondre.</p>
+<p><strong>Problématique.</strong> Celui qui réclame le remboursement d’une somme virée à un ami, sans contrat signé, doit-il prouver par écrit l’obligation de rendre ? La problématique désigne les personnes par leur rôle, « celui qui réclame le remboursement », et s’applique donc à tous les cas du même genre.</p>
+<p><strong>Majeure.</strong> Deux règles se suivent, et la seconde pose deux conditions. La première désigne celui qui doit prouver. La seconde fixe ensuite le moyen de preuve, car il faut savoir qui prouve avant de choisir comment.</p>
+<ol>
+<li><strong>Première règle, la charge de la preuve.</strong> Selon l’article 1353 du Code civil, celui qui réclame l’exécution d’une obligation doit la prouver. Le prêteur doit donc prouver l’obligation de rendre la somme, comme l’illustre l’arrêt présenté après cette liste.</li>
+<li><strong>Seconde règle, première condition, un acte juridique.</strong> Selon l’article 1359, la règle de l’écrit vise l’acte juridique, comme un prêt.</li>
+<li><strong>Seconde règle, seconde condition, une valeur supérieure à 1 500 euros.</strong> Le même article impose l’écrit quand la somme dépasse le montant fixé par décret, soit 1 500 euros.</li>
+</ol>
+<p>Dans un arrêt du 18 mars 2020, la première chambre civile de la Cour de cassation a jugé que la preuve de la remise de fonds ne suffit pas à justifier l’obligation de les restituer. Elle a appliqué l’ancien article 1315, devenu l’article 1353. Elle a annulé sur ce point, ou « cassé » en langage juridique, l’arrêt d’une cour d’appel qui avait condamné une femme à rembourser des versements. En effet, selon les juges d’appel, cette femme ne démontrait pas que ces versements avaient été faits dans une intention libérale, autrement dit à titre de cadeau. Les juges d’appel lui avaient donc demandé de prouver le cadeau, alors que c’était à celui qui réclamait l’argent de prouver le prêt.</p>
+<p>L’article 1360 prévoit les trois exceptions vues plus haut, dont une seule suffit à écarter l’écrit.</p>
+<p><strong>Mineure.</strong> En l’espèce, la charge de la preuve revient d’abord à Capucine, puisqu’elle réclame le remboursement. Le virement du 12 mars 2025 établit seulement que 2 400 euros ont quitté son compte pour entrer sur celui d’Aurélien. Or la preuve de la remise de fonds ne suffit pas à justifier l’obligation de les restituer, comme l’a jugé l’arrêt du 18 mars 2020. Le virement s’accorde aussi bien avec un prêt qu’avec un cadeau, et Aurélien soutient justement la seconde version. Capucine doit donc prouver le prêt.</p>
+<p>Ensuite, le prêt que Capucine invoque est un acte juridique, puisqu’il suppose que Capucine et Aurélien aient voulu créer entre eux une obligation de rendre la somme. La condition d’acte juridique est remplie. Capucine devra encore prouver cette volonté.</p>
+<p>De plus, la somme dépasse 1 500 euros, puisque le prêt concerne 2 400 euros. La condition de valeur est remplie.</p>
+<p>En outre, aucune exception ne s’applique. Capucine pouvait se procurer un écrit, matériellement comme moralement, puisqu’Aurélien lui a remis une feuille le jour du virement. Rien dans l’énoncé ne montre non plus un usage de ne pas écrire un prêt entre amis. Enfin, la feuille existe encore, si bien qu’aucun écrit n’a été perdu. L’écrit reste donc exigé.</p>
+<p><strong>Conclusion.</strong> Capucine doit prouver elle-même le prêt, et le virement seul ne suffit pas à le prouver. Elle doit produire un écrit, car la somme dépasse 1 500 euros et aucune exception ne s’applique.</p>
+
+<h2 id="enchainer">Comment enchaîner plusieurs syllogismes ?</h2>
+<p>Un énoncé pose souvent plusieurs questions, et une même question peut se diviser en plusieurs sous-questions. Chaque sous-question reçoit son propre syllogisme, avec ses trois temps. Les syllogismes s’enchaînent alors, car la conclusion de l’un fait naître la question de l’autre. Dans l’exemple, la conclusion du premier syllogisme dit que Capucine doit produire un écrit. Cette réponse soulève une nouvelle question, celle de savoir si la feuille signée par Aurélien tient lieu d’écrit. Tu traites donc en premier la question dont dépend la suivante.</p>
+<h3>Second syllogisme, la feuille d’Aurélien tient-elle lieu d’écrit ?</h3>
+<p><strong>Problématique.</strong> Un écrit signé par celui à qui l’on réclame le remboursement, mais où la somme figure en chiffres seulement, peut-il tenir lieu de l’écrit exigé par la loi ?</p>
+<p><strong>Majeure.</strong> Le second syllogisme utilise d’autres articles du Code civil. Selon l’article 1376, un écrit par lequel une seule personne s’engage à payer une somme d’argent ne fait preuve que s’il remplit deux conditions. Il doit d’abord porter la signature de cette personne. Il doit ensuite comporter la mention de la somme, écrite par elle en toutes lettres et en chiffres.</p>
+<p>Un écrit qui ne remplit pas ces deux conditions peut pourtant encore servir de preuve. L’article 1362 appelle commencement de preuve par écrit tout écrit qui émane de celui qui conteste l’acte et qui rend vraisemblable ce que le demandeur affirme. Selon l’article 1361, ce commencement de preuve tient lieu d’écrit quand un autre moyen de preuve le corrobore, autrement dit le confirme. La première chambre civile de la Cour de cassation a appliqué cette idée le 21 mars 2006 à une reconnaissance de dette sans mention manuscrite de la somme en chiffres (ancien article 1326, devenu l’article 1376). Elle a jugé qu’un tel écrit ne pouvait constituer qu’un commencement de preuve par écrit. Elle a reproché à la cour d’appel de ne pas avoir recherché s’il pouvait être complété par des éléments extérieurs à lui. Dans notre cas, il manque la mention en toutes lettres, mais le raisonnement reste le même.</p>
+<p><strong>Mineure.</strong> D’abord, la feuille est un écrit signé par lequel Aurélien s’engage seul à rendre une somme d’argent, puisqu’on y lit « à rendre en septembre ». Elle porte sa signature, mais la somme y figure en chiffres seulement. L’une des deux conditions de l’article 1376 manque donc, et la feuille ne prouve pas le prêt à elle seule.</p>
+<p>Ensuite, la feuille émane d’Aurélien, puisqu’elle porte sa signature, et Aurélien conteste aujourd’hui le prêt. Elle rend aussi le prêt vraisemblable, puisqu’elle indique que la somme reçue doit être rendue en septembre. La feuille forme donc un commencement de preuve par écrit.</p>
+<p>Enfin, deux autres moyens de preuve corroborent ce commencement de preuve. Le relevé de compte de Capucine confirme la remise des 2 400 euros que mentionne la feuille, et le SMS du 2 octobre montre qu’Aurélien comptait rendre toute la somme. Le juge apprécie la valeur de ces éléments.</p>
+<p><strong>Conclusion.</strong> La feuille est donc un commencement de preuve par écrit, que le relevé de compte et le SMS corroborent. Cet ensemble peut tenir lieu d’écrit, à condition que le juge retienne ces éléments. Capucine peut ensuite prouver le prêt et demander que le juge condamne Aurélien à lui rendre ses 2 400 euros.</p>
+<p>Le même enchaînement se retrouve dans le <a href="exemple-cas-pratique-corrige-plusieurs-questions.html">cas pratique corrigé à plusieurs questions</a> de droit des biens, où un seul énoncé pose trois questions et où chacune reçoit son propre raisonnement.</p>
+
+</div>
+</div>
+</section>
+<section class="section section--alt" id="offre-exercices" data-emplacement="milieu-offre">
+      <div class="container text-center">
+        <span class="eyebrow">Tous les corrigés disponibles pour ton année</span>
+        <h2 class="h2" style="margin-top:10px">Choisis ton pack de commentaires ou de cas pratiques.</h2>
+        <p class="lead" style="margin-bottom:30px">Dans le pack, chaque matière a son PDF de commentaires d’arrêt corrigés. Tu peux donc ouvrir directement celui que tu prépares. Selon le pack, tu économises entre 24 et 27 % sur le total des PDF achetés à l’unité.</p>
+
+        <div style="margin-bottom:42px">
+          <h3 class="h3" style="margin-bottom:16px">Commentaires d'arrêt corrigés</h3>
+          <div class="grid-3">
+            <article class="card card--product fade-in">
+              <div class="product__thumb has-cover"><span class="badge badge--format">Pack annuel</span><img src="assets/covers/exercices-20260923/pack-commentaires-arret-l1.webp" alt="Pack annuel de commentaires d'arrêt corrigés L1, couverture Trajectoire Droit" loading="lazy"></div>
+              <div class="product__body"><h3 class="product__title">Commentaires d'arrêt L1</h3><div class="product__meta"><span>2 PDF</span><span>·</span><span>20 commentaires</span><span>·</span><span>Accès à vie</span></div><p class="product__desc">Le pack réunit le droit des personnes et le droit de la famille, avec vingt commentaires entièrement rédigés.</p><div><span class="product__price-old">29,98 €</span><span class="product__price">22 €</span><span class="badge badge--success" style="margin-left:6px">-27 %</span></div><button type="button" class="btn btn--primary btn--full product__cta" data-tjd-produit="pack-commentaires-arret-l1">Acheter le pack · 22 €</button></div>
+            </article>
+            <article class="card card--product fade-in">
+              <div class="product__thumb has-cover"><span class="badge badge--format">Pack annuel</span><img src="assets/covers/exercices-20260923/pack-commentaires-arret-l2.webp" alt="Pack annuel de commentaires d'arrêt corrigés L2, couverture Trajectoire Droit" loading="lazy"></div>
+              <div class="product__body"><h3 class="product__title">Commentaires d'arrêt L2</h3><div class="product__meta"><span>6 PDF</span><span>·</span><span>71 commentaires</span><span>·</span><span>Accès à vie</span></div><p class="product__desc">Le pack réunit tes matières de L2, dont les deux semestres de droit administratif. Tu y trouves aussi le droit pénal et tout le droit civil de deuxième année, des contrats aux biens.</p><div><span class="product__price-old">89,94 €</span><span class="product__price">67 €</span><span class="badge badge--success" style="margin-left:6px">-26 %</span></div><button type="button" class="btn btn--primary btn--full product__cta" data-tjd-produit="pack-commentaires-arret-l2">Acheter le pack · 67 €</button></div>
+            </article>
+            <article class="card card--product fade-in">
+              <div class="product__thumb has-cover"><span class="badge badge--format">Pack annuel</span><img src="assets/covers/exercices-20260923/pack-commentaires-arret-l3.webp" alt="Pack annuel de commentaires d'arrêt corrigés L3, couverture Trajectoire Droit" loading="lazy"></div>
+              <div class="product__body"><h3 class="product__title">Commentaires d'arrêt L3</h3><div class="product__meta"><span>3 PDF</span><span>·</span><span>37 commentaires</span><span>·</span><span>Accès à vie</span></div><p class="product__desc">Le pack réunit les contrats spéciaux et le droit des sociétés, ainsi que le droit du travail.</p><div><span class="product__price-old">44,97 €</span><span class="product__price">34 €</span><span class="badge badge--success" style="margin-left:6px">-24 %</span></div><button type="button" class="btn btn--primary btn--full product__cta" data-tjd-produit="pack-commentaires-arret-l3">Acheter le pack · 34 €</button></div>
+            </article>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="h3" style="margin-bottom:16px">Cas pratiques corrigés</h3>
+          <div class="grid-3">
+            <article class="card card--product fade-in">
+              <div class="product__thumb has-cover"><span class="badge badge--format">Pack annuel</span><img src="assets/covers/exercices-20260923/pack-cas-pratiques-l1.webp?v=f78444e2" alt="Pack annuel de cas pratiques corrigés L1, couverture Trajectoire Droit" loading="lazy"></div>
+              <div class="product__body"><h3 class="product__title">Cas pratiques corrigés L1</h3><div class="product__meta"><span>3 PDF</span><span>·</span><span>51 sujets</span><span>·</span><span>Accès à vie</span></div><p class="product__desc">Le pack réunit les corrigés d’introduction au droit, de droit des personnes et de droit de la famille. Il comprend aussi des sujets corrigés au format du partiel.</p><button type="button" class="btn btn--primary btn--full product__cta" data-tjd-produit="pack-cas-pratiques-l1-revision">Acheter le pack · 45 €</button></div>
+            </article>
+            <article class="card card--product fade-in">
+              <div class="product__thumb has-cover"><span class="badge badge--format">Pack annuel</span><img src="assets/covers/exercices-20260923/pack-cas-pratiques-l2.webp?v=ad5b22bf" alt="Pack annuel de cas pratiques corrigés L2, couverture Trajectoire Droit" loading="lazy"></div>
+              <div class="product__body"><h3 class="product__title">Cas pratiques corrigés L2</h3><div class="product__meta"><span>7 PDF</span><span>·</span><span>91 sujets</span><span>·</span><span>Accès à vie</span></div><p class="product__desc">Le pack réunit les corrigés des deux semestres de droit administratif et deux PDF de droit pénal, dont un sur le droit pénal général. En droit civil, les corrigés couvrent les contrats au S1 et les obligations au S2, ainsi que le droit des biens. Au total, le pack contient 70 cas pratiques et 21 sujets de partiel.</p><div><span class="product__price-old">104,93 €</span><span class="product__price">67 €</span><span class="badge badge--success" style="margin-left:6px">-36 %</span></div><button type="button" class="btn btn--primary btn--full product__cta" data-tjd-produit="pack-cas-pratiques-l2">Acheter le pack · 67 €</button></div>
+            </article>
+            <article class="card card--product fade-in">
+              <div class="product__thumb has-cover"><span class="badge badge--format">Pack annuel</span><img src="assets/covers/exercices-20260923/pack-cas-pratiques-l3.webp" alt="Pack annuel de cas pratiques corrigés L3, couverture Trajectoire Droit" loading="lazy"></div>
+              <div class="product__body"><h3 class="product__title">Cas pratiques corrigés L3</h3><div class="product__meta"><span>6 PDF</span><span>·</span><span>91 sujets</span><span>·</span><span>Accès à vie</span></div><p class="product__desc">Le pack couvre le droit commercial sur les deux semestres, puis les autres matières de L3, des contrats spéciaux à la procédure pénale. Il contient soixante-neuf cas pratiques et vingt-deux sujets construits comme un partiel.</p><div><span class="product__price-old">89,94 €</span><span class="product__price">67 €</span><span class="badge badge--success" style="margin-left:6px">-26 %</span></div><button type="button" class="btn btn--primary btn--full product__cta" data-tjd-produit="pack-cas-pratiques-l3">Acheter le pack · 67 €</button></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+<section class="section">
+<div class="container container--narrow">
+<div class="prose">
+
+<h2 id="limites">Quelles sont les limites du syllogisme juridique ?</h2>
+<p>Au XVIIIᵉ siècle, Beccaria et Montesquieu décrivent chacun à leur manière le juge qui applique la loi. Beccaria demande au juge, dans <em>Des délits et des peines</em> (1764), de faire un syllogisme parfait, avec la loi générale pour majeure, l’action pour mineure et la liberté ou la peine pour conclusion. Montesquieu écrit en outre que les juges sont la bouche qui prononce les paroles de la loi, ce qui signifie qu’ils appliquent la loi sans la modifier. Aujourd’hui encore, l’article 12 du Code de procédure civile dit que le juge « tranche le litige conformément aux règles de droit qui lui sont applicables », et la règle de droit est donc la majeure de son raisonnement.</p>
+<p>Le Code civil impose pourtant au juge de trancher y compris quand la loi est silencieuse ou obscure. Selon l’article 4, le juge qui refuse de juger, sous prétexte du silence, de l’obscurité ou de l’insuffisance de la loi, peut être poursuivi pour déni de justice. Le déni de justice est le refus de rendre la justice. L’article 5 lui interdit en revanche de prononcer par voie de disposition générale et réglementaire sur les causes qui lui sont soumises. Le juge ne peut donc ni refuser de juger ni se comporter comme le législateur, et entre ces deux limites il interprète la loi.</p>
+<p>Deux étapes du syllogisme laissent une marge de choix. La majeure demande parfois de choisir entre plusieurs règles qui semblent applicables au même cas, puis d’interpréter le texte retenu. Une loi rédigée en termes généraux laisse au juge plus de place pour l’interpréter.</p>
+<p>Une majeure incomplète fausse aussi la conclusion. Dans l’exemple, une majeure qui s’arrête à l’article 1353 dirait seulement que Capucine doit prouver son prêt, et la conclusion oublierait que l’article 1359 impose un écrit au-delà de 1 500 euros.</p>
+<p>La mineure demande, elle, de qualifier les faits, et deux personnes peuvent qualifier les mêmes faits de deux façons. Dans notre exemple, Capucine parle d’un prêt et Aurélien d’un cadeau. Une fois les faits établis, le juge doit, selon le même article 12, « donner ou restituer leur exacte qualification aux faits et actes litigieux sans s’arrêter à la dénomination que les parties en auraient proposée ».</p>
+<p>Avant la décision du juge, un cas n’a pas toujours une seule solution défendable. Quand l’énoncé permet deux qualifications, tu examines d’abord celle que tu écartes, avec la raison de l’écarter, puis celle que tu retiens.</p>
+<p>La Cour de cassation contrôle la façon dont les juges appliquent la règle de droit, et elle raisonne elle aussi en syllogisme. Dans l’arrêt du 18 mars 2020, elle pose d’abord la règle : « La preuve de la remise de fonds à une personne ne suffit pas à justifier l’obligation pour celle-ci de les restituer. » Elle rappelle ensuite ce que la cour d’appel a retenu, à savoir que la femme condamnée ne démontrait pas l’intention libérale des versements. Elle conclut qu’en statuant ainsi, la cour d’appel a inversé la charge de la preuve et violé l’ancien article 1315, devenu l’article 1353. Lire un arrêt de cassation de cette façon prépare aussi le commentaire d’arrêt.</p>
+<p>Une critique courante soutient que le syllogisme décrit la manière dont une décision se justifie, et que le juge peut avoir trouvé sa solution par un autre chemin. Le juge peut partir de la solution qu’il juge juste, puis retenir la règle qui la justifie. On appelle cette critique le raisonnement inversé.</p>
+<p>Le syllogisme ne couvre pas tous les raisonnements des juges. Quand deux droits fondamentaux s’opposent, comme la liberté d’expression et le respect de la vie privée, le juge met leurs intérêts en balance. Ce contrôle de proportionnalité, que pratique notamment la Cour européenne des droits de l’homme, cherche un équilibre entre deux droits, alors que le syllogisme déduit une solution d’une règle.</p>
+<aside class="key-callout" data-emplacement="pour-aller-plus-loin">
+<div class="key-callout__label">Pour aller plus loin</div>
+<ul>
+<li><a href="methode-cas-pratique.html">La méthode du cas pratique en cinq étapes</a>, qui place le syllogisme dans la copie entière</li>
+<li><a href="les-modes-de-preuve-en-droit-civil.html">Les modes de preuve en droit civil</a>, de l’écrit jusqu’au serment</li>
+</ul>
+</aside>
+<h2 id="erreurs">Quelles erreurs font perdre des points dans un syllogisme juridique ?</h2>
+<p>Tu peux relire ton syllogisme avec ces quatre erreurs en tête.</p>
+<ul>
+<li><strong>Les conditions posées en bloc.</strong> Quand toutes les conditions sont posées en bloc dans la majeure et traitées ensemble dans un seul paragraphe de mineure, le correcteur ne voit pas chaque condition vérifiée, et chacune risque de compter pour une condition oubliée. Une mineure qui se résume à « le prêt est un acte juridique de 2 400 euros sans exception, donc tout est réuni » ne vérifie aucune condition à part. La mineure de l’exemple donne au contraire un paragraphe à chaque condition, et chaque paragraphe se ferme par une phrase qui dit si la condition est remplie.</li>
+<li><strong>Une majeure sans arrêt.</strong> Quand la majeure cite l’article sans aucune décision, la mineure n’a aucun appui pour les conditions discutables, car les juges ont précisé de nombreuses conditions. Dans l’exemple, l’arrêt du 18 mars 2020 dit qu’une remise de fonds ne prouve pas l’obligation de restituer, et la mineure s’en sert pour écrire que le virement ne suffit pas.</li>
+<li><strong>Une mineure qui se confond avec la conclusion.</strong> La mineure dit si chaque condition est remplie, et la conclusion répond à la question posée en disant ce que la personne peut obtenir ou doit faire. Chaque temps du syllogisme reçoit son alinéa, et un connecteur comme « donc » annonce la conclusion.</li>
+<li><strong>Une problématique trop concrète.</strong> Certains correcteurs attendent une question générale, et une question comme « Capucine peut-elle prouver son prêt ? » reste collée à l’énoncé. La problématique devient générale quand elle parle de « celui qui réclame le remboursement d’une somme virée à un ami ».</li>
+</ul>
+
+<h2 id="entrainement">Comment s’entraîner à cette méthode avant le partiel ?</h2>
+<p>Un cas pratique corrigé sert d’entraînement si tu suis trois consignes dans l’ordre. Tu caches la mineure du corrigé et tu la réécris à partir de l’énoncé et de la majeure. Tu compares ensuite ta mineure condition par condition avec celle du corrigé. Tu refais enfin l’exercice sur le cas d’une autre matière, car le raisonnement reste le même quand la règle change.</p>
+
+<div class="author-box">
+<img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">167 avis 5/5</a>. J'aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, je leur apprends une méthode qu'ils réutilisent ensuite seuls, à chaque copie. Sur TrajectoireDroit, j'ai donc réuni mes fiches complètes et mes majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir mon profil LinkedIn &#8594;</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur le syllogisme juridique</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">Comment faire un syllogisme juridique dans un cas pratique ?</summary><div class="accordion__body"><p>La majeure pose la règle de droit applicable, avec ses conditions numérotées. La mineure vérifie ensuite chaque condition en la comparant à un fait de l’énoncé. La conclusion répond à la question posée. Chaque question ou sous-question de l’énoncé reçoit ainsi ses trois temps.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Quelle différence entre le syllogisme de logique et le syllogisme juridique ?</summary><div class="accordion__body"><p>La logique prend la mineure comme acquise, par exemple « Socrate est un homme ». En droit, la mineure doit démontrer que les faits remplissent les conditions de la règle. Elle qualifie donc les faits, c’est-à-dire qu’elle les range dans une catégorie du droit, avant de conclure.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Un arrêt de la Cour de cassation est-il un syllogisme ?</summary><div class="accordion__body"><p>Oui, un arrêt de cassation rédigé avec un chapeau suit l’ordre du syllogisme. Le chapeau est le début du raisonnement de la Cour, qui commence par « Vu l’article… » et pose la règle. La Cour rappelle ensuite ce que la cour d’appel a retenu, puis elle juge que la cour d’appel a violé le texte.</p></div></details>
+</div>
+</div>
+</section>
+<!-- fin-article:pack-ultra -->
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L1 S1 réunit les 31 ressources de ton premier semestre de L1 pour 199 €. On y trouve les cas pratiques corrigés d’introduction au droit L1. <a href="pack-ultra.html#pack-ultra-l1-s1">Voir le contenu du pack →</a></p></div></section>
+</main>
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+            <a href="https://whatsapp.com/channel/0029Vb9a3KIFsn0mFSNjE52b" aria-label="WhatsApp" target="_blank" rel="noopener" data-canal="pied-de-page"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.9L0 24l6.3-1.6A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Introduction au droit L1, le syllogisme juridique">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Introduction au droit L1, le syllogisme juridique">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Introduction au droit L1 S1</strong>
+      <small>Onze cas pratiques corrigés</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="cas-pratique-intro-droit-l1" aria-label="Acheter les cas pratiques corrigés · 14,99 €">Acheter · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=81a894f1" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=dd4b8c20" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=04fbc7ad" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+<script src="assets/js/corrige-offert.js?v=302bc259" defer></script>
+<script src="assets/js/corrige-exercice.js?v=72a95c7b" defer></script>
+</body>
+</html>
