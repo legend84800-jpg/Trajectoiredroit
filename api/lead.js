@@ -338,12 +338,11 @@ function blocRecommandationArret(a, url) {
   ];
 }
 
-const STYLE_LIEN_BLEU_ARRET = "padding:12px 17px;line-height:1.45;background:#174E86;color:#FFFFFF;text-decoration:underline;font-weight:700";
 const STYLES_LIENS_ARRET = {
   telechargement: "padding:12px 17px;background:#0E2A47;color:#FFFFFF;text-decoration:none;font-weight:700",
-  compilation: "padding:12px 17px;line-height:1.45;background:#18564A;color:#FFFFFF;text-decoration:underline;font-weight:700",
-  majeures: STYLE_LIEN_BLEU_ARRET,
-  fiche: STYLE_LIEN_BLEU_ARRET,
+  compilation: "padding:8px 11px;background:#EAF5F0;color:#18564A;text-decoration:underline;font-weight:600",
+  majeures: "padding:8px 11px;background:#174E86;color:#FFFFFF;text-decoration:underline;font-weight:600",
+  fiche: "padding:8px 11px;background:#EDF3FA;color:#0E2A47;text-decoration:underline;font-weight:600",
 };
 
 function construireEmailArret(sujet, paragraphes, groupesEnGras = [], apercu = "") {

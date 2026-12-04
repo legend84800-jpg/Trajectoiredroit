@@ -104,11 +104,9 @@ function paragraphesHtml(paragraphes) {
       const texte = esc(p).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
       return "<p>" + texte + "</p>";
     }
-    const styleBouton = p.offre
-      ? "padding:12px 17px;line-height:1.45;background:#174E86;color:#FFFFFF"
-      : "padding:11px 18px;background:#1A2851;color:#fff";
+    const couleur = p.offre ? "background:#174E86;color:#FFFFFF" : "background:#1A2851;color:#fff";
     const style = "display:inline-block;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;"
-      + "border-radius:8px;font-weight:bold;text-decoration:none;" + styleBouton;
+      + "padding:11px 18px;border-radius:8px;font-weight:bold;text-decoration:none;" + couleur;
     return '<p><a href="' + esc(p.lien) + '" style="' + style + '">' + esc(p.texte) + "</a></p>";
   }).join("");
 }
