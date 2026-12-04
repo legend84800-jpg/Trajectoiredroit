@@ -130,7 +130,7 @@ test('une recherche qui reste en pause restitue un seul crédit et conserve aucu
 test('les quinze combinaisons utilisent les budgets et les efforts de la formule réservée',async t=>{
   const {budgetSortie}=require('../api/_portalis-config');
   const systemes=new Map();
-  for(const exercice of ['fiche','commentaire','commentaire-compare','cas','dissertation'])for(const [formule,effort,index] of [['portalis','low',0],['classique','medium',1],['pro','high',2]])await t.test(`${exercice} ${formule}`,async()=>{
+  for(const exercice of ['fiche','commentaire','commentaire-compare','cas','dissertation'])for(const [formule,effort,index] of [['portalis','medium',0],['classique','high',1],['pro','xhigh',2]])await t.test(`${exercice} ${formule}`,async()=>{
     const calls=[],payloads=[],timeouts=[],headers=[];
     const generation=charger('api/_portalis-generation.js',{'./_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async(name)=>{
       calls.push(name);if(name==='portalis_etat')return{actif:true};if(name==='portalis_reserver')return{code:'reservee',formule};return true;
