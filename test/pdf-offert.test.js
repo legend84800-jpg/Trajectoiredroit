@@ -51,9 +51,13 @@ test('chaque fiche d’arrêt offerte renvoie vers sa page, son PDF et un produi
     assert.ok(page.includes('id="offre-matiere"'), fiche.page + ' sans ancre #offre-matiere');
     const email = lead.construireEmailFiche(a);
     assert.ok(email.texte.includes(a.FICHE_PDF));
-    assert.ok(email.html.includes('<strong style="color:#0E2A47">le problème de droit et la solution</strong>'), slug);
-    assert.ok(email.html.includes('<strong style="color:#0E2A47">redis-les à voix haute sans regarder le PDF</strong>'), slug);
-    assert.doesNotMatch(email.texte, /[—–]/);
+    assert.ok(email.html.includes('<strong style="color:#0E2A47">la lire une fois en entier</strong>'), slug);
+    assert.ok(email.html.includes('<strong style="color:#0E2A47">essaye de te rappeler chaque étape</strong>'), slug);
+    assert.doesNotMatch(email.texte, /[—–]|à la dernière page/, slug);
+    if (slug === 'arret-mandat-apparent-1962-explique') {
+      assert.match(email.html, /<strong style="color:#000000">copie type 20\/20<\/strong>/);
+      assert.match(email.html, /<strong style="color:#0E2A47">neuf<\/strong> autres commentaires corrigés/);
+    }
   }
 });
 

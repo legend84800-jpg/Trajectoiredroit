@@ -22,7 +22,13 @@ const recommandationsParPage = new Map();
 for (const [produit, recommandation] of Object.entries(RECOMMANDATIONS_ARRETS)) {
   for (const plan of recommandation.plans) {
     const entree = PLANS[plan];
-    if (entree) recommandationsParPage.set(entree.page, { produit, ...recommandation });
+    if (entree) {
+      recommandationsParPage.set(entree.page, {
+        produit,
+        ...recommandation,
+        commentaireDansCompilation: entree.extrait && entree.compilation === produit,
+      });
+    }
   }
 }
 
@@ -348,10 +354,14 @@ const STYLES_LIENS_ARRET = {
 function construireEmailArret(sujet, paragraphes, groupesEnGras = [], apercu = "") {
   const esc = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const corps = paragraphes.map(p => {
-    if (typeof p === "string") {
-      let texte = esc(p);
-      for (const groupe of groupesEnGras) {
-        texte = texte.replace(esc(groupe), '<strong style="color:#0E2A47">' + esc(groupe) + '</strong>');
+    if (typeof p === "string" || !Object.hasOwn(p, "lien")) {
+      const contenu = typeof p === "string" ? { texte: p, groupesEnGras } : p;
+      let texte = esc(contenu.texte);
+      for (const groupe of contenu.groupesEnGras) {
+        const { expression, couleur = "#0E2A47" } = typeof groupe === "string"
+          ? { expression: groupe }
+          : groupe;
+        texte = texte.replace(esc(expression), '<strong style="color:' + esc(couleur) + '">' + esc(expression) + '</strong>');
       }
       return '<p>' + texte.replace(/\n/g, '<br>') + '</p>';
     }
@@ -363,7 +373,10 @@ function construireEmailArret(sujet, paragraphes, groupesEnGras = [], apercu = "
     + (apercu ? '<div style="display:none;mso-hide:all;max-height:0;overflow:hidden">' + esc(apercu) + '</div>' : "")
     + '<div style="box-sizing:border-box;max-width:600px;margin:0 auto;padding:12px 18px">'
     + corps + '</div></body></html>';
-  const texte = paragraphes.map(p => typeof p === "string" ? p : p.texte + "\n" + p.lien).join("\n\n");
+  const texte = paragraphes.map(p => {
+    if (typeof p === "string") return p;
+    return Object.hasOwn(p, "lien") ? p.texte + "\n" + p.lien : p.texte;
+  }).join("\n\n");
   return { sujet, html, texte };
 }
 
@@ -524,28 +537,47 @@ function attributsFiche(fiche) {
     ...attributsRecommandationArret(recommandation),
   };
 }
-// Textes passés par redaction-julien (checklist, passe adversariale, vale,
-// verificateur_anti_ia.py, verificateur_style_positif.py) le 03/11/2026.
+const NOMBRES_COMMENTAIRES = { 9: "neuf", 10: "dix", 16: "seize" };
+const PHRASES_PRIX_FICHE = {
+  compilation: "La compilation coûte",
+  majeures: "Les majeures préparées coûtent",
+  fiche: "La fiche complète coûte",
+};
+
 function construireEmailFiche(a) {
-  const recommandation = a.OFFRE_ARRET_FORMAT
-    ? [`${a.OFFRE_ARRET_TEXTE} Ce PDF coûte ${a.FICHE_OFFRE_PRIX}, et je te le présente aussi à la dernière page de ta fiche.`,
-      { lien: a.FICHE_URL, texte: a.OFFRE_ARRET_BOUTON, format: a.OFFRE_ARRET_FORMAT }]
-    : [
-      `${a.FICHE_TITRE} fait partie du programme de ${a.FICHE_MATIERE}. Pour réviser toute la matière avant tes partiels, je te conseille donc ${a.FICHE_PRODUIT}, à ${a.FICHE_PRIX}. Je te la présente aussi à la dernière page du PDF.`,
-      { lien: a.FICHE_URL, texte: a.FICHE_BOUTON },
-    ];
+  const fiche = FICHES[a.FICHE_SLUG];
+  const offre = recommandationsParPage.get(fiche?.page);
+  const autres = offre?.commentaireDansCompilation ? COMPTES[offre.produit] - 1 : 0;
+  let paragraphesOffre;
+  if (autres > 1 && a.OFFRE_ARRET_FORMAT === "compilation") {
+    const nombre = NOMBRES_COMMENTAIRES[autres] ?? String(autres);
+    paragraphesOffre = [{
+      texte: `Si tu veux obtenir la correction du commentaire de cet arrêt en intégralité (copie type 20/20), tu peux la retrouver avec ${nombre} autres commentaires corrigés, rédigés intégralement. Ces corrigés se trouvent dans la compilation de la matière ci-dessous. La compilation coûte ${a.FICHE_OFFRE_PRIX}.`,
+      groupesEnGras: ["en intégralité", { expression: "copie type 20/20", couleur: "#000000" }, nombre],
+    }];
+  } else if (a.OFFRE_ARRET_FORMAT) {
+    const prix = PHRASES_PRIX_FICHE[a.OFFRE_ARRET_FORMAT] ?? "Le support coûte";
+    paragraphesOffre = [a.OFFRE_ARRET_TEXTE, `${prix} ${a.FICHE_OFFRE_PRIX}.`];
+  } else {
+    paragraphesOffre = [`${a.FICHE_TITRE} fait partie du programme de ${a.FICHE_MATIERE}. Pour réviser toute la matière avant tes partiels, je te conseille donc ${a.FICHE_PRODUIT}, à ${a.FICHE_PRIX}.`];
+  }
+  const ficheDemandee = a.FICHE_SLUG === "arret-mandat-apparent-1962-explique"
+    ? "de l’arrêt sur le mandat apparent"
+    : a.FICHE_DE;
   const paragraphes = [
     SALUT_PDF(a),
-    `Tu as demandé la fiche ${a.FICHE_DE}. Le PDF reprend toute l’explication de la page, des faits de l’affaire jusqu’à la façon de t’en servir dans une copie.`,
+    `Tu as demandé la fiche ${ficheDemandee}. Voici ci-dessous la fiche d’arrêt rédigée intégralement.`,
     { lien: a.FICHE_PDF, texte: "Télécharger la fiche d’arrêt offerte", format: "telechargement" },
-    "Pour que la fiche te serve en TD, le mieux est de relire d’abord le problème de droit et la solution. Ensuite, redis-les à voix haute sans regarder le PDF, en expliquant pourquoi le juge a tranché ainsi. Si tu y arrives de mémoire, tu sais déjà te servir de l’arrêt dans un cas pratique ou dans un commentaire.",
-    ...recommandation,
+    "Pour apprendre cette fiche par cœur, je te conseille de la lire une fois en entier. Ensuite, sans regarder la fiche, essaye de te rappeler chaque étape. C’est ce qui distingue la lecture passive de la révision active.",
+    "La révision active, c’est quand tu fais un effort de mémoire pour te rappeler et c’est la seule façon de réviser. C’est la meilleure façon pour réviser par cœur cette fiche, mais aussi tes cours.",
+    ...paragraphesOffre,
+    { lien: a.FICHE_URL, texte: a.OFFRE_ARRET_BOUTON || a.FICHE_BOUTON, format: a.OFFRE_ARRET_FORMAT },
     "Si tu as une question sur l’arrêt, tu peux répondre à cet email. Je lis moi-même les réponses.",
-    "Julien",
+    "Julien\nTrajectoire Droit",
   ];
   return construireEmailArret(`Ta fiche ${a.FICHE_DE}`, paragraphes, [
-    "le problème de droit et la solution",
-    "redis-les à voix haute sans regarder le PDF",
+    "la lire une fois en entier",
+    "essaye de te rappeler chaque étape",
   ]);
 }
 async function envoyerFiche(email, attributs, apiKey) {
