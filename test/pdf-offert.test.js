@@ -61,6 +61,21 @@ test('chaque fiche d’arrêt offerte renvoie vers sa page, son PDF et un produi
   }
 });
 
+test('le mail du 7 février 1986 donne le bouton principal à la fiche complète L3 S1', () => {
+  const a = lead.attributsFiche('arret-action-directe-fabricant-1986-explique');
+  const { html, texte } = lead.construireEmailFiche({ ...a, PRENOM: 'Camille' });
+
+  assert.match(texte, /^Salut Camille,/);
+  assert.match(texte, /programme de droit des contrats spéciaux en L3 S1\./);
+  assert.match(texte, /viser 17 sur 20 en droit des contrats spéciaux/);
+  assert.doesNotMatch(texte, /\bsemestre\b/i);
+  assert.ok(texte.includes(`Télécharger la fiche d’arrêt offerte\n${a.FICHE_PDF}`));
+  assert.ok(texte.includes(`Voir la fiche complète de droit des contrats spéciaux (L3 S1)\n${a.FICHE_URL}`));
+  assert.match(html, /<p style="padding-bottom:26px"><a [^>]+color:#1A2851;[^>]+text-decoration:underline[^>]*>Télécharger la fiche d’arrêt offerte<\/a>/);
+  assert.match(html, /<p style="padding-bottom:26px">La révision active, [^<]+mais aussi tes cours\.<\/p>/);
+  assert.match(html, /<a [^>]+background:#0E2A47;color:#FFFFFF;[^>]+>Voir la fiche complète de droit des contrats spéciaux \(L3 S1\)<\/a>/);
+});
+
 test('les plans offerts et les fiches d’arrêt renvoient vers les supports de l’arrêt demandé', () => {
   const controles = new Set();
   const formats = new Set();

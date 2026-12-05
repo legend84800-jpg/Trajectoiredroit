@@ -345,7 +345,8 @@ function blocRecommandationArret(a, url) {
 }
 
 const STYLES_LIENS_ARRET = {
-  telechargement: "padding:12px 17px;background:#0E2A47;color:#FFFFFF;text-decoration:none;font-weight:700",
+  principal: "padding:12px 17px;background:#0E2A47;color:#FFFFFF;text-decoration:none;font-weight:700",
+  lienSouligne: "color:#1A2851;font-weight:700;text-decoration:underline",
   compilation: "padding:8px 11px;background:#EAF5F0;color:#18564A;text-decoration:underline;font-weight:600",
   majeures: "padding:8px 11px;background:#F4EDF7;color:#583A6F;text-decoration:underline;font-weight:600",
   fiche: "padding:8px 11px;background:#EDF3FA;color:#0E2A47;text-decoration:underline;font-weight:600",
@@ -354,19 +355,20 @@ const STYLES_LIENS_ARRET = {
 function construireEmailArret(sujet, paragraphes, groupesEnGras = [], apercu = "") {
   const esc = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const corps = paragraphes.map(p => {
+    const styleParagraphe = p.espaceApres ? ' style="padding-bottom:26px"' : "";
     if (typeof p === "string" || !Object.hasOwn(p, "lien")) {
       const contenu = typeof p === "string" ? { texte: p, groupesEnGras } : p;
       let texte = esc(contenu.texte);
-      for (const groupe of contenu.groupesEnGras) {
+      for (const groupe of contenu.groupesEnGras ?? groupesEnGras) {
         const { expression, couleur = "#0E2A47" } = typeof groupe === "string"
           ? { expression: groupe }
           : groupe;
         texte = texte.replace(esc(expression), '<strong style="color:' + esc(couleur) + '">' + esc(expression) + '</strong>');
       }
-      return '<p>' + texte.replace(/\n/g, '<br>') + '</p>';
+      return '<p' + styleParagraphe + '>' + texte.replace(/\n/g, '<br>') + '</p>';
     }
     const style = STYLES_LIENS_ARRET[p.format] ?? "color:#1A2851;font-weight:700";
-    return '<p><a href="' + esc(p.lien) + '" style="display:inline-block;box-sizing:border-box;max-width:100%;border-radius:6px;overflow-wrap:anywhere;' + style + '">' + esc(p.texte) + '</a></p>';
+    return '<p' + styleParagraphe + '><a href="' + esc(p.lien) + '" style="display:inline-block;box-sizing:border-box;max-width:100%;border-radius:6px;overflow-wrap:anywhere;' + style + '">' + esc(p.texte) + '</a></p>';
   }).join("");
   const html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>'
     + '<body style="margin:0;font:16px Arial;line-height:1.6;color:#0F172A">'
@@ -406,7 +408,7 @@ function construireEmailPlan(a, salutation = SALUT_PDF(a)) {
     return construireEmailArret(sujet, [
       salutation,
       `Tu as demandé le plan du commentaire de ${a.PLAN_ARRET}. Le PDF s’ouvre sur l’introduction rédigée, avec la problématique et la solution du juge. Il donne ensuite l’annonce du plan et la première sous-partie (I.A.) rédigée.`,
-      { lien: a.PLAN_PDF, texte: "Télécharger le plan offert", format: "telechargement" },
+      { lien: a.PLAN_PDF, texte: "Télécharger le plan offert", format: "principal" },
       "Pour t’entraîner, il faut lire l’annonce du plan puis rédiger la première sous-partie à partir de l’arrêt, avant de regarder le modèle. La comparaison avec le modèle permet ensuite de vérifier que ta sous-partie explique ce que le juge a décidé et pourquoi.",
       ...blocRecommandationArret(a, a.PLAN_URL),
       "Si tu as une question sur le commentaire, tu peux m’envoyer un message en répondant à cet email.",
@@ -418,7 +420,7 @@ function construireEmailPlan(a, salutation = SALUT_PDF(a)) {
       salutation,
       `Tu as demandé le plan du commentaire de ${a.PLAN_ARRET}, le voici.`,
       "Dans le PDF, j’ai repris l’introduction avec la problématique et la solution du juge. Tu trouveras ensuite l’annonce du plan et le I.A. rédigé, tel qu’il figure dans le commentaire complet.",
-      { lien: a.PLAN_PDF, texte: "Télécharger le plan offert", format: "telechargement" },
+      { lien: a.PLAN_PDF, texte: "Télécharger le plan offert", format: "principal" },
       "Si tu veux t’améliorer en commentaire d’arrêt, fais le commentaire d’arrêt de ton côté à partir de l’arrêt. Ensuite, une fois que tu as fini, compare ce que tu as fait avec mon commentaire corrigé. En plus, ça te fera un petit rappel de cours sur le thème de l’arrêt.",
       "Cependant, avoir seulement le I.A. rédigé ne suffit pas pour bien t’entraîner. Il te faut des corrections complètes.",
       ...blocRecommandationArret(a, a.PLAN_URL),
@@ -434,7 +436,7 @@ function construireEmailPlan(a, salutation = SALUT_PDF(a)) {
   const paragraphes = [
     salutation,
     `Tu as demandé le plan du commentaire de ${a.PLAN_ARRET}. Le PDF commence par la problématique, c’est-à-dire la question juridique à laquelle le commentaire répond. Il rappelle aussi la solution du juge et annonce les deux parties du commentaire. Pour chaque partie, un paragraphe explique ce que tu peux y développer.`,
-    { lien: a.PLAN_PDF, texte: "Télécharger le plan", format: "telechargement" },
+    { lien: a.PLAN_PDF, texte: "Télécharger le plan", format: "principal" },
     "Pour préparer ta séance de travaux dirigés, tu peux prendre une sous-partie du plan et essayer de la rédiger. Tu expliques ce que le juge a décidé et pourquoi, en utilisant les articles et les décisions de justice qui concernent cette question. Tu verras ainsi quels points tu arrives à expliquer seul et lesquels demandent de reprendre ton cours.",
     ...blocRecommandationArret(a, a.PLAN_URL),
     "Si tu as une question sur le plan, tu peux répondre à cet email. Je lis moi-même les réponses.",
@@ -548,8 +550,11 @@ function construireEmailFiche(a) {
   const fiche = FICHES[a.FICHE_SLUG];
   const offre = recommandationsParPage.get(fiche?.page);
   const autres = offre?.commentaireDansCompilation ? COMPTES[offre.produit] - 1 : 0;
+  const actionDirecteFabricant = a.FICHE_SLUG === "arret-action-directe-fabricant-1986-explique";
   let paragraphesOffre;
-  if (autres > 1 && a.OFFRE_ARRET_FORMAT === "compilation") {
+  if (actionDirecteFabricant) {
+    paragraphesOffre = ["Cet arrêt fait partie du programme de droit des contrats spéciaux en L3 S1. Si tu veux réviser toute la matière avant tes partiels et viser 17 sur 20 en droit des contrats spéciaux, je te conseille donc la fiche complète. Je retravaille ces fiches tous les jours afin de les rendre les plus complètes, agréables à lire et claires possible."];
+  } else if (autres > 1 && a.OFFRE_ARRET_FORMAT === "compilation") {
     const nombre = NOMBRES_COMMENTAIRES[autres] ?? String(autres);
     paragraphesOffre = [{
       texte: `Si tu veux obtenir la correction du commentaire de cet arrêt en intégralité (copie type 20/20), tu peux la retrouver avec ${nombre} autres commentaires corrigés, rédigés intégralement. Ces corrigés se trouvent dans la compilation de la matière ci-dessous. La compilation coûte ${a.FICHE_OFFRE_PRIX}.`,
@@ -567,11 +572,25 @@ function construireEmailFiche(a) {
   const paragraphes = [
     SALUT_PDF(a),
     `Tu as demandé la fiche ${ficheDemandee}. Voici ci-dessous la fiche d’arrêt rédigée intégralement.`,
-    { lien: a.FICHE_PDF, texte: "Télécharger la fiche d’arrêt offerte", format: "telechargement" },
+    {
+      lien: a.FICHE_PDF,
+      texte: "Télécharger la fiche d’arrêt offerte",
+      format: actionDirecteFabricant ? "lienSouligne" : "principal",
+      espaceApres: actionDirecteFabricant,
+    },
     "Pour apprendre cette fiche par cœur, je te conseille de la lire une fois en entier. Ensuite, sans regarder la fiche, essaye de te rappeler chaque étape. C’est ce qui distingue la lecture passive de la révision active.",
-    "La révision active, c’est quand tu fais un effort de mémoire pour te rappeler et c’est la seule façon de réviser. C’est la meilleure façon pour réviser par cœur cette fiche, mais aussi tes cours.",
+    {
+      texte: "La révision active, c’est quand tu fais un effort de mémoire pour te rappeler et c’est la seule façon de réviser. C’est la meilleure façon pour réviser par cœur cette fiche, mais aussi tes cours.",
+      espaceApres: actionDirecteFabricant,
+    },
     ...paragraphesOffre,
-    { lien: a.FICHE_URL, texte: a.OFFRE_ARRET_BOUTON || a.FICHE_BOUTON, format: a.OFFRE_ARRET_FORMAT },
+    {
+      lien: a.FICHE_URL,
+      texte: actionDirecteFabricant
+        ? "Voir la fiche complète de droit des contrats spéciaux (L3 S1)"
+        : a.OFFRE_ARRET_BOUTON || a.FICHE_BOUTON,
+      format: actionDirecteFabricant ? "principal" : a.OFFRE_ARRET_FORMAT,
+    },
     "Si tu as une question sur l’arrêt, tu peux répondre à cet email. Je lis moi-même les réponses.",
     "Julien\nTrajectoire Droit",
   ];
