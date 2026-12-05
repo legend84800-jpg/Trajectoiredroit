@@ -1,53 +1,197 @@
-/* Bloc Portalis IA repris du premier aperçu du 6 octobre 2026. */
-.portalis-home { padding:70px 0; scroll-margin-top:155px; background:#fff; color:#0f172a; }
-.portalis-home * { box-sizing:border-box; }
-.portalis-home .container { width:calc(100% - 40px); max-width:1200px; margin-inline:auto; }
-.portalis-home .ph-panel { background:#eef1f8; border:1px solid #dde3f1; border-radius:22px; padding:44px 50px; }
-.portalis-home .ph-split { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-items:center; gap:34px; }
-.portalis-home .ph-copy { max-width:570px; }
-.portalis-home .ph-brand { display:block; font-family:var(--font-display); font-size:29px; line-height:1.2; font-weight:600; color:#1a2851; margin-bottom:18px; }
-.portalis-home h2 { font-size:clamp(30px,3.25vw,44px); line-height:1.15; font-weight:600; letter-spacing:-.5px; margin:0 0 20px; color:#1a2851; }
-.portalis-home p { font-size:17px; line-height:1.65; margin:0 0 20px; color:#475569; }
-.portalis-home .ph-copy p { max-width:560px; }
-.portalis-home .ph-button { display:inline-flex; gap:14px; justify-content:center; align-items:center; min-height:48px; padding:12px 24px; background:#1a2851; border:1px solid #1a2851; border-radius:10px; font-weight:650; color:#fff; font-size:16px; text-decoration:none; }
-.portalis-home .ph-button:hover { background:#34467f; }
-.portalis-home a:focus-visible { outline:3px solid #34467F; outline-offset:4px; }
-.portalis-home .ph-right { display:grid; grid-template-columns:minmax(135px,.75fr) minmax(0,1fr); gap:6px; align-items:center; border-left:1px solid #c2cce6; padding-left:28px; }
-.portalis-home .ph-price { text-align:left; }
-.portalis-home .ph-price p { font-size:15px; margin:0 0 12px; }
-.portalis-home .ph-amount { display:block; font-family:var(--font-display); font-size:66px; font-weight:600; line-height:1.08; letter-spacing:-2px; color:#1a2851; white-space:nowrap; }
-.portalis-home .ph-amount small { font:500 16px var(--font-body); letter-spacing:0; }
-.portalis-home .ph-price .ph-allowance { margin:15px 0 0; font-size:15px; color:#1a2851; }
-.portalis-home .ph-price .ph-limits { font-size:13px; margin:16px 0 0; color:#53617a; max-width:150px; }
-.portalis-home .ph-visual { display:flex; align-items:center; justify-content:center; }
-.portalis-home .ph-robot { display:block; width:100%; height:auto; max-height:390px; object-fit:contain; }
-@media(max-width:1000px) and (min-width:801px) {
-  .portalis-home .ph-panel { padding:32px; }
-  .portalis-home .ph-split { gap:24px; }
-  .portalis-home .ph-right { padding-left:20px; grid-template-columns:125px minmax(0,1fr); }
-  .portalis-home .ph-amount { font-size:58px; }
+.portalis-home {
+  padding: 70px 0;
+  scroll-margin-top: 155px;
+  background: #fff;
 }
-@media(max-width:800px) {
-  .portalis-home { padding:45px 0; scroll-margin-top:105px; }
-  .portalis-home .ph-split { grid-template-columns:1fr; gap:24px; }
-  .portalis-home .ph-panel { padding:28px 24px; }
-  .portalis-home .ph-brand { font-size:25px; margin-bottom:15px; }
-  .portalis-home h2 { font-size:32px; }
-  .portalis-home p { font-size:16px; }
-  .portalis-home .ph-right { border-left:0; border-top:1px solid #c2cce6; padding:20px 0 0; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
-  .portalis-home .ph-amount { font-size:52px; }
-  .portalis-home .ph-amount small { font-size:14px; }
-  .portalis-home .ph-price .ph-allowance { font-size:14px; }
-  .portalis-home .ph-robot { max-height:240px; }
-}
-/* Mode sombre (audit du 15/11/2026) : le bloc suivait le fond blanc alors que les titres passaient en clair. */
-html[data-theme="dark"] .portalis-home { background: var(--slate-50); color: var(--ink); }
-html[data-theme="dark"] .portalis-home .ph-panel { background: #162033; border-color: rgba(255,255,255,.09); }
-html[data-theme="dark"] .portalis-home .ph-brand,
-html[data-theme="dark"] .portalis-home h2,
-html[data-theme="dark"] .portalis-home .ph-amount,
-html[data-theme="dark"] .portalis-home .ph-price .ph-allowance { color: #E2ECF8; }
-html[data-theme="dark"] .portalis-home p { color: var(--body); }
-html[data-theme="dark"] .portalis-home .ph-price .ph-limits { color: var(--muted); }
-html[data-theme="dark"] .portalis-home .ph-button { background: #2E6DB4; border-color: #2E6DB4; }
 
+.portalis-home .container {
+  width: calc(100% - 40px);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.portalis-home .ph-panel {
+  display: grid;
+  grid-template-columns: minmax(162px, .86fr) minmax(0, 2.9fr);
+  overflow: hidden;
+  border: 1px solid #273855;
+  border-radius: 22px;
+  background: #121d35;
+  color: #fff;
+}
+
+.portalis-home .ph-visual {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: radial-gradient(ellipse at 53% 45%, #5778a4, #273f65 43%, #152543 77%);
+}
+
+.portalis-home .ph-robot {
+  display: block;
+  width: min(100%, 270px);
+  height: auto;
+  object-fit: contain;
+}
+
+.portalis-home .ph-copy {
+  min-width: 0;
+  padding: 34px 30px;
+  padding: 34px clamp(22px, 3vw, 42px);
+}
+
+.portalis-home h2 {
+  margin: 0;
+  color: #fff;
+  font: 700 clamp(1.75rem, 3.2vw, 2.55rem)/1.12 var(--font-display);
+  letter-spacing: -.025em;
+}
+
+.portalis-home .ph-purpose,
+.portalis-home .ph-level {
+  max-width: 69ch;
+  margin: 12px 0 0;
+  color: #e2ebfa;
+  line-height: 1.52;
+}
+
+.portalis-home .ph-purpose { font-size: 1.025rem; }
+.portalis-home .ph-level { margin-top: 8px; font-size: .95rem; }
+
+.portalis-home .ph-plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.portalis-home .ph-plan {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 15px 15px 13px;
+  border-top: 4px solid var(--ph-accent);
+  border-radius: 10px;
+  background: var(--ph-fill);
+}
+
+.portalis-home .ph-classique {
+  --ph-fill: #214171;
+  --ph-accent: #b4d4ff;
+  margin-top: 16px;
+}
+
+.portalis-home .ph-expert {
+  --ph-fill: #60263e;
+  --ph-accent: #f4bed1;
+  margin-top: 8px;
+}
+
+.portalis-home .ph-elite {
+  --ph-fill: #192642;
+  --ph-accent: #ffdda2;
+}
+
+.portalis-home .ph-plan h3 {
+  margin: 0;
+  color: #fff;
+  font: 700 clamp(1.22rem, 2.1vw, 1.65rem)/1.12 var(--font-display);
+}
+
+.portalis-home .ph-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 7px;
+  margin: 6px 0 12px;
+  color: #fff;
+  font-size: .86rem;
+}
+
+.portalis-home .ph-value {
+  font: 700 clamp(1.75rem, 3vw, 2.45rem)/1.08 var(--font-display);
+}
+
+.portalis-home .ph-target {
+  margin: auto 0 0;
+  padding-top: 9px;
+  border-top: 1px solid #ffffff50;
+  color: #fff;
+  font-size: .9rem;
+  line-height: 1.42;
+}
+
+.portalis-home .ph-target strong {
+  color: var(--ph-accent);
+  white-space: nowrap;
+}
+
+.portalis-home .ph-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.portalis-home .ph-footer p {
+  margin: 0;
+  color: #e2ebfa;
+  font-size: .92rem;
+}
+
+.portalis-home .ph-button {
+  display: inline-flex;
+  min-height: 45px;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border-radius: 8px;
+  background: #f9dfa8;
+  color: #192842;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.portalis-home .ph-button:hover { background: #ffe9bd; }
+.portalis-home .ph-button:focus-visible { outline: 3px solid #c4dbff; outline-offset: 4px; }
+
+.portalis-home .ph-price:has(.tjd-prix-mensuel) .ph-period { display: none; }
+
+.portalis-home .ph-price .tjd-prix-remise {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 7px;
+}
+
+.portalis-home .ph-price .tjd-prix-remise > strong { order: -1; }
+.portalis-home .ph-price .tjd-prix-remise > del { font: 500 .8rem var(--font-body); }
+.portalis-home .ph-price .tjd-prix-mensuel {
+  flex-basis: 100%;
+  color: #e2ebfa;
+  font: 400 .86rem/1.35 var(--font-body);
+  white-space: normal;
+}
+
+html[data-theme="dark"] .portalis-home { background: var(--slate-50); }
+html[data-theme="dark"] .portalis-home .ph-panel { border-color: #526484; }
+
+@media (max-width: 760px) {
+  .portalis-home { padding: 45px 0; scroll-margin-top: 105px; }
+  .portalis-home .container { width: calc(100% - 28px); }
+  .portalis-home .ph-panel { grid-template-columns: minmax(0, 1fr); }
+  .portalis-home .ph-copy { order: -1; padding: 23px 20px 18px; }
+  .portalis-home .ph-robot { width: 142px; }
+}
+
+@media (max-width: 490px) {
+  .portalis-home .ph-plans { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .portalis-home .ph-plan { padding: 11px 12px; }
+  .portalis-home .ph-classique,
+  .portalis-home .ph-expert { margin-top: 0; }
+  .portalis-home .ph-price { margin: 4px 0 8px; }
+  .portalis-home .ph-target { padding-top: 6px; }
+}

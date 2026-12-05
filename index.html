@@ -74,7 +74,7 @@
   <link rel="stylesheet" href="assets/style.css?v=6c0e8726">
   <link rel="stylesheet" href="assets/compare-podcasts.css?v=266ecdde">
   <link rel="stylesheet" href="assets/comparateur-besoins.css?v=ddad462c">
-  <link rel="stylesheet" href="assets/portalis-accueil.css?v=853a780f">
+  <link rel="stylesheet" href="assets/portalis-accueil.css?v=15681a23">
   <link rel="stylesheet" href="assets/pack-ultra-accueil.css?v=4e6466ed">
   <style>
     #formules .home-offer-price,
@@ -103,31 +103,6 @@
       font-size: .625em;
     }
 
-    #portalis-accueil .ph-right {
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: 12px;
-    }
-    #portalis-accueil .ph-amount {
-      font: 400 clamp(1.75rem, 3.2vw, 2.5rem)/1.12 var(--font-body);
-      letter-spacing: normal;
-      white-space: normal;
-    }
-    #portalis-accueil .ph-amount .tjd-prix-remise {
-      display: flex;
-      gap: .35rem .625rem;
-    }
-    #portalis-accueil .ph-amount .tjd-prix-remise > strong {
-      order: -1;
-      font-weight: 400;
-    }
-    #portalis-accueil .ph-amount .tjd-prix-remise > del {
-      font-size: .55em;
-    }
-    #portalis-accueil .ph-amount .tjd-prix-mensuel {
-      min-width: 0;
-      font-size: .9375rem;
-      line-height: 1.35;
-    }
   </style>
   <link rel="stylesheet" href="assets/classement-chatgpt.css?v=1afd641d">
   <script src="assets/js/classements-accueil.js?v=c915ce41" defer></script>
@@ -933,21 +908,41 @@
       </div>
     </section>
 
-<section class="portalis-home" id="portalis-accueil" aria-labelledby="portalis-accueil-title">
-  <div class="container"><div class="ph-panel ph-split">
-    <div class="ph-copy"><span class="ph-brand">Portalis IA</span>
-      <h2 id="portalis-accueil-title">Un corrigé pour travailler ton prochain TD.</h2>
-      <p>Portalis IA rédige un corrigé à partir du sujet qu’on lui donne. Pour cela, il suit les méthodes que j’ai mises au point en rédigeant moi-même, à la main, des milliers de corrigés.</p>
-      <a class="ph-button" href="portalis.html">Découvrir Portalis IA <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="ph-right">
-      <div class="ph-price"><p>À partir de</p><span class="ph-amount">8 € <small>/ mois</small></span>
-        <p class="ph-allowance">60 réponses par mois</p><p class="ph-limits">Jusqu’à 15 pages par demande</p>
+    <section class="portalis-home" id="portalis-accueil" aria-labelledby="portalis-accueil-title">
+      <div class="container">
+        <div class="ph-panel">
+          <div class="ph-visual">
+            <img class="ph-robot" src="assets/portalis-ia-robot-juriste.webp" alt="" width="768" height="1152" loading="lazy" decoding="async">
+          </div>
+          <div class="ph-copy">
+            <h2 id="portalis-accueil-title">Les trois formules Portalis&nbsp;IA</h2>
+            <p class="ph-purpose">Portalis IA rédige un corrigé à partir de ton sujet. Si tu as déjà rédigé ta copie, envoie-la avec le sujet pour savoir quels passages reprendre.</p>
+            <p class="ph-level">Le niveau d’intelligence augmente d’une formule à l’autre.</p>
+            <div class="ph-plans">
+              <article class="ph-plan ph-classique">
+                <h3>Classique</h3>
+                <p class="ph-price ph-amount"><strong class="ph-value">8 €</strong> <span class="ph-period">par mois</span></p>
+                <p class="ph-target">Copie modèle pour viser <strong>15/20</strong></p>
+              </article>
+              <article class="ph-plan ph-expert">
+                <h3>Expert</h3>
+                <p class="ph-price ph-amount"><strong class="ph-value">12 €</strong> <span class="ph-period">par mois</span></p>
+                <p class="ph-target">Copie modèle pour viser <strong>17/20</strong></p>
+              </article>
+              <article class="ph-plan ph-elite">
+                <h3>Élite</h3>
+                <p class="ph-price ph-amount"><strong class="ph-value">18 €</strong> <span class="ph-period">par mois</span></p>
+                <p class="ph-target">Copie modèle pour viser <strong>20/20</strong></p>
+              </article>
+            </div>
+            <div class="ph-footer">
+              <p><strong>60 réponses</strong> par mois dans chaque formule</p>
+              <a class="ph-button" href="portalis.html#formules">Comparer les formules</a>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="ph-visual"><img class="ph-robot" src="assets/portalis-ia-robot-juriste.webp" alt="" width="768" height="1152" loading="lazy" decoding="async"></div>
-    </div>
-  </div></div>
-</section>
+    </section>
 
     <!-- ============================================================
          7. CLÔTURE · Garantie + FAQ courte + CTA (F11)
