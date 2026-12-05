@@ -347,7 +347,7 @@ function blocRecommandationArret(a, url) {
 const STYLES_LIENS_ARRET = {
   telechargement: "padding:12px 17px;background:#0E2A47;color:#FFFFFF;text-decoration:none;font-weight:700",
   compilation: "padding:8px 11px;background:#EAF5F0;color:#18564A;text-decoration:underline;font-weight:600",
-  majeures: "padding:8px 11px;background:#F4EDF7;color:#583A6F;text-decoration:underline;font-weight:600",
+  majeures: "padding:8px 11px;background:#174E86;color:#FFFFFF;text-decoration:underline;font-weight:600",
   fiche: "padding:8px 11px;background:#EDF3FA;color:#0E2A47;text-decoration:underline;font-weight:600",
 };
 
