@@ -33,6 +33,8 @@
   margin: 0;
   border: 0;
   border-radius: 0;
+  background: #315ca6;
+  color: #fff;
   text-align: center;
   font-size: .83rem;
   font-weight: 700;
@@ -50,7 +52,12 @@
   border-end-end-radius: 7px;
 }
 
+.cookie-banner .cookie-choice:hover {
+  background: #1a2851;
+}
+
 .cookie-banner .cookie-choice:focus-visible {
+  outline-color: #fff;
   outline-offset: -2px;
 }
 
