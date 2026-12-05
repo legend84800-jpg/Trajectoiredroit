@@ -70,7 +70,7 @@
   padding: 0;
   list-style: none;
   font-size: .86rem;
-  color: var(--body);
+  color: #000;
 }
 .offre-matiere__contenu li {
   display: flex;
@@ -98,6 +98,7 @@
 
 html[data-theme="dark"] .offre-matiere__option { background: #1A2840; border-color: rgba(255,255,255,0.1); }
 html[data-theme="dark"] .offre-matiere__option--fiche { border-color: #7BA5E8; }
+html[data-theme="dark"] .offre-matiere__contenu { color: var(--ink); }
 html[data-theme="dark"] .offre-matiere__contenu li { border-top-color: rgba(255,255,255,0.08); }
 html[data-theme="dark"] .offre-matiere__prix s { color: #8FA8CC; }
 .offre-matiere__options--seul { grid-template-columns: minmax(0, 420px); }
