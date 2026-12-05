@@ -355,7 +355,6 @@ const STYLES_LIENS_ARRET = {
 function construireEmailArret(sujet, paragraphes, groupesEnGras = [], apercu = "") {
   const esc = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const corps = paragraphes.map(p => {
-    const styleParagraphe = p.espaceApres ? ' style="padding-bottom:26px"' : "";
     if (typeof p === "string" || !Object.hasOwn(p, "lien")) {
       const contenu = typeof p === "string" ? { texte: p, groupesEnGras } : p;
       let texte = esc(contenu.texte);
@@ -365,10 +364,10 @@ function construireEmailArret(sujet, paragraphes, groupesEnGras = [], apercu = "
           : groupe;
         texte = texte.replace(esc(expression), '<strong style="color:' + esc(couleur) + '">' + esc(expression) + '</strong>');
       }
-      return '<p' + styleParagraphe + '>' + texte.replace(/\n/g, '<br>') + '</p>';
+      return '<p>' + texte.replace(/\n/g, '<br>') + '</p>';
     }
     const style = STYLES_LIENS_ARRET[p.format] ?? "color:#1A2851;font-weight:700";
-    return '<p' + styleParagraphe + '><a href="' + esc(p.lien) + '" style="display:inline-block;box-sizing:border-box;max-width:100%;border-radius:6px;overflow-wrap:anywhere;' + style + '">' + esc(p.texte) + '</a></p>';
+    return '<p><a href="' + esc(p.lien) + '" style="display:inline-block;box-sizing:border-box;max-width:100%;border-radius:6px;overflow-wrap:anywhere;' + style + '">' + esc(p.texte) + '</a></p>';
   }).join("");
   const html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>'
     + '<body style="margin:0;font:16px Arial;line-height:1.6;color:#0F172A">'
@@ -553,7 +552,10 @@ function construireEmailFiche(a) {
   const actionDirecteFabricant = a.FICHE_SLUG === "arret-action-directe-fabricant-1986-explique";
   let paragraphesOffre;
   if (actionDirecteFabricant) {
-    paragraphesOffre = ["Cet arrêt fait partie du programme de droit des contrats spéciaux en L3 S1. Si tu veux réviser toute la matière avant tes partiels et viser 17 sur 20 en droit des contrats spéciaux, je te conseille donc la fiche complète. Je retravaille ces fiches tous les jours afin de les rendre les plus complètes, agréables à lire et claires possible."];
+    paragraphesOffre = [{
+      texte: "Cet arrêt fait partie du programme de droit des contrats spéciaux en L3 S1. Si tu veux réviser toute la matière avant tes partiels afin de viser 17/20, je te conseille la fiche complète ci-dessous. Je retravaille ces fiches tous les jours afin de les rendre les plus complètes, agréables à lire et claires possible.",
+      groupesEnGras: ["17/20", "complètes", "agréables", "claires"].map(expression => ({ expression, couleur: "#0F172A" })),
+    }];
   } else if (autres > 1 && a.OFFRE_ARRET_FORMAT === "compilation") {
     const nombre = NOMBRES_COMMENTAIRES[autres] ?? String(autres);
     paragraphesOffre = [{
@@ -569,20 +571,20 @@ function construireEmailFiche(a) {
   const ficheDemandee = a.FICHE_SLUG === "arret-mandat-apparent-1962-explique"
     ? "de l’arrêt sur le mandat apparent"
     : a.FICHE_DE;
+  const nomFiche = actionDirecteFabricant ? "fiche d’arrêt" : "fiche";
   const paragraphes = [
     SALUT_PDF(a),
-    `Tu as demandé la fiche ${ficheDemandee}. Voici ci-dessous la fiche d’arrêt rédigée intégralement.`,
+    {
+      texte: `Tu as demandé la fiche ${ficheDemandee}. Voici ci-dessous la fiche d’arrêt rédigée intégralement.`,
+      groupesEnGras: actionDirecteFabricant ? [{ expression: "rédigée intégralement", couleur: "#0F172A" }] : [],
+    },
     {
       lien: a.FICHE_PDF,
       texte: "Télécharger la fiche d’arrêt offerte",
       format: actionDirecteFabricant ? "lienSouligne" : "principal",
-      espaceApres: actionDirecteFabricant,
     },
-    "Pour apprendre cette fiche par cœur, je te conseille de la lire une fois en entier. Ensuite, sans regarder la fiche, essaye de te rappeler chaque étape. C’est ce qui distingue la lecture passive de la révision active.",
-    {
-      texte: "La révision active, c’est quand tu fais un effort de mémoire pour te rappeler et c’est la seule façon de réviser. C’est la meilleure façon pour réviser par cœur cette fiche, mais aussi tes cours.",
-      espaceApres: actionDirecteFabricant,
-    },
+    `Pour apprendre cette ${nomFiche} par cœur, je te conseille de la lire une fois en entier. Ensuite, sans regarder la fiche, essaye de te rappeler chaque étape. C’est ce qui distingue la lecture passive de la révision active.`,
+    "La révision active, c’est quand tu fais un effort de mémoire pour te rappeler et c’est la seule façon de réviser. C’est la meilleure façon pour réviser par cœur cette fiche, mais aussi tes cours.",
     ...paragraphesOffre,
     {
       lien: a.FICHE_URL,
@@ -591,7 +593,9 @@ function construireEmailFiche(a) {
         : a.OFFRE_ARRET_BOUTON || a.FICHE_BOUTON,
       format: actionDirecteFabricant ? "principal" : a.OFFRE_ARRET_FORMAT,
     },
-    "Si tu as une question sur l’arrêt, tu peux répondre à cet email. Je lis moi-même les réponses.",
+    actionDirecteFabricant
+      ? "Si tu as une question sur mes formats, n’hésite pas à répondre à cet email."
+      : "Si tu as une question sur l’arrêt, tu peux répondre à cet email. Je lis moi-même les réponses.",
     "Julien\nTrajectoire Droit",
   ];
   return construireEmailArret(`Ta fiche ${a.FICHE_DE}`, paragraphes, [
