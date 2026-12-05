@@ -69,13 +69,14 @@ test('le mail du 7 février 1986 donne le bouton principal à la fiche complète
   assert.match(texte, /Cet arrêt fait partie du programme du droit des contrats spéciaux \(L3 S1\)\./);
   assert.match(texte, /Si tu veux réviser toute la matière avant tes partiels afin de viser 17\/20, je te conseille la fiche complète ci-dessous\./);
   assert.match(texte, /Pour apprendre cette fiche d’arrêt par cœur/);
+  assert.match(texte, /C’est la meilleure façon de réviser par cœur cette fiche, mais aussi tes cours en général\./);
   assert.match(texte, /Si tu as une question sur mes formats, n’hésite pas à répondre à cet email\.\n\nJulien/);
   assert.doesNotMatch(texte, /\bsemestre\b/i);
-  assert.doesNotMatch(texte, /Je lis moi-même les réponses|mes ressources/);
+  assert.doesNotMatch(texte, /effort de mémoire|Je lis moi-même les réponses|mes ressources/);
   assert.ok(texte.includes(`Télécharger la fiche d’arrêt offerte\n${a.FICHE_PDF}`));
   assert.ok(texte.includes(`Voir la fiche complète de droit des contrats spéciaux (L3 S1)\n${a.FICHE_URL}`));
   assert.match(html, /<p><a [^>]+color:#1A2851;[^>]+text-decoration:underline[^>]*>Télécharger la fiche d’arrêt offerte<\/a><\/p>/);
-  assert.match(html, /<p>La révision active, [^<]+mais aussi tes cours\.<\/p><p>Cet arrêt/);
+  assert.match(html, /<p>C’est la meilleure façon de réviser par cœur cette fiche, mais aussi tes cours en général\.<\/p><p>Cet arrêt/);
   assert.doesNotMatch(html, /padding-bottom:26px/);
   for (const expression of ['rédigée intégralement', '17/20', 'complètes', 'agréables', 'claires']) {
     assert.ok(html.includes(`<strong style="color:#0F172A">${expression}</strong>`), expression);

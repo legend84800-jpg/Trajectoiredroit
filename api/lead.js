@@ -584,7 +584,9 @@ function construireEmailFiche(a) {
       format: actionDirecteFabricant ? "lienSouligne" : "principal",
     },
     `Pour apprendre cette ${nomFiche} par cœur, je te conseille de la lire une fois en entier. Ensuite, sans regarder la fiche, essaye de te rappeler chaque étape. C’est ce qui distingue la lecture passive de la révision active.`,
-    "La révision active, c’est quand tu fais un effort de mémoire pour te rappeler et c’est la seule façon de réviser. C’est la meilleure façon pour réviser par cœur cette fiche, mais aussi tes cours.",
+    actionDirecteFabricant
+      ? "C’est la meilleure façon de réviser par cœur cette fiche, mais aussi tes cours en général."
+      : "La révision active, c’est quand tu fais un effort de mémoire pour te rappeler et c’est la seule façon de réviser. C’est la meilleure façon pour réviser par cœur cette fiche, mais aussi tes cours.",
     ...paragraphesOffre,
     {
       lien: a.FICHE_URL,
