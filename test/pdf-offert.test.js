@@ -84,6 +84,22 @@ test('le mail du 7 février 1986 donne le bouton principal à la fiche complète
   assert.match(html, /<a [^>]+background:#0E2A47;color:#FFFFFF;[^>]+>Voir la fiche complète de droit des contrats spéciaux \(L3 S1\)<\/a>/);
 });
 
+test('le mail Iron Mountain présente le téléchargement en bleu clair et la fiche complète en bleu marine', () => {
+  const a = lead.attributsFiche('arret-iron-mountain-2020-explique');
+  const { html, texte } = lead.construireEmailFiche({ ...a, PRENOM: 'Camille' });
+
+  assert.match(texte, /^Salut Camille,/);
+  assert.match(texte, /Cet arrêt fait partie du programme de droit des sociétés en L3 S1\./);
+  assert.match(texte, /C’est la meilleure façon de réviser par cœur cette fiche, mais aussi tes cours en général\./);
+  assert.match(texte, /Si tu as une question sur mes formats, n’hésite pas à répondre à cet email\.\n\nJulien/);
+  assert.ok(texte.includes(`La fiche complète coûte ${a.FICHE_OFFRE_PRIX}.`));
+  assert.ok(texte.includes(`Télécharger la fiche d’arrêt offerte\n${a.FICHE_PDF}`));
+  assert.ok(texte.includes(`Voir la fiche complète de droit des sociétés (L3 S1)\n${a.FICHE_URL}`));
+  assert.doesNotMatch(texte, /17\/20|effort de mémoire|Je lis moi-même les réponses/);
+  assert.match(html, /<a [^>]+padding:8px 11px;background:#EDF3FA;color:#0E2A47;text-decoration:underline;font-weight:600">Télécharger la fiche d’arrêt offerte<\/a>/);
+  assert.match(html, /<a [^>]+background:#0E2A47;color:#FFFFFF;[^>]+>Voir la fiche complète de droit des sociétés \(L3 S1\)<\/a>/);
+});
+
 test('les plans offerts et les fiches d’arrêt renvoient vers les supports de l’arrêt demandé', () => {
   const controles = new Set();
   const formats = new Set();
