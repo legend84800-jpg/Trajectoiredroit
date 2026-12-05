@@ -576,11 +576,11 @@
     initReassurance();
   }
 
-  // Garantie réussite : un rappel par bloc d'achat, sauf si les 7 jours y sont déjà annoncés.
+  // La garantie s’affiche une fois par bloc d’achat, sauf si les 7 jours y sont déjà annoncés.
   // Le stage et Portalis en sont exclus, comme la barre d'achat collante (trop
   // étroite) et la modale d'aperçu. Style injecté ici pour ne pas toucher style.css.
-  var TEXTE_GARANTIE = 'Si tu n’as pas la moyenne à l’examen, je te rembourse. ';
-  var LIEN_GARANTIE = '/garantie-reussite.html';
+  var TEXTE_GARANTIE = 'Satisfait ou remboursé sous 7 jours. ';
+  var LIEN_GARANTIE = '/faq.html#remboursement';
   var SELECTEUR_BLOC_ACHAT = '[data-tjd-bloc-achat], .product__body, .conversion-offer__choices, .article-produit-inline, .article-pack, .card';
 
   function produitAvecGarantie(produitId) {

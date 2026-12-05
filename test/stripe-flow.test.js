@@ -1007,7 +1007,7 @@ test("le paiement en plusieurs fois n'accepte aucun code mais affiche la garanti
   assert.equal(params.allow_promotion_codes, false);
   assert.equal(params.discounts, undefined);
   assert.match(params.custom_text.submit.message, /Tu paies/);
-  assert.match(params.custom_text.after_submit.message, /garantie-reussite\.html/);
+  assert.match(params.custom_text.after_submit.message, /faq\.html#remboursement/);
 });
 
 test("l'écran Stripe garde le message sur l'email et ajoute la garantie dans les limites de Stripe", async () => {
@@ -1020,9 +1020,9 @@ test("l'écran Stripe garde le message sur l'email et ajoute la garantie dans le
     assert.equal(params.custom_text.after_submit.message, TEXTE_GARANTIE);
     for (const { message } of Object.values(params.custom_text)) assert.ok(message.length <= 1200);
   }
-  assert.match(TEXTE_GARANTIE, /\[[^\]]+\]\(https:\/\/trajectoiredroit\.com\/garantie-reussite\.html\)/);
-  assert.match(TEXTE_GARANTIE, /14 jours/);
-  assert.match(TEXTE_GARANTIE, /7 jours/);
+  assert.match(TEXTE_GARANTIE, /\[[^\]]+\]\(https:\/\/trajectoiredroit\.com\/faq\.html#remboursement\)/);
+  assert.doesNotMatch(TEXTE_GARANTIE, /14 jours|moyenne|examen/i);
+  assert.match(TEXTE_GARANTIE, /^Satisfait ou remboursé sous 7 jours\./);
   assert.doesNotMatch(TEXTE_GARANTIE, /[–—]/);
   for (const { params } of [unique, pack, panier]) {
     assert.equal(params.custom_fields, undefined);
@@ -1035,7 +1035,7 @@ test("achat.js transmet le code du lien et l'achat passé, merci-achat les met �
   const merci = fs.readFileSync(path.join(RACINE, "merci-achat.html"), "utf8");
   assert.match(achat, /get\('code'\)/);
   assert.match(achat, /30 \* 24 \* 60 \* 60 \* 1000/);
-  assert.match(achat, /garantie-reussite\.html/);
+  assert.match(achat, /faq\.html#remboursement/);
   assert.match(merci, /localStorage\.setItem\('tjd_deja_acheteur', '1'\)/);
   assert.match(merci, /localStorage\.removeItem\('tjd_code_promo'\)/);
 });

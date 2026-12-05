@@ -139,6 +139,8 @@
     }
   ],
   "redirects": [
+    {"source": "/garantie-reussite.html", "destination": "/faq.html#remboursement", "permanent": true},
+    {"source": "/garantie-reussite", "destination": "/faq.html#remboursement", "permanent": true},
     {"source":"/cours-fiches.html","destination":"/formations.html","permanent":true},
     {"source":"/cours-fiches","destination":"/formations.html","permanent":true},
     {"source":"/fiches-ultra-completes.html","destination":"/formations.html","permanent":true},
