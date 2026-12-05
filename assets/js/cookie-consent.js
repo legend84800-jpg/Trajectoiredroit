@@ -359,14 +359,13 @@
     var banner = document.createElement("section");
     banner.className = "cookie-banner";
     banner.setAttribute("role", "dialog");
-    banner.setAttribute("aria-label", "Cookies de mesure d’audience");
+    banner.setAttribute("aria-label", "Cookies de visite");
     banner.setAttribute("aria-describedby", "cookieBannerDescription");
     banner.innerHTML =
-      '<p class="cookie-banner__text cookie-banner__heading"><strong>Cookies de mesure d’audience</strong><a href="/confidentialite.html#cookies">Détails</a></p>' +
-      '<p class="cookie-banner__text" id="cookieBannerDescription">Ces cookies mesurent les visites et les clics.</p>' +
+      '<p class="cookie-banner__text"><strong>Cookies de visite</strong></p>' +
+      '<p class="cookie-banner__text" id="cookieBannerDescription">Pour compter les visites et les clics.</p>' +
       '<div class="cookie-banner__actions">' +
         '<button type="button" class="btn cookie-choice" data-cookie-accept>J’accepte</button>' +
-        '<button type="button" class="btn cookie-choice" data-cookie-refuse>Je refuse</button>' +
         '<button type="button" class="btn cookie-choice" data-cookie-preferences>Je choisis</button>' +
       '</div>';
 
@@ -374,11 +373,6 @@
 
     banner.querySelector("[data-cookie-accept]").addEventListener("click", function () {
       savePreferences({ analytics: true, advertising: false, behavior: false });
-      closeBanner();
-    });
-
-    banner.querySelector("[data-cookie-refuse]").addEventListener("click", function () {
-      savePreferences({ analytics: false, advertising: false, behavior: false });
       closeBanner();
     });
 
@@ -438,7 +432,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     var compactStyles = document.createElement("link");
     compactStyles.rel = "stylesheet";
-    compactStyles.href = "/assets/css/cookie-compact.css?v=601ce3df";
+    compactStyles.href = "/assets/css/cookie-compact.css?v=2155acbf";
     document.head.appendChild(compactStyles);
     addManageLink();
     if (storedPreferences) return;

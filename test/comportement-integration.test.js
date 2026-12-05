@@ -142,15 +142,16 @@ test('le bandeau présente la mesure d’audience et les réglages décrivent la
   b.load();
   assert.equal(b.preferences(), null);
   assert.equal(b.scripts.length, 0);
-  assert.match(b.banner().html, /Ces cookies mesurent les visites et les clics/);
+  assert.match(b.banner().html, /Cookies de visite/);
+  assert.match(b.banner().html, /Pour compter les visites et les clics/);
   const boutons = Array.from(b.banner().html.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/g),
     ([, texte]) => texte.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
-  assert.deepEqual(boutons, ['J’accepte', 'Je refuse', 'Je choisis']);
+  assert.deepEqual(boutons, ['J’accepte', 'Je choisis']);
   assert.equal(b.stylesheetLinks.length, 1);
   assert.match(b.stylesheetLinks[0].href, /^\/assets\/css\/cookie-compact\.css\?v=[a-f0-9]{8}$/);
-  assert.match(b.banner().html, /href="\/confidentialite\.html#cookies"/);
   b.window.tjdCookieConsent.openPreferences();
   const dialog = b.dialog();
+  assert.match(dialog.html, /href="confidentialite\.html#cookies"/);
   assert.match(dialog.html, /tes clics et le défilement des pages/);
   assert.match(dialog.html, /Les textes saisis sont masqués/);
 });
@@ -212,9 +213,9 @@ test('J’accepte active uniquement la mesure annoncée', () => {
   assert.deepEqual(b.ga.filter((call) => call[0] === 'event').map((call) => call[1]), ['page_view']);
 });
 
-test('Je refuse enregistre le refus en un clic, sans mesure ni Meta', () => {
+test('Je choisis laisse la mesure et Meta sans consentement dès le premier clic', () => {
   const b = browser();
-  b.load(); b.choose('refuse');
+  b.load(); b.choose('preferences');
   assert.deepEqual(b.preferences(), { analytics: false, advertising: false, behavior: false });
   assert.equal(b.storage.get('tjd_consent'), 'denied');
   assert.equal(b.ga.filter((call) => call[0] === 'event').length, 0);
