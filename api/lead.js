@@ -553,7 +553,7 @@ function construireEmailFiche(a) {
   let paragraphesOffre;
   if (actionDirecteFabricant) {
     paragraphesOffre = [{
-      texte: "Cet arrêt fait partie du programme de droit des contrats spéciaux en L3 S1. Si tu veux réviser toute la matière avant tes partiels afin de viser 17/20, je te conseille la fiche complète ci-dessous. Je retravaille ces fiches tous les jours afin de les rendre les plus complètes, agréables à lire et claires possible.",
+      texte: "Cet arrêt fait partie du programme du droit des contrats spéciaux (L3 S1). Si tu veux réviser toute la matière avant tes partiels afin de viser 17/20, je te conseille la fiche complète ci-dessous. Je retravaille ces fiches tous les jours afin de les rendre les plus complètes, agréables à lire et claires possible.",
       groupesEnGras: ["17/20", "complètes", "agréables", "claires"].map(expression => ({ expression, couleur: "#0F172A" })),
     }];
   } else if (autres > 1 && a.OFFRE_ARRET_FORMAT === "compilation") {

@@ -66,7 +66,7 @@ test('le mail du 7 février 1986 donne le bouton principal à la fiche complète
   const { html, texte } = lead.construireEmailFiche({ ...a, PRENOM: 'Camille' });
 
   assert.match(texte, /^Salut Camille,/);
-  assert.match(texte, /programme de droit des contrats spéciaux en L3 S1\./);
+  assert.match(texte, /Cet arrêt fait partie du programme du droit des contrats spéciaux \(L3 S1\)\./);
   assert.match(texte, /Si tu veux réviser toute la matière avant tes partiels afin de viser 17\/20, je te conseille la fiche complète ci-dessous\./);
   assert.match(texte, /Pour apprendre cette fiche d’arrêt par cœur/);
   assert.match(texte, /Si tu as une question sur mes formats, n’hésite pas à répondre à cet email\.\n\nJulien/);
