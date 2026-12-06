@@ -118,6 +118,7 @@
   const sb=window.supabase.createClient('https://ksqkhktcdgwrmzfcfjoe.supabase.co','sb_publishable_Ahl2DDtcburQJZl1h2NHZQ_5eKh-isk',
     {auth:{storage:adapter,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
   let session=null,userId=null,epoch=0,config=null,state=null,selected=null,documents=[],answer='',working=false,importing=false,compteurEnAttente=false;
+  const nomsFormules=Object.freeze({portalis:'Classique',classique:'Expert',pro:'Élite'});
   let pdfARemplacer=null,alerteExpiration;
   const retraitsEnCours=new Set();
   const modeCourant=()=>$('modeCorriger').checked?'corriger':'rediger';
@@ -150,11 +151,12 @@
     document.querySelectorAll('[data-choisir]').forEach(button=>{
       const code=button.dataset.choisir,plan=config?.formules?.[code],actuelle=actif&&state.formule===code;
       button.disabled=!config?.abonnementsOuverts||!plan?.prix||actuelle;
-      button.textContent=actuelle?'Ta formule actuelle':actif&&plan?.prix>config?.formules?.[state.formule]?.prix?`Passer à ${code==='portalis'?'Portalis IA':code==='classique'?'Classique':'Pro'}`:`Choisir ${code==='portalis'?'Portalis IA':code==='classique'?'Classique':'Pro'}`;
+      const action=actif&&plan?.prix>config?.formules?.[state.formule]?.prix?'Passer à':'Choisir';
+      button.textContent=actuelle?'Ta formule actuelle':`${action} ${nomsFormules[code]}`;
     });
     if(state?.formule){
       const plan=config?.formules?.[state.formule];
-      $('formuleActive').textContent=plan?.nom||'Portalis IA';
+      $('formuleActive').textContent=nomsFormules[state.formule]||'Portalis IA';
       $('quota').textContent=compteurEnAttente?'Le compteur doit être actualisé. Recharge la page pour le vérifier.':actif?`${state.restant} réponses incluses restantes sur 60 · ${state.recharges} réponses en recharge`:'Abonnement inactif';
       const date=state.renouvellement?new Date(state.renouvellement).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
       $('renouvellement').textContent=date?(state.resilieFin?'Accès jusqu’au ':'Prochain renouvellement le ')+date:'';
@@ -175,9 +177,10 @@
     renderState();
   }
   function choose(code,scroll=true){
-    if(!config?.formules?.[code])return;
+    if(!Object.hasOwn(nomsFormules,code)||!config?.formules?.[code])return;
     selected=code;const plan=config.formules[code];
-    $('choix').hidden=false;$('choixNom').textContent=plan.nom;
+    const choix=$('choix');
+    choix.hidden=false;$('choixNom').textContent=nomsFormules[code];
     const active=config.formules[state?.formule],changement=state?.actif&&active,difference=changement?plan.prix-active.prix:0;
     const date=state?.renouvellement?new Date(state.renouvellement).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
     $('choixDetail').textContent=changement&&difference>0?`${euros(difference)} à payer pour la période en cours. La formule coûte ensuite ${euros(plan.prix)} par mois.`:plan.prix?`${euros(plan.prix)} par mois · 60 réponses par période mensuelle`:'Le tarif est en cours de validation.';
@@ -185,7 +188,10 @@
     $('payer').textContent=session?(changement&&difference>0?`Payer ${euros(difference)} et changer de formule`:'Continuer vers le paiement'):'Me connecter pour continuer';
     $('payer').disabled=!config.abonnementsOuverts||!plan.prix||(changement&&difference<=0);
     message('paiementMessage','');
-    if(scroll)$('choix').scrollIntoView({block:'center',behavior:'smooth'});
+    if(scroll){
+      choix.focus({preventScroll:true});
+      choix.scrollIntoView({block:'center'});
+    }
   }
   function volume(){
     const mode=modeCourant(),maintenant=Date.now();
@@ -383,7 +389,12 @@
     }finally{if(current===epoch){working=false;renderState();renderDocuments();volume();}}
   });
   $('copier').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(answer);$('copier').textContent='Réponse copiée';setTimeout(()=>{$('copier').textContent='Copier la réponse';},2000);}catch(_){message('travailMessage','Sélectionne le texte de la réponse pour le copier.',true);}});
-  api('/api/generer?action=configuration').then(data=>{config=data;renderConfig();const initial=new URLSearchParams(location.search).get('formule');if(initial)choose(initial,false);}).catch(error=>{console.warn('Portalis IA configuration',error.message);message('paiementMessage','Les formules n’ont pas pu être chargées. Actualise la page.',true);});
+  api('/api/generer?action=configuration').then(data=>{
+    config=data;
+    renderConfig();
+    const initial=new URLSearchParams(location.search).get('formule');
+    if(initial)choose(initial);
+  }).catch(error=>{console.warn('Portalis IA configuration',error.message);message('paiementMessage','Les formules n’ont pas pu être chargées. Actualise la page.',true);});
   sb.auth.onAuthStateChange((_event,next)=>{setTimeout(()=>changeSession(next),0);});
   sb.auth.getSession().then(result=>changeSession(result.data.session));
   volume();

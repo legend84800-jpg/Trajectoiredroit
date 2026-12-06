@@ -1,0 +1,70 @@
+.portalis-promo {
+  --promo-gold: #f9dfa8;
+  --promo-ink: #e7eefb;
+  --promo-muted: #c9d7ee;
+  --promo-inset: 25px;
+  scroll-margin-top: 110px;
+}
+
+.portalis-promo__card {
+  display: grid;
+  grid-template-areas: "intro photo" "exercices exercices" "bas bas";
+  grid-template-columns: minmax(0, 2.65fr) minmax(130px, 1fr);
+  overflow: hidden;
+  border: 1px solid #2c4265;
+  border-radius: 15px;
+  background: #121e39;
+  color: var(--promo-ink);
+  font: 400 1rem/1.53 var(--font-body);
+}
+
+.portalis-promo__intro { grid-area: intro; min-width: 0; padding: var(--promo-inset) var(--promo-inset) 20px; }
+.portalis-promo__intro h2 { margin: 0; color: #fff; font: 700 clamp(1.7rem, 4vw, 2.3rem)/1.1 var(--font-display); letter-spacing: -.024em; }
+.portalis-promo__card p { margin: 0; color: inherit; }
+.portalis-promo__intro p { max-width: 55ch; margin-top: 11px; }
+.portalis-promo__photo {
+  grid-area: photo;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 55% 47%, #5e7aa3, #263d65 53%, #172643 78%);
+}
+.portalis-promo__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+
+.portalis-promo__exercices {
+  grid-area: exercices;
+  padding: 10px var(--promo-inset);
+  border-block: 1px solid #ffffff24;
+  background: #1b2c4b;
+  font-size: .9rem;
+}
+.portalis-promo__exercices p { font-weight: 700; }
+.portalis-promo__exercices ul { display: flex; flex-wrap: wrap; gap: 3px 12px; margin: 3px 0 0; padding: 0; }
+.portalis-promo__exercices li { margin-left: 1em; }
+.portalis-promo__exercices li::marker { color: var(--promo-gold); }
+
+.portalis-promo__bas { grid-area: bas; padding: 16px var(--promo-inset) 22px; }
+.portalis-promo__offre, .portalis-promo__liens { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 13px; }
+.portalis-promo__offre p, .portalis-promo__liens a { color: var(--promo-muted); font-size: .88rem; }
+.portalis-promo__liens { margin-top: 13px; }
+.portalis-promo__liens a { text-decoration: underline; text-underline-offset: 3px; }
+.portalis-promo__bouton {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: var(--promo-gold);
+  color: #18294b;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.portalis-promo__bouton:hover { background: #ffe9bd; color: #18294b; }
+.portalis-promo__card a:focus-visible { outline: 2px solid #b4d4ff; outline-offset: 3px; }
+
+@media (max-width: 540px) {
+  .portalis-promo { --promo-inset: 17px; }
+  .portalis-promo__card { grid-template-columns: minmax(0, 1fr) minmax(74px, .34fr); }
+  .portalis-promo__photo img { object-fit: contain; }
+}

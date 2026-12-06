@@ -751,7 +751,7 @@
             var formule = retour.get("formule");
             var choix = ["portalis", "classique", "pro"].includes(formule)
               ? "?formule=" + encodeURIComponent(formule) : "";
-            window.location.assign("portalis.html" + choix + "#espace");
+            window.location.assign(choix ? "portalis.html" + choix + "#choix" : "portalis.html#espace");
             return;
           }
           await chargerAchats(session.access_token, generation, reprise);
