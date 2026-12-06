@@ -4,9 +4,10 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(require.resolve('../assets/js/achat.js'), 'utf8');
+const sourcePortalis = fs.readFileSync(require.resolve('../assets/js/portalis-achat.js'), 'utf8');
 const flush = () => new Promise(setImmediate);
 
-function environnement({ panier = null, jeton } = {}) {
+function environnement({ panier = null, jeton, catalogue = true } = {}) {
   const demandes = [], entetes = [], redirections = [], messages = [], timers = new Map(), evenements = {}, clics = [];
   let sequence = 0, comportement = 'suspendu';
   const bouton = { id: panier ? 'tjdPanierCta' : '', textContent: panier ? 'Passer au paiement' : 'Acheter · 14,99 €', disabled: false, getAttribute: () => null };
@@ -17,12 +18,18 @@ function environnement({ panier = null, jeton } = {}) {
   const window = {
     location: { search: '', hostname: 'localhost', pathname: '/formations.html', hash: '', protocol: 'http:', assign: url => redirections.push(url) },
     crypto: { randomUUID: () => 'tentative-attente-' + (++sequence) },
-    addEventListener: (nom, fn) => { evenements[nom] = fn; }
+    addEventListener: (nom, fn) => {
+      const precedent = evenements[nom];
+      evenements[nom] = precedent ? (event) => { precedent(event); fn(event); } : fn;
+    }
   };
   const document = {
     readyState: 'loading', cookie: '', referrer: '', addEventListener(nom, fn) { if (nom === 'click') clics.push(fn); },
     documentElement: { clientWidth: 390, clientHeight: 844 },
-    querySelectorAll: () => [bouton], getElementById: (id) => elements[id] || bouton
+    querySelectorAll: () => [bouton],
+    getElementById: (id) => id === 'portalisPaiement' ? elements[id] || null : elements[id] || bouton,
+    createElement: () => ({ style: {}, setAttribute() {} }),
+    body: { append: (element) => { elements[element.id] = element; } }
   };
   const fetch = (url, options) => {
     if (url === '/assets/panier-inclusions.json') return Promise.resolve({ ok: false });
@@ -34,16 +41,18 @@ function environnement({ panier = null, jeton } = {}) {
     return new Promise(resolve => { demandes.at(-1).resoudre = resolve; });
   };
   const sourceTest = source.replace(/\}\)\(\);\s*$/, 'window.__payerPanier = panierCheckout; window.__rendrePanier = panierRendreListe; })();');
-  vm.runInNewContext(sourceTest, {
-    window, document, localStorage: stockage, sessionStorage: stockage, URL, URLSearchParams,
+  const contexte = {
+    window, document, location: window.location, localStorage: stockage, sessionStorage: stockage, URL, URLSearchParams,
     fetch, AbortController, alert: texte => messages.push(texte),
     setTimeout: (fn, delai) => { const id = ++sequence; timers.set(id, { fn, delai }); return id; },
     clearTimeout: id => timers.delete(id)
-  });
+  };
+  if (catalogue) vm.runInNewContext(sourceTest, contexte);
+  vm.runInNewContext(sourcePortalis, contexte);
   return { window, bouton, retraits, demandes, entetes, redirections, messages, evenements, timers, elements,
-    choisirPortalis(formule) {
-      const lien = { dataset: { tjdPortalisFormule: formule }, parentNode: { querySelector: () => null }, href: 'portalis.html?formule=' + formule + '#choix' };
-      const clic = { target: { closest: selecteur => selecteur === '[data-tjd-portalis-formule]' ? lien : null },
+    choisirPortalis(formule, accueil = true) {
+      const lien = { dataset: { tjdPortalisFormule: formule }, closest: () => accueil, href: 'portalis.html?formule=' + formule + '#choix' };
+      const clic = { target: { closest: selecteur => selecteur === 'a[data-tjd-portalis-formule]' ? lien : null },
         preventDefault() { this.defaultPrevented = true; } };
       clics.forEach(fn => fn(clic));
       assert.equal(clic.defaultPrevented, true);
@@ -67,6 +76,19 @@ test('chaque carte Portalis de l’accueil va directement à Stripe', async () =
     assert.equal(e.demandes[0].emailAchat, undefined);
     assert.deepEqual(e.redirections, ['https://checkout.stripe.com/paiement']);
   }
+});
+
+test('un lien Portalis ouvre Stripe sur une page sans panier', async () => {
+  const e = environnement({ catalogue: false });
+  e.repondre('succes');
+  e.choisirPortalis('pro', false);
+  await flush();
+  assert.equal(e.demandes.length, 1);
+  assert.equal(e.demandes[0].formule, 'pro');
+  assert.deepEqual(e.redirections, ['https://checkout.stripe.com/paiement']);
+  assert.equal(e.elements.portalisPaiement.hidden, false);
+  e.evenements.pageshow({ persisted: true });
+  assert.equal(e.elements.portalisPaiement.hidden, true);
 });
 
 test('le clic de l’abonné ouvre le récapitulatif seulement si le serveur le demande', async () => {

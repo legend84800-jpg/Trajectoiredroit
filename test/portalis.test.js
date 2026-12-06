@@ -63,7 +63,7 @@ test('les anciens liens conduisent à Portalis et le compte retrouve son espace'
   const redirects=JSON.parse(lire('vercel.json')).redirects;
   for(const source of ['/outil-fiche-arret.html','/outil-fiche-arret'])assert.equal(redirects.find(r=>r.source===source).destination,'/portalis.html');
   assert.match(lire('mon-compte.html'),/href="portalis.html#espace"/);
-  assert.match(lire('index.html'),/href="portalis.html(?:#[^"]*)?"/);
+  assert.match(lire('index.html'),/href="portalis\.html\?formule=portalis#choix"[^>]*data-tjd-portalis-formule="portalis"/);
   assert.match(lire('sitemap.xml'),/https:\/\/trajectoiredroit.com\/portalis.html/);
 });
 test('la génération, la récupération et la gestion refusent une identité non vérifiée',async()=>{

@@ -12,7 +12,7 @@ const euro = (centimes) => `${(centimes / 100).toLocaleString("fr-FR", { maximum
 const escape = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function prixSupport(support) {
-  const valeurs = support.portalis ? Object.values(FORMULES).map((p) => p.prix) :
+  const valeurs = support.portalis ? [FORMULES.pro.prix] :
     (support.ids || Object.keys(PRODUITS).filter((id) => support.format ? PRODUITS[id].nom.startsWith(support.format) : id.startsWith(support.famille)))
       .map((id) => {
         if (!PRODUITS[id]) throw new Error(`Produit inconnu, ${id}`);
@@ -21,7 +21,7 @@ function prixSupport(support) {
   if (!valeurs.length || valeurs.some((p) => !Number.isInteger(p) || p <= 0)) throw new Error(`Prix absent, ${support.nom}`);
   const minimum = Math.min(...valeurs);
   const maximum = Math.max(...valeurs);
-  const montant = support.minimum || support.portalis ? `dès ${euro(minimum)}` : minimum === maximum ? euro(minimum) : `${euro(minimum)} à ${euro(maximum)}`;
+  const montant = support.minimum ? `dès ${euro(minimum)}` : minimum === maximum ? euro(minimum) : `${euro(minimum)} à ${euro(maximum)}`;
   return montant + support.unite;
 }
 
@@ -73,7 +73,8 @@ function renderComparateur() {
     const supports = besoin.supports.map((s) => {
       const prix = prixSupport(s);
       if (s.choixMatieres) return `<li>${renderChoixMatieres(s, prix)}</li>`;
-      return `<li><a href="${escape(s.href)}">${escape(s.nom)}</a><span class="compare-needs__price">${escape(prix)}</span></li>`;
+      const achat = s.portalis ? ` data-tjd-portalis-formule="pro" aria-label="S’abonner à Portalis IA Élite pour ${escape(prix)}"` : "";
+      return `<li><a href="${escape(s.href)}"${achat}>${escape(s.nom)}</a>${s.portalis ? " " : ""}<span class="compare-needs__price">${escape(prix)}</span></li>`;
     }).join("");
     const lien = besoin.lien ? ` <a href="${escape(besoin.lien.href)}">${escape(besoin.lien.nom)}</a>` : "";
     return `            <tr><th scope="row">${escape(besoin.titre)}</th><td><ul class="compare-needs__supports">${supports}</ul></td><td>${escape(besoin.contenu)}${lien}</td></tr>`;

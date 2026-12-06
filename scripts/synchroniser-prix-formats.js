@@ -1,6 +1,8 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const { createHash } = require("node:crypto");
 const PRODUITS = require("../api/_produits");
+const { FORMULES } = require("../api/_portalis-config");
 const { DEFINITIONS, referenceVente } = require("../api/_packs-ultra");
 const { montantEcheance } = require("../api/_echeances");
 const { renderComparateur } = require("./synchroniser-presentations-catalogue");
@@ -8,6 +10,10 @@ const ROOT = path.resolve(__dirname, "..");
 const IMAGE = "cours-images-contrats-l2-s1";
 const euro = (centimes) => `${(centimes / 100).toFixed(2).replace(".", ",")} €`;
 const prixUltra = (prix) => prix % 100 === 0 ? `${prix / 100} €` : euro(prix);
+const versionAsset = (fichier) => createHash("sha256").update(fs.readFileSync(path.join(ROOT, fichier))).digest("hex").slice(0, 8);
+const SCRIPT_PORTALIS = "assets/js/portalis-achat.js";
+const VERSION_PORTALIS = versionAsset(SCRIPT_PORTALIS);
+const VERSION_ACHAT = versionAsset("assets/js/achat.js");
 const estFormat = (id) => Boolean(PRODUITS[id] && (
   id === IMAGE || /^(?:audio-video|maj|cas-pratique|commentaire-arret|dissertation|pack-partiel)-/.test(id) ||
   /^Fiche complète\b/.test(PRODUITS[id].nom)
@@ -32,6 +38,24 @@ function synchroniserPrixQcm(html) {
     }
     return `<article${balise} data-qcm-prix-centimes="${produit.prix}">${contenu}</article>`;
   });
+}
+
+function synchroniserLiensPortalis(html) {
+  const prix = `${prixUltra(FORMULES.pro.prix)} par mois`;
+  const lien = `href="portalis.html?formule=pro#choix" data-tjd-portalis-formule="pro" aria-label="S’abonner à Portalis IA Élite pour ${prix}"`;
+  let sortie = html.replace(/<a\b[^>]*href="portalis\.html(?:\?formule=(?:portalis|pro)#choix)?"[^>]*>[\s\S]*?<\/a>/g, (bloc) => {
+    if (bloc.includes('role="menuitem"'))
+      return `<a ${lien} role="menuitem">🤖 Portalis IA · ${prix}</a>`;
+    if (bloc.includes('class="mobile-nav__format"'))
+      return `<a class="mobile-nav__format" ${lien}><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>Portalis IA · ${prix}</span></a>`;
+    return bloc;
+  });
+  if (!sortie.includes("data-tjd-portalis-formule=")) return sortie;
+  sortie = sortie.replace(/assets\/js\/achat\.js\?v=[a-f0-9]+/g, `assets/js/achat.js?v=${VERSION_ACHAT}`);
+  if (sortie.includes(SCRIPT_PORTALIS))
+    return sortie.replace(/assets\/js\/portalis-achat\.js\?v=[a-f0-9]+/g, `${SCRIPT_PORTALIS}?v=${VERSION_PORTALIS}`);
+  return sortie.replace(/^([ \t]*)(<script\b[^>]*src="assets\/js\/(?:main|portalis)\.js\?v=[a-f0-9]+"[^>]*><\/script>)/m,
+    (_, retrait, script) => `${retrait}${script}\n${retrait}<script src="${SCRIPT_PORTALIS}?v=${VERSION_PORTALIS}" defer></script>`);
 }
 
 function synchroniserPrixFormats(contenu, fichier) {
@@ -104,7 +128,7 @@ function synchroniserPrixFormats(contenu, fichier) {
     sortie = sortie.replace(/(Le Pack Ultra de L1 semestre 1 coûte )\d+(?:,\d{2})? €/, (_, debut) => debut + prixUltra(packs["pack-ultra-l1-s1"].prix));
   }
   sortie = sortie.replace(/<!-- catalogue:comparateur:start -->[\s\S]*?<!-- catalogue:comparateur:end -->/g, renderComparateur());
-  return sortie;
+  return synchroniserLiensPortalis(sortie);
 }
 
 function main() {
