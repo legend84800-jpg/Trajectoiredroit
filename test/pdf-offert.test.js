@@ -100,6 +100,27 @@ test('le mail Iron Mountain présente le téléchargement en bleu clair et la fi
   assert.match(html, /<a [^>]+background:#0E2A47;color:#FFFFFF;[^>]+>Voir la fiche complète de droit des sociétés \(L3 S1\)<\/a>/);
 });
 
+test('Baldus et Poussin livrent leur propre PDF et présentent les majeures validées', () => {
+  for (const slug of ['arret-baldus-explique', 'arret-poussin-1978-explique']) {
+    const a = lead.attributsFiche(slug);
+    const { html, texte } = lead.construireEmailFiche({ ...a, PRENOM: 'Camille' });
+
+    assert.match(texte, /^Salut Camille,/);
+    assert.match(texte, /plus de 15\/20 en cas pratique avant tes partiels/);
+    assert.match(texte, /condition par condition, exception par exception, parfaitement prêt pour rédiger tes cas pratiques/);
+    assert.match(texte, /Si tu as une question sur mes formats, n’hésite pas à répondre à cet email\.\n\nJulien/);
+    assert.ok(texte.includes(`Les majeures préparées coûtent ${a.FICHE_OFFRE_PRIX}.`));
+    assert.ok(texte.includes(`Télécharger la fiche d’arrêt offerte\n${a.FICHE_PDF}`));
+    assert.ok(texte.includes(`Voir les majeures préparées de droit des contrats (L2 S1)\n${a.FICHE_URL}`));
+    assert.equal(new URL(a.FICHE_URL).hash, '#maj-contrats-l2-s1');
+    for (const expression of ['15/20', 'cas pratique', 'condition par condition']) {
+      assert.ok(html.includes(`<strong style="color:#0F172A">${expression}</strong>`), expression);
+    }
+    assert.match(html, /<a [^>]+background:#EDF3FA;color:#0E2A47;[^>]+>Télécharger la fiche d’arrêt offerte<\/a>/);
+    assert.match(html, /<a [^>]+background:#174E86;color:#FFFFFF;[^>]+>Voir les majeures préparées de droit des contrats \(L2 S1\)<\/a>/);
+  }
+});
+
 test('les plans offerts et les fiches d’arrêt renvoient vers les supports de l’arrêt demandé', () => {
   const controles = new Set();
   const formats = new Set();

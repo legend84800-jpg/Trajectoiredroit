@@ -349,6 +349,7 @@ const STYLES_LIENS_ARRET = {
   lienSouligne: "color:#1A2851;font-weight:700;text-decoration:underline",
   compilation: "padding:8px 11px;background:#EAF5F0;color:#18564A;text-decoration:underline;font-weight:600",
   majeures: "padding:8px 11px;background:#F4EDF7;color:#583A6F;text-decoration:underline;font-weight:600",
+  majeuresBleu: "padding:12px 17px;background:#174E86;color:#FFFFFF;text-decoration:none;font-weight:700",
   fiche: "padding:8px 11px;background:#EDF3FA;color:#0E2A47;text-decoration:underline;font-weight:600",
 };
 
@@ -551,11 +552,12 @@ function construireEmailFiche(a) {
   const fiche = FICHES[a.FICHE_SLUG];
   const offre = recommandationsParPage.get(fiche?.page);
   const autres = offre?.commentaireDansCompilation ? COMPTES[offre.produit] - 1 : 0;
-  let offreFicheRelue;
+  let offreRelue;
   let paragraphesOffre;
   if (a.FICHE_SLUG === "arret-action-directe-fabricant-1986-explique") {
-    offreFicheRelue = {
+    offreRelue = {
       formatTelechargement: "lienSouligne",
+      formatBouton: "principal",
       bouton: "Voir la fiche complète de droit des contrats spéciaux (L3 S1)",
     };
     paragraphesOffre = [{
@@ -563,14 +565,32 @@ function construireEmailFiche(a) {
       groupesEnGras: [{ expression: "17/20", couleur: "#0F172A" }, ...QUALITES_FICHES_EN_GRAS],
     }];
   } else if (a.FICHE_SLUG === "arret-iron-mountain-2020-explique") {
-    offreFicheRelue = {
+    offreRelue = {
       formatTelechargement: "fiche",
+      formatBouton: "principal",
       bouton: "Voir la fiche complète de droit des sociétés (L3 S1)",
     };
     paragraphesOffre = [
       "Cet arrêt fait partie du programme de droit des sociétés en L3 S1. Si tu veux réviser toute la matière avant tes partiels, je te conseille la fiche complète ci-dessous.",
       { texte: TEXTE_TRAVAIL_FICHES, groupesEnGras: QUALITES_FICHES_EN_GRAS },
       `${PHRASES_PRIX_FICHE.fiche} ${a.FICHE_OFFRE_PRIX}.`,
+    ];
+  } else if (a.FICHE_SLUG === "arret-baldus-explique" || a.FICHE_SLUG === "arret-poussin-1978-explique") {
+    offreRelue = {
+      formatTelechargement: "fiche",
+      formatBouton: "majeuresBleu",
+      bouton: "Voir les majeures préparées de droit des contrats (L2 S1)",
+    };
+    paragraphesOffre = [
+      {
+        texte: "Si tu veux viser plus de 15/20 en cas pratique avant tes partiels, je te conseille les majeures préparées de droit des contrats.",
+        groupesEnGras: ["15/20", "cas pratique"].map(expression => ({ expression, couleur: "#0F172A" })),
+      },
+      {
+        texte: "C’est le cours rédigé condition par condition, exception par exception, parfaitement prêt pour rédiger tes cas pratiques. Il te suffira juste de les apprendre par cœur et tu es sûr d’avoir une excellente note.",
+        groupesEnGras: [{ expression: "condition par condition", couleur: "#0F172A" }],
+      },
+      `${PHRASES_PRIX_FICHE.majeures} ${a.FICHE_OFFRE_PRIX}.`,
     ];
   } else if (autres > 1 && a.OFFRE_ARRET_FORMAT === "compilation") {
     const nombre = NOMBRES_COMMENTAIRES[autres] ?? String(autres);
@@ -587,29 +607,29 @@ function construireEmailFiche(a) {
   const ficheDemandee = a.FICHE_SLUG === "arret-mandat-apparent-1962-explique"
     ? "de l’arrêt sur le mandat apparent"
     : a.FICHE_DE;
-  const nomFiche = offreFicheRelue ? "fiche d’arrêt" : "fiche";
+  const nomFiche = offreRelue ? "fiche d’arrêt" : "fiche";
   const paragraphes = [
     SALUT_PDF(a),
     {
       texte: `Tu as demandé la fiche ${ficheDemandee}. Voici ci-dessous la fiche d’arrêt rédigée intégralement.`,
-      groupesEnGras: offreFicheRelue ? [{ expression: "rédigée intégralement", couleur: "#0F172A" }] : [],
+      groupesEnGras: offreRelue ? [{ expression: "rédigée intégralement", couleur: "#0F172A" }] : [],
     },
     {
       lien: a.FICHE_PDF,
       texte: "Télécharger la fiche d’arrêt offerte",
-      format: offreFicheRelue?.formatTelechargement ?? "principal",
+      format: offreRelue?.formatTelechargement ?? "principal",
     },
     `Pour apprendre cette ${nomFiche} par cœur, je te conseille de la lire une fois en entier. Ensuite, sans regarder la fiche, essaye de te rappeler chaque étape. C’est ce qui distingue la lecture passive de la révision active.`,
-    offreFicheRelue
+    offreRelue
       ? "C’est la meilleure façon de réviser par cœur cette fiche, mais aussi tes cours en général."
       : "La révision active, c’est quand tu fais un effort de mémoire pour te rappeler et c’est la seule façon de réviser. C’est la meilleure façon pour réviser par cœur cette fiche, mais aussi tes cours.",
     ...paragraphesOffre,
     {
       lien: a.FICHE_URL,
-      texte: offreFicheRelue?.bouton ?? (a.OFFRE_ARRET_BOUTON || a.FICHE_BOUTON),
-      format: offreFicheRelue ? "principal" : a.OFFRE_ARRET_FORMAT,
+      texte: offreRelue?.bouton ?? (a.OFFRE_ARRET_BOUTON || a.FICHE_BOUTON),
+      format: offreRelue?.formatBouton ?? a.OFFRE_ARRET_FORMAT,
     },
-    offreFicheRelue
+    offreRelue
       ? "Si tu as une question sur mes formats, n’hésite pas à répondre à cet email."
       : "Si tu as une question sur l’arrêt, tu peux répondre à cet email. Je lis moi-même les réponses.",
     "Julien\nTrajectoire Droit",
