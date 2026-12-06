@@ -404,25 +404,54 @@ const SALUT_PDF = a => a.PRENOM ? `Salut ${a.PRENOM},` : "Salut,";
 const TEXTE_TRAVAIL_FICHES = "Je retravaille ces fiches tous les jours afin de les rendre les plus complètes, agréables à lire et claires possible.";
 const QUALITES_FICHES_EN_GRAS = ["complètes", "agréables", "claires"].map(expression => ({ expression, couleur: "#0F172A" }));
 const QUESTION_FORMATS = "Si tu as une question sur mes formats, n’hésite pas à répondre à cet email.";
+const OBJECTIF_CAS_ET_COMMENTAIRE = "viser plus de 15/20 en cas pratique et en commentaire d’arrêt avant tes partiels";
+const PRESENTATION_MAJEURES = {
+  texte: "C’est le cours rédigé condition par condition, exception par exception, parfaitement prêt pour rédiger tes cas pratiques. Il te suffira juste de les apprendre par cœur et tu es sûr d’avoir une excellente note.",
+  groupesEnGras: [{ expression: "condition par condition", couleur: "#0F172A" }],
+};
+
+const PLANS_RELUS = new Map([
+  ["bardou-1931", {
+    recommandation: `Cet arrêt fait partie du programme de droit du travail en L3 S1. Si tu veux ${OBJECTIF_CAS_ET_COMMENTAIRE}, je te conseille la fiche complète ci-dessous.`,
+    bouton: "Voir la fiche complète de droit du travail (L3 S1)",
+    formatBouton: "principal",
+  }],
+  ["bac-eloka", {
+    nomArret: "l’arrêt Bac d’Eloka",
+    recommandation: `Cet arrêt fait partie du programme de droit administratif (L2 S1). Et si tu veux ${OBJECTIF_CAS_ET_COMMENTAIRE}, je te conseille les majeures préparées de droit administratif.`,
+    bouton: "Voir les majeures préparées de droit administratif (L2 S1)",
+    formatBouton: "majeuresBleu",
+  }],
+  ["solidarite-commerciale-1920", {
+    nomArret: "l’arrêt du 20 octobre 1920 sur la solidarité commerciale",
+    recommandation: `Cet arrêt fait partie du programme de droit commercial (L3 S1). Si tu veux ${OBJECTIF_CAS_ET_COMMENTAIRE}, je te conseille la fiche complète ci-dessous.`,
+    bouton: "Voir la fiche complète de droit commercial (L3 S1)",
+    formatBouton: "principal",
+  }],
+]);
 
 function construireEmailPlan(a, salutation = SALUT_PDF(a)) {
   const sujet = `Ton plan offert pour commenter ${a.PLAN_ARRET}`;
-  if (a.PLAN_SLUG === "bardou-1931") {
+  const planRelu = PLANS_RELUS.get(a.PLAN_SLUG);
+  if (planRelu) {
     const descriptionPdf = "Le PDF contient l’introduction ainsi que le I.A. rédigé entièrement.";
+    const offreMajeures = planRelu.formatBouton === "majeuresBleu";
+    const motsEnGras = offreMajeures ? ["15/20", "cas pratique", "majeures préparées"] : ["15/20"];
     return construireEmailArret(sujet, [
       salutation,
       {
-        texte: `Tu as demandé le plan du commentaire de ${a.PLAN_ARRET}. ${descriptionPdf}`,
+        texte: `Tu as demandé le plan du commentaire de ${planRelu.nomArret ?? a.PLAN_ARRET}. ${descriptionPdf}`,
         groupesEnGras: ["l’introduction", "le I.A."],
       },
       { lien: a.PLAN_PDF, texte: "Télécharger le plan offert", format: "fiche" },
       "Si tu veux t’entraîner, je te conseille de faire le sujet sans le corrigé. Puis, une fois que tu as fini, compare le corrigé à ta copie afin de voir ce qu’il y a à améliorer.",
       {
-        texte: "Cet arrêt fait partie du programme de droit du travail en L3 S1. Si tu veux viser plus de 15/20 en cas pratique et en commentaire d’arrêt avant tes partiels, je te conseille la fiche complète ci-dessous.",
-        groupesEnGras: [{ expression: "15/20", couleur: "#0F172A" }],
+        texte: planRelu.recommandation,
+        groupesEnGras: motsEnGras.map(expression => ({ expression, couleur: "#0F172A" })),
       },
-      { lien: a.PLAN_URL, texte: "Voir la fiche complète de droit du travail (L3 S1)", format: "principal" },
-      { texte: TEXTE_TRAVAIL_FICHES, groupesEnGras: QUALITES_FICHES_EN_GRAS },
+      ...(offreMajeures ? [PRESENTATION_MAJEURES] : []),
+      { lien: a.PLAN_URL, texte: planRelu.bouton, format: planRelu.formatBouton },
+      ...(offreMajeures ? [] : [{ texte: TEXTE_TRAVAIL_FICHES, groupesEnGras: QUALITES_FICHES_EN_GRAS }]),
       QUESTION_FORMATS,
       "Respectueusement,\nJulien\nTrajectoire Droit",
     ], [], descriptionPdf);
@@ -604,13 +633,10 @@ function construireEmailFiche(a) {
     };
     paragraphesOffre = [
       {
-        texte: "Si tu veux viser plus de 15/20 en cas pratique et en commentaire d’arrêt avant tes partiels, je te conseille les majeures préparées de droit des contrats.",
+        texte: `Si tu veux ${OBJECTIF_CAS_ET_COMMENTAIRE}, je te conseille les majeures préparées de droit des contrats.`,
         groupesEnGras: ["15/20", "cas pratique"].map(expression => ({ expression, couleur: "#0F172A" })),
       },
-      {
-        texte: "C’est le cours rédigé condition par condition, exception par exception, parfaitement prêt pour rédiger tes cas pratiques. Il te suffira juste de les apprendre par cœur et tu es sûr d’avoir une excellente note.",
-        groupesEnGras: [{ expression: "condition par condition", couleur: "#0F172A" }],
-      },
+      PRESENTATION_MAJEURES,
       `${PHRASES_PRIX_FICHE.majeures} ${a.FICHE_OFFRE_PRIX}.`,
     ];
   } else if (autres > 1 && a.OFFRE_ARRET_FORMAT === "compilation") {

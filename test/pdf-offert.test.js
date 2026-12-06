@@ -195,7 +195,7 @@ test('les plans offerts et les fiches d’arrêt renvoient vers les supports de 
       assert.match(aPlan.PLAN_PDF, /\/plan-commentaire\/extraits\/coma-.+-[0-9a-f]{12}\.pdf$/);
       assert.match(emailPlan.sujet, /^Ton plan offert pour commenter /);
       assert.match(emailPlan.texte, /^Salut Camille,/);
-      if (slug !== 'bardou-1931') {
+      if (!['bardou-1931', 'bac-eloka', 'solidarite-commerciale-1920'].includes(slug)) {
         assert.ok(emailPlan.html.includes('<strong style="color:#0E2A47">la problématique</strong>'), slug);
         assert.ok(emailPlan.html.includes('<strong style="color:#0E2A47">la solution du juge</strong>'), slug);
         assert.match(emailPlan.texte, /le I\.A\. rédigé|la première sous-partie \(I\.A\.\) rédigée/);
@@ -261,11 +261,11 @@ test('les trois plans hors compilation livrent leur PDF avant le suivi, par un e
   });
 
   const cas = [
-    ['bac-eloka', '/majeures-preparees.html', '#maj-da-l2-s1'],
-    ['bardou-1931', '/droit-du-travail-l3.html', '#offre'],
-    ['solidarite-commerciale-1920', '/droit-commercial-l3.html', '#offre'],
+    ['bac-eloka', '/majeures-preparees.html', '#maj-da-l2-s1', 'Voir les majeures préparées de droit administratif (L2 S1)'],
+    ['bardou-1931', '/droit-du-travail-l3.html', '#offre', 'Voir la fiche complète de droit du travail (L3 S1)'],
+    ['solidarite-commerciale-1920', '/droit-commercial-l3.html', '#offre', 'Voir la fiche complète de droit commercial (L3 S1)'],
   ];
-  for (const [index, [slug, chemin, ancre]] of cas.entries()) {
+  for (const [index, [slug, chemin, ancre, bouton]] of cas.entries()) {
     appels.length = 0;
     const email = `plan${index}@example.org`;
     const res = {
@@ -293,6 +293,11 @@ test('les trois plans hors compilation livrent leur PDF avant le suivi, par un e
     assert.deepEqual(envoi.tags, ['plan-commentaire', slug]);
     assert.equal(envoi.templateId, undefined);
     assert.match(envoi.textContent, /^Salut Camille,/);
+    assert.match(envoi.textContent, /Le PDF contient l’introduction ainsi que le I\.A\. rédigé entièrement\./);
+    assert.match(envoi.textContent, /compare le corrigé à ta copie afin de voir ce qu’il y a à améliorer\./);
+    assert.match(envoi.textContent, /viser plus de 15\/20 en cas pratique et en commentaire d’arrêt/);
+    assert.ok(envoi.textContent.includes(`${bouton}\n${contact.attributes.PLAN_URL}`));
+    assert.match(envoi.htmlContent, /background:#EDF3FA;color:#0E2A47;[^>]+>Télécharger le plan offert<\/a>/);
     assert.ok(envoi.textContent.indexOf(plans[slug].pdf) >= 0);
     assert.ok(envoi.textContent.indexOf(contact.attributes.PLAN_URL) > envoi.textContent.indexOf(plans[slug].pdf));
     assert.doesNotMatch(envoi.htmlContent, /commentaire complet|commentaire rédigé en entier|4,99/i);
