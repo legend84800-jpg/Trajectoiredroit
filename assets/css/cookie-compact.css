@@ -33,11 +33,16 @@
   margin: 0;
   border: 0;
   border-radius: 0;
-  background: #315ca6;
-  color: #fff;
+  background: #fff;
+  color: #1a2851;
   text-align: center;
   font-size: .83rem;
   font-weight: 700;
+}
+
+.cookie-banner .cookie-choice[data-cookie-accept] {
+  background: #2563eb;
+  color: #fff;
 }
 
 .cookie-banner .cookie-choice:first-child {
@@ -53,11 +58,15 @@
 }
 
 .cookie-banner .cookie-choice:hover {
-  background: #1a2851;
+  background: #f4f6fb;
+}
+
+.cookie-banner .cookie-choice[data-cookie-accept]:hover {
+  background: #1d4ed8;
 }
 
 .cookie-banner .cookie-choice:focus-visible {
-  outline-color: #fff;
+  outline-color: currentColor;
   outline-offset: -2px;
 }
 
