@@ -7372,7 +7372,7 @@
     },
     "cours-fiche-finances-publiques-l2-s1": {
       "sha256": "e69be03f53fde8004cc3dd2aa90b75139ccca72b1b9bd904285d708c68b343d3",
-      "pages_pdf": 67,
+      "pages_pdf": 116,
       "famille": "fiches",
       "fichier_pdf": "cours-fiche-finances-publiques-l2-s1.pdf",
       "images": [
@@ -19067,7 +19067,7 @@
         "produits": [
           "cours-fiche-finances-publiques-l2-s1"
         ],
-        "pages": 67
+        "pages": 116
       },
       "51": {
         "produits": [
@@ -19079,7 +19079,7 @@
         "produits": [
           "cours-fiche-finances-publiques-l2-s1"
         ],
-        "pages": 67
+        "pages": 116
       },
       "56": {
         "produits": [

@@ -66,7 +66,7 @@ const COMPARAISON_DOL = [
 
 // Titres reproduits depuis le sommaire (page 2) de chaque PDF livré.
 const SOMMAIRES = {
-  "cours-fiche-finances-publiques-l2-s1": ["Introduction aux finances publiques", "Les principes budgétaires", "La LOLF et le droit budgétaire contemporain", "La procédure budgétaire", "L'exécution et le contrôle budgétaires"],
+  "cours-fiche-finances-publiques-l2-s1": ["Introduction aux finances publiques", "Les principes budgétaires", "La LOLF et le droit budgétaire contemporain", "La procédure budgétaire", "L'exécution et le contrôle budgétaires", "L'impôt et les autres ressources de l'État", "La dépense publique et la dette publique", "Les finances sociales et la loi de financement de la sécurité sociale", "Les finances des collectivités territoriales"],
   "cours-fiche-philo-droit-l2-s1": ["Qu'est-ce que la philosophie du droit ?", "Jusnaturalisme : de l'Antiquité à l'époque moderne", "Les grandes théories positivistes", "Rawls, Dworkin et les théories de la justice", "Au-delà du positivisme : réalisme, CLS et théories critiques"],
 };
 for (const apercu of APERCUS) apercu.sommaire = SOMMAIRES[apercu.id];
