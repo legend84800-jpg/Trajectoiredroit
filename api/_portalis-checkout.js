@@ -140,7 +140,7 @@ async function checkout(req,res,body) {
     if(!recharge) {
       params.custom_text.submit.message += ` [Lis les conditions de vente de Portalis IA](${ORIGIN}/cgu.html#portalis).`;
       params.custom_fields=[{
-        key:'conditions_vente',label:{type:'custom',custom:'Conditions de vente'},
+        key:'conditionsvente',label:{type:'custom',custom:'Conditions de vente'},
         type:'dropdown',optional:false,
         dropdown:{options:[{label:'J’accepte les conditions de vente',value:'acceptees'}]}
       }];

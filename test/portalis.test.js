@@ -525,7 +525,7 @@ test('le visiteur paie la formule demandée avant de créer son compte',async()=
   assert.equal(r.payload.url,'https://checkout.stripe.com/c/pay/fixture');
   assert.equal(paiement.customer_email,undefined);
   const [conditions]=paiement.custom_fields;
-  assert.equal(conditions.key,'conditions_vente');
+  assert.equal(conditions.key,'conditionsvente');
   assert.equal(conditions.optional,false);
   assert.equal(conditions.dropdown.options.length,1);
   assert.equal(conditions.dropdown.options[0].value,'acceptees');
@@ -553,7 +553,7 @@ test('le paiement invité réduit crédite une seule période au compte qui vér
   const metadata={portalis:'abonnement',formule:'pro',invite:'1',accord_vente:'checkout'};
   const session={id,mode:'subscription',status:'complete',customer_details:{email},currency:'eur',
     payment_status:'unpaid',customer:'cus_fixture',subscription:'sub_fixture',livemode:true,metadata,
-    custom_fields:[{key:'conditions_vente',dropdown:{value:'acceptees'}}]};
+    custom_fields:[{key:'conditionsvente',dropdown:{value:'acceptees'}}]};
   const sub={id:session.subscription,status:'active',customer:session.customer,created:1760000000,latest_invoice:'in_fixture',
     metadata:{...metadata},items:{data:[{quantity:1,current_period_start:1760000000,current_period_end:1762592000,
       price:{currency:'eur',unit_amount:1800,lookup_key:'portalis-pro-mensuel-1800-v1',recurring:{interval:'month',interval_count:1}}}]}};
@@ -572,7 +572,7 @@ test('le paiement invité réduit crédite une seule période au compte qui vér
   session.payment_status='paid';
   session.custom_fields=[];
   await assert.rejects(billing.synchroniserSession(stripe,id,{id:USER,email}),{code:'conditions'});
-  session.custom_fields=[{key:'conditions_vente',dropdown:{value:'acceptees'}}];
+  session.custom_fields=[{key:'conditionsvente',dropdown:{value:'acceptees'}}];
   assert.equal(await billing.synchroniserSession(stripe,id),true);
   await assert.rejects(billing.synchroniserSession(stripe,id,{id:ID,email:'autre@example.test'}),{status:403});
   assert.deepEqual(calls,[]);

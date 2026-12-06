@@ -122,7 +122,7 @@ async function synchroniserSession(stripe,sessionId,user) {
   const userId=typeof user==='string'?user:user?.id;
   if(!invite(m)&&userId&&m.supabase_user_id!==userId) throw new ErreurPortalis('paiement','Ce paiement appartient à un autre compte.',403);
   if (session.payment_status!=='paid') return true;
-  if(m.accord_vente==='checkout'&&!session.custom_fields?.some(champ=>champ.key==='conditions_vente'&&champ.dropdown?.value==='acceptees'))
+  if(m.accord_vente==='checkout'&&!session.custom_fields?.some(champ=>champ.key==='conditionsvente'&&champ.dropdown?.value==='acceptees'))
     throw new ErreurPortalis('conditions','Le paiement a été reçu. Contacte Julien pour activer ton abonnement.',409);
   if(invite(m)&&!userId) return true;
   const titulaire=invite(m)?await rattacherInvite(stripe,session,user):m.supabase_user_id;
