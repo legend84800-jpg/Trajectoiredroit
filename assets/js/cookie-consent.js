@@ -432,7 +432,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     var compactStyles = document.createElement("link");
     compactStyles.rel = "stylesheet";
-    compactStyles.href = "/assets/css/cookie-compact.css?v=9f2e9fec";
+    compactStyles.href = "/assets/css/cookie-compact.css?v=925bf2e5";
     document.head.appendChild(compactStyles);
     addManageLink();
     if (storedPreferences) return;
