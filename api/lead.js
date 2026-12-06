@@ -598,6 +598,79 @@ const PHRASES_PRIX_FICHE = {
   fiche: "La fiche complète coûte",
 };
 
+
+const MATIERES_EQUIVALENTES_FICHE = {
+  "droit pénal": "droit pénal général",
+  "droit des contrats / des obligations": "droit des contrats",
+  "droit de la responsabilité civile / des obligations": "droit des obligations",
+};
+
+const REVISIONS_FICHES_TRANSVERSALES = {
+  "arret-morsang-sur-orge-1995-explique": "la police administrative",
+  "arret-rubin-de-servens-1962-explique": "le rôle du juge administratif",
+};
+
+function offreFicheAdaptee(a) {
+  const produit = offreDocument("fiche-arret", a.FICHE_SLUG, "email");
+  const inscription = a.FICHE_MATIERE?.match(/^(.+?) en (L[123])$/);
+  if (!produit || !inscription) return null;
+
+  const coursEnImages = produit.produit === "cours-images-contrats-l2-s1";
+  const libelle = produit.nom.match(/^(Fiche complète|Majeures préparées) (.+?) (L[123](?: S[12])?)$/);
+  if (!libelle && !coursEnImages) return null;
+
+  const [, matiereArret, annee] = inscription;
+  const matiereProgramme = matiereArret === "contrats spéciaux" ? "droit des contrats spéciaux" : matiereArret;
+  const intitule = coursEnImages ? "droit des contrats" : minusculeInitiale(libelle[2]);
+  const matiereOffre = intitule === "contrats spéciaux" ? "droit des contrats spéciaux" : intitule;
+  const niveauOffre = coursEnImages ? "L2 S1" : libelle[3];
+  const matieresIdentiques = (MATIERES_EQUIVALENTES_FICHE[matiereProgramme] ?? matiereProgramme)
+    === (MATIERES_EQUIVALENTES_FICHE[matiereOffre] ?? matiereOffre);
+  const niveauArret = matieresIdentiques && niveauOffre.startsWith(annee) ? niveauOffre : annee;
+  const sujetProgramme = a.FICHE_DE.startsWith("du jugement ") ? "Ce jugement"
+    : a.FICHE_DE.startsWith("de la décision ") ? "Cette décision"
+      : "Cet arrêt";
+  const programme = `${sujetProgramme} fait partie du programme de ${matiereProgramme} (${niveauArret}).`;
+  const revision = matieresIdentiques ? "toute la matière"
+    : REVISIONS_FICHES_TRANSVERSALES[a.FICHE_SLUG] ?? `le cours de ${matiereOffre}`;
+  if (coursEnImages) {
+    return {
+      formatTelechargement: "fiche",
+      formatBouton: "principal",
+      bouton: `Voir le cours « ${produit.nom.split(" · ")[0]} » (${niveauOffre})`,
+      avantBouton: [
+        `${programme} Si tu veux réviser ${revision} avant tes partiels, je te conseille le cours ci-dessous.`,
+        `Le cours coûte ${a.FICHE_OFFRE_PRIX}.`,
+      ],
+    };
+  }
+  if (libelle[1] === "Majeures préparées") {
+    return {
+      formatTelechargement: "fiche",
+      formatBouton: "majeuresBleu",
+      bouton: `Voir les majeures préparées de ${matiereOffre} (${niveauOffre})`,
+      avantBouton: [
+        {
+          texte: `Si tu veux ${OBJECTIF_CAS_ET_COMMENTAIRE}, je te conseille les majeures préparées de ${matiereOffre}.`,
+          groupesEnGras: ["15/20", "cas pratique", "majeures préparées"].map(expression => ({ expression, couleur: "#0F172A" })),
+        },
+        PRESENTATION_MAJEURES,
+        `${PHRASES_PRIX_FICHE.majeures} ${a.FICHE_OFFRE_PRIX}.`,
+      ],
+    };
+  }
+  return {
+    formatTelechargement: "fiche",
+    formatBouton: "principal",
+    bouton: `Voir la fiche complète de ${matiereOffre} (${niveauOffre})`,
+    avantBouton: [
+      `${programme} Si tu veux réviser ${revision} avant tes partiels, je te conseille la fiche complète ci-dessous.`,
+      `${PHRASES_PRIX_FICHE.fiche} ${a.FICHE_OFFRE_PRIX}.`,
+    ],
+    apresBouton: [{ texte: TEXTE_TRAVAIL_FICHES, groupesEnGras: QUALITES_FICHES_EN_GRAS }],
+  };
+}
+
 function construireEmailFiche(a) {
   const fiche = FICHES[a.FICHE_SLUG];
   const offre = recommandationsParPage.get(fiche?.page);
@@ -649,7 +722,8 @@ function construireEmailFiche(a) {
     const prix = PHRASES_PRIX_FICHE[a.OFFRE_ARRET_FORMAT] ?? "Le support coûte";
     paragraphesOffre = [a.OFFRE_ARRET_TEXTE, `${prix} ${a.FICHE_OFFRE_PRIX}.`];
   } else {
-    paragraphesOffre = [`${a.FICHE_TITRE} fait partie du programme de ${a.FICHE_MATIERE}. Pour réviser toute la matière avant tes partiels, je te conseille donc ${a.FICHE_PRODUIT}, à ${a.FICHE_PRIX}.`];
+    offreRelue = offreFicheAdaptee(a);
+    paragraphesOffre = offreRelue?.avantBouton ?? [`${a.FICHE_TITRE} fait partie du programme de ${a.FICHE_MATIERE}. Pour réviser toute la matière avant tes partiels, je te conseille donc ${a.FICHE_PRODUIT}, à ${a.FICHE_PRIX}.`];
   }
   const ficheDemandee = a.FICHE_SLUG === "arret-mandat-apparent-1962-explique"
     ? "de l’arrêt sur le mandat apparent"

@@ -61,6 +61,26 @@ test('chaque fiche d’arrêt offerte renvoie vers sa page, son PDF et un produi
   }
 });
 
+test('les fiches génériques reprennent le conseil validé et nomment le produit effectivement proposé', () => {
+  const exemples = [
+    ['arret-agent-commercial-2020-explique', 'La fiche complète coûte', 'Voir la fiche complète de droit commercial (L3 S1)', 'réviser toute la matière'],
+    ['arret-estoppel-2009-explique', 'Les majeures préparées coûtent', 'Voir les majeures préparées de procédure civile (L3 S1)', 'viser plus de 15/20 en cas pratique et en commentaire d’arrêt'],
+    ['arret-tocqueville-1998-explique', 'Le cours coûte', 'Voir le cours « Le droit des contrats en images » (L2 S1)', 'je te conseille le cours ci-dessous'],
+    ['arret-rubin-de-servens-1962-explique', 'La fiche complète coûte', 'Voir la fiche complète de droit administratif (L2 S1)', 'réviser le rôle du juge administratif'],
+    ['arret-fixation-prix-1995-explique', 'La fiche complète coûte', 'Voir la fiche complète de droit des contrats spéciaux (L3)', 'réviser toute la matière'],
+  ];
+  for (const [slug, prix, bouton, recommandation] of exemples) {
+    const a = lead.attributsFiche(slug);
+    const { html, texte } = lead.construireEmailFiche({ ...a, PRENOM: 'Camille' });
+    assert.match(texte, /^Salut Camille,/);
+    assert.match(texte, /Ensuite, sans regarder la fiche, essaye de te rappeler chaque étape\./);
+    assert.match(texte, /C’est la meilleure façon de réviser par cœur cette fiche, mais aussi tes cours en général\./);
+    assert.ok(texte.includes(recommandation), slug);
+    assert.ok(texte.includes(`${prix} ${a.FICHE_OFFRE_PRIX}.\n\n${bouton}\n${a.FICHE_URL}`), slug);
+    assert.match(html, /background:#EDF3FA;color:#0E2A47;[^>]+>Télécharger la fiche d’arrêt offerte<\/a>/);
+  }
+});
+
 test('le mail du 7 février 1986 donne le bouton principal à la fiche complète L3 S1', () => {
   const a = lead.attributsFiche('arret-action-directe-fabricant-1986-explique');
   const { html, texte } = lead.construireEmailFiche({ ...a, PRENOM: 'Camille' });
