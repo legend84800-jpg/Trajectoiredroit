@@ -7380,25 +7380,25 @@
       }
     },
     "cours-fiche-finances-publiques-l2-s1": {
-      "sha256": "e69be03f53fde8004cc3dd2aa90b75139ccca72b1b9bd904285d708c68b343d3",
+      "sha256": "e1d3d40c1e1545a39f701de12af6a5b00dde734843dd02d1b4e0306a039a2e17",
       "pages_pdf": 116,
       "famille": "fiches",
       "fichier_pdf": "cours-fiche-finances-publiques-l2-s1.pdf",
       "images": [
-        "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p003.webp",
-        "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p011.webp",
-        "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p012.webp",
-        "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p047.webp",
-        "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p048.webp",
-        "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p025.webp"
+        "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p002.webp",
+        "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p004.webp",
+        "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p013.webp",
+        "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p045.webp",
+        "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p076.webp",
+        "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p096.webp"
       ],
       "pages_images": [
-        3,
-        11,
-        12,
-        47,
-        48,
-        25
+        2,
+        4,
+        13,
+        45,
+        76,
+        96
       ],
       "variantes": [
         {
@@ -7408,20 +7408,20 @@
             "assets/apercus/catalogue-20261029/cours-fiche-finances-publiques-l2-s1-p025.webp"
           ],
           "pages": [
-            3,
-            11,
-            12,
-            47,
-            48,
-            25
+            2,
+            4,
+            13,
+            45,
+            76,
+            96
           ],
           "images": [
-            "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p003.webp",
-            "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p011.webp",
-            "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p012.webp",
-            "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p047.webp",
-            "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p048.webp",
-            "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p025.webp"
+            "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p002.webp",
+            "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p004.webp",
+            "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p013.webp",
+            "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p045.webp",
+            "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p076.webp",
+            "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p096.webp"
           ],
           "versions_precedentes": [
             [
@@ -7459,58 +7459,66 @@
               "assets/apercus/affichage-20261111/cours-fiche-finances-publiques-l2-s1/5003843c2c8a-p047.webp",
               "assets/apercus/affichage-20261111/cours-fiche-finances-publiques-l2-s1/5003843c2c8a-p048.webp",
               "assets/apercus/affichage-20261111/cours-fiche-finances-publiques-l2-s1/5003843c2c8a-p025.webp"
+            ],
+            [
+              "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p003.webp",
+              "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p011.webp",
+              "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p012.webp",
+              "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p047.webp",
+              "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p048.webp",
+              "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p025.webp"
             ]
           ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p003.webp": {
-          "page_pdf": 3,
+        "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p002.webp": {
+          "page_pdf": 2,
+          "sha256_image": "b5b6393dbcde69f9afa6221a3545bcdf671766fdceb65224cd733d027de7c32f",
           "dimensions": [
             1429,
             2021
-          ],
-          "sha256_image": "b695981dc1f5b56a5684929de3d26309dc58725865ac56fccea2bf8326f98c11"
+          ]
         },
-        "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p011.webp": {
-          "page_pdf": 11,
+        "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p004.webp": {
+          "page_pdf": 4,
+          "sha256_image": "6e7ec49ed71c99557c620677feb3d3f5099f08c07e84dc07bbfb51f0a101a694",
           "dimensions": [
             1429,
             2021
-          ],
-          "sha256_image": "191aee0ecc73205e9ac67c04b3612140ed5a1142e3d395330e6964ada6d4f0b3"
+          ]
         },
-        "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p012.webp": {
-          "page_pdf": 12,
+        "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p013.webp": {
+          "page_pdf": 13,
+          "sha256_image": "fa6cd1cfc55fa26bc5445ea8228e15052cb197280ecda222d919092e6218efa2",
           "dimensions": [
             1429,
             2021
-          ],
-          "sha256_image": "691a530b2645456da3ac1373e6a5cef1e833948f15c56cf3c83bb563b87b06be"
+          ]
         },
-        "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p047.webp": {
-          "page_pdf": 47,
+        "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p045.webp": {
+          "page_pdf": 45,
+          "sha256_image": "4bdf2d48405ed108ff0d05814a5335645ea0ddf14cbf2e73bb32b9b8444e7615",
           "dimensions": [
             1429,
             2021
-          ],
-          "sha256_image": "1824568704120d890a3ba6287a9355bf01ecddeb36396c12bdfa6d8eb2689b09"
+          ]
         },
-        "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p048.webp": {
-          "page_pdf": 48,
+        "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p076.webp": {
+          "page_pdf": 76,
+          "sha256_image": "04d58d57bfa6476a594cccd52a231fe5a5dd417df4068c21562c28d3cd9b7533",
           "dimensions": [
             1429,
             2021
-          ],
-          "sha256_image": "7a8a1f169220807af9502a7fc7c30c5bf567045bc66e2bcfb5b7f0bb6ecdcdd0"
+          ]
         },
-        "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p025.webp": {
-          "page_pdf": 25,
+        "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p096.webp": {
+          "page_pdf": 96,
+          "sha256_image": "8d9aa304e7135bba94af5e87c321d7c18f5a23f72600f6b5f63c0d1eb06ab7ae",
           "dimensions": [
             1429,
             2021
-          ],
-          "sha256_image": "4aa19608936d89f251cca75443c63ab2a04bc76ab30b283bd166c5b1c36dce0c"
+          ]
         }
       }
     },
@@ -18286,6 +18294,36 @@
       "produit": "fiche-da-l2-s1",
       "page": 89,
       "image": "assets/apercus/2026-11-30/fiche-da-l2-s1/8698a0304a7f-p089.webp"
+    },
+    "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p003.webp": {
+      "produit": "cours-fiche-finances-publiques-l2-s1",
+      "page": 3,
+      "image": "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p002.webp"
+    },
+    "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p011.webp": {
+      "produit": "cours-fiche-finances-publiques-l2-s1",
+      "page": 11,
+      "image": "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p004.webp"
+    },
+    "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p012.webp": {
+      "produit": "cours-fiche-finances-publiques-l2-s1",
+      "page": 12,
+      "image": "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p013.webp"
+    },
+    "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p047.webp": {
+      "produit": "cours-fiche-finances-publiques-l2-s1",
+      "page": 47,
+      "image": "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p045.webp"
+    },
+    "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p048.webp": {
+      "produit": "cours-fiche-finances-publiques-l2-s1",
+      "page": 48,
+      "image": "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p076.webp"
+    },
+    "assets/apercus/typographie-20261113/cours-fiche-finances-publiques-l2-s1/e69be03f53fd-p025.webp": {
+      "produit": "cours-fiche-finances-publiques-l2-s1",
+      "page": 25,
+      "image": "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p096.webp"
     }
   },
   "decomptes": {
