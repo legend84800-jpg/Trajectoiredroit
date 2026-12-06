@@ -96,7 +96,7 @@ test('les flashcards et QCM de droit administratif mènent aux deux cartes de L2
 
 test('l’index couvre les cartes individuelles sans inventer de semestre', () => {
   const cartes = index.filter((p) => p.u.startsWith('/flashcards-qcm.html#'));
-  assert.equal(cartes.length, 18);
+  assert.equal(cartes.length, 19);
   assert.deepEqual(Array.from(rechercher(index, 'QCM droit des contrats semestre 2'), (p) => p.u),
     ['/flashcards-qcm.html#flashcards-qcm-obligations-l2-s2']);
   assert.equal(rechercher(index, 'flashcards droit constitutionnel').length, 2);

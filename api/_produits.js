@@ -237,6 +237,9 @@ const PRODUITS = {
   "citations-constit-l1-s1": { nom: "Fiche de citations Droit constitutionnel L1 S1", prix: 999, blobs: ["r2://tjd/citations-constit-l1-s1.pdf"] },
 
   // Flashcards + QCM + Anki – 9,99 €
+  "flashcards-qcm-finances-publiques-l2-s1": { nom: "Flashcards + QCM Finances publiques L2 S1", prix: 999, blobs: ["r2://tjd/flashcards-qcm-finances-publiques-l2-s1-flashcards.pdf",
+      "r2://tjd/flashcards-qcm-finances-publiques-l2-s1-qcm.pdf",
+      "r2://tjd/flashcards-qcm-finances-publiques-l2-s1-anki.apkg"] },
   "flashcards-qcm-travail-l3-s1": { nom: "Flashcards + QCM Droit du travail L3 S1", prix: 999, blobs: ["r2://tjd/flashcards-qcm-travail-l3-s1-flashcards.pdf",
       "r2://tjd/flashcards-qcm-travail-l3-s1-qcm.pdf",
       "r2://tjd/flashcards-qcm-travail-l3-s1-anki.apkg"] },
@@ -435,7 +438,10 @@ const PRODUITS = {
       "r2://tjd/flashcards-qcm-obligations-l2-s2-anki.apkg",
       "r2://tjd/flashcards-qcm-biens-l2-flashcards.pdf",
       "r2://tjd/flashcards-qcm-biens-l2-qcm.pdf",
-      "r2://tjd/flashcards-qcm-biens-l2-anki.apkg"
+      "r2://tjd/flashcards-qcm-biens-l2-anki.apkg",
+      "r2://tjd/flashcards-qcm-finances-publiques-l2-s1-flashcards.pdf",
+      "r2://tjd/flashcards-qcm-finances-publiques-l2-s1-qcm.pdf",
+      "r2://tjd/flashcards-qcm-finances-publiques-l2-s1-anki.apkg"
   ] },
   "pack-flashcards-qcm-l3": { nom: "Pack annuel Flashcards + QCM L3", prix: 3000, blobs: [
       "r2://tjd/flashcards-qcm-commercial-l3-s1-flashcards.pdf",

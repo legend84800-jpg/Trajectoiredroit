@@ -115,16 +115,19 @@ test("le nombre affiché correspond aux matières distinctes du quiz", () => {
   assert.match(html, new RegExp('>' + distinctes.size + '</div><div[^>]+>matières couvertes'));
 });
 
-for (const [nom, ancre] of [
-  ["Finances publiques", "cours-fiche-finances-publiques-l2-s1"],
-  ["Philosophie du droit", "cours-fiche-philo-droit-l2-s1"],
+// Finances publiques a ses flashcards depuis le 6 décembre 2026 : l’objectif de révision
+// et le complément d’échéance proche s’y ajoutent.
+for (const [nom, ancre, fc] of [
+  ["Finances publiques", "cours-fiche-finances-publiques-l2-s1", "flashcards-qcm-finances-publiques-l2-s1"],
+  ["Philosophie du droit", "cours-fiche-philo-droit-l2-s1", null],
 ]) {
   const matiere = nom + " (S1)";
   const comprendre = "Comprendre et apprendre tout le cours";
+  const reviser = "Réviser vite en testant ce que je retiens";
   const methode = "Revoir la méthode des exercices plutôt que le contenu";
   const aide = "Je bloque sur un point précis, j'ai besoin d'aide individuelle";
-  test(nom + " propose seulement la fiche, les méthodes et l’aide individuelle", () => {
-    assert.deepEqual(quiz().objectifs("L2", matiere), [comprendre, methode, aide]);
+  test(nom + " propose la fiche, les méthodes, l’aide individuelle et ses flashcards s’il en a", () => {
+    assert.deepEqual(quiz().objectifs("L2", matiere), fc ? [comprendre, reviser, methode, aide] : [comprendre, methode, aide]);
     assert.ok(quiz().repondre("L2", matiere, methode).cta.includes('href="methodologie-juridique.html"'));
     assert.ok(quiz().repondre("L2", matiere, aide).cta.includes('href="cours-particuliers.html#reserver"'));
 
@@ -134,7 +137,8 @@ for (const [nom, ancre] of [
       assert.ok(resultat.cta.includes('href="formations.html#' + ancre + '"'));
       assert.match(resultat.cta, /Voir la fiche du S1/);
       assert.doesNotMatch(resultat.cta, /data-tjd-produit|Acheter|€/);
-      assert.equal(resultat.complement, "");
+      if (fc && echeance === "Moins de 2 semaines") assert.ok(resultat.complement.includes(`href="flashcards-qcm.html#${fc}"`));
+      else assert.equal(resultat.complement, "");
     }
   });
 }
