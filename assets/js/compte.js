@@ -748,6 +748,11 @@
           if (!reprise) afficherEtat("etatConnecte");
           var retour = new URLSearchParams(window.location.search);
           if (retour.get("retour") === "portalis") {
+            var paiement = retour.get("session_id");
+            if (/^cs_(live|test)_[a-zA-Z0-9]+$/.test(paiement || "")) {
+              window.location.assign("portalis.html?session_id=" + encodeURIComponent(paiement) + "#espace");
+              return;
+            }
             var formule = retour.get("formule");
             var choix = ["portalis", "classique", "pro"].includes(formule)
               ? "?formule=" + encodeURIComponent(formule) : "";

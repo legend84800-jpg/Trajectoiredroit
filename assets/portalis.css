@@ -45,6 +45,7 @@
   color: #eef4fe;
 }
 .intro h1 { color: #fff; }
+.intro .eyebrow { color: #f9dfa8; }
 .intro-copy > p:not(.eyebrow):not(.standfirst) { color: #e2ebfa; }
 .intro .text-link { color: #f9dfa8; }
 .intro-usages {
@@ -85,8 +86,32 @@
 .plans .plan .button:focus-visible::after { outline: 3px solid var(--plan-accent); outline-offset: 2px; }
 #choix { scroll-margin-top: 18px; }
 #choix:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
+.portalis-offre {
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--white);
+}
+.portalis-offre .intro { margin: 0; border-radius: 16px 16px 0 0; }
+.portalis-offre .usage-section,
+.portalis-offre .plans-section { margin: 0; padding: clamp(16px, 3vw, 32px); }
+.portalis-offre .usage-section { border-top: 0; }
+.choice-copy { flex: 1; min-width: 0; }
+.choice-email { max-width: 380px; margin-top: 14px; }
+.choice-email label { display: block; margin-bottom: 5px; font-weight: 700; }
+.choice-email input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--control);
+  border-radius: 5px;
+  color: var(--ink);
+  background: white;
+}
 
 @media (max-width: 760px) {
   .intro { gap: 14px; margin: 14px 0 26px; }
   .intro-visual img { width: 108px; max-height: 162px; }
+  .portalis-offre { margin-top: 14px; }
+  .choice-copy { width: 100%; }
 }

@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/portalis.css?v=127dc88c">
+  <link rel="stylesheet" href="assets/portalis.css?v=fc8261a2">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="assets/js/portalis.js?v=d4a9a2ce" defer></script>
+  <script src="assets/js/portalis.js?v=4a64b449" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -25,8 +25,10 @@
     <a class="account" href="mon-compte.html">Mon compte</a>
   </header>
   <main id="contenu">
+    <div class="portalis-offre">
     <section class="intro">
       <div class="intro-copy">
+      <p class="eyebrow">Portalis IA</p>
       <h1>L’IA qui te permet de viser 20/20 en droit</h1>
       <ul class="intro-usages" role="list">
         <li><strong>Rédige tes devoirs maison à ta place.</strong></li>
@@ -82,12 +84,26 @@
       <p class="terms">Abonnement mensuel · Résiliation depuis ton espace, avec accès jusqu’à la fin de la période payée.</p>
       <div class="common"><strong>Les mêmes outils dans chaque formule</strong><span>Fiche d’arrêt</span><span>Commentaire d’arrêt</span><span>Commentaire d’arrêt comparé</span><span>Cas pratique</span><span>Dissertation</span></div>
       <p class="common-note">Chaque formule accepte jusqu’à 15 pages et 30 000 caractères par demande, espaces compris. Tous les documents sont comptés ensemble.</p>
-      <div id="choix" class="choice" hidden tabindex="-1" role="region" aria-labelledby="choixNom"><div><h3 id="choixNom"></h3><p id="choixDetail"></p><p id="choixCompte"></p><label class="terms-check"><input type="checkbox" id="conditions"> J’accepte les <a href="cgu.html#portalis">conditions de vente de Portalis IA</a>.</label></div><button id="payer" type="button" class="button">Continuer vers le paiement</button></div>
+      <form id="choix" class="choice" hidden tabindex="-1" aria-labelledby="choixNom">
+        <div class="choice-copy">
+          <h3 id="choixNom"></h3>
+          <p id="choixDetail"></p>
+          <div id="emailAchatPortalisBloc" class="choice-email" hidden>
+            <label for="emailAchatPortalis">Ton adresse email</label>
+            <input id="emailAchatPortalis" type="email" maxlength="254" autocomplete="email" aria-describedby="choixCompte" disabled required>
+          </div>
+          <p id="choixCompte"></p>
+          <div class="terms-check"><input type="checkbox" id="conditions"><label for="conditions">J’accepte les <a href="cgu.html#portalis">conditions de vente de Portalis IA</a>.</label></div>
+        </div>
+        <button id="payer" type="submit" class="button">Continuer vers le paiement</button>
+      </form>
       <p id="paiementMessage" class="message" role="status" hidden></p>
     </section>
+    </div>
     <section id="espace" class="workspace" tabindex="-1">
       <div class="section-head"><div><h2>Sur quel exercice travailles-tu ?</h2></div><div class="workspace-actions"><img src="assets/portalis-ia-robot-juriste.webp" alt="" width="58" height="87" loading="lazy"><a id="connexion" class="button button-outline" href="mon-compte.html?retour=portalis">Me connecter</a></div></div>
-      <p id="etat" class="workspace-state" role="status">Connecte-toi pour retrouver ton abonnement et tes réponses disponibles.</p>
+      <p id="etat" class="workspace-state" role="status">Choisis une formule pour commencer. Si tu es déjà abonné, connecte-toi à ton espace.</p>
+      <button id="retrouverAbonnement" type="button" class="text-button" hidden>Retrouver mon abonnement</button>
       <div id="abonnement" class="subscription" hidden><div><strong id="formuleActive"></strong><p id="quota"></p><p id="renouvellement"></p></div><button id="gerer" class="text-button" type="button">Gérer mon abonnement</button></div>
       <form id="exerciceForm" class="editor">
         <fieldset class="task-modes" aria-describedby="modeAide">

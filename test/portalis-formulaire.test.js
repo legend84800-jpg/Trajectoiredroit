@@ -12,7 +12,7 @@ test('le volume et le contenu envoyé suivent les rôles actifs sans perdre les 
   assert.equal(delaiRequete({action:'generer',mode:'corriger',exercice:'fiche'}),775000);
 });
 function navigateur({search='?mode=corriger',connecte=true,abonnement,horlogeSimulee=false}={}){
-  const nodes=new Map(),posts=[],destinations=[],stockage=new Map(),minuteries=new Map();
+  const nodes=new Map(),posts=[],destinations=[],historique=[],stockage=new Map(),minuteries=new Map();
   let changementSession,instant=0,numeroPDF=0,echecImport=false;
   class DateSimulee extends Date{static now(){return instant;}}
   function planifier(callback,delai){
@@ -33,6 +33,7 @@ function navigateur({search='?mode=corriger',connecte=true,abonnement,horlogeSim
     return nodes.get(id);
   }
   node('modeRediger').checked=true;node('arretsTexte').checked=true;node('exercice').value='fiche';
+  node('payer').addEventListener('click',()=>node('choix').events.submit({preventDefault(){}}));
   const session={user:{id:'10000000-0000-4000-8000-000000000001'},access_token:'fixture'},state=abonnement||{actif:true,formule:'classique',restant:60,recharges:0};
   const choix=['portalis','classique','pro'].map(code=>{const n=node('choisir-'+code);n.dataset.choisir=code;return n;});
   const document={getElementById:node,querySelectorAll:s=>s==='input[name="mode"]'?[node('modeRediger'),node('modeCorriger')]:s==='input[name="saisieArrets"]'?[node('arretsTexte'),node('arretsNoms')]:s==='[data-choisir]'?choix:[],createElement:tag=>node('element-'+nodes.size+'-'+tag),createTextNode:text=>({textContent:text})};
@@ -40,7 +41,7 @@ function navigateur({search='?mode=corriger',connecte=true,abonnement,horlogeSim
   const sb={auth:{onAuthStateChange(fn){changementSession=fn;},getSession:async()=>({data:{session:connecte?session:null}})},
     storage:{from:()=>({uploadToSignedUrl:async()=>({})})}};
   const location={search,pathname:'/portalis.html',assign:url=>destinations.push(url)};
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../assets/js/portalis.js'),'utf8'),{document,location,localStorage:storage,sessionStorage:storage,AbortController,URLSearchParams,Intl,console,
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../assets/js/portalis.js'),'utf8'),{document,location,history:{replaceState:(_state,_title,url)=>historique.push(url)},localStorage:storage,sessionStorage:storage,AbortController,URL,URLSearchParams,Intl,console,
     Date:horlogeSimulee?DateSimulee:Date,setTimeout:horlogeSimulee?planifier:setTimeout,clearTimeout:horlogeSimulee?id=>minuteries.delete(id):clearTimeout,
     crypto:{randomUUID:()=> '20000000-0000-4000-8000-000000000001'},window:{supabase:{createClient:()=>sb},location},fetch:async(url,options)=>{
     const body=options.body&&JSON.parse(options.body);if(body)posts.push(body);
@@ -49,10 +50,14 @@ function navigateur({search='?mode=corriger',connecte=true,abonnement,horlogeSim
       if(echecImport){echecImport=false;return {ok:false,json:async()=>({code:'pdf',erreur:'Lecture du fichier impossible.'})};}
       return {ok:true,json:async()=>({id:body.documentId,pages:1,caracteres:100})};
     }
+    if(url==='/api/create-checkout'&&!options.headers.Authorization)
+      return {ok:true,json:async()=>({url:'https://checkout.stripe.com/c/pay/fixture'})};
+    if(['synchroniser','retrouver_abonnement'].includes(body?.action))
+      return {ok:true,json:async()=>({...state,actif:true,formule:'pro'})};
     const data=url.includes('configuration')?{abonnementsOuverts:true,formules:{portalis:{nom:'Portalis IA',prix:800,recharges:{}},classique:{nom:'Classique',prix:1200,recharges:{}},pro:{nom:'Pro',prix:1800,recharges:{}}}}:url==='/api/create-checkout'?{termine:true,etat:{...state,formule:'pro'}}:body?{reponse:'Une correction complète.\n\n## Estimation indicative · 14/20',etat:{...state,restant:59}}:state;
     return {ok:true,json:async()=>data};
   }});
-  return {node,posts,destinations,avancer,echouerProchainImport:()=>{echecImport=true;},deconnecter:()=>changementSession('SIGNED_OUT',null)};
+  return {node,posts,destinations,historique,avancer,echouerProchainImport:()=>{echecImport=true;},deconnecter:()=>changementSession('SIGNED_OUT',null)};
 }
 const attendre=()=>new Promise(r=>setImmediate(r));
 test('deux noms déclenchent le commentaire comparé sans texte collé et restent propres au compte connecté',async()=>{
@@ -144,7 +149,7 @@ test('un abonné voit les 10 euros de différence avant de payer et retrouve ses
   node('choisir-pro').events.click();
   assert.match(node('choixDetail').textContent,/10,00.*période en cours/);assert.match(node('choixDetail').textContent,/18,00.*par mois/);
   assert.match(node('choixCompte').textContent,/réponses restantes sont conservées/);assert.match(node('choixCompte').textContent,/7 décembre 2026/);
-  node('conditions').checked=true;node('payer').events.click();await attendre();
+  node('conditions').checked=true;node('payer').click();await attendre();
   assert.equal(posts.length,1);assert.equal(posts[0].montantChangement,1000);assert.equal(posts[0].formule,'pro');
   assert.match(node('quota').textContent,/53 réponses/);assert.equal(node('choisir-pro').disabled,true);assert.equal(node('payer').disabled,true);
   assert.equal(node('paiementMessage').textContent,'Ta nouvelle formule est disponible.');
@@ -152,7 +157,7 @@ test('un abonné voit les 10 euros de différence avant de payer et retrouve ses
 
 test('les liens de l’accueil ouvrent la bonne formule sans lancer le paiement',async()=>{
   const accueil=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-  const liens=[...accueil.matchAll(/class="ph-plan-link" href="portalis\.html\?formule=([a-z]+)#choix"[^>]*>([^<]+)<\/a>/g)];
+  const liens=[...accueil.matchAll(/class="ph-plan-link" href="portalis\.html\?formule=([a-z]+)#choix" aria-label="Choisir ([^"]+)">/g)];
   assert.deepEqual(liens.map(([,code,nom])=>[code,nom]),[['portalis','Classique'],['classique','Expert'],['pro','Élite']]);
   for(const [,code,nom] of liens){
     const {node,posts}=navigateur({search:`?formule=${code}`,abonnement:{actif:false}});
@@ -170,10 +175,40 @@ test('les liens de l’accueil ouvrent la bonne formule sans lancer le paiement'
   }
 });
 
-test('la formule choisie accompagne un visiteur vers la connexion',async()=>{
+test('un visiteur peut ouvrir Stripe avant de se connecter',async()=>{
   const {node,posts,destinations}=navigateur({search:'?formule=pro',connecte:false});
   await attendre();
+  assert.equal(node('payer').textContent,'Continuer vers le paiement');
+  assert.equal(node('emailAchatPortalisBloc').hidden,false);
   node('payer').click();
-  assert.deepEqual(destinations,['mon-compte.html?retour=portalis&formule=pro']);
   assert.equal(posts.length,0);
+  node('conditions').checked=true;
+  node('emailAchatPortalis').value='achat@example.test';
+  node('payer').click();
+  await attendre();
+  assert.deepEqual(destinations,['https://checkout.stripe.com/c/pay/fixture']);
+  assert.equal(posts[0].emailAchat,'achat@example.test');
+  assert.equal(posts[0].formule,'pro');
+});
+
+test('le retour Stripe propose la connexion puis active le paiement conservé',async()=>{
+  const sid='cs_live_fixture';
+  const invite=navigateur({search:`?session_id=${sid}`,connecte:false});
+  const connecte=navigateur({search:`?session_id=${sid}`,abonnement:{actif:false}});
+  await attendre();
+  assert.equal(invite.node('connexion').textContent,'Activer mon abonnement');
+  assert.equal(invite.node('connexion').href,`mon-compte.html?retour=portalis&session_id=${sid}`);
+  assert.deepEqual(invite.posts,[]);
+  assert.deepEqual(connecte.posts,[{action:'synchroniser',sessionId:sid}]);
+  assert.deepEqual(connecte.historique,['/portalis.html#espace']);
+  assert.equal(connecte.node('travailMessage').textContent,'Ton abonnement est disponible.');
+});
+
+test('un abonné peut rattacher un paiement sans retrouver son lien Stripe',async()=>{
+  const {node,posts}=navigateur({search:'',abonnement:{actif:false}});
+  await attendre();
+  assert.equal(node('retrouverAbonnement').hidden,false);
+  await node('retrouverAbonnement').events.click();
+  assert.deepEqual(posts,[{action:'retrouver_abonnement'}]);
+  assert.equal(node('retrouverAbonnement').hidden,true);
 });

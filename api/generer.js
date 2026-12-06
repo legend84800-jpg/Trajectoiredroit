@@ -52,11 +52,18 @@ module.exports=async function handler(req,res){
       }
       res.status(200).json({retire:true});return;
     }
-    if(body.action==='synchroniser'){
-      if(typeof body.sessionId!=='string'||!/^cs_(live|test)_[a-zA-Z0-9]+$/.test(body.sessionId)) throw new ErreurPortalis('paiement','Paiement invalide.');
-      if(process.env.VERCEL_ENV==='production'&&body.sessionId.startsWith('cs_test_')) throw new ErreurPortalis('paiement','Paiement de test.',403);
+    if(body.action==='synchroniser'||body.action==='retrouver_abonnement'){
       const {creerClientStripe}=require('./_stripe');
-      await require('./_portalis-billing').synchroniserSession(creerClientStripe(process.env.STRIPE_SECRET_KEY),body.sessionId,user.id);
+      const billing=require('./_portalis-billing');
+      if(body.action==='synchroniser'){
+        if(typeof body.sessionId!=='string'||!/^cs_(live|test)_[a-zA-Z0-9]+$/.test(body.sessionId)) throw new ErreurPortalis('paiement','Paiement invalide.');
+        if(process.env.VERCEL_ENV==='production'&&body.sessionId.startsWith('cs_test_')) throw new ErreurPortalis('paiement','Paiement de test.',403);
+        const session=await billing.synchroniserSession(creerClientStripe(process.env.STRIPE_SECRET_KEY),body.sessionId,user);
+        if(!session) throw new ErreurPortalis('paiement','Ce paiement ne correspond pas à Portalis.',404);
+      }else{
+        const retrouve=await billing.retrouverAbonnementInvite(creerClientStripe(process.env.STRIPE_SECRET_KEY),user);
+        if(!retrouve) throw new ErreurPortalis('paiement_introuvable','Aucun abonnement à activer avec cette adresse. Utilise l’adresse email du paiement.',404);
+      }
       res.status(200).json(await rpc('portalis_etat',{p_user:user.id}));return;
     }
     if(body.action&&body.action!=='generer') throw new ErreurPortalis('action','Action inconnue.');

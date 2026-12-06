@@ -1,8 +1,80 @@
 const {FORMULES,formuleValide,UUID}=require('./_portalis-config');
-const {rpc,ErreurPortalis}=require('./_portalis-store');
+const {rpc,service,ErreurPortalis}=require('./_portalis-store');
 const id=value=>typeof value==='string'?value:value?.id;
 const iso=value=>Number.isFinite(value)?new Date(value*1000).toISOString():null;
 const proprietaire=metadata=>metadata?.portalis==='abonnement'&&UUID.test(metadata.supabase_user_id||'')&&formuleValide(metadata.formule);
+const abonnementAGerer=subscription=>['active','past_due','unpaid','trialing','paused','incomplete'].includes(subscription?.status);
+const invite=metadata=>metadata?.portalis==='abonnement'&&metadata.invite==='1'&&formuleValide(metadata.formule);
+
+function adressePaiement(value) {
+  const email=typeof value==='string'?value.trim().toLowerCase():'';
+  return email.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?email:'';
+}
+
+async function sessionsPortalis(stripe,email) {
+  const sessions=await stripe.checkout.sessions.list({customer_details:{email},status:'complete',limit:100,expand:['data.subscription']});
+  return sessions.data.filter(session=>session.metadata?.portalis==='abonnement'&&session.mode==='subscription'
+    &&adressePaiement(session.customer_details?.email)===email);
+}
+
+async function reserverRattachement(stripe,user,subscription) {
+  const donnees={user_id:user,stripe_subscription_id:subscription.id,stripe_customer_id:id(subscription.customer),
+    formule:formuleStripe(subscription),statut:'annule',stripe_creation:subscription.created};
+  const headers={'Content-Type':'application/json',Prefer:'return=representation'};
+  const crees=await (await service('/rest/v1/abonnements?on_conflict=user_id',{
+    method:'POST',headers:{...headers,Prefer:'resolution=ignore-duplicates,return=representation'},body:JSON.stringify(donnees)
+  })).json();
+  if(crees.length) return;
+
+  const chemin=`/rest/v1/abonnements?user_id=eq.${user}`;
+  const [actuel]=await (await service(`${chemin}&select=stripe_subscription_id,statut&limit=1`)).json();
+  if(actuel?.stripe_subscription_id===subscription.id) return;
+  const ancien=actuel?.stripe_subscription_id;
+  if(!actuel||actuel.statut!=='annule'||(ancien&&abonnementAGerer(await stripe.subscriptions.retrieve(ancien))))
+    throw new ErreurPortalis('abonnement_existant','Un abonnement est déjà lié à ton compte. Ouvre ton espace. Si tu viens de payer une deuxième fois, contacte Julien.',409);
+  const filtre=ancien?`eq.${encodeURIComponent(ancien)}`:'is.null';
+  const data=await (await service(`${chemin}&statut=eq.annule&stripe_subscription_id=${filtre}`,{
+    method:'PATCH',headers,body:JSON.stringify(donnees)
+  })).json();
+  if(!data.length) {
+    const [reprise]=await (await service(`${chemin}&select=stripe_subscription_id&limit=1`)).json();
+    if(reprise?.stripe_subscription_id!==subscription.id) throw new ErreurPortalis('abonnement_existant','Actualise ton espace pour retrouver ton abonnement.',409);
+  }
+}
+
+async function rattacherInvite(stripe,session,user) {
+  const email=adressePaiement(user?.email);
+  if(!UUID.test(user?.id||'')||!email||email!==adressePaiement(session.customer_details?.email))
+    throw new ErreurPortalis('paiement','Connecte-toi avec l’adresse email utilisée pour ce paiement.',403);
+  if(session.mode!=='subscription'||session.status!=='complete'||session.currency!=='eur'||!id(session.subscription)||!id(session.customer))
+    throw new ErreurPortalis('paiement','Ce paiement ne correspond pas à un abonnement Portalis.',400);
+  const subscription=await stripe.subscriptions.retrieve(id(session.subscription));
+  const formule=formuleStripe(subscription);
+  if(!invite(subscription.metadata)||id(subscription.customer)!==id(session.customer)
+    ||!subscription.items?.data?.[0]?.price||!formuleValide(formule))
+    throw new ErreurPortalis('paiement','Ce paiement ne correspond pas à un abonnement Portalis.',400);
+  const titulaire=subscription.metadata.supabase_user_id;
+  if(titulaire&&titulaire!==user.id) throw new ErreurPortalis('paiement','Ce paiement appartient à un autre compte.',403);
+  if(!titulaire) {
+    if(formule!==session.metadata.formule) throw new ErreurPortalis('paiement','Ce paiement ne correspond pas à un abonnement Portalis.',400);
+    if(subscription.status!=='active') throw new ErreurPortalis('abonnement_inactif','Cet abonnement n’est plus actif.',409);
+    await reserverRattachement(stripe,user.id,subscription);
+    await stripe.subscriptions.update(subscription.id,{metadata:{supabase_user_id:user.id}},
+      {idempotencyKey:`portalis-rattachement-${subscription.id}`});
+  }
+  return user.id;
+}
+
+async function retrouverAbonnementInvite(stripe,user) {
+  const email=adressePaiement(user?.email);
+  if(!email) return false;
+  const sessions=await sessionsPortalis(stripe,email);
+  const session=sessions.find(session=>invite(session.metadata)&&session.payment_status==='paid'&&session.subscription?.status==='active'
+    &&(process.env.VERCEL_ENV!=='production'||session.livemode===true)
+    &&(!session.subscription.metadata?.supabase_user_id||session.subscription.metadata.supabase_user_id===user.id));
+  return session?await synchroniserSession(stripe,session.id,user):false;
+}
+
 function formuleStripe(subscription) {
   const item=subscription.items?.data?.[0],price=item?.price;
   if(!price) return subscription.metadata?.formule;
@@ -35,7 +107,8 @@ async function crediterFacture(stripe,invoice,subscription) {
   const plan=FORMULES[current.metadata.formule];
   // Une facture de prorata ou de régularisation n'ouvre pas une seconde période.
   if (!['subscription_create','subscription_cycle'].includes(facture.billing_reason)) return true;
-  if (!plan.prix || facture.amount_paid<plan.prix) throw new Error('facture_portalis_montant');
+  const remise=(facture.total_discount_amounts||[]).reduce((total,discount)=>total+(discount.amount||0),0);
+  if (!plan.prix || facture.amount_paid+remise<plan.prix) throw new Error('facture_portalis_montant');
   const line=facture.lines.data.find(l=>l.period && l.amount>=plan.prix);
   if (!line) throw new Error('facture_portalis_periode');
   await rpc('portalis_crediter_periode',{p_user:current.metadata.supabase_user_id,p_subscription:current.id,
@@ -45,13 +118,16 @@ async function crediterFacture(stripe,invoice,subscription) {
 async function synchroniserSession(stripe,sessionId,user) {
   const session=await stripe.checkout.sessions.retrieve(sessionId);
   if (!['abonnement','recharge'].includes(session.metadata?.portalis)) return false;
-  if (user && session.metadata.supabase_user_id!==user) throw new ErreurPortalis('paiement','Ce paiement appartient à un autre compte.',403);
-  if (session.payment_status!=='paid') return true;
   const m=session.metadata;
-  if (!UUID.test(m.supabase_user_id||'')||!formuleValide(m.formule)) throw new Error('metadata_portalis');
+  const userId=typeof user==='string'?user:user?.id;
+  if(!invite(m)&&userId&&m.supabase_user_id!==userId) throw new ErreurPortalis('paiement','Ce paiement appartient à un autre compte.',403);
+  if (session.payment_status!=='paid') return true;
+  if(invite(m)&&!userId) return true;
+  const titulaire=invite(m)?await rattacherInvite(stripe,session,user):m.supabase_user_id;
+  if (!UUID.test(titulaire||'')||!formuleValide(m.formule)) throw new Error('metadata_portalis');
   if (m.portalis==='abonnement') {
     const subscription=await synchroniser(stripe,session.subscription);
-    if (!subscription||subscription.metadata.supabase_user_id!==m.supabase_user_id||id(subscription.customer)!==id(session.customer))
+    if (!subscription||subscription.metadata.supabase_user_id!==titulaire||id(subscription.customer)!==id(session.customer))
       throw new Error('abonnement_portalis_proprietaire');
     if (subscription.latest_invoice) await crediterFacture(stripe,subscription.latest_invoice,subscription);
   } else {
@@ -87,4 +163,4 @@ async function evenementPortalis(stripe,event) {
   }
   return false;
 }
-module.exports={evenementPortalis,synchroniserSession,crediterFacture,synchroniser,formuleStripe};
+module.exports={evenementPortalis,synchroniserSession,crediterFacture,synchroniser,formuleStripe,adressePaiement,sessionsPortalis,abonnementAGerer,retrouverAbonnementInvite};

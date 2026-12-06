@@ -2,7 +2,7 @@ const {createHash,randomUUID}=require('node:crypto');
 const {ABONNEMENTS_OUVERTS,FORMULES,formuleValide,UUID}=require('./_portalis-config');
 const {authentifier,ErreurPortalis,service,rpc}=require('./_portalis-store');
 const {creerClientStripe}=require('./_stripe');
-const {synchroniser,formuleStripe}=require('./_portalis-billing');
+const {synchroniser,formuleStripe,adressePaiement,sessionsPortalis,abonnementAGerer}=require('./_portalis-billing');
 const ORIGIN='https://trajectoiredroit.com';
 const { offrePartielsActive, avecCouponOffrePartiels } = require("./_offre-partiels");
 
@@ -76,55 +76,64 @@ const { estCodeEnquete, lirePromotionEnquete } = require("./_remise-enquete");
 
 async function checkout(req,res,body) {
   try {
-    const user=await authentifier(req);
+    const recharge=body.type==='portalis_recharge';
+    const portail=body.type==='portal';
+    const user=req.headers.authorization||recharge||portail?await authentifier(req):null;
     if(!ABONNEMENTS_OUVERTS&&body.type!=='portal') throw new ErreurPortalis('offre_en_preparation','Les abonnements Portalis IA seront disponibles prochainement.',503);
+    const emailInvite=user?'':adressePaiement(body.emailAchat);
+    if(!user&&!emailInvite) throw new ErreurPortalis('email_paiement','Indique ton adresse email pour continuer.');
+    const formule=body.formule;
+    if(!portail&&!formuleValide(formule)) throw new ErreurPortalis('formule','Choisis une formule.');
+    if(!portail&&!recharge&&body.accordConditions!==true) throw new ErreurPortalis('conditions','Accepte les conditions de vente pour continuer.');
 
     const stripe=creerClientStripe(process.env.STRIPE_SECRET_KEY);
-    const rows=await (await service(`/rest/v1/abonnements?user_id=eq.${user.id}&select=stripe_customer_id,stripe_subscription_id&limit=1`)).json();
+    const rows=user?await (await service(`/rest/v1/abonnements?user_id=eq.${user.id}&select=stripe_customer_id,stripe_subscription_id&limit=1`)).json():[];
     const current=rows[0];
-    if (body.type==='portal') {
+    if (portail) {
       if(!current?.stripe_customer_id) throw new ErreurPortalis('abonnement_absent','Aucun abonnement à gérer.');
       const portal=await stripe.billingPortal.sessions.create({customer:current.stripe_customer_id,
         configuration:await configurationPortail(stripe),return_url:`${ORIGIN}/portalis.html#espace`});
       res.status(200).json({url:portal.url}); return;
     }
-    const formule=body.formule;
-    if(!formuleValide(formule)) throw new ErreurPortalis('formule','Choisis une formule.');
-    const recharge=body.type==='portalis_recharge';
-    if(!recharge&&body.accordConditions!==true) throw new ErreurPortalis('conditions','Accepte les conditions de vente pour continuer.');
     const nombre=recharge?Number(body.nombre):undefined;
     const plan=FORMULES[formule];
     if(!plan.prix||(recharge&&![20,60].includes(nombre))||(recharge&&!plan.recharges[nombre]))
       throw new ErreurPortalis('tarif_en_attente','Les tarifs de cette offre sont en cours de validation.',503);
-    const state=await rpc('portalis_etat',{p_user:user.id});
+    const state=user?await rpc('portalis_etat',{p_user:user.id}):{actif:false};
     if(recharge&&(!state.actif||state.formule!==formule)) throw new ErreurPortalis('abonnement_requis','La recharge doit correspondre à ton abonnement actif.',403);
     if(!recharge&&state.actif) {
       res.status(200).json(await changerFormule(stripe,current,user,formule,body.montantChangement)); return;
     }
     let customer=current?.stripe_customer_id;
-    if(!customer) {
+    if(user&&!customer) {
       const c=await stripe.customers.create({email:user.email,metadata:{supabase_user_id:user.id}},
         {idempotencyKey:`portalis-customer-${user.id}`});
       customer=c.id;
       await service('/rest/v1/abonnements?on_conflict=user_id',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},
         body:JSON.stringify({user_id:user.id,stripe_customer_id:customer,statut:'annule'})});
     }
-    if(!recharge){
+    if(user&&!recharge){
       const subscriptions=await stripe.subscriptions.list({customer,status:'all',limit:100});
       if(subscriptions.data.some(s=>s.metadata?.portalis==='abonnement'&&['active','past_due','trialing'].includes(s.status)))
         throw new ErreurPortalis('abonnement_existant','Un abonnement existe déjà. Actualise ton espace ou gère ton abonnement.',409);
     }
-    const metadata={portalis:recharge?'recharge':'abonnement',supabase_user_id:user.id,formule,
+    const email=emailInvite||adressePaiement(user?.email);
+    if(!recharge&&email){
+      const sessions=await sessionsPortalis(stripe,email);
+      if(sessions.some(session=>abonnementAGerer(session.subscription)))
+        throw new ErreurPortalis('abonnement_existant','Cette adresse est déjà liée à un abonnement Portalis. Ouvre ton espace pour gérer ta formule.',409);
+    }
+    const metadata={portalis:recharge?'recharge':'abonnement',...(user?{supabase_user_id:user.id}:{invite:'1'}),formule,
       ...(recharge?{nombre:String(nombre)}:{})};
     const attempt=UUID.test(body.attemptId||'')?body.attemptId:randomUUID();
-    const key=createHash('sha256').update(JSON.stringify([user.id,formule,nombre,attempt])).digest('hex');
+    const key=createHash('sha256').update(JSON.stringify([user?.id||emailInvite,formule,nombre,attempt])).digest('hex');
     const offre = offrePartielsActive();
-    const params = {mode:recharge?'payment':'subscription',customer,
+    const params = {mode:recharge?'payment':'subscription',...(customer?{customer}:{customer_email:emailInvite}),
       locale:'fr',payment_method_types:['card'],wallet_options:{link:{display:'never'}},
       line_items:[{price:await prixStripe(stripe,formule,nombre),quantity:1}],metadata,
       ...(!recharge?{subscription_data:{metadata}}:{}),
       success_url:`${ORIGIN}/portalis.html?session_id={CHECKOUT_SESSION_ID}#espace`,
-      cancel_url:`${ORIGIN}/portalis.html#formules`,expires_at:Math.floor(Date.now()/1000)+3600,
+      cancel_url:recharge?`${ORIGIN}/portalis.html#espace`:`${ORIGIN}/portalis.html?formule=${formule}#choix`,expires_at:Math.floor(Date.now()/1000)+3600,
       custom_text:{submit:{message:recharge?'Cette recharge est un achat ponctuel. Elle reste disponible avec la même formule active.':'60 réponses par période mensuelle. Résiliation depuis ton espace, avec accès jusqu’à la fin de la période payée.'}}};
     const promo = estCodeEnquete(body.code) && (!offre || offre.taux < 10)
       ? await lirePromotionEnquete(stripe, body.code) : null;

@@ -114,11 +114,12 @@
     removeItem:key=>{delete memory[key];try{localStorage.removeItem(key);sessionStorage.removeItem(key);}catch(_){}}
   };
   try{if(localStorage.getItem('tjd-compte-rester-connecte')!=='1')localStorage.removeItem(sessionKey);}catch(_){}
-  if(!window.supabase){$('etat').textContent='La connexion n’a pas pu être chargée. Actualise la page.';return;}
-  const sb=window.supabase.createClient('https://ksqkhktcdgwrmzfcfjoe.supabase.co','sb_publishable_Ahl2DDtcburQJZl1h2NHZQ_5eKh-isk',
+  const sb=window.supabase?.createClient('https://ksqkhktcdgwrmzfcfjoe.supabase.co','sb_publishable_Ahl2DDtcburQJZl1h2NHZQ_5eKh-isk',
     {auth:{storage:adapter,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
   let session=null,userId=null,epoch=0,config=null,state=null,selected=null,documents=[],answer='',working=false,importing=false,compteurEnAttente=false;
   const nomsFormules=Object.freeze({portalis:'Classique',classique:'Expert',pro:'Élite'});
+  const sessionStripe=new URLSearchParams(location.search).get('session_id');
+  let paiementEnRetour=/^cs_(live|test)_[a-zA-Z0-9]+$/.test(sessionStripe||'')?sessionStripe:null;
   let pdfARemplacer=null,alerteExpiration;
   const retraitsEnCours=new Set();
   const modeCourant=()=>$('modeCorriger').checked?'corriger':'rediger';
@@ -140,12 +141,16 @@
   function renderState(){
     const actif=!!state?.actif;
     $('formules')?.toggleAttribute?.('data-tjd-portalis-abonne', actif);
-    $('connexion').hidden=!!session;
+    const connexion=$('connexion');
+    connexion.hidden=!!session;
+    connexion.href='mon-compte.html?retour=portalis'+(paiementEnRetour?`&session_id=${encodeURIComponent(paiementEnRetour)}`:'');
+    connexion.textContent=paiementEnRetour?'Activer mon abonnement':'Me connecter';
+    $('retrouverAbonnement').hidden=!session||!state||actif||state.statut==='impaye';
     $('abonnement').hidden=!state?.formule;
     $('champs').disabled=!actif||working||importing;
     $('modeRediger').disabled=working||importing;$('modeCorriger').disabled=working||importing;
     $('recharges').hidden=!actif;
-    $('etat').textContent=!session?'Connecte-toi pour retrouver ton abonnement et tes réponses disponibles.':
+    $('etat').textContent=!session?(paiementEnRetour?'Connecte-toi avec l’adresse email du paiement. Ton compte sera créé à cette étape si tu n’en as pas encore.':'Choisis une formule pour commencer. Si tu es déjà abonné, connecte-toi à ton espace.'):
       actif?'Ton espace est prêt. Choisis de rédiger une copie ou de corriger ton travail.':
       state?.statut==='impaye'?'Ton paiement doit être régularisé. Ouvre la gestion de ton abonnement.':'Choisis une formule pour commencer à travailler ton exercice.';
     document.querySelectorAll('[data-choisir]').forEach(button=>{
@@ -184,8 +189,10 @@
     const active=config.formules[state?.formule],changement=state?.actif&&active,difference=changement?plan.prix-active.prix:0;
     const date=state?.renouvellement?new Date(state.renouvellement).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
     $('choixDetail').textContent=changement&&difference>0?`${euros(difference)} à payer pour la période en cours. La formule coûte ensuite ${euros(plan.prix)} par mois.`:plan.prix?`${euros(plan.prix)} par mois · 60 réponses par période mensuelle`:'Le tarif est en cours de validation.';
-    $('choixCompte').textContent=changement&&difference>0?`Tes réponses restantes sont conservées. ${state.resilieFin?'Ton accès se termine toujours le ': 'Ton prochain renouvellement reste fixé au '}${date}.`:changement&&difference===0?'Cette formule est déjà active sur ton compte.':changement?'Contacte Julien pour passer à une formule moins chère.':session?'L’abonnement sera lié à ton compte connecté.':'Connecte-toi avant le paiement pour retrouver tes réponses dans ton espace.';
-    $('payer').textContent=session?(changement&&difference>0?`Payer ${euros(difference)} et changer de formule`:'Continuer vers le paiement'):'Me connecter pour continuer';
+    $('emailAchatPortalisBloc').hidden=!!session;
+    $('emailAchatPortalis').disabled=!!session;
+    $('choixCompte').textContent=changement&&difference>0?`Tes réponses restantes sont conservées. ${state.resilieFin?'Ton accès se termine toujours le ': 'Ton prochain renouvellement reste fixé au '}${date}.`:changement&&difference===0?'Cette formule est déjà active sur ton compte.':changement?'Contacte Julien pour passer à une formule moins chère.':session?'L’abonnement sera lié à ton compte connecté.':'Après le paiement, utilise cette adresse pour activer ton abonnement.';
+    $('payer').textContent=changement&&difference>0?`Payer ${euros(difference)} et changer de formule`:'Continuer vers le paiement';
     $('payer').disabled=!config.abonnementsOuverts||!plan.prix||(changement&&difference<=0);
     message('paiementMessage','');
     if(scroll){
@@ -277,16 +284,28 @@
     if(!session)return;
     try{
       const fresh=await api('/api/generer');if(current!==epoch)return;state=fresh;renderState();volume();
-      const params=new URLSearchParams(location.search),sid=params.get('session_id');
-      if(sid){
-        message('travailMessage','Vérification du paiement…');
-        const paid=await api('/api/generer',{action:'synchroniser',sessionId:sid});if(current!==epoch)return;state=paid;
-        history.replaceState(null,'',`${location.pathname}#espace`);renderState();volume();
-        message('travailMessage',state.actif?'Ton abonnement est disponible.':'Le paiement n’est pas encore confirmé. Tu peux actualiser ton espace dans un instant.');
-      }
+      if(paiementEnRetour)await activerAbonnement({action:'synchroniser',sessionId:paiementEnRetour});
+      if(current!==epoch)return;
       let pending;try{pending=sessionStorage.getItem(pendingKey());}catch(_){}
       if(pending){working=true;renderState();message('travailMessage','Récupération de ta dernière demande…');await recover(pending,current);if(current===epoch){working=false;renderState();volume();}}
     }catch(error){if(current===epoch)message('travailMessage',error.message,true);}
+  }
+  async function activerAbonnement(body){
+    const current=epoch,bouton=$('retrouverAbonnement');
+    bouton.disabled=true;
+    message('travailMessage','Vérification du paiement…');
+    try{
+      const paid=await api('/api/generer',body);
+      if(current!==epoch)return;
+      state=paid;
+      if(state.actif&&paiementEnRetour){
+        paiementEnRetour=null;
+        history.replaceState(null,'',`${location.pathname}#espace`);
+      }
+      renderState();volume();
+      message('travailMessage',state.actif?'Ton abonnement est disponible.':'Le paiement n’est pas encore confirmé. Tu peux actualiser ton espace dans un instant.');
+    }catch(error){if(current===epoch)message('travailMessage',error.message,true);}
+    finally{bouton.disabled=false;}
   }
   function codeEnqueteActif() {
     try {
@@ -311,12 +330,15 @@
     }catch(error){if(current===epoch){button.disabled=false;message('paiementMessage',error.message,true);$('paiementMessage').scrollIntoView({block:'center'});}}
   }
   document.querySelectorAll('[data-choisir]').forEach(button=>button.addEventListener('click',()=>choose(button.dataset.choisir)));
-  $('payer').addEventListener('click',()=>{
-    if(!session){location.assign(`mon-compte.html?retour=portalis&formule=${encodeURIComponent(selected)}`);return;}
+  $('choix').addEventListener('submit',event=>{
+    event.preventDefault();
+    if(!selected||$('payer').disabled)return;
     if(!$('conditions').checked){message('paiementMessage','Accepte les conditions de vente pour continuer.',true);$('conditions').focus();return;}
     payment({mode:'subscription',formule:selected,accordConditions:true,
+      ...(!session?{emailAchat:$('emailAchatPortalis').value.trim()}:{}),
       ...(state?.actif?{montantChangement:config.formules[selected].prix-config.formules[state.formule].prix}:{})},$('payer'));
   });
+  $('retrouverAbonnement').addEventListener('click',()=>activerAbonnement({action:'retrouver_abonnement'}));
   $('gerer').addEventListener('click',()=>payment({type:'portal'},$('gerer')));
   document.querySelectorAll('[data-recharge]').forEach(button=>button.addEventListener('click',()=>payment({type:'portalis_recharge',formule:state.formule,nombre:Number(button.dataset.recharge)},button)));
   function actualiserExercice(){
@@ -395,7 +417,8 @@
     const initial=new URLSearchParams(location.search).get('formule');
     if(initial)choose(initial);
   }).catch(error=>{console.warn('Portalis IA configuration',error.message);message('paiementMessage','Les formules n’ont pas pu être chargées. Actualise la page.',true);});
-  sb.auth.onAuthStateChange((_event,next)=>{setTimeout(()=>changeSession(next),0);});
-  sb.auth.getSession().then(result=>changeSession(result.data.session));
+  sb?.auth.onAuthStateChange((_event,next)=>{setTimeout(()=>changeSession(next),0);});
+  if(sb)sb.auth.getSession().then(result=>changeSession(result.data.session)).catch(()=>changeSession(null));
+  else changeSession(null);
   volume();
 })();

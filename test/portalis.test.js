@@ -66,15 +66,20 @@ test('les anciens liens conduisent à Portalis et le compte retrouve son espace'
   assert.match(lire('index.html'),/href="portalis.html(?:#[^"]*)?"/);
   assert.match(lire('sitemap.xml'),/https:\/\/trajectoiredroit.com\/portalis.html/);
 });
-test('la génération et le paiement refusent une identité fournie par le navigateur sans JWT',async()=>{
+test('la génération, la récupération et la gestion refusent une identité non vérifiée',async()=>{
   const store=require('../api/_portalis-store');
   const denied=()=>{throw new store.ErreurPortalis('connexion_requise','Connexion requise',401);};
   const handler=charger('api/generer.js',{'./_portalis-store':{...store,authentifier:denied}});
   const result=res();await handler({method:'POST',headers:{},body:{supabaseUserId:USER}},result);assert.equal(result.statusCode,401);
+  const retrouver=res();await handler({method:'POST',headers:{},body:{action:'retrouver_abonnement',supabaseUserId:USER}},retrouver);
+  assert.equal(retrouver.statusCode,401);
   const checkout=charger('api/_portalis-checkout.js',{'./_portalis-store':{...store,authentifier:denied},'./_stripe':{creerClientStripe(){assert.fail('Stripe appelé avant Auth');}}}).checkout;
-  for(const body of [{type:'portal',supabaseUserId:USER},{mode:'subscription',formule:'pro'},{type:'portalis_recharge',nombre:60}]){
+  for(const body of [{type:'portal',supabaseUserId:USER},{type:'portalis_recharge',nombre:60}]){
     const r=res();await checkout({headers:{}},r,body);assert.equal(r.statusCode,401);
   }
+  const r=res();
+  await checkout({headers:{authorization:'Bearer perime'}},r,{mode:'subscription',formule:'pro',emailAchat:'fixture@example.test'});
+  assert.equal(r.statusCode,401);
 });
 test('les limites incluent documents et consigne, les pages du PDF viennent du serveur',async()=>{
   const doc={id:ID,pages:15,texte:'Texte du PDF suffisamment long.',cree_le:new Date().toISOString()};
@@ -462,7 +467,7 @@ test('une offre fermée ne crée aucun paiement même avec un compte confirmé',
     './_portalis-store':{...store,authentifier:async()=>({id:USER})},
     './_stripe':{creerClientStripe(){assert.fail('Paiement créé pour une offre fermée');}}
   }).checkout;
-  const r=res();await checkout({headers:{}},r,{mode:'subscription',formule:'portalis',accordConditions:true});
+  const r=res();await checkout({headers:{authorization:'Bearer fixture'}},r,{mode:'subscription',formule:'portalis',accordConditions:true});
   assert.equal(r.statusCode,503);assert.equal(r.payload.code,'offre_en_preparation');
 });
 test('le paiement utilise le tarif mensuel serveur et le propriétaire confirmé',async()=>{
@@ -473,7 +478,7 @@ test('le paiement utilise le tarif mensuel serveur et le propriétaire confirmé
       subscriptions:{list:async()=>({data:[]})},
       products:{create:async()=>({id:'prod_fixture'})},
       prices:{list:async()=>({data:[]}),create:async data=>{priceData=data;return{id:'price_fixture'};}},
-      checkout:{sessions:{create:async data=>{sessionData=data;return{url:'https://checkout.stripe.com/c/pay/fixture'};}}}
+      checkout:{sessions:{list:async()=>({data:[]}),create:async data=>{sessionData=data;return{url:'https://checkout.stripe.com/c/pay/fixture'};}}}
     };
     const checkout=charger('api/_portalis-checkout.js',{
       './_portalis-config':{...require('../api/_portalis-config'),ABONNEMENTS_OUVERTS:true},
@@ -481,12 +486,95 @@ test('le paiement utilise le tarif mensuel serveur et le propriétaire confirmé
         service:async()=>({json:async()=>[]}),rpc:async()=>({actif:false})},
       './_stripe':{creerClientStripe:()=>stripe}
     }).checkout;
-    const r=res();await checkout({headers:{}},r,{mode:'subscription',formule,accordConditions:true,prix:1,supabaseUserId:ID});
+    const r=res();await checkout({headers:{authorization:'Bearer fixture'}},r,{mode:'subscription',formule,accordConditions:true,prix:1,supabaseUserId:ID});
     assert.equal(r.statusCode,200);assert.equal(priceData.unit_amount,montant);assert.equal(priceData.currency,'eur');
     assert.equal(priceData.recurring.interval,'month');assert.equal(sessionData.mode,'subscription');
     assert.equal(sessionData.metadata.supabase_user_id,USER);assert.equal(sessionData.locale,'fr');
     assert.equal(sessionData.wallet_options.link.display,'never');
   }
+});
+
+test('le visiteur paie la formule demandée avant de créer son compte',async()=>{
+  let paiement,existants=[];
+  const stripe={
+    prices:{list:async params=>{
+      assert.equal(params.lookup_keys[0],'portalis-pro-mensuel-1800-v1');
+      return {data:[{id:'price_canonique'}]};
+    }},
+    checkout:{sessions:{
+      list:async params=>{
+        assert.equal(params.customer_details.email,'achat@example.test');
+        return {data:existants};
+      },
+      create:async args=>{paiement=args;return{url:'https://checkout.stripe.com/c/pay/fixture'};}
+    }}
+  };
+  const checkout=charger('api/_portalis-checkout.js',{
+    './_portalis-config':{...require('../api/_portalis-config'),ABONNEMENTS_OUVERTS:true},
+    './_portalis-store':{...require('../api/_portalis-store'),authentifier:()=>assert.fail('connexion demandée')},
+    './_stripe':{creerClientStripe:()=>stripe}
+  }).checkout;
+  const corps={mode:'subscription',formule:'pro',accordConditions:true,supabaseUserId:USER,prix:1};
+  const demande=async options=>{const r=res();await checkout({headers:{}},r,{...corps,...options});return r;};
+
+  assert.equal((await demande({})).payload.code,'email_paiement');
+  assert.equal((await demande({emailAchat:'achat@example.test',accordConditions:false})).payload.code,'conditions');
+  assert.equal(paiement,undefined);
+
+  const r=await demande({emailAchat:' ACHAT@EXAMPLE.TEST '});
+  assert.equal(r.statusCode,200);
+  assert.equal(r.payload.url,'https://checkout.stripe.com/c/pay/fixture');
+  assert.equal(paiement.customer_email,'achat@example.test');
+  assert.equal(paiement.metadata.invite,'1');
+  assert.equal(paiement.metadata.supabase_user_id,undefined);
+  assert.equal(paiement.line_items[0].price,'price_canonique');
+  assert.match(paiement.success_url,/session_id=\{CHECKOUT_SESSION_ID\}#espace$/);
+  assert.match(paiement.cancel_url,/formule=pro#choix$/);
+
+  existants=[{metadata:paiement.metadata,mode:'subscription',customer_details:{email:'achat@example.test'},subscription:{status:'active'}}];
+  paiement=undefined;
+  assert.equal((await demande({emailAchat:'achat@example.test'})).payload.code,'abonnement_existant');
+  assert.equal(paiement,undefined);
+});
+
+test('le paiement invité réduit crédite une seule période au compte qui vérifie la bonne adresse',async()=>{
+  const calls=[];
+  const store=chargerStore(async(url,options)=>{
+    calls.push({path:new URL(url).pathname,args:JSON.parse(options.body)});
+    return url.includes('/rpc/')?new Response(null,{status:204}):new Response('[{}]');
+  });
+  const billing=charger('api/_portalis-billing.js',{'./_portalis-store':store});
+  const email='achat@example.test',id='cs_live_fixture';
+  const metadata={portalis:'abonnement',formule:'pro',invite:'1'};
+  const session={id,mode:'subscription',status:'complete',customer_details:{email},currency:'eur',
+    payment_status:'unpaid',customer:'cus_fixture',subscription:'sub_fixture',livemode:true,metadata};
+  const sub={id:session.subscription,status:'active',customer:session.customer,created:1760000000,latest_invoice:'in_fixture',
+    metadata:{...metadata},items:{data:[{quantity:1,current_period_start:1760000000,current_period_end:1762592000,
+      price:{currency:'eur',unit_amount:1800,lookup_key:'portalis-pro-mensuel-1800-v1',recurring:{interval:'month',interval_count:1}}}]}};
+  const stripe={
+    checkout:{sessions:{retrieve:async()=>session,list:async()=>({data:[{...session,subscription:sub}]})}},
+    subscriptions:{retrieve:async()=>sub,update:async(key,data,options)=>{
+      assert.equal(key,sub.id);
+      assert.equal(options.idempotencyKey,'portalis-rattachement-sub_fixture');
+      Object.assign(sub.metadata,data.metadata);
+    }},
+    invoices:{retrieve:async()=>({id:'in_fixture',subscription:sub.id,status:'paid',currency:'eur',amount_paid:1620,
+      total_discount_amounts:[{amount:180}],billing_reason:'subscription_create',
+      lines:{data:[{amount:1800,period:{start:1760000000,end:1762592000}}]}})}
+  };
+  assert.equal(await billing.synchroniserSession(stripe,id,{id:USER,email}),true);
+  session.payment_status='paid';
+  assert.equal(await billing.synchroniserSession(stripe,id),true);
+  await assert.rejects(billing.synchroniserSession(stripe,id,{id:ID,email:'autre@example.test'}),{status:403});
+  assert.deepEqual(calls,[]);
+
+  assert.equal(await billing.retrouverAbonnementInvite(stripe,{id:USER,email:'ACHAT@EXAMPLE.TEST'}),true);
+  assert.deepEqual(calls.map(c=>c.path),['/rest/v1/abonnements','/rest/v1/rpc/portalis_synchroniser','/rest/v1/rpc/portalis_crediter_periode']);
+  assert.equal(calls[2].args.p_user,USER);
+  await assert.rejects(billing.synchroniserSession(stripe,id,{id:ID,email}),{status:403});
+  assert.equal(await billing.synchroniserSession(stripe,id,{id:USER,email}),true);
+  assert.equal(calls.filter(c=>c.path==='/rest/v1/abonnements').length,1);
+  assert.deepEqual(calls.at(-1).args,calls[2].args);
 });
 
 test('les recharges utilisent leur prix serveur et restent liées à la formule active',async()=>{
