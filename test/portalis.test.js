@@ -514,22 +514,27 @@ test('le visiteur paie la formule demandée avant de créer son compte',async()=
     './_portalis-store':{...require('../api/_portalis-store'),authentifier:()=>assert.fail('connexion demandée')},
     './_stripe':{creerClientStripe:()=>stripe}
   }).checkout;
-  const corps={mode:'subscription',formule:'pro',accordConditions:true,supabaseUserId:USER,prix:1};
+  const corps={mode:'subscription',formule:'pro',supabaseUserId:USER,prix:1};
   const demande=async options=>{const r=res();await checkout({headers:{}},r,{...corps,...options});return r;};
 
-  assert.equal((await demande({})).payload.code,'email_paiement');
-  assert.equal((await demande({emailAchat:'achat@example.test',accordConditions:false})).payload.code,'conditions');
+  assert.equal((await demande({formule:'inconnue'})).payload.code,'formule');
   assert.equal(paiement,undefined);
 
-  const r=await demande({emailAchat:' ACHAT@EXAMPLE.TEST '});
+  const r=await demande({});
   assert.equal(r.statusCode,200);
   assert.equal(r.payload.url,'https://checkout.stripe.com/c/pay/fixture');
-  assert.equal(paiement.customer_email,'achat@example.test');
+  assert.equal(paiement.customer_email,undefined);
+  const [conditions]=paiement.custom_fields;
+  assert.equal(conditions.key,'conditions_vente');
+  assert.equal(conditions.optional,false);
+  assert.equal(conditions.dropdown.options.length,1);
+  assert.equal(conditions.dropdown.options[0].value,'acceptees');
+  assert.match(paiement.custom_text.submit.message,/https:\/\/trajectoiredroit\.com\/cgu\.html#portalis/);
   assert.equal(paiement.metadata.invite,'1');
   assert.equal(paiement.metadata.supabase_user_id,undefined);
   assert.equal(paiement.line_items[0].price,'price_canonique');
   assert.match(paiement.success_url,/session_id=\{CHECKOUT_SESSION_ID\}#espace$/);
-  assert.match(paiement.cancel_url,/formule=pro#choix$/);
+  assert.match(paiement.cancel_url,/#formules$/);
 
   existants=[{metadata:paiement.metadata,mode:'subscription',customer_details:{email:'achat@example.test'},subscription:{status:'active'}}];
   paiement=undefined;
@@ -545,9 +550,10 @@ test('le paiement invité réduit crédite une seule période au compte qui vér
   });
   const billing=charger('api/_portalis-billing.js',{'./_portalis-store':store});
   const email='achat@example.test',id='cs_live_fixture';
-  const metadata={portalis:'abonnement',formule:'pro',invite:'1'};
+  const metadata={portalis:'abonnement',formule:'pro',invite:'1',accord_vente:'checkout'};
   const session={id,mode:'subscription',status:'complete',customer_details:{email},currency:'eur',
-    payment_status:'unpaid',customer:'cus_fixture',subscription:'sub_fixture',livemode:true,metadata};
+    payment_status:'unpaid',customer:'cus_fixture',subscription:'sub_fixture',livemode:true,metadata,
+    custom_fields:[{key:'conditions_vente',dropdown:{value:'acceptees'}}]};
   const sub={id:session.subscription,status:'active',customer:session.customer,created:1760000000,latest_invoice:'in_fixture',
     metadata:{...metadata},items:{data:[{quantity:1,current_period_start:1760000000,current_period_end:1762592000,
       price:{currency:'eur',unit_amount:1800,lookup_key:'portalis-pro-mensuel-1800-v1',recurring:{interval:'month',interval_count:1}}}]}};
@@ -564,6 +570,9 @@ test('le paiement invité réduit crédite une seule période au compte qui vér
   };
   assert.equal(await billing.synchroniserSession(stripe,id,{id:USER,email}),true);
   session.payment_status='paid';
+  session.custom_fields=[];
+  await assert.rejects(billing.synchroniserSession(stripe,id,{id:USER,email}),{code:'conditions'});
+  session.custom_fields=[{key:'conditions_vente',dropdown:{value:'acceptees'}}];
   assert.equal(await billing.synchroniserSession(stripe,id),true);
   await assert.rejects(billing.synchroniserSession(stripe,id,{id:ID,email:'autre@example.test'}),{status:403});
   assert.deepEqual(calls,[]);

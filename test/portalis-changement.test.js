@@ -80,6 +80,8 @@ test('la synchronisation suit le prix payé quand les métadonnées annoncent en
 });
 test('le parcours existant modifie le seul abonnement actif et ignore un montant fourni par le navigateur',async()=>{
   const m=montage(),res={status(code){this.statusCode=code;return this;},json(value){this.payload=value;}};
+  await m.helpers.checkout({headers:{authorization:'Bearer fixture'}},res,{mode:'subscription',formule:'pro'});
+  assert.equal(res.statusCode,409);assert.equal(res.payload.code,'confirmation_changement');assert.equal(m.updates.length,0);
   await m.helpers.checkout({headers:{authorization:'Bearer fixture'}},res,{mode:'subscription',formule:'pro',accordConditions:true,montantChangement:1000,prix:1,supabaseUserId:'un-autre-compte'});
   assert.equal(res.statusCode,200);assert.equal(res.payload.termine,true);assert.equal(m.updates.length,1);
   assert.equal(m.previews[0].subscription,'sub_fixture');assert.equal(res.payload.etat.restant,53);

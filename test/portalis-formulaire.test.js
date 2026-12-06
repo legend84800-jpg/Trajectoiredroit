@@ -33,6 +33,7 @@ function navigateur({search='?mode=corriger',connecte=true,abonnement,horlogeSim
     return nodes.get(id);
   }
   node('modeRediger').checked=true;node('arretsTexte').checked=true;node('exercice').value='fiche';
+  node('choix').hidden=true;
   node('payer').addEventListener('click',()=>node('choix').events.submit({preventDefault(){}}));
   const session={user:{id:'10000000-0000-4000-8000-000000000001'},access_token:'fixture'},state=abonnement||{actif:true,formule:'classique',restant:60,recharges:0};
   const choix=['portalis','classique','pro'].map(code=>{const n=node('choisir-'+code);n.dataset.choisir=code;return n;});
@@ -50,7 +51,7 @@ function navigateur({search='?mode=corriger',connecte=true,abonnement,horlogeSim
       if(echecImport){echecImport=false;return {ok:false,json:async()=>({code:'pdf',erreur:'Lecture du fichier impossible.'})};}
       return {ok:true,json:async()=>({id:body.documentId,pages:1,caracteres:100})};
     }
-    if(url==='/api/create-checkout'&&!options.headers.Authorization)
+    if(url==='/api/create-checkout'&&(!options.headers.Authorization||!state.actif))
       return {ok:true,json:async()=>({url:'https://checkout.stripe.com/c/pay/fixture'})};
     if(['synchroniser','retrouver_abonnement'].includes(body?.action))
       return {ok:true,json:async()=>({...state,actif:true,formule:'pro'})};
@@ -155,39 +156,30 @@ test('un abonné voit les 10 euros de différence avant de payer et retrouve ses
   assert.equal(node('paiementMessage').textContent,'Ta nouvelle formule est disponible.');
 });
 
-test('les liens de l’accueil ouvrent la bonne formule sans lancer le paiement',async()=>{
+test('les liens de repli de l’accueil ouvrent Stripe pour la bonne formule',async()=>{
   const accueil=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-  const liens=[...accueil.matchAll(/class="ph-plan-link" href="portalis\.html\?formule=([a-z]+)#choix" aria-label="Choisir ([^"]+)">/g)];
+  const liens=[...accueil.matchAll(/class="ph-plan-link" href="portalis\.html\?formule=([a-z]+)#choix" aria-label="Choisir ([^"]+)" data-tjd-portalis-formule="\1">/g)];
   assert.deepEqual(liens.map(([,code,nom])=>[code,nom]),[['portalis','Classique'],['classique','Expert'],['pro','Élite']]);
-  for(const [,code,nom] of liens){
-    const {node,posts}=navigateur({search:`?formule=${code}`,abonnement:{actif:false}});
+  for(const [,code] of liens){
+    const {node,posts,destinations}=navigateur({search:`?formule=${code}`,abonnement:{actif:false}});
     await attendre();
-    assert.equal(node('choix').hidden,false);
-    assert.equal(node('choixNom').textContent,nom);
-    assert.equal(node('choix').defilement,true);
-    node('payer').click();
-    assert.equal(posts.length,0);
-    assert.match(node('paiementMessage').textContent,/Accepte les conditions/);
-    node('conditions').checked=true;
-    node('payer').click();
-    await attendre();
+    assert.equal(node('choix').hidden,true);
+    assert.deepEqual(destinations,['https://checkout.stripe.com/c/pay/fixture']);
+    assert.equal(posts.length,1);
     assert.equal(posts[0].formule,code);
   }
 });
 
-test('un visiteur peut ouvrir Stripe avant de se connecter',async()=>{
-  const {node,posts,destinations}=navigateur({search:'?formule=pro',connecte:false});
+test('un clic sur une carte Portalis ouvre Stripe sans formulaire intermédiaire',async()=>{
+  const {node,posts,destinations}=navigateur({search:'',connecte:false});
   await attendre();
-  assert.equal(node('payer').textContent,'Continuer vers le paiement');
-  assert.equal(node('emailAchatPortalisBloc').hidden,false);
-  node('payer').click();
-  assert.equal(posts.length,0);
-  node('conditions').checked=true;
-  node('emailAchatPortalis').value='achat@example.test';
-  node('payer').click();
+  node('choisir-pro').click();
   await attendre();
   assert.deepEqual(destinations,['https://checkout.stripe.com/c/pay/fixture']);
-  assert.equal(posts[0].emailAchat,'achat@example.test');
+  assert.equal(node('choix').hidden,true);
+  assert.equal(posts.length,1);
+  assert.equal(posts[0].emailAchat,undefined);
+  assert.equal(posts[0].accordConditions,undefined);
   assert.equal(posts[0].formule,'pro');
 });
 

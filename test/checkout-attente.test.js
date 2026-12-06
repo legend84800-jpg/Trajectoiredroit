@@ -6,43 +6,77 @@ const vm = require('node:vm');
 const source = fs.readFileSync(require.resolve('../assets/js/achat.js'), 'utf8');
 const flush = () => new Promise(setImmediate);
 
-function environnement({ panier = null } = {}) {
-  const demandes = [], redirections = [], messages = [], timers = new Map(), evenements = {};
+function environnement({ panier = null, jeton } = {}) {
+  const demandes = [], entetes = [], redirections = [], messages = [], timers = new Map(), evenements = {}, clics = [];
   let sequence = 0, comportement = 'suspendu';
   const bouton = { id: panier ? 'tjdPanierCta' : '', textContent: panier ? 'Passer au paiement' : 'Acheter · 14,99 €', disabled: false, getAttribute: () => null };
-  const stockage = { getItem: (cle) => cle === 'tjd_panier' && panier ? JSON.stringify(panier) : null, setItem() {}, removeItem() {} };
+  const stockage = { getItem: (cle) => cle === 'tjd_panier' && panier ? JSON.stringify(panier)
+    : cle.endsWith('-auth-token') && jeton ? JSON.stringify({ access_token: jeton }) : null, setItem() {}, removeItem() {} };
   const retraits = (panier || []).map(() => ({ disabled: false, addEventListener() {} }));
-  const elements = { tjdPanierCta: bouton, tjdPanierListe: { innerHTML: '', querySelectorAll: () => retraits }, tjdPanierTotal: {}, tjdPanierTotalMontant: {}, tjdPanierTemporaire: {} };
+  const elements = { tjdPanierCta: bouton, tjdPanierListe: { innerHTML: '', querySelectorAll: () => retraits }, tjdPanierTotal: {}, tjdPanierTotalMontant: {}, tjdPanierTemporaire: {}, portalisAccueilPaiement: {} };
   const window = {
     location: { search: '', hostname: 'localhost', pathname: '/formations.html', hash: '', protocol: 'http:', assign: url => redirections.push(url) },
     crypto: { randomUUID: () => 'tentative-attente-' + (++sequence) },
     addEventListener: (nom, fn) => { evenements[nom] = fn; }
   };
   const document = {
-    readyState: 'loading', cookie: '', referrer: '', addEventListener() {},
+    readyState: 'loading', cookie: '', referrer: '', addEventListener(nom, fn) { if (nom === 'click') clics.push(fn); },
     documentElement: { clientWidth: 390, clientHeight: 844 },
     querySelectorAll: () => [bouton], getElementById: (id) => elements[id] || bouton
   };
   const fetch = (url, options) => {
     if (url === '/assets/panier-inclusions.json') return Promise.resolve({ ok: false });
     demandes.push(JSON.parse(options.body));
+    entetes.push(options.headers);
     if (comportement === 'erreur') throw new Error('Connexion refusée');
     if (comportement === 'succes') return Promise.resolve({ ok: true, json: async () => ({ url: 'https://checkout.stripe.com/paiement' }) });
+    if (comportement === 'changement') return Promise.resolve({ ok: false, status: 409, json: async () => ({ code: 'confirmation_changement', erreur: 'Confirme le changement.' }) });
     return new Promise(resolve => { demandes.at(-1).resoudre = resolve; });
   };
   const sourceTest = source.replace(/\}\)\(\);\s*$/, 'window.__payerPanier = panierCheckout; window.__rendrePanier = panierRendreListe; })();');
   vm.runInNewContext(sourceTest, {
-    window, document, localStorage: stockage, sessionStorage: stockage, URLSearchParams,
+    window, document, localStorage: stockage, sessionStorage: stockage, URL, URLSearchParams,
     fetch, AbortController, alert: texte => messages.push(texte),
     setTimeout: (fn, delai) => { const id = ++sequence; timers.set(id, { fn, delai }); return id; },
     clearTimeout: id => timers.delete(id)
   });
-  return { window, bouton, retraits, demandes, redirections, messages, evenements, timers, elements,
+  return { window, bouton, retraits, demandes, entetes, redirections, messages, evenements, timers, elements,
+    choisirPortalis(formule) {
+      const lien = { dataset: { tjdPortalisFormule: formule }, parentNode: { querySelector: () => null }, href: 'portalis.html?formule=' + formule + '#choix' };
+      const clic = { target: { closest: selecteur => selecteur === '[data-tjd-portalis-formule]' ? lien : null },
+        preventDefault() { this.defaultPrevented = true; } };
+      clics.forEach(fn => fn(clic));
+      assert.equal(clic.defaultPrevented, true);
+    },
     repondre(mode) { comportement = mode; },
     remplacerPanier(produits) { panier = produits; },
     expirer() { for (const [id, t] of [...timers]) { timers.delete(id); t.fn(); } }
   };
 }
+
+test('chaque carte Portalis de l’accueil va directement à Stripe', async () => {
+  for (const formule of ['portalis', 'classique', 'pro']) {
+    const e = environnement();
+    e.repondre('succes');
+    e.choisirPortalis(formule);
+    e.choisirPortalis(formule);
+    await flush();
+    assert.equal(e.demandes.length, 1);
+    assert.equal(e.demandes[0].mode, 'subscription');
+    assert.equal(e.demandes[0].formule, formule);
+    assert.equal(e.demandes[0].emailAchat, undefined);
+    assert.deepEqual(e.redirections, ['https://checkout.stripe.com/paiement']);
+  }
+});
+
+test('le clic de l’abonné ouvre le récapitulatif seulement si le serveur le demande', async () => {
+  const e = environnement({ jeton: 'fixture' });
+  e.repondre('changement');
+  e.choisirPortalis('pro');
+  await flush();
+  assert.equal(e.entetes[0].Authorization, 'Bearer fixture');
+  assert.deepEqual(e.redirections, ['portalis.html?formule=pro#choix']);
+});
 
 test('un paiement suspendu rend le bouton disponible et ignore une réponse tardive', async () => {
   const e = environnement();

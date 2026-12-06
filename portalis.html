@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/portalis.css?v=fc8261a2">
+  <link rel="stylesheet" href="assets/portalis.css?v=79ff7e1c">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="assets/js/portalis.js?v=4a64b449" defer></script>
+  <script src="assets/js/portalis.js?v=994f6c64" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -80,6 +80,7 @@
           <button type="button" class="button" data-choisir="pro" disabled>Choisir Élite</button>
         </article>
       </div>
+      <p id="paiementMessage" class="message" role="status" hidden></p>
       <p class="formules-volume"><strong>60 réponses par mois</strong> dans chaque formule</p>
       <p class="terms">Abonnement mensuel · Résiliation depuis ton espace, avec accès jusqu’à la fin de la période payée.</p>
       <div class="common"><strong>Les mêmes outils dans chaque formule</strong><span>Fiche d’arrêt</span><span>Commentaire d’arrêt</span><span>Commentaire d’arrêt comparé</span><span>Cas pratique</span><span>Dissertation</span></div>
@@ -88,16 +89,11 @@
         <div class="choice-copy">
           <h3 id="choixNom"></h3>
           <p id="choixDetail"></p>
-          <div id="emailAchatPortalisBloc" class="choice-email" hidden>
-            <label for="emailAchatPortalis">Ton adresse email</label>
-            <input id="emailAchatPortalis" type="email" maxlength="254" autocomplete="email" aria-describedby="choixCompte" disabled required>
-          </div>
           <p id="choixCompte"></p>
           <div class="terms-check"><input type="checkbox" id="conditions"><label for="conditions">J’accepte les <a href="cgu.html#portalis">conditions de vente de Portalis IA</a>.</label></div>
         </div>
         <button id="payer" type="submit" class="button">Continuer vers le paiement</button>
       </form>
-      <p id="paiementMessage" class="message" role="status" hidden></p>
     </section>
     </div>
     <section id="espace" class="workspace" tabindex="-1">

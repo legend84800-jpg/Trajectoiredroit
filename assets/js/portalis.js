@@ -118,8 +118,10 @@
     {auth:{storage:adapter,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
   let session=null,userId=null,epoch=0,config=null,state=null,selected=null,documents=[],answer='',working=false,importing=false,compteurEnAttente=false;
   const nomsFormules=Object.freeze({portalis:'Classique',classique:'Expert',pro:'Élite'});
-  const sessionStripe=new URLSearchParams(location.search).get('session_id');
+  const paramsInitiaux=new URLSearchParams(location.search);
+  const sessionStripe=paramsInitiaux.get('session_id');
   let paiementEnRetour=/^cs_(live|test)_[a-zA-Z0-9]+$/.test(sessionStripe||'')?sessionStripe:null;
+  let formuleInitiale=paramsInitiaux.get('formule'),compteCharge=false,boutonPaiement=null;
   let pdfARemplacer=null,alerteExpiration;
   const retraitsEnCours=new Set();
   const modeCourant=()=>$('modeCorriger').checked?'corriger':'rediger';
@@ -155,7 +157,7 @@
       state?.statut==='impaye'?'Ton paiement doit être régularisé. Ouvre la gestion de ton abonnement.':'Choisis une formule pour commencer à travailler ton exercice.';
     document.querySelectorAll('[data-choisir]').forEach(button=>{
       const code=button.dataset.choisir,plan=config?.formules?.[code],actuelle=actif&&state.formule===code;
-      button.disabled=!config?.abonnementsOuverts||!plan?.prix||actuelle;
+      button.disabled=!compteCharge||!!(session&&!state)||!config?.abonnementsOuverts||!plan?.prix||actuelle||button===boutonPaiement;
       const action=actif&&plan?.prix>config?.formules?.[state.formule]?.prix?'Passer à':'Choisir';
       button.textContent=actuelle?'Ta formule actuelle':`${action} ${nomsFormules[code]}`;
     });
@@ -171,34 +173,44 @@
         button.disabled=!price||working||importing;
       });
     }
-    if(selected)choose(selected,false);
+    if(selected)afficherChangement(selected,false);
   }
   function renderConfig(){
     document.querySelectorAll('[data-price]').forEach(el=>{
       const price=config.formules[el.dataset.price].prix;
       el.textContent=price?euros(price):'Tarif à confirmer';el.classList.toggle('awaiting',!price);
     });
-    document.querySelectorAll('[data-choisir]').forEach(button=>{button.disabled=!config.abonnementsOuverts||!config.formules[button.dataset.choisir].prix;});
     renderState();
   }
-  function choose(code,scroll=true){
-    if(!Object.hasOwn(nomsFormules,code)||!config?.formules?.[code])return;
+  function afficherChangement(code,scroll=true){
+    const choix=$('choix'),active=config?.formules?.[state?.formule];
+    if(!state?.actif||!active){choix.hidden=true;selected=null;return;}
     selected=code;const plan=config.formules[code];
-    const choix=$('choix');
     choix.hidden=false;$('choixNom').textContent=nomsFormules[code];
-    const active=config.formules[state?.formule],changement=state?.actif&&active,difference=changement?plan.prix-active.prix:0;
+    const difference=plan.prix-active.prix;
     const date=state?.renouvellement?new Date(state.renouvellement).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
-    $('choixDetail').textContent=changement&&difference>0?`${euros(difference)} à payer pour la période en cours. La formule coûte ensuite ${euros(plan.prix)} par mois.`:plan.prix?`${euros(plan.prix)} par mois · 60 réponses par période mensuelle`:'Le tarif est en cours de validation.';
-    $('emailAchatPortalisBloc').hidden=!!session;
-    $('emailAchatPortalis').disabled=!!session;
-    $('choixCompte').textContent=changement&&difference>0?`Tes réponses restantes sont conservées. ${state.resilieFin?'Ton accès se termine toujours le ': 'Ton prochain renouvellement reste fixé au '}${date}.`:changement&&difference===0?'Cette formule est déjà active sur ton compte.':changement?'Contacte Julien pour passer à une formule moins chère.':session?'L’abonnement sera lié à ton compte connecté.':'Après le paiement, utilise cette adresse pour activer ton abonnement.';
-    $('payer').textContent=changement&&difference>0?`Payer ${euros(difference)} et changer de formule`:'Continuer vers le paiement';
-    $('payer').disabled=!config.abonnementsOuverts||!plan.prix||(changement&&difference<=0);
-    message('paiementMessage','');
+    $('choixDetail').textContent=difference>0?`${euros(difference)} à payer pour la période en cours. La formule coûte ensuite ${euros(plan.prix)} par mois.`:`${euros(plan.prix)} par mois · 60 réponses par période mensuelle`;
+    $('choixCompte').textContent=difference>0?`Tes réponses restantes sont conservées. ${state.resilieFin?'Ton accès se termine toujours le ': 'Ton prochain renouvellement reste fixé au '}${date}.`:difference===0?'Cette formule est déjà active sur ton compte.':'Contacte Julien pour passer à une formule moins chère.';
+    $('payer').textContent=difference>0?`Payer ${euros(difference)} et changer de formule`:'Continuer vers le paiement';
+    $('payer').disabled=!config.abonnementsOuverts||!plan.prix||difference<=0||!!boutonPaiement;
     if(scroll){
+      message('paiementMessage','');
       choix.focus({preventScroll:true});
       choix.scrollIntoView({block:'center'});
     }
+  }
+  function ouvrirFormule(button){
+    if(!button||button.disabled||boutonPaiement)return;
+    const code=button.dataset.choisir;
+    if(state?.actif)afficherChangement(code);
+    else payment({mode:'subscription',formule:code},button);
+  }
+  function ouvrirFormuleInitiale(){
+    if(!formuleInitiale||!compteCharge||!config||(session&&!state))return;
+    const code=formuleInitiale;formuleInitiale=null;
+    if(!Object.hasOwn(nomsFormules,code))return;
+    if(state?.actif&&state.formule===code){afficherChangement(code);return;}
+    ouvrirFormule(Array.from(document.querySelectorAll('[data-choisir]')).find(button=>button.dataset.choisir===code));
   }
   function volume(){
     const mode=modeCourant(),maintenant=Date.now();
@@ -275,17 +287,19 @@
     message('travailMessage','La réponse n’a pas encore pu être récupérée. Actualise ton espace dans un instant.',true);return false;
   }
   async function changeSession(next){
-    if(next?.user?.id===userId&&userId){session=next;return;}
+    const prochainId=next?.user?.id||null;
+    if(compteCharge&&prochainId===userId){session=next;return;}
     const current=++epoch;
     controllers.forEach(c=>c.abort());controllers.clear();
-    session=next;userId=next?.user?.id||null;state=null;documents=[];pdfARemplacer=null;retraitsEnCours.clear();answer='';working=false;importing=false;compteurEnAttente=false;
+    compteCharge=true;boutonPaiement=null;
+    session=next;userId=prochainId;state=null;documents=[];pdfARemplacer=null;retraitsEnCours.clear();answer='';working=false;importing=false;compteurEnAttente=false;
     $('texte').value='';$('copie').value='';$('question').value='';$('arret1').value='';$('arret2').value='';$('resultat').hidden=true;$('reponse').replaceChildren();renderDocuments();renderState();volume();message('travailMessage','');
-    if(selected)choose(selected,false);
-    if(!session)return;
+    if(!session){ouvrirFormuleInitiale();return;}
     try{
       const fresh=await api('/api/generer');if(current!==epoch)return;state=fresh;renderState();volume();
       if(paiementEnRetour)await activerAbonnement({action:'synchroniser',sessionId:paiementEnRetour});
       if(current!==epoch)return;
+      ouvrirFormuleInitiale();
       let pending;try{pending=sessionStorage.getItem(pendingKey());}catch(_){}
       if(pending){working=true;renderState();message('travailMessage','Récupération de ta dernière demande…');await recover(pending,current);if(current===epoch){working=false;renderState();volume();}}
     }catch(error){if(current===epoch)message('travailMessage',error.message,true);}
@@ -315,28 +329,32 @@
   }
 
   async function payment(body,button){
-    const current=epoch;button.disabled=true;message('paiementMessage','Ouverture du paiement…');
+    if(boutonPaiement)return;
+    const current=epoch;boutonPaiement=button;button.disabled=true;message('paiementMessage','Ouverture du paiement…');
     try{
       const result=await api('/api/create-checkout',{...body,code:codeEnqueteActif(),attemptId:crypto.randomUUID()});
       if(current!==epoch)return;
       if(result.termine){
-        state=result.etat;renderState();volume();
+        boutonPaiement=null;state=result.etat;renderState();volume();
         message('paiementMessage','Ta nouvelle formule est disponible.');
         $('espace').scrollIntoView({block:'start',behavior:'smooth'});return;
       }
       const target=new URL(result.url);
       if(!['checkout.stripe.com','billing.stripe.com','invoice.stripe.com'].includes(target.hostname)||target.protocol!=='https:')throw new Error('Le lien de paiement est invalide.');
       location.assign(target.href);
-    }catch(error){if(current===epoch){button.disabled=false;message('paiementMessage',error.message,true);$('paiementMessage').scrollIntoView({block:'center'});}}
+    }catch(error){if(current===epoch){boutonPaiement=null;button.disabled=false;renderState();message('paiementMessage',error.message,true);$('paiementMessage').scrollIntoView({block:'center'});}}
   }
-  document.querySelectorAll('[data-choisir]').forEach(button=>button.addEventListener('click',()=>choose(button.dataset.choisir)));
+  window.addEventListener?.('pageshow',event=>{
+    if(!event.persisted||!boutonPaiement)return;
+    boutonPaiement.disabled=false;boutonPaiement=null;renderState();message('paiementMessage','');
+  });
+  document.querySelectorAll('[data-choisir]').forEach(button=>button.addEventListener('click',()=>ouvrirFormule(button)));
   $('choix').addEventListener('submit',event=>{
     event.preventDefault();
-    if(!selected||$('payer').disabled)return;
+    if(!selected||!state?.actif||$('payer').disabled)return;
     if(!$('conditions').checked){message('paiementMessage','Accepte les conditions de vente pour continuer.',true);$('conditions').focus();return;}
     payment({mode:'subscription',formule:selected,accordConditions:true,
-      ...(!session?{emailAchat:$('emailAchatPortalis').value.trim()}:{}),
-      ...(state?.actif?{montantChangement:config.formules[selected].prix-config.formules[state.formule].prix}:{})},$('payer'));
+      montantChangement:config.formules[selected].prix-config.formules[state.formule].prix},$('payer'));
   });
   $('retrouverAbonnement').addEventListener('click',()=>activerAbonnement({action:'retrouver_abonnement'}));
   $('gerer').addEventListener('click',()=>payment({type:'portal'},$('gerer')));
@@ -414,8 +432,7 @@
   api('/api/generer?action=configuration').then(data=>{
     config=data;
     renderConfig();
-    const initial=new URLSearchParams(location.search).get('formule');
-    if(initial)choose(initial);
+    ouvrirFormuleInitiale();
   }).catch(error=>{console.warn('Portalis IA configuration',error.message);message('paiementMessage','Les formules n’ont pas pu être chargées. Actualise la page.',true);});
   sb?.auth.onAuthStateChange((_event,next)=>{setTimeout(()=>changeSession(next),0);});
   if(sb)sb.auth.getSession().then(result=>changeSession(result.data.session)).catch(()=>changeSession(null));

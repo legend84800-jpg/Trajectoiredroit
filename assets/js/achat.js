@@ -8,6 +8,7 @@
   var TENTATIVES_PAIEMENT = {};
   var BOUTONS_PAIEMENT = [];
   var ATTENTE_PAIEMENT_MS = 30000;
+  var portalisEnCours = false;
 
   function preparerTentative(corps, cle) {
     var copie = Object.assign({}, corps);
@@ -40,16 +41,16 @@
       : 'Le paiement est momentanément indisponible. Tu peux réessayer.';
   }
 
-  function demanderPaiement(corps, bouton, texteInitial) {
+  function demanderPaiement(corps, bouton, texteInitial, jeton) {
     var controle = typeof AbortController === 'function' ? new AbortController() : null;
     var minuteur;
     var message = bouton.parentNode && bouton.parentNode.querySelector('.tjd-checkout-message');
     if (message) message.remove();
     bouton.tjdPaiementEnCours = true;
-    if (!BOUTONS_PAIEMENT.some(function (entree) { return entree.bouton === bouton; })) BOUTONS_PAIEMENT.push({ bouton: bouton, texte: texteInitial });
+    if (texteInitial !== null && !BOUTONS_PAIEMENT.some(function (entree) { return entree.bouton === bouton; })) BOUTONS_PAIEMENT.push({ bouton: bouton, texte: texteInitial });
     var requete = Promise.resolve().then(function () { return fetch('/api/create-checkout', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(jeton ? { Authorization: 'Bearer ' + jeton } : {}) },
       body: JSON.stringify(corps),
       signal: controle ? controle.signal : undefined
     }); }).then(function (r) {
@@ -87,6 +88,9 @@
 
   if (window.addEventListener) window.addEventListener('pageshow', function (evenement) {
     if (!evenement.persisted) return;
+    portalisEnCours = false;
+    var statutPortalis = document.getElementById?.('portalisAccueilPaiement');
+    if (statutPortalis) statutPortalis.hidden = true;
     BOUTONS_PAIEMENT = BOUTONS_PAIEMENT.filter(function (entree) {
       var panier = entree.bouton.id === 'tjdPanierCta';
       if (panier && entree.bouton.tjdPaiementEnCours) return true;
@@ -506,7 +510,45 @@
   window.tjdTypeAppareil = typeAppareil;
   window.tjdMesurerCheckout = mesurerCheckout;
 
+  function payerFormulePortalis(lien) {
+    if (portalisEnCours) return;
+    var statut = document.getElementById('portalisAccueilPaiement');
+    var formule = lien.dataset.tjdPortalisFormule;
+    var corps = { mode: 'subscription', formule: formule, attemptId: creerAttemptId(), attemptCreatedAt: Date.now() };
+    ajouterCodePromo(corps);
+    var stockageSession = lireStockage('localStorage', 'tjd-compte-rester-connecte') === '1' ? 'localStorage' : 'sessionStorage';
+    var jeton;
+    try {
+      jeton = JSON.parse(lireStockage(stockageSession, 'sb-ksqkhktcdgwrmzfcfjoe-auth-token'))?.access_token;
+    } catch (_) {}
+
+    portalisEnCours = true;
+    statut.hidden = false;
+    statut.textContent = 'Ouverture du paiement…';
+    demanderPaiement(preparerTentative(corps, 'portalis-' + formule), lien, null, jeton)
+      .then(function (resultat) {
+        var url = new URL(resultat.url);
+        if (url.origin !== 'https://checkout.stripe.com') throw new Error('Le lien de paiement est invalide.');
+        window.location.assign(url.href);
+      })
+      .catch(function (erreur) {
+        portalisEnCours = false;
+        if (erreur.tjdType === 'confirmation_changement' || (jeton && erreur.tjdStatut === 401)) {
+          window.location.assign(lien.href);
+          return;
+        }
+        statut.textContent = erreur.tjdType ? erreur.message : 'Le paiement est momentanément indisponible. Tu peux réessayer.';
+      });
+  }
+
   document.addEventListener('click', function (e) {
+    var formule = e.target.closest('[data-tjd-portalis-formule]');
+    if (formule) {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
+      e.preventDefault();
+      payerFormulePortalis(formule);
+      return;
+    }
     var btn = e.target.closest('[data-tjd-produit]');
     if (!btn) return;
     var produitId = btn.getAttribute('data-tjd-produit');
