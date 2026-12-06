@@ -32,7 +32,8 @@ const encart = `
           <h2 id="portalis-article-titre">L’IA qui te permet de viser 20/20 en droit</h2>
           <ul class="portalis-article__usages" role="list">
             <li>Envoie le texte de ton arrêt à Portalis pour obtenir un <strong>commentaire d’arrêt entièrement rédigé</strong>.</li>
-            <li>Elle rédige intégralement <strong>les cas pratiques et les dissertations</strong>.</li>
+            <li>Elle rédige également <strong>les cas pratiques, les citations et les commentaires de texte</strong>.</li>
+            <li><strong>Entraînée sur plusieurs centaines de copies</strong> que j’ai rédigées moi-même (niveau professeur de droit, ancien major de promo).</li>
           </ul>
         </div>
         <img class="portalis-article__robot" src="/assets/portalis-ia-robot-juriste.webp" width="768" height="1152" alt="" loading="lazy" decoding="async">
