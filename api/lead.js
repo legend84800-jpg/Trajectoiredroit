@@ -401,9 +401,32 @@ function attributsPlan(plan) {
 }
 
 const SALUT_PDF = a => a.PRENOM ? `Salut ${a.PRENOM},` : "Salut,";
+const TEXTE_TRAVAIL_FICHES = "Je retravaille ces fiches tous les jours afin de les rendre les plus complètes, agréables à lire et claires possible.";
+const QUALITES_FICHES_EN_GRAS = ["complètes", "agréables", "claires"].map(expression => ({ expression, couleur: "#0F172A" }));
+const QUESTION_FORMATS = "Si tu as une question sur mes formats, n’hésite pas à répondre à cet email.";
 
 function construireEmailPlan(a, salutation = SALUT_PDF(a)) {
   const sujet = `Ton plan offert pour commenter ${a.PLAN_ARRET}`;
+  if (a.PLAN_SLUG === "bardou-1931") {
+    const descriptionPdf = "Le PDF contient l’introduction ainsi que le I.A. rédigé entièrement.";
+    return construireEmailArret(sujet, [
+      salutation,
+      {
+        texte: `Tu as demandé le plan du commentaire de ${a.PLAN_ARRET}. ${descriptionPdf}`,
+        groupesEnGras: ["l’introduction", "le I.A."],
+      },
+      { lien: a.PLAN_PDF, texte: "Télécharger le plan offert", format: "fiche" },
+      "Si tu veux t’entraîner, je te conseille de faire le sujet sans le corrigé. Puis, une fois que tu as fini, compare le corrigé à ta copie afin de voir ce qu’il y a à améliorer.",
+      {
+        texte: "Cet arrêt fait partie du programme de droit du travail en L3 S1. Si tu veux viser plus de 15/20 en droit du travail avant tes partiels, je te conseille la fiche complète ci-dessous.",
+        groupesEnGras: [{ expression: "15/20", couleur: "#0F172A" }],
+      },
+      { lien: a.PLAN_URL, texte: "Voir la fiche complète de droit du travail (L3 S1)", format: "principal" },
+      { texte: TEXTE_TRAVAIL_FICHES, groupesEnGras: QUALITES_FICHES_EN_GRAS },
+      QUESTION_FORMATS,
+      "Respectueusement,\nJulien\nTrajectoire Droit",
+    ], [], descriptionPdf);
+  }
   if (a.PLAN_EXTRAIT && a.OFFRE_ARRET_FORMAT !== "compilation") {
     return construireEmailArret(sujet, [
       salutation,
@@ -545,8 +568,6 @@ const PHRASES_PRIX_FICHE = {
   majeures: "Les majeures préparées coûtent",
   fiche: "La fiche complète coûte",
 };
-const TEXTE_TRAVAIL_FICHES = "Je retravaille ces fiches tous les jours afin de les rendre les plus complètes, agréables à lire et claires possible.";
-const QUALITES_FICHES_EN_GRAS = ["complètes", "agréables", "claires"].map(expression => ({ expression, couleur: "#0F172A" }));
 
 function construireEmailFiche(a) {
   const fiche = FICHES[a.FICHE_SLUG];
@@ -569,10 +590,10 @@ function construireEmailFiche(a) {
       formatTelechargement: "fiche",
       formatBouton: "principal",
       bouton: "Voir la fiche complète de droit des sociétés (L3 S1)",
+      apresBouton: [{ texte: TEXTE_TRAVAIL_FICHES, groupesEnGras: QUALITES_FICHES_EN_GRAS }],
     };
     paragraphesOffre = [
       "Cet arrêt fait partie du programme de droit des sociétés en L3 S1. Si tu veux réviser toute la matière avant tes partiels, je te conseille la fiche complète ci-dessous.",
-      { texte: TEXTE_TRAVAIL_FICHES, groupesEnGras: QUALITES_FICHES_EN_GRAS },
       `${PHRASES_PRIX_FICHE.fiche} ${a.FICHE_OFFRE_PRIX}.`,
     ];
   } else if (a.FICHE_SLUG === "arret-baldus-explique" || a.FICHE_SLUG === "arret-poussin-1978-explique") {
@@ -629,8 +650,9 @@ function construireEmailFiche(a) {
       texte: offreRelue?.bouton ?? (a.OFFRE_ARRET_BOUTON || a.FICHE_BOUTON),
       format: offreRelue?.formatBouton ?? a.OFFRE_ARRET_FORMAT,
     },
+    ...(offreRelue?.apresBouton ?? []),
     offreRelue
-      ? "Si tu as une question sur mes formats, n’hésite pas à répondre à cet email."
+      ? QUESTION_FORMATS
       : "Si tu as une question sur l’arrêt, tu peux répondre à cet email. Je lis moi-même les réponses.",
     "Julien\nTrajectoire Droit",
   ];

@@ -92,12 +92,36 @@ test('le mail Iron Mountain présente le téléchargement en bleu clair et la fi
   assert.match(texte, /Cet arrêt fait partie du programme de droit des sociétés en L3 S1\./);
   assert.match(texte, /C’est la meilleure façon de réviser par cœur cette fiche, mais aussi tes cours en général\./);
   assert.match(texte, /Si tu as une question sur mes formats, n’hésite pas à répondre à cet email\.\n\nJulien/);
-  assert.ok(texte.includes(`La fiche complète coûte ${a.FICHE_OFFRE_PRIX}.`));
   assert.ok(texte.includes(`Télécharger la fiche d’arrêt offerte\n${a.FICHE_PDF}`));
-  assert.ok(texte.includes(`Voir la fiche complète de droit des sociétés (L3 S1)\n${a.FICHE_URL}`));
+  assert.ok(texte.includes([
+    'je te conseille la fiche complète ci-dessous.',
+    `La fiche complète coûte ${a.FICHE_OFFRE_PRIX}.`,
+    `Voir la fiche complète de droit des sociétés (L3 S1)\n${a.FICHE_URL}`,
+    'Je retravaille ces fiches tous les jours',
+  ].join('\n\n')));
   assert.doesNotMatch(texte, /17\/20|effort de mémoire|Je lis moi-même les réponses/);
   assert.match(html, /<a [^>]+padding:8px 11px;background:#EDF3FA;color:#0E2A47;text-decoration:underline;font-weight:600">Télécharger la fiche d’arrêt offerte<\/a>/);
   assert.match(html, /<a [^>]+background:#0E2A47;color:#FFFFFF;[^>]+>Voir la fiche complète de droit des sociétés \(L3 S1\)<\/a>/);
+});
+
+test('Bardou place le bouton de la fiche complète juste après la recommandation', () => {
+  const a = lead.attributsPlan('bardou-1931');
+  const { sujet, html, texte } = lead.construireEmailPlan({ ...a, PRENOM: 'Camille' });
+  const descriptionPdf = 'Le PDF contient l’introduction ainsi que le I.A. rédigé entièrement.';
+
+  assert.equal(sujet, `Ton plan offert pour commenter ${a.PLAN_ARRET}`);
+  assert.ok(texte.startsWith(`Salut Camille,\n\nTu as demandé le plan du commentaire de ${a.PLAN_ARRET}. ${descriptionPdf}`));
+  assert.ok(html.includes(`${descriptionPdf}</div>`));
+  assert.ok(texte.includes(`Télécharger le plan offert\n${a.PLAN_PDF}\n\nSi tu veux t’entraîner`));
+  assert.ok(texte.includes([
+    'je te conseille la fiche complète ci-dessous.',
+    `Voir la fiche complète de droit du travail (L3 S1)\n${a.PLAN_URL}`,
+    'Je retravaille ces fiches tous les jours',
+  ].join('\n\n')));
+  assert.match(texte, /Si tu as une question sur mes formats, n’hésite pas à répondre à cet email\.\n\nRespectueusement,\nJulien\nTrajectoire Droit$/);
+  assert.match(html, /<strong style="color:#0F172A">15\/20<\/strong>/);
+  assert.match(html, /<a [^>]+background:#EDF3FA;color:#0E2A47;text-decoration:underline;[^>]+>Télécharger le plan offert<\/a>/);
+  assert.match(html, /<a [^>]+background:#0E2A47;color:#FFFFFF;[^>]+>Voir la fiche complète de droit du travail \(L3 S1\)<\/a>/);
 });
 
 test('Baldus et Poussin livrent leur propre PDF et présentent les majeures validées', () => {
@@ -170,10 +194,12 @@ test('les plans offerts et les fiches d’arrêt renvoient vers les supports de 
       assert.match(aPlan.PLAN_PDF, /\/plan-commentaire\/extraits\/coma-.+-[0-9a-f]{12}\.pdf$/);
       assert.match(emailPlan.sujet, /^Ton plan offert pour commenter /);
       assert.match(emailPlan.texte, /^Salut Camille,/);
-      assert.ok(emailPlan.html.includes('<strong style="color:#0E2A47">la problématique</strong>'), slug);
-      assert.ok(emailPlan.html.includes('<strong style="color:#0E2A47">la solution du juge</strong>'), slug);
-      assert.match(emailPlan.texte, /le I\.A\. rédigé|la première sous-partie \(I\.A\.\) rédigée/);
-      assert.match(emailPlan.texte, /Si tu as une question sur le commentaire, tu peux m’envoyer un message en répondant à cet email\.\n\nRespectueusement,\nJulien\nTrajectoire Droit$/);
+      if (slug !== 'bardou-1931') {
+        assert.ok(emailPlan.html.includes('<strong style="color:#0E2A47">la problématique</strong>'), slug);
+        assert.ok(emailPlan.html.includes('<strong style="color:#0E2A47">la solution du juge</strong>'), slug);
+        assert.match(emailPlan.texte, /le I\.A\. rédigé|la première sous-partie \(I\.A\.\) rédigée/);
+        assert.match(emailPlan.texte, /Si tu as une question sur le commentaire, tu peux m’envoyer un message en répondant à cet email\.\n\nRespectueusement,\nJulien\nTrajectoire Droit$/);
+      }
       assert.ok(emailPlan.html.includes('Respectueusement,<br>Julien<br>Trajectoire Droit'), slug);
       assert.ok(emailPlan.texte.includes(aPlan.PLAN_PDF) && emailPlan.texte.includes(aPlan.PLAN_URL));
       assert.equal((emailPlan.html.match(/<a href="/g) || []).length, plan.compilation ? 3 : 2, slug);
