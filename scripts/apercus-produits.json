@@ -2428,27 +2428,27 @@
       }
     },
     "fiche-travail-l3-s1": {
-      "sha256": "9fe365dced2baf5ffbfa3a243f654671a294da7580da598ab5a42a299c1b01d0",
-      "pages_pdf": 154,
+      "sha256": "14d4e0846303a8dc6e73264fdbcb9c70c3612dcb000c9bca59f45bbcde7770c6",
+      "pages_pdf": 167,
       "famille": "fiches",
       "fichier_pdf": "fiche-travail-l3-s1.pdf",
       "images": [
-        "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p026.webp",
-        "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p027.webp",
-        "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p082.webp",
-        "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p083.webp",
-        "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p020.webp",
-        "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p021.webp",
-        "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p054.webp"
+        "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p027.webp",
+        "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p028.webp",
+        "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p087.webp",
+        "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p088.webp",
+        "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p020.webp",
+        "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p021.webp",
+        "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p058.webp"
       ],
       "pages_images": [
-        26,
         27,
-        82,
-        83,
+        28,
+        87,
+        88,
         20,
         21,
-        54
+        58
       ],
       "variantes": [
         {
@@ -2458,22 +2458,22 @@
             "assets/apercus/travail-l3-s1-2.webp"
           ],
           "pages": [
-            26,
             27,
-            82,
-            83,
+            28,
+            87,
+            88,
             20,
             21,
-            54
+            58
           ],
           "images": [
-            "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p026.webp",
-            "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p027.webp",
-            "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p082.webp",
-            "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p083.webp",
-            "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p020.webp",
-            "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p021.webp",
-            "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p054.webp"
+            "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p027.webp",
+            "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p028.webp",
+            "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p087.webp",
+            "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p088.webp",
+            "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p020.webp",
+            "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p021.webp",
+            "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p058.webp"
           ],
           "versions_precedentes": [
             [
@@ -2534,74 +2534,83 @@
               "assets/apercus/typographie-20261113/fiche-travail-l3-s1/fc0d2dc7010d-p020.webp",
               "assets/apercus/typographie-20261113/fiche-travail-l3-s1/fc0d2dc7010d-p021.webp",
               "assets/apercus/typographie-20261113/fiche-travail-l3-s1/fc0d2dc7010d-p055.webp"
+            ],
+            [
+              "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p026.webp",
+              "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p027.webp",
+              "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p082.webp",
+              "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p083.webp",
+              "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p020.webp",
+              "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p021.webp",
+              "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p054.webp"
             ]
           ]
         }
       ],
       "vignette": {
-        "image": "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-vignette-p026.webp",
-        "page_pdf": 26
+        "image": "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-vignette-p027.webp",
+        "page_pdf": 27
       },
       "preuves_images": {
-        "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p026.webp": {
-          "page_pdf": 26,
-          "sha256_image": "222f1ca31af75a3f15d844652ae4c086e98dd3a86d146100be8fe8c829a35de0",
-          "dimensions": [
-            1429,
-            2021
-          ]
-        },
-        "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p027.webp": {
+        "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p027.webp": {
           "page_pdf": 27,
-          "sha256_image": "f4297de3b6ffcdac7738ced5bc22bb556e90499fc59bff78ac5ff73694d10f64",
+          "sha256_image": "62df041baa12a461278f6604a004f666624505a69b070a38908d5aa5b5db2666",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p082.webp": {
-          "page_pdf": 82,
-          "sha256_image": "f8e39e61307859363e129dea2e511ac759eb5a033707a377b5aa8c644fd15ed1",
+        "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p028.webp": {
+          "page_pdf": 28,
+          "sha256_image": "99b891df2602401df85933dffefd6212de7014fdcf06c16a9bce27915ee84f8a",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p083.webp": {
-          "page_pdf": 83,
-          "sha256_image": "315567d3883d6c8b23763e48529cfebb84699b528f378cd47d60cea59741fde5",
+        "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p087.webp": {
+          "page_pdf": 87,
+          "sha256_image": "8d60ca5cf424e82353c3b572bd9524c2befdbbedd030032348a7c39e38c44ebf",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p020.webp": {
+        "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p088.webp": {
+          "page_pdf": 88,
+          "sha256_image": "30c1c93c5307bd22af9377d28b7cb1fe26b8651e12ab96ee9597543303b41596",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p020.webp": {
           "page_pdf": 20,
-          "sha256_image": "96aa7fd963e81c01c7b6add7828d995c6103d56aaecef6a3fd2457ef60c57680",
+          "sha256_image": "3a52df3d1fc5ae5eb0448b96af1ce58f1d806d02d14b630859d412ea34aa3cbf",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p021.webp": {
+        "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p021.webp": {
           "page_pdf": 21,
-          "sha256_image": "ef0cf0a6b9d854ce26b4e1d6e8b8402df6ab5c1542b3f8f8322ca14a0af4c5b5",
+          "sha256_image": "d530704b2a83a7cc6126205a6a9334325c37cdbbef9760e7e3012e5290aa697c",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-p054.webp": {
-          "page_pdf": 54,
-          "sha256_image": "674f1a52e06415d13f766075c30faae0903ddcb1a39ef4210f0e628c4b78cd0f",
+        "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-p058.webp": {
+          "page_pdf": 58,
+          "sha256_image": "c74d76f3ee7331a60c7dd241b100e5d992aada99a668c31fa953391a3c355b13",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-travail-l3-s1/9fe365dced2b-vignette-p026.webp": {
-          "page_pdf": 26,
-          "sha256_image": "d3b613df5b13991acbed187e56602bb1b94da4bc28ed7ff7ecf494fb22a99d45",
+        "assets/apercus/finition-20261114/fiche-travail-l3-s1/14d4e0846303-vignette-p027.webp": {
+          "page_pdf": 27,
+          "sha256_image": "d495419f3b7b63bcca76b6b73930c2f5f04d1f29ce16918de0f898e2dd1b5c45",
           "dimensions": [
             358,
             506
