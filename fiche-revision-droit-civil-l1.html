@@ -637,15 +637,29 @@
     </div>
   </div>
   <!-- fin-article:sticky -->
+  <style>
+  /* optimiseur-20261206:barre-mobile. Sur téléphone, une ligne dit le produit et le prix, les trois choix tiennent sur une ligne. */
+  .sticky-cta-bar__text .barre-civil__prix { display: none; }
+  @media (max-width: 768px) {
+    #stickyCta { flex-wrap: wrap; row-gap: 6px; }
+    #stickyCta .sticky-cta-bar__text { display: block; flex: 1 1 100%; }
+    #stickyCta .sticky-cta-bar__text strong { font-size: .86rem; line-height: 1.2; }
+    #stickyCta .sticky-cta-bar__text .barre-civil__prix { display: inline; }
+    #stickyCta .sticky-cta-bar__text small { display: none; }
+    #stickyCta .sticky-cta-bar__choices { flex-wrap: nowrap; gap: 6px; }
+    #stickyCta .sticky-cta-bar__choices .btn { flex: 1 1 0; min-width: 0; padding-inline: 6px; }
+    #stickyCta .sticky-cta-bar__choices .btn .barre-civil__prix { display: none; }
+  }
+  </style>
   <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
     <div class="sticky-cta-bar__text">
-      <strong>Droit civil L1 · fiche complète</strong>
+      <strong>Droit civil L1 · fiche complète<span class="barre-civil__prix"> à 14,99 €</span></strong>
       <small>Introduction, personnes ou famille</small>
     </div>
     <div class="sticky-cta-bar__choices" aria-label="Achat rapide Droit civil L1">
-      <button type="button" class="btn btn--primary" data-tjd-produit="fiche-intro-droit-l1" aria-label="Acheter la fiche complète d&#x27;introduction au droit, 14,99 €">Introduction · 14,99 €</button>
-      <button type="button" class="btn btn--outline" data-tjd-produit="fiche-personnes-l1" aria-label="Acheter la fiche complète de droit des personnes, 14,99 €">Personnes · 14,99 €</button>
-      <button type="button" class="btn btn--outline" data-tjd-produit="fiche-famille-l1-s2" aria-label="Acheter la fiche complète de droit de la famille, 14,99 €">Famille · 14,99 €</button>
+      <button type="button" class="btn btn--primary" data-tjd-produit="fiche-intro-droit-l1" aria-label="Acheter la fiche complète d&#x27;introduction au droit, 14,99 €">Introduction<span class="barre-civil__prix"> · 14,99 €</span></button>
+      <button type="button" class="btn btn--outline" data-tjd-produit="fiche-personnes-l1" aria-label="Acheter la fiche complète de droit des personnes, 14,99 €">Personnes<span class="barre-civil__prix"> · 14,99 €</span></button>
+      <button type="button" class="btn btn--outline" data-tjd-produit="fiche-famille-l1-s2" aria-label="Acheter la fiche complète de droit de la famille, 14,99 €">Famille<span class="barre-civil__prix"> · 14,99 €</span></button>
     </div>
   </div>
 
