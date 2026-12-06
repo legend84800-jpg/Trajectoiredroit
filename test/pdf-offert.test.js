@@ -113,6 +113,7 @@ test('Bardou place le bouton de la fiche complète juste après la recommandatio
   assert.ok(texte.startsWith(`Salut Camille,\n\nTu as demandé le plan du commentaire de ${a.PLAN_ARRET}. ${descriptionPdf}`));
   assert.ok(html.includes(`${descriptionPdf}</div>`));
   assert.ok(texte.includes(`Télécharger le plan offert\n${a.PLAN_PDF}\n\nSi tu veux t’entraîner`));
+  assert.match(texte, /viser plus de 15\/20 en cas pratique et en commentaire d’arrêt avant tes partiels/);
   assert.ok(texte.includes([
     'je te conseille la fiche complète ci-dessous.',
     `Voir la fiche complète de droit du travail (L3 S1)\n${a.PLAN_URL}`,
@@ -130,7 +131,7 @@ test('Baldus et Poussin livrent leur propre PDF et présentent les majeures vali
     const { html, texte } = lead.construireEmailFiche({ ...a, PRENOM: 'Camille' });
 
     assert.match(texte, /^Salut Camille,/);
-    assert.match(texte, /plus de 15\/20 en cas pratique avant tes partiels/);
+    assert.match(texte, /plus de 15\/20 en cas pratique et en commentaire d’arrêt avant tes partiels/);
     assert.match(texte, /condition par condition, exception par exception, parfaitement prêt pour rédiger tes cas pratiques/);
     assert.match(texte, /Si tu as une question sur mes formats, n’hésite pas à répondre à cet email\.\n\nJulien/);
     assert.ok(texte.includes(`Les majeures préparées coûtent ${a.FICHE_OFFRE_PRIX}.`));

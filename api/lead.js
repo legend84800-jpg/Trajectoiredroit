@@ -418,7 +418,7 @@ function construireEmailPlan(a, salutation = SALUT_PDF(a)) {
       { lien: a.PLAN_PDF, texte: "Télécharger le plan offert", format: "fiche" },
       "Si tu veux t’entraîner, je te conseille de faire le sujet sans le corrigé. Puis, une fois que tu as fini, compare le corrigé à ta copie afin de voir ce qu’il y a à améliorer.",
       {
-        texte: "Cet arrêt fait partie du programme de droit du travail en L3 S1. Si tu veux viser plus de 15/20 en droit du travail avant tes partiels, je te conseille la fiche complète ci-dessous.",
+        texte: "Cet arrêt fait partie du programme de droit du travail en L3 S1. Si tu veux viser plus de 15/20 en cas pratique et en commentaire d’arrêt avant tes partiels, je te conseille la fiche complète ci-dessous.",
         groupesEnGras: [{ expression: "15/20", couleur: "#0F172A" }],
       },
       { lien: a.PLAN_URL, texte: "Voir la fiche complète de droit du travail (L3 S1)", format: "principal" },
@@ -604,7 +604,7 @@ function construireEmailFiche(a) {
     };
     paragraphesOffre = [
       {
-        texte: "Si tu veux viser plus de 15/20 en cas pratique avant tes partiels, je te conseille les majeures préparées de droit des contrats.",
+        texte: "Si tu veux viser plus de 15/20 en cas pratique et en commentaire d’arrêt avant tes partiels, je te conseille les majeures préparées de droit des contrats.",
         groupesEnGras: ["15/20", "cas pratique"].map(expression => ({ expression, couleur: "#0F172A" })),
       },
       {
