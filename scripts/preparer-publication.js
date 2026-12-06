@@ -3,6 +3,7 @@ const path = require('node:path');
 const { createHash } = require('node:crypto');
 const PRODUITS = require('../api/_produits');
 const { CHEMIN_INCLUSIONS_PANIER, construireInclusionsPanier } = require('./generer-inclusions-panier');
+const { encartPortalisArticle } = require('./encart-portalis-articles');
 
 const DOSSIERS_PUBLICS = ['assets', 'apercus', 'jeu', '.well-known'];
 const FICHIERS_PUBLICS = ['robots.txt', 'sitemap.xml', 'llms.txt'];
@@ -81,9 +82,10 @@ function preparerPublication(racine = path.resolve(__dirname, '..')) {
         ? '  <link rel="stylesheet" href="/assets/prix-promotion.css?v=' + stylePromotion + '">\n'
           + '  <script src="/assets/js/prix-promotion.js?v=' + scriptPromotion + '" defer></script>\n'
         : '';
-      fs.writeFileSync(destination, balisesPromotion
+      const htmlAvecPromotion = balisesPromotion
         ? htmlVersionne.replace(/<\/head>/i, balisesPromotion + '</head>')
-        : htmlVersionne);
+        : htmlVersionne;
+      fs.writeFileSync(destination, encartPortalisArticle(relatif, htmlAvecPromotion));
     } else if (relatif === 'assets/data/saison.json' && scriptPromotion) {
       const saison = JSON.parse(fs.readFileSync(source, 'utf8'));
       if (saison.offre_partiels) {

@@ -90,6 +90,27 @@ test('les inclusions du panier sont publiées sans les références des fichiers
   assert.ok(enTetes.some(({ key, value }) => key === 'Cache-Control' && value.includes('must-revalidate')));
 });
 
+test('les articles d’arrêt et de décision affichent chacun les trois cartes Portalis', (t) => {
+  const p = projet(t);
+  const contenu = '<main><article>Le contenu de l’article</article></main>';
+  for (const page of ['arret-exemple.html', 'decision-exemple.html', 'blog.html']) {
+    p.ecrire(page, contenu);
+  }
+  const { sortie } = preparerPublication(p.racine);
+  for (const page of ['arret-exemple.html', 'decision-exemple.html']) {
+    const rendu = fs.readFileSync(path.join(sortie, page), 'utf8');
+    assert.equal([...rendu.matchAll(/id="portalis-article"/g)].length, 1);
+    assert.match(rendu, /<section class="portalis-article"[\s\S]*?<\/section>\s*<\/main>/);
+    assert.deepEqual(
+      [...rendu.matchAll(/<a class="portalis-article__offre" href="\/portalis\.html\?formule=([a-z]+)#choix" data-tjd-portalis-formule="\1">/g)].map((m) => m[1]),
+      ['portalis', 'classique', 'pro'],
+    );
+    assert.match(rendu, /<a class="portalis-article__abonnement" [^>]*data-tjd-portalis-formule="pro"/);
+    assert.equal(fs.readFileSync(path.join(p.racine, page), 'utf8'), contenu);
+  }
+  assert.equal(fs.readFileSync(path.join(sortie, 'blog.html'), 'utf8'), contenu);
+});
+
 test('les sources serveur, brouillons et fichiers de configuration restent hors de la sortie', (t) => {
   const p = projet(t);
   for (const relatif of ['api/_stripe.js', 'lib/moteur.js', 'scripts/prive.js', 'node_modules/exemple/index.js', 'brouillons/page.html', 'blob_urls.json', 'ambassadeurs.js', 'package.json', '.env', 'assets/.env.local', 'assets/partials/_header.html', 'assets/js/main.js.map', 'jeu/README.md', 'jeu/scripts/generer.js']) p.ecrire(relatif);

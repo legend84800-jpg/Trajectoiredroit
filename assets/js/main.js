@@ -1492,30 +1492,11 @@ window.tjdDialogues = (function () {
 
 // Empreinte renouvelée le 23/11/2026.
 
-// Invitation à suivre la chaîne WhatsApp sur les pages d’arrêts.
+// Mesure des clics vers la chaîne WhatsApp.
 (function () {
   'use strict';
   var chemin = window.location.pathname.replace(/\/$/, '').replace(/\.html$/, '');
   var lien = document.querySelector('#canalCard a');
-
-  if (/^\/(?:arret|decision)-[a-z0-9-]+$/.test(chemin)) {
-    var contenu = document.querySelector('main article') || document.querySelector('main');
-    if (!contenu) return;
-
-    var bloc = document.createElement('section');
-    bloc.className = 'card canal-whatsapp';
-    bloc.setAttribute('aria-labelledby', 'canalWhatsappTitre');
-    bloc.style.cssText = 'text-align:center';
-    bloc.innerHTML = "<h2 class=\"h4\" id=\"canalWhatsappTitre\" style=\"margin:0 0 8px\">Trajectoire Droit · Actus et astuces</h2>"
-      + "<p class=\"article-pack-ligne__texte\">Chaque semaine, je te partage plusieurs astuces qui m’ont permis de finir major de promotion à deux reprises. De nombreux cadeaux arrivent aussi pour t’aider à réussir ta licence de droit.</p>"
-      + "<p style=\"margin:16px 0 0\"><a class=\"btn btn--outline\" href=\"https://whatsapp.com/channel/0029Vb9a3KIFsn0mFSNjE52b\" target=\"_blank\" rel=\"noopener\">Suivre sur WhatsApp</a></p>";
-    var enveloppe = document.createElement('div');
-    enveloppe.className = 'container container--narrow';
-    enveloppe.style.cssText = 'margin-top:40px;margin-bottom:48px';
-    enveloppe.appendChild(bloc);
-    contenu.appendChild(enveloppe);
-    lien = bloc.querySelector('a');
-  }
 
   var page = chemin.split('/').pop() || 'accueil';
   document.addEventListener('click', function (e) {
