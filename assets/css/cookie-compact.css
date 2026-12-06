@@ -41,7 +41,7 @@
 }
 
 .cookie-banner .cookie-choice[data-cookie-accept] {
-  background: #2563eb;
+  background: #276792;
   color: #fff;
 }
 
@@ -62,7 +62,7 @@
 }
 
 .cookie-banner .cookie-choice[data-cookie-accept]:hover {
-  background: #1d4ed8;
+  background: #1e5376;
 }
 
 .cookie-banner .cookie-choice:focus-visible {
