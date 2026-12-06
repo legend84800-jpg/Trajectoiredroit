@@ -26,7 +26,7 @@
       ['cas-pratique-commercial-l3-s1', 'Droit commercial L3 S1'],
       ['cas-pratique-commercial-l3-s2', 'Droit commercial L3 S2'],
       ['cas-pratique-contrats-speciaux-l3', 'Contrats spéciaux L3'],
-      ['cas-pratique-societes-l3', 'Droit des sociétés L3'],
+      ['cas-pratique-societes-l3', 'Droit des sociétés L3 S1'],
       ['cas-pratique-societes-l3-s2', 'Droit des sociétés L3 S2'],
       ['cas-pratique-travail-l3', 'Droit du travail L3'],
       ['cas-pratique-procedure-penale-l3', 'Procédure pénale L3']
