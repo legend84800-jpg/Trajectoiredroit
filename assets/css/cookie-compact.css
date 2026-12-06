@@ -65,6 +65,52 @@
   outline-offset: -2px;
 }
 
+@media (min-width: 900px) {
+  .cookie-banner {
+    display: grid;
+    grid-template:
+      "heading actions" auto
+      "description actions" auto
+      / minmax(0, 1fr) auto;
+    align-content: center;
+    align-items: center;
+    gap: 3px 28px;
+    padding: 12px clamp(24px, 3.2vw, 52px);
+  }
+
+  .cookie-banner .cookie-banner__text {
+    grid-area: description;
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .cookie-banner .cookie-banner__text:first-child {
+    grid-area: heading;
+    font-size: 14px;
+    line-height: 19px;
+  }
+
+  .cookie-banner .cookie-banner__actions {
+    grid-area: actions;
+    grid-template-columns: repeat(2, 140px);
+    gap: 10px;
+    margin: 0;
+    inline-size: auto;
+    border: 0;
+  }
+
+  .cookie-banner .cookie-choice {
+    border: 1px solid transparent;
+    border-radius: 7px;
+  }
+
+  .cookie-banner .cookie-choice + .cookie-choice {
+    border-color: #8190a8;
+  }
+}
+
 .cookie-preferences[data-cookie-compact] {
   position: fixed;
   inset: auto auto calc(.5rem + max(var(--tjd-sticky-height, 0px), env(safe-area-inset-bottom))) calc(.5rem + env(safe-area-inset-left));
