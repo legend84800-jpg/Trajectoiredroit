@@ -67,7 +67,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
     <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
-  <link rel="stylesheet" href="assets/style.css?v=cbb0ff00">
+  <link rel="stylesheet" href="assets/style.css?v=6c0e8726">
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
   <script>
@@ -557,13 +557,14 @@
           {t:"Je qualifie d'abord chaque fait, en lui donnant son nom juridique.",p:3},
           {t:"Je cherche un cas similaire dans mon cours.",p:0}
         ]},
-      { exo:"Cas pratique", q:"Dans ton cas pratique, quelle partie est la plus développée ?",
-        tip:"Ta mineure, c'est-à-dire l'application de la règle aux faits, doit être deux à trois fois plus longue que ta majeure, où tu exposes la règle. En effet, la plupart des points se trouvent dans l'application aux faits. Tu y montres, condition par condition et en citant exactement les faits, si la règle s'applique ou non. Avec une majeure longue et une mineure courte, une copie obtient souvent 8 sur 20.",
+      { exo:"Cas pratique", q:"Mathieu, six ans, fait tomber Jules, qui se casse le bras. Quelle réponse montre que Mathieu est mineur et que son geste a causé la blessure ?",
+        tip:"Mathieu a six ans, donc il est mineur. De plus, son geste a provoqué la chute pendant laquelle Jules s'est cassé le bras. Dans la mineure, la partie du cas pratique où tu appliques la règle, tu relies ainsi chaque condition au fait qui permet de la vérifier.",
+        correction:{ href:"cas-pratique-dol-reticence-dolosive-corrige.html", label:"Voir un cas pratique corrigé" },
         opts:[
-          {t:"La majeure, là où j'expose la règle et le cours.",p:0},
-          {t:"La mineure, là où j'applique la règle aux faits.",p:3},
-          {t:"Les deux à peu près pareil.",p:1},
-          {t:"La conclusion.",p:0}
+          {t:"Mathieu a six ans et Jules s'est cassé le bras. Les deux conditions sont remplies.",p:1},
+          {t:"Mathieu a six ans, donc il est mineur. Il a fait tomber Jules, qui s'est cassé le bras dans la chute.",p:3},
+          {t:"Les deux conditions sont remplies.",p:0},
+          {t:"Jules s'est cassé le bras. Il faut donc indemniser Jules.",p:0}
         ]},
       { exo:"Commentaire d'arrêt", q:"Ton commentaire d'arrêt analyse la décision sous trois angles. Lesquels, dans le bon ordre ?",
         tip:"Le sens, la valeur et la portée organisent tout le commentaire. Le sens explique le raisonnement du juge, c'est-à-dire la façon dont il a interprété la règle pour trancher. Avec la valeur, tu juges la décision et tu dis si la solution est solide juridiquement ou si elle mérite une critique. Enfin, la portée mesure l'influence de l'arrêt sur le droit, en le situant par rapport à la jurisprudence d'avant et d'après.",
@@ -743,10 +744,22 @@
         .sort(function(a, b){ return a.points - b.points; })
         .slice(0, 4);
       var todo = document.getElementById('todoList'); todo.innerHTML = '';
-      priorites.forEach(function(resultat){
-        var li = document.createElement('li');
-        li.textContent = resultat.conseil;
-        todo.appendChild(li);
+      var count = 0;
+      answers.forEach(function(a, i){
+        if (count >= 4) return;
+        if (a === null || QUESTIONS[i].opts[a].p < 3){
+          var li = document.createElement('li');
+          li.textContent = QUESTIONS[i].tip;
+          var correction = QUESTIONS[i].correction;
+          if (correction) {
+            var link = document.createElement('a');
+            link.href = correction.href;
+            link.textContent = correction.label;
+            li.appendChild(document.createTextNode(' '));
+            li.appendChild(link);
+          }
+          todo.appendChild(li); count++;
+        }
       });
       document.getElementById('todoBox').style.display = priorites.length ? '' : 'none';
       document.getElementById('progressBar').style.width = '100%';
