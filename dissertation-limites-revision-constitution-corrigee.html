@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>Les limites à la révision de la Constitution, dissertation</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="Les limites à la révision de la Constitution, dissertation corrigée de droit constitutionnel L1, avec le plan détaillé et la partie I rédigée de la copie.">
+  <link rel="canonical" href="https://trajectoiredroit.com/dissertation-limites-revision-constitution-corrigee.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Les limites à la révision de la Constitution, dissertation">
+  <meta property="og:description" content="Les limites à la révision de la Constitution, dissertation corrigée de droit constitutionnel L1, avec le plan détaillé et la partie I rédigée de la copie.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/dissertation-limites-revision-constitution-corrigee.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/dissertation-limites-revision-constitution-corrigee.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Les limites à la révision de la Constitution, dissertation">
+  <meta name="twitter:description" content="Les limites à la révision de la Constitution, dissertation corrigée de droit constitutionnel L1, avec le plan détaillé et la partie I rédigée de la copie.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/dissertation-limites-revision-constitution-corrigee.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Les limites à la révision de la Constitution, dissertation corrigée",
+      "description": "Les limites à la révision de la Constitution, dissertation corrigée de droit constitutionnel L1, avec le plan détaillé et la partie I rédigée de la copie.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Dissertation corrigée de droit constitutionnel L1 sur les limites à la révision de la Constitution"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/dissertation-limites-revision-constitution-corrigee.html"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/dissertation-limites-revision-constitution-corrigee.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Les limites à la révision de la Constitution",
+          "item": "https://trajectoiredroit.com/dissertation-limites-revision-constitution-corrigee.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quelles sont les limites à la révision de la Constitution de 1958 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La Constitution écrit trois sortes de limites. D’abord, l’article 89 impose une procédure en plusieurs étapes. Ensuite, les articles 7 et 89, alinéa 4, interdisent de réviser quand la présidence de la République est vacante, autrement dit quand personne n’occupe la fonction, ou lorsqu’il est porté atteinte à l’intégrité du territoire, et le Conseil constitutionnel y ajoute l’article 16, alors que le texte de cet article ne parle pas de la révision. Enfin, l’article 89, alinéa 5, interdit de réviser la forme républicaine du Gouvernement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le Conseil constitutionnel contrôle-t-il les lois de révision ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le Conseil constitutionnel refuse de les contrôler. Il l’a jugé pour les lois adoptées par référendum le 6 novembre 1962 (62-20 DC) et le 23 septembre 1992 (92-313 DC), puis pour une révision votée par le Congrès le 26 mars 2003 (2003-469 DC)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Peut-on réviser la Constitution sans passer par l’article 89 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, en pratique, et à deux reprises. En 1960, une procédure propre à la Communauté, que la Constitution prévoyait alors, a servi à la réviser. En 1962, le général de Gaulle a fait approuver par référendum, sur le fondement de l’article 11, l’élection du Président de la République au suffrage universel direct. Le Conseil constitutionnel s’est déclaré incompétent pour contrôler cette loi. Presque tous les spécialistes du droit constitutionnel de l’époque jugeaient cette voie contraire à la Constitution, mais aucun juge ne l’a sanctionnée. La question n’a donc jamais été tranchée."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=3cad2c21">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="portalis.html" role="menuitem"><span aria-hidden="true">🤖</span> Portalis IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 199 € au lieu de 209,83 €, 5 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-5 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 32 ressources, 199 € au lieu de 394,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">394,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 38 ressources, 229 € au lieu de 479,62 €, 52 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-52 %</span></span>
+                    <span class="megamenu__pack-tile-meta">38 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">479,62 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="portalis.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>Portalis IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">Les limites à la révision de la Constitution, dissertation corrigée</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">La dissertation « Y a-t-il des limites à la révision des constitutions ? » se traite en deux parties. La première montre que la Constitution de 1958 encadre elle-même sa révision, par une procédure lourde et par des interdictions écrites. La seconde, en revanche, examine les limites que les auteurs de droit défendent au-delà du texte, puis l’attitude du Conseil constitutionnel face aux lois de révision. Tu trouves ici l’introduction, le plan et la première partie rédigée.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--primary btn--lg" href="#sujet">L’analyse du sujet →</a>
+<a class="btn btn--outline btn--lg" href="#plan">Le plan détaillé</a>
+</div>
+<div data-tjd-pdf-offert="exercice" data-id="dissertation-limites-revision-constitution-corrigee" data-titre="Le sujet et son corrigé en PDF" data-texte="Je t’envoie par email « Dissertation corrigée sur les limites à la révision de la Constitution ». Le PDF contient le sujet et sa correction complète. Tu peux donc traiter l’exercice sur papier, puis comparer ta copie avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-revision-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/exercices-20260923/dissertation-constit-l1-s1.webp" alt="Couverture du PDF de dix dissertations corrigées de droit constitutionnel L1 S1, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async">
+</div>
+<div>
+<h2 class="conversion-offer__title" id="offre-revision-titre">Droit constitutionnel L1 S1, dix dissertations corrigées</h2>
+<p class="conversion-offer__summary">Le PDF réunit dix sujets de dissertation du premier semestre, corrigés en entier. Chaque sujet commence par le décorticage, la problématique et le plan au brouillon, puis vient la copie modèle rédigée, avec son introduction et ses deux parties. La dissertation « Y a-t-il des limites à la révision des constitutions ? » en est le deuxième sujet, et la copie de cette page en reprend le début.</p>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/dissertation-constit-l1-s1/2d3beabb1c32-p001.webp","assets/apercus/recueils-20261115/dissertation-constit-l1-s1/2d3beabb1c32-p002.webp","assets/apercus/recueils-20261115/dissertation-constit-l1-s1/2d3beabb1c32-p003.webp","assets/apercus/recueils-20261115/dissertation-constit-l1-s1/2d3beabb1c32-p004.webp"]' data-apercu-title="Dissertations corrigées Droit constitutionnel L1 S1" data-apercu-price="14,99 €" data-apercu-cta="dissertation-constit-l1-s1" data-apercu-legendes='["Sommaire","Brouillon du premier sujet","Début de la copie rédigée","Suite de la copie rédigée"]'><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des dissertations corrigées</button>
+<div class="conversion-offer__choices">
+<div class="conversion-offer__option"><button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="dissertation-constit-l1-s1">Dissertations corrigées · 14,99 €</button><p class="conversion-offer__objectif">Pour viser plus de 15/20 en dissertation</p></div>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="fiche-constit-l1-s1">Fiche complète · 14,99 €</button><p class="conversion-offer__objectif">Pour connaître le cours de droit constitutionnel parfaitement</p></div>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="pack-l1-revision">Les 8 fiches de L1 · 87 €</button><p class="conversion-offer__objectif">Pour viser le top 15 de ta promotion</p></div>
+</div>
+<p class="conversion-offer__note">Paiement sécurisé. Pour revoir le cours avant de rédiger, ajoute la fiche complète, dont le chapitre 12 traite la révision de la Constitution. La <a href="droit-constitutionnel-l1.html">page du droit constitutionnel L1</a> présente tous les supports.</p>
+<div data-tjd-avis data-matiere="constit-l1"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="sujet">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#sujet-titre">Que demande le sujet ?</a></li>
+<li><a href="#introduction">L’introduction rédigée en sept étapes</a></li>
+<li><a href="#plan">Le plan détaillé</a></li>
+<li><a href="#arrets">Les décisions et les auteurs à citer, avec leur place</a></li>
+<li><a href="#copie">La première partie de la copie rédigée</a></li>
+<li><a href="#erreurs">Les erreurs qui font perdre des points</a></li>
+<li><a href="#autres">Adapter ce plan à un autre sujet</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/dissertation-limites-revision-constitution-corrigee.webp" srcset="assets/blog/dissertation-limites-revision-constitution-corrigee-640.webp 640w, assets/blog/dissertation-limites-revision-constitution-corrigee.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Un hémicycle vide vu depuis le pupitre de la tribune, avec des rangées de sièges en bois sombre et en velours bleu nuit devant de hautes fenêtres." width="1200" height="675" decoding="async" style="width:100%;height:auto;border-radius:12px"></figure>
+<h2 id="sujet-titre">Comment analyser le sujet « Y a-t-il des limites à la révision des constitutions ? »</h2>
+<p>Le sujet pose une question à laquelle tu réponds par oui ou par non, puis tu justifies ta réponse. Avant d’écrire, tu définis chaque mot du sujet et tu cherches la difficulté que ce sujet pose.</p>
+<h3>Les termes du sujet</h3>
+<p>Réviser une constitution, c’est modifier son texte en suivant la procédure qu’elle prévoit elle-même, qui est pour la Constitution de 1958 celle de l’article 89. Un changement de pratique laisse au contraire le texte intact, puisque les institutions appliquent le même texte autrement.</p>
+<p>Celui qui révise s’appelle le constituant dérivé. Sous la Ve République, c’est le Parlement réuni en Congrès ou le peuple par référendum. De plus, il exerce le pouvoir de révision. Les auteurs de droit, que l’on regroupe sous le nom de doctrine, appellent aussi ce pouvoir le pouvoir constituant dérivé. Le pouvoir constituant originaire crée une Constitution nouvelle, comme le peuple français quand il adopte la Constitution de 1958 par référendum le 28 septembre 1958. Le pouvoir constituant dérivé, lui, modifie une Constitution qui existe déjà. En effet, la Constitution elle-même désigne ce pouvoir et lui impose ses règles. Le sujet porte donc sur ce second pouvoir.</p>
+<p>Le mot « constitutions », au pluriel, invite à raisonner sur toute Constitution rigide, c’est-à-dire dont la révision demande plus qu’un vote de loi ordinaire. En effet, une Constitution que le Parlement modifierait comme une loi n’aurait aucune limite à sa révision. Le sujet suppose donc une Constitution rigide, comme celle de 1958.</p>
+<h3>La délimitation</h3>
+<p>Le sujet couvre trois séries de règles. D’abord, les limites que la Constitution écrit, à savoir les limites de procédure, les limites temporelles, qui sont les périodes sans révision, et les limites matérielles, qui sont les clauses d’intangibilité et interdisent de réviser un point que la Constitution désigne. Ensuite, les limites que certains auteurs jugent obligatoires bien que la Constitution ne les écrive pas, parce que des principes comme les droits fondamentaux seraient situés au-dessus d’elle. On les appelle les normes supra-constitutionnelles. Enfin, l’attitude du juge constitutionnel face à ces limites. Le sujet laisse en revanche de côté le pouvoir constituant originaire, qui n’a aucune règle au-dessus de lui, et les Constitutions coutumières, comme celle du Royaume-Uni, dont les règles viennent de la pratique.</p>
+<h3>L’opposition qui structure le sujet</h3>
+<p>Deux exigences s’opposent. La Constitution doit pouvoir changer pour suivre la société, c’est l’adaptabilité. Elle doit aussi rester stable, c’est-à-dire résister aux majorités de circonstance, des majorités qui ne durent qu’un temps et qui voudraient supprimer les droits qu’elle garantit. Les limites à la révision servent cette stabilité, mais elles posent un problème. En principe, le pouvoir de révision peut modifier les règles qui l’encadrent, y compris les limites qu’on lui impose, même si ce point est discuté. Si personne ne peut le forcer à respecter une limite, cette limite devient une simple recommandation. Le sujet demande donc de chercher qui fait respecter ces limites, autrement dit si un juge peut les sanctionner, en annulant ou en censurant l’acte qui les viole.</p>
+<h3>Le piège du plan qui classe les limites par nature</h3>
+<p>Un plan « I. Les limites de procédure, II. Les limites de contenu » range les limites par nature et répond à la question « quelles sont les limites ? ». Or le sujet pose la question de leur force, à savoir si un juge peut les faire respecter. Le plan de cette copie classe les limites selon leur source. Ainsi, la partie I traite celles que la Constitution écrit, et la partie II celles qu’une partie de la doctrine défend sans que le texte les prévoie. La question du juge qui pourrait les faire respecter revient pourtant dans les deux parties.</p>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="introduction">
+<div class="container container--narrow">
+<div class="prose">
+<h2>L’introduction rédigée en sept étapes</h2>
+<h3>1. L’accroche</h3>
+<p>« La Nation existe avant tout, elle est l’origine de tout. » Sieyès en tire, dans <em>Qu’est-ce que le tiers état ?</em> (1789), que la nation ne peut être limitée par aucune règle antérieure à elle. Sieyès parle du pouvoir qui crée une Constitution. Le sujet devient difficile parce que le pouvoir de révision, que la Constitution crée, invoque souvent la même souveraineté.</p>
+<h3>2. La présentation du sujet et la définition des termes</h3>
+<p>La Constitution du 4 octobre 1958 organise elle-même, à son article 89, les conditions de sa révision. La révision constitutionnelle est la modification du texte constitutionnel par le pouvoir constituant dérivé, que la Constitution institue et encadre. Ce pouvoir s’appelle aussi le pouvoir de révision. En revanche, le pouvoir constituant originaire crée un ordre constitutionnel nouveau sans être soumis à aucune règle préexistante. Dans ce cadre, une limite à la révision est donc une règle qui interdit ou encadre ce que le pouvoir de révision peut faire.</p>
+<h3>3. La délimitation du sujet</h3>
+<p>L’analyse porte sur les Constitutions rigides, dont la procédure de révision est plus lourde que le vote d’une loi ordinaire. Elle laisse de côté les Constitutions coutumières, comme celle du Royaume-Uni, qui se modifient sans procédure formelle. Elle laisse aussi de côté le pouvoir constituant originaire, illimité par nature.</p>
+<h3>4. Le contexte</h3>
+<p>Sous la Ve République, la Constitution de 1958 a été révisée vingt-cinq fois. La plus récente révision est la loi constitutionnelle du 8 mars 2024, qui garantit la liberté de recourir à une interruption volontaire de grossesse. Celle de juillet 2008 a modifié de nombreux articles et a notamment créé la question prioritaire de constitutionnalité, qui permet à un plaideur de contester une loi devant le Conseil constitutionnel pendant un procès, après un premier tri par le juge, puis par la Cour de cassation ou le Conseil d’État. À l’inverse, le projet de révision sur la Nouvelle-Calédonie a échoué le 2 avril 2026, quand l’Assemblée nationale l’a rejeté avant d’en discuter les articles.</p>
+<h3>5. L’intérêt du sujet</h3>
+<p>Deux exigences s’opposent. D’un côté, la Constitution doit pouvoir évoluer, puisqu’une Constitution immuable finit par ne plus correspondre à la société. De l’autre, si tout peut être révisé sans limite, la Constitution perd sa supériorité et les droits qu’elle garantit restent exposés aux majorités de circonstance, des majorités qui ne durent qu’un temps. Les limites à la révision servent la stabilité de la Constitution. Or une limite que personne ne peut imposer au constituant dérivé reste une simple recommandation. Toute la question est donc de savoir qui fait respecter ces limites.</p>
+<h3>6. La problématique</h3>
+<p>« Dans quelle mesure les limites posées au pouvoir de révision constituent-elles de véritables obstacles juridiques, alors que le constituant dérivé peut modifier jusqu’aux règles qui l’encadrent ? »</p>
+<h3>7. L’annonce du plan</h3>
+<p>La Constitution pose des limites écrites, clairement identifiables, au pouvoir de révision (I). En revanche, les limites implicites que défend une partie de la doctrine restent privées de sanction, car le juge français refuse de contrôler les révisions (II).</p>
+</div>
+</div>
+</section>
+<section class="section" id="plan">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quel plan détaillé pour la dissertation sur les limites à la révision de la Constitution ?</h2>
+<p>Le plan suit l’ordre de l’argument. Dans la partie I, tu établis que la Constitution écrit de vraies limites. Dans la partie II, tu cherches qui les fait respecter et tu constates qu’aucun juge français ne le fait.</p>
+<h3>I. L’encadrement explicite du pouvoir constituant dérivé</h3>
+<h4>A. Le parcours procédural contraignant de la révision constitutionnelle</h4>
+<ul>
+<li>L’article 89 impose trois étapes, à savoir l’initiative, le vote des deux assemblées en termes identiques et l’approbation par référendum ou par le Congrès.</li>
+<li>Les articles 7 et 89, alinéa 4, interdisent la révision quand la présidence de la République est vacante ou quand il est porté atteinte à l’intégrité du territoire, et le Conseil constitutionnel y ajoute l’article 16.</li>
+<li>La procédure a pourtant été contournée en 1962, par l’article 11.</li>
+</ul>
+<h4>B. La protection du noyau constitutionnel par les clauses d’intangibilité</h4>
+<ul>
+<li>L’article 89, alinéa 5, interdit de réviser la forme républicaine du Gouvernement, alors que la loi de 1884 et la Constitution de 1946 interdisaient seulement de proposer cette révision.</li>
+<li>La double révision pourrait neutraliser cette clause, et le 10 juillet 1940 montre qu’une procédure régulière peut servir à abandonner la République.</li>
+</ul>
+<h3>II. Des limites implicites que le juge français refuse de sanctionner</h3>
+<h4>A. Les normes supra-constitutionnelles, une limite défendue par une partie de la doctrine</h4>
+<h4>B. Le refus du Conseil constitutionnel de contrôler les lois de révision</h4>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="arrets">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quelles décisions et quels auteurs citer dans la dissertation, et où les placer ?</h2>
+<p>Dans ta copie, tu présentes chaque décision par sa juridiction et sa date, puis tu dis ce qu’elle juge. Le tableau donne les références de ce sujet et la sous-partie où chacune se place.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Les textes, les décisions et les auteurs à citer sur les limites à la révision, avec leur place dans le plan" style="overflow-x:auto">
+<table style="width:100%;min-width:760px;border-collapse:collapse">
+<thead><tr><th scope="col">Décision ou texte</th><th scope="col">Ce qu’elle juge ou ce qu’il dit</th><th scope="col">Où la placer</th></tr></thead>
+<tbody>
+<tr><th scope="row">Article 89 de la Constitution du 4 octobre 1958</th><td>Les alinéas 1 à 3 fixent la procédure. L’alinéa 4 interdit de réviser quand il est porté atteinte à l’intégrité du territoire. L’alinéa 5 dispose que « La forme républicaine du Gouvernement ne peut faire l’objet d’une révision. »</td><td>I.A pour les alinéas 1 à 4, I.B pour l’alinéa 5</td></tr>
+<tr><th scope="row">Article 7, dernier alinéa, de la Constitution</th><td>L’article 89 ne s’applique pas pendant la vacance de la présidence de la République, ni entre la déclaration du caractère définitif de l’empêchement du Président et l’élection de son successeur.</td><td>I.A</td></tr>
+<tr><th scope="row">Conseil constitutionnel, 6 novembre 1962, n° 62-20 DC</th><td>Saisi par le président du Sénat contre la loi sur l’élection du Président de la République au suffrage universel, le Conseil se déclare incompétent. Les lois adoptées par le peuple à la suite d’un référendum constituent « l’expression directe de la souveraineté nationale ».</td><td>I.A, pour le contournement de 1962, puis II.B</td></tr>
+<tr><th scope="row">Conseil constitutionnel, 23 septembre 1992, n° 92-313 DC</th><td>Le Conseil se déclare de nouveau incompétent, cette fois pour la loi référendaire qui autorise la ratification du traité de Maastricht.</td><td>I.A, puis II.B</td></tr>
+<tr><th scope="row">Conseil constitutionnel, 2 septembre 1992, n° 92-312 DC, considérant 19</th><td>Sous réserve des périodes où la révision est interdite (articles 7, 16 et 89, alinéa 4) et de la forme républicaine du Gouvernement, « le pouvoir constituant est souverain ». Il peut supprimer, modifier ou compléter des dispositions de valeur constitutionnelle, dans la forme qu’il estime appropriée.</td><td>I.A pour l’article 16, I.B pour les seules limites reconnues, puis II.B</td></tr>
+<tr><th scope="row">Conseil constitutionnel, 26 mars 2003, n° 2003-469 DC, considérant 2</th><td>Le Conseil « ne tient ni de l’article 61, ni de l’article 89, ni d’aucune autre disposition de la Constitution le pouvoir de statuer sur une révision constitutionnelle ». Il explique que sa compétence est strictement délimitée par les textes et se limite aux cas qu’ils prévoient expressément (considérant 1).</td><td>II.B</td></tr>
+<tr><th scope="row">Conseil constitutionnel, 25 juillet 2000, n° 2000-21 REF (Hauchemaille)</th><td>Avant le référendum sur le quinquennat, le Conseil juge à titre exceptionnel la régularité des décrets qui organisent le vote, et il rejette la requête de l’électeur Hauchemaille, qui demandait de les annuler. Cet électeur contestait seulement l’absence de la signature de certains ministres, appelée contreseing. La décision ne se prononce pas sur le contenu de la révision.</td><td>II.B</td></tr>
+<tr><th scope="row">Sieyès (1789), Schmitt (1928), Liet-Veaux (1943), Vedel et Favoreu (1993), Arné (1993), Beaud (1994)</th><td>Sieyès place l’origine du pouvoir dans la nation. Schmitt soutient en revanche qu’une révision ne peut pas détruire les choix fondamentaux d’une Constitution. Liet-Veaux appelle « fraude à la Constitution » un vote qui respecte la procédure pour faire ce que le texte interdit, comme celui du 10 juillet 1940. Vedel et Favoreu rejettent ensuite les normes supra-constitutionnelles, qu’Arné et Beaud étudient.</td><td>Introduction, I.A, I.B et II.A</td></tr>
+<tr><th scope="row">Droit comparé : article 79, alinéa 3, de la Loi fondamentale allemande, Cour suprême de l’Inde (1973), article V de la Constitution des États-Unis</th><td>L’Allemagne interdit de réviser certains principes et sa Cour constitutionnelle examine les révisions. L’Inde protège, depuis 1973, une structure de base de la Constitution contre la révision. Aux États-Unis, en pratique, un amendement est proposé par les deux tiers des deux chambres du Congrès américain, puis ratifié par les trois quarts des États.</td><td>États-Unis, I.A. Allemagne, I.B puis II.B. Inde, II.A.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="container container--narrow">
+<div class="article-produit-inline" data-emplacement="milieu-fiche">
+<img class="article-produit-inline__thumb" src="assets/covers/fiche-constit-l1-s1.webp?v=77809e9c" width="60" height="80" alt="Couverture de la fiche complète de droit constitutionnel L1 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Fiche complète</p>
+<p class="article-produit-inline__title">Droit constitutionnel L1 S1</p>
+<p class="article-produit-inline__meta">Une fiche complète présente tout le programme du semestre, chapitre par chapitre. Son chapitre 12 est consacré à la révision de la Constitution. Il distingue le pouvoir constituant originaire du pouvoir constituant dérivé, expose la procédure de l’article 89, puis revient sur l’article 11 utilisé en 1962 et en 1969 et sur le bilan des révisions de la Ve République.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="fiche-constit-l1-s1">Acheter la fiche complète · 14,99 €</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="copie">
+<div class="container container--narrow">
+<div class="prose">
+<h2>La première partie de la copie rédigée</h2>
+<h3>I. L’encadrement explicite du pouvoir constituant dérivé</h3>
+<p>Pour qu’une majorité de circonstance ne puisse pas la modifier à sa guise, la Constitution garde le pouvoir de révision sous son contrôle. Elle l’encadre par des limites de procédure et de temps (A) et par des clauses d’intangibilité, qui interdisent de réviser certains principes (B).</p>
+<h4>A. Le parcours procédural contraignant de la révision constitutionnelle</h4>
+<p>Les auteurs de la Constitution de 1958 ont soumis la révision à une procédure plus lourde que celle d’une loi ordinaire, afin qu’une révision exige un large accord. L’article 89 organise en effet trois étapes. Le droit de lancer une révision, qu’on appelle l’initiative, appartient à la fois au Président de la République, sur proposition du Premier ministre, et aux membres du Parlement, chacun pouvant la prendre seul. Le texte doit ensuite être voté par les deux assemblées, l’Assemblée nationale et le Sénat, en termes identiques, si bien qu’une seule assemblée peut bloquer la révision en refusant le texte. La révision devient enfin définitive après son approbation par référendum.</p>
+<p>Toutefois, quand le texte est un projet de révision, autrement dit un texte présenté par le Président de la République, celui-ci peut le soumettre au Congrès, qui réunit les députés et les sénateurs et qui l’adopte alors à la majorité des trois cinquièmes des suffrages exprimés. Le Congrès réuni le 21 juillet 2008, par exemple, a adopté la révision sur la modernisation des institutions avec 539 voix, soit une voix de plus que les 538 voix exigées. Une proposition de révision, déposée par des parlementaires, passe en revanche nécessairement par le référendum.</p>
+<p>Dans la pratique, le Congrès est devenu la voie normale. En effet, sur les vingt-cinq révisions de la Ve République, vingt-deux sont passées par lui. Une seule a été approuvée par référendum selon l’article 89, celle qui a ramené le mandat du Président de la République de sept à cinq ans (le quinquennat), votée le 24 septembre 2000 avec une abstention proche de 70 %. Deux révisions, en outre, ont suivi une voie différente, celle de l’article 11 en 1962 et, en 1960, une procédure propre à la Communauté, l’ensemble que formaient alors la France et ses anciennes colonies. Or seul un projet de révision peut aller au Congrès. Les vingt-deux révisions adoptées par le Congrès sont donc toutes nées d’un projet de l’exécutif. Le refus d’une seule assemblée reste pourtant possible. Le 2 avril 2026, l’Assemblée nationale a adopté une motion de rejet préalable, un vote qui écarte un texte avant que ses articles soient discutés en séance, contre le projet de révision sur la Nouvelle-Calédonie que le Sénat avait voté le 24 février.</p>
+<p>En outre, des limites de temps s’ajoutent à cette procédure. Le dernier alinéa de l’article 7 interdit d’appliquer l’article 89 lorsque la présidence de la République est vacante, autrement dit lorsque personne n’occupe la fonction. Il l’interdit aussi entre la déclaration du Conseil constitutionnel que l’empêchement du Président est définitif, autrement dit que le Président ne pourra plus exercer sa fonction, et l’élection de son successeur. L’article 89, alinéa 4, interdit de même d’engager ou de poursuivre une révision lorsqu’il est porté atteinte à l’intégrité du territoire. Cette règle élargit celle de l’article 94 de la Constitution de 1946, qui interdisait de réviser pendant l’occupation du territoire par des forces étrangères. La Constitution de 1791 interdisait déjà aux deux législatures suivantes de proposer la réforme d’un article constitutionnel.</p>
+<p>Enfin, le Conseil constitutionnel ajoute l’article 16, qui donne des pouvoirs exceptionnels au Président de la République en cas de menace grave. Il cite cet article parmi ceux dont résultent des périodes où la révision ne peut pas être engagée ni poursuivie, même si son texte ne parle pas de révision (décision du 2 septembre 1992, 92-312 DC, considérant 19).</p>
+<p>Certes, ces contraintes limitent bien le pouvoir de révision, car elles rendent impossible une révision votée à la simple majorité d’une seule assemblée. La procédure de l’article 89 a pourtant déjà été contournée.</p>
+<p>En 1962, le général de Gaulle a utilisé l’article 11, qui permet au Président de la République de soumettre certains projets de loi directement au référendum, pour faire adopter l’élection du Président de la République au suffrage universel direct. Les assemblées n’ont donc pas voté le texte, alors que l’article 89 l’exige pour une révision. Le président du Sénat, Gaston Monnerville, a dénoncé une « forfaiture », c’est-à-dire une trahison de ses devoirs par le chef de l’État, puis il a saisi le Conseil constitutionnel. Dans sa décision du 6 novembre 1962 (62-20 DC), le Conseil s’est déclaré incompétent, autrement dit sans pouvoir de juger cette loi. Selon lui, l’article 61 ne lui permet de contrôler que les lois votées par le Parlement. Or les lois adoptées par le peuple à la suite d’un référendum constituent « l’expression directe de la souveraineté nationale », si bien que le Conseil n’a pas le pouvoir de les contrôler. Il a confirmé cette solution le 23 septembre 1992 (92-313 DC), pour la loi, adoptée par référendum, qui autorisait la ratification du traité de Maastricht.</p>
+<p>Or la doctrine a longtemps jugé cet usage de l’article 11 contraire à la Constitution. Presque tous les spécialistes du droit constitutionnel de 1962, dont Georges Vedel, estimaient que l’article 89 est le seul article du titre consacré à la révision et qu’il fixe donc l’unique voie possible. D’autres auteurs voient dans le succès de 1962 la naissance d’une coutume constitutionnelle, c’est-à-dire d’une pratique que tous acceptent comme une règle. Le général de Gaulle a utilisé de nouveau l’article 11 en 1969, pour réformer le Sénat et créer les régions, mais les électeurs ont rejeté son projet le 27 avril 1969. Pour que la procédure de l’article 89 s’impose, il faut qu’un juge accepte de sanctionner son contournement. Or le Conseil constitutionnel a refusé de le faire en 1962.</p>
+<p>Une Constitution peut aussi imposer un parcours si lourd qu’il aboutit rarement. Aux États-Unis, en pratique, un amendement est proposé par les deux tiers des deux chambres du Congrès américain, puis ratifié par les trois quarts des États. Seuls vingt-sept amendements ont été adoptés depuis 1787, dont dix dès 1791 avec la Déclaration des droits. Le parcours français se franchit plus souvent, puisque la Ve République compte vingt-cinq révisions en plus de soixante-cinq ans, contre vingt-sept amendements américains en plus de deux siècles. Les limites de procédure empêchent donc une majorité de circonstance de réviser seule la Constitution, tout en laissant passer une réforme qui réunit l’accord des deux assemblées.</p>
+<p>Ces limites de procédure et de temps portent sur la manière de réviser. Les clauses d’intangibilité portent, elles, sur le contenu des révisions permises.</p>
+<h4>B. La protection du noyau constitutionnel par les clauses d’intangibilité</h4>
+<p>Une clause d’intangibilité est une règle qui interdit de réviser un élément de la Constitution. Elle protège les règles essentielles du régime contre le pouvoir de révision lui-même, car aucune majorité, même large, ne doit pouvoir supprimer cet élément.</p>
+<p>La Constitution de 1958 en contient une seule. L’article 89, alinéa 5, dispose que « La forme républicaine du Gouvernement ne peut faire l’objet d’une révision. » Cette règle vient de la loi constitutionnelle du 14 août 1884, votée sous la IIIe République par des républicains qui craignaient le retour de la monarchie, puis de l’article 95 de la Constitution de 1946. Ces deux textes interdisaient de proposer la révision de la forme républicaine, autrement dit de la lancer, alors que l’alinéa 5 interdit aussi de l’adopter. Il interdit donc de rétablir un roi par la voie d’une révision. Le Conseil constitutionnel rappelle cette interdiction dans sa décision du 2 septembre 1992 (92-312 DC). Il y juge que, sous réserve des périodes où la révision est interdite et de la forme républicaine du Gouvernement, « le pouvoir constituant est souverain ». Autrement dit, en dehors de ces limites, le Conseil ne voit aucune autre limite à la révision.</p>
+<p>La Loi fondamentale allemande de 1949 va plus loin, car son article 79, alinéa 3, interdit toute révision qui toucherait à la dignité humaine, à l’organisation de la Fédération en Länder ou aux principes de la démocratie et de l’État de droit. On appelle cette règle la « clause d’éternité » (<em>Ewigkeitsklausel</em>).</p>
+<p>Pourtant, l’article 89, alinéa 5, soulève une difficulté, appelée le problème de la double révision. Le constituant dérivé pourrait supprimer d’abord l’alinéa 5, puis réviser dans un second temps la forme républicaine du Gouvernement, et le texte ne prévoit rien contre cette manœuvre. Georges Vedel a envisagé cette possibilité dans la revue <em>Pouvoirs</em> en 1993, car le constituant qui a écrit une clause peut aussi l’abroger, en suivant la même procédure. La régularité de la procédure l’emporte alors, même quand la révision change la substance du régime. Carl Schmitt soutenait au contraire, dans sa <em>Théorie de la Constitution</em> (1928), qu’une révision ne peut pas détruire les choix fondamentaux sur lesquels la Constitution repose, car elle deviendrait alors un changement de Constitution.</p>
+<p>Enfin, l’histoire française a déjà connu un détournement de la procédure de révision. Le 10 juillet 1940, les députés et les sénateurs, réunis en Assemblée nationale, ont voté une loi constitutionnelle qui donne au gouvernement du maréchal Pétain le pouvoir de promulguer une nouvelle Constitution. Ce vote respecte en apparence la procédure de 1875, qui prévoyait la réunion du Sénat et de la Chambre des députés en Assemblée nationale pour réviser les lois constitutionnelles. Pourtant, la loi constitutionnelle de 1884 interdisait de proposer la révision de la forme républicaine du Gouvernement, et le vote permet d’abandonner la République. Georges Liet-Veaux a qualifié ce procédé de fraude à la Constitution dans un article de 1943, car une procédure régulière en apparence sert à faire ce que le texte interdit. Les clauses d’intangibilité posent donc des limites de fond réelles, mais leur force dépend d’un juge prêt à les faire respecter.</p>
+<p>Ainsi, les limites explicites au pouvoir de révision sont réelles, qu’elles portent sur la procédure ou sur le contenu. Il reste à savoir qui peut les faire respecter, et si la Constitution protège d’autres principes que ceux qu’elle désigne expressément (II).</p>
+</div>
+<!-- 07/12/2026 : partie II retirée, corrigé complet par email et dissertations corrigées de la matière -->
+<div data-exercice="dissertation-limites-revision-constitution-corrigee" data-titre="Dissertation corrigée sur les limites à la révision de la Constitution" data-accroche="La partie II rédigée, offerte par email" data-texte="La page donne l’introduction, le plan et la partie I rédigée. Le PDF envoyé par email contient **la partie II rédigée**, qui répond à la problématique. Il est **gratuit**." data-bouton="Recevoir la partie II par email" data-tjd-corrige-offert=""></div>
+<aside class="conversion-offer" aria-label="Dissertations corrigées Droit constitutionnel L1 S1">
+  <div class="conversion-offer__card">
+    <div class="conversion-offer__visual">
+      <img src="assets/covers/exercices-20260923/dissertation-constit-l1-s1.webp" alt="Couverture du PDF Dissertations corrigées Droit constitutionnel L1 S1" loading="lazy" width="960" height="540" decoding="async">
+    </div>
+    <div>
+      <p class="conversion-offer__eyebrow">Pour t'entraîner sur toute la matière</p>
+      <p class="conversion-offer__title">Dissertations corrigées Droit constitutionnel L1 S1</p>
+      <p class="conversion-offer__summary">Le PDF réunit dix sujets de dissertation du premier semestre. La dissertation sur les limites à la révision y figure en entier, avec la partie II que cette page ne montre pas. Tu y trouves ensuite neuf autres sujets, dont le pouvoir constituant originaire et la séparation des pouvoirs.</p>
+      <button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/dissertation-constit-l1-s1/2d3beabb1c32-p001.webp","assets/apercus/recueils-20261115/dissertation-constit-l1-s1/2d3beabb1c32-p002.webp","assets/apercus/recueils-20261115/dissertation-constit-l1-s1/2d3beabb1c32-p003.webp","assets/apercus/recueils-20261115/dissertation-constit-l1-s1/2d3beabb1c32-p004.webp"]' data-apercu-title="Dissertations corrigées Droit constitutionnel L1 S1" data-apercu-price="14,99 €" data-apercu-cta="dissertation-constit-l1-s1" data-apercu-legendes='["Sommaire","Brouillon du premier sujet","Début de la copie rédigée","Suite de la copie rédigée"]'><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des dissertations corrigées</button>
+      <div class="conversion-offer__choices">
+        <button type="button" class="btn btn--primary" data-tjd-produit="dissertation-constit-l1-s1">Acheter les dissertations corrigées · 14,99 €</button>
+      </div>
+      <p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+      <p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+    </div>
+  </div>
+</aside>
+</div>
+</section>
+<section class="section section--alt" id="erreurs">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quelles erreurs font perdre des points sur ce sujet ?</h2>
+<h3>Calculer les trois cinquièmes sur le nombre de votants</h3>
+<p>La majorité des trois cinquièmes se calcule sur les suffrages exprimés, donc sans les abstentions. Ainsi, au Congrès du 21 juillet 2008, 905 parlementaires ont voté, dont 9 se sont abstenus, ce qui fait 896 suffrages exprimés. Les trois cinquièmes de 896 font 537,6, soit 538 voix, et la révision en a obtenu 539. En revanche, si tu calcules sur les 905 votants, tu trouves 543 voix et tu conclus à tort que la révision était rejetée.</p>
+<h3>Écrire que l’article 89 protège les droits fondamentaux</h3>
+<p>L’alinéa 5 de l’article 89 protège seulement la forme républicaine du Gouvernement. Les droits de la Déclaration de 1789 peuvent donc être révisés par la procédure de l’article 89. Les auteurs qui veulent les protéger défendent en revanche la thèse des normes supra-constitutionnelles, que le Conseil constitutionnel n’applique pas.</p>
+<h3>Présenter la décision du 6 novembre 1962 comme une validation de la révision</h3>
+<p>Dans cette décision, le Conseil constitutionnel se déclare incompétent pour contrôler la loi adoptée par référendum. Il laisse donc sans réponse la question de savoir si l’article 11 pouvait servir à réviser la Constitution. Quand tu cites cette décision dans ta copie, tu écris que le Conseil a refusé de contrôler la loi référendaire.</p>
+<h3>Citer Sieyès pour affirmer que le Congrès est souverain</h3>
+<p>Sieyès parle du pouvoir qui crée une Constitution, le pouvoir constituant originaire. Le Congrès, lui, est un organe que la Constitution institue et que l’article 89 encadre. Une copie qui met Sieyès et le Congrès sur le même plan mélange deux pouvoirs que le sujet demande de distinguer.</p>
+<h3>Croire que n’importe quel empêchement du Président interdit de réviser</h3>
+<p>Le dernier alinéa de l’article 7 interdit de réviser pendant deux périodes seulement, à savoir la vacance de la présidence et le temps qui sépare la déclaration d’un empêchement définitif de l’élection du successeur. Un empêchement que le Conseil constitutionnel n’a pas déclaré définitif n’interdit donc pas de réviser. Quand tu cites cet alinéa, tu reprends ces deux périodes avec les mots du texte.</p>
+<h3>Présenter l’article 16 comme un article qui interdit expressément de réviser</h3>
+<p>Le Conseil constitutionnel compte l’article 16 parmi les articles dont découlent des périodes où la révision est interdite, dans sa décision du 2 septembre 1992, alors que le texte de cet article parle seulement des pouvoirs exceptionnels du Président de la République. Quand tu cites cette règle, tu l’attribues donc au Conseil, avec la date de la décision.</p>
+</div>
+</div>
+</section>
+<section class="section" id="autres">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Comment adapter ce plan à un autre sujet ?</h2>
+<p>Si ton sujet d’examen est voisin, tu peux réutiliser ce plan. Il suffit de reprendre les sous-parties qui répondent à la nouvelle problématique.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Trois sujets voisins et les parties du plan à reprendre" style="overflow-x:auto">
+<table style="width:100%;min-width:560px;border-collapse:collapse">
+<thead><tr><th scope="col">Sujet</th><th scope="col">Problématique possible</th><th scope="col">Parties à reprendre</th></tr></thead>
+<tbody>
+<tr><th scope="row">La révision de 1962 était-elle conforme à la Constitution ?</th><td>L’article 11 pouvait-il servir à réviser la Constitution à la place de l’article 89 ?</td><td>I.A, puis II.B</td></tr>
+<tr><th scope="row">Le pouvoir constituant dérivé est-il souverain ?</th><td>Le pouvoir de révision a-t-il d’autres limites que celles que la Constitution écrit ?</td><td>I.B, puis II.A et II.B</td></tr>
+<tr><th scope="row">Faut-il rendre la Constitution plus difficile à réviser ?</th><td>Une procédure plus lourde protégerait-elle mieux la Constitution contre les majorités de circonstance ?</td><td>I.A, avec la comparaison des États-Unis</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Pour aller plus loin</h3>
+<ul>
+<li><a href="la-revision-de-la-constitution.html">La révision de la Constitution</a>, la page de cours qui détaille la procédure et les limites de la révision, puis le bilan des révisions.</li>
+<li><a href="decision-loi-referendaire-1962-expliquee.html">La décision du 6 novembre 1962 sur la loi référendaire</a>, expliquée pas à pas, pour la partie I.A de la copie.</li>
+<li><a href="dissertation-separation-des-pouvoirs-corrige.html">La dissertation corrigée sur la séparation des pouvoirs</a> traite un autre sujet du même programme et donne son plan et sa copie.</li>
+</ul>
+<div class="author-box">
+<img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">167 avis 5/5</a>. J'aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, je leur apprends une méthode qu'ils réutilisent ensuite seuls, à chaque copie. Sur TrajectoireDroit, j'ai donc réuni mes fiches complètes et mes majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir mon profil LinkedIn &#8594;</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur les limites à la révision de la Constitution</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">Quelles sont les limites à la révision de la Constitution de 1958 ?</summary><div class="accordion__body"><p>La Constitution écrit trois sortes de limites. D’abord, l’article 89 impose une procédure en plusieurs étapes. Ensuite, les articles 7 et 89, alinéa 4, interdisent de réviser quand la présidence de la République est vacante, autrement dit quand personne n’occupe la fonction, ou lorsqu’il est porté atteinte à l’intégrité du territoire, et le Conseil constitutionnel y ajoute l’article 16, alors que le texte de cet article ne parle pas de la révision. Enfin, l’article 89, alinéa 5, interdit de réviser la forme républicaine du Gouvernement.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Le Conseil constitutionnel contrôle-t-il les lois de révision ?</summary><div class="accordion__body"><p>Le Conseil constitutionnel refuse de les contrôler. Il l’a jugé pour les lois adoptées par référendum le 6 novembre 1962 (62-20 DC) et le 23 septembre 1992 (92-313 DC), puis pour une révision votée par le Congrès le 26 mars 2003 (2003-469 DC).</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Peut-on réviser la Constitution sans passer par l’article 89 ?</summary><div class="accordion__body"><p>Oui, en pratique, et à deux reprises. En 1960, une procédure propre à la Communauté, que la Constitution prévoyait alors, a servi à la réviser. En 1962, le général de Gaulle a fait approuver par référendum, sur le fondement de l’article 11, l’élection du Président de la République au suffrage universel direct. Le Conseil constitutionnel s’est déclaré incompétent pour contrôler cette loi. Presque tous les spécialistes du droit constitutionnel de l’époque jugeaient cette voie contraire à la Constitution, mais aucun juge ne l’a sanctionnée. La question n’a donc jamais été tranchée.</p></div></details>
+</div>
+</div>
+</section>
+<!-- fin-article:pack-ultra -->
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L1 S1 réunit les 31 ressources de ton premier semestre de L1 pour 199 €. La fiche de droit constitutionnel L1 S1 en fait partie. <a href="pack-ultra.html#pack-ultra-l1-s1">Voir le contenu du pack →</a></p></div></section>
+</main>
+
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Droit constitutionnel L1, dissertation sur les limites à la révision de la Constitution">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Droit constitutionnel L1, dissertation sur les limites à la révision de la Constitution">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Droit constitutionnel L1 S1</strong>
+      <small>Dix dissertations corrigées</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="dissertation-constit-l1-s1" aria-label="Acheter les dissertations corrigées · 14,99 €">Acheter · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=217ad41c" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=5341a4d8" defer></script>
+  <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=04fbc7ad" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+<script src="assets/js/corrige-offert.js?v=377e4482" defer></script>
+<script src="assets/js/corrige-exercice.js?v=72a95c7b" defer></script>
+</body>
+</html>
