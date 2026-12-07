@@ -94,6 +94,8 @@ function chargerGeneration({comptes=[100],selection,changerSelection}={}) {
   const realRequire=require('node:module').createRequire(path.join(__dirname,'../api/_portalis-generation.js'));
   const baseSelection=selection||{version:'v1',passages:Array.from({length:4},(_,i)=>({id:'p'+i,sourceId:'source'+i,titreSource:'Cours de contrats',type:'cours',matiere:'droit-des-contrats',pageDebut:i+1,pageFin:i+1,titre:'Offre',texte:'Une offre ferme et sa rétractation. '.repeat(35)}))};
   const stubs={
+    './_portalis-skills':{chargerMethode:async()=>({system:'',style:''})},
+    './_portalis-redaction':{relireEtVerifier:async(_,{reponse,annexes=''})=>({reponse:reponse+annexes,usage:{input_tokens:0,output_tokens:0}})},
     './_portalis-corpus':{...corpus,rechercher:async()=>changerSelection?changerSelection():baseSelection},
     './_portalis-store':{...realRequire('./_portalis-store'),documents:async()=>[],rpc:async(name,args)=>{
       calls.push({name,args});if(name==='portalis_etat')return{actif:true};if(name==='portalis_reserver')return{code:'reservee',formule:'portalis'};return true;

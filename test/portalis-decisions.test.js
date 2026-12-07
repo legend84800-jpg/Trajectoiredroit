@@ -33,6 +33,8 @@ test('la recherche reprend les blocs signés puis utilise les textes récupéré
 function charger({rechercheErreur=false,dejaTerminee=false}={}){
   const calls=[],relectures=[],fichier=path.join(__dirname,'../api/_portalis-generation.js'),real=require('node:module').createRequire(fichier),module={exports:{}};
   const stubs={
+    './_portalis-skills':{chargerMethode:async()=>({system:'',style:''})},
+    './_portalis-redaction':{relireEtVerifier:async(_,{reponse,annexes=''})=>({reponse:reponse+annexes,usage:{input_tokens:0,output_tokens:0}})},
     './_portalis-store':{...real('./_portalis-store'),documents:async()=>[],rpc:async(n,args)=>{calls.push({n,args});if(n==='portalis_etat')return{actif:true,restant:59};if(n==='portalis_reserver')return dejaTerminee?{code:'deja_terminee',reponse:'La réponse déjà préparée.'}:{code:'reservee',formule:'pro'};return true;}},
     './_portalis-corpus':{...real('./_portalis-corpus'),rechercher:async()=>({version:'test',passages:[]})},
     './_portalis-decisions':{...decisions,retrouverDecisions:async()=>{calls.push({n:'recherche'});if(rechercheErreur)throw new (real('./_portalis-store').ErreurPortalis)('arrets_introuvables','Précise les dates.',422);return{decisions:decisions.selectionner(selection,pages,2),usage:{input_tokens:700,output_tokens:200}};}},

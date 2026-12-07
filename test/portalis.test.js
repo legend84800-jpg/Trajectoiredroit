@@ -14,6 +14,11 @@ function rapportRelecture(payload,corrections=[]){
 }
 const res=()=>({headers:{},setHeader(n,v){this.headers[n]=v;},status(c){this.statusCode=c;return this;},json(p){this.payload=p;return this;},end(){}});
 function charger(file,stubs,globals={}){
+  if(file==='api/_portalis-generation.js')stubs={
+    './_portalis-skills':{chargerMethode:async()=>({system:'',style:''})},
+    './_portalis-redaction':{relireEtVerifier:async(_,{reponse,annexes=''})=>({reponse:reponse+annexes,usage:{input_tokens:0,output_tokens:0}})},
+    ...stubs,
+  };
   if(file==='api/_portalis-generation.js'&&!Object.hasOwn(stubs,'./_portalis-corpus')) {
     const corpus=require('../api/_portalis-corpus');
     stubs={...stubs,'./_portalis-corpus':{...corpus,rechercher:async()=>({version:'fixture-vide',passages:[]})}};
@@ -89,6 +94,81 @@ test('les limites incluent documents et consigne, les pages du PDF viennent du s
   assert.throws(()=>generation.validerCorps({exercice:'cas',demandeId:ID,question:'a'.repeat(2001)}),{code:'consigne'});
   assert.throws(()=>generation.validerCorps({exercice:'cas',demandeId:ID,documents:[ID,ID]}),{code:'documents'});
   await assert.rejects(generation.preparer({exercice:'fiche',demandeId:ID,texte:'',documents:[]},USER),{code:'document_expire'});
+});
+test('Portalis ouvre le web après examen des sources privées et débite seulement la réponse contrôlée',async t=>{
+  const {createHash}=require('node:crypto');
+  const {gzipSync}=require('node:zlib');
+  const sha=texte=>createHash('sha256').update(texte).digest('hex');
+  const chemin='.claude/skills/redaction-julien/SKILL.md',canon='Méthode canonique.\nDévelopper les conditions de la règle.\n';
+  const archives={fichiers:{[chemin]:{texte:canon,sha256:sha(canon)}},exercices:{sujets:[chemin]},
+    chatgpt:{sujets:{titre:'Projet ChatGPT de Julien',texte:'Première source privée.'}},
+    eleves:{sujets:{titre:'Dossier Élèves Droit',texte:'Seconde source privée.'}}};
+  const archive=gzipSync(JSON.stringify(archives)),manifeste={sha256:sha(archive),octets:archive.length};
+  const skills=charger('api/_portalis-skills.js',{
+    './_portalis-skills-manifest.json':manifeste,
+    './_portalis-store':{service:async()=>Response.json([{archive:archive.toString('base64')}])},
+  });
+  for(const scenario of [{chercher:false,valide:true},{chercher:true,valide:false}])await t.test(JSON.stringify(scenario),async()=>{
+    const ordre=[];
+    const corpus=require('../api/_portalis-corpus');
+    const documents=async()=>[{id:ID,texte:'L’offre est ferme lorsque le vendeur est engagé.\fLa réserve objective dépend du stock.',
+      pages:2,cree_le:new Date().toISOString()}];
+    const brouillon='La proposition présente deux questions sur la formation de la vente.';
+    const revision='Exposez les conditions qui permettent à un destinataire d’accepter une offre de vente.';
+    const fetch=async(url,options)=>{
+      const p=JSON.parse(options.body);
+      if(url.endsWith('/count_tokens')){
+        assert.ok(p.system.includes(canon));assert.ok(p.system.includes('</consignes>'));
+        const message=p.messages[0].content,balises=['<page numero="2">','<projet_chatgpt_julien>','<corpus_pedagogique','<methode_dossier_eleves_droit>'];
+        assert.ok(balises.every((balise,i)=>message.indexOf(balise)>(i?message.indexOf(balises[i-1]):-1)));
+        return Response.json({input_tokens:192000});
+      }
+      if(url.endsWith('/portalis-redaction')){
+        ordre.push('contrôles');
+        assert.equal(p.texte,revision);
+        assert.equal(p.version,manifeste.sha256);
+        assert.match(options.headers['X-Portalis-Signature'],/^[a-f0-9]{64}$/);
+        return Response.json({valide:scenario.valide,sha256:sha(p.texte),etapes:scenario.valide?['vale','anti-ia','style-positif']:['vale'],rapport:'Une phrase à reprendre.'});
+      }
+      let texte;
+      if(p.output_config?.format){
+        ordre.push('tri');
+        assert.equal(p.tools,undefined);
+        texte=JSON.stringify({chercher:scenario.chercher});
+      }else if(p.model.includes('sonnet')){
+        ordre.push('rédaction');
+        assert.equal(Boolean(p.tools),scenario.chercher);
+        assert.ok(p.system[0].text.includes(canon));
+        texte=brouillon;
+      }else{
+        ordre.push('relecture');
+        assert.equal(p.tools,undefined);
+        assert.ok(p.system[0].text.includes(canon));
+        texte=revision;
+      }
+      return Response.json({stop_reason:'end_turn',content:[{type:'text',text:texte}],usage:{input_tokens:100,output_tokens:20}});
+    };
+    const relecture=charger('api/_portalis-redaction.js',{'./_portalis-skills-manifest.json':manifeste},
+      {fetch,process:{env:{SUPABASE_SERVICE_ROLE_KEY:'fixture'}}});
+    const generation=charger('api/_portalis-generation.js',{'./_portalis-skills':skills,'./_portalis-redaction':relecture,
+      './_portalis-corpus':{...corpus,rechercher:async()=>({version:'corpus-test',passages:[{id:'premier',sourceId:'cours',titreSource:'Cours de Julien',
+        type:'cours',matiere:'contrats',pageDebut:10,pageFin:10,texte:'Contenu pédagogique.'}]})},
+      './_portalis-store':{...require('../api/_portalis-store'),documents,rpc:async(name,args)=>{
+        if(name==='portalis_etat')return {actif:true,restant:70};
+        if(name==='portalis_reserver'){ordre.push('réserver');return {code:'reservee',formule:'portalis'};}
+        if(name==='portalis_terminer'){ordre.push('terminer');assert.equal(args.p_reponse,revision);}
+        if(name==='portalis_echouer')ordre.push('restituer');
+        return true;
+      }}},{fetch});
+    const demande=generation.generer({exercice:'sujets',demandeId:ID,documents:[ID],question:'Propose une question de cours.'},USER);
+    if(scenario.valide){
+      assert.equal((await demande).reponse,revision);
+      assert.deepEqual(ordre,['réserver','tri','rédaction','relecture','contrôles','terminer']);
+    }else{
+      await assert.rejects(demande,{code:'generation_echouee'});
+      assert.deepEqual(ordre,['réserver','tri','rédaction','relecture','contrôles','relecture','contrôles','relecture','contrôles','restituer']);
+    }
+  });
 });
 test('une réponse tronquée restitue la réservation et ne se termine jamais',async()=>{
   const calls=[];

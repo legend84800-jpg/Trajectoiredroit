@@ -3,15 +3,16 @@
   function delaiRequete(body){return body?.action==='generer'?775000:115000;}
   const DUREE_PDF=60*60*1000;
   const MESSAGE_PDF_EXPIRE='Il faut remplacer ou retirer les PDF expirés avant de lancer la réponse.';
+  const estCreation=mode=>mode==='creer-fiche'||mode==='creer-sujets';
   function volumeDemande({mode='rediger',texte='',copie='',question='',documents=[],arrets=[]}){
     const corriger=mode==='corriger',docs=documents.filter(d=>corriger||d.role!=='copie');
     const sujet=texte.trim().length+docs.filter(d=>d.role!=='copie').reduce((n,d)=>n+d.caracteres,0);
     const travail=corriger?copie.trim().length+docs.filter(d=>d.role==='copie').reduce((n,d)=>n+d.caracteres,0):0;
-    const sujetComplet=arrets.length?arrets.length>=2&&arrets.every(n=>n.trim().length>=3):corriger?sujet>=20:sujet+question.trim().length>=20;
+    const sujetComplet=arrets.length?arrets.length>=2&&arrets.every(n=>n.trim().length>=3):corriger?sujet>=20:estCreation(mode)?sujet>=3:sujet+question.trim().length>=20;
     return {chars:sujet+travail+question.trim().length+arrets.reduce((n,s)=>n+s.trim().length,0),pages:Math.ceil(texte.trim().length/2000)+(corriger?Math.ceil(copie.trim().length/2000):0)+docs.reduce((n,d)=>n+d.pages,0),complet:sujetComplet&&(!corriger||travail>=20)};
   }
   function construireDemande({demandeId,mode='rediger',exercice,texte,copie,question,documents=[],arrets=[]}){
-    return {action:'generer',demandeId,mode,exercice,texte,question,documents:documents.filter(d=>d.role!=='copie').map(d=>d.id),
+    return {action:'generer',demandeId,mode:estCreation(mode)?'rediger':mode,exercice,texte,question,documents:documents.filter(d=>d.role!=='copie').map(d=>d.id),
       ...(mode==='corriger'?{copie,documentsCopie:documents.filter(d=>d.role==='copie').map(d=>d.id)}:{}),...(arrets.length?{arrets}:{} )};
   }
   function lireLien(text,debut){
@@ -128,8 +129,14 @@
   const exerciceCourant=()=>exercices.find(choix=>choix.checked);
   const quotaMensuel=()=>config?.limites?.reponses??70;
   const compterReponses=n=>`${n} réponse${n>1?'s':''}`;
-  const modeCourant=()=>$('modeCorriger').checked?'corriger':'rediger';
-  const arretsCourants=()=>exerciceCourant().value==='commentaire-compare'&&$('arretsNoms').checked?[$('arret1').value.trim(),$('arret2').value.trim()]:[];
+  const modes={rediger:'modeRediger',corriger:'modeCorriger','creer-fiche':'modeFiche','creer-sujets':'modeSujets'};
+  const modeCourant=()=>Object.keys(modes).find(mode=>$(modes[mode]).checked)||'rediger';
+  const exerciceDemande=()=>{
+    const mode=modeCourant();
+    if(mode==='creer-fiche')return $('formatComplet').checked?'fiche-complete':'fiche-detaillee';
+    return mode==='creer-sujets'?'sujets':exerciceCourant().value;
+  };
+  const arretsCourants=()=>exerciceDemande()==='commentaire-compare'&&$('arretsNoms').checked?[$('arret1').value.trim(),$('arret2').value.trim()]:[];
   const controllers=new Set();
   function message(id,text,error=false){const el=$(id);el.textContent=text||'';el.hidden=!text;el.classList.toggle('error',error);}
   async function api(path,body){
@@ -156,9 +163,10 @@
     $('champs').disabled=!actif||working||importing;
     $('choixMode').disabled=working||importing;
     $('choixExercices').disabled=working||importing;
+    $('choixFiche').disabled=working||importing;
     $('recharges').hidden=!actif;
     $('etat').textContent=!session?(paiementEnRetour?'Connecte-toi avec l’adresse email du paiement. Ton compte sera créé à cette étape si tu n’en as pas encore.':'Choisis une formule pour commencer. Si tu es déjà abonné, connecte-toi à ton espace.'):
-      actif?'Ton espace est prêt. Choisis de rédiger une copie ou de corriger ton travail.':
+      actif?'Ton espace est prêt. Choisis ce que tu veux préparer.':
       state?.statut==='impaye'?'Ton paiement doit être régularisé. Ouvre la gestion de ton abonnement.':'Choisis une formule pour commencer à travailler ton exercice.';
     document.querySelectorAll('[data-choisir]').forEach(button=>{
       const code=button.dataset.choisir,plan=config?.formules?.[code],actuelle=actif&&state.formule===code;
@@ -366,15 +374,33 @@
   $('retrouverAbonnement').addEventListener('click',()=>activerAbonnement({action:'retrouver_abonnement'}));
   $('gerer').addEventListener('click',()=>payment({type:'portal'},$('gerer')));
   document.querySelectorAll('[data-recharge]').forEach(button=>button.addEventListener('click',()=>payment({type:'portalis_recharge',formule:state.formule,nombre:Number(button.dataset.recharge)},button)));
+  const libellesCreation={
+    'creer-fiche':{
+      titre:'Créer une fiche',bouton:'Créer ma fiche',
+      aide:'La fiche détaillée développe le chapitre point par point. La fiche complète réunit les règles et leurs conditions dans un texte plus court. Une fiche compte pour une seule réponse.',
+      consigne:'Précise les points que tu veux revoir.',
+    },
+    'creer-sujets':{
+      titre:'Créer des sujets',bouton:'Créer mes sujets',
+      aide:'Tu peux indiquer un thème. Pour travailler sur ton cours, colle le texte ou joins son PDF. Une liste de sujets compte pour une seule réponse.',
+      consigne:'Par exemple, 5 sujets de dissertation sur ce chapitre.',
+    },
+  };
   function actualiserExercice(){
-    const exercice=exerciceCourant();
-    const compare=exercice.value==='commentaire-compare',corriger=modeCourant()==='corriger';
+    const mode=modeCourant(),creation=libellesCreation[mode],exercice=exerciceCourant();
+    const compare=exerciceDemande()==='commentaire-compare',corriger=mode==='corriger';
+    $('choixExercices').hidden=!!creation;
+    $('choixFiche').hidden=mode!=='creer-fiche';
+    $('creationAide').hidden=!creation;
+    $('creationAide').textContent=creation?.aide||'';
     const noms=compare&&$('arretsNoms').checked;
     $('choixArrets').hidden=!compare;$('nomsArrets').hidden=!noms;
     $('copieZone').hidden=!corriger;$('commentaireCompareAide').hidden=!compare||corriger;
-    $('modeSelectionne').textContent=corriger?'Corriger ma copie':'Rédiger une copie';
-    $('exerciceSelectionne').textContent=exercice.parentElement.textContent.trim();
-    $('texteLabel').textContent=noms?'Documents complémentaires (facultatifs)':corriger?'Le sujet et les documents à étudier':'Ton texte ou ton sujet';
+    $('modeSelectionne').textContent=creation?creation.titre:corriger?'Corriger ma copie':'Rédiger une copie';
+    $('separateurExercice').hidden=mode==='creer-sujets';
+    $('exerciceSelectionne').textContent=mode==='creer-fiche'?($('formatComplet').checked?'Fiche complète':'Fiche détaillée'):
+      creation?'':exercice.parentElement.textContent.trim();
+    $('texteLabel').textContent=creation?'Ton cours ou le thème à travailler':noms?'Documents complémentaires (facultatifs)':corriger?'Le sujet et les documents à étudier':'Ton texte ou ton sujet';
     const ajoutSujet=$('sujetUpload');
     const destination=corriger?$('sujetZone'):$('actionsSaisie');
     if(ajoutSujet.parentElement!==destination){
@@ -382,14 +408,19 @@
       else destination.prepend(ajoutSujet);
     }
     $('texte').rows=noms?4:12;
-    $('texte').placeholder=noms?'Tu peux ajouter la méthode de ton enseignant ou un document utile à la comparaison.':compare?'Colle les textes des arrêts à comparer. Tu peux aussi les ajouter en PDF.':'Colle ton arrêt, ton cas pratique ou ton sujet de dissertation.';
-    $('question').placeholder=corriger?'Ajoute les attentes de ton enseignant et le barème s’il est court. Tu peux joindre les documents plus longs avec le sujet.':compare?'Ajoute les consignes de ton enseignant ou les indications propres au sujet.':'Précise les points que tu veux travailler ou ajoute la consigne de ton chargé de TD.';
-    $('generer').textContent=corriger?'Corriger ma copie':compare?'Rédiger le commentaire comparé':'Rédiger ma copie';
+    $('texte').placeholder=creation?'Le dol en droit des contrats':noms?'Tu peux ajouter la méthode de ton enseignant ou un document utile à la comparaison.':compare?'Colle les textes des arrêts à comparer. Tu peux aussi les ajouter en PDF.':'Colle ton arrêt, ton cas pratique ou ton sujet de dissertation.';
+    $('question').placeholder=creation?creation.consigne:corriger?'Ajoute les attentes de ton enseignant et le barème s’il est court. Tu peux joindre les documents plus longs avec le sujet.':compare?'Ajoute les consignes de ton enseignant ou les indications propres au sujet.':'Précise les points que tu veux travailler ou ajoute la consigne de ton chargé de TD.';
+    $('generer').textContent=creation?creation.bouton:corriger?'Corriger ma copie':compare?'Rédiger le commentaire comparé':'Rédiger ma copie';
     volume();
   }
   const modeLien=new URLSearchParams(location.search).get('mode');
   let modeSauve;try{modeSauve=sessionStorage.getItem('tjd-portalis-mode');}catch(_){}
-  if((modeLien||modeSauve)==='corriger')$('modeCorriger').checked=true;
+  const initial=modeLien||modeSauve;
+  if(Object.hasOwn(modes,initial)){
+    Object.values(modes).forEach(id=>{$(id).checked=id===modes[initial];});
+  }
+  $('formatDetaille').addEventListener('change',actualiserExercice);
+  $('formatComplet').addEventListener('change',actualiserExercice);
   document.querySelectorAll('input[name="mode"]').forEach(input=>input.addEventListener('change',()=>{
     try{sessionStorage.setItem('tjd-portalis-mode',modeCourant());}catch(_){}
     actualiserExercice();
@@ -456,12 +487,13 @@
     if(v.expire){renderDocuments();message('travailMessage',MESSAGE_PDF_EXPIRE,true);return;}
     if(!v.complet||v.chars>30000||v.pages>15)return;
     const current=epoch,id=crypto.randomUUID();working=true;savePending(id);renderState();renderDocuments();
-    $('resultat').hidden=true;message('travailMessage',modeCourant()==='corriger'?
-      'Portalis IA examine ta copie et prépare les explications de sa correction. Le rapport et la note sont ensuite relus. Garde cette page ouverte pendant la préparation.':exerciceCourant().value==='commentaire-compare'?
+    $('resultat').hidden=true;message('travailMessage',estCreation(modeCourant())?
+      'Ta réponse est en préparation. Garde cette page ouverte.':modeCourant()==='corriger'?
+      'Portalis IA examine ta copie et prépare les explications de sa correction. Le rapport et la note sont ensuite relus. Garde cette page ouverte pendant la préparation.':exerciceDemande()==='commentaire-compare'?
       arretsCourants().length?'Portalis IA recherche les textes des arrêts, puis rédige et relit ton commentaire comparé. Les liens vers les décisions accompagneront le résultat. Garde cette page ouverte pendant la préparation.':'Portalis IA rédige puis relit ton commentaire comparé. La préparation peut donc prendre plusieurs minutes. Garde cette page ouverte.':
       'Portalis IA travaille sur ton exercice. Garde cette page ouverte pendant la préparation de la réponse.');
     try{
-      const result=await api('/api/generer',construireDemande({demandeId:id,mode:modeCourant(),exercice:exerciceCourant().value,texte:$('texte').value,copie:$('copie').value,question:$('question').value,documents,arrets:arretsCourants()}));
+      const result=await api('/api/generer',construireDemande({demandeId:id,mode:modeCourant(),exercice:exerciceDemande(),texte:$('texte').value,copie:$('copie').value,question:$('question').value,documents,arrets:arretsCourants()}));
       if(current!==epoch)return;clearPending();if(result.etat)state=result.etat;compteurEnAttente=!result.etat;renderAnswer(result.reponse);message('travailMessage','Ta réponse est prête. Un crédit a été utilisé.');
     }catch(error){
       if(current!==epoch)return;

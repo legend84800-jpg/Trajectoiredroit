@@ -10,7 +10,7 @@ const proposition=()=>({origine:'propose',extraitBareme:'',criteres:[critere('Dr
 function charger({docs=[],rpc,fetch}={}){
   const fichier=path.join(__dirname,'../api/_portalis-generation.js'),real=require('node:module').createRequire(fichier),module={exports:{}};
   const store={...real('./_portalis-store'),documents:async(_user,ids)=>docs.filter(d=>ids.includes(d.id)),rpc:rpc||(async()=>({}))};
-  const requireStub=n=>n==='./_portalis-store'?store:n==='./_portalis-corpus'?{...real(n),rechercher:async()=>({version:'test',passages:[]})}:real(n);requireStub.resolve=real.resolve;
+  const requireStub=n=>n==='./_portalis-skills'?{chargerMethode:async()=>({system:'',style:''})}:n==='./_portalis-redaction'?{relireEtVerifier:async(_,{reponse,annexes=''})=>({reponse:reponse+annexes,usage:{input_tokens:0,output_tokens:0}})}:n==='./_portalis-store'?store:n==='./_portalis-corpus'?{...real(n),rechercher:async()=>({version:'test',passages:[]})}:real(n);requireStub.resolve=real.resolve;
   vm.runInNewContext(fs.readFileSync(fichier,'utf8'),{module,require:requireStub,Buffer,AbortSignal,setTimeout,clearTimeout,URLSearchParams,console:{error(){}},process:{env:{ANTHROPIC_API_KEY:'fixture'}},fetch});return module.exports;
 }
 const demande=extra=>({mode:'corriger',exercice:'fiche',demandeId:ID,texte:sujet,copie,...extra});

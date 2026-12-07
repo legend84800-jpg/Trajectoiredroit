@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/portalis.css?v=bdef8f28">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="assets/js/portalis.js?v=96886343" defer></script>
+  <script src="assets/js/portalis.js?v=22d53278" defer></script>
   <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
 </head>
 <body>
@@ -84,7 +84,7 @@
       <p id="paiementMessage" class="message" role="status" hidden></p>
       <p class="formules-volume"><strong>70 réponses par mois</strong> dans chaque formule</p>
       <p class="terms">Abonnement mensuel · Résiliation depuis ton espace, avec accès jusqu’à la fin de la période payée.</p>
-      <div class="common"><strong>Les mêmes outils dans chaque formule</strong><span>Commentaire d’arrêt</span><span>Fiche d’arrêt</span><span>Cas pratique</span><span>Dissertation</span><span>Commentaire d’arrêt comparé</span></div>
+      <div class="common"><strong>Les mêmes outils dans chaque formule</strong><span>Commentaire d’arrêt</span><span>Fiche d’arrêt</span><span>Cas pratique</span><span>Dissertation</span><span>Commentaire d’arrêt comparé</span><span>Fiches de révision</span><span>Sujets d’entraînement</span></div>
       <p class="common-note">Chaque formule accepte jusqu’à 15 pages et 30 000 caractères par demande, espaces compris. Tous les documents sont comptés ensemble.</p>
       <form id="choix" class="choice" hidden tabindex="-1" aria-labelledby="choixNom">
         <div class="choice-copy">
@@ -98,19 +98,21 @@
     </section>
     </div>
     <section id="espace" class="workspace" tabindex="-1">
-      <div class="section-head"><div><h2>Sur quel exercice travailles-tu ?</h2></div><div class="workspace-actions"><img src="assets/portalis-ia-robot-juriste.webp" alt="" width="58" height="87" loading="lazy"><a id="connexion" class="button button-outline" href="mon-compte.html?retour=portalis">Me connecter</a></div></div>
+      <div class="section-head"><div><h2>Ton espace Portalis IA</h2></div><div class="workspace-actions"><img src="assets/portalis-ia-robot-juriste.webp" alt="" width="58" height="87" loading="lazy"><a id="connexion" class="button button-outline" href="mon-compte.html?retour=portalis">Me connecter</a></div></div>
       <p id="etat" class="workspace-state" role="status">Choisis une formule pour commencer. Si tu es déjà abonné, connecte-toi à ton espace.</p>
       <button id="retrouverAbonnement" type="button" class="text-button" hidden>Retrouver mon abonnement</button>
       <div id="abonnement" class="subscription" hidden><div><strong id="formuleActive"></strong><p id="quota"></p><p id="renouvellement"></p></div><button id="gerer" class="text-button" type="button">Gérer mon abonnement</button></div>
       <p class="workspace-privacy">Le texte de ta demande est envoyé à Anthropic pour préparer la réponse. <a href="confidentialite.html#portalis">Voir le traitement de tes documents</a>.</p>
       <form id="exerciceForm" class="editor">
         <details id="reglages" class="editor-options" open>
-          <summary><span id="modeSelectionne">Rédiger une copie</span> · <span id="exerciceSelectionne">Commentaire d’arrêt</span></summary>
+          <summary><span id="modeSelectionne">Rédiger une copie</span><span id="separateurExercice"> · </span><span id="exerciceSelectionne">Commentaire d’arrêt</span></summary>
           <div class="editor-settings">
             <fieldset id="choixMode" class="editor-choices">
               <legend>Que souhaites-tu faire ?</legend>
               <label class="editor-option"><input id="modeRediger" name="mode" type="radio" value="rediger" checked>Rédiger une copie</label>
               <label class="editor-option"><input id="modeCorriger" name="mode" type="radio" value="corriger">Corriger ma copie</label>
+              <label class="editor-option"><input id="modeFiche" name="mode" type="radio" value="creer-fiche">Créer une fiche</label>
+              <label class="editor-option"><input id="modeSujets" name="mode" type="radio" value="creer-sujets">Créer des sujets</label>
             </fieldset>
             <fieldset id="choixExercices" class="editor-choices">
               <legend>L’exercice</legend>
@@ -120,9 +122,15 @@
               <label class="editor-option"><input name="exercice" type="radio" value="dissertation">Dissertation</label>
               <label class="editor-option"><input name="exercice" type="radio" value="commentaire-compare">Commentaire d’arrêt comparé</label>
             </fieldset>
+            <fieldset id="choixFiche" class="editor-choices" hidden>
+              <legend>Le format de la fiche</legend>
+              <label class="editor-option"><input id="formatDetaille" name="formatFiche" type="radio" value="fiche-detaillee" checked>Fiche détaillée</label>
+              <label class="editor-option"><input id="formatComplet" name="formatFiche" type="radio" value="fiche-complete">Fiche complète</label>
+            </fieldset>
           </div>
         </details>
         <fieldset id="champs" disabled>
+          <p id="creationAide" class="editor-note" hidden></p>
           <p id="commentaireCompareAide" class="editor-note" hidden>Ajoute les arrêts à comparer pour obtenir un commentaire entièrement rédigé. Tu peux aussi joindre la méthode de ton enseignant pour que le corrigé suive ses consignes. Le corrigé est ensuite relu avant son affichage. Sa préparation peut donc prendre plusieurs minutes.</p>
           <fieldset id="choixArrets" class="task-modes" hidden>
             <legend>Comment souhaites-tu fournir les arrêts ?</legend>
@@ -161,7 +169,7 @@
         </fieldset>
         <p id="travailMessage" class="message" role="status" hidden></p>
       </form>
-      <article id="resultat" class="result" hidden tabindex="-1"><div class="result-head"><h3>Ta réponse</h3><button id="copier" class="text-button" type="button">Copier la réponse</button></div><div id="reponse" class="answer-copy"></div><p class="result-note">Compare le corrigé à ton cours et vérifie les références avant de reprendre les passages qui t’aident.</p></article>
+      <article id="resultat" class="result" hidden tabindex="-1"><div class="result-head"><h3>Ta réponse</h3><button id="copier" class="text-button" type="button">Copier la réponse</button></div><div id="reponse" class="answer-copy"></div><p class="result-note">Compare la réponse à ton cours et vérifie les références avant de reprendre les passages qui t’aident.</p></article>
       <div id="recharges" class="recharges" hidden><div><h3>Besoin de réponses supplémentaires ?</h3><p>Ajoute une recharge ponctuelle. Son solde reste disponible avec la même formule active.</p></div><div class="recharge-actions"><button type="button" class="button button-outline" data-recharge="20"></button><button type="button" class="button button-outline" data-recharge="60"></button></div></div>
     </section>
     <section class="questions" aria-label="Questions sur Portalis IA"><h2>Avant de choisir ta formule</h2>

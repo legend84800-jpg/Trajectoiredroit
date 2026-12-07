@@ -27,6 +27,10 @@
       "maxDuration": 800,
       "includeFiles": "{api/_portalis-pdf-worker.js,node_modules/@napi-rs/canvas*/**/*,node_modules/@tesseract.js-data/fra/4.0.0_best_int/*.gz,node_modules/tesseract.js/src/**/*,node_modules/tesseract.js-core/*.wasm}"
     },
+    "api/portalis-redaction.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{.env,.env.*,node_modules/**,build/**,.git/**,.vercel/**,.claude/**,assets/**,test/**,jeu/**,scripts/**,supabase/**,**/*.html,**/*.js,**/*.json,**/*.md,**/*.txt,**/*.css,**/*.map,**/*.png,**/*.jpg,**/*.svg,**/*.ico,**/*.xml,**/*.pdf,.DS_Store}"
+    },
     "api/personnaliser-pdf.py": {
       "maxDuration": 60,
       "excludeFiles": "{.env,.env.*,node_modules/**,build/**,.git/**,.vercel/**,.claude/**,assets/**,test/**,jeu/**,scripts/**,supabase/**,**/*.html,**/*.js,**/*.json,**/*.md,**/*.txt,**/*.css,**/*.map,**/*.png,**/*.jpg,**/*.svg,**/*.ico,**/*.xml,**/*.pdf,.DS_Store}"

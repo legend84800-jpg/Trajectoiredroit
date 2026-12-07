@@ -1,0 +1,65 @@
+const {createHash,createHmac}=require('node:crypto');
+const {MODELE_RELECTURE}=require('./_portalis-config');
+const {sha256:version}=require('./_portalis-skills-manifest.json');
+
+const ETAPES=['vale','anti-ia','style-positif'];
+const INSTRUCTIONS=[
+  'Relis ce texte du point de vue de l’étudiant. Applique la checklist de Rédaction Julien à chaque phrase. Reprends ensuite la réponse entière et corrige ce qui manque de clarté.',
+  'Vérifie les passages où l’étudiant doit deviner qui agit ou quelles conséquences suivent. Conserve les citations fidèles au dossier et les différences de droit qui changent la solution.',
+  'Rends le texte final intégral. Dans une liste de sujets, commence par le premier énoncé. Le dossier sert de source et le rapport de contrôle désigne les passages à reprendre.',
+  'Garde les références vérifiées. Appuie-toi sur les faits et les extraits de droit. Laisse les consignes internes dans le dossier de travail.',
+  'Quand le rapport relève trop de phrases sans liaison, donne à chaque paragraphe une fonction précise. Relie les faits à la règle par une cause ou une conséquence que le lecteur peut suivre.',
+];
+
+function signer(cle,instant,corps){
+  return createHmac('sha256',cle).update('portalis:redaction:v1\n'+instant+'\n'+corps).digest('hex');
+}
+
+async function verifierTexte(texte){
+  const cle=process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if(!cle)throw Error('configuration_redaction');
+  const instant=String(Math.floor(Date.now()/1000));
+  const corps=JSON.stringify({texte,version});
+  const base=process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_URL?
+    'https://'+process.env.VERCEL_URL:'https://trajectoiredroit.com';
+  const resultat=await fetch(base+'/api/portalis-redaction',{
+    method:'POST',redirect:'error',signal:AbortSignal.timeout(55000),
+    headers:{'Content-Type':'application/json','X-Portalis-Instant':instant,'X-Portalis-Signature':signer(cle,instant,corps)},
+    body:corps,
+  });
+  if(!resultat.ok)throw Error('verificateurs_indisponibles');
+  const donnees=await resultat.json();
+  if(donnees.sha256!==createHash('sha256').update(texte).digest('hex')||
+    typeof donnees.valide!=='boolean'||!Array.isArray(donnees.etapes)||
+    (donnees.valide&&donnees.etapes.join(',')!==ETAPES.join(',')))throw Error('controle_redaction_incomplet');
+  return donnees;
+}
+
+async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',consigne=''},controle=verifierTexte){
+  const usage={input_tokens:0,output_tokens:0};
+  let rapport='';
+  for(let passage=0;passage<3;passage++){
+    const system=INSTRUCTIONS.join('\n\n')+'\n\n'+consigne+'\n\n'+style;
+    const message=JSON.stringify({dossier,reponse,annexes,rapport});
+    const resultat=await appeler('',{
+      model:MODELE_RELECTURE,stream:true,thinking:{type:'adaptive'},output_config:{effort:'medium'},
+      system:[{type:'text',text:system,cache_control:{type:'ephemeral'}}],
+      messages:[{role:'user',content:message}],
+      max_tokens: Math.max(8000,Math.min(60000,Math.ceil(reponse.length/2)+4000)),
+    },170000);
+    const corrigé=resultat.content?.filter(bloc=>bloc.type==='text').map(bloc=>bloc.text).join('\n\n').trim();
+    if(resultat.stop_reason!=='end_turn'||!corrigé||corrigé.length<20||corrigé.length>100000)throw Error('relecture_redaction_incomplete');
+    for(const cle of Object.keys(usage)){
+      const nombre=resultat.usage?.[cle];
+      if(!Number.isSafeInteger(nombre)||nombre<0)throw Error('usage_relecture_redaction');
+      usage[cle]+=nombre;
+    }
+    const finale=corrigé+annexes;
+    const verification=await controle(finale);
+    if(verification.valide)return {reponse:finale,usage};
+    reponse=corrigé;
+    rapport=verification.rapport||verification.etapes.join(', ');
+  }
+  throw Error('redaction_a_reprendre');
+}
+module.exports={relireEtVerifier,signer};

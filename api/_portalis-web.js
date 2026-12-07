@@ -51,7 +51,7 @@ function sourcesLues(contenus){
   }
   return sources;
 }
-async function genererAvecRecherche(anthropic,payload,{timeoutMs=DELAI_TOTAL,maintenant=Date.now,allowedDomains,budgetTotal=payload?.max_tokens,lireSources=false}={}) {
+async function genererAvecRecherche(anthropic,payload,{timeoutMs=DELAI_TOTAL,maintenant=Date.now,allowedDomains,budgetTotal=payload?.max_tokens,lireSources=false,autoriser=true}={}) {
   if(typeof anthropic!=='function'||!payload||!Array.isArray(payload.messages)||
     !Number.isSafeInteger(payload.max_tokens)||payload.max_tokens<1||
     !Number.isFinite(timeoutMs)||timeoutMs<=0||!Number.isSafeInteger(budgetTotal)||budgetTotal<payload.max_tokens)throw new Error('configuration_recherche');
@@ -65,9 +65,9 @@ async function genererAvecRecherche(anthropic,payload,{timeoutMs=DELAI_TOTAL,mai
     const jetons=Math.min(payload.max_tokens,budgetTotal-usage.output_tokens);
     const recherches=OUTIL_WEB.max_uses-Math.max(usage.server_tool_use.web_search_requests,termines.size);
     if(jetons<=0||recherches<=0)throw incomplet(jetons<=0?'budget_epuise':'recherches_epuisees');
-    const resultat=await anthropic('',{...payload,messages,max_tokens:jetons,
-      tools:[{...OUTIL_WEB,max_uses:recherches,...(allowedDomains?.length?{allowed_domains:allowedDomains.slice()}:{})},
-        ...(lireSources?[{...OUTIL_LECTURE,...(allowedDomains?.length?{allowed_domains:allowedDomains.slice()}:{})}]:[])]},restant);
+    const domaine=allowedDomains?.length?{allowed_domains:allowedDomains.slice()}:{};
+    const outils=[{...OUTIL_WEB,max_uses:recherches,...domaine},...(lireSources?[{...OUTIL_LECTURE,...domaine}]:[])];
+    const resultat=await anthropic('',{...payload,messages,max_tokens:jetons,...(autoriser?{tools:outils}:{})},restant);
     if(maintenant()-debut>=limite)throw delaiDepasse();
     if(!resultat||!Array.isArray(resultat.content))throw incomplet('contenu_absent');
     usage.input_tokens+=compteur(resultat.usage?.input_tokens);

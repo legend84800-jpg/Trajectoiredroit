@@ -1,4 +1,4 @@
-const LIMITES = Object.freeze({ reponses: 70, caracteres: 30000, pages: 15, octetsPDF: 20 * 1024 * 1024, jetonsEntree: 20000, jetonsEntreeCorrection: 40000, jetonsEntreeRelecture: 40000 });
+const LIMITES = Object.freeze({ reponses: 70, caracteres: 30000, pages: 15, octetsPDF: 20 * 1024 * 1024, jetonsEntree: 20000, jetonsEntreeCanonique: 420000, jetonsEntreeCorrection: 40000, jetonsEntreeRelecture: 40000 });
 // Tarifs mensuels choisis par Julien, exprimés en centimes.
 const FORMULES = Object.freeze({
   portalis: Object.freeze({ nom: "Portalis IA", effort: "medium", prix: 800, recharges: {20:300,60:800} }),
@@ -10,9 +10,13 @@ const MODELE = "claude-sonnet-5-5";
 const MODELE_RELECTURE = "claude-opus-5-5";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 function formuleValide(v) { return typeof v === "string" && Object.hasOwn(FORMULES, v); }
+const EXERCICES_CREATION = Object.freeze(['fiche-detaillee', 'fiche-complete', 'sujets']);
 function budgetSortie(exercice,formule,mode='rediger') {
-  if (!formuleValide(formule)||!['fiche','commentaire','commentaire-compare','cas','dissertation'].includes(exercice)) throw new Error('configuration_budget');
-  if(!['rediger','corriger'].includes(mode))throw new Error('configuration_budget');
+  const creation=EXERCICES_CREATION.includes(exercice);
+  if (!formuleValide(formule)||(!creation&&!['fiche','commentaire','commentaire-compare','cas','dissertation'].includes(exercice))) throw new Error('configuration_budget');
+  if(!['rediger','corriger'].includes(mode)||(creation&&mode!=='rediger'))throw new Error('configuration_budget');
+  if(exercice==='sujets')return {portalis:8000,classique:10000,pro:14000}[formule];
+  if(creation)return {portalis:16000,classique:22000,pro:32000}[formule];
   const budgets=mode==='corriger'?{portalis:42000,classique:48000,pro:60000}:exercice==='fiche'?{portalis:6000,classique:8000,pro:10000}:
     exercice==='commentaire-compare'?{portalis:42000,classique:48000,pro:60000}:{portalis:12000,classique:14000,pro:24000};
   return budgets[formule];
@@ -21,4 +25,4 @@ function configurationPublique() {
   return {abonnementsOuverts:ABONNEMENTS_OUVERTS,limites:{reponses:LIMITES.reponses,caracteres:LIMITES.caracteres,pages:LIMITES.pages,octetsPDF:LIMITES.octetsPDF},
     formules:Object.fromEntries(Object.entries(FORMULES).map(([code,p])=>[code,{nom:p.nom,prix:p.prix,recharges:p.recharges}]))};
 }
-module.exports = { ABONNEMENTS_OUVERTS, LIMITES, FORMULES, MODELE, MODELE_RELECTURE, UUID, formuleValide, budgetSortie, configurationPublique };
+module.exports = { ABONNEMENTS_OUVERTS, LIMITES, FORMULES, MODELE, MODELE_RELECTURE, UUID, EXERCICES_CREATION, formuleValide, budgetSortie, configurationPublique };
