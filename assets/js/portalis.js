@@ -124,8 +124,10 @@
   let formuleInitiale=paramsInitiaux.get('formule'),compteCharge=false,boutonPaiement=null;
   let pdfARemplacer=null,alerteExpiration;
   const retraitsEnCours=new Set();
+  const exercices=[...document.querySelectorAll('input[name="exercice"]')];
+  const exerciceCourant=()=>exercices.find(choix=>choix.checked);
   const modeCourant=()=>$('modeCorriger').checked?'corriger':'rediger';
-  const arretsCourants=()=>$('exercice').value==='commentaire-compare'&&$('arretsNoms').checked?[$('arret1').value.trim(),$('arret2').value.trim()]:[];
+  const arretsCourants=()=>exerciceCourant().value==='commentaire-compare'&&$('arretsNoms').checked?[$('arret1').value.trim(),$('arret2').value.trim()]:[];
   const controllers=new Set();
   function message(id,text,error=false){const el=$(id);el.textContent=text||'';el.hidden=!text;el.classList.toggle('error',error);}
   async function api(path,body){
@@ -150,7 +152,8 @@
     $('retrouverAbonnement').hidden=!session||!state||actif||state.statut==='impaye';
     $('abonnement').hidden=!state?.formule;
     $('champs').disabled=!actif||working||importing;
-    $('modeRediger').disabled=working||importing;$('modeCorriger').disabled=working||importing;
+    $('choixMode').disabled=working||importing;
+    $('choixExercices').disabled=working||importing;
     $('recharges').hidden=!actif;
     $('etat').textContent=!session?(paiementEnRetour?'Connecte-toi avec l’adresse email du paiement. Ton compte sera créé à cette étape si tu n’en as pas encore.':'Choisis une formule pour commencer. Si tu es déjà abonné, connecte-toi à ton espace.'):
       actif?'Ton espace est prêt. Choisis de rédiger une copie ou de corriger ton travail.':
@@ -216,7 +219,9 @@
     const mode=modeCourant(),maintenant=Date.now();
     const {chars,pages,complet}=volumeDemande({mode,texte:$('texte').value,copie:$('copie').value,question:$('question').value,documents,arrets:arretsCourants()});
     const expire=documents.some(doc=>doc.expireLe<=maintenant&&(mode==='corriger'||doc.role!=='copie'));
-    $('volume').textContent=`${new Intl.NumberFormat('fr-FR').format(chars)} / 30 000 caractères · ${pages} / 15 pages`;
+    const limite=chars>30000?'Ramène ta demande à 30 000 caractères.':
+      pages>15?'Réduis le contenu de ta demande à 15 pages.':'';
+    message('limiteDemande',limite,!!limite);
     $('generer').disabled=chars>30000||pages>15||!complet||expire||working||importing||!state?.actif;
     return {chars,pages,complet,expire};
   }
@@ -360,14 +365,21 @@
   $('gerer').addEventListener('click',()=>payment({type:'portal'},$('gerer')));
   document.querySelectorAll('[data-recharge]').forEach(button=>button.addEventListener('click',()=>payment({type:'portalis_recharge',formule:state.formule,nombre:Number(button.dataset.recharge)},button)));
   function actualiserExercice(){
-    const compare=$('exercice').value==='commentaire-compare',corriger=modeCourant()==='corriger';
+    const exercice=exerciceCourant();
+    const compare=exercice.value==='commentaire-compare',corriger=modeCourant()==='corriger';
     const noms=compare&&$('arretsNoms').checked;
     $('choixArrets').hidden=!compare;$('nomsArrets').hidden=!noms;
     $('copieZone').hidden=!corriger;$('commentaireCompareAide').hidden=!compare||corriger;
-    $('modeAide').textContent=corriger?'La correction reprend les passages de ta copie, explique les défauts et propose des réécritures. Elle comprend aussi une note indicative sur 20, avec le détail des points. La préparation peut prendre plusieurs minutes.':'Choisis ton exercice, puis ajoute le sujet.';
+    $('modeSelectionne').textContent=corriger?'Corriger ma copie':'Rédiger une copie';
+    $('exerciceSelectionne').textContent=exercice.parentElement.textContent.trim();
     $('texteLabel').textContent=noms?'Documents complémentaires (facultatifs)':corriger?'Le sujet et les documents à étudier':'Ton texte ou ton sujet';
-    $('pdfLabel').textContent=noms?'Ajouter la méthode ou un document':corriger?'Ajouter un PDF du sujet':'Ajouter un PDF';
-    $('texte').rows=noms?4:9;
+    const ajoutSujet=$('sujetUpload');
+    const destination=corriger?$('sujetZone'):$('actionsSaisie');
+    if(ajoutSujet.parentElement!==destination){
+      if(corriger)destination.append(ajoutSujet);
+      else destination.prepend(ajoutSujet);
+    }
+    $('texte').rows=noms?4:12;
     $('texte').placeholder=noms?'Tu peux ajouter la méthode de ton enseignant ou un document utile à la comparaison.':compare?'Colle les textes des arrêts à comparer. Tu peux aussi les ajouter en PDF.':'Colle ton arrêt, ton cas pratique ou ton sujet de dissertation.';
     $('question').placeholder=corriger?'Ajoute les attentes de ton enseignant et le barème s’il est court. Tu peux joindre les documents plus longs avec le sujet.':compare?'Ajoute les consignes de ton enseignant ou les indications propres au sujet.':'Précise les points que tu veux travailler ou ajoute la consigne de ton chargé de TD.';
     $('generer').textContent=corriger?'Corriger ma copie':compare?'Rédiger le commentaire comparé':'Rédiger ma copie';
@@ -380,28 +392,55 @@
     try{sessionStorage.setItem('tjd-portalis-mode',modeCourant());}catch(_){}
     actualiserExercice();
   }));
-  if(new URLSearchParams(location.search).get('exercice')==='commentaire-compare')$('exercice').value='commentaire-compare';
-  $('exercice').addEventListener('change',actualiserExercice);actualiserExercice();
+  if(paramsInitiaux.get('exercice')==='commentaire-compare'){
+    exercices.forEach(choix=>{choix.checked=choix.value==='commentaire-compare';});
+  }
+  exercices.forEach(choix=>choix.addEventListener('change',actualiserExercice));
+  const ecranEtroit=window.matchMedia?.('(max-width: 600px)');
+  if(ecranEtroit){
+    $('reglages').open=!ecranEtroit.matches;
+    ecranEtroit.addEventListener('change',event=>{$('reglages').open=!event.matches;});
+  }
+  actualiserExercice();
   document.querySelectorAll('input[name="saisieArrets"]').forEach(input=>input.addEventListener('change',actualiserExercice));
   $('arret1').addEventListener('input',volume);$('arret2').addEventListener('input',volume);
   $('texte').addEventListener('input',volume);$('copie').addEventListener('input',volume);$('question').addEventListener('input',volume);
   async function importerPDF(input,role,remplacement){
-    const file=input.files[0];if(!file||working||importing||!state?.actif)return;
+    const fichiers=Array.from(input.files||[]);
+    if(!fichiers.length||working||importing||!state?.actif)return;
+    input.value='';
     const current=epoch;
-    if(file.size>20971520||!file.name.toLowerCase().endsWith('.pdf')){message('travailMessage','Choisis un PDF de 20 Mo maximum.',true);input.value='';return;}
-    const expireLe=Date.now()+DUREE_PDF;
-    importing=true;renderState();renderDocuments();message('travailMessage','Import et lecture du PDF…');
+    const selection=remplacement?fichiers.slice(0,1):fichiers;
+    const echecs=[];
+    importing=true;renderState();renderDocuments();
+    message('travailMessage',selection.length===1?'Import et lecture du PDF…':'Import et lecture des PDF…');
     try{
-      const upload=await api('/api/generer',{action:'upload',nom:file.name,taille:file.size});if(current!==epoch)return;
-      const result=await sb.storage.from('portalis-documents').uploadToSignedUrl(upload.chemin,upload.token,file,{contentType:'application/pdf',upsert:false});
-      if(result.error)throw new Error('L’import a échoué. Tu peux réessayer.');if(current!==epoch)return;
-      const doc=await api('/api/generer',{action:'importer',documentId:upload.id});if(current!==epoch)return;
-      const importe={...doc,nom:file.name,role,expireLe};
-      if(remplacement)documents=documents.map(d=>d.id===remplacement.id?importe:d);
-      else documents.push(importe);
-      message('travailMessage','Le PDF est prêt. Vérifie le volume total avant de lancer la réponse.');
-    }catch(error){if(current===epoch)message('travailMessage',error.message,true);}
-    finally{if(current===epoch){importing=false;input.value='';renderDocuments();renderState();volume();}}
+      for(const file of selection){
+        if(file.size>20971520||!file.name.toLowerCase().endsWith('.pdf')){
+          echecs.push(`« ${file.name} » doit être un PDF de 20 Mo au maximum.`);
+          continue;
+        }
+        const expireLe=Date.now()+DUREE_PDF;
+        try{
+          const upload=await api('/api/generer',{action:'upload',nom:file.name,taille:file.size});
+          if(current!==epoch)return;
+          const result=await sb.storage.from('portalis-documents').uploadToSignedUrl(upload.chemin,upload.token,file,{contentType:'application/pdf',upsert:false});
+          if(current!==epoch)return;
+          if(result.error)throw new Error('L’import a échoué. Tu peux réessayer.');
+          const doc=await api('/api/generer',{action:'importer',documentId:upload.id});
+          if(current!==epoch)return;
+          const importe={...doc,nom:file.name,role,expireLe};
+          if(remplacement)documents=documents.map(d=>d.id===remplacement.id?importe:d);
+          else documents.push(importe);
+        }catch(error){
+          if(current!==epoch)return;
+          echecs.push(`« ${file.name} » · ${error.message}`);
+        }
+      }
+      const reussis=selection.length-echecs.length;
+      const confirmation=reussis===1?'Un PDF a été ajouté.':reussis>1?`${reussis} PDF ont été ajoutés.`:'';
+      message('travailMessage',[confirmation,...echecs].filter(Boolean).join('\n'),echecs.length>0);
+    }finally{if(current===epoch){importing=false;renderDocuments();renderState();volume();}}
   }
   $('pdf').addEventListener('change',()=>importerPDF($('pdf'),'sujet'));
   $('pdfCopie').addEventListener('change',()=>importerPDF($('pdfCopie'),'copie'));
@@ -416,11 +455,11 @@
     if(!v.complet||v.chars>30000||v.pages>15)return;
     const current=epoch,id=crypto.randomUUID();working=true;savePending(id);renderState();renderDocuments();
     $('resultat').hidden=true;message('travailMessage',modeCourant()==='corriger'?
-      'Portalis IA examine ta copie et prépare les explications de sa correction. Le rapport et la note sont ensuite relus. Garde cette page ouverte pendant la préparation.':$('exercice').value==='commentaire-compare'?
+      'Portalis IA examine ta copie et prépare les explications de sa correction. Le rapport et la note sont ensuite relus. Garde cette page ouverte pendant la préparation.':exerciceCourant().value==='commentaire-compare'?
       arretsCourants().length?'Portalis IA recherche les textes des arrêts, puis rédige et relit ton commentaire comparé. Les liens vers les décisions accompagneront le résultat. Garde cette page ouverte pendant la préparation.':'Portalis IA rédige puis relit ton commentaire comparé. La préparation peut donc prendre plusieurs minutes. Garde cette page ouverte.':
       'Portalis IA travaille sur ton exercice. Garde cette page ouverte pendant la préparation de la réponse.');
     try{
-      const result=await api('/api/generer',construireDemande({demandeId:id,mode:modeCourant(),exercice:$('exercice').value,texte:$('texte').value,copie:$('copie').value,question:$('question').value,documents,arrets:arretsCourants()}));
+      const result=await api('/api/generer',construireDemande({demandeId:id,mode:modeCourant(),exercice:exerciceCourant().value,texte:$('texte').value,copie:$('copie').value,question:$('question').value,documents,arrets:arretsCourants()}));
       if(current!==epoch)return;clearPending();if(result.etat)state=result.etat;compteurEnAttente=!result.etat;renderAnswer(result.reponse);message('travailMessage','Ta réponse est prête. Un crédit a été utilisé.');
     }catch(error){
       if(current!==epoch)return;

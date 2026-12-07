@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/portalis.css?v=79ff7e1c">
+  <link rel="stylesheet" href="assets/portalis.css?v=bdef8f28">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="assets/js/portalis.js?v=994f6c64" defer></script>
+  <script src="assets/js/portalis.js?v=397eb03e" defer></script>
   <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
 </head>
 <body>
@@ -84,7 +84,7 @@
       <p id="paiementMessage" class="message" role="status" hidden></p>
       <p class="formules-volume"><strong>60 réponses par mois</strong> dans chaque formule</p>
       <p class="terms">Abonnement mensuel · Résiliation depuis ton espace, avec accès jusqu’à la fin de la période payée.</p>
-      <div class="common"><strong>Les mêmes outils dans chaque formule</strong><span>Fiche d’arrêt</span><span>Commentaire d’arrêt</span><span>Commentaire d’arrêt comparé</span><span>Cas pratique</span><span>Dissertation</span></div>
+      <div class="common"><strong>Les mêmes outils dans chaque formule</strong><span>Commentaire d’arrêt</span><span>Fiche d’arrêt</span><span>Cas pratique</span><span>Dissertation</span><span>Commentaire d’arrêt comparé</span></div>
       <p class="common-note">Chaque formule accepte jusqu’à 15 pages et 30 000 caractères par demande, espaces compris. Tous les documents sont comptés ensemble.</p>
       <form id="choix" class="choice" hidden tabindex="-1" aria-labelledby="choixNom">
         <div class="choice-copy">
@@ -102,19 +102,31 @@
       <p id="etat" class="workspace-state" role="status">Choisis une formule pour commencer. Si tu es déjà abonné, connecte-toi à ton espace.</p>
       <button id="retrouverAbonnement" type="button" class="text-button" hidden>Retrouver mon abonnement</button>
       <div id="abonnement" class="subscription" hidden><div><strong id="formuleActive"></strong><p id="quota"></p><p id="renouvellement"></p></div><button id="gerer" class="text-button" type="button">Gérer mon abonnement</button></div>
+      <p class="workspace-privacy">Le texte de ta demande est envoyé à Anthropic pour préparer la réponse. <a href="confidentialite.html#portalis">Voir le traitement de tes documents</a>.</p>
       <form id="exerciceForm" class="editor">
-        <fieldset class="task-modes" aria-describedby="modeAide">
-          <legend>Que souhaites-tu faire ?</legend>
-          <label class="task-mode" for="modeRediger"><input id="modeRediger" name="mode" type="radio" value="rediger" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4-1 12-12a2.8 2.8 0 0 0-4-4L4 15l-1 6Z"/></svg><span><strong>Rédiger une copie</strong><span>Tu envoies le sujet pour obtenir un corrigé complet.</span></span></label>
-          <label class="task-mode" for="modeCorriger"><input id="modeCorriger" name="mode" type="radio" value="corriger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M8 8h3M8 12h2m2 4 2.5-.5 7-7a2.1 2.1 0 0 0-3-3l-7 7L11 16Z"/></svg><span><strong>Corriger ma copie</strong><span>Tu envoies le sujet et ta copie pour comprendre les reprises à faire.</span></span></label>
-        </fieldset>
-        <p id="modeAide" class="editor-note">Choisis ton exercice, puis ajoute le sujet.</p>
+        <details id="reglages" class="editor-options" open>
+          <summary><span id="modeSelectionne">Rédiger une copie</span> · <span id="exerciceSelectionne">Commentaire d’arrêt</span></summary>
+          <div class="editor-settings">
+            <fieldset id="choixMode" class="editor-choices">
+              <legend>Que souhaites-tu faire ?</legend>
+              <label class="editor-option"><input id="modeRediger" name="mode" type="radio" value="rediger" checked>Rédiger une copie</label>
+              <label class="editor-option"><input id="modeCorriger" name="mode" type="radio" value="corriger">Corriger ma copie</label>
+            </fieldset>
+            <fieldset id="choixExercices" class="editor-choices">
+              <legend>L’exercice</legend>
+              <label class="editor-option"><input name="exercice" type="radio" value="commentaire" checked>Commentaire d’arrêt</label>
+              <label class="editor-option"><input name="exercice" type="radio" value="fiche">Fiche d’arrêt</label>
+              <label class="editor-option"><input name="exercice" type="radio" value="cas">Cas pratique</label>
+              <label class="editor-option"><input name="exercice" type="radio" value="dissertation">Dissertation</label>
+              <label class="editor-option"><input name="exercice" type="radio" value="commentaire-compare">Commentaire d’arrêt comparé</label>
+            </fieldset>
+          </div>
+        </details>
         <fieldset id="champs" disabled>
-          <div class="exercise-row"><div><label for="exercice">L’exercice</label><select id="exercice" aria-describedby="commentaireCompareAide"><option value="fiche">Fiche d’arrêt</option><option value="commentaire">Commentaire d’arrêt</option><option value="commentaire-compare">Commentaire d’arrêt comparé</option><option value="cas">Cas pratique</option><option value="dissertation">Dissertation</option></select></div><p>15 pages et 30 000 caractères par demande.<br> <span class="correction-only">Le sujet et la copie sont comptés ensemble.</span></p></div>
           <p id="commentaireCompareAide" class="editor-note" hidden>Ajoute les arrêts à comparer pour obtenir un commentaire entièrement rédigé. Tu peux aussi joindre la méthode de ton enseignant pour que le corrigé suive ses consignes. Le corrigé est ensuite relu avant son affichage. Sa préparation peut donc prendre plusieurs minutes.</p>
           <fieldset id="choixArrets" class="task-modes" hidden>
             <legend>Comment souhaites-tu fournir les arrêts ?</legend>
-            <label class="task-mode" for="arretsTexte"><input id="arretsTexte" name="saisieArrets" type="radio" value="texte" checked><span><strong>Coller les textes ou ajouter un PDF</strong><span>Tu fournis les décisions à comparer.</span></span></label>
+            <label class="task-mode" for="arretsTexte"><input id="arretsTexte" name="saisieArrets" type="radio" value="texte" checked><span><strong>Coller les textes ou ajouter des PDF</strong><span>Tu fournis les décisions à comparer.</span></span></label>
             <label class="task-mode" for="arretsNoms"><input id="arretsNoms" name="saisieArrets" type="radio" value="noms"><span><strong>Donner les noms des arrêts</strong><span>Portalis retrouve leurs textes sur les sites officiels.</span></span></label>
           </fieldset>
           <div id="nomsArrets" hidden>
@@ -124,25 +136,28 @@
             </div>
             <p id="nomsArretsAide" class="editor-note">Tu peux préciser la date ou le numéro de chaque décision. Portalis recherche les arrêts puis prépare directement le commentaire. Les liens vers les textes retrouvés apparaîtront avec le résultat.</p>
           </div>
-          <div class="documents-grid">
-            <div class="document-pane">
-              <label for="texte" id="texteLabel">Ton texte ou ton sujet</label>
-              <textarea id="texte" rows="9" maxlength="30000" placeholder="Colle ton arrêt, ton cas pratique ou ton sujet de dissertation."></textarea>
-              <div class="editor-tools upload-row"><label class="upload" for="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span id="pdfLabel">Ajouter un PDF</span><input type="file" id="pdf" accept="application/pdf,.pdf"></label><span>20 Mo maximum</span></div>
-              <ul id="documents" class="documents" aria-label="Documents ajoutés"></ul>
+          <div class="editor-composer">
+            <div class="documents-grid">
+              <div id="sujetZone" class="document-pane">
+                <label for="texte" id="texteLabel">Ton texte ou ton sujet</label>
+                <textarea id="texte" rows="12" maxlength="30000" placeholder="Colle ton arrêt, ton cas pratique ou ton sujet de dissertation."></textarea>
+                <ul id="documents" class="documents" aria-label="Documents ajoutés"></ul>
+              </div>
+              <div id="copieZone" class="document-pane" hidden>
+                <label for="copie">Ta copie à corriger</label>
+                <textarea id="copie" rows="12" maxlength="30000" placeholder="Colle ici la copie que tu as rédigée."></textarea>
+                <ul id="documentsCopie" class="documents" aria-label="Documents de ta copie"></ul>
+                <div class="editor-tools upload-row"><label class="upload" for="pdfCopie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Ajouter les PDF de ma copie<input type="file" id="pdfCopie" accept="application/pdf,.pdf" multiple></label></div>
+              </div>
             </div>
-            <div id="copieZone" class="document-pane" hidden>
-              <label for="copie">Ta copie à corriger</label>
-              <textarea id="copie" rows="12" maxlength="30000" aria-describedby="copieAide" placeholder="Colle ici la copie que tu as rédigée."></textarea>
-              <div class="editor-tools upload-row"><label class="upload" for="pdfCopie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Ajouter le PDF de ma copie<input type="file" id="pdfCopie" accept="application/pdf,.pdf"></label><span>20 Mo maximum</span></div>
-              <ul id="documentsCopie" class="documents" aria-label="Documents de ta copie"></ul>
+            <p id="limiteDemande" class="message" role="status" hidden></p>
+            <div id="actionsSaisie" class="editor-dock">
+              <div id="sujetUpload" class="editor-tools upload-row"><label class="upload" for="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span id="pdfLabel">Ajouter des PDF</span><input type="file" id="pdf" accept="application/pdf,.pdf" multiple></label></div>
+              <details class="instructions"><summary>Ta consigne <span class="optional">facultatif</span></summary><textarea id="question" rows="2" maxlength="2000" aria-label="Ta consigne" placeholder="Précise les points que tu veux travailler ou ajoute la consigne de ton chargé de TD."></textarea></details>
+              <button id="generer" type="submit" class="button">Rédiger ma copie</button>
             </div>
           </div>
           <input type="file" id="pdfRemplacement" accept="application/pdf,.pdf" hidden>
-          <div class="documents-help"><p id="copieAide" class="correction-only">Colle ta copie ou ajoute son PDF. Place le sujet dans « Le sujet et les documents à étudier ». Tu peux aussi y joindre le barème et la méthode de ton enseignant.</p><p id="volume" class="editor-volume" aria-live="polite">0 / 30 000 caractères · 0 / 15 pages</p></div>
-          <div class="instructions"><label for="question">Ta consigne <span class="optional">facultatif, 2 000 caractères maximum</span></label><textarea id="question" rows="2" maxlength="2000" placeholder="Précise les points que tu veux travailler ou ajoute la consigne de ton chargé de TD."></textarea></div>
-          <div class="submit-row"><p class="editor-note">Une réponse terminée utilise un crédit, y compris pour une nouvelle question sur le même document. Les pages du texte collé sont estimées à partir de sa longueur.</p><button id="generer" type="submit" class="button">Travailler mon exercice</button></div>
-          <p class="editor-note privacy">Le texte de ta demande est envoyé à Anthropic pour préparer la réponse. <a href="confidentialite.html#portalis">Voir le traitement de tes documents</a>.</p>
         </fieldset>
         <p id="travailMessage" class="message" role="status" hidden></p>
       </form>

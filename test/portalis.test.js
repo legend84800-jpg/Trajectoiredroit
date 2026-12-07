@@ -337,14 +337,15 @@ test('seule une facture de période payée ouvre le quota, les proratas sont ign
 });
 test('le chargement public des tarifs survit à la première notification de session vide',async()=>{
   const nodes=new Map();
-  function node(id){if(!nodes.has(id))nodes.set(id,{id,value:'',hidden:id==='paiementMessage',disabled:false,textContent:'',classList:{toggle(){}},addEventListener(){},replaceChildren(){},focus(){},scrollIntoView(){}});return nodes.get(id);}
+  function node(id){if(!nodes.has(id))nodes.set(id,{id,value:'',hidden:id==='paiementMessage',disabled:false,textContent:'',classList:{toggle(){}},addEventListener(){},replaceChildren(){},prepend(){},focus(){},scrollIntoView(){}});return nodes.get(id);}
   const prices=['portalis','classique','pro'].map(code=>({...node(code),dataset:{price:code}}));
   const choices=['portalis','classique','pro'].map(code=>({dataset:{choisir:code},addEventListener(){}}));
   let aborted=false;
   const sb={auth:{onAuthStateChange(cb){cb('INITIAL_SESSION',null);},getSession:async()=>({data:{session:null}})}};
   const location={search:'',pathname:'/portalis.html'};
   const storage={getItem(){return null;},removeItem(){},setItem(){}};
-  const document={getElementById:node,querySelectorAll:selector=>selector==='[data-price]'?prices:selector==='[data-choisir]'?choices:[]};
+  const exercice={value:'commentaire',checked:true,parentElement:{textContent:'Commentaire d’arrêt'},addEventListener(){}};
+  const document={getElementById:node,querySelectorAll:selector=>selector==='[data-price]'?prices:selector==='[data-choisir]'?choices:selector==='input[name="exercice"]'?[exercice]:[]};
   vm.runInNewContext(lire('assets/js/portalis.js'),{document,location,localStorage:storage,sessionStorage:storage,AbortController,URLSearchParams,Intl,console,
     setTimeout,clearTimeout,window:{supabase:{createClient:()=>sb},location},fetch:async(_url,options)=>{
       await new Promise(resolve=>setTimeout(resolve,15));aborted=options.signal.aborted;
@@ -361,11 +362,13 @@ test('le commentaire comparé transmet les deux décisions et propose le corrig�
   const nodes=new Map(),posts=[];
   function node(id){
     if(!nodes.has(id))nodes.set(id,{id,value:'',hidden:false,disabled:false,textContent:'',style:{},events:{},children:[],classList:{toggle(){}},
-      addEventListener(name,callback){this.events[name]=callback;},replaceChildren(){this.children=[];},append(...children){this.children.push(...children);},focus(){},scrollIntoView(){}});
+      addEventListener(name,callback){this.events[name]=callback;},replaceChildren(){this.children=[];},append(...children){this.children.push(...children);},prepend(...children){this.children.unshift(...children);},focus(){},scrollIntoView(){}});
     return nodes.get(id);
   }
   const state={actif:true,formule:'pro',restant:60,recharges:0};
-  const document={getElementById:node,querySelectorAll:()=>[],createElement:tag=>node('element-'+nodes.size+'-'+tag),createTextNode:text=>({textContent:text})};
+  const commentaire=Object.assign(node('commentaire'),{value:'commentaire',checked:true,parentElement:{textContent:'Commentaire d’arrêt'}});
+  const compare=Object.assign(node('compare'),{value:'commentaire-compare',checked:false,parentElement:{textContent:'Commentaire d’arrêt comparé'}});
+  const document={getElementById:node,querySelectorAll:selector=>selector==='input[name="exercice"]'?[commentaire,compare]:[],createElement:tag=>node('element-'+nodes.size+'-'+tag),createTextNode:text=>({textContent:text})};
   const storage={getItem(){return null;},setItem(){},removeItem(){}};
   const location={search:'?exercice=commentaire-compare',pathname:'/portalis.html'};
   const sb={auth:{onAuthStateChange(){},getSession:async()=>({data:{session:{user:{id:USER},access_token:'fixture'}}})}};
@@ -377,10 +380,10 @@ test('le commentaire comparé transmet les deux décisions et propose le corrig�
       return {ok:true,json:async()=>data};
     }});
   await new Promise(resolve=>setImmediate(resolve));
-  assert.equal(node('exercice').value,'commentaire-compare');assert.equal(node('commentaireCompareAide').hidden,false);
+  assert.equal(compare.checked,true);assert.equal(node('commentaireCompareAide').hidden,false);
   const texte='Premier arrêt. Une première décision et ses motifs.\n\nSecond arrêt. Une autre décision et ses motifs.';
   node('texte').value=texte;node('question').value='La méthode de mon enseignant figure dans le sujet.';
-  node('exercice').value='commentaire-compare';node('exercice').events.change();
+  compare.events.change();
   assert.equal(node('commentaireCompareAide').hidden,false);
   assert.equal(node('generer').textContent,'Rédiger le commentaire comparé');
   assert.match(node('texte').placeholder,/arrêts à comparer/);
@@ -388,10 +391,10 @@ test('le commentaire comparé transmet les deux décisions et propose le corrig�
   assert.equal(posts.length,1);assert.equal(posts[0].exercice,'commentaire-compare');assert.equal(posts[0].texte,texte);
   assert.equal(posts[0].question,node('question').value);assert.equal(node('resultat').hidden,false);
   assert.match(node('quota').textContent,/59 réponses/);
-  node('exercice').value='commentaire';node('exercice').events.change();
+  compare.checked=false;commentaire.checked=true;commentaire.events.change();
   assert.equal(node('commentaireCompareAide').hidden,true);assert.equal(node('generer').textContent,'Rédiger ma copie');
   assert.equal(node('texte').value,texte);
-  assert.match(lire('portalis.html'),/<option value="commentaire-compare">Commentaire d’arrêt comparé<\/option>/);
+  assert.match(lire('portalis.html'),/name="exercice" type="radio" value="commentaire-compare">Commentaire d’arrêt comparé/);
 });
 test('le résultat du modèle est affiché comme texte et les sessions suivent le choix de persistance',()=>{
   const js=lire('assets/js/portalis.js');new vm.Script(js);
