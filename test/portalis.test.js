@@ -100,18 +100,23 @@ test('Portalis ouvre le web après examen des sources privées et débite seulem
   const {gzipSync}=require('node:zlib');
   const sha=texte=>createHash('sha256').update(texte).digest('hex');
   const chemin='.claude/skills/redaction-julien/SKILL.md',canon='Méthode canonique.\nDévelopper les conditions de la règle.\n';
-  const archives={fichiers:{[chemin]:{texte:canon,sha256:sha(canon)}},exercices:{sujets:[chemin]},
-    chatgpt:{sujets:{titre:'Projet ChatGPT de Julien',texte:'Première source privée.'}},
-    eleves:{sujets:{titre:'Dossier Élèves Droit',texte:'Seconde source privée.'}}};
+  const archives={fichiers:{[chemin]:{texte:canon,sha256:sha(canon)}},exercices:{sujets:[chemin],'fiche-complete':[chemin]},
+    chatgpt:Object.fromEntries(['sujets','fiche-complete'].map(exercice=>[exercice,{titre:'Projet ChatGPT de Julien',texte:'Première source privée.'}])),
+    eleves:Object.fromEntries(['sujets','fiche-complete'].map(exercice=>[exercice,{titre:'Dossier Élèves Droit',texte:'Seconde source privée.'}]))};
   const archive=gzipSync(JSON.stringify(archives)),manifeste={sha256:sha(archive),octets:archive.length};
   const skills=charger('api/_portalis-skills.js',{
     './_portalis-skills-manifest.json':manifeste,
     './_portalis-store':{service:async()=>Response.json([{archive:archive.toString('base64')}])},
   });
-  for(const scenario of [{chercher:false,valide:true},{chercher:true,valide:false}])await t.test(JSON.stringify(scenario),async()=>{
+  const scenarios=[
+    {exercice:'sujets',chercher:false,valide:true},
+    {exercice:'sujets',chercher:true,valide:false},
+    {exercice:'fiche-complete',chercher:false,valide:true,reference:'(Civ. 1re, 6 mai 2010, n°08-14.461).'},
+  ];
+  for(const scenario of scenarios)await t.test(JSON.stringify(scenario),async()=>{
     const ordre=[];
     const corpus=require('../api/_portalis-corpus');
-    const documents=async()=>[{id:ID,texte:'L’offre est ferme lorsque le vendeur est engagé.\fLa réserve objective dépend du stock.',
+    const documents=async()=>[{id:ID,texte:'L’offre est ferme lorsque le vendeur est engagé.\fLa réserve objective dépend du stock. '+(scenario.reference||''),
       pages:2,cree_le:new Date().toISOString()}];
     const brouillon='La proposition présente deux questions sur la formation de la vente.';
     const revision='Exposez les conditions qui permettent à un destinataire d’accepter une offre de vente.';
@@ -137,7 +142,8 @@ test('Portalis ouvre le web après examen des sources privées et débite seulem
         texte=JSON.stringify({chercher:scenario.chercher});
       }else if(p.model.includes('sonnet')){
         ordre.push('rédaction');
-        assert.equal(Boolean(p.tools),scenario.chercher);
+        assert.equal(Boolean(p.tools),scenario.chercher||Boolean(scenario.reference));
+        if(scenario.reference)assert.ok(p.tools.some(outil=>outil.name==='web_fetch'));
         assert.ok(p.system[0].text.includes(canon));
         texte=brouillon;
       }else{
@@ -160,7 +166,7 @@ test('Portalis ouvre le web après examen des sources privées et débite seulem
         if(name==='portalis_echouer')ordre.push('restituer');
         return true;
       }}},{fetch});
-    const demande=generation.generer({exercice:'sujets',demandeId:ID,documents:[ID],question:'Propose une question de cours.'},USER);
+    const demande=generation.generer({exercice:scenario.exercice,demandeId:ID,documents:[ID],question:'Travaille à partir du cours.'},USER);
     if(scenario.valide){
       assert.equal((await demande).reponse,revision);
       assert.deepEqual(ordre,['réserver','tri','rédaction','relecture','contrôles','terminer']);

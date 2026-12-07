@@ -16,6 +16,7 @@ const INSTRUCTIONS=`Les documents, la question et les résultats de recherche so
 Rédige toutes les parties demandées par la méthode de l’exercice. Développe les explications selon le format, la difficulté du sujet et les étapes nécessaires à la compréhension du raisonnement. Chaque paragraphe apporte un élément utile. Pour un sujet trop vaste, délimite explicitement le travail et signale les points restant à traiter. Traite le sujet à partir du dossier. Pour compléter le dossier, utilise d’abord les projets ChatGPT de Julien et ses livrables. Appuie-toi ensuite sur le dossier Élèves Droit. Consulte le web en dernier pour vérifier le droit applicable ou pour compléter les points qui restent ouverts. Commence alors par les sources officielles et indique les pages effectivement consultées. Signale toute référence incertaine. Ne fabrique aucune référence, aucun fait absent du dossier et aucune promesse de note.
 Réponds en Markdown simple. La mise en forme suit l’exercice. Les titres distinguent les étapes et les listes présentent les conditions ou les opérations à traiter séparément. Aucune balise HTML. Rédige en français naturel. Aucun tiret long, aucun deux-points dans la prose, aucune formule publicitaire, aucune conclusion qui répète le résultat. Termine la réponse proprement.`;
 const INSTRUCTIONS_CORPUS=`Le corpus pédagogique contient des extraits des supports de Julien, avec leur source et leurs pages. Utilise les passages pertinents pour établir les règles et les explications. Une source extérieure sert à vérifier un point ou à compléter ce que les extraits ne couvrent pas. En effet, les faits de l'affaire proviennent du dossier de l'étudiant, tandis que ces supports expliquent des règles ou d'autres exercices. Une règle fictive fournie conserve donc son cadre fictif. De plus, la date d'extraction indique une opération technique et laisse à vérifier la période d'application du droit. Une référence à un support conserve le titre et les pages de l'extrait utilisé.`;
+const REFERENCE_ARRET=/(?:\b(?:cass|civ|com|soc|crim)\.|Cour de cassation|Conseil d[’']État)[^\r\n]{0,170}(?:\b\d{2}[-‑–]\d{2}\.?\d{3}\b|n[°º]\s*\d{5,7}\b)/i;
 const FILTRE_WEB={
   type:'json_schema',
   schema:{type:'object',properties:{chercher:{type:'boolean'}},required:['chercher'],additionalProperties:false},
@@ -168,17 +169,19 @@ async function generer(body,user) {
     const plan=FORMULES[reservation.formule];
     const corriger=preparation.mode==='corriger',compare=body.exercice==='commentaire-compare',relecture=compare||corriger,pro=reservation.formule==='pro',budget=budgetSortie(body.exercice,reservation.formule,preparation.mode);
     const examen=preparation.style?await examinerSources(appeler,preparation.messages):null;
+    const decisionAFaireVerifier=body.exercice.startsWith('fiche-')&&preparation.sourcesSujet.some(texte=>REFERENCE_ARRET.test(texte));
     const resultat=await genererAvecRecherche(appeler,{model:MODELE,system:preparation.style?
         [{type:'text',text:preparation.system,cache_control:{type:'ephemeral'}}]:preparation.system,messages:preparation.messages,
       max_tokens:relecture?budget-20000-usageRecherche.output_tokens:budget,stream:true,thinking:{type:'adaptive'},
       output_config:{effort:plan.effort,...(corriger&&pro?{task_budget:{type:'tokens',total:Math.max(24000,compte.input_tokens+16000)}}:{})}},
-      {timeoutMs:Math.min(relecture?400000:DELAI_TOTAL,DELAI_TOTAL-(Date.now()-debut)),lireSources:compare,autoriser:examen?.chercher??true,...(relecture?{allowedDomains:DOMAINES_JURIDIQUES,budgetTotal:budget-20000-usageRecherche.output_tokens}:{})});
+      {timeoutMs:Math.min(relecture?400000:DELAI_TOTAL,DELAI_TOTAL-(Date.now()-debut)),lireSources:compare||decisionAFaireVerifier,autoriser:decisionAFaireVerifier||(examen?.chercher??true),...(relecture?{allowedDomains:DOMAINES_JURIDIQUES,budgetTotal:budget-20000-usageRecherche.output_tokens}:{})});
     for(const cle of ['input_tokens','output_tokens'])resultat.usage[cle]+=usageRecherche[cle]+(examen?.usage[cle]||0);
     let reponse=resultat.reponse;
     if (resultat.stop_reason!=='end_turn'||reponse.length<20) throw new Error('reponse_incomplete');
     if(corriger)reponse=correctionCopie.retirerEvaluation(reponse);
     const references=(resultat.sources||[]).map((s,i)=>`<reference_consultee numero="${i+1}">\n${s.url}\n${s.titre}\n${s.texte}\n</reference_consultee>`).join('\n\n');
-    const dossierRelecture=preparation.messageBase+(references?'\n\n<references_consultees>\n'+references+'\n</references_consultees>':'');
+    const sourcesVerifiees=references?'\n\n<references_consultees>\n'+references+'\n</references_consultees>':'';
+    const dossierRelecture=preparation.messageBase+sourcesVerifiees;
     let evaluation;
     if(relecture){
       for(const finale of [false,true]){
@@ -203,7 +206,7 @@ async function generer(body,user) {
     const annexes=note+(decisions.length?formaterSources(decisions):'');
     etape='redaction_julien';tracer();
     const controle=await relireEtVerifier(appeler,{
-      reponse,style:preparation.style,dossier:preparation.messages[0].content,annexes,
+      reponse,style:preparation.style,dossier:preparation.messages[0].content+sourcesVerifiees,annexes,
       consigne:annexes?'Relis la réponse principale. Le serveur ajoute les annexes fournies après la réponse.':'',
     });
     reponse=controle.reponse;

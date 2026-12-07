@@ -7,7 +7,7 @@ const INSTRUCTIONS=[
   'Relis ce texte du point de vue de l’étudiant. Applique la checklist de Rédaction Julien à chaque phrase. Reprends ensuite la réponse entière et corrige ce qui manque de clarté.',
   'Vérifie les passages où l’étudiant doit deviner qui agit ou quelles conséquences suivent. Conserve les citations fidèles au dossier et les différences de droit qui changent la solution.',
   'Rends le texte final intégral. Dans une liste de sujets, commence par le premier énoncé. Le dossier sert de source et le rapport de contrôle désigne les passages à reprendre.',
-  'Garde les références vérifiées. Appuie-toi sur les faits et les extraits de droit. Laisse les consignes internes dans le dossier de travail.',
+  'Garde les références vérifiées. Suis le texte du juge figurant dans les références consultées pour expliquer la portée de sa décision. Laisse les consignes internes dans le dossier de travail.',
   'Quand le rapport relève trop de phrases sans liaison, donne à chaque paragraphe une fonction précise. Relie les faits à la règle par une cause ou une conséquence que le lecteur peut suivre.',
 ];
 
