@@ -55,7 +55,7 @@ test('les pages françaises partagent quatre familles de navigation avec Portali
 
     assert.equal(familles.length, 4, `${nom} doit avoir quatre familles`);
     const formats = extraire(nav, '<div class="megamenu__niveau-col megamenu__niveau-col--formats">', '</div>\n            <div class="megamenu__niveau-col">');
-    assert.match(formats, /href="portalis\.html\?formule=pro#choix" data-tjd-portalis-formule="pro"[^>]*role="menuitem">🤖 Portalis IA · 18 € par mois<\/a>/, nom);
+    assert.match(formats, /<a href="portalis\.html" role="menuitem"><span aria-hidden="true">🤖<\/span> Portalis IA<\/a>/, nom);
     assert.match(formats, /href="flashcards-qcm\.html" role="menuitem">🗂️ Flashcards et QCM<\/a>/, nom);
     verifierFinFormats(formats, nom);
     assert.match(formats, /href="kit-partiels\.html" role="menuitem"/, `${nom} doit proposer le Kit Partiels dans Par format`);
@@ -114,7 +114,7 @@ test('le menu mobile reprend les quatre familles avec divulgation progressive', 
   for (const { nom, html } of pages) {
     const navMobile = extraire(html, '<nav class="mobile-nav"', '</nav>');
     const formats = extraire(navMobile, '<div class="mobile-nav__subnav">', '</div>');
-    assert.match(formats, /href="portalis\.html\?formule=pro#choix" data-tjd-portalis-formule="pro"[^>]*><span[^>]*>🤖<\/span><span>Portalis IA · 18 € par mois<\/span>/, nom);
+    assert.match(formats, /<a class="mobile-nav__format" href="portalis\.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖<\/span><span>Portalis IA<\/span><\/a>/, nom);
     verifierFinFormats(formats, nom);
     const groupes = navMobile.match(/<details class="mobile-nav__group/g) || [];
 

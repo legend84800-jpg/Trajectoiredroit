@@ -63,8 +63,15 @@ function environnement({ panier = null, jeton, catalogue = true } = {}) {
   };
 }
 
-test('chaque carte Portalis de l’accueil va directement à Stripe', async () => {
+test('les cartes Portalis ouvrent Stripe et le bouton de comparaison ouvre les formules', async () => {
+  const accueil = fs.readFileSync(require.resolve('../index.html'), 'utf8');
+  const portalis = fs.readFileSync(require.resolve('../portalis.html'), 'utf8');
+  assert.match(accueil, /<a class="ph-button" href="portalis\.html#formules">Comparer les modèles<\/a>/);
+  assert.match(portalis, /<section id="formules" class="plans-section"/);
+
   for (const formule of ['portalis', 'classique', 'pro']) {
+    const carte = new RegExp(`<a class="ph-plan-link"[^>]*data-tjd-portalis-formule="${formule}"`);
+    assert.match(accueil, carte);
     const e = environnement();
     e.repondre('succes');
     e.choisirPortalis(formule);

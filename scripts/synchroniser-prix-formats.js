@@ -2,7 +2,6 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { createHash } = require("node:crypto");
 const PRODUITS = require("../api/_produits");
-const { FORMULES } = require("../api/_portalis-config");
 const { DEFINITIONS, referenceVente } = require("../api/_packs-ultra");
 const { montantEcheance } = require("../api/_echeances");
 const { renderComparateur } = require("./synchroniser-presentations-catalogue");
@@ -41,13 +40,11 @@ function synchroniserPrixQcm(html) {
 }
 
 function synchroniserLiensPortalis(html) {
-  const prix = `${prixUltra(FORMULES.pro.prix)} par mois`;
-  const lien = `href="portalis.html?formule=pro#choix" data-tjd-portalis-formule="pro" aria-label="S’abonner à Portalis IA Élite pour ${prix}"`;
   let sortie = html.replace(/<a\b[^>]*href="portalis\.html(?:\?formule=(?:portalis|pro)#choix)?"[^>]*>[\s\S]*?<\/a>/g, (bloc) => {
     if (bloc.includes('role="menuitem"'))
-      return `<a ${lien} role="menuitem">🤖 Portalis IA · ${prix}</a>`;
+      return '<a href="portalis.html" role="menuitem"><span aria-hidden="true">🤖</span> Portalis IA</a>';
     if (bloc.includes('class="mobile-nav__format"'))
-      return `<a class="mobile-nav__format" ${lien}><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>Portalis IA · ${prix}</span></a>`;
+      return '<a class="mobile-nav__format" href="portalis.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>Portalis IA</span></a>';
     return bloc;
   });
   if (!sortie.includes("data-tjd-portalis-formule=")) return sortie;
