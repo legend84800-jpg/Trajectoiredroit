@@ -8,7 +8,7 @@ const INSTRUCTIONS=[
   'Vérifie les passages où l’étudiant doit deviner qui agit ou quelles conséquences suivent. Conserve les citations fidèles au dossier et les différences de droit qui changent la solution.',
   'Rends le texte final intégral. Dans une liste de sujets, commence par le premier énoncé. Le dossier sert de source et le rapport de contrôle désigne les passages à reprendre.',
   'Garde les références vérifiées. Suis le texte du juge figurant dans les références consultées pour expliquer la portée de sa décision. Laisse les consignes internes dans le dossier de travail.',
-  'Quand le rapport relève trop de phrases sans liaison, donne à chaque paragraphe une fonction précise. Relie les faits à la règle par une cause ou une conséquence que le lecteur peut suivre.',
+  'Quand un rapport désigne des passages, conserve les autres passages et reprends les passages signalés. Si le défaut porte sur les liaisons, relie les faits à la règle par une cause ou une conséquence que le lecteur peut suivre.',
 ];
 
 function signer(cle,instant,corps){
@@ -41,23 +41,26 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',consig
   for(let passage=0;passage<3;passage++){
     const system=INSTRUCTIONS.join('\n\n')+'\n\n'+consigne+'\n\n'+style;
     const message=JSON.stringify({dossier,reponse,annexes,rapport});
+    const budgetRelecture=Math.max(16000,Math.ceil(reponse.length/2)+10000);
     const resultat=await appeler('',{
-      model:MODELE_RELECTURE,stream:true,thinking:{type:'adaptive'},output_config:{effort:'medium'},
+      model:MODELE_RELECTURE,stream:true,thinking:{type:'adaptive'},output_config:{effort:'low'},
       system:[{type:'text',text:system,cache_control:{type:'ephemeral'}}],
       messages:[{role:'user',content:message}],
-      max_tokens: Math.max(8000,Math.min(60000,Math.ceil(reponse.length/2)+4000)),
+      max_tokens: Math.min(60000,budgetRelecture+passage*5000),
     },170000);
-    const corrigé=resultat.content?.filter(bloc=>bloc.type==='text').map(bloc=>bloc.text).join('\n\n').trim();
-    if(resultat.stop_reason!=='end_turn'||!corrigé||corrigé.length<20||corrigé.length>100000)throw Error('relecture_redaction_incomplete');
     for(const cle of Object.keys(usage)){
       const nombre=resultat.usage?.[cle];
       if(!Number.isSafeInteger(nombre)||nombre<0)throw Error('usage_relecture_redaction');
       usage[cle]+=nombre;
     }
-    const finale=corrigé+annexes;
+    if(resultat.stop_reason==='max_tokens')continue;
+    const corrige=resultat.content?.filter(bloc=>bloc.type==='text').map(bloc=>bloc.text).join('\n\n').trim();
+    if(resultat.stop_reason!=='end_turn'||!corrige||corrige.length<20||corrige.length+annexes.length>100000)
+      throw Object.assign(Error('relecture_redaction_incomplete'),{raison:resultat.stop_reason||'contenu'});
+    const finale=corrige+annexes;
     const verification=await controle(finale);
     if(verification.valide)return {reponse:finale,usage};
-    reponse=corrigé;
+    reponse=corrige;
     rapport=verification.rapport||verification.etapes.join(', ');
   }
   throw Error('redaction_a_reprendre');

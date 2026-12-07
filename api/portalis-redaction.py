@@ -98,7 +98,7 @@ def verifier(texte, fichiers, executable):
         commandes = (
             ("vale", [executable, "reponse.md"]),
             ("anti-ia", [sys.executable, "verificateur_anti_ia.py", "reponse.md"]),
-            ("style-positif", [sys.executable, "verificateur_style_positif.py", "reponse.md"]),
+            ("style-positif", [sys.executable, "verificateur_style_positif.py", "reponse.md", "--json"]),
         )
         etapes = []
         for nom, commande in commandes:

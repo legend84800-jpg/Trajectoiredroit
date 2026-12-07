@@ -111,10 +111,11 @@ test('Portalis ouvre le web après examen des sources privées et débite seulem
   const scenarios=[
     {exercice:'sujets',chercher:false,valide:true},
     {exercice:'sujets',chercher:true,valide:false},
-    {exercice:'fiche-complete',chercher:false,valide:true,reference:'(Civ. 1re, 6 mai 2010, n°08-14.461).'},
+    {exercice:'fiche-complete',chercher:false,valide:true,reprise:true,reference:'(Civ. 1re, 6 mai 2010, n°08-14.461).'},
   ];
   for(const scenario of scenarios)await t.test(JSON.stringify(scenario),async()=>{
     const ordre=[];
+    let debutRelecture;
     const corpus=require('../api/_portalis-corpus');
     const documents=async()=>[{id:ID,texte:'L’offre est ferme lorsque le vendeur est engagé.\fLa réserve objective dépend du stock. '+(scenario.reference||''),
       pages:2,cree_le:new Date().toISOString()}];
@@ -150,6 +151,12 @@ test('Portalis ouvre le web après examen des sources privées et débite seulem
         ordre.push('relecture');
         assert.equal(p.tools,undefined);
         assert.ok(p.system[0].text.includes(canon));
+        if(scenario.reprise&&!debutRelecture){
+          debutRelecture=p.max_tokens;
+          return Response.json({stop_reason:'max_tokens',content:[{type:'text',text:'Cette relecture est coupée.'}],
+            usage:{input_tokens:100,output_tokens:debutRelecture}});
+        }
+        if(scenario.reprise)assert.ok(p.max_tokens>debutRelecture);
         texte=revision;
       }
       return Response.json({stop_reason:'end_turn',content:[{type:'text',text:texte}],usage:{input_tokens:100,output_tokens:20}});
@@ -169,7 +176,7 @@ test('Portalis ouvre le web après examen des sources privées et débite seulem
     const demande=generation.generer({exercice:scenario.exercice,demandeId:ID,documents:[ID],question:'Travaille à partir du cours.'},USER);
     if(scenario.valide){
       assert.equal((await demande).reponse,revision);
-      assert.deepEqual(ordre,['réserver','tri','rédaction','relecture','contrôles','terminer']);
+      assert.deepEqual(ordre,['réserver','tri','rédaction','relecture',...(scenario.reprise?['relecture']:[]),'contrôles','terminer']);
     }else{
       await assert.rejects(demande,{code:'generation_echouee'});
       assert.deepEqual(ordre,['réserver','tri','rédaction','relecture','contrôles','relecture','contrôles','relecture','contrôles','restituer']);
