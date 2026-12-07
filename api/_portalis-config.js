@@ -1,4 +1,4 @@
-const LIMITES = Object.freeze({ reponses: 60, caracteres: 30000, pages: 15, octetsPDF: 20 * 1024 * 1024, jetonsEntree: 20000, jetonsEntreeCorrection: 40000, jetonsEntreeRelecture: 40000 });
+const LIMITES = Object.freeze({ reponses: 70, caracteres: 30000, pages: 15, octetsPDF: 20 * 1024 * 1024, jetonsEntree: 20000, jetonsEntreeCorrection: 40000, jetonsEntreeRelecture: 40000 });
 // Tarifs mensuels choisis par Julien, exprimés en centimes.
 const FORMULES = Object.freeze({
   portalis: Object.freeze({ nom: "Portalis IA", effort: "medium", prix: 800, recharges: {20:300,60:800} }),

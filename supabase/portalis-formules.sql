@@ -13,7 +13,7 @@ create table public.portalis_periodes (
   formule text not null check (formule in ('portalis','classique','pro')),
   debut timestamptz not null,
   fin timestamptz not null check (fin > debut),
-  utilise integer not null default 0 check (utilise between 0 and 60),
+  utilise integer not null default 0 check (utilise between 0 and 70),
   unique (user_id, subscription_id, debut)
 );
 create table public.portalis_recharges (
@@ -113,7 +113,7 @@ begin
   select coalesce(sum(restant),0) into extra from portalis_recharges where user_id=p_user and formule=a.formule;
   return jsonb_build_object('actif',a.statut='actif' and p.id is not null and a.periode_fin>now(),
     'formule',a.formule,'statut',a.statut,'utilise',coalesce(p.utilise,0),
-    'restant',case when p.id is null then 0 else 60-p.utilise end,'recharges',extra,
+    'restant',case when p.id is null then 0 else 70-p.utilise end,'recharges',extra,
     'renouvellement',a.periode_fin,'resilieFin',a.resilie_fin);
 end $$;
 
@@ -136,7 +136,7 @@ begin
   end if;
   select * into p from portalis_periodes where user_id=p_user and subscription_id=a.stripe_subscription_id and formule=a.formule and debut<=now() and fin>now() order by debut desc limit 1 for update;
   if p.id is null then return jsonb_build_object('code','abonnement_requis'); end if;
-  if p.utilise<60 then
+  if p.utilise<70 then
     update portalis_periodes set utilise=utilise+1 where id=p.id;
   else
     select * into r from portalis_recharges where user_id=p_user and formule=a.formule and restant>0 order by cree_le limit 1 for update;

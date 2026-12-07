@@ -1,5 +1,5 @@
 const {createHash,randomUUID}=require('node:crypto');
-const {ABONNEMENTS_OUVERTS,FORMULES,formuleValide,UUID}=require('./_portalis-config');
+const {ABONNEMENTS_OUVERTS,LIMITES,FORMULES,formuleValide,UUID}=require('./_portalis-config');
 const {authentifier,ErreurPortalis,service,rpc}=require('./_portalis-store');
 const {creerClientStripe}=require('./_stripe');
 const {synchroniser,formuleStripe,adressePaiement,sessionsPortalis,abonnementAGerer}=require('./_portalis-billing');
@@ -136,7 +136,7 @@ async function checkout(req,res,body) {
       ...(!recharge?{subscription_data:{metadata}}:{}),
       success_url:`${ORIGIN}/portalis.html?session_id={CHECKOUT_SESSION_ID}#espace`,
       cancel_url:recharge?`${ORIGIN}/portalis.html#espace`:`${ORIGIN}/portalis.html#formules`,expires_at:Math.floor(debut/1000)+3600,
-      custom_text:{submit:{message:recharge?'Cette recharge est un achat ponctuel. Elle reste disponible avec la même formule active.':'60 réponses par période mensuelle. Résiliation depuis ton espace, avec accès jusqu’à la fin de la période payée.'}}};
+      custom_text:{submit:{message:recharge?'Cette recharge est un achat ponctuel. Elle reste disponible avec la même formule active.':LIMITES.reponses+' réponses par période mensuelle. Résiliation depuis ton espace, avec accès jusqu’à la fin de la période payée.'}}};
     if(!recharge) {
       params.custom_text.submit.message += ` [Lis les conditions de vente de Portalis IA](${ORIGIN}/cgu.html#portalis).`;
       params.custom_fields=[{
