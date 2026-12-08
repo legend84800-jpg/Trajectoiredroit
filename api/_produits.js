@@ -100,7 +100,7 @@ const PRODUITS = {
       "r2://tjd/maj-penal-l2-s1-exercice.pdf"] },
   "maj-penal-l2-s2": { nom: "Majeures préparées Droit pénal L2 S2", prix: 1499, blobs: ["r2://tjd/maj-penal-l2-s2.pdf",
       "r2://tjd/maj-penal-l2-s2-plan.pdf"] },
-  "maj-biens-l2": { nom: "Majeures préparées Droit des biens L2", prix: 1499, blobs: ["r2://tjd/maj-biens-l2.pdf",
+  "maj-biens-l2": { nom: "Majeures préparées de droit des biens", prix: 1499, blobs: ["r2://tjd/maj-biens-l2.pdf",
       "r2://tjd/maj-biens-l2-plan.pdf"] },
   "maj-commercial-l3-s1": { nom: "Majeures préparées Droit commercial L3 S1", prix: 1499, blobs: ["r2://tjd/maj-commercial-l3-s1.pdf",
       "r2://tjd/maj-commercial-l3-s1-plan.pdf"] },

@@ -183,7 +183,7 @@ const VISUELS = {
   "flashcards-qcm-relations-internationales-l1": "assets/covers/flashcards-qcm-relations-internationales-l1-collection.webp?v=collection-20260922",
   "flashcards-qcm-societes-l3-s1": "assets/covers/flashcards-qcm-societes-l3-s1-collection.webp?v=collection-20260922",
   "flashcards-qcm-travail-l3-s1": "assets/covers/flashcards-qcm-travail-l3-s1-collection.webp?v=collection-20260922",
-  "maj-biens-l2": "assets/majeures/biens-l2-couleur.webp",
+  "maj-biens-l2": "assets/majeures/biens-couleur.webp",
   "maj-commercial-l3-s1": "assets/majeures/commercial-l3s1-couleur.webp",
   "maj-contrats-l2-s1": "assets/majeures/contrats-l2s1-couleur.webp",
   "maj-contrats-speciaux-l3": "assets/majeures/contrats-speciaux-l3s1-couleur.webp",

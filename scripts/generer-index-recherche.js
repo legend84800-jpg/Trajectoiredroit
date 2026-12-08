@@ -43,9 +43,10 @@ function cartesCatalogue(html, page, formatAttendu, categorieRecherche) {
     const format = texteHtml(corps.match(/<span\b[^>]*class=["'][^"']*\bbadge--format\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i)?.[1]);
     const meta = texteHtml(corps.match(/<div\b[^>]*class=["']product__meta["'][^>]*>([\s\S]*?)<\/div>/i)?.[1]);
     const majeure = formatAttendu === 'Majeure préparée';
+    const produitCatalogue = majeure ? attributs.match(/\bdata-catalogue-produit=["']([^"']+)["']/)?.[1] : null;
     const libelleNiveaux = (majeure ? meta.match(/\b(L[123](?: et L[123])*)\b/) : meta.match(/^(L[123](?: et L[123])*)(?: ·|$)/))?.[1];
     const niveauxMeta = libelleNiveaux?.split(' et ') || [];
-    if (ancre !== produit || format !== formatAttendu || !titre) continue;
+    if (!ancre || (ancre !== produit && produitCatalogue !== produit) || format !== formatAttendu || !titre) continue;
     if (niveauxMeta.length !== niveaux.length || niveauxMeta.some((niveau) => !niveaux.includes(niveau))) continue;
     if (citation && (!produit.startsWith('citations-') || (!niveaux.length && !/^Complément(?: ·|$)/.test(meta)))) continue;
 

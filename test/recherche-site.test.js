@@ -63,12 +63,15 @@ test('l’index exclut les pages privées ou techniques et les fichiers absents'
       const carte = Array.from(html.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/gi), (m) => m[0])
         .filter((article) => article.split('>')[0].includes(` id="${ancre}"`));
       assert.equal(carte.length, 1, page.u);
-      assert.ok(carte[0].includes(`data-tjd-produit="${ancre}"`), page.u);
-      assert.ok(PRODUITS[ancre] && !PRODUITS[ancre].venteSuspendue, page.u);
-      if (chemin === '/majeures-preparees.html') {
-        const niveaux = carte[0].split('>')[0].match(/\bdata-niveau="([^"]+)"/)?.[1].split(',');
+      const attributs = carte[0].split('>')[0];
+      const estMajeure = chemin === '/majeures-preparees.html';
+      const produit = (estMajeure && attributs.match(/\bdata-catalogue-produit="([^"]+)"/)?.[1]) || ancre;
+      assert.ok(carte[0].includes(`data-tjd-produit="${produit}"`), page.u);
+      assert.ok(PRODUITS[produit] && !PRODUITS[produit].venteSuspendue, page.u);
+      if (estMajeure) {
+        const niveaux = attributs.match(/\bdata-niveau="([^"]+)"/)?.[1].split(',');
         assert.ok(niveaux?.includes(destination.searchParams.get('niveau').toUpperCase()), page.u);
-        assert.ok(carte[0].split('>')[0].includes('tabindex="-1"'), page.u);
+        assert.ok(attributs.includes('tabindex="-1"'), page.u);
       }
     }
   }
@@ -157,7 +160,7 @@ test('les semestres universitaires 3 à 6 retrouvent le bon niveau et le bon sem
 });
 
 test('les majeures de droit administratif ouvrent la carte du semestre demandé', () => {
-  assert.equal(index.filter((entree) => entree.c === 'Majeures préparées').length, 18);
+  assert.equal(index.filter((entree) => entree.c === 'Majeures préparées').length, 19);
   for (const [semestre, requetes] of [
     ['s1', ['majeures droit administratif S1', 'Droit administratif S1 majeures préparées']],
     ['s2', ['majeure préparée en droit administratif L2-S2', 'majeures droit administratif licence 2 semestre 2']],
@@ -170,6 +173,17 @@ test('les majeures de droit administratif ouvrent la carte du semestre demandé'
     }
   }
   assert.equal(rechercher(index, 'majeures droit des personnes S2').length, 0);
+});
+
+test('les deux niveaux de droit des biens ouvrent deux cartes pour un seul produit', () => {
+  for (const niveau of ['l2', 'l3']) {
+    const offres = Array.from(rechercher(index, 'majeures droit des biens ' + niveau));
+    assert.deepEqual(offres.map(({ t, u }) => [t, u]), [
+      ['Droit des biens · ' + niveau.toUpperCase(), '/majeures-preparees.html?niveau=' + niveau + '#maj-biens-' + niveau],
+    ]);
+  }
+  assert.equal(PRODUITS['maj-biens-l3'], undefined);
+  assert.equal(PRODUITS['maj-biens-l2'].prix, 1499);
 });
 
 test('les cas pratiques ouvrent le sélecteur public avec le bon semestre', () => {
