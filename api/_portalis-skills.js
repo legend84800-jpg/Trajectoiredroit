@@ -2,6 +2,7 @@ const {createHash}=require('node:crypto');
 const {gunzipSync}=require('node:zlib');
 const {service}=require('./_portalis-store');
 const {creerRecherche}=require('./_portalis-corpus');
+const {FORMATS,PLAN_FICHE}=require('./_portalis-fiches');
 
 const CONTEXTE=[
   'Commence par le dossier fourni. Cherche ensuite dans les projets ChatGPT de droit de Julien et dans ses livrables. Le dossier Élèves Droit complète les points que ces ressources laissent ouverts.',
@@ -53,7 +54,7 @@ async function chargerMethode(exercice) {
   });
   const style=blocs.filter((_,i)=>sources[i].startsWith('.claude/skills/redaction-julien/')).join('\n\n');
   if(!style)throw Error('skills_style');
-  return {system:[CONTEXTE,...blocs,TACHES[exercice]].filter(Boolean).join('\n\n'),
+  return {system:[CONTEXTE,...blocs,TACHES[exercice],FORMATS.includes(exercice)?PLAN_FICHE:''].filter(Boolean).join('\n\n'),
     style,chatgpt:chatgpt?.[exercice],eleves:eleves?.[exercice],rechercherEleves:rechercheEleves};
 }
 async function consignesCreation(exercice) {

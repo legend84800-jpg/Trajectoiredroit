@@ -277,3 +277,10 @@
   .portalis-offre { margin-top: 14px; }
   .choice-copy { width: 100%; }
 }
+
+.answer-copy .conditions-fiche > li::marker,
+.answer-copy .conditions-fiche > li > strong:first-child { color: var(--condition-ink, #0E2A47); font-weight: 700; }
+.answer-copy .conditions-fiche .conditions-fiche { padding-left: 30px; }
+@media (prefers-color-scheme: dark) {
+  .workspace { --condition-ink: #bfdbfe; }
+}

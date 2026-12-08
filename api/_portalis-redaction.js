@@ -35,9 +35,9 @@ async function verifierTexte(texte){
   return donnees;
 }
 
-async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',consigne=''},controle=verifierTexte){
+async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',consigne='',verifierStructure},controle=verifierTexte){
   const usage={input_tokens:0,output_tokens:0};
-  let rapport='';
+  let rapport=verifierStructure?.(reponse)||'';
   for(let passage=0;passage<3;passage++){
     const system=INSTRUCTIONS.join('\n\n')+'\n\n'+consigne+'\n\n'+style;
     const message=JSON.stringify({dossier,reponse,annexes,rapport});
@@ -57,6 +57,12 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',consig
     const corrige=resultat.content?.filter(bloc=>bloc.type==='text').map(bloc=>bloc.text).join('\n\n').trim();
     if(resultat.stop_reason!=='end_turn'||!corrige||corrige.length<20||corrige.length+annexes.length>100000)
       throw Object.assign(Error('relecture_redaction_incomplete'),{raison:resultat.stop_reason||'contenu'});
+    const problemeStructure=verifierStructure?.(corrige);
+    if(problemeStructure){
+      reponse=corrige;
+      rapport=problemeStructure;
+      continue;
+    }
     const finale=corrige+annexes;
     const verification=await controle(finale);
     if(verification.valide)return {reponse:finale,usage};

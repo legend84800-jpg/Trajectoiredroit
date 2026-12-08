@@ -62,9 +62,30 @@
     }
     if(debut<text.length)parent.append(doc.createTextNode(text.slice(debut)));
   }
+  function decrirePuce(ligne,listes){
+    const puce=ligne.match(/^([ \t]*)([-+*▪]|\d+[.)]|[a-z]+\.)[ \t]+(.+)$/);
+    if(!puce)return null;
+    const retrait=puce[1].replace(/\t/g,'    ').length;
+    const repere=puce[2];
+    const parent=listes.findLast(liste=>liste.retrait<retrait);
+    const contenu=puce[3];
+    if(/^\d/.test(repere))return {retrait,contenu,format:'1',debut:parseInt(repere,10)};
+    if(/^[-+*]$/.test(repere))return {retrait,contenu,format:'puce'};
+    if(repere==='▪')return {retrait,contenu,format:'carre'};
+    if(parent?.format==='1'&&/^[a-z]\.$/.test(repere))
+      return {retrait,contenu,format:'a',debut:repere.charCodeAt(0)-96};
+    if(parent?.format==='a'&&/^[ivxlcdm]+\.$/.test(repere)){
+      const valeurs={i:1,v:5,x:10,l:50,c:100,d:500,m:1000};
+      const signes=repere.slice(0,-1).split('').map(lettre=>valeurs[lettre]);
+      const debut=signes.reduce((total,valeur,i)=>total+(valeur<signes[i+1]?-valeur:valeur),0);
+      return {retrait,contenu,format:'i',debut};
+    }
+    return null;
+  }
   function rendreMarkdown(parent,text,doc){
     parent.replaceChildren();
     let paragraphe=[],listes=[],citation=[];
+    const fiche=/^#{2,3} I\. /m.test(text)&&/^#{3,4} A\. /m.test(text);
     function finirParagraphe(){
       if(!paragraphe.length)return;
       const p=doc.createElement('p');p.style.whiteSpace='pre-line';texteInline(p,paragraphe.join('\n'),doc);parent.append(p);paragraphe=[];
@@ -83,19 +104,23 @@
         finirParagraphe();listes=[];
         const h=doc.createElement('h'+Math.min(6,titre[1].length+3));texteInline(h,titre[2],doc);parent.append(h);continue;
       }
-      const puce=ligne.match(/^(\s*)([-+*]|\d+[.)])\s+(.+)$/);
+      const puce=decrirePuce(ligne,listes);
       if(puce){
         finirParagraphe();
-        const retrait=puce[1].replace(/\t/g,'    ').length,tag=/^\d/.test(puce[2])?'ol':'ul';
+        const {retrait,format,debut,contenu}=puce;
         while(listes.length&&retrait<listes[listes.length-1].retrait)listes.pop();
-        if(listes.length&&retrait===listes[listes.length-1].retrait&&tag!==listes[listes.length-1].tag)listes.pop();
+        if(listes.length&&retrait===listes[listes.length-1].retrait&&format!==listes[listes.length-1].format)listes.pop();
         let liste=listes[listes.length-1];
         if(!liste||retrait>liste.retrait){
-          const node=doc.createElement(tag),support=liste?.dernier||parent;
-          if(tag==='ol')node.start=parseInt(puce[2],10);
-          support.append(node);liste={node,retrait,tag,dernier:null};listes.push(liste);
+          const ordonnee=debut!==undefined;
+          const node=doc.createElement(ordonnee?'ol':'ul');
+          if(ordonnee){node.type=format;node.start=debut;}
+          if(fiche&&(ordonnee||format==='carre'))node.className='conditions-fiche';
+          if(format==='carre')node.style.listStyleType='square';
+          const support=liste?.dernier||parent;
+          support.append(node);liste={node,retrait,format,dernier:null};listes.push(liste);
         }
-        const li=doc.createElement('li');li.style.whiteSpace='pre-line';texteInline(li,puce[3],doc);liste.node.append(li);liste.dernier=li;continue;
+        const li=doc.createElement('li');li.style.whiteSpace='pre-line';texteInline(li,contenu,doc);liste.node.append(li);liste.dernier=li;continue;
       }
       const retrait=ligne.match(/^\s*/)[0].replace(/\t/g,'    ').length,liste=listes[listes.length-1];
       if(liste&&retrait>liste.retrait){texteInline(liste.dernier,'\n'+ligne.trim(),doc);continue;}

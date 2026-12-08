@@ -5,6 +5,7 @@ const {ErreurPortalis,service,rpc,documents,retirerObjet}=require('./_portalis-s
 const METHODES=require('./_portalis-methodes');
 const {chargerMethode}=require('./_portalis-skills');
 const {relireEtVerifier}=require('./_portalis-redaction');
+const {FORMATS,PLAN_FICHE,verifierPlanFiche}=require('./_portalis-fiches');
 const {rechercher,formaterCorpus,limiterSelection}=require('./_portalis-corpus');
 const {genererAvecRecherche,DOMAINES_JURIDIQUES,DELAI_TOTAL=720000}=require('./_portalis-web');
 const {maintenirReservation}=require('./_portalis-reservation');
@@ -205,9 +206,11 @@ async function generer(body,user) {
     const note=corriger?'\n\n'+correctionCopie.rendreEvaluation(evaluation,preparation.sourcesSujet):'';
     const annexes=note+(decisions.length?formaterSources(decisions):'');
     etape='redaction_julien';tracer();
+    const fiche=FORMATS.includes(body.exercice);
     const controle=await relireEtVerifier(appeler,{
       reponse,style:preparation.style,dossier:preparation.messages[0].content+sourcesVerifiees,annexes,
-      consigne:annexes?'Relis la réponse principale. Le serveur ajoute les annexes fournies après la réponse.':'',
+      consigne:fiche?PLAN_FICHE+'\n\nConserve le plan lorsqu’il est conforme. Rattache les paragraphes au titre qui les développe.':annexes?'Relis la réponse principale. Le serveur ajoute les annexes fournies après la réponse.':'',
+      ...(fiche?{verifierStructure:verifierPlanFiche}:{}),
     });
     reponse=controle.reponse;
     for(const cle of ['input_tokens','output_tokens'])resultat.usage[cle]+=controle.usage[cle];

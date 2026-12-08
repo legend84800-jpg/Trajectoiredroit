@@ -116,11 +116,14 @@ test('Portalis ouvre le web après examen des sources privées et débite seulem
   for(const scenario of scenarios)await t.test(JSON.stringify(scenario),async()=>{
     const ordre=[];
     let debutRelecture;
+    let planRepris=false;
     const corpus=require('../api/_portalis-corpus');
     const documents=async()=>[{id:ID,texte:'L’offre est ferme lorsque le vendeur est engagé.\fLa réserve objective dépend du stock. '+(scenario.reference||''),
       pages:2,cree_le:new Date().toISOString()}];
     const brouillon='La proposition présente deux questions sur la formation de la vente.';
-    const revision='Exposez les conditions qui permettent à un destinataire d’accepter une offre de vente.';
+    const revision=scenario.reference?
+      '# Les caractères de l’offre\n\n## I. La formation de la vente\n\n### A. La fermeté\n\nLe vendeur s’engage à vendre si le destinataire accepte.\n\n### B. La précision\n\nLa proposition fixe la chose et le prix.':
+      'Exposez les conditions qui permettent à un destinataire d’accepter une offre de vente.';
     const fetch=async(url,options)=>{
       const p=JSON.parse(options.body);
       if(url.endsWith('/count_tokens')){
@@ -157,7 +160,13 @@ test('Portalis ouvre le web après examen des sources privées et débite seulem
             usage:{input_tokens:100,output_tokens:debutRelecture}});
         }
         if(scenario.reprise)assert.ok(p.max_tokens>debutRelecture);
-        texte=revision;
+        if(scenario.reference&&!planRepris){
+          planRepris=true;
+          texte='# Les caractères de l’offre\n\n## 1. La fermeté\n\nLe vendeur s’engage à vendre.';
+        }else{
+          if(scenario.reference)assert.match(JSON.parse(p.messages[0].content).rapport,/I\./);
+          texte=revision;
+        }
       }
       return Response.json({stop_reason:'end_turn',content:[{type:'text',text:texte}],usage:{input_tokens:100,output_tokens:20}});
     };
@@ -176,7 +185,7 @@ test('Portalis ouvre le web après examen des sources privées et débite seulem
     const demande=generation.generer({exercice:scenario.exercice,demandeId:ID,documents:[ID],question:'Travaille à partir du cours.'},USER);
     if(scenario.valide){
       assert.equal((await demande).reponse,revision);
-      assert.deepEqual(ordre,['réserver','tri','rédaction','relecture',...(scenario.reprise?['relecture']:[]),'contrôles','terminer']);
+      assert.deepEqual(ordre,['réserver','tri','rédaction','relecture',...(scenario.reprise?['relecture','relecture']:[]),'contrôles','terminer']);
     }else{
       await assert.rejects(demande,{code:'generation_echouee'});
       assert.deepEqual(ordre,['réserver','tri','rédaction','relecture','contrôles','relecture','contrôles','relecture','contrôles','restituer']);
@@ -489,6 +498,37 @@ test('le commentaire comparé transmet les deux décisions et propose le corrig�
   assert.equal(node('texte').value,texte);
   assert.match(lire('portalis.html'),/name="exercice" type="radio" value="commentaire-compare">Commentaire d’arrêt comparé/);
 });
+test('les fiches suivent le plan I., A., B., C. et reprennent les séries sous chaque parent',()=>{
+  const {verifierPlanFiche}=require('../api/_portalis-fiches');
+  const fiche=[
+    '# La garde',
+    '## I. La garde d’une chose',
+    '### A. La garde du propriétaire',
+    'Le propriétaire est présumé gardien.',
+    '### B. Le transfert de garde',
+    '#### 1) Le prêt',
+    'Le prêt peut transférer la garde de la chose.',
+    '#### 2) La location',
+    'Le locataire peut acquérir les trois pouvoirs.',
+    '### C. La date du transfert',
+    'Les pouvoirs se vérifient au moment du dommage.',
+    '## II. Le rôle de la chose',
+    '### A. Le contact',
+    'La chose en mouvement heurte la victime.',
+  ].join('\n\n');
+  assert.equal(verifierPlanFiche(fiche),'');
+  const avecChapitres='# La garde\n\n## Chapitre 1. L’usage\n\n'+
+    fiche.slice(fiche.indexOf('## I.')).replace(/^##/gm,'###')+
+    '\n\n## Chapitre 2. Le dommage\n\n### I. Le montant\n\n#### A. Les frais\n\nLa victime justifie les frais.';
+  assert.equal(verifierPlanFiche(avecChapitres),'');
+  assert.match(verifierPlanFiche('# La garde\n\n## 1. Le gardien\n\nTexte développé.'),/I\./);
+  assert.match(verifierPlanFiche('# La garde\n\n## I. Le gardien\n\nTexte développé.'),/sous/);
+  assert.match(verifierPlanFiche(fiche.replace('### B.','### C.')),/B\./);
+  assert.match(verifierPlanFiche(fiche.replace('#### 2)','#### 3)')),/1\), 2\), 3\)/);
+  assert.match(verifierPlanFiche(fiche.replace('### A. Le contact','### D. Le contact')),/A\./);
+  assert.match(verifierPlanFiche(fiche.replace('Le propriétaire est présumé gardien.','')),/développement/);
+});
+
 test('le résultat du modèle est affiché comme texte et les sessions suivent le choix de persistance',()=>{
   const js=lire('assets/js/portalis.js');new vm.Script(js);
   assert.doesNotMatch(js,/innerHTML|insertAdjacentHTML/);
@@ -500,6 +540,30 @@ test('le résultat du modèle est affiché comme texte et les sessions suivent l
   assert.ok(all.some(node=>/^h[1-6]$/.test(node.tag)));assert.ok(all.some(node=>node.tag==='strong'&&node.textContent==='principe précis'));
   assert.ok(all.some(node=>node.tag==='em'&&node.textContent==='application'));assert.equal(all.filter(node=>node.tag==='li').length,2);
   assert.ok(all.some(node=>node.tag==='#text'&&node.textContent==='<script>alert(1)</script>'));assert.ok(!all.some(node=>node.tag==='script'));
+  rendreMarkdown(parent,[
+    '# Le fait d’une chose',
+    '## I. La garde',
+    '### A. Le transfert',
+    '1. **La remise de la chose.**',
+    '   a. **Le prêt.**',
+    '      i. **Le contrôle.**',
+    '         ▪ Le prêteur laisse l’emprunteur décider du trajet.',
+    '      ii. **L’usage.**',
+    '   b. **La location.**',
+    '2. **Le moment de la garde.**',
+  ].join('\n'),doc);
+  const liste=parent.children.find(node=>node.tag==='ol');
+  const lettres=liste.children[0].children.find(node=>node.tag==='ol');
+  const romains=lettres.children[0].children.find(node=>node.tag==='ol');
+  const carres=romains.children[0].children.find(node=>node.tag==='ul');
+  assert.equal(liste.children.length,2);
+  assert.equal(liste.className,'conditions-fiche');
+  assert.equal(lettres.type,'a');
+  assert.equal(lettres.children.length,2);
+  assert.equal(romains.type,'i');
+  assert.equal(romains.children.length,2);
+  assert.equal(carres.style.listStyleType,'square');
+  assert.match(carres.textContent,/trajet/);
   assert.equal(delaiRequete({action:'generer'}),775000);assert.equal(delaiRequete({action:'importer'}),115000);
   assert.match(js,/tjd-compte-rester-connecte/);assert.match(js,/sessionStorage/);
   const account=lire('assets/js/compte.js');new vm.Script(account);
