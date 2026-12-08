@@ -6068,7 +6068,7 @@ html[data-theme="dark"] {
 html[data-theme="dark"] .btn.btn--primary:is([data-tjd-produit^="maj-"], [data-tjd-produit^="pack-majeures-"]) {
   border-color: var(--blue-500);
 }
-.apercu-link:is([data-apercu-cta^="maj-"], [data-apercu-cta^="dissertation-"]) {
+.apercu-link[data-apercu-cta^="dissertation-"] {
   color: var(--format-encre);
 }
 .megamenu__niveau-col--formats a[href="majeures-preparees.html"],
