@@ -3,6 +3,10 @@
    ========================================================= */
 
 /* ===== 1. TOKENS ===== */
+/* Polices de secours calées sur Spectral et Hanken Grotesk, pour que le texte ne bouge pas quand les polices web arrivent */
+@font-face{font-family:"Spectral Fallback";src:local("Georgia"),local("Gelasio");size-adjust:100.51%;ascent-override:105.37%;descent-override:46.07%;line-gap-override:0%}
+@font-face{font-family:"Hanken Fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Arimo");size-adjust:101.56%;ascent-override:98.47%;descent-override:29.84%;line-gap-override:0%}
+
 :root {
   /* Bleu marque — palette hybride alignée sur les fiches PDF */
   --blue-50:#EEF1F8; --blue-100:#DDE3F1; --blue-200:#C2CCE6;
@@ -66,8 +70,8 @@
   --sh-glow:0 0 0 4px rgba(26,40,81,.18);
 
   /* Typo */
-  --font-display:"Spectral", Georgia, "Times New Roman", serif;
-  --font-body:"Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display:"Spectral", "Spectral Fallback", Georgia, "Times New Roman", serif;
+  --font-body:"Hanken Grotesk", "Hanken Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* Layout */
   --maxw:1200px;
