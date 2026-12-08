@@ -148,6 +148,7 @@ function menuAPropos(actif) {
             <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
             <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes vos questions</small></span></a>
             <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
+            <a class="dropdown__item" href="ambassadeurs.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-target"/></svg></span><span><strong>Devenir ambassadeur de Trajectoire Droit</strong></span></a>
             <div class="dropdown__divider"></div>
             <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
           </div>
@@ -275,7 +276,7 @@ function groupeActif(fichier, pages) {
 
 function menuMobile(fichier) {
   const groupeRessources = groupeActif(fichier, ['blog.html', 'methodologie-juridique.html', 'methode-fiche-arret.html', 'methode-commentaire-arret.html', 'methode-cas-pratique.html', 'methode-dissertation-juridique.html']);
-  const groupeAPropos = groupeActif(fichier, ['a-propos.html', 'temoignages.html', 'faq.html']);
+  const groupeAPropos = groupeActif(fichier, ['a-propos.html', 'temoignages.html', 'faq.html', 'ambassadeurs.html']);
 
   return `  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
     <div class="mobile-nav__quick">
@@ -322,6 +323,7 @@ function menuMobile(fichier) {
         ${lienMobile('temoignages.html', '<span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span>', fichier, 'mobile-nav__illustrated')}
         ${lienMobile('faq.html', '<span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span>', fichier, 'mobile-nav__illustrated')}
         ${lienMobile('a-propos.html#mes-reseaux', '<span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span>', fichier, 'mobile-nav__illustrated')}
+        ${lienMobile('ambassadeurs.html', '<span class="mobile-nav__item-icon" aria-hidden="true">🤝</span><span>Devenir ambassadeur de Trajectoire Droit</span>', fichier, 'mobile-nav__illustrated')}
         ${lienMobile('mailto:julien.prof1@gmail.com', '<span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span>', fichier, 'mobile-nav__illustrated')}
       </div>
     </details>

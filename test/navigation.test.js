@@ -64,6 +64,9 @@ test('les pages françaises partagent quatre familles de navigation avec Portali
     assert.doesNotMatch(nav, /stage-methode|Stage en direct/, `${nom} doit retirer le stage`);
     assert.match(nav, />Ressources\s*</, `${nom} doit proposer Ressources`);
     assert.match(nav, />À propos\s*</, `${nom} doit proposer À propos`);
+    const apropos = nav.slice(nav.indexOf('>À propos'));
+    assert.equal((apropos.match(/href="ambassadeurs\.html"/g) || []).length, 1, nom);
+    assert.match(apropos, /<strong>Devenir ambassadeur de Trajectoire Droit<\/strong>/, nom);
     assert.doesNotMatch(nav, />Méthode\s*</, `${nom} ne doit plus afficher Méthode au premier niveau`);
   }
 });
@@ -136,7 +139,12 @@ test('le menu mobile reprend les quatre familles avec divulgation progressive', 
     assert.doesNotMatch(navMobile, /stage-methode|mobile-nav__stage/, `${nom} doit retirer le stage sur mobile`);
     assert.match(navMobile, />Ressources</, `${nom} doit proposer Ressources sur mobile`);
     assert.match(navMobile, />À propos</, `${nom} doit proposer À propos sur mobile`);
-    assert.equal((navMobile.match(/mobile-nav__item-icon/g) || []).length, 13, `${nom} doit illustrer Ressources et À propos`);
+    assert.equal((navMobile.match(/mobile-nav__item-icon/g) || []).length, 14, `${nom} doit illustrer Ressources et À propos`);
+    const apropos = extraire(navMobile, '<span>À propos</span>', '</details>');
+    const ambassadeurs = apropos.match(/<a\b[^>]*href="ambassadeurs\.html"[^>]*>/g) || [];
+    assert.equal(ambassadeurs.length, 1, nom);
+    assert.equal(ambassadeurs[0].includes('aria-current="page"'), nom === 'ambassadeurs.html', nom);
+    assert.match(apropos, /<span>Devenir ambassadeur de Trajectoire Droit<\/span>/, nom);
     assert.match(navMobile, /mobile-nav__quiz" href="quiz-methode\.html"/, `${nom} doit proposer le quiz dans Ressources`);
     assert.match(navMobile, /mobile-nav__quiz-time">3 min<\/span>/, `${nom} doit afficher la durée du quiz`);
     assert.match(navMobile, /href="blog\.html"[^>]*><span[^>]*>📰<\/span><span>Articles de droit<\/span>/, `${nom} doit illustrer les articles de droit`);

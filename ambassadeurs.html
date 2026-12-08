@@ -272,6 +272,7 @@
             <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
             <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes vos questions</small></span></a>
             <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn, WhatsApp</small></span></a>
+            <a class="dropdown__item" href="ambassadeurs.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-target"/></svg></span><span><strong>Devenir ambassadeur de Trajectoire Droit</strong></span></a>
             <div class="dropdown__divider"></div>
             <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
           </div>
@@ -326,7 +327,7 @@
         <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
       </div>
     </details>
-    <details class="mobile-nav__group">
+    <details class="mobile-nav__group mobile-nav__group--current">
       <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
       <div class="mobile-nav__subnav">
         <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
@@ -334,6 +335,7 @@
         <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
         <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
         <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="ambassadeurs.html" aria-current="page"><span class="mobile-nav__item-icon" aria-hidden="true">🤝</span><span>Devenir ambassadeur de Trajectoire Droit</span></a>
         <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
       </div>
     </details>
@@ -347,6 +349,7 @@
       <div class="container container--narrow text-center">
         <h1 class="h1">Deviens ambassadeur TrajectoireDroit</h1>
         <p class="lead">Tu recommandes TrajectoireDroit à des étudiants de ta fac. Eux économisent 10 % sur leur achat, et toi tu touches 20 % de commission sur chaque vente.</p>
+        <a class="btn btn--primary btn--lg" href="#postuler" style="margin-top:16px">Postuler</a>
       </div>
     </section>
 
@@ -373,6 +376,7 @@
             <div class="step__num">4</div>
             <h3>20 % pour toi</h3>
             <p>Pour chaque vente réalisée avec ton code, tu touches 20 % de commission, versée une fois par mois par virement ou par Wise.</p>
+            <p style="margin-top:8px">Par exemple, si un étudiant paie 200 euros avec ton code, tu touches 40 euros.</p>
           </div>
         </div>
       </div>
@@ -385,11 +389,43 @@
       </div>
     </section>
 
-    <section class="section section--dark">
-      <div class="container container--narrow text-center">
-        <h2 class="h2" style="color:#fff">Comment postuler</h2>
-        <p class="lead" style="color:rgba(255,255,255,.85); margin:16px 0 24px">Pour postuler, il suffit de m'écrire à julien.prof1@gmail.com. Le message indique ta fac, ton année et ta moyenne du dernier semestre. Il explique aussi comment tu comptes parler du programme autour de toi. Je réponds sous 48 heures.</p>
-        <a class="btn btn--primary btn--lg" href="mailto:julien.prof1@gmail.com">julien.prof1@gmail.com</a>
+    <section class="section section--blue" id="postuler">
+      <div class="container container--narrow">
+        <div class="text-center" style="margin-bottom:32px">
+          <h2 class="h2">Postuler comme ambassadeur</h2>
+          <p class="lead">Je te répondrai sous 48 heures.</p>
+        </div>
+
+        <form id="candidatureAmbassadeur" class="form card" action="/api/contact" method="POST">
+          <input type="hidden" name="type" value="ambassadeur">
+          <div aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden">
+            <label for="ambassadeur-site-web">Ne pas remplir ce champ</label>
+            <input type="text" id="ambassadeur-site-web" name="site_web" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="grid-2" style="gap:16px">
+            <div class="form__row">
+              <label class="form__label" for="ambassadeur-nom">Prénom et nom</label>
+              <input class="form__input" type="text" id="ambassadeur-nom" name="nom" autocomplete="name" maxlength="200" required>
+            </div>
+            <div class="form__row">
+              <label class="form__label" for="ambassadeur-email">Adresse e-mail</label>
+              <input class="form__input" type="email" id="ambassadeur-email" name="email" autocomplete="email" maxlength="200" required>
+            </div>
+          </div>
+          <div class="form__row">
+            <label class="form__label" for="ambassadeur-message">Ton message</label>
+            <p class="form__hint" id="ambassadeur-aide">Indique ta fac et ton année, puis explique comment tu ferais connaître les fiches.</p>
+            <textarea class="form__textarea" id="ambassadeur-message" name="message" aria-describedby="ambassadeur-aide" maxlength="4000" required></textarea>
+          </div>
+          <button class="btn btn--primary btn--lg btn--full" type="submit">Envoyer ma candidature</button>
+          <div role="status">
+            <p class="form__success" id="candidatureEnvoyee" hidden>Ta candidature a été envoyée.</p>
+          </div>
+          <div role="alert">
+            <p class="form__error" id="champsCandidatureInvalides" hidden>Vérifie les champs de ta candidature.</p>
+            <p class="form__error" id="erreurCandidature" hidden>L’envoi a échoué. Tu peux réessayer ou <a href="mailto:julien.prof1@gmail.com">m’écrire par e-mail</a>.</p>
+          </div>
+        </form>
       </div>
     </section>
   </main>
@@ -429,5 +465,42 @@
   <script src="assets/js/main.js?v=dd4b8c20" defer></script>
   <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
   <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+  <script>
+    const candidature = document.getElementById('candidatureAmbassadeur');
+    const envoyerCandidature = candidature.querySelector('button[type="submit"]');
+    const candidatureEnvoyee = document.getElementById('candidatureEnvoyee');
+    const erreurCandidature = document.getElementById('erreurCandidature');
+    const champsCandidatureInvalides = document.getElementById('champsCandidatureInvalides');
+
+    candidature.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (envoyerCandidature.disabled) return;
+
+      envoyerCandidature.disabled = true;
+      candidatureEnvoyee.hidden = true;
+      erreurCandidature.hidden = true;
+      champsCandidatureInvalides.hidden = true;
+
+      try {
+        const reponse = await fetch(candidature.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(candidature))),
+        });
+        if (reponse.ok) {
+          candidature.reset();
+          candidatureEnvoyee.hidden = false;
+        } else if (reponse.status === 400) {
+          champsCandidatureInvalides.hidden = false;
+        } else {
+          erreurCandidature.hidden = false;
+        }
+      } catch {
+        erreurCandidature.hidden = false;
+      } finally {
+        envoyerCandidature.disabled = false;
+      }
+    });
+  </script>
 </body>
 </html>

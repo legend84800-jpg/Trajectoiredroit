@@ -1,9 +1,7 @@
 import produits from './_produits.js';
 
-// Endpoint serverless Vercel — reçoit les demandes de cours particulier et
-// les inscriptions au stage, envoie un email transactionnel à Julien via
-// l'API Brevo. Fusion de contact-cours.js et contact-stage.js pour rester
-// sous la limite de 12 fonctions serverless du plan Vercel Hobby.
+// Adresse les demandes de cours, les inscriptions au stage et les candidatures
+// au programme ambassadeurs à Julien par e-mail via Brevo.
 
 const ORIGINE_AUTORISEE = 'trajectoiredroit.com';
 
@@ -52,7 +50,7 @@ export default async function handler(req, res) {
     return res.status(403).json({ error: 'Origine non autorisée.' });
   }
 
-  const type = body.type === 'stage' ? 'stage' : 'cours';
+  const type = ['stage', 'ambassadeur'].includes(body.type) ? body.type : 'cours';
   if (type === 'stage' && produits['stage-methode'].venteSuspendue) {
     return res.status(410).json({ error: 'Les inscriptions sont fermées.', code: 'inscriptions_fermees' });
   }
@@ -63,29 +61,40 @@ export default async function handler(req, res) {
   // ou un sujet d'email arbitraire.
   const uneLigneSansSaut = (valeur) => valeur.replace(/[\r\n]+/g, ' ').trim();
 
-  const nom      = tronquer(uneLigneSansSaut(String(body.nom      || '')), 200) || '(non renseigné)';
+  const nomSaisi = tronquer(uneLigneSansSaut(String(body.nom || '')), 200);
+  const nom = nomSaisi || '(non renseigné)';
   const emailBrut = tronquer(uneLigneSansSaut(String(body.email   || '')), 200);
   const whatsapp = tronquer(uneLigneSansSaut(String(body.whatsapp || '')), 50) || '(non renseigné)';
   const niveau   = tronquer(uneLigneSansSaut(String(body.niveau   || '')), 100) || '(non renseigné)';
-  const message  = tronquer(String(body.message  || '').trim(), 4000) || '(aucun message)';
+  const messageSaisi = tronquer(String(body.message || '').trim(), 4000);
+  const message = messageSaisi || '(aucun message)';
 
   const emailValide = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailBrut);
   const email = emailValide ? emailBrut : '';
 
-  const subject = type === 'stage'
-    ? `Nouvelle inscription stage — ${nom}`
-    : `Nouvelle demande de cours — ${nom}`;
+  if (type === 'ambassadeur' && (!nomSaisi || !email || !messageSaisi)) {
+    return res.status(400).json({ error: 'Vérifie les champs de ta candidature.' });
+  }
 
-  const titre = type === 'stage'
-    ? 'Nouvelle demande d\'inscription au stage'
-    : 'Nouvelle demande de cours particulier';
+  const sujets = {
+    cours: `Nouvelle demande de cours — ${nom}`,
+    stage: `Nouvelle inscription stage — ${nom}`,
+    ambassadeur: `Candidature au programme d’ambassadeurs (${nom})`,
+  };
+  const titres = {
+    cours: 'Nouvelle demande de cours particulier',
+    stage: "Nouvelle demande d'inscription au stage",
+    ambassadeur: 'Candidature au programme d’ambassadeurs',
+  };
 
   const rows = [
     ['Nom', echapperHtml(nom)],
     ['Email', email ? `<a href="mailto:${echapperHtml(email)}">${echapperHtml(email)}</a>` : echapperHtml(emailBrut) || '(non renseigné)'],
-    ['WhatsApp', echapperHtml(whatsapp)],
-    ['Niveau', echapperHtml(niveau)],
   ];
+
+  if (type !== 'ambassadeur') {
+    rows.push(['WhatsApp', echapperHtml(whatsapp)], ['Niveau', echapperHtml(niveau)]);
+  }
 
   if (type === 'cours') {
     const formule = tronquer(uneLigneSansSaut(String(body.formule || '')), 100) || '(non renseignée)';
@@ -100,9 +109,9 @@ export default async function handler(req, res) {
     sender:  { name: 'TrajectoireDroit', email: 'julien.prof1@gmail.com' },
     to:      [{ email: 'julien.prof1@gmail.com', name: 'Julien' }],
     replyTo: { email: email || replyToDefaut, name: nom },
-    subject,
+    subject: sujets[type],
     htmlContent: `
-      <h2>${titre}</h2>
+      <h2>${titres[type]}</h2>
       <table style="border-collapse:collapse; width:100%; max-width:600px">
         ${rows.map(([label, value], i) => `<tr><td style="padding:8px 12px; font-weight:bold; background:#f4f4f4${i === rows.length - 1 ? '; vertical-align:top' : ''}">${label}</td><td style="padding:8px 12px">${value}</td></tr>`).join('\n        ')}
       </table>
