@@ -387,5 +387,12 @@
     "page": "dissertation-limites-revision-constitution-corrigee.html",
     "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-limites-revision-constitution-corrigee.pdf",
     "hors_compilation": true
+  },
+  "cas-pratique-societe-en-formation-corrige": {
+    "titre": "Cas pratique corrigé sur la société en formation et la reprise des actes",
+    "produit": "cas-pratique-societes-l3",
+    "page": "cas-pratique-societe-en-formation-corrige.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/cas-pratique-societe-en-formation-corrige.pdf",
+    "hors_compilation": true
   }
 }

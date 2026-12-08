@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>Cas pratique société en formation corrigé (L3, 2026)</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="Cas pratique société en formation corrigé en L3. Trois fondateurs signent des contrats avant l’immatriculation, et la correction explique la reprise du bail.">
+  <link rel="canonical" href="https://trajectoiredroit.com/cas-pratique-societe-en-formation-corrige.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cas pratique société en formation corrigé (L3, 2026)">
+  <meta property="og:description" content="Cas pratique société en formation corrigé en L3. Trois fondateurs signent des contrats avant l’immatriculation, et la correction explique la reprise du bail.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/cas-pratique-societe-en-formation-corrige.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/cas-pratique-societe-en-formation-corrige.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cas pratique société en formation corrigé (L3, 2026)">
+  <meta name="twitter:description" content="Cas pratique société en formation corrigé en L3. Trois fondateurs signent des contrats avant l’immatriculation, et la correction explique la reprise du bail.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/cas-pratique-societe-en-formation-corrige.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Cas pratique société en formation corrigé, la reprise des actes",
+      "description": "Cas pratique société en formation corrigé en L3. Trois fondateurs signent des contrats avant l’immatriculation, et la correction explique la reprise du bail.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Cas pratique corrigé de droit des sociétés L3 sur la reprise des actes accomplis pour une société en formation"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/cas-pratique-societe-en-formation-corrige.html"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/cas-pratique-societe-en-formation-corrige.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cas pratique sur la société en formation, exemple corrigé",
+          "item": "https://trajectoiredroit.com/cas-pratique-societe-en-formation-corrige.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qui est tenu d’un contrat signé avant l’immatriculation de la société ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La personne qui a signé pour la société en formation est tenue de la dette, sur tout son patrimoine. Dans une société commerciale, tous ceux qui ont agi sont tenus solidairement. La société immatriculée peut ensuite reprendre le contrat. Il est alors réputé conclu dès l’origine par elle, et le signataire n’est plus tenu de la dette, comme le prévoient l’article L. 210-6 du Code de commerce et l’article 1843 du Code civil."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il écrire « pour le compte de la société en formation » dans le contrat ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Avant l’arrêt Bypa de la chambre commerciale de la Cour de cassation, rendu le 29 novembre 2023, l’absence de la mention « au nom » ou « pour le compte » de la société en formation entraînait la nullité de l’acte. Depuis cet arrêt, le juge recherche dans toutes les circonstances si les parties voulaient conclure l’acte pour la société en formation. La mention reste pourtant utile, car une mention expresse rend cette intention évidente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment une société reprend-elle un contrat signé avant son immatriculation ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dans une société par actions comme la SAS, trois voies sont admises. D’abord, l’état des actes annexé aux statuts, puisque la signature des statuts entraîne la reprise à l’immatriculation. Ensuite, le mandat donné avant l’immatriculation à un associé, pour les engagements que le mandat précise. Enfin, la décision des associés prise après l’immatriculation, car l’article L. 210-6 du Code de commerce dit seulement que la société « reprenne » les engagements, sans fixer de forme. Les deux premières voies figurent dans l’article R. 210-6 du même code."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=3cad2c21">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="portalis.html" role="menuitem"><span aria-hidden="true">🤖</span> Portalis IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 199 € au lieu de 209,83 €, 5 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-5 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 32 ressources, 199 € au lieu de 394,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">394,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 38 ressources, 229 € au lieu de 479,62 €, 52 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-52 %</span></span>
+                    <span class="megamenu__pack-tile-meta">38 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">479,62 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="portalis.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>Portalis IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">Cas pratique société en formation corrigé, la reprise des actes</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">Tant qu’une société en formation n’est pas immatriculée (inscrite au registre du commerce et des sociétés), elle ne peut pas signer de contrat. La personne qui signe un contrat pour elle s’engage donc elle-même, jusqu’à ce que la société immatriculée prenne ce contrat à sa charge. Ce cas pratique corrigé sur la société en formation applique cette règle à trois fondateurs d’une salle d’escalade, et il corrige entièrement la première question, celle du bail.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--primary btn--lg" href="#enonce">Lire l’énoncé →</a>
+<a class="btn btn--outline btn--lg" href="#corrige">Le corrigé</a>
+</div>
+<div data-tjd-pdf-offert="exercice" data-id="cas-pratique-societe-en-formation-corrige" data-titre="Le sujet et son corrigé en PDF" data-texte="Je t&#x27;envoie par email « Cas pratique corrigé sur la société en formation et la reprise des actes », avec le sujet et la correction complète. Tu peux ainsi traiter l&#x27;exercice sur papier, puis comparer ta copie avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-cas-societe-formation-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/exercices-20260923/cas-pratique-societes-l3.webp" alt="Couverture des cas pratiques corrigés de droit des sociétés L3, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async">
+</div>
+<div>
+<h2 class="conversion-offer__title" id="offre-cas-societe-formation-titre">Droit des sociétés L3, douze cas pratiques et quatre partiels corrigés</h2>
+<p class="conversion-offer__summary">Chaque correction suit le même ordre. Elle range d’abord les faits dans leurs catégories juridiques et pose le problème de droit. Vient ensuite la règle de droit, qu’on appelle la majeure. L’application de cette règle aux faits forme la mineure, et la correction se termine par la conclusion. Le cas de cette page figure dans la compilation avec ses quatre questions. Onze autres cas couvrent le programme, de la SARL à la dissolution de la société, et quatre partiels types complètent l’ensemble.</p>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p001.webp","assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p002.webp","assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p003.webp","assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p005.webp"]' data-apercu-title="Cas pratiques corrigés Droit des sociétés L3 S1" data-apercu-price="14,99 €" data-apercu-cta="cas-pratique-societes-l3" data-apercu-sub="Le sommaire, puis le début du premier cas pratique corrigé, avec son énoncé."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des cas pratiques corrigés</button>
+<div class="conversion-offer__choices">
+<button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="cas-pratique-societes-l3">Cas pratiques corrigés · 14,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="fiche-societes-l3-s1">Fiche complète · 14,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="pack-matiere-societes-l3">Pack complet droit des sociétés L3 · 29,98 €</button>
+</div>
+<p class="conversion-offer__note">Paiement sécurisé. Les cas pratiques corrigés servent à s’entraîner à rédiger sur un énoncé. La fiche complète sert en revanche à revoir le cours de <a href="droit-des-societes-l3.html">droit des sociétés L3</a>. Enfin, le pack complet réunit ces deux PDF et y ajoute les flashcards et les fiches d’arrêt.</p>
+<div data-tjd-avis data-matiere="societes-l3"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="methode">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#methode-titre">Comment résoudre ce cas pratique</a></li>
+<li><a href="#enonce">L’énoncé du cas pratique</a></li>
+<li><a href="#corrige">Le corrigé de la première question</a></li>
+<li><a href="#erreurs">Les erreurs qui font perdre des points</a></li>
+<li><a href="#adapter">Adapter la méthode à un autre énoncé</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/cas-pratique-societe-en-formation-corrige.webp" srcset="assets/blog/cas-pratique-societe-en-formation-corrige-640.webp 640w, assets/blog/cas-pratique-societe-en-formation-corrige.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Mur d’escalade de bloc, prises grises et bleues, dans une salle vide en cours d’aménagement." width="1200" height="675" decoding="async"></figure>
+<h2 id="methode-titre">Comment résoudre un cas pratique sur une société en formation ?</h2>
+<p>Une société en formation est une société que ses fondateurs préparent, par exemple en négociant un bail ou en rédigeant les statuts, mais qui n’est pas encore inscrite au registre du commerce et des sociétés. Cette inscription porte le nom d’immatriculation. Tant qu’elle n’a pas eu lieu, la société n’a pas la <a href="la-personnalite-morale-de-la-societe.html">personnalité morale</a>, comme le prévoient l’alinéa 1er de l’article L. 210-6 du Code de commerce et l’article 1842 du Code civil. La société n’existe donc pas encore comme personne juridique, et elle ne peut ni signer un contrat ni devoir de l’argent.</p>
+<p>Les fondateurs doivent pourtant agir avant l’immatriculation, parce qu’une salle d’escalade ne s’ouvre pas sans local ni matériel. En règle générale, la personne qui signe pour la société en formation s’engage elle-même. Elle répond de la dette sur tout son patrimoine, sans plafond. Dans une société commerciale, elle répond en outre solidairement avec les autres fondateurs qui ont agi avec elle. Cela signifie que le créancier, celui à qui la dette est due, peut lui réclamer la totalité de la dette. Ces règles figurent à l’alinéa 2 de l’article L. 210-6 du Code de commerce et à l’article 1843 du Code civil.</p>
+<p>Une exception libère pourtant cette personne de sa dette. La société, une fois immatriculée, peut reprendre l’acte, autrement dit le contrat signé pour elle. Elle prend alors à sa charge l’engagement qui en résulte, et cet engagement est réputé souscrit dès l’origine par la société, comme si elle avait signé elle-même le jour de l’acte.</p>
+<p>Dans un cas pratique, tu appliques la règle, puis son exception, à chaque acte de l’énoncé. La première vérification porte sur l’acte lui-même. Il doit dater d’avant l’immatriculation et servir le projet de la société. Tu poses ensuite trois questions.</p>
+<ol>
+<li><strong>L’acte a-t-il été signé pour la société en formation ?</strong> Il doit viser la société qui va naître, par une mention (« au nom » ou « pour le compte » de la société en formation) ou par l’ensemble des circonstances.</li>
+<li><strong>La société a-t-elle été immatriculée ?</strong> Seule la société immatriculée peut reprendre un acte. Si elle ne l’est jamais, le signataire reste tenu de la dette.</li>
+<li><strong>Par quelle voie la société a-t-elle repris l’acte ?</strong> Trois voies existent.</li>
+</ol>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Les trois voies de reprise d’un acte signé pour une société en formation" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Voie de reprise</th><th scope="col">Ce qui doit exister</th><th scope="col">Texte</th></tr></thead>
+<tbody>
+<tr><th scope="row">L’état des actes annexé aux statuts</th><td>L’état des actes est la liste des actes accomplis pour la société en formation, avec l’engagement qui en résulterait pour elle. Les fondateurs l’annexent aux statuts, et la signature des statuts entraîne la reprise de ces engagements dès l’immatriculation.</td><td>Art. R. 210-6, al. 1er et 2, C. com. (société par actions)</td></tr>
+<tr><th scope="row">Le mandat donné avant l’immatriculation</th><td>Les actionnaires donnent à l’un d’eux, dans les statuts ou par un acte séparé, le pouvoir de prendre des engagements pour la société. Le mandat doit déterminer les engagements que cet actionnaire peut prendre et préciser leurs modalités. L’immatriculation entraîne alors la reprise.</td><td>Art. R. 210-6, al. 3, C. com. (société par actions)</td></tr>
+<tr><th scope="row">La décision des associés après l’immatriculation</th><td>Les associés décident la reprise une fois la société immatriculée. Aucun texte ne fixe de délai pour cette décision.</td><td>Art. L. 210-6, al. 2, C. com. et art. 1843 C. civ.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Si l’énoncé contient plusieurs actes, il faut les traiter séparément, car la voie de reprise peut changer d’un acte à l’autre. La page sur la <a href="methode-cas-pratique.html">méthode du cas pratique</a> détaille le raisonnement de la règle à la conclusion, et la page de <a href="droit-des-societes-l3.html">droit des sociétés L3</a> donne le programme de la matière.</p>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="enonce">
+<div class="container container--narrow">
+<div class="prose">
+<h2>L’énoncé du cas pratique</h2>
+<p>Juliette Marchal, 29 ans, ancienne membre de l’équipe de France d’escalade de bloc reconvertie coach sportive, pratique le trail en montagne presque tous les week-ends. En janvier 2025, elle décide de monter avec deux amis un projet de salle d’escalade à Chambéry. Thibault Lorrain, 42 ans, ingénieur BTP, père de deux enfants, Léa et Timothée, démissionne de son poste chez un promoteur immobilier pour se lancer dans l’aventure. Par ailleurs, Élodie Cazenave, 35 ans, ancienne responsable des achats d’une chaîne de salles de sport, s’apprêtait à partir six mois en Nouvelle-Zélande avant de finalement rester pour rejoindre le projet. Les trois décident donc de créer ensemble une société par actions simplifiée (SAS) dénommée Bloc Altitude.</p>
+<p>Le 5 février 2025, alors que les statuts sont encore en discussion, Juliette signe un bail commercial avec Valentin Tissot, propriétaire d’un ancien hangar industriel de 1 800 mètres carrés dans la zone artisanale de Chambéry, moyennant un loyer mensuel de 2 400 euros. L’acte précise que Juliette agit « au nom et pour le compte de la société Bloc Altitude, en cours de constitution ».</p>
+<p>Le 10 février 2025, les trois fondateurs signent un mandat écrit donnant pouvoir exprès à Thibault de commander, pour le compte de la société en formation, le matériel d’escalade nécessaire à l’aménagement du hangar, dans la limite de 50 000 euros. Le même jour, le fournisseur Vertige Structures adresse un devis à l’attention de Thibault, libellé « Projet Bloc Altitude, SAS en cours de constitution ». Ensuite, le 18 février 2025, Thibault signe le bon de commande correspondant, pour un montant de 47 500 euros. En revanche, ce bon mentionne seulement « Thibault Lorrain, gérant de Bloc Altitude », sans les mots « en formation » ni « pour le compte de ». La livraison est prévue en avril 2025 à l’adresse du hangar loué pour la salle.</p>
+<p>Le 3 mars 2025, Élodie négocie et signe avec la banque Crédit Alpin un contrat de prêt de 80 000 euros destiné à financer le fonds de roulement de la future salle. Le contrat stipule qu’elle emprunte en son nom, « ou toute société qu’elle se substituera » ultérieurement dans l’ensemble de ses droits et obligations au titre du contrat.</p>
+<p>Les statuts de la SAS Bloc Altitude sont signés le 2 avril 2025. Un état des actes accomplis pour le compte de la société en formation y est annexé, mentionnant le seul bail commercial du 5 février 2025. La société est immatriculée au registre du commerce et des sociétés de Chambéry le 15 avril 2025.</p>
+<p>La salle ouvre au public en juin 2025. Les loyers du hangar sont réglés depuis le compte bancaire de la société. Les échéances mensuelles de l’emprunt souscrit par Élodie sont elles aussi prélevées sur ce même compte depuis l’immatriculation, sans qu’aucune décision en ce sens n’ait jamais été prise en assemblée.</p>
+<p>Dès septembre 2025, la fréquentation reste très en dessous des prévisions, si bien que la société ne parvient plus à honorer l’échéance mensuelle de l’emprunt. De plus, la banque Crédit Alpin, qui a retrouvé le nom d’Élodie sur le contrat initial, menace de lui réclamer personnellement le solde dû, soit 68 000 euros. Or Élodie, qui vient d’acheter un appartement avec son compagnon, ne dort plus. C’est pourquoi les trois associés se disent prêts à voter toute décision qui pourrait l’aider.</p>
+<p>Finalement, en octobre 2025, les trois associés vous consultent. Conseillez-les.</p>
+</div>
+</div>
+</section>
+<section class="section" id="corrige">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Le corrigé de la première question du cas pratique</h2>
+<p><strong>Le brouillon.</strong> Tu repères d’abord les deux dates qui comptent, celle des statuts et celle de l’immatriculation. Tu places ensuite chaque acte de l’énoncé par rapport à ces deux dates, pour voir s’il les précède ou s’il les suit.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Chronologie de l’énoncé" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Date</th><th scope="col">Ce qui se passe</th><th scope="col">Qui signe</th></tr></thead>
+<tbody>
+<tr><th scope="row">5 février 2025</th><td>Bail commercial du hangar, pour un loyer de 2 400 euros par mois</td><td>Juliette</td></tr>
+<tr><th scope="row">10 février 2025</th><td>Mandat écrit qui autorise Thibault à commander du matériel pour la société en formation, jusqu’à 50 000 euros</td><td>Les trois fondateurs</td></tr>
+<tr><th scope="row">18 février 2025</th><td>Bon de commande de matériel d’escalade, pour 47 500 euros</td><td>Thibault</td></tr>
+<tr><th scope="row">3 mars 2025</th><td>Prêt de 80 000 euros avec la banque Crédit Alpin</td><td>Élodie</td></tr>
+<tr><th scope="row">2 avril 2025</th><td>Statuts de la SAS, avec l’état des actes annexé</td><td>Les trois fondateurs</td></tr>
+<tr><th scope="row">15 avril 2025</th><td>Immatriculation de la société au registre du commerce et des sociétés de Chambéry</td><td>Aucune signature</td></tr>
+</tbody>
+</table>
+</div>
+<p>Tous les actes de l’énoncé précèdent les statuts. Chacun date donc d’avant l’immatriculation, au moment où la société n’existait pas encore comme personne juridique.</p>
+<p>Le cas pose quatre questions, numérotées de I à IV. Cette page corrige entièrement la première, celle du bail.</p>
+<h3>I. Le bail que Juliette a signé avant l’immatriculation engage-t-il la société ?</h3>
+<p><strong>Les faits qualifiés.</strong> Le 5 février 2025, avant les statuts du 2 avril et avant l’immatriculation du 15 avril, Juliette a signé avec Valentin Tissot un bail commercial sur un hangar de Chambéry, pour un loyer de 2 400 euros par mois. L’acte précise qu’elle agit « au nom et pour le compte de la société Bloc Altitude, en cours de constitution », puisque la société n’est pas encore immatriculée. Les fondateurs ont signé ensuite les statuts, avec en annexe un état des actes accomplis pour la société en formation. Cet état mentionne le bail.</p>
+<p><strong>Le problème de droit.</strong> Une société immatriculée peut-elle prendre à sa charge le bail qu’un de ses fondateurs a signé en son nom avant l’immatriculation, et libérer ainsi ce fondateur du paiement des loyers ?</p>
+<p><strong>La majeure.</strong> Une société commerciale acquiert la personnalité morale à la date de son immatriculation, comme le prévoient l’alinéa 1er de l’article L. 210-6 du Code de commerce et l’article 1842 du Code civil. Jusqu’à cette date, la société en formation ne peut donc pas signer de contrat, et la personne qui agit pour elle s’engage elle-même. Cette personne répond ainsi des dettes nées de ses actes sur tout son patrimoine. De plus, dans une société commerciale, elle répond solidairement avec ceux qui ont agi avec elle, d’après l’alinéa 2 de l’article L. 210-6 du Code de commerce. L’article 1843 du Code civil applique ce principe à toutes les sociétés, et la solidarité n’existe que si la société est commerciale.</p>
+<p>La société peut pourtant, après avoir été régulièrement constituée et immatriculée, reprendre les engagements souscrits pour elle. Ces engagements sont alors réputés avoir été souscrits dès l’origine par la société, comme le prévoient l’alinéa 2 de l’article L. 210-6 du Code de commerce et l’article 1843 du Code civil. La société devient ainsi débitrice comme si elle avait signé elle-même le jour de l’acte, et la personne qui a signé n’est plus tenue de la dette. Dans son arrêt du 29 novembre 2023 sur la société Bypa (pourvoi n° 22-12.865), la Cour de cassation décrit cet effet comme une « substitution de plein droit et rétroactive de débiteur ». « De plein droit » veut dire automatiquement, et « rétroactive » veut dire qui remonte au jour de l’acte. Le créancier n’a donc pas à donner son accord à ce changement de débiteur. Quatre conditions doivent être réunies.</p>
+<p>1. D’abord, un acte passé pendant la formation pour le projet de la société. L’acte doit dater d’avant l’immatriculation et préparer l’activité, comme la location du local où la société va s’installer. L’article 1843 du Code civil vise en effet les obligations nées des « actes » accomplis avant l’immatriculation.</p>
+<p>2. Ensuite, un acte conclu pour la société en formation. Cette condition porte sur la volonté du signataire et de l’autre partie de conclure l’acte pour la société, alors que la première porte sur la date et l’objet de l’acte. En principe, cette volonté se lit dans l’acte, car le signataire agit « au nom » ou « pour le compte » de la société en formation, et l’acte le dit. Pendant longtemps, la Cour de cassation a exigé l’une de ces deux mentions. Elle annulait ainsi l’acte signé « par » une société présentée comme déjà existante, y compris quand l’intention des parties était claire.</p>
+<p>La chambre commerciale de la Cour de cassation a abandonné cette exigence par trois arrêts rendus le 29 novembre 2023. En effet, l’acte signé « par » la société était nul. Ni la société ni la personne qui voulait agir pour elle n’avait donc à en répondre, et l’autre partie au contrat se retrouvait sans débiteur. Désormais, le juge examine toutes les circonstances, celles qui figurent dans l’acte et celles qui se trouvent en dehors de lui. Il recherche ainsi ce que les deux parties ont réellement voulu, ce que la Cour de cassation appelle leur commune intention. La question est de savoir si elles voulaient conclure l’acte pour la société en formation. Par exemple, des emails échangés avant la signature, qui annoncent à l’autre partie la création prochaine de la société, peuvent révéler cette intention.</p>
+<p>L’arrêt Bypa illustre ce changement avec un bail commercial consenti à la société Bypa, alors en formation. Le bail indiquait qu’il était conclu au nom et pour le compte de la société en formation. Pourtant, ses signataires y figuraient en qualité de « représentants » de la société, comme si elle existait déjà. La cour d’appel avait annulé le bail pour ce motif. La Cour de cassation a cassé cette décision, parce que la cour d’appel n’avait pas recherché la commune intention des parties malgré cette rédaction défectueuse.</p>
+<p>3. De plus, une société régulièrement constituée et immatriculée. Seule la société immatriculée existe comme personne juridique, et elle peut donc prendre l’acte à sa charge. Si la société n’est jamais immatriculée, la personne qui a signé reste tenue de la dette. En revanche, l’acte reste valable même si la société immatriculée a une autre forme que celle mentionnée dans l’acte ou d’autres associés que ceux qui y figurent, sauf dol (tromperie) ou fraude, d’après l’arrêt Bypa.</p>
+<p>4. Enfin, une voie de reprise qui respecte les conditions fixées par les textes. Le 18 juin 2025 (pourvoi n° 24-14.311), la chambre commerciale de la Cour de cassation a jugé que la reprise doit satisfaire aux conditions que fixent les dispositions législatives et réglementaires propres à la reprise des engagements d’une société en formation. Le seul accord des parties pour remplacer le signataire par la société ne suffit donc pas. Pour une société par actions comme la SAS, l’article R. 210-6 du Code de commerce prévoit deux voies, l’état des actes annexé aux statuts et le mandat. L’alinéa 2 de l’article L. 210-6 dit seulement que la société « reprenne » les engagements, sans fixer de forme. Il laisse donc la place à une troisième voie, la décision des associés après l’immatriculation, d’après l’article 1843 du Code civil.</p>
+<p>Pour le bail, la voie à examiner est l’état des actes annexé aux statuts, puisque l’énoncé indique que cet état mentionne le bail. Cette voie se déroule en trois temps. D’abord, avant la signature des statuts, les fondateurs écrivent la liste des actes accomplis pour la société en formation, avec l’engagement qui en résulterait pour elle. Ensuite, pour une société par actions, cet état est tenu à la disposition des futurs actionnaires, au siège prévu, trois jours au moins avant la signature des statuts, d’après les articles R. 210-6 et R. 225-14 du Code de commerce. Enfin, il est annexé aux statuts, et la signature des statuts entraîne la reprise de ces engagements dès que la société est immatriculée, comme le prévoit l’alinéa 2 de l’article R. 210-6.</p>
+<p><strong>La mineure.</strong> D’abord, le bail est un acte passé pendant la formation pour le projet de la société. Juliette l’a signé le 5 février 2025, avant l’immatriculation, et il porte sur le hangar où la salle d’escalade doit s’installer.</p>
+<p>Ensuite, l’acte a été conclu pour la société en formation, car il l’annonce lui-même. Il précise que Juliette agit « au nom et pour le compte de la société Bloc Altitude, en cours de constitution », ce qui reprend les deux mentions que la Cour de cassation a longtemps exigées. Le juge n’a donc aucune circonstance extérieure à rechercher.</p>
+<p>De plus, la société est régulièrement constituée et immatriculée. La SAS Bloc Altitude est inscrite au registre du commerce et des sociétés de Chambéry depuis le 15 avril 2025, et elle a la personnalité morale depuis cette date. Elle peut donc reprendre le bail.</p>
+<p>Enfin, la reprise résulte de l’état des actes annexé aux statuts, puisque cet état mentionne le bail du 5 février 2025. Les statuts ont été signés le 2 avril 2025 par les trois fondateurs, devenus associés, et cette signature emporte reprise du bail dès l’immatriculation. L’énoncé ne dit pas si l’état a été tenu à la disposition des futurs associés trois jours avant la signature des statuts. Cette formalité permet aux futurs associés de connaître les actes avant de signer les statuts. Or les trois associés sont les seuls signataires des statuts auxquels l’état est annexé, et l’énoncé ne mentionne aucune contestation du bail. Le silence de l’énoncé ne devrait donc pas remettre en cause la reprise.</p>
+<p><strong>La conclusion.</strong> La société Bloc Altitude a repris le bail au moment de son immatriculation, le 15 avril 2025, et cette reprise produit ses effets depuis le 5 février 2025, jour de la signature. La société est donc seule débitrice des loyers mensuels de 2 400 euros envers Valentin Tissot, et Juliette n’est plus tenue de les payer.</p>
+<p>Les trois autres questions sont corrigées dans le PDF gratuit que tu reçois par email en laissant ton adresse ci-dessous.</p>
+<h3>II. La commande de matériel que Thibault a signée, avec un bon de commande qui ne dit pas que la société est en formation, engage-t-elle la société ?</h3>
+<h3>III. L’emprunt qu’Élodie a souscrit « ou toute société qu’elle se substituera » engage-t-il la société ?</h3>
+<h3>IV. Que peuvent encore faire les associés pour protéger Élodie ?</h3>
+<h4>A. La décision de reprise prise par les associés</h4>
+<h4>B. Un accord avec la banque pour que la société remplace Élodie comme emprunteuse</h4>
+<h4>C. Le remboursement d’Élodie par la société</h4>
+</div>
+<!-- 30/11/2026 : questions suivantes retirées, corrigé complet par email et compilation de la matière -->
+<div data-exercice="cas-pratique-societe-en-formation-corrige" data-titre="Cas pratique corrigé sur la société en formation et la reprise des actes" data-tjd-corrige-offert=""></div>
+<aside class="conversion-offer" aria-label="Cas pratiques corrigés Droit des sociétés L3 S1">
+  <div class="conversion-offer__card">
+    <div class="conversion-offer__visual">
+      <img src="assets/covers/exercices-20260923/cas-pratique-societes-l3.webp" alt="Couverture du PDF Cas pratiques corrigés Droit des sociétés L3 S1" loading="lazy" width="960" height="540" decoding="async">
+    </div>
+    <div>
+      <p class="conversion-offer__eyebrow">Pour t'entraîner sur toute la matière</p>
+      <p class="conversion-offer__title">Cas pratiques corrigés Droit des sociétés L3 S1</p>
+      <p class="conversion-offer__summary">La compilation contient douze cas pratiques et quatre sujets de partiel corrigés de droit des sociétés L3. Le cas de cette page en fait partie, avec ses quatre questions entièrement corrigées.</p>
+      <button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p001.webp", "assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p002.webp", "assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p003.webp", "assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p005.webp"]' data-apercu-title="Cas pratiques corrigés Droit des sociétés L3 S1" data-apercu-price="14,99 €" data-apercu-cta="cas-pratique-societes-l3" data-apercu-sub="Le sommaire, puis le début du premier cas pratique corrigé, avec son énoncé."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des cas pratiques corrigés</button>
+      <div class="conversion-offer__choices">
+        <button type="button" class="btn btn--primary" data-tjd-produit="cas-pratique-societes-l3">Acheter les cas pratiques corrigés · 14,99 €</button>
+      </div>
+      <p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+      <p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+    </div>
+  </div>
+</aside>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="container container--narrow">
+<div class="article-produit-inline" data-emplacement="milieu-majeures">
+<img class="article-produit-inline__thumb" src="assets/majeures/societes-l3s1-couleur.webp" width="60" height="80" alt="Couverture des majeures préparées de droit des sociétés L3 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Majeures préparées</p>
+<p class="article-produit-inline__title">Droit des sociétés L3 S1</p>
+<p class="article-produit-inline__meta">La majeure 17 explique la reprise des actes de la société en formation, avec les arrêts du 29 novembre 2023 et du 18 juin 2025 que ce corrigé applique.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="maj-societes-l3-s1">Acheter les majeures préparées · 14,99 €</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="erreurs">
+<div class="container container--narrow">
+<div class="prose">
+<h2 id="erreurs-titre">Les erreurs qui font perdre des points sur la société en formation</h2>
+<p><strong>Annuler le bail parce que la société n’existait pas.</strong> Si tu écris « la société n’a pas la personnalité morale, donc le bail est nul », tu oublies que la loi organise justement la reprise de ces actes. L’acte signé pour la société en formation est valable, et la société immatriculée peut le reprendre. Depuis l’arrêt Bypa du 29 novembre 2023, même une rédaction défectueuse n’entraîne plus la nullité automatique, puisque le juge recherche la commune intention des parties. Ici, la mention « au nom et pour le compte de la société Bloc Altitude, en cours de constitution » ne laisse aucun doute. La copie qui conclut à la nullité perd les points de la question.</p>
+<p><strong>Écrire que la société a signé le bail.</strong> Juliette a signé le bail, et la société l’a repris. Avant l’immatriculation, la société n’existait pas comme personne juridique, donc elle ne pouvait pas signer. La reprise lui donne en revanche la qualité de débitrice dès le 5 février 2025.</p>
+<p><strong>Laisser Juliette tenue des loyers après la reprise.</strong> La reprise est une substitution de débiteur rétroactive. En effet, la société est réputée avoir souscrit le bail dès le 5 février 2025. Juliette n’est donc plus tenue de payer les loyers au propriétaire. Dire que Juliette et la société doivent toutes les deux les loyers revient à ignorer l’effet de la reprise.</p>
+<p><strong>Citer seulement l’article 1843 du Code civil.</strong> Cet article donne la règle pour toutes les sociétés. Pour une SAS, la copie doit donc ajouter l’article L. 210-6 du Code de commerce, qui vise les sociétés commerciales, et l’article R. 210-6, qui organise l’état annexé et le mandat. En effet, sans l’article R. 210-6, la copie ne peut pas expliquer pourquoi la signature des statuts suffit à reprendre le bail.</p>
+</div>
+</div>
+</section>
+<section class="section" id="adapter">
+<div class="container container--narrow">
+<div class="prose">
+<h2 id="adapter-titre">Adapter la méthode à un autre énoncé</h2>
+<p>Le raisonnement reste le même quand les faits changent, mais un seul détail de l’énoncé peut modifier la réponse.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Variantes d’un cas pratique sur la société en formation" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Si l’énoncé indique que…</th><th scope="col">La réponse devient</th><th scope="col">Texte</th></tr></thead>
+<tbody>
+<tr><th scope="row">la société n’est jamais immatriculée</th><td>Aucune reprise n’est possible, et la personne qui a signé reste tenue de la dette sur tout son patrimoine.</td><td>Art. L. 210-6, al. 2, C. com.</td></tr>
+<tr><th scope="row">les fondateurs exploitent l’activité sans demander l’immatriculation</th><td>La société peut être qualifiée de société créée de fait, et les règles de la société en participation lui sont applicables.</td><td>Art. 1873 C. civ.</td></tr>
+<tr><th scope="row">la société en formation est une société civile</th><td>Les personnes qui ont agi sont tenues de la dette sans solidarité, ce qui signifie que, si plusieurs personnes ont agi, le créancier ne peut pas réclamer toute la dette à une seule d’entre elles.</td><td>Art. 1843 C. civ.</td></tr>
+<tr><th scope="row">l’acte est signé « par la société » sans mention de la société en formation</th><td>L’acte n’est plus nul d’office, et le juge recherche la commune intention des parties dans toutes les circonstances.</td><td>Cass. com., 29 nov. 2023, n° 22-12.865</td></tr>
+<tr><th scope="row">la société immatriculée a une forme, des associés ou une dénomination différents de ceux de l’acte</th><td>Ce changement ne touche pas à la validité de l’acte, sauf dol ou fraude.</td><td>Cass. com., 29 nov. 2023 (forme, associés) ; Cass. com., 28 mai 2025, n° 24-13.370, non publié au Bulletin (dénomination)</td></tr>
+</tbody>
+</table>
+</div>
+<p>Pour t’entraîner sur un autre thème du même programme, lis le <a href="cas-pratique-corrige-droit-des-societes-l3.html">cas pratique corrigé sur l’abus de majorité et l’abus de minorité</a>, puis la <a href="sujets-droit-des-societes-l3.html">banque de sujets de droit des sociétés L3</a>.</p>
+<div class="author-box">
+<img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">167 avis 5/5</a>. J'aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, je leur apprends une méthode qu'ils réutilisent ensuite seuls, à chaque copie. Sur TrajectoireDroit, j'ai donc réuni mes fiches complètes et mes majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir mon profil LinkedIn &#8594;</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur le cas pratique de société en formation</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">Qui est tenu d’un contrat signé avant l’immatriculation de la société ?</summary><div class="accordion__body"><p>La personne qui a signé pour la société en formation est tenue de la dette, sur tout son patrimoine. Dans une société commerciale, tous ceux qui ont agi sont tenus solidairement. La société immatriculée peut ensuite reprendre le contrat. Il est alors réputé conclu dès l’origine par elle, et le signataire n’est plus tenu de la dette, comme le prévoient l’article L. 210-6 du Code de commerce et l’article 1843 du Code civil.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Faut-il écrire « pour le compte de la société en formation » dans le contrat ?</summary><div class="accordion__body"><p>Avant l’arrêt Bypa de la chambre commerciale de la Cour de cassation, rendu le 29 novembre 2023, l’absence de la mention « au nom » ou « pour le compte » de la société en formation entraînait la nullité de l’acte. Depuis cet arrêt, le juge recherche dans toutes les circonstances si les parties voulaient conclure l’acte pour la société en formation. La mention reste pourtant utile, car une mention expresse rend cette intention évidente.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Comment une société reprend-elle un contrat signé avant son immatriculation ?</summary><div class="accordion__body"><p>Dans une société par actions comme la SAS, trois voies sont admises. D’abord, l’état des actes annexé aux statuts, puisque la signature des statuts entraîne la reprise à l’immatriculation. Ensuite, le mandat donné avant l’immatriculation à un associé, pour les engagements que le mandat précise. Enfin, la décision des associés prise après l’immatriculation, car l’article L. 210-6 du Code de commerce dit seulement que la société « reprenne » les engagements, sans fixer de forme. Les deux premières voies figurent dans l’article R. 210-6 du même code.</p></div></details>
+</div>
+</div>
+</section>
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L3 semestre 1 réunit 38 ressources pour 229 €. <a href="pack-ultra.html#pack-ultra-l3-s1">Voir les supports inclus →</a></p></div></section>
+</main>
+
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Droit des sociétés L3, cas pratique sur la société en formation">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Droit des sociétés L3, cas pratique sur la société en formation">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Droit des sociétés L3</strong>
+      <small>Cas pratiques corrigés</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="cas-pratique-societes-l3" aria-label="Acheter les cas pratiques corrigés · 14,99 €">Acheter les cas pratiques corrigés · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=217ad41c" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=5341a4d8" defer></script>
+  <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=04fbc7ad" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+<script src="assets/js/corrige-offert.js?v=377e4482" defer></script>
+<script src="assets/js/corrige-exercice.js?v=72a95c7b" defer></script>
+</body>
+</html>
