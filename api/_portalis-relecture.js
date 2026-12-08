@@ -189,10 +189,10 @@ function appliquerCorrections(copie,rapport){
   return texte;
 }
 
-async function relire(anthropic,{message,copie,budget,effort,timeoutMs,modele=MODELE,finale=false,consignes,format,verifierRapport}){
+async function relire(anthropic,{message,copie,budget,effort,timeoutMs,modele=MODELE,finale=false,consignes,methode,format,verifierRapport}){
   if(timeoutMs<=0)throw Error('delai_relecture');
   const debut=Date.now();
-  const payload={model:modele,system:consignes||(finale?CONSIGNES_CONTROLE:CONSIGNES),
+  const payload={model:modele,system:[consignes||(finale?CONSIGNES_CONTROLE:CONSIGNES),methode].filter(Boolean).join('\n\n'),
     messages:[{role:'user',content:message+'\n\n<copie_a_relire>\n'+copie+'\n</copie_a_relire>'}]};
   const usage={input_tokens:0,output_tokens:0};
   let precedent;

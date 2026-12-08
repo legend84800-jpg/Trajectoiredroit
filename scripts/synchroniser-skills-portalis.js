@@ -19,7 +19,6 @@ const SUPPORT = [
 const SKILLS = {
   fiche: 'createur-de-cours',
   commentaire: 'commentateur-arret',
-  'commentaire-compare': 'commentateur-arret',
   cas: 'correcteur-cas-pratique',
   dissertation: 'correcteur-dissertations-droit',
   'fiche-detaillee': 'createur-de-cours',
@@ -28,7 +27,7 @@ const SKILLS = {
 const CHATGPT = {
   fiche: ['Fiche d’arrêt', 'livrables/analyses-cours-audio/2026-10-23-lot-f4df5e14/P20-instructions-projet.txt'],
   commentaire: ['ComArrêt', 'livrables/analyses-cours-audio/2026-10-23-lot-f4df5e14/P21-instructions-projet.txt'],
-  'commentaire-compare': ['Commentaire comparé', 'livrables/portalis-ia/commentaire-compare-2026-11-06/instructions-projet-relues.md'],
+  'commentaire-compare': ['Méthode commentaire d’arrêt comparé', 'livrables/portalis-ia/instructions-projet-commentaire-compare.txt'],
   cas: ['CaspratiqueL2', 'livrables/analyses-cours-audio/2026-10-15-zuno-98c7d433/ajouts-projets-chatgpt/instructions-P17-apres.txt'],
   dissertation: ['Dissertation Droit', 'livrables/analyses-cours-audio/2026-10-10-santo-coyote-dd645f5e/instructions-projet-P07-apres.txt'],
 };
@@ -54,7 +53,7 @@ function lireSource(workspace, fichier) {
 
 function compiler(workspace, sourceEleves, sourceCours) {
   const fichiers = {};
-  const exercices = {sujets: STYLE};
+  const exercices = {sujets: STYLE, 'commentaire-compare': [...STYLE, ...SUPPORT]};
   for (const [exercice, skill] of Object.entries(SKILLS)) {
     const dossier = '.claude/skills/' + skill;
     const racineReferences=path.join(workspace,dossier,'references');
@@ -70,7 +69,9 @@ function compiler(workspace, sourceEleves, sourceCours) {
   const extraitPrive = fichier=>lireSource(workspace,fichier).texte.split(/\r?\n/)
     .filter(ligne=>!/[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(ligne)).join('\n').trim();
   const chatgpt = Object.fromEntries(Object.entries(CHATGPT).map(([exercice,[titre,fichier]])=>{
-    const texte = extraitPrive(fichier).slice(0,12000);
+    const texte = exercice === 'commentaire-compare'
+      ? lireSource(workspace, fichier).texte
+      : extraitPrive(fichier).slice(0,12000);
     const document = DOCUMENTS_CHATGPT[exercice];
     return [exercice,{titre,texte,...(document?{exemple:extraitPrive(document)}:{})}];
   }));
