@@ -1117,7 +1117,11 @@ window.tjdDialogues = (function () {
       }
     } catch (_) {}
   }
-  if (!modal && cibleSortie()) {
+  // Fenêtre de sortie coupée le 08/12/2026 (décision de Julien) : 80 à 135
+  // affichages par jour pour 1 à 2 clics, et sur téléphone elle masque la page
+  // pendant la lecture. Repasser SORTIE_ACTIVE à true pour la rétablir.
+  var SORTIE_ACTIVE = false;
+  if (SORTIE_ACTIVE && !modal && cibleSortie()) {
     sortieType = 'capture-page';
     sortieDynamique = true;
     modal = document.createElement('div');
@@ -1148,7 +1152,7 @@ window.tjdDialogues = (function () {
   if (modal) {
     try { exitShown = Boolean(sessionStorage.getItem('exitShown')); } catch (_) {}
   }
-  if (modal && !exitShown) {
+  if (SORTIE_ACTIVE && modal && !exitShown) {
     var triggered = false;
     var pageLoadedAt = Date.now();
     var minTimeMs = 15000;   // 15 s minimum (abaissé le 21/09/2026, C5 : 77% de rebond et 92s de session moyenne empêchaient le seuil de 30s de s'armer pour la majorité du trafic)

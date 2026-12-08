@@ -122,37 +122,24 @@ function environnement({ gettersRefuses = false, ecritureRefusee = false, dejaVu
 
 test('main termine son initialisation quand les deux getters de stockage jettent SecurityError', () => {
   const env = environnement({ gettersRefuses: true });
-  // Le formulaire est initialisé après la lecture exitShown qui bloquait le script.
   assert.equal(env.ecouteursDocument.submit.length, 1);
   env.burger.ecouteurs.click[0]();
   assert.equal(env.mobileNav.hidden, false);
   assert.equal(env.mobileNav.classList.contains('open'), true);
   assert.doesNotThrow(() => env.attendre());
-  assert.equal(env.modal.classList.contains('open'), true);
-  env.modal.ecouteurs.click[0]({ target: env.modal });
-  env.attendre();
-  assert.equal(env.modal.ajoutsOpen, 1);
-  assert.equal(env.modal.classList.contains('open'), false);
 });
 
-test('la fenêtre de sortie fonctionne une fois par page si seule son écriture est refusée', () => {
-  const env = environnement({ ecritureRefusee: true });
-  assert.doesNotThrow(() => env.attendre());
-  assert.equal(env.modal.classList.contains('open'), true);
-  env.attendre();
-  assert.equal(env.modal.ajoutsOpen, 1);
-  assert.equal(env.memoire.sessionStorage.exitShown, undefined);
-});
-
-test('la fenêtre de sortie conserve son comportement lorsque le stockage fonctionne', () => {
-  const env = environnement();
-  env.attendre();
-  assert.equal(env.memoire.sessionStorage.exitShown, '1');
-  assert.equal(env.modal.classList.contains('open'), true);
-  const dejaVu = environnement({ dejaVu: true });
-  dejaVu.attendre();
-  assert.equal(dejaVu.modal.classList.contains('open'), false);
-  assert.equal(dejaVu.ecouteursDocument.submit.length, 1);
+// Fenêtre de sortie coupée le 08/12/2026 (décision de Julien) : elle ne s'ouvre
+// plus, quel que soit l'état du stockage.
+test('la fenêtre de sortie ne s’ouvre plus, stockage refusé ou disponible', () => {
+  for (const options of [{ gettersRefuses: true }, { ecritureRefusee: true }, {}, { dejaVu: true }]) {
+    const env = environnement(options);
+    assert.doesNotThrow(() => env.attendre());
+    assert.equal(env.modal.classList.contains('open'), false);
+    assert.equal(env.modal.ajoutsOpen, 0);
+    if (!options.dejaVu) assert.equal(env.memoire.sessionStorage.exitShown, undefined);
+    assert.equal(env.ecouteursDocument.submit.length, 1);
+  }
 });
 
 const html = fs.readFileSync(path.join(__dirname, '../majeures-preparees.html'), 'utf8');

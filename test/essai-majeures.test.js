@@ -85,7 +85,7 @@ test("les demandes d’essai envoient le même PDF à chaque adresse", async t =
   assert.equal(echanges.length, demandes.length * 3);
 });
 
-test("le code du kit accompagne les deux liens et l’échéance affiche le jour", () => {
+test("le code du kit accompagne les trois liens et l’échéance affiche le jour", () => {
   const code = "ESSAI-SIMULATION";
   const expire = Date.parse("2026-11-20T23:20:00+01:00") / 1000;
   const attributs = essai.attributsEssai({ code, expire });
@@ -106,7 +106,12 @@ test("le code du kit accompagne les deux liens et l’échéance affiche le jour
     assert.equal(url.searchParams.get("code"), code);
     assert.ok(rendu.texte.includes(adresse));
   }
-  assert.equal((rendu.html.match(/<a href=/g) || []).length, 3);
+  const toutes = new URL(attributs.ESSAI_URL_TOUTES);
+  assert.equal(toutes.searchParams.get("produit"), null);
+  assert.equal(toutes.searchParams.get("code"), code);
+  assert.ok(rendu.texte.includes(attributs.ESSAI_URL_TOUTES));
+  assert.match(rendu.texte, /autre matière/);
+  assert.equal((rendu.html.match(/<a href=/g) || []).length, 4);
 });
 
 test("le lien fixe et les anciens liens aboutissent au même PDF", () => {

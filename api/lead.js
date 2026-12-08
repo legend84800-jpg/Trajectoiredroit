@@ -8,6 +8,7 @@
 // Pour une ressource offerte, le site envoie le PDF demandé par email transactionnel
 // puis ajoute le contact à la liste de suivi Brevo.
 
+const { poserCookieContact } = require("./_contact-relance");
 const PRODUITS = require("./_produits");
 const ESSAI = require("./_essai-majeures");
 const { attributsExercice, suggestionEmail, emailDepuisAttributs, COMPTES } = require('./_corriges-exercices');
@@ -823,7 +824,7 @@ async function handler(req, res) {
       } catch (e) {
         console.error("essai-majeures code Stripe impossible", e && e.code ? e.code : e && e.message);
       }
-      const { ESSAI_URL_DA, ...attributs } = ESSAI.attributsEssai(remise);
+      const { ESSAI_URL_DA, ESSAI_URL_TOUTES, ...attributs } = ESSAI.attributsEssai(remise);
       // Liste 9 « Essai majeures préparées ». Elle déclenche sa propre séquence de
       // bienvenue dans Brevo, sans le premier email générique de la liste 3 (08/11/2026).
       const profil = await lireProfil(email, apiKey);
@@ -835,8 +836,10 @@ async function handler(req, res) {
       await ESSAI.envoyerEssai(email, {
         ...attributs,
         ESSAI_URL_DA,
+        ESSAI_URL_TOUTES,
         PRENOM: prenomDuContact(profil?.attributes),
       }, apiKey);
+      poserCookieContact(res, email);
       return res.status(200).json({ ok: true, envoye: true, kit: attributs.ESSAI_KIT });
     }
     if ((avecMatiere || body.exercice) && proposition && body.confirmerDomaine !== true) {
@@ -849,10 +852,14 @@ async function handler(req, res) {
       if (limiteAtteinte(ipVisiteur(req)) || limiteAtteinte('email:' + email)) return res.status(429).json({ error: 'Trop de demandes. Réessaie dans quelques minutes.' });
       const profilExercice = await lireProfil(email, apiKey);
       const dejaExercice = corrigeDejaRecu(email, attributs, profilExercice);
-      if (dejaExercice) return res.status(403).json({ error: messageCorrigeDejaRecu(dejaExercice), dejaRecu: true });
+      if (dejaExercice) {
+        poserCookieContact(res, email);
+        return res.status(403).json({ error: messageCorrigeDejaRecu(dejaExercice), dejaRecu: true });
+      }
       const envoye = await livrerPdf(email, attributs, apiKey, a =>
         envoyerCorrigeOffert(email, a, ["corrige-exercice", String(body.exercice)], apiKey), profilExercice);
       if (!envoye) return res.status(502).json({ error: "Inscription impossible pour le moment." });
+      poserCookieContact(res, email);
       return res.status(200).json({ ok: true, envoye: true });
     }
     if (body.fiche !== undefined && body.fiche !== null && body.fiche !== "") {
@@ -867,6 +874,7 @@ async function handler(req, res) {
       }
       const envoye = await livrerPdf(email, attributsFiche(fiche), apiKey, a => envoyerFiche(email, a, apiKey));
       if (!envoye) return res.status(502).json({ error: "Inscription impossible pour le moment." });
+      poserCookieContact(res, email);
       return res.status(200).json({ ok: true, envoye: true });
     }
     if (body.plan !== undefined && body.plan !== null && body.plan !== "") {
@@ -881,11 +889,13 @@ async function handler(req, res) {
       }
       const envoye = await livrerPdf(email, attributsPlan(plan), apiKey, a => envoyerPlan(email, a, apiKey));
       if (!envoye) return res.status(502).json({ error: "Inscription impossible pour le moment." });
+      poserCookieContact(res, email);
       return res.status(200).json({ ok: true, envoye: true });
     }
     if (!avecMatiere) {
       const inscription = await inscrireContact(email, { SOURCE: source, LIVRAISON_PDF_SITE: false }, apiKey);
       if (inscription.ok) {
+        poserCookieContact(res, email);
         res.status(200).json({ ok: true });
         return;
       }
@@ -914,10 +924,14 @@ async function handler(req, res) {
     const attributs = attributsCorrige(matiere);
     const profilMatiere = await lireProfil(email, apiKey);
     const dejaMatiere = corrigeDejaRecu(email, attributs, profilMatiere);
-    if (dejaMatiere) return res.status(403).json({ error: messageCorrigeDejaRecu(dejaMatiere), dejaRecu: true });
+    if (dejaMatiere) {
+      poserCookieContact(res, email);
+      return res.status(403).json({ error: messageCorrigeDejaRecu(dejaMatiere), dejaRecu: true });
+    }
     const envoye = await livrerPdf(email, attributs, apiKey, a =>
       envoyerCorrigeOffert(email, a, ["corrige-offert", matiere], apiKey), profilMatiere);
     if (!envoye) return res.status(502).json({ error: "Inscription impossible pour le moment." });
+    poserCookieContact(res, email);
     res.status(200).json({ ok: true, envoye: true });
   } catch (err) {
     console.error("lead handler error:", err);

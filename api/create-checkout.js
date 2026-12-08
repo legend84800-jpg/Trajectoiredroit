@@ -1,3 +1,4 @@
+const { lireEmailContact } = require("./_contact-relance");
 const attributionAtelier = require("./_atelier-attribution");
 // Crée une session Stripe Checkout pour un produit TJD, avec order bump optionnel.
 // Reçoit { produitId, bumpId?, attemptId? } en POST. Retourne { url } pour rediriger le client.
@@ -287,11 +288,19 @@ function lireEmailAchat(valeur) {
   return EMAIL_VALIDE.test(email) ? email : "";
 }
 
-function reglerRelance(params, { emailAchat, accordRelance, internalTest, contientStage }) {
+function reglerRelance(params, { emailAchat, accordRelance, internalTest, contientStage, emailContact }) {
   const suite = { ...params, metadata: { ...params.metadata } };
   if (emailAchat && !suite.customer_email) suite.customer_email = emailAchat;
   const accord = !!(accordRelance && emailAchat);
   if (accord) suite.metadata.accordRelance = "1";
+  // Adresse donnée plus tôt dans un formulaire du site qui annonce les emails de
+  // Trajectoire Droit (cookie signé, voir _contact-relance.js). Elle reste dans les
+  // métadonnées : la page Stripe ne change pas (décision de Julien du 08/12/2026).
+  if (!accord && !internalTest && emailContact && suite.metadata.reminderPlan === "h1-h24-v1") {
+    suite.metadata.relanceEmail = emailContact;
+    suite.metadata.relanceSource = "formulaire";
+    suite.metadata.accordRelance = "1";
+  }
   const essai = internalTest && accord && emailAchat === EMAIL_ESSAI_RELANCE && !contientStage;
   if (essai) {
     suite.metadata.relanceTest = "1";
@@ -448,6 +457,7 @@ async function handler(req, res) {
       accordRelance: corps.accordRelance === true,
       internalTest: internalTestPanier,
       contientStage: false,
+      emailContact: lireEmailContact(req),
     });
     const codeDemandePanier = lireCodePromo(corps.code);
     const paramsPanierFinaux = await appliquerCodePromoAuxProduits(paramsPanierRelance, {
@@ -701,6 +711,7 @@ async function handler(req, res) {
       accordRelance: corps.accordRelance === true,
       internalTest,
       contientStage: contientStage || !!nombreEcheances,
+      emailContact: lireEmailContact(req),
     });
   }
   if (!contientStage && !nombreEcheances) {

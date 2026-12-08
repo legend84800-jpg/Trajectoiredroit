@@ -240,9 +240,16 @@ async function envoyerRelancePanier(email, produits, checkoutUrl, brevoKey, opti
   const bouton = estH24 ? "Reprendre mon achat" : "Reprendre mon paiement";
   // Rappel demandé avant le paiement : le message dit pourquoi il arrive et
   // combien il en reste (décision du 15/10/2026, deux emails au maximum).
-  const pourquoi = estH24
-    ? "Tu as demandé ce rappel au moment de commander. C'est le dernier pour cette commande."
-    : "Tu as demandé ce rappel au moment de commander. Tu recevras un second et dernier rappel demain.";
+  // Adresse retenue d'un formulaire du site (08/12/2026) : le rappel dit qu'il
+  // arrive parce que l'étudiant reçoit déjà les emails de Trajectoire Droit.
+  const viaFormulaire = options.source === "formulaire";
+  const pourquoi = viaFormulaire
+    ? (estH24
+      ? "Ce rappel t'arrive parce que tu reçois les emails de Trajectoire Droit. C'est le dernier pour cette commande."
+      : "Ce rappel t'arrive parce que tu reçois les emails de Trajectoire Droit. Un second et dernier rappel suivra demain.")
+    : (estH24
+      ? "Tu as demandé ce rappel au moment de commander. C'est le dernier pour cette commande."
+      : "Tu as demandé ce rappel au moment de commander. Tu recevras un second et dernier rappel demain.");
 
   const html = `
 <!DOCTYPE html>
@@ -319,6 +326,17 @@ async function gererPanierAbandonne(sessionEvenement, brevoKey, stripe, origin, 
   const metadata = session.metadata || {};
   const diagnostic = diagnostiquerRelance(session);
   if (session.recovered_from) diagnostic.raisons.push("session-recuperee");
+  const viaFormulaire = metadata.relanceSource === "formulaire";
+  if (diagnostic.raisons.length === 0 && viaFormulaire) {
+    // Un contact désinscrit des emails ne reçoit aucun rappel.
+    const desinscrit = operations.estDesinscrit || (email => contactBrevoDesinscrit(email, brevoKey));
+    if (await desinscrit(diagnostic.email)) diagnostic.raisons.push("contact-desinscrit");
+  }
+  if (diagnostic.raisons.length === 0) {
+    // L'étudiant a peut-être payé entre-temps par une autre session.
+    const payeDepuis = operations.payeDepuis || (s => sessionPayeeDepuis(s, diagnostic.email, stripe));
+    if (await payeDepuis(session)) diagnostic.raisons.push("paye-depuis");
+  }
   diagnostic.eligible = diagnostic.raisons.length === 0;
   // Ne modifier aucune session d'une autre marque ou d'un essai interne.
   const tracable = metadata.source === "site" && metadata.internalTest !== "1"
@@ -342,7 +360,7 @@ async function gererPanierAbandonne(sessionEvenement, brevoKey, stripe, origin, 
 
   if (metadata.rappelH1Status !== "sent") {
     try {
-      const resultat = await envoyer(email, produitsAbandonnes, checkoutUrl, { etape: "h1", sessionOrigine: session.id });
+      const resultat = await envoyer(email, produitsAbandonnes, checkoutUrl, { etape: "h1", sessionOrigine: session.id, source: metadata.relanceSource });
       await mettreAJour(session.id, { metadata: { ...diagnosticMetadata, rappelH1Status: "sent",
         rappelH1AcceptedAt: new Date().toISOString(), rappelH1MessageId: resultat?.messageId || "", rappelH1Error: "" } });
     } catch (error) {
@@ -356,7 +374,7 @@ async function gererPanierAbandonne(sessionEvenement, brevoKey, stripe, origin, 
     const dateH24 = new Date((session.created + 24 * 3600) * 1000).toISOString();
     try {
       const resultat = await envoyer(email, produitsAbandonnes, checkoutUrl, {
-        etape: "h24", sessionOrigine: session.id, scheduledAt: dateH24, batchId,
+        etape: "h24", sessionOrigine: session.id, scheduledAt: dateH24, batchId, source: metadata.relanceSource,
       });
       await mettreAJour(session.id, { metadata: { ...diagnosticMetadata, rappelH24Status: "scheduled", rappelH24BatchId: batchId,
         rappelH24ScheduledAt: dateH24, rappelH24MessageId: resultat?.messageId || "", rappelH24Error: "" } });
@@ -379,6 +397,32 @@ async function annulerRelancePlanifiee(sessionOrigine, brevoKey) {
   throw new Error(`Brevo annulation relance ${resp.status}`);
 }
 
+function emailDeSession(x) {
+  return String((x.customer_details && x.customer_details.email) || x.customer_email
+    || (x.metadata || {}).relanceEmail || "").trim().toLowerCase();
+}
+
+// Vrai si une session payée, créée après le panier abandonné, porte la même adresse.
+async function sessionPayeeDepuis(session, email, stripe) {
+  const cible = String(email || "").trim().toLowerCase();
+  if (!cible || typeof stripe?.checkout?.sessions?.list !== "function") return false;
+  const liste = await stripe.checkout.sessions.list({ limit: 100, created: { gte: session.created } });
+  return (liste.data || []).some(x => x.id !== session.id && x.payment_status === "paid"
+    && (emailDeSession(x) === cible || String((x.metadata || {}).relanceEmail || "").toLowerCase() === cible));
+}
+
+// Vrai si le contact Brevo est désinscrit des emails (blocklist).
+async function contactBrevoDesinscrit(email, brevoKey) {
+  if (!brevoKey) return true;
+  const resp = await fetch(`https://api.brevo.com/v3/contacts/${encodeURIComponent(email)}`, {
+    headers: { "api-key": brevoKey, accept: "application/json" },
+  });
+  if (resp.status === 404) return false;
+  if (!resp.ok) throw new Error(`Brevo contact ${resp.status}`);
+  const contact = await resp.json();
+  return contact.emailBlacklisted === true;
+}
+
 // Un étudiant relancé peut revenir sur le site et payer par une nouvelle session,
 // sans passer par le lien de récupération. On annule alors le rappel du lendemain
 // de ses paniers expirés depuis moins de 30 heures, retrouvés par son adresse.
@@ -390,7 +434,7 @@ async function annulerRelancesParEmail(email, sessionPayeeId, stripe, brevoKey) 
   const aAnnuler = (liste.data || []).filter((x) => x.id !== sessionPayeeId
     && x.status === "expired"
     && (x.metadata || {}).rappelH24Status === "scheduled"
-    && String((x.customer_details && x.customer_details.email) || x.customer_email || "").toLowerCase() === cible);
+    && emailDeSession(x) === cible);
   for (const x of aAnnuler) await annulerRelancePlanifiee(x.id, brevoKey);
   return aAnnuler.length;
 }
@@ -978,7 +1022,11 @@ async function traiterAchatPaye(session, contexte) {
 
   if (typeof operations.annulerRelancesParEmail === "function" && contexte.stripe) {
     try {
-      const annulees = await operations.annulerRelancesParEmail(email, session.id, contexte.stripe, contexte.brevoKey);
+      let annulees = await operations.annulerRelancesParEmail(email, session.id, contexte.stripe, contexte.brevoKey);
+      const emailRetenu = String((session.metadata || {}).relanceEmail || "").toLowerCase();
+      if (emailRetenu && emailRetenu !== String(email || "").toLowerCase()) {
+        annulees += await operations.annulerRelancesParEmail(emailRetenu, session.id, contexte.stripe, contexte.brevoKey);
+      }
       if (annulees) console.log(`[PANIER ABANDONNÉ] ${annulees} rappel(s) du lendemain annulé(s) après paiement, session=${session.id}`);
     } catch (e) {
       console.error("Erreur annulation des rappels par adresse:", e.message);

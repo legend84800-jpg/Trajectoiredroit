@@ -3,7 +3,7 @@ const PRODUITS = require("./_produits");
 function diagnostiquerRelance(session) {
   const metadata = session.metadata || {};
   const ids = String(metadata.produitIds || "").split(",").map(id => id.trim()).filter(Boolean);
-  const email = session.customer_details?.email || session.customer_email || "";
+  const email = session.customer_details?.email || session.customer_email || metadata.relanceEmail || "";
   // Accord donné sur Stripe, ou sur le site juste avant la redirection (case
   // « rappel » non cochée par défaut, ajoutée le 15/10/2026).
   const accord = session.consent?.promotions === "opt_in" ||

@@ -42,11 +42,11 @@ async function creerCode(stripeCle) {
 function lienMajeures(produit, code) {
   const url = new URL("/majeures-preparees.html", SITE);
   url.search = new URLSearchParams({
-    produit,
+    ...(produit ? { produit } : {}),
     utm_source: "brevo",
     utm_medium: "email",
     utm_campaign: "essai-majeures",
-    utm_content: produit,
+    utm_content: produit || "toutes-matieres",
   });
   if (code) url.searchParams.set("code", code);
   return url.href;
@@ -69,6 +69,7 @@ function attributsEssai(remise) {
     ESSAI_FIN: remise ? dateFin(remise.expire) : "",
     ESSAI_URL: lienMajeures(RECUEIL_PROPOSE, code),
     ESSAI_URL_DA: lienMajeures(MAJEURES_DROIT_ADMINISTRATIF, code),
+    ESSAI_URL_TOUTES: lienMajeures("", code),
   };
 }
 
@@ -89,6 +90,8 @@ function paragraphesEssai(a, salutation) {
       { lien: a.ESSAI_URL, texte: "Voir les majeures préparées de droit des contrats avec mes 15 % de réduction", offre: true },
       "Et si tu veux obtenir celles de droit administratif (L2, S1), tu as aussi **15 % de réduction** avec le même code.",
       { lien: a.ESSAI_URL_DA, texte: "Voir les majeures préparées de droit administratif avec mes 15 % de réduction", offre: true },
+      "Si tu es dans une autre matière, le même code te donne aussi **15 % de réduction** sur ses majeures préparées, de la L1 à la L3.",
+      { lien: a.ESSAI_URL_TOUTES, texte: "Voir les majeures de toutes les matières avec mes 15 % de réduction", offre: true },
     ],
     fin: [
       "Si tu as une question sur une majeure, tu peux m’envoyer un message en répondant à cet email.",
@@ -127,7 +130,7 @@ function construireEmailEssai(a) {
 }
 
 function construireModeleBrevoEssai() {
-  const champs = ["ESSAI_MAJ_A", "ESSAI_MAJ_B", "ESSAI_KIT", "ESSAI_CODE", "ESSAI_FIN", "ESSAI_URL", "ESSAI_URL_DA"];
+  const champs = ["ESSAI_MAJ_A", "ESSAI_MAJ_B", "ESSAI_KIT", "ESSAI_CODE", "ESSAI_FIN", "ESSAI_URL", "ESSAI_URL_DA", "ESSAI_URL_TOUTES"];
   const attributs = Object.fromEntries(champs.map(champ => [champ, `{{ params.${champ} }}`]));
   const salutation = "Salut{% if params.PRENOM %} {{ params.PRENOM }}{% endif %},";
   const { debut, offres, fin } = paragraphesEssai(attributs, salutation);
