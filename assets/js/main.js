@@ -949,7 +949,9 @@ window.tjdDialogues = (function () {
       fermer.type = 'button';
       fermer.setAttribute('aria-label', 'Fermer ce message');
       banner.appendChild(fermer);
-      header.parentNode.insertBefore(banner, header);
+      var reserve = document.getElementById('urgencyReserve');
+      if (reserve) reserve.parentNode.replaceChild(banner, reserve);
+      else header.parentNode.insertBefore(banner, header);
 
       // Le bandeau s'insère après coup et décale tout le contenu vers le bas.
       // Si la page vient d'atterrir sur une ancre (ex : #fiches depuis un
@@ -1084,7 +1086,12 @@ window.tjdDialogues = (function () {
         try { zoneAccueil(choix.accueil); } catch (e) {}
         try { boutonCollant(choix.bouton_collant, id); } catch (e) {}
       })
-      .catch(function () {});
+      .catch(function () {})
+      .then(function () {
+        // Pas de bandeau à afficher : on rend la place réservée dans la page.
+        var reserve = document.getElementById('urgencyReserve');
+        if (reserve) reserve.remove();
+      });
   })();
 
   // ----- 5. Exit-intent modal (desktop + mobile, 1× par session, après engagement) -----

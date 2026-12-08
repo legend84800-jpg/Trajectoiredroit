@@ -1874,6 +1874,14 @@ html[data-theme="dark"] .mobile-nav__quick-btn:active { background: rgba(255,255
 }
 .mobile-nav__cta a:hover { color: #fff; }
 
+/* Place réservée au bandeau de saison sur les pages où il sort (accueil, methode-*),
+   pour que son arrivée après le chargement des données ne pousse pas la page vers le bas.
+   main.js remplace cette réserve par le bandeau, ou la retire s'il n'y a pas de bandeau. */
+.urgency-reserve { height: 90px; background: var(--navy-deep); }
+@media (max-width: 340px) { .urgency-reserve { height: 107px; } }
+@media (min-width: 768px) { .urgency-reserve { height: 65px; } }
+@media (min-width: 1024px) { .urgency-reserve { height: 40px; } }
+
 /* ===== 9. URGENCY BANNER =====
    Construit en JS (main.js), pas collé dans les 138 pages HTML : voir le
    commentaire du skip-link plus haut dans main.js pour le même principe. */
