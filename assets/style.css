@@ -5972,8 +5972,8 @@ html[data-theme="dark"] [style*="background: white"] { background: var(--white) 
 :root {
   --majeures-fond: #f5eaf4;
   --majeures-encre: #603054;
-  --majeures-bouton: #713c65;
-  --majeures-survol: #5a2c50;
+  --majeures-bouton: #1a2851;
+  --majeures-survol: #14213f;
   --commentaires-arret-fond: var(--violet-bg);
   --commentaires-arret-encre: var(--violet);
   --cas-pratiques-fond: var(--amber-bg);
@@ -6063,6 +6063,10 @@ html[data-theme="dark"] {
 .btn.btn--primary:is([data-tjd-produit^="maj-"], [data-tjd-produit^="pack-majeures-"], [data-tjd-produit^="dissertation-"]):hover {
   background: var(--format-survol);
   border-color: var(--format-survol);
+}
+
+html[data-theme="dark"] .btn.btn--primary:is([data-tjd-produit^="maj-"], [data-tjd-produit^="pack-majeures-"]) {
+  border-color: var(--blue-500);
 }
 .apercu-link:is([data-apercu-cta^="maj-"], [data-apercu-cta^="dissertation-"]) {
   color: var(--format-encre);
