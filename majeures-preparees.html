@@ -440,7 +440,7 @@
           <a class="btn btn--outline btn--sm catalogue-acces__packs" href="#packs-majeures">Voir les packs</a>
         </div>
         <figure class="extrait-majeure">
-          <img id="extraitMajeureImg" src="assets/apercus/reprise-20261124/maj-da-l2-s1-19.webp" alt="Majeure 19 de droit administratif L2 S1, sur la distinction SPA/SPIC et les règles applicables." width="1172" height="632" fetchpriority="high" decoding="async">
+          <img id="extraitMajeureImg" src="assets/apercus/reprise-20261124/maj-da-l2-s1-19.webp" srcset="assets/apercus/reprise-20261124/maj-da-l2-s1-19-800.webp 760w, assets/apercus/reprise-20261124/maj-da-l2-s1-19.webp 1429w" sizes="(max-width: 560px) calc(100vw - 32px), 520px" alt="Majeure 19 de droit administratif L2 S1, sur la distinction SPA/SPIC et les règles applicables." width="1429" height="2022" fetchpriority="high" decoding="async">
           <figcaption id="extraitMajeureLegende">Extrait réel, droit administratif L2 S1, majeure 19 sur la distinction SPA/SPIC.</figcaption>
           <p class="extrait-majeure__entier"><a id="extraitMajeureEntier" href="https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/essai/majeure/maj-da-l2-s1/9.pdf" target="_blank" rel="noopener">Lire cette majeure en entier, sans laisser ton email</a></p>
           <p class="extrait-majeure__entier"><a id="extraitMajeureSupport" href="#maj-da-l2-s1">Voir les majeures de ce semestre</a></p>
@@ -626,6 +626,7 @@
           </article>
 
         </div>
+        <p class="text-center" style="margin-top:22px; font-size:.92rem; color:var(--body)">Dix-huit matières disponibles de la L1 à la L3.</p>
         <div id="packNiveau" class="pack-niveau" hidden></div>
         <p class="hero-note" style="margin-top:8px; text-align:center"><a href="#essai-majeures" data-tjd-essai-ouvrir data-emplacement="catalogue">Recevoir les deux majeures offertes</a></p>
         <p class="hero-note" style="margin-top:8px; text-align:center"><a href="formations.html#comparatif">Tu hésites entre une majeure, une fiche ou un cours particulier ? Compare les formats →</a></p>
@@ -945,7 +946,7 @@
       var cheminPdf = entiers[niveauExtrait];
       var extraitChoisi = achatChoisi && extraitDuProduit(achatChoisi.getAttribute('data-tjd-produit'));
       var e = extraitChoisi || extraits[niveauExtrait].concat(cheminPdf);
-      if (img.getAttribute('src') !== e[0]) img.src = e[0];
+      if (img.getAttribute('src') !== e[0]) { img.removeAttribute('srcset'); img.removeAttribute('sizes'); img.src = e[0]; }
       img.alt = e[1];
       legende.textContent = e[2];
       lienEntier.hidden = !e[3];
