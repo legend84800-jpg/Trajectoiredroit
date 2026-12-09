@@ -1,0 +1,76 @@
+const majeures = require('./plans-majeures.json');
+const fichesEtCorriges = require('./plans-fiches-corriges.json');
+const plans = { ...majeures, ...fichesEtCorriges };
+
+const BOUTON_APERCU = /<button\b(?=[^>]*\bdata-apercu-cta="([a-z0-9-]+)")(?=[^>]*\bdata-apercu='([^']+)')[^>]*>[\s\S]*?<\/button>/g;
+const CARTE_PRODUIT = /<article\b(?=[^>]*\bclass="[^"]*\bcard--product\b)[^>]*>[\s\S]*?<\/article>/g;
+
+function echapper(texte) {
+  return texte.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+}
+
+function rendrePlan(id, groupes) {
+  const sections = groupes.map(groupe => {
+    const liste = (groupe.majeures ?? groupe.titres).map(([numero, nom]) => {
+      const repere = numero ? `<span class="apercu-plan__numero">${echapper(numero)}.</span> ` : '';
+      return `<li>${repere}<span>${echapper(nom)}</span></li>`;
+    }).join('\n');
+    const titre = groupe.titre;
+    const enTete = titre ? `<h4>${echapper(titre)}</h4>\n` : '';
+    return `<section>${enTete}<ol role="list">\n${liste}\n</ol></section>`;
+  }).join('\n');
+  return `<template id="apercu-plan-${id}"><div class="apercu-plan">\n${sections}\n</div></template>`;
+}
+
+function compacterCarte(carte) {
+  const id = carte.match(/\bdata-tjd-produit="([^"]+)"/)?.[1];
+  const plan = fichesEtCorriges[id];
+  if (!plan) return carte;
+  const compacte = carte
+    .replace(/<(p|div) class="product__desc"[^>]*>[\s\S]*?<\/\1>/g, '')
+    .replace(/<details\b[^>]*\bclass="[^"]*\bproduct__sommaire\b[^>]*>[\s\S]*?<\/details>/g, '');
+  if (!plan.nombre) return compacte;
+  const type = id.startsWith('cas-pratique-') ? 'sujets corrigés'
+    : id.startsWith('dissertation-') ? 'dissertations corrigées' : 'commentaires corrigés';
+  return compacte.replace(/(<div class="product__meta">)([\s\S]*?)(<\/div>)/, (_, debut, meta, fin) => {
+    const pages = meta.replace(/PDF · \d+ p\./, `PDF · ${plan.pages} p.`);
+    const volume = /\d+ (?:cas pratiques|sujets|exercices|commentaires|dissertations)(?: corrig[ée]s)?(?=<)/;
+    if (volume.test(pages)) return `${debut}${pages.replace(volume, `${plan.nombre} ${type}`)}${fin}`;
+    return `${debut}${pages}<span>·</span><span>${plan.nombre} ${type}</span>${fin}`;
+  });
+}
+
+function ajouterPlansProduits(html, fichier = '') {
+  const presents = new Set();
+  const compact = html.replace(CARTE_PRODUIT, compacterCarte);
+  const sortie = compact.replace(BOUTON_APERCU, (bouton, id, source) => {
+    const plan = plans[id];
+    if (!plan) return bouton;
+    const originales = JSON.parse(source);
+    const pages = originales.filter(page => !plan.sommaires.includes(page.split(/[?#]/)[0].split('/').at(-1)));
+    if (!pages.length) throw new Error(`Aucun extrait rédigé pour ${id}.`);
+    const titre = bouton.match(/\bdata-apercu-title="([^"]*)"/)?.[0] ?? '';
+    const prix = bouton.match(/\bdata-apercu-price="([^"]*)"/)?.[0] ?? '';
+    const semestre = bouton.match(/\(S([12])(?: · [^<]*)?\)\s*<\/button>$/)?.[1];
+    const precision = semestre ? ` (S${semestre})` : '';
+    let extrait = bouton
+      .replace(`data-apercu='${source}'`, `data-apercu='${echapper(JSON.stringify(pages))}' aria-haspopup="dialog"`)
+      .replace(/Voir un aperçu des majeures(?: préparées)?(?=\s*<\/button>)/, 'Voir un aperçu');
+    if (pages.length !== originales.length) {
+      extrait = extrait.replace(/data-apercu-legendes='([^']+)'/, (_, contenu) => {
+        const legendes = JSON.parse(contenu).filter((_, i) => pages.includes(originales[i]));
+        return `data-apercu-legendes='${echapper(JSON.stringify(legendes))}'`;
+      });
+    }
+    const ancre = fichier === 'formations.html' && fichesEtCorriges[id] && !plan.nombre && !presents.has(id)
+      ? ` id="${id}-sommaire"` : '';
+    const lienPlan = `<button type="button" class="apercu-link"${ancre} aria-haspopup="dialog" data-apercu="[]" data-apercu-plan="apercu-plan-${id}" ${titre} ${prix} data-apercu-cta="${id}">Voir le plan${precision}</button>`;
+    presents.add(id);
+    return `<span class="apercu-choix-plan">${extrait}${lienPlan}</span>`;
+  });
+  if (!presents.size) return sortie;
+  const modeles = [...presents].map(id => rendrePlan(id, plans[id].groupes)).join('\n');
+  return sortie.replace(/<\/body>/i, `\n${modeles}\n</body>`);
+}
+
+module.exports = { ajouterPlansProduits };

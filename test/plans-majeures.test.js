@@ -2,13 +2,13 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
-const { ajouterPlansMajeures } = require('../scripts/plans-majeures');
+const { ajouterPlansProduits } = require('../scripts/plans-produits');
 const plans = require('../scripts/plans-majeures.json');
 
 const lirePage = (fichier) => readFileSync(join(__dirname, '..', fichier), 'utf8');
 
 test('chaque carte de majeures ouvre son plan et des pages rédigées distinctes', () => {
-  const catalogue = ajouterPlansMajeures(lirePage('majeures-preparees.html'));
+  const catalogue = ajouterPlansProduits(lirePage('majeures-preparees.html'));
   const cartes = [...catalogue.matchAll(/<article\b[^>]*\bid="(maj-[a-z0-9-]+)"[^>]*>[\s\S]*?<\/article>/g)];
   const traites = new Set();
   assert.ok(cartes.length);
@@ -26,7 +26,7 @@ test('chaque carte de majeures ouvre son plan et des pages rédigées distinctes
 });
 
 test('les deux semestres ouvrent des plans propres à leur offre sur une page matière', () => {
-  const page = ajouterPlansMajeures(lirePage('droit-administratif-l2.html'));
+  const page = ajouterPlansProduits(lirePage('droit-administratif-l2.html'));
   for (const semestre of ['s1', 's2']) {
     assert.ok(page.includes(`data-apercu-plan="apercu-plan-maj-da-l2-${semestre}"`));
     assert.ok(page.includes(`<template id="apercu-plan-maj-da-l2-${semestre}">`));

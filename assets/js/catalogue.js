@@ -48,13 +48,17 @@
       if (!semestresCarte.length && semestreTitre) semestresCarte.push(semestreTitre[1]);
       var titreAnnuel = catalogueFiches && /(?:^|·)\s*annee\s*(?:·|$)/.test(texteMeta) ? titre : null;
       var champs = carte.querySelectorAll('.badge--format, .product__title, .product__meta, .product__edition, .product__desc, .product__sommaire-list');
+      var boutonPlan = carte.querySelector('button[data-apercu-plan]');
+      var plan = boutonPlan && document.getElementById(boutonPlan.getAttribute('data-apercu-plan'));
+      var textes = Array.prototype.map.call(champs, function (champ) { return champ.textContent; });
+      if (plan) textes.push(plan.content.textContent);
       return {
         element: carte,
-        sommaire: carte.querySelector('.product__sommaire > summary[id]'),
+        sommaire: boutonPlan?.id ? boutonPlan : carte.querySelector('.product__sommaire > summary[id]'),
         display: carte.style.display,
         semestres: semestresCarte,
         sujetAnnuel: titreAnnuel ? extraireMots(normaliser(titreAnnuel.textContent)).sort().join(' ') : null,
-        texte: normaliser(Array.prototype.map.call(champs, function (champ) { return champ.textContent; }).join(' ')),
+        texte: normaliser(textes.join(' ')),
         niveaux: (carte.getAttribute('data-niveau') || '').split(',').map(function (niveau) { return niveau.trim(); }),
         matieres: (carte.getAttribute('data-matiere') || '').split(',').map(function (matiere) { return matiere.trim(); })
       };
@@ -334,7 +338,8 @@
       etat.matiere = reprise.matiere;
       appliquerFiltres(false, reprise.semestres);
       var sommaire = cartes.find(function (carte) { return carte.sommaire?.id === reprise.sommaire; })?.sommaire;
-      if (sommaire) sommaire.parentElement.open = true;
+      if (sommaire?.hasAttribute('data-apercu-plan')) sommaire.click();
+      else if (sommaire) sommaire.parentElement.open = true;
       actualiserAdresse(true);
       return true;
     }
@@ -417,7 +422,7 @@
         recherche.value = '';
         appliquerFiltres(false, [cible.element.id]); actualiserAdresse(true);
         var sommaire = correspondAncre(cible.sommaire, hash.slice(1)) ? cible.sommaire : null;
-        if (sommaire) sommaire.parentElement.open = true;
+        if (sommaire && !sommaire.hasAttribute('data-apercu-plan')) sommaire.parentElement.open = true;
         var titre = catalogueFiches && sommaire && cible.element.querySelector('.product__title');
         if (titre) {
           // L'ancre reste sur le sommaire. Sa marge aligne aussi les recalages natifs et du bandeau sur le titre.
@@ -442,6 +447,7 @@
         focus.focus({ preventScroll: true });
         var groupe = groupeParArticle.get(cible.element);
         (sommaire || groupe?.element || focus).scrollIntoView({ behavior: 'auto', block: 'start' });
+        if (sommaire?.hasAttribute('data-apercu-plan')) sommaire.click();
         return true;
       }
       var niveau = HASH_NIVEAU[hash];
