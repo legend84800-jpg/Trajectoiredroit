@@ -272,7 +272,8 @@
 .choice-copy { flex: 1; min-width: 0; }
 
 @media (max-width: 760px) {
-  .intro { gap: 14px; margin: 14px 0 26px; }
+  .intro { gap: 14px; margin: 14px 0 26px; padding-block: 18px; }
+  .intro h1 { font-size: clamp(2.5rem, 12vw, 3.5rem); }
   .intro-visual img { width: 108px; max-height: 162px; }
   .portalis-offre { margin-top: 14px; }
   .choice-copy { width: 100%; }
