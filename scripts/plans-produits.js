@@ -2,6 +2,7 @@ const majeures = require('./plans-majeures.json');
 const fichesEtCorriges = require('./plans-fiches-corriges.json');
 const plans = { ...majeures, ...fichesEtCorriges };
 const MAX_PAGES_APERCU = 6;
+const ICONE_PLAN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>';
 
 const BOUTON_APERCU = /<button\b(?=[^>]*\bdata-apercu-cta="([a-z0-9-]+)")(?=[^>]*\bdata-apercu='([^']+)')[^>]*>[\s\S]*?<\/button>/g;
 const CARTE_PRODUIT = /<article\b(?=[^>]*\bclass="[^"]*\bcard--product\b)[^>]*>[\s\S]*?<\/article>/g;
@@ -75,7 +76,7 @@ function ajouterPlansProduits(html, fichier = '') {
       if (aliasSommaire) ancre += ` data-catalogue-alias="${echapper(aliasSommaire)}"`;
       ancres.add(idCarte);
     }
-    const lienPlan = `<button type="button" class="apercu-link"${ancre} aria-haspopup="dialog" data-apercu="[]" data-apercu-plan="apercu-plan-${id}" ${titre} ${prix} data-apercu-cta="${id}">Voir le plan${precision}</button>`;
+    const lienPlan = `<button type="button" class="apercu-link"${ancre} aria-haspopup="dialog" data-apercu="[]" data-apercu-plan="apercu-plan-${id}" ${titre} ${prix} data-apercu-cta="${id}">${ICONE_PLAN}Voir le plan${precision}</button>`;
     presents.add(id);
     return `<span class="apercu-choix-plan">${extrait}${lienPlan}</span>`;
   });

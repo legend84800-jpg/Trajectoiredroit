@@ -32,6 +32,7 @@ test('un aperçu garde six pages et leurs légendes, avec le plan complet à cô
   assert.deepEqual(valeur('data-apercu'), pages.slice(0, 6));
   assert.deepEqual(valeur('data-apercu-legendes'), legendes.slice(1, 7));
   assert.deepEqual([...choix.matchAll(/>([^<]+)<\/button>/g)].map(match => match[1]), ['Voir un aperçu', 'Voir le plan']);
+  assert.match(choix, /data-apercu-plan="[^"]+"[^>]*><svg[^>]+aria-hidden="true"[^>]*>[^<]*<path[^>]*\/><\/svg>Voir le plan/);
   const chapitres = plans[id].groupes.reduce((total, groupe) => total + groupe.titres.length, 0);
   assert.equal([...sortie.matchAll(/<li>/g)].length, chapitres);
 });

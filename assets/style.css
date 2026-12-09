@@ -5027,7 +5027,7 @@ html[data-theme="dark"] .tag-high  { color: #34D399; }
 .apercu-link { display: inline-flex; align-items: center; gap: 6px; background: none; border: none; color: var(--navy); font-family: var(--font-body); font-size: .9rem; font-weight: 600; cursor: pointer; padding: 2px 0; margin: 0 0 6px; text-decoration: underline; text-underline-offset: 3px }
 .apercu-link:hover, .apercu-link:focus-visible { color: var(--accent-soft) }
 .apercu-link svg { flex: none }
-.apercu-choix-plan { display: flex; align-items: center; column-gap: clamp(10px, 4vw, 18px) }
+.apercu-choix-plan { display: flex; align-items: center; justify-content: space-between; column-gap: clamp(10px, 4vw, 18px) }
 .apercu-choix-plan .apercu-link { min-height: 44px; margin-bottom: 0 }
 .apercu-plan { color: var(--body); }
 .apercu-plan section + section { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border) }
