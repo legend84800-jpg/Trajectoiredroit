@@ -394,5 +394,12 @@
     "page": "cas-pratique-societe-en-formation-corrige.html",
     "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/cas-pratique-societe-en-formation-corrige.pdf",
     "hors_compilation": true
+  },
+  "dissertation-sur-la-loi-volonte-generale-corrigee": {
+    "titre": "Dissertation corrigée sur la loi et la volonté générale",
+    "produit": "dissertation-intro-droit-l1",
+    "page": "dissertation-sur-la-loi-volonte-generale-corrigee.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-sur-la-loi-volonte-generale-corrigee.pdf",
+    "hors_compilation": true
   }
 }

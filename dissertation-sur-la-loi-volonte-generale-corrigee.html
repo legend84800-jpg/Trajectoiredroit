@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>Dissertation sur la loi et la volonté générale, corrigée</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="Dissertation sur la loi corrigée en L1 : la loi est-elle encore l’expression de la volonté générale ? Introduction, plan détaillé et partie I rédigée.">
+  <link rel="canonical" href="https://trajectoiredroit.com/dissertation-sur-la-loi-volonte-generale-corrigee.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dissertation sur la loi et la volonté générale, corrigée">
+  <meta property="og:description" content="Dissertation sur la loi corrigée en L1 : la loi est-elle encore l’expression de la volonté générale ? Introduction, plan détaillé et partie I rédigée.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/dissertation-sur-la-loi-volonte-generale-corrigee.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/dissertation-sur-la-loi-volonte-generale-corrigee.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dissertation sur la loi et la volonté générale, corrigée">
+  <meta name="twitter:description" content="Dissertation sur la loi corrigée en L1 : la loi est-elle encore l’expression de la volonté générale ? Introduction, plan détaillé et partie I rédigée.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/dissertation-sur-la-loi-volonte-generale-corrigee.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Dissertation sur la loi : est-elle encore l’expression de la volonté générale ?",
+      "description": "Dissertation sur la loi corrigée en L1 : la loi est-elle encore l’expression de la volonté générale ? Introduction, plan détaillé et partie I rédigée.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Dissertation corrigée d’introduction au droit sur la loi et la volonté générale"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/dissertation-sur-la-loi-volonte-generale-corrigee.html"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/dissertation-sur-la-loi-volonte-generale-corrigee.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "La loi est-elle encore l’expression de la volonté générale ?",
+          "item": "https://trajectoiredroit.com/dissertation-sur-la-loi-volonte-generale-corrigee.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Que veut dire « la loi est l’expression de la volonté générale » ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La formule vient de l’article 6 de la Déclaration des droits de l’homme et du citoyen de 1789. Elle signifie que la loi traduit ce que veut l’ensemble du peuple lorsqu’il cherche l’intérêt commun, ce que Rousseau appelle la volonté générale. Les citoyens participent à la loi personnellement ou par leurs représentants, et le Parlement la vote."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "La loi exprime-t-elle encore la volonté générale selon le Conseil constitutionnel ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Selon le Conseil constitutionnel, elle l’exprime à une condition. Dans sa décision du 23 août 1985, il écrit « la loi votée, qui n’exprime la volonté générale que dans le respect de la Constitution ». La loi reste donc l’expression de la volonté générale, mais elle ne l’exprime que dans les limites que la Constitution fixe."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle différence entre la volonté générale et la volonté de tous ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rousseau distingue les deux dans <em>Du contrat social</em>. La volonté de tous additionne les intérêts particuliers, alors que la volonté générale ne regarde qu’à l’intérêt commun. Dans ta copie, cette différence t’aide à expliquer pourquoi la loi d’une majorité parlementaire ne traduit pas automatiquement la volonté générale."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=a4ca1e5b">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="exodroit.html" role="menuitem"><span aria-hidden="true">🤖</span> ExoDroit IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 199 € au lieu de 209,83 €, 5 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-5 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 32 ressources, 199 € au lieu de 394,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">394,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 38 ressources, 229 € au lieu de 479,62 €, 52 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-52 %</span></span>
+                    <span class="megamenu__pack-tile-meta">38 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">479,62 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#une-seance" role="menuitem" data-formule-cours="formule-cours-1">
+              <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span>
+              <span><strong>1 séance</strong> <small>104 €</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
+            <a class="dropdown__item" href="ambassadeurs.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-target"/></svg></span><span><strong>Devenir ambassadeur</strong></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="exodroit.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>ExoDroit IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="ambassadeurs.html"><span class="mobile-nav__item-icon" aria-hidden="true">🤝</span><span>Devenir ambassadeur</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">Dissertation sur la loi : est-elle encore l’expression de la volonté générale ?</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">Pour cette dissertation sur la loi, la réponse tient en deux parties. La loi reste en principe l’expression de la volonté générale, parce que le Parlement élu la vote. Elle s’en éloigne pourtant, car les lois sont devenues plus nombreuses et moins claires, et la Constitution comme les traités (les accords que la France signe avec d’autres États) s’imposent à elles. Tu trouves ici l’introduction, le plan et la première partie rédigée.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--primary btn--lg" href="#sujet">L’analyse du sujet →</a>
+<a class="btn btn--outline btn--lg" href="#plan">Le plan détaillé</a>
+</div>
+<div data-tjd-pdf-offert="exercice" data-id="dissertation-sur-la-loi-volonte-generale-corrigee" data-titre="Le sujet et son corrigé en PDF" data-texte="Je t’envoie par email « Dissertation corrigée sur la loi et la volonté générale ». Le PDF contient le sujet et sa correction complète. Tu peux donc traiter l’exercice sur papier, puis comparer ta copie avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-revision-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/exercices-20260923/dissertation-intro-droit-l1.webp" alt="Couverture des dix dissertations corrigées d’introduction au droit L1, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async">
+</div>
+<div>
+<h2 class="conversion-offer__title" id="offre-revision-titre">Introduction au droit L1 S1, dix dissertations corrigées</h2>
+<p class="conversion-offer__summary">Le PDF réunit dix sujets d’introduction au droit du premier semestre, corrigés en entier. Chaque sujet commence par une page de brouillon, que j’appelle le décorticage. J’y analyse les mots du sujet, puis je pose la problématique et le plan. La copie modèle vient après, avec son introduction et ses deux parties rédigées. La dissertation sur la loi et la volonté générale en est le quatrième sujet, et la copie de cette page en reprend le début. Les autres sujets portent notamment sur la jurisprudence comme source de droit et sur la hiérarchie des normes.</p>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p001.webp","assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p002.webp","assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p003.webp","assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p004.webp"]' data-apercu-title="Dissertations corrigées Introduction au droit L1 S1" data-apercu-price="14,99 €" data-apercu-cta="dissertation-intro-droit-l1" data-apercu-sub="Le sommaire, puis le brouillon du premier sujet et le début de sa copie modèle."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des dissertations corrigées</button>
+<div class="conversion-offer__choices">
+<div class="conversion-offer__option"><button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="dissertation-intro-droit-l1">Dissertations corrigées · 14,99 €</button><p class="conversion-offer__objectif">Pour viser plus de 15/20 en dissertation</p></div>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="fiche-intro-droit-l1">Fiche complète · 14,99 €</button><p class="conversion-offer__objectif">Pour revoir tout le cours d’introduction au droit</p></div>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="pack-l1-revision">Les 8 fiches de L1 · 87 €</button><p class="conversion-offer__objectif">Pour viser le top 15 de ta promotion</p></div>
+</div>
+<p class="conversion-offer__note">Paiement sécurisé. Si tu hésites entre les deux PDF, prends les dissertations pour t’entraîner à rédiger, et la fiche complète pour revoir le cours d’<a href="introduction-au-droit-l1.html">introduction au droit L1</a>.</p>
+<div data-tjd-avis data-matiere="intro-droit-l1"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="sujet">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#sujet-titre">Que demande le sujet ?</a></li>
+<li><a href="#introduction">L’introduction rédigée en sept étapes</a></li>
+<li><a href="#plan">Le plan détaillé</a></li>
+<li><a href="#arrets">Les décisions et les textes à citer, avec leur place</a></li>
+<li><a href="#copie">La première partie de la copie rédigée</a></li>
+<li><a href="#erreurs">Les erreurs qui font perdre des points</a></li>
+<li><a href="#autres">Adapter ce plan à un autre sujet</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/dissertation-sur-la-loi-volonte-generale-corrigee.webp" srcset="assets/blog/dissertation-sur-la-loi-volonte-generale-corrigee-640.webp 640w, assets/blog/dissertation-sur-la-loi-volonte-generale-corrigee.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Dans une bibliothèque, de gros volumes reliés en toile bleu nuit garnissent un long rayonnage en bois sombre, et un chariot métallique chargé de dossiers gris se trouve au premier plan." width="1200" height="675" decoding="async" style="width:100%;height:auto;border-radius:12px"></figure>
+<h2 id="sujet-titre">Comment analyser le sujet « La loi est-elle encore l’expression de la volonté générale ? »</h2>
+<p>Le sujet pose une question fermée. Tu réponds par oui, par non ou par « oui, mais », puis tu justifies cette réponse en deux parties. Pour cela, tu cherches la tension du sujet, soit l’opposition entre deux idées qui oblige à discuter.</p>
+<h3>Les termes du sujet</h3>
+<p>Dans son sens formel, le mot « loi » désigne tout acte que le Parlement adopte en suivant la procédure prévue par la Constitution, quel que soit son contenu. Un décret du Gouvernement ou un arrêté du maire sont des règlements, des règles prises par une autorité administrative, qui doivent respecter la loi. À la différence des règlements, la loi est votée par le Parlement, composé des députés et des sénateurs, et le sujet vise cette loi.</p>
+<p>La volonté générale est une notion que le philosophe Jean-Jacques Rousseau a théorisée. Dans <em>Du contrat social</em> (1762), il la distingue de la volonté de tous. Prends une assemblée où chacun vote pour son avantage personnel. Le total des votes donne alors la volonté de tous, qui n’est qu’une somme d’intérêts particuliers. La volonté générale apparaît en revanche quand chaque citoyen se demande ce qui sert l’ensemble du peuple. Rousseau écrit en effet qu’elle « ne regarde qu’à l’intérêt commun », autrement dit qu’elle laisse de côté les intérêts personnels.</p>
+<p>L’article 6 de la Déclaration des droits de l’homme et du citoyen de 1789 relie les deux notions. Il pose que « La loi est l’expression de la volonté générale », puis il ajoute que « Tous les citoyens ont droit de concourir personnellement, ou par leurs représentants, à sa formation ». Cette seconde phrase sert à ton plan, car elle montre que les révolutionnaires admettaient déjà que des représentants fassent la loi pour le peuple.</p>
+<p>La souveraineté est le pouvoir de décider en dernier, sans qu’aucun autre pouvoir puisse s’y opposer. Pour les révolutionnaires, elle appartient à la nation, et la loi en est l’expression.</p>
+<p>Le mot « encore » oblige à comparer deux moments, la conception de 1789 et le droit d’aujourd’hui, puis à dire si la loi a changé entre les deux.</p>
+<h3>La délimitation</h3>
+<p>La copie traite la loi ordinaire que le Parlement vote. Le pouvoir du Gouvernement de prendre des décrets n’est évoqué que pour montrer ce qui sépare la loi du règlement. La loi adoptée par référendum entre en revanche dans la copie. Le Conseil constitutionnel se déclare incompétent pour la contrôler (pour vérifier qu’elle respecte la Constitution), alors qu’il contrôle la loi du Parlement, et cette différence éclaire le sujet.</p>
+<h3>La tension du sujet</h3>
+<p>La loi tire son autorité de l’idée qu’elle exprime la volonté générale. Mais la loi d’aujourd’hui s’éloigne de ce que disait l’article 6, ce que les sujets voisins appellent le déclin ou la crise de la loi. Elle est plus nombreuse (on parle d’inflation législative) et moins claire, et elle doit respecter la Constitution et les traités. Si le lien entre la loi et la volonté générale disparaît, les citoyens n’ont plus la même raison d’obéir à la loi. Le sujet demande donc si ce lien existe encore.</p>
+<h3>Le piège : réciter le cours au lieu de juger le lien entre la loi et la volonté générale</h3>
+<p>Beaucoup de copies récitent la procédure législative ou la hiérarchie des normes (le classement des règles de droit, de la Constitution jusqu’aux règlements), puis concluent que la loi est en crise. Or le sujet demande de juger un lien, celui qui unit la loi à la volonté générale. Chaque sous-partie doit donc se terminer par une phrase qui dit si ce lien se renforce ou s’affaiblit. Le plan de cette copie comporte deux parties. La première pose le principe, que la Révolution a établi et que le vote du Parlement maintient. La seconde montre que ce principe s’est affaibli, à cause de ce que contiennent les lois et de leur place sous la Constitution et les traités.</p>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="introduction">
+<div class="container container--narrow">
+<div class="prose">
+<h2>L’introduction rédigée en sept étapes</h2>
+<p>Une introduction de dissertation suit sept étapes. Chacune est appliquée ici à ce sujet, avec le texte que tu pourrais rédiger.</p>
+<h3>1. L’accroche</h3>
+<p>« Toute loi que le peuple en personne n’a pas ratifiée est nulle ; ce n’est point une loi. » Rousseau écrit cette phrase dans <em>Du contrat social</em> (1762), à propos des députés qui, selon lui, ne peuvent pas représenter le peuple. Rousseau emploie « ratifiée » au sens d’approuvée. La Révolution française retient l’idée que la loi doit venir du peuple, mais elle confie le vote de la loi à des représentants. Deux siècles plus tard, l’adverbe « encore » du sujet suffit à poser la question, car la loi d’aujourd’hui paraît éloignée de ce que les révolutionnaires attendaient d’elle.</p>
+<h3>2. La présentation du sujet et la définition des termes</h3>
+<p>L’article 6 de la Déclaration des droits de l’homme et du citoyen de 1789 proclame que « La loi est l’expression de la volonté générale ». Cette formule réunit deux notions. D’abord, la loi, au sens formel, désigne tout acte que le Parlement adopte en suivant la procédure prévue par la Constitution. Ensuite, la volonté générale est la notion que Rousseau a développée pour désigner la volonté du peuple quand il vise l’intérêt commun, qu’il oppose à la simple somme des intérêts particuliers. Le sujet demande donc si la loi correspond toujours à ce que l’article 6 dit d’elle.</p>
+<h3>3. La délimitation du sujet</h3>
+<p>L’analyse porte sur la loi ordinaire que le Parlement vote. Elle laisse de côté la procédure législative dans le détail et la loi constitutionnelle. La loi adoptée par référendum ne sert que de point de comparaison avec la loi du Parlement.</p>
+<h3>4. Le contexte</h3>
+<p>Pendant longtemps, aucun juge ne pouvait écarter une loi votée par le Parlement, puisque la loi passait pour exprimer la volonté du peuple. On appelle légicentrisme cette place de la loi, qui était la règle la plus forte du droit. La situation change toutefois sous la Ve République, le régime en vigueur depuis la Constitution de 1958. Depuis la décision <em>Liberté d’association</em> du Conseil constitutionnel (16 juillet 1971), la loi doit respecter les droits que la Constitution garantit. Ensuite, depuis l’arrêt <em>Jacques Vabre</em> de la Cour de cassation (1975) et l’arrêt <em>Nicolo</em> du Conseil d’État (1989), les juges ordinaires examinent aussi si la loi respecte les traités. Enfin, depuis 2010, une personne engagée dans un procès peut, par la question prioritaire de constitutionnalité, soutenir qu’une loi déjà en vigueur porte atteinte aux droits et libertés que la Constitution garantit. Le Conseil d’État ou la Cour de cassation peut alors renvoyer cette question au Conseil constitutionnel, qui examine la loi qu’on applique à cette personne.</p>
+<h3>5. L’intérêt du sujet</h3>
+<p>Le sujet pose la question de savoir pourquoi les citoyens obéissent à la loi. Un citoyen obéit à la loi parce qu’elle exprime ce que le peuple a voulu, par ses représentants. Si la loi ne correspond plus à ce que dit l’article 6, il faut trouver une autre raison d’obéir. L’article 6 reste en vigueur, alors que la loi d’aujourd’hui s’en éloigne. Le sujet invite à mesurer cet écart.</p>
+<h3>6. La problématique</h3>
+<p>La loi, que l’article 6 proclame expression de la volonté générale, mérite-t-elle encore cette qualification, compte tenu de ce qu’elle est devenue aujourd’hui ?</p>
+<h3>7. L’annonce du plan</h3>
+<p>Il faut d’abord montrer que la loi reste, en principe, l’expression de la volonté générale (I), avant de constater que cette qualification s’est affaiblie, parce que la loi s’est dégradée, dans son contenu comme dans la manière dont on la vote, et parce que la Constitution et les traités s’imposent à elle (II).</p>
+</div>
+</div>
+</section>
+<section class="section" id="plan">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quel plan détaillé pour la dissertation sur la loi et la volonté générale ?</h2>
+<p>Le plan reprend les deux idées qui s’opposent dans le sujet. Dans la partie I, tu établis que la loi reste en principe l’expression de la volonté générale. Dans la partie II, tu montres pourquoi cette qualification s’est affaiblie, d’abord par la dégradation de la loi (son contenu et la manière dont on la vote), puis par sa place dans la hiérarchie des normes.</p>
+<h3>I. La loi comme expression théorique de la volonté générale</h3>
+<h4>A. Un héritage révolutionnaire fondé sur la souveraineté de la loi</h4>
+<ul>
+<li>L’article 6 de la Déclaration de 1789, puis l’article 4 de la Déclaration de 1793 : la loi exprime la volonté générale et elle est la même pour tous.</li>
+<li>Le légicentrisme : la loi est la règle la plus forte du droit et, dans cette conception, aucun juge ne contrôle son contenu.</li>
+<li>La loi protège la liberté (article 5 de la Déclaration) et garantit l’égalité, puisqu’elle s’applique à tous de la même manière.</li>
+</ul>
+<h4>B. Une légitimité démocratique tenant à l’auteur de la loi</h4>
+<ul>
+<li>Le Parlement vote la loi (article 24 de la Constitution), et un électeur ne peut pas donner d’ordre à son élu, car tout mandat impératif est nul (article 27).</li>
+<li>La discussion publique du texte à l’Assemblée nationale et au Sénat, où les parlementaires peuvent proposer des amendements (des modifications du texte).</li>
+<li>L’article 6 admet que les citoyens participent à la loi « par leurs représentants ». Le référendum de l’article 11 donne la parole au peuple lui-même.</li>
+</ul>
+<h3>II. L’affaiblissement réel de la loi comme expression de la volonté générale</h3>
+<h4>A. La dégradation de la loi dans sa substance</h4>
+<h4>B. La subordination de la loi à des normes supérieures</h4>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="arrets">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quelles décisions et quels textes citer dans la dissertation, et où les placer ?</h2>
+<p>Dans ta copie, tu présentes chaque décision par sa juridiction et sa date, puis tu dis ce qu’elle juge. Le tableau donne, pour les références principales, la solution à retenir et l’endroit du plan où elle sert.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Les textes, les décisions et les auteurs à citer sur la loi et la volonté générale, avec leur place dans le plan" style="overflow-x:auto">
+<table style="width:100%;min-width:760px;border-collapse:collapse">
+<thead><tr><th scope="col">Décision ou texte</th><th scope="col">Ce qu’elle juge ou ce qu’il dit</th><th scope="col">Où la placer</th></tr></thead>
+<tbody>
+<tr><th scope="row">Article 6 de la Déclaration des droits de l’homme et du citoyen (1789)</th><td>« La loi est l’expression de la volonté générale. » Tous les citoyens ont le droit d’y concourir « personnellement, ou par leurs représentants ».</td><td>Introduction, puis I.A et I.B</td></tr>
+<tr><th scope="row">Rousseau, <em>Du contrat social</em> (1762)</th><td>Il distingue la volonté générale, qui « ne regarde qu’à l’intérêt commun », de la volonté de tous, qui « n’est qu’une somme de volontés particulières ».</td><td>Introduction</td></tr>
+<tr><th scope="row">Articles 3, 24 et 27 de la Constitution du 4 octobre 1958</th><td>La souveraineté nationale appartient au peuple, qui l’exerce par ses représentants et par la voie du référendum. Le Parlement vote la loi. Tout mandat impératif est nul.</td><td>I.B</td></tr>
+<tr><th scope="row">Conseil constitutionnel, 6 novembre 1962 (62-20 DC) et 23 septembre 1992 (92-313 DC)</th><td>Les lois adoptées par le peuple à la suite d’un référendum « constituent l’expression directe de la souveraineté nationale ». Le Conseil se déclare incompétent, c’est-à-dire sans pouvoir, pour les contrôler, car l’article 61 de la Constitution, qui lui permet d’examiner une loi avant sa promulgation, vise « uniquement les lois votées par le Parlement ».</td><td>I.B</td></tr>
+<tr><th scope="row">Conseil d’État, rapport public 2006, <em>Sécurité juridique et complexité du droit</em></th><td>Le rapport estime que, chaque année, en moyenne, 70 lois, 50 ordonnances (des textes que le Gouvernement prend avec l’autorisation du Parlement) et 1 500 décrets nouveaux s’ajoutent aux 9 000 lois et 120 000 décrets déjà recensés en 2000. Il cite aussi une phrase du rapport de 1991 : « Quand le droit bavarde, le citoyen ne lui prête plus qu’une oreille distraite. »</td><td>II.A</td></tr>
+<tr><th scope="row">Conseil constitutionnel, 16 décembre 1999 (99-421 DC, considérant 13)</th><td>L’égalité devant la loi (article 6 de la Déclaration de 1789) et la garantie des droits (article 16) « pourraient ne pas être effectives si les citoyens ne disposaient pas d’une connaissance suffisante des normes qui leur sont applicables ». Le Conseil en tire un objectif de valeur constitutionnelle d’accessibilité et d’intelligibilité de la loi, autrement dit la loi doit être facile à trouver et à comprendre.</td><td>II.A</td></tr>
+<tr><th scope="row">Conseil constitutionnel, 21 avril 2005 (2005-512 DC, considérants 8 et 17)</th><td>Le Conseil juge que la loi « a pour vocation d’énoncer des règles », sous réserve de dispositions particulières que la Constitution prévoit. Elle doit donc imposer une règle obligatoire (on dit qu’elle doit avoir une portée normative). Il s’appuie en effet sur l’article 6 et sur d’autres règles de valeur constitutionnelle qui concernent le rôle de la loi. Il déclare ainsi contraire à la Constitution le II de l’article 7 de la loi d’orientation et de programme pour l’avenir de l’école, dont les dispositions sont « manifestement dépourvues de toute portée normative ».</td><td>II.A</td></tr>
+<tr><th scope="row">Conseil constitutionnel, 16 juillet 1971 (71-44 DC, <em>Liberté d’association</em>)</th><td>Le Conseil range la liberté d’association parmi les principes fondamentaux reconnus par les lois de la République (des principes que le Conseil dégage de lois de la République, ici la loi du 1er juillet 1901 sur les associations), que le préambule de la Constitution réaffirme. Il traite ces principes comme faisant partie de la Constitution et déclare contraires à la Constitution des dispositions d’une loi votée, parce qu’elles ne respectent pas la liberté d’association.</td><td>II.B</td></tr>
+<tr><th scope="row">Conseil constitutionnel, 23 août 1985 (85-197 DC, considérant 27)</th><td>Le Conseil écrit « la loi votée, qui n’exprime la volonté générale que dans le respect de la Constitution ».</td><td>II.B, formule centrale, et conclusion</td></tr>
+<tr><th scope="row">Conseil constitutionnel, 15 janvier 1975 (74-54 DC) ; Cour de cassation, chambre mixte, 24 mai 1975 (<em>Jacques Vabre</em>) ; Conseil d’État, Assemblée, 20 octobre 1989 (<em>Nicolo</em>)</th><td>Le Conseil constitutionnel refuse d’examiner si une loi respecte un traité. La Cour de cassation applique le traité de Rome, qui a créé en 1957 la Communauté économique européenne et qui a « une autorité supérieure à celle des lois », et elle écarte une loi plus récente qui le contredit. Le Conseil d’État examine à son tour si une loi respecte un traité.</td><td>II.B</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="container container--narrow">
+<div class="article-produit-inline" data-emplacement="milieu-fiche">
+<img class="article-produit-inline__thumb" src="assets/covers/fiche-intro-droit-l1.webp?v=e49bfe01" width="60" height="80" alt="Couverture de la fiche complète d’introduction au droit L1 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Fiche complète</p>
+<p class="article-produit-inline__title">Introduction au droit L1 S1</p>
+<p class="article-produit-inline__meta">Dans la fiche complète, le chapitre 5 explique ce que la loi fixe et ce que le Gouvernement règle par décret (articles 34 et 37 de la Constitution), ainsi que les ordonnances de l’article 38. Le chapitre 8 traite la hiérarchie des normes, que la partie II de la copie utilise.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="fiche-intro-droit-l1">Acheter la fiche complète · 14,99 €</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="copie">
+<div class="container container--narrow">
+<div class="prose">
+<h2>La première partie de la copie rédigée</h2>
+<h3>I. La loi comme expression théorique de la volonté générale</h3>
+<p>La qualification de la loi comme expression de la volonté générale vient de la Révolution, qui a fait de la loi la règle la plus forte du droit (A). Elle repose aussi sur l’auteur de la loi, le Parlement, que les citoyens désignent pour les représenter, directement pour les députés et indirectement pour les sénateurs (B).</p>
+<h4>A. Un héritage révolutionnaire fondé sur la souveraineté de la loi</h4>
+<p>La Révolution présente la loi comme l’expression de la souveraineté de la nation. En effet, la souveraineté est le pouvoir de décider en dernier, donc aucune autre règle ne devait, dans cette conception, se placer au-dessus de la loi. L’article 6 de la Déclaration de 1789 pose ce principe en reprenant la notion de volonté générale, que Rousseau avait employée. En outre, la Déclaration de 1793, placée en tête de la Constitution du 24 juin 1793, le répète. Son article 4 dispose que « La loi est l’expression libre et solennelle de la volonté générale ; elle est la même pour tous, soit qu’elle protège, soit qu’elle punisse ». Dès lors, si la loi exprime la volonté générale, chaque citoyen y retrouve sa propre volonté, et personne ne peut la refuser sans se contredire lui-même. Cette conception porte le nom de légicentrisme, ce qui signifie que la loi est la règle la plus forte du droit.</p>
+<p>Cette place de la loi protège d’abord l’égalité des citoyens. La loi est générale, c’est-à-dire qu’elle s’applique à tous de la même manière sans viser une personne en particulier. Elle protège aussi la liberté, puisque, selon l’article 5 de la Déclaration de 1789, « Tout ce qui n’est pas défendu par la loi ne peut être empêché ».</p>
+<p>En outre, cet héritage explique pourquoi aucun juge n’a contrôlé le contenu de la loi pendant longtemps. La loi exprime la volonté générale. Elle ne peut donc pas être injuste, et un juge qui jugerait son contenu prendrait la place du peuple. Les révolutionnaires se méfient d’ailleurs des juges, car sous l’Ancien Régime les parlements, qui étaient des cours de justice, avaient bloqué des réformes du roi en refusant de les enregistrer, ce qui les empêchait de s’appliquer. Le juge doit donc appliquer la loi sans la juger.</p>
+<p>L’autorité que la loi garde aujourd’hui vient aussi de cet héritage. En effet, voter la loi reste l’acte par lequel la nation se gouverne elle-même, et obéir à la loi revient à respecter une règle que les citoyens ont contribué à faire. Cette autorité repose ensuite sur la qualité de l’auteur de la loi.</p>
+<h4>B. Une légitimité démocratique tenant à l’auteur de la loi</h4>
+<p>La loi exprime la volonté générale parce que le Parlement la vote. L’article 24 de la Constitution de 1958 le dit en une phrase, « Le Parlement vote la loi ». Les députés sont élus directement par les citoyens (suffrage direct), alors que les sénateurs sont élus par des grands électeurs, eux-mêmes élus (suffrage indirect). L’article 3 ajoute que la souveraineté nationale appartient au peuple, qui l’exerce « par ses représentants et par la voie du référendum ». L’article 27 précise que « Tout mandat impératif est nul », c’est-à-dire qu’aucun électeur ne peut donner d’ordre à l’élu qu’il a choisi. Le parlementaire vote donc selon sa conscience et peut chercher l’intérêt de tout le pays plus que celui de ses seuls électeurs.</p>
+<p>Ensuite, la procédure de vote donne une raison supplémentaire de croire que la loi sert l’intérêt commun. Le texte est examiné en commission (un groupe de parlementaires), discuté en séance publique par l’Assemblée nationale et le Sénat, et les parlementaires peuvent proposer des amendements. Cette discussion publique conduit les élus à confronter des intérêts opposés avant de décider, et ils présentent la décision finale comme servant l’intérêt commun. Le peuple laisse ses représentants légiférer, et l’article 6 de la Déclaration l’avait prévu, puisque les citoyens participent à la loi « personnellement, ou par leurs représentants ».</p>
+<p>Enfin, la Constitution prévoit que le peuple adopte parfois la loi lui-même. L’article 11 permet en effet au Président de la République de soumettre certains projets de loi au référendum, le vote des électeurs sur un texte. Le Conseil constitutionnel vérifie normalement qu’une loi respecte la Constitution. Il juge toutefois, dans sa décision du 6 novembre 1962 puis dans celle du 23 septembre 1992, que la loi adoptée par référendum est « l’expression directe de la souveraineté nationale », et, pour cette raison, il se déclare incompétent pour la contrôler. Cette solution permet de distinguer deux manières d’exprimer la volonté générale. Avec le référendum, le peuple l’exprime lui-même, alors qu’avec le vote du Parlement, ses représentants l’expriment en son nom.</p>
+<p>Cette légitimité repose toutefois sur une règle de droit, qui considère le vote des élus comme la volonté du peuple. En effet, le vote d’une assemblée traduit la volonté de la majorité de ses membres, qui peut différer de ce que veulent les citoyens. Rousseau refusait d’ailleurs que des représentants votent la loi à la place du peuple. En théorie, le lien entre la loi et la volonté générale reste pourtant solide. La loi d’aujourd’hui s’en éloigne de deux façons, par son contenu et par sa place dans la hiérarchie des normes.</p>
+</div>
+<!-- 09/12/2026 : partie II retirée, corrigé complet par email et dissertations corrigées de la matière -->
+<div data-exercice="dissertation-sur-la-loi-volonte-generale-corrigee" data-titre="Dissertation corrigée sur la loi et la volonté générale" data-accroche="La partie II rédigée, offerte par email" data-texte="La page donne l’introduction, le plan et la partie I rédigée. Le PDF envoyé par email contient **la partie II rédigée**, qui répond à la problématique. Il est **gratuit**." data-bouton="Recevoir la partie II par email" data-tjd-corrige-offert=""></div>
+<aside class="conversion-offer" aria-label="Dissertations corrigées Introduction au droit L1 S1">
+  <div class="conversion-offer__card">
+    <div class="conversion-offer__visual">
+      <img src="assets/covers/exercices-20260923/dissertation-intro-droit-l1.webp" alt="Couverture du PDF Dissertations corrigées Introduction au droit L1 S1" loading="lazy" width="960" height="540" decoding="async">
+    </div>
+    <div>
+      <p class="conversion-offer__eyebrow">Pour t’entraîner sur dix sujets du semestre</p>
+      <p class="conversion-offer__title">Dissertations corrigées Introduction au droit L1 S1</p>
+      <p class="conversion-offer__summary">Le PDF contient la dissertation sur la loi et la volonté générale en entier, avec la partie II que cette page ne montre pas, et neuf autres sujets d’introduction au droit, dont la jurisprudence comme source de droit et la hiérarchie des normes.</p>
+      <button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p001.webp","assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p002.webp","assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p003.webp","assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p004.webp"]' data-apercu-title="Dissertations corrigées Introduction au droit L1 S1" data-apercu-price="14,99 €" data-apercu-cta="dissertation-intro-droit-l1" data-apercu-sub="Le sommaire, puis le brouillon du premier sujet et le début de sa copie modèle."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des dissertations corrigées</button>
+      <div class="conversion-offer__choices">
+        <button type="button" class="btn btn--primary" data-tjd-produit="dissertation-intro-droit-l1">Acheter les dissertations corrigées · 14,99 €</button>
+      </div>
+      <p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+      <p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+    </div>
+  </div>
+</aside>
+</div>
+</section>
+<section class="section section--alt" id="erreurs">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quelles erreurs font perdre des points sur ce sujet ?</h2>
+<h3>Raconter la procédure législative</h3>
+<p>Beaucoup de copies racontent la procédure législative, depuis le premier examen du texte en commission jusqu’à la promulgation (l’acte par lequel le Président de la République ordonne l’exécution de la loi). Or le sujet demande si la loi mérite encore d’être appelée l’expression de la volonté générale. Un développement sur la navette (les allers-retours d’un texte entre l’Assemblée nationale et le Sénat) reste donc utile seulement quand il sert cet argument.</p>
+<h3>Confondre la loi et le règlement</h3>
+<p>Le Conseil d’État critique la multiplication des textes, et la plupart de ces textes sont des décrets, alors que le sujet vise la loi votée par le Parlement. Quand tu cites un chiffre, précise s’il porte sur les lois, sur les ordonnances ou sur les décrets, car ces trois textes suivent une procédure différente. Le Parlement vote les lois, le Gouvernement prend les ordonnances avec l’autorisation du Parlement, et il prend seul les décrets.</p>
+<h3>Conclure que la loi n’exprime plus la volonté générale</h3>
+<p>Une réponse qui conclut « non » oublie la décision du 23 août 1985, qui oblige à nuancer. La loi exprime la volonté générale « dans le respect de la Constitution », donc à une condition. Une conclusion nuancée répond mieux au mot « encore » qu’un simple « non ».</p>
+<h3>Attribuer au Conseil constitutionnel le contrôle des lois par rapport aux traités</h3>
+<p>Le Conseil constitutionnel contrôle les lois par rapport à la Constitution. La décision du 15 janvier 1975 précise que, saisi sur le fondement de l’article 61, il n’examine pas si une loi respecte un traité. Ce sont les autres juges, judiciaires et administratifs, qui vérifient ce point, comme le montrent l’arrêt <em>Jacques Vabre</em> de la Cour de cassation (1975) et l’arrêt <em>Nicolo</em> du Conseil d’État (1989).</p>
+<h3>Oublier la loi adoptée par référendum</h3>
+<p>Le Conseil constitutionnel juge que la loi adoptée par référendum est « l’expression directe de la souveraineté nationale », et il se déclare incompétent pour la contrôler. Cette exception montre que le contrôle de l’article 61 porte sur la loi que le Parlement a votée, alors que la loi adoptée par le peuple lui échappe.</p>
+</div>
+</div>
+</section>
+<section class="section" id="autres">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Comment adapter ce plan à un autre sujet ?</h2>
+<p>Si ton sujet d’examen est voisin, tu peux réutiliser ce plan. Il suffit de reprendre les sous-parties qui répondent à la nouvelle problématique.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Trois sujets voisins et les parties du plan à reprendre" style="overflow-x:auto">
+<table style="width:100%;min-width:560px;border-collapse:collapse">
+<thead><tr><th scope="col">Sujet</th><th scope="col">Problématique possible</th><th scope="col">Parties à reprendre</th></tr></thead>
+<tbody>
+<tr><th scope="row">Le déclin de la loi (ou la crise de la loi)</th><td>La loi a-t-elle perdu son autorité ?</td><td>Reprendre II.A comme première partie (multiplication des textes, intelligibilité, perte de portée normative), puis II.B comme seconde partie (soumission à la Constitution et aux traités)</td></tr>
+<tr><th scope="row">Le juge et la loi</th><td>Le juge peut-il écarter une loi ?</td><td>II.B (Constitution, traités, arrêts <em>Jacques Vabre</em> et <em>Nicolo</em>), avec le plan détaillé de la page « Le juge et la loi »</td></tr>
+<tr><th scope="row">La hiérarchie des normes</th><td>La loi est-elle encore la règle la plus forte du droit ?</td><td>I.A pour le légicentrisme, puis II.B pour la place de la loi sous la Constitution et les traités</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Pour aller plus loin</h3>
+<ul>
+<li><a href="dissertation-le-juge-et-la-loi-corrigee.html">La dissertation corrigée « Le juge et la loi »</a>, qui traite le rôle du juge face à la loi, avec son plan et sa première partie.</li>
+<li><a href="la-hierarchie-des-normes.html">La page de cours sur la hiérarchie des normes</a>, pour revoir la place de la loi sous la Constitution et les traités.</li>
+<li><a href="decision-loi-referendaire-1962-expliquee.html">La décision du 6 novembre 1962 sur la loi référendaire</a>, expliquée pas à pas, pour comprendre pourquoi le Conseil constitutionnel se déclare incompétent pour contrôler la loi adoptée par le peuple.</li>
+<li><a href="dissertation-sources-du-droit-corrigee.html">La dissertation corrigée sur les sources du droit</a> traite un sujet voisin du même programme et donne son plan et sa première partie.</li>
+</ul>
+<div class="author-box">
+<img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">167 avis 5/5</a>. J'aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, je leur apprends une méthode qu'ils réutilisent ensuite seuls, à chaque copie. Sur TrajectoireDroit, j'ai donc réuni mes fiches complètes et mes majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir mon profil LinkedIn &#8594;</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur la loi et la volonté générale</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">Que veut dire « la loi est l’expression de la volonté générale » ?</summary><div class="accordion__body"><p>La formule vient de l’article 6 de la Déclaration des droits de l’homme et du citoyen de 1789. Elle signifie que la loi traduit ce que veut l’ensemble du peuple lorsqu’il cherche l’intérêt commun, ce que Rousseau appelle la volonté générale. Les citoyens participent à la loi personnellement ou par leurs représentants, et le Parlement la vote.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">La loi exprime-t-elle encore la volonté générale selon le Conseil constitutionnel ?</summary><div class="accordion__body"><p>Selon le Conseil constitutionnel, elle l’exprime à une condition. Dans sa décision du 23 août 1985, il écrit « la loi votée, qui n’exprime la volonté générale que dans le respect de la Constitution ». La loi reste donc l’expression de la volonté générale, mais elle ne l’exprime que dans les limites que la Constitution fixe.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Quelle différence entre la volonté générale et la volonté de tous ?</summary><div class="accordion__body"><p>Rousseau distingue les deux dans <em>Du contrat social</em>. La volonté de tous additionne les intérêts particuliers, alors que la volonté générale ne regarde qu’à l’intérêt commun. Dans ta copie, cette différence t’aide à expliquer pourquoi la loi d’une majorité parlementaire ne traduit pas automatiquement la volonté générale.</p></div></details>
+</div>
+</div>
+</section>
+<!-- fin-article:pack-ultra -->
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L1 S1 réunit les 31 ressources de ton premier semestre de L1 pour 199 €. La fiche d’introduction au droit L1 S1 en fait partie. <a href="pack-ultra.html#pack-ultra-l1-s1">Voir le contenu du pack →</a></p></div></section>
+</main>
+
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Introduction au droit L1, dissertation sur la loi et la volonté générale">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Introduction au droit L1, dissertation sur la loi et la volonté générale">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Introduction au droit L1 S1</strong>
+      <small>Dix dissertations corrigées</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="dissertation-intro-droit-l1" aria-label="Acheter les dissertations corrigées · 14,99 €">Acheter · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=217ad41c" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=5341a4d8" defer></script>
+  <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=04fbc7ad" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+<script src="assets/js/corrige-offert.js?v=377e4482" defer></script>
+<script src="assets/js/corrige-exercice.js?v=72a95c7b" defer></script>
+</body>
+</html>
