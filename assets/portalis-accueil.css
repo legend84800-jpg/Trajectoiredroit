@@ -229,8 +229,11 @@ html[data-theme="dark"] .portalis-home .ph-panel { border-color: #526484; }
   .portalis-home .container { width: calc(100% - 28px); }
   .portalis-home .ph-intro,
   .portalis-home .ph-offers { padding-inline: 18px; }
-  .portalis-home .ph-intro { padding-top: 24px; }
-  .portalis-home .ph-offers { padding-top: 15px; padding-bottom: 22px; }
+  .portalis-home .ph-intro { padding-top: 18px; }
+  .portalis-home h2 { font-size: clamp(1.5rem, 4vw, 1.7rem); }
+  .portalis-home .ph-usages { gap: 6px; margin-top: 12px; }
+  .portalis-home .ph-offers { padding-top: 12px; padding-bottom: 18px; }
+  .portalis-home .ph-footer { margin-top: 12px; }
 }
 
 @media (max-width: 540px) {
