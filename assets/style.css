@@ -6083,6 +6083,27 @@ html[data-theme="dark"] .btn.btn--primary:is([data-tjd-produit^="maj-"], [data-t
 .apercu-link[data-apercu-cta^="dissertation-"]:not(.apercu-choix-plan .apercu-link) {
   color: var(--format-encre);
 }
+.card--product:has(.apercu-choix-plan) .product__meta {
+  color: var(--ink);
+}
+.card--product:has(.apercu-choix-plan) :is(.product__meta span, .product__edition) {
+  color: inherit;
+}
+:is(.card--product, .conversion-offer):has(.apercu-choix-plan) .btn.btn--primary[data-tjd-produit],
+.apercu-backdrop--avec-plan #apercuCta {
+  background: var(--majeures-bouton);
+  border-color: var(--majeures-bouton);
+  color: #fff;
+}
+:is(.card--product, .conversion-offer):has(.apercu-choix-plan) .btn.btn--primary[data-tjd-produit]:is(:hover, :focus-visible),
+.apercu-backdrop--avec-plan #apercuCta:is(:hover, :focus-visible) {
+  background: var(--majeures-survol);
+  border-color: var(--majeures-survol);
+}
+html[data-theme="dark"] :is(.card--product, .conversion-offer):has(.apercu-choix-plan) .btn.btn--primary[data-tjd-produit],
+html[data-theme="dark"] .apercu-backdrop--avec-plan #apercuCta {
+  border-color: var(--blue-500);
+}
 .megamenu__niveau-col--formats a[href="majeures-preparees.html"],
 .mobile-nav__format[href="majeures-preparees.html"] {
   background: var(--format-fond);

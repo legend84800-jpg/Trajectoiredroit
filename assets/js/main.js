@@ -426,6 +426,7 @@ window.tjdDialogues = (function () {
     }
     function open(btn) {
       offreGalerie = btn;
+      modal.classList.toggle('apercu-backdrop--avec-plan', btn.parentElement?.classList.contains('apercu-choix-plan') ?? false);
       var idPlan = btn.getAttribute('data-apercu-plan');
       var modelePlan = idPlan && document.getElementById(idPlan)?.content;
       var imgs;

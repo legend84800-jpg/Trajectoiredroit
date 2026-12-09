@@ -26,5 +26,7 @@ test('les compilations de corrigés indiquent le volume du PDF et ouvrent tous s
   assert.match(carte, new RegExp(`${plan.nombre} sujets corrigés`));
   assert.doesNotMatch(carte, /class="product__desc"/);
   assert.equal([...modele.matchAll(/<li>/g)].length, plan.nombre);
+  assert.match(carte, /Voir un aperçu<\/button>/);
+  assert.doesNotMatch(carte, /data-apercu-sub="[^"]*\bsommaire\b/i);
   assert.match(carte, /data-apercu-plan="apercu-plan-cas-pratique-personnes-l1"/);
 });

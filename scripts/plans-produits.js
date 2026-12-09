@@ -55,7 +55,8 @@ function ajouterPlansProduits(html, fichier = '') {
     const precision = semestre ? ` (S${semestre})` : '';
     let extrait = bouton
       .replace(`data-apercu='${source}'`, `data-apercu='${echapper(JSON.stringify(pages))}' aria-haspopup="dialog"`)
-      .replace(/Voir un aperçu des majeures(?: préparées)?(?=\s*<\/button>)/, 'Voir un aperçu');
+      .replace(/\sdata-apercu-sub="[^"]*\b(?:sommaire|plan du cours)\b[^"]*"/gi, '')
+      .replace(/(?:Voir un aperçu (?:de la |des )[^<]+|Aperçu du PDF)(?=\s*<\/button>)/, 'Voir un aperçu');
     if (pages.length !== originales.length) {
       extrait = extrait.replace(/data-apercu-legendes='([^']+)'/, (_, contenu) => {
         const legendes = JSON.parse(contenu).filter((_, i) => pages.includes(originales[i]));
