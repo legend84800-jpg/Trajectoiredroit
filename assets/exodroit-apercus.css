@@ -1,0 +1,141 @@
+.exo-apercus {
+  --exo-encre: #0e2a47;
+  --exo-bleu: #345f87;
+  --exo-sombre: #345776;
+  --exo-trait: #d5e1ef;
+  --exo-selection: #e5f0fd;
+  padding: clamp(16px, 3vw, 32px);
+  border-bottom: 1px solid var(--line, #d8e1ea);
+  background: #edf3fa;
+}
+
+.exo-apercus h2 {
+  margin: 0 0 16px;
+  color: var(--exo-encre);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.intro .exo-apercus-lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-inline-start: 18px;
+  color: #eef4fe;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+.intro .exo-apercus-lien:focus-visible {
+  outline: 3px solid #b4d4ff;
+  outline-offset: 3px;
+}
+
+.exo-entree {
+  border: 1px solid var(--exo-trait);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.exo-entree + .exo-entree { margin-top: 10px; }
+
+.exo-entree > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+  padding: 12px clamp(14px, 2.6vw, 26px);
+  border-radius: 9px;
+  color: var(--exo-encre);
+  cursor: pointer;
+  list-style: none;
+}
+
+.exo-entree > summary::-webkit-details-marker { display: none; }
+
+.exo-entree > summary:hover,
+.exo-entree[open] > summary { background: var(--exo-selection); }
+
+.exo-entree[open] > summary { border-radius: 9px 9px 0 0; }
+
+.exo-entree > summary:focus-visible {
+  outline: 3px solid var(--exo-bleu);
+  outline-offset: 3px;
+}
+
+.exo-format {
+  display: block;
+  font: 700 clamp(1.17rem, 2.4vw, 1.48rem)/1.2 Spectral, Georgia, serif;
+}
+
+.exo-sujet {
+  display: block;
+  margin-top: 3px;
+  color: var(--exo-sombre);
+  font-size: .9rem;
+  line-height: 1.4;
+}
+
+.exo-chevron {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 0 3px 4px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.exo-entree[open] .exo-chevron {
+  margin-block: 4px 0;
+  transform: rotate(225deg);
+}
+
+.exo-reponse {
+  padding: clamp(16px, 3vw, 28px);
+  border-top: 1px solid var(--exo-trait);
+}
+
+.exo-lecture {
+  max-width: 72ch;
+  margin-inline: auto;
+  line-height: 1.62;
+  overflow-wrap: break-word;
+}
+
+.exo-lecture p { margin: 0 0 13px; }
+
+.exo-lecture h3,
+.exo-lecture h4 {
+  margin: 18px 0 7px;
+  color: var(--exo-encre);
+  font: 750 1.15rem/1.35 "Hanken Grotesk", Arial, sans-serif;
+}
+
+.exo-lecture h4 { font-size: 1rem; }
+.exo-lecture > :first-child { margin-top: 0; }
+.exo-lecture > :last-child { margin-bottom: 0; }
+
+.exo-lecture ol {
+  padding-inline-start: 1.4em;
+  margin-block: 8px 16px;
+}
+
+.exo-lecture li + li { margin-top: 8px; }
+
+.exo-lecture li::marker,
+.exo-lecture strong { color: var(--exo-encre); font-weight: 750; }
+
+.exo-lecture .exo-cas { color: #8a4b20; }
+
+.exo-lecture .exo-references {
+  margin: 18px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--exo-trait);
+  color: var(--exo-bleu);
+  font-size: .875rem;
+}
+
+@media (max-width: 640px) {
+  .intro .exo-apercus-lien { display: flex; width: fit-content; margin-inline-start: 0; }
+}
