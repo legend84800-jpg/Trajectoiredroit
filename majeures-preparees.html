@@ -151,7 +151,7 @@
     .extrait-majeure figcaption { margin-top:8px; font-size:.85rem; color:var(--muted) }
     #grille-majeures .card--product[id] { scroll-margin-top:96px }
     #grille-majeures .product__meta { color: #000 }
-    #grille-majeures .product__meta span:first-child { color: inherit }
+    #grille-majeures .product__meta span:is(:first-child, .product__periode) { color: inherit }
     html[data-theme="dark"] #grille-majeures .product__meta { color: var(--ink) }
     .card--product.hors-niveau { display:none !important }
     .majeure-choisie { max-width:380px; margin:18px auto 4px; text-align:left }

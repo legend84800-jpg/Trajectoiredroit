@@ -46,7 +46,7 @@
       });
       var semestreTitre = titre && normaliser(titre.textContent).match(/\((?:semestre\s+|s)([12])\)$/);
       if (!semestresCarte.length && semestreTitre) semestresCarte.push(semestreTitre[1]);
-      var titreAnnuel = catalogueFiches && /(?:^|·)\s*annee\s*(?:·|$)/.test(texteMeta) ? titre : null;
+      var titreAnnuel = catalogueFiches && /(?:^|·|\bl[123]\s+)\s*annee\s*(?:·|$)/.test(texteMeta) ? titre : null;
       var champs = carte.querySelectorAll('.badge--format, .product__title, .product__meta, .product__edition, .product__desc, .product__sommaire-list');
       var boutonPlan = carte.querySelector('button[data-apercu-plan]');
       var plan = boutonPlan && document.getElementById(boutonPlan.getAttribute('data-apercu-plan'));

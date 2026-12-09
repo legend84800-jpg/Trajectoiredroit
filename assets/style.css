@@ -611,12 +611,13 @@ section + section:not(.section--alt):not(.section--blue):not(.section--dark):not
 .grid-3 .card--product[data-niveau]:hover {
   border-color: var(--blue-500);
 }
-.card--product[data-niveau] .product__meta span:first-child {
+.card--product .product__meta:has(.product__periode) { align-items: center; column-gap: 8px }
+.card--product[data-niveau] .product__meta span:is(:first-child, .product__periode) {
   padding: 2px 9px; border-radius: var(--r-pill); font-weight: 700;
 }
-.card--product[data-niveau="L1"] .product__meta span:first-child { color: var(--blue-700); background: var(--blue-50) }
-.card--product[data-niveau="L2"] .product__meta span:first-child { color: var(--violet); background: var(--violet-bg) }
-.card--product[data-niveau="L3"] .product__meta span:first-child { color: var(--accent); background: var(--amber-bg) }
+.card--product[data-niveau="L1"] .product__meta span:is(:first-child, .product__periode) { color: var(--blue-700); background: var(--blue-50) }
+.card--product[data-niveau="L2"] .product__meta span:is(:first-child, .product__periode) { color: var(--violet); background: var(--violet-bg) }
+.card--product[data-niveau="L3"] .product__meta span:is(:first-child, .product__periode) { color: var(--accent); background: var(--amber-bg) }
 
 /* Notes de réassurance sous le hero (garantie, lien de comparaison) : taille uniforme, distincte du trust-row */
 .hero-note { font-size: .8rem; color: var(--muted) }

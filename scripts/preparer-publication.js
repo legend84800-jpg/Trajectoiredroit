@@ -17,6 +17,19 @@ const IDENTIFIANTS_COURS_RETIRES = Object.entries(PRODUITS)
   .map(([id]) => id);
 const APERCUS_COURS_RETIRES = new RegExp(`(?:^|[/_-])(?:${IDENTIFIANTS_COURS_RETIRES.join('|')})(?:[/_.-]|$)`, 'i');
 const VISUELS_COURS_RETIRES = /(?:comparatif-dol-cours-|photo-cours-complet-|og-cours-complet\.|hero-video-produits-poster\.jpg$)/;
+const META_PRODUIT = /(<div class="product__meta">)([\s\S]*?)(<\/div>)/g;
+const DEBUT_NIVEAU_PERIODE = /^(\s*)<span>(L[123])(?:<\/span>\s*<span>·<\/span>\s*<span>|\s*·\s*|\s+)(Semestre\s+[12]|S[12](?:\s+ou\s+S[12])?|Année)<\/span>/i;
+
+function ajouterPastillesCatalogue(html) {
+  return html.replace(META_PRODUIT, (_, debut, meta, fin) => {
+    const contenu = meta.replace(DEBUT_NIVEAU_PERIODE, (_, indentation, niveau, periode) => {
+      const semestre = periode.match(/^s(?:emestre\s+)?([12])$/i);
+      const libelle = semestre ? `Semestre ${semestre[1]}` : periode;
+      return `${indentation}<span>${niveau}</span> <span class="product__periode">${libelle}</span>`;
+    });
+    return `${debut}${contenu}${fin}`;
+  });
+}
 
 function preparerPublication(racine = path.resolve(__dirname, '..')) {
   for (const [id, produit] of Object.entries(PRODUITS)) {
@@ -86,7 +99,8 @@ function preparerPublication(racine = path.resolve(__dirname, '..')) {
       const htmlAvecPromotion = balisesPromotion
         ? htmlVersionne.replace(/<\/head>/i, balisesPromotion + '</head>')
         : htmlVersionne;
-      fs.writeFileSync(destination, ajouterPlansProduits(encartPortalisArticle(relatif, htmlAvecPromotion), relatif));
+      const htmlAvecPlans = ajouterPlansProduits(encartPortalisArticle(relatif, htmlAvecPromotion), relatif);
+      fs.writeFileSync(destination, ajouterPastillesCatalogue(htmlAvecPlans));
     } else if (relatif === 'assets/data/saison.json' && scriptPromotion) {
       const saison = JSON.parse(fs.readFileSync(source, 'utf8'));
       if (saison.offre_partiels) {
