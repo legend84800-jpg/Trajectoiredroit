@@ -372,8 +372,16 @@ test('les mêmes supports de droit commercial se trouvent en L2 et en L3', () =>
       ['majeures préparées', `/majeures-preparees.html?niveau=${niveau}#maj-commercial-${niveau}-s1`],
       ['cas pratiques corrigés', `/cas-pratiques-corriges.html?matiere=cas-pratique-commercial-${niveau}-s1#recueils-cas-pratiques`],
     ]) {
-      const requete = `${format} droit commercial ${niveau} S1`;
-      assert.equal(rechercher(index, requete)[0]?.u, destination, requete);
+      const semestres = niveau === 'l2' ? ['S1', 'S2'] : ['S1'];
+      for (const semestre of semestres) {
+        const requete = `${format} droit commercial ${niveau} ${semestre}`;
+        assert.equal(rechercher(index, requete)[0]?.u, destination, requete);
+      }
+      if (niveau === 'l2') {
+        const offres = Array.from(rechercher(index, `${format} droit commercial L2`));
+        assert.equal(offres.filter((offre) => offre.u === destination).length, 1);
+        assert.match(offres.find((offre) => offre.u === destination).t, /L2 S1 ou S2$/);
+      }
     }
   }
 });

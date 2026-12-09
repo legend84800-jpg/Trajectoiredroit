@@ -543,7 +543,7 @@
         }},
         {nom:"Droit pénal général", sem:"S1", fiche:"fiche-penal-general-l1", ficheCarte:"fiche-penal-general-l1", arret:"fiche-arret-penal", majeure:"maj-penal-l2-s1", fc:"flashcards-qcm-penal-general-l1"},
         {nom:"Droit pénal général", sem:"S2", fiche:"fiche-penal-general-l1", ficheCarte:"fiche-penal-general-l2-s2", arret:"fiche-arret-penal-l2-s2", majeure:"maj-penal-l2-s2", fc:"flashcards-qcm-penal-general-l1", fcCarte:"flashcards-qcm-penal-general-l2-s2"},
-        {nom:"Droit commercial", sem:"S1", fiche:"fiche-commercial-l3-s1", ficheCarte:"fiche-commercial-l2-s1", majeure:"maj-commercial-l2-s1", casPratiques:{id:"cas-pratique-commercial-l2-s1", produit:"cas-pratique-commercial-l3-s1", nombre:10, partiels:3}},
+        {nom:"Droit commercial", sem:"S1 ou S2", fiche:"fiche-commercial-l3-s1", ficheCarte:"fiche-commercial-l2-s1", majeure:"maj-commercial-l2-s1", casPratiques:{id:"cas-pratique-commercial-l2-s1", produit:"cas-pratique-commercial-l3-s1", nombre:10, partiels:3}},
         {nom:"Droit administratif", sem:"S2", fiche:"fiche-da-l2-s2", arret:"fiche-arret-administratif", majeure:"maj-da-l2-s2", fc:"flashcards-qcm-da-l2-s2"},
         {nom:"Droit des obligations", sem:"S2", fiche:"fiche-obligations-l2-s2", arret:"fiche-arret-obligations", majeure:"maj-obligations-l2-s2", fc:"flashcards-qcm-obligations-l2-s2"},
         {nom:"Droit des biens", sem:"Année", fiche:"fiche-biens-l2", arret:"fiche-arret-biens", majeure:"maj-biens-l2", fc:"flashcards-qcm-biens-l2"}
@@ -652,6 +652,7 @@
       var m = reponses.matiere;
       var obj = reponses.objectif;
       var ech = reponses.echeance;
+      var suffixeSemestre = /^S[12]$/.test(m.sem) ? ' du ' + m.sem : '';
       var casPratiques = m.casPratiques;
       var lienCasPratiques = casPratiques && 'cas-pratiques-corriges.html?matiere=' + casPratiques.id + '#recueils-cas-pratiques';
       var lienFiche = m.ficheCarte
@@ -684,20 +685,19 @@
         if (ech === 'proche' && m.fc) {
           ctaSecondary.innerHTML = "Ton échéance est proche. En complément, les <a href=\"" + lienFlashcards + "\">flashcards + QCM</a> de " + m.nom + " te permettent de réviser plus vite juste avant l'examen.";
         } else if (ech === 'proche' && lienCasPratiques) {
-          ctaSecondary.innerHTML = 'Pour préparer ton partiel, tu peux ensuite traiter <a href="' + lienCasPratiques + '">les cas pratiques corrigés du ' + m.sem + '</a>.';
+          ctaSecondary.innerHTML = 'Pour préparer ton partiel, tu peux ensuite traiter <a href="' + lienCasPratiques + '">les cas pratiques corrigés' + suffixeSemestre + '</a>.';
         } else if (ech === 'debut') {
           ctaSecondary.innerHTML = 'Pour réviser plusieurs matières, regarde les fiches incluses dans le <a href="formations.html#pack-' + reponses.niveau.toLowerCase() + '">pack de l’année</a>.';
         }
       } else if (lienCasPratiques && (obj === 'reviser' || (obj === 'mention' && !m.majeure))) {
-        title.textContent = 'Les cas pratiques corrigés du ' + m.sem;
+        title.textContent = 'Les cas pratiques corrigés' + suffixeSemestre;
         lead.textContent = 'Les ' + casPratiques.nombre + ' cas pratiques et les ' + casPratiques.partiels + ' sujets de partiel sont tous corrigés. Traite d’abord un énoncé. Ensuite, compare ton raisonnement avec le corrigé.';
         ctaMain.innerHTML = boutonLien(lienCasPratiques, 'Voir les cas pratiques corrigés');
       } else if (obj === 'mention' && m.majeure) {
         var catalogueMajeures = 'majeures-preparees.html?niveau=' + reponses.niveau.toLowerCase() + '#';
-        var semestreMajeure = m.sem === 'Année' ? '' : m.sem;
         title.textContent = 'Les majeures préparées';
         lead.textContent = 'Une majeure énonce les règles de droit à appliquer dans un cas pratique. Le PDF donne les conditions à vérifier et les références à citer.';
-        ctaMain.innerHTML = boutonLien(catalogueMajeures + m.majeure, m.majeurePeines ? 'Voir les majeures sur l’infraction et la responsabilité pénale' : 'Voir les majeures préparées' + (semestreMajeure ? ' du ' + semestreMajeure : ''));
+        ctaMain.innerHTML = boutonLien(catalogueMajeures + m.majeure, m.majeurePeines ? 'Voir les majeures sur l’infraction et la responsabilité pénale' : 'Voir les majeures préparées' + suffixeSemestre);
         if (m.majeurePeines) {
           ctaSecondary.innerHTML = 'Si ton cas pratique porte sur le choix de la peine ou son exécution, <a href="' + catalogueMajeures + m.majeurePeines + '">ouvre les majeures sur les peines</a>.';
         }

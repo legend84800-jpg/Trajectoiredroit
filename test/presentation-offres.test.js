@@ -12,9 +12,9 @@ test("les titres d’aperçu correspondent au produit et au niveau de la carte",
   const reperes = {
     "maj-biens-l2": "L2 · Année",
     "maj-biens-l3": "L3 S1",
-    "maj-commercial-l2-s1": "L2 S1",
+    "maj-commercial-l2-s1": "L2 S1 ou S2",
     "maj-commercial-l3-s1": "L3 S1",
-    "fiche-commercial-l2-s1": "L2 S1",
+    "fiche-commercial-l2-s1": "L2 S1 ou S2",
     "fiche-commercial-l3-s1": "L3 S1",
     "fiche-penal-general-l1": "L2 S1",
     "fiche-penal-general-l2-s2": "L2 S2",
@@ -36,7 +36,7 @@ test("les titres d’aperçu correspondent au produit et au niveau de la carte",
       const guideCommercial = fichier.match(/^droit-commercial-l([23])\.html$/);
       let repere = reperes[ancre];
       if (guideCommercial && ["fiche-commercial-l3-s1", "maj-commercial-l3-s1"].includes(id)) {
-        repere = `L${guideCommercial[1]} S1`;
+        repere = guideCommercial[1] === "2" ? "L2 S1 ou S2" : "L3 S1";
       }
       const libelleProduit = libelleApercu(id);
       const titre = repere && id === "maj-biens-l2"

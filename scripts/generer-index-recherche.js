@@ -73,7 +73,7 @@ function choixCasPratiques(html) {
   for (const [, attributs, contenu] of options.matchAll(/<option\b([^>]*)>([\s\S]*?)<\/option>/gi)) {
     const choix = attributs.match(/\bvalue=["'](cas-pratique-[a-z0-9]+(?:-[a-z0-9]+)*)["']/)?.[1];
     const produit = attributs.match(/\bdata-catalogue-produit=["']([^"']+)["']/)?.[1] || choix;
-    const libelle = texteHtml(contenu).match(/^(.+?) (L[123])(?: (S[12]))?(?: · |$)/);
+    const libelle = texteHtml(contenu).match(/^(.+?) (L[123])(?: (S[12](?: ou S[12])?))?(?: · |$)/);
     if (!choix || !Object.hasOwn(PRODUITS, produit) || PRODUITS[produit].venteSuspendue || !libelle || /\s(?:disabled|hidden)(?:\s|=|$)/i.test(attributs)) continue;
     const [, sujet, niveau, semestre] = libelle;
     if (!recueils.has(choix)) recueils.set(choix, { sujet, niveaux: new Set(), semestre });
@@ -84,7 +84,7 @@ function choixCasPratiques(html) {
     t: sujet + ' · ' + Array.from(niveaux).join(' et ') + (semestre ? ' ' + semestre : ''),
     u: '/cas-pratiques-corriges.html?matiere=' + choix + '#' + ancre,
     c: categorieCarte,
-    k: [categorieCarte + ' de ' + sujet, ...Array.from(niveaux, (niveau) => 'Licence ' + niveau.slice(1)), semestre && 'semestre ' + semestre.slice(1)].filter(Boolean).join(' '),
+    k: [categorieCarte + ' de ' + sujet, ...Array.from(niveaux, (niveau) => 'Licence ' + niveau.slice(1)), ...(semestre?.match(/[12]/g) || []).map(numero => 'semestre ' + numero)].join(' '),
   }));
 }
 

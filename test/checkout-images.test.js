@@ -101,9 +101,9 @@ test("chaque offre en vente transmet son visuel, son prix et son libellé de pai
     "maj-penal-l2-s2": "Majeures préparées de droit pénal général · Les peines",
     "cas-pratique-penal-general-l1": "Cas pratiques corrigés de droit pénal général",
     "flashcards-qcm-penal-general-l1": "Flashcards + QCM de droit pénal général",
-    "fiche-commercial-l3-s1": "Fiche complète Droit commercial S1",
-    "maj-commercial-l3-s1": "Majeures préparées Droit commercial S1",
-    "cas-pratique-commercial-l3-s1": "Cas pratiques corrigés Droit commercial S1",
+    "fiche-commercial-l3-s1": "Fiche complète Droit commercial",
+    "maj-commercial-l3-s1": "Majeures préparées Droit commercial",
+    "cas-pratique-commercial-l3-s1": "Cas pratiques corrigés Droit commercial",
   };
   await capturerCheckout(async (envoyer) => {
     for (const [id, p] of VENDUS) {
