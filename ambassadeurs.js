@@ -56,8 +56,10 @@ async function ajouter(nomCode) {
     "metadata[ambassadeur]": nomCode,
   });
   console.log(`Code créé : ${pc.code}`);
-  console.log(`Réduction : ${pc.coupon.percent_off}% sur le premier achat`);
-  console.log(`À communiquer à l'ambassadeur : taper "${pc.code}" au moment de payer sur trajectoiredroit.com`);
+  console.log(`Réduction : ${pc.coupon.percent_off}% sur les produits éligibles`);
+  console.log(`Lien à communiquer à l’ambassadeur : https://trajectoiredroit.com/formations.html?code=${encodeURIComponent(pc.code)}`);
+  console.log("Pour une fiche adaptée à sa promo, remplace formations.html par sa page et garde le paramètre ?code= avant l’ancre #.");
+  console.log("L’étudiant ouvre ce lien et retrouve les 10 % de réduction au paiement sur les produits éligibles, sans code à recopier.");
 }
 
 async function lister() {
