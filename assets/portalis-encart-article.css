@@ -63,14 +63,6 @@
 .portalis-promo__bouton:hover { background: #ffe9bd; color: #18294b; }
 .portalis-promo__card a:focus-visible { outline: 2px solid #b4d4ff; outline-offset: 3px; }
 
-@media (max-width: 760px) {
-  .portalis-promo { --promo-inset: 18px; }
-  .portalis-promo__intro { padding-block-end: 16px; }
-  .portalis-promo__intro h2 { font-size: clamp(1.5rem, 3.6vw, 1.7rem); }
-  .portalis-promo__intro p { margin-top: 9px; }
-  .portalis-promo__bas { padding-block: 14px 18px; }
-}
-
 @media (max-width: 540px) {
   .portalis-promo { --promo-inset: 17px; }
   .portalis-promo__card { grid-template-columns: minmax(0, 1fr) minmax(74px, .34fr); }

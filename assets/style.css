@@ -5754,11 +5754,7 @@ html[data-theme="dark"] .article-produit-inline { background: rgba(94,139,218,0.
 }
 .portalis-article a:focus-visible { outline: 2px solid #f9dfa8; outline-offset: 2px; }
 @media (max-width: 670px) {
-  .portalis-article { padding: 12px; }
-  .portalis-article h2 { font-size: clamp(1.2rem, 3vw, 1.3rem); }
-  .portalis-article__usages { margin-top: 7px; }
-  .portalis-article__offres { grid-template-columns: 1fr; gap: 6px; margin-top: 10px; }
-  .portalis-article__bas { margin-top: 8px; }
+  .portalis-article__offres { grid-template-columns: 1fr; gap: 6px; }
 }
 @media (max-width: 480px) {
   .portalis-article__entete { position: relative; display: block; }
