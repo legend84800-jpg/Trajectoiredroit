@@ -43,8 +43,8 @@ function compacterCarte(carte) {
 
 function ajouterPlansProduits(html, fichier = '') {
   const presents = new Set();
-  const compact = html.replace(CARTE_PRODUIT, compacterCarte);
-  const sortie = compact.replace(BOUTON_APERCU, (bouton, id, source) => {
+  const ancres = new Set();
+  const traiterApercus = (contenu, idCarte, aliasSommaire) => contenu.replace(BOUTON_APERCU, (bouton, id, source) => {
     const plan = plans[id];
     if (!plan) return bouton;
     const originales = JSON.parse(source);
@@ -69,12 +69,23 @@ function ajouterPlansProduits(html, fichier = '') {
         return `data-apercu-legendes='${echapper(JSON.stringify(legendesExtraits))}'`;
       });
     }
-    const ancre = fichier === 'formations.html' && fichesEtCorriges[id] && !plan.nombre && !presents.has(id)
-      ? ` id="${id}-sommaire"` : '';
+    let ancre = '';
+    if (fichier === 'formations.html' && idCarte && fichesEtCorriges[id] && !plan.nombre && !ancres.has(idCarte)) {
+      ancre = ` id="${idCarte}-sommaire"`;
+      if (aliasSommaire) ancre += ` data-catalogue-alias="${echapper(aliasSommaire)}"`;
+      ancres.add(idCarte);
+    }
     const lienPlan = `<button type="button" class="apercu-link"${ancre} aria-haspopup="dialog" data-apercu="[]" data-apercu-plan="apercu-plan-${id}" ${titre} ${prix} data-apercu-cta="${id}">Voir le plan${precision}</button>`;
     presents.add(id);
     return `<span class="apercu-choix-plan">${extrait}${lienPlan}</span>`;
   });
+  const blocs = html.split(new RegExp(`(${CARTE_PRODUIT.source})`, 'g'));
+  const sortie = blocs.map((bloc, index) => {
+    if (index % 2 === 0) return traiterApercus(bloc);
+    const idCarte = bloc.match(/^<article\b[^>]*\sid="([a-z0-9-]+)"/)?.[1];
+    const aliasSommaire = bloc.match(/<summary\b[^>]*\bdata-catalogue-alias="([^"]+)"/)?.[1];
+    return traiterApercus(compacterCarte(bloc), idCarte, aliasSommaire);
+  }).join('');
   if (!presents.size) return sortie;
   const modeles = [...presents].map(id => rendrePlan(id, plans[id].groupes)).join('\n');
   return sortie.replace(/<\/body>/i, `\n${modeles}\n</body>`);

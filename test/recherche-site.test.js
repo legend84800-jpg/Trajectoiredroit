@@ -104,7 +104,7 @@ test('les flashcards et QCM de droit administratif mènent aux deux cartes de L2
 
 test('l’index couvre les cartes individuelles sans inventer de semestre', () => {
   const cartes = index.filter((p) => p.u.startsWith('/flashcards-qcm.html#'));
-  assert.equal(cartes.length, 20);
+  assert.equal(cartes.length, 21);
   assert.deepEqual(Array.from(rechercher(index, 'QCM droit des contrats semestre 2'), (p) => p.u),
     ['/flashcards-qcm.html#flashcards-qcm-obligations-l2-s2']);
   assert.equal(rechercher(index, 'flashcards droit constitutionnel').length, 2);
@@ -116,7 +116,7 @@ test('les fiches complètes actives mènent toutes à une carte au bon niveau da
   const prefixe = '/formations.html#';
   const fiches = index.filter((entree) => entree.u.startsWith(prefixe));
   const attendues = Object.entries(PRODUITS).filter(([, produit]) => produit.nom.startsWith('Fiche complète ') && !produit.venteSuspendue);
-  const alias = ['fiche-penal-general-l2-s2', 'fiche-commercial-l2-s1'];
+  const alias = ['fiche-penal-general-l2-s2', 'fiche-penal-general-l3-s1', 'fiche-commercial-l2-s1'];
   assert.deepEqual(fiches.map((fiche) => fiche.u.slice(prefixe.length)).sort(), [...attendues.map(([id]) => id), ...alias].sort());
   assert.ok(fiches.some((fiche) => fiche.u.endsWith('#cours-fiche-philo-droit-l2-s1')));
   for (const requete of ['fiche responsabilité civile L2S2', 'fiches complètes responsabilité civile L2-S2', 'fiche de révision obligations Licence 2 semestre 2']) {
@@ -158,7 +158,7 @@ test('les semestres universitaires 3 à 6 retrouvent le bon niveau et le bon sem
 });
 
 test('les majeures de droit administratif ouvrent la carte du semestre demandé', () => {
-  assert.equal(index.filter((entree) => entree.c === 'Majeures préparées').length, 20);
+  assert.equal(index.filter((entree) => entree.c === 'Majeures préparées').length, 22);
   for (const [semestre, requetes] of [
     ['s1', ['majeures droit administratif S1', 'Droit administratif S1 majeures préparées']],
     ['s2', ['majeure préparée en droit administratif L2-S2', 'majeures droit administratif licence 2 semestre 2']],
@@ -185,7 +185,7 @@ test('les deux niveaux de droit des biens ouvrent deux cartes pour un seul produ
 });
 
 test('les cas pratiques ouvrent le sélecteur public avec le bon semestre', () => {
-  assert.equal(index.filter((entree) => entree.c === 'Cas pratiques corrigés').length, 19);
+  assert.equal(index.filter((entree) => entree.c === 'Cas pratiques corrigés').length, 20);
   for (const [semestre, requetes] of [
     ['s1', ['cas pratiques droit administratif S1', 'cas pratiques corrigés droit administratif L2S1']],
     ['s2', ['cas pratique corrigé droit administratif S2', 'droit administratif cas pratiques corrigés semestre 2']],
@@ -274,7 +274,7 @@ test('la recherche retrouve les fiches d’arrêt de la matière et du semestre 
 test('les fiches d’arrêt vendues à l’unité ouvrent chacune leur carte publique', () => {
   const fichesArret = index.filter((page) => page.c === 'Fiches d’arrêt');
   const produitsActifs = Object.keys(PRODUITS).filter((produit) => produit.startsWith('fiche-arret-') && !PRODUITS[produit].venteSuspendue);
-  const destinations = [...produitsActifs, 'fiche-arret-penal-l2-s2'].map((id) => '/revisions.html#' + id);
+  const destinations = [...produitsActifs, 'fiche-arret-penal-l2-s2', 'fiche-arret-penal-l3-s1'].map((id) => '/revisions.html#' + id);
   assert.deepEqual(fichesArret.map((page) => page.u).sort(), destinations.sort());
 });
 
@@ -391,4 +391,18 @@ test('les supports de droit pénal général ouvrent la carte du semestre demand
       assert.equal(offre.t, `Droit pénal général · L2 ${semestre}`);
     }
   }
+});
+
+
+test('la recherche de droit pénal général en L3 ouvre les formats et les deux recueils de S1', () => {
+  for (const [format, destination] of [
+    ['fiche complète', '/formations.html#fiche-penal-general-l3-s1'],
+    ['flashcards', '/flashcards-qcm.html#flashcards-qcm-penal-general-l3-s1'],
+    ['fiche d’arrêt', '/revisions.html#fiche-arret-penal-l3-s1'],
+    ['cas pratiques', '/cas-pratiques-corriges.html?matiere=cas-pratique-penal-general-l3-s1#recueils-cas-pratiques'],
+  ]) {
+    assert.equal(rechercher(index, format + ' droit pénal général L3 S1')[0]?.u, destination, format);
+  }
+  const majeures = Array.from(rechercher(index, 'majeures droit pénal général L3 S1'), (offre) => offre.u);
+  assert.deepEqual(majeures.sort(), ['/majeures-preparees.html?niveau=l3#maj-penal-l3-s1-infraction', '/majeures-preparees.html?niveau=l3#maj-penal-l3-s1-peines']);
 });

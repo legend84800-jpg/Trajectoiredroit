@@ -18,6 +18,11 @@ test("les titres d’aperçu correspondent au produit et au niveau de la carte",
     "fiche-commercial-l3-s1": "L3 S1",
     "fiche-penal-general-l1": "L2 S1",
     "fiche-penal-general-l2-s2": "L2 S2",
+    "fiche-penal-general-l3-s1": "L3 S1",
+  };
+  const titresMajeuresPenal = {
+    "maj-penal-l3-s1-infraction": "Droit pénal général · L’infraction et la responsabilité pénale · L3 S1 · Majeures préparées",
+    "maj-penal-l3-s1-peines": "Droit pénal général · Les peines · L3 S1 · Majeures préparées",
   };
   let controles = 0;
   for (const fichier of fs.readdirSync(ROOT).filter((f) => f.endsWith(".html"))) {
@@ -34,11 +39,12 @@ test("les titres d’aperçu correspondent au produit et au niveau de la carte",
         repere = `L${guideCommercial[1]} S1`;
       }
       const libelleProduit = libelleApercu(id);
-      const attendu = repere && id === "maj-biens-l2"
+      const titre = repere && id === "maj-biens-l2"
         ? `Droit des biens · ${repere} · Majeures préparées`
         : repere && libelleProduit
           ? libelleProduit.replace(/ · [^·]+ · /, ` · ${repere} · `)
           : libelleProduit;
+      const attendu = titresMajeuresPenal[ancre] || titre;
       if (!attendu) continue;
       assert.equal(tag.match(/data-apercu-title="([^"]+)"/)[1], attendu, `${fichier}, ${ancre || id}`);
       controles++;

@@ -541,18 +541,22 @@
           titre:"Fiche complète Philosophie du droit L2 S1",
           description:"La fiche cherche sur quoi repose le droit, en opposant le droit naturel et le positivisme. Elle traite aussi de la justice et de ce qui rend un pouvoir légitime."
         }},
-        {nom:"Droit pénal général", sem:"S1 ou S2", fiche:"fiche-penal-general-l1", arret:"fiche-arret-penal", majeure:"maj-penal-l2-s1", majeureS2:"maj-penal-l2-s2", fc:"flashcards-qcm-penal-general-l1"},
+        {nom:"Droit pénal général", sem:"S1", fiche:"fiche-penal-general-l1", ficheCarte:"fiche-penal-general-l1", arret:"fiche-arret-penal", majeure:"maj-penal-l2-s1", fc:"flashcards-qcm-penal-general-l1"},
+        {nom:"Droit pénal général", sem:"S2", fiche:"fiche-penal-general-l1", ficheCarte:"fiche-penal-general-l2-s2", arret:"fiche-arret-penal-l2-s2", majeure:"maj-penal-l2-s2", fc:"flashcards-qcm-penal-general-l1", fcCarte:"flashcards-qcm-penal-general-l2-s2"},
+        {nom:"Droit commercial", sem:"S1", fiche:"fiche-commercial-l3-s1", ficheCarte:"fiche-commercial-l2-s1", majeure:"maj-commercial-l2-s1", casPratiques:{id:"cas-pratique-commercial-l2-s1", produit:"cas-pratique-commercial-l3-s1", nombre:10, partiels:3}},
         {nom:"Droit administratif", sem:"S2", fiche:"fiche-da-l2-s2", arret:"fiche-arret-administratif", majeure:"maj-da-l2-s2", fc:"flashcards-qcm-da-l2-s2"},
         {nom:"Droit des obligations", sem:"S2", fiche:"fiche-obligations-l2-s2", arret:"fiche-arret-obligations", majeure:"maj-obligations-l2-s2", fc:"flashcards-qcm-obligations-l2-s2"},
-        {nom:"Droit des biens", sem:"", fiche:"fiche-biens-l2", arret:"fiche-arret-biens", majeure:"maj-biens-l2", fc:"flashcards-qcm-biens-l2"}
+        {nom:"Droit des biens", sem:"Année", fiche:"fiche-biens-l2", arret:"fiche-arret-biens", majeure:"maj-biens-l2", fc:"flashcards-qcm-biens-l2"}
       ],
       L3: [
+        {nom:"Droit pénal général", sem:"S1", fiche:"fiche-penal-general-l1", ficheCarte:"fiche-penal-general-l3-s1", arret:"fiche-arret-penal-l3-s1", majeure:"maj-penal-l3-s1-infraction", majeurePeines:"maj-penal-l3-s1-peines", fc:"flashcards-qcm-penal-general-l1", fcCarte:"flashcards-qcm-penal-general-l3-s1"},
         {nom:"Droit commercial", sem:"S1", fiche:"fiche-commercial-l3-s1", arret:"fiche-arret-commercial-l3-s1", majeure:"maj-commercial-l3-s1", fc:"flashcards-qcm-commercial-l3-s1"},
         {nom:"Droit des sociétés", sem:"S1", fiche:"fiche-societes-l3-s1", arret:"fiche-arret-societes", majeure:"maj-societes-l3-s1", fc:"flashcards-qcm-societes-l3-s1"},
         {nom:"Droit des sociétés", sem:"S2", fiche:"fiche-societes-l3-s2", casPratiques:{id:"cas-pratique-societes-l3-s2", nombre:12, partiels:4}, arretsDansFiche:true},
         {nom:"Droit du travail", sem:"S1", fiche:"fiche-travail-l3-s1", arret:"fiche-arret-travail-l3-s1", majeure:"maj-travail-l3-s1", fc:"flashcards-qcm-travail-l3-s1"},
         {nom:"Contrats spéciaux", sem:"", fiche:"fiche-contrats-speciaux-l3", arret:"fiche-arret-contrats-speciaux-l3", majeure:"maj-contrats-speciaux-l3", fc:"flashcards-qcm-contrats-speciaux-l3"},
-        {nom:"Procédure pénale", sem:"", fiche:"fiche-procedure-penale-l3", arret:"fiche-arret-procedure-penale", majeure:"maj-procedure-penale-l3", guide:"procedure-penale-l3.html#teste-toi"}
+        {nom:"Procédure pénale", sem:"", fiche:"fiche-procedure-penale-l3", arret:"fiche-arret-procedure-penale", majeure:"maj-procedure-penale-l3", guide:"procedure-penale-l3.html#teste-toi"},
+        {nom:"Droit des biens", sem:"S1", majeure:"maj-biens-l3"}
       ]
     };
 
@@ -591,7 +595,8 @@
       return OBJECTIFS.filter(function(o){
         if (o.v === 'arrets') return matiere.arret || matiere.reperes || matiere.arretsDansFiche;
         if (o.v === 'mention') return matiere.majeure || matiere.corrige || matiere.casPratiques;
-        if (o.v === 'reviser') return !matiere.ficheCatalogue || matiere.fc;
+        if (o.v === 'comprendre') return matiere.fiche;
+        if (o.v === 'reviser') return matiere.fc || matiere.guide || matiere.casPratiques;
         return true;
       }).map(function(o){
         return o.v === 'arrets' && matiere.reperes ? {v:o.v, t:"Retenir les dates et les textes clés"} : o;
@@ -649,6 +654,10 @@
       var ech = reponses.echeance;
       var casPratiques = m.casPratiques;
       var lienCasPratiques = casPratiques && 'cas-pratiques-corriges.html?matiere=' + casPratiques.id + '#recueils-cas-pratiques';
+      var lienFiche = m.ficheCarte
+        ? 'formations.html?niveau=' + reponses.niveau.toLowerCase() + '#' + m.ficheCarte
+        : 'formations.html#' + m.fiche;
+      var lienFlashcards = 'flashcards-qcm.html#' + (m.fcCarte || m.fc);
       var eyebrow = document.getElementById('resultEyebrow');
       var title = document.getElementById('resultTitle');
       var lead = document.getElementById('resultLead');
@@ -661,36 +670,36 @@
       if (obj === 'comprendre' && m.ficheCatalogue) {
         title.textContent = m.ficheCatalogue.titre;
         lead.textContent = m.ficheCatalogue.description;
-        ctaMain.innerHTML = boutonLien('formations.html#' + m.fiche, 'Voir la fiche du ' + m.sem);
+        ctaMain.innerHTML = boutonLien(lienFiche, 'Voir la fiche du ' + m.sem);
         if (ech === 'proche' && m.fc) {
-          ctaSecondary.innerHTML = "Ton échéance est proche. En complément, les <a href=\"flashcards-qcm.html#" + m.fc + "\">flashcards + QCM</a> de " + m.nom + " te permettent de réviser plus vite juste avant l'examen.";
+          ctaSecondary.innerHTML = "Ton échéance est proche. En complément, les <a href=\"" + lienFlashcards + "\">flashcards + QCM</a> de " + m.nom + " te permettent de réviser plus vite juste avant l'examen.";
         }
       } else if (obj === 'comprendre') {
         var fichePenal = m.fiche === 'fiche-penal-general-l1';
-        title.textContent = fichePenal ? 'Droit pénal général L2' : 'La fiche complète de ' + m.nom;
+        title.textContent = 'La fiche complète de ' + (fichePenal ? 'droit pénal général' : m.nom);
         lead.textContent = fichePenal
-          ? 'La fiche complète de droit pénal général L2 explique l’infraction et la responsabilité pénale. Elle traite aussi des peines et de leur exécution.'
-          : "Elle réunit tout le semestre en un seul PDF, avec les définitions et les articles, mais aussi des exemples qui t'aident à comprendre chaque notion.";
-        ctaMain.innerHTML = boutonAchat(m.fiche, 'Acheter la fiche', '14,99 €');
+          ? 'La fiche complète de droit pénal général explique l’infraction et la responsabilité pénale. Elle traite aussi des peines et de leur exécution.'
+          : "La fiche réunit les définitions et les articles, avec des exemples qui t'aident à comprendre chaque notion.";
+        ctaMain.innerHTML = m.ficheCarte ? boutonLien(lienFiche, 'Voir la fiche complète') : boutonAchat(m.fiche, 'Acheter la fiche', '14,99 €');
         if (ech === 'proche' && m.fc) {
-          ctaSecondary.innerHTML = "Ton échéance est proche. En complément, les <a href=\"flashcards-qcm.html#" + m.fc + "\">flashcards + QCM</a> de " + m.nom + " te permettent de réviser plus vite juste avant l'examen.";
+          ctaSecondary.innerHTML = "Ton échéance est proche. En complément, les <a href=\"" + lienFlashcards + "\">flashcards + QCM</a> de " + m.nom + " te permettent de réviser plus vite juste avant l'examen.";
         } else if (ech === 'proche' && lienCasPratiques) {
           ctaSecondary.innerHTML = 'Pour préparer ton partiel, tu peux ensuite traiter <a href="' + lienCasPratiques + '">les cas pratiques corrigés du ' + m.sem + '</a>.';
         } else if (ech === 'debut') {
           ctaSecondary.innerHTML = 'Pour réviser plusieurs matières, regarde les fiches incluses dans le <a href="formations.html#pack-' + reponses.niveau.toLowerCase() + '">pack de l’année</a>.';
         }
-      } else if (lienCasPratiques && (obj === 'mention' || obj === 'reviser')) {
+      } else if (lienCasPratiques && (obj === 'reviser' || (obj === 'mention' && !m.majeure))) {
         title.textContent = 'Les cas pratiques corrigés du ' + m.sem;
         lead.textContent = 'Les ' + casPratiques.nombre + ' cas pratiques et les ' + casPratiques.partiels + ' sujets de partiel sont tous corrigés. Traite d’abord un énoncé. Ensuite, compare ton raisonnement avec le corrigé.';
         ctaMain.innerHTML = boutonLien(lienCasPratiques, 'Voir les cas pratiques corrigés');
       } else if (obj === 'mention' && m.majeure) {
         var catalogueMajeures = 'majeures-preparees.html?niveau=' + reponses.niveau.toLowerCase() + '#';
-        var semestreMajeure = m.majeureS2 ? 'S1' : m.sem;
+        var semestreMajeure = m.sem === 'Année' ? '' : m.sem;
         title.textContent = 'Les majeures préparées';
         lead.textContent = 'Une majeure énonce les règles de droit à appliquer dans un cas pratique. Le PDF donne les conditions à vérifier et les références à citer.';
-        ctaMain.innerHTML = boutonLien(catalogueMajeures + m.majeure, 'Voir les majeures préparées' + (semestreMajeure ? ' du ' + semestreMajeure : ''));
-        if (m.majeureS2) {
-          ctaSecondary.innerHTML = 'Le S1 et le S2 ont chacun leur PDF. Choisis le semestre de ton cas pratique. <a href="' + catalogueMajeures + m.majeureS2 + '">Voir les majeures préparées du S2</a>.';
+        ctaMain.innerHTML = boutonLien(catalogueMajeures + m.majeure, m.majeurePeines ? 'Voir les majeures sur l’infraction et la responsabilité pénale' : 'Voir les majeures préparées' + (semestreMajeure ? ' du ' + semestreMajeure : ''));
+        if (m.majeurePeines) {
+          ctaSecondary.innerHTML = 'Si ton cas pratique porte sur le choix de la peine ou son exécution, <a href="' + catalogueMajeures + m.majeurePeines + '">ouvre les majeures sur les peines</a>.';
         }
       } else if (obj === 'mention' && m.corrige) {
         title.textContent = 'Un sujet corrigé pour t’entraîner';
@@ -703,7 +712,7 @@
       } else if (obj === 'arrets' && m.arretsDansFiche) {
         title.textContent = 'Les arrêts dans la fiche du ' + m.sem;
         lead.textContent = 'La fiche présente les décisions avec les règles du cours qu’elles illustrent.';
-        ctaMain.innerHTML = boutonLien('formations.html#' + m.fiche, 'Voir la fiche du ' + m.sem);
+        ctaMain.innerHTML = boutonLien(lienFiche, 'Voir la fiche du ' + m.sem);
       } else if (obj === 'arrets' && m.arret) {
         title.textContent = 'Les fiches d’arrêt';
         lead.textContent = 'Chaque fiche explique les faits et la procédure. Elle donne ensuite la solution et explique ce que l’arrêt a changé en droit.';
@@ -712,7 +721,7 @@
         if (m.fc) {
           title.textContent = 'Flashcards + QCM de ' + m.nom;
           lead.textContent = "Tu as une flashcard par notion et un QCM corrigé pour tester ce que tu retiens vraiment. Le paquet de cartes pour Anki, une application de révision, est aussi fourni, prêt à importer.";
-          ctaMain.innerHTML = boutonAchat(m.fc, 'Acheter les flashcards', '9,99 €');
+          ctaMain.innerHTML = m.fcCarte ? boutonLien(lienFlashcards, 'Voir les flashcards et les QCM') : boutonAchat(m.fc, 'Acheter les flashcards', '9,99 €');
         } else {
           title.textContent = 'Quatre questions pour te tester';
           lead.textContent = "Réponds de mémoire, puis ouvre chaque réponse pour vérifier. Si une réponse te manque, revois le point du cours correspondant.";

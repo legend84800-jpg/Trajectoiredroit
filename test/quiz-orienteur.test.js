@@ -64,10 +64,14 @@ function quiz() {
 
 test("chaque matière du quiz renvoie à des supports disponibles", () => {
   for (const matiere of Object.values(quiz().matieres).flat()) {
+    if (!matiere.fiche) {
+      assert.equal(matiere.majeure, "maj-biens-l3");
+      continue;
+    }
     const fiche = produits[matiere.fiche];
     assert.ok(fiche && !fiche.venteSuspendue, matiere.fiche);
 
-    if (matiere.fiche === "fiche-penal-general-l1" && matiere.sem === "S1") {
+    if (matiere.nom === "Droit pénal" && matiere.fiche === "fiche-penal-general-l1") {
       assert.equal(matiere.fc, "flashcards-qcm-penal-l2-s1");
       assert.ok(produits[matiere.fc] && !produits[matiere.fc].venteSuspendue);
       continue;
@@ -76,7 +80,7 @@ test("chaque matière du quiz renvoie à des supports disponibles", () => {
     const suffixe = matiere.fiche.match(/^fiche-(.+)$/);
     const idFlashcards = suffixe && "flashcards-qcm-" + suffixe[1];
     const flashcards = idFlashcards && produits[idFlashcards];
-    if (flashcards && !flashcards.venteSuspendue) {
+    if (flashcards && !flashcards.venteSuspendue && !matiere.casPratiques?.produit) {
       assert.equal(matiere.fc, idFlashcards, matiere.nom);
       continue;
     }
@@ -93,7 +97,7 @@ test("chaque matière du quiz renvoie à des supports disponibles", () => {
     assert.equal(matiere.fc, undefined, matiere.nom);
     if (matiere.casPratiques) {
       const id = matiere.casPratiques.id;
-      const casCorriges = produits[id];
+      const casCorriges = produits[matiere.casPratiques.produit || id];
       assert.ok(casCorriges && !casCorriges.venteSuspendue, id);
       const page = fs.readFileSync(path.join(racine, "cas-pratiques-corriges.html"), "utf8");
       assert.equal(page.split('id="recueils-cas-pratiques"').length, 2);
@@ -232,8 +236,14 @@ test("les conseils du quiz ouvrent une offre précise qui existe sur le site", (
       const nom = matiere.nom + (matiere.sem ? ` (${matiere.sem})` : "");
       if (matiere.fc) {
         const { complement } = quiz().repondre(niveau, nom, objectif);
-        assert.ok(complement.includes(`href="flashcards-qcm.html#${matiere.fc}"`), nom);
-        assert.equal(flashcards.split(`id="${matiere.fc}"`).length, 2, nom);
+        const ancre = matiere.fcCarte || matiere.fc;
+        assert.ok(complement.includes(`href="flashcards-qcm.html#${ancre}"`), nom);
+        assert.equal(flashcards.split(`id="${ancre}"`).length, 2, nom);
+      }
+      if (matiere.ficheCarte) {
+        const { cta } = quiz().repondre(niveau, nom, objectif);
+        assert.ok(cta.includes(`href="formations.html?niveau=${niveau.toLowerCase()}#${matiere.ficheCarte}"`), nom);
+        verifierCarte("formations.html", matiere.ficheCarte, niveau);
       }
     }
 
@@ -248,11 +258,12 @@ test("les conseils du quiz ouvrent une offre précise qui existe sur le site", (
 
 function verifierCarte(page, id, niveau) {
   const html = fs.readFileSync(path.join(racine, page), "utf8");
-  const carte = html.match(new RegExp(`<article id="${id}"([^>]*)>([\\s\\S]*?)</article>`));
+  const carte = html.match(new RegExp(`<article\\b([^>]*\\sid="${id}"[^>]*)>([\\s\\S]*?)</article>`));
   assert.ok(carte, `${page}#${id}`);
   assert.ok(carte[1].match(/data-niveau="([^"]+)"/)?.[1].split(",").includes(niveau), id);
-  assert.ok(carte[2].includes(`data-tjd-produit="${id}"`), id);
-  assert.ok(produits[id] && !produits[id].venteSuspendue, id);
+  const produit = carte[1].match(/data-catalogue-produit="([^"]+)"/)?.[1] || id;
+  assert.ok(carte[2].includes(`data-tjd-produit="${produit}"`), id);
+  assert.ok(produits[produit] && !produits[produit].venteSuspendue, id);
 }
 
 test("les fiches d’arrêt recommandées ouvrent leur carte dans le catalogue", () => {
@@ -285,9 +296,9 @@ test("les majeures recommandées ouvrent la carte et le niveau voulus", () => {
       const destination = `majeures-preparees.html?niveau=${niveau.toLowerCase()}#`;
       assert.ok(conseil.cta.includes(`href="${destination}${matiere.majeure}"`), nom);
       verifierCarte("majeures-preparees.html", matiere.majeure, niveau);
-      if (matiere.majeureS2) {
-        assert.ok(conseil.complement.includes(`href="${destination}${matiere.majeureS2}"`), nom);
-        verifierCarte("majeures-preparees.html", matiere.majeureS2, niveau);
+      if (matiere.majeurePeines) {
+        assert.ok(conseil.complement.includes(`href="${destination}${matiere.majeurePeines}"`), nom);
+        verifierCarte("majeures-preparees.html", matiere.majeurePeines, niveau);
       }
     }
   }

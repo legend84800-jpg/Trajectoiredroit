@@ -96,6 +96,11 @@ test("les deux fiches aux anciens identifiants et les majeures ont la bonne couv
 test("chaque offre en vente transmet son visuel, son prix et son libellé de paiement", async (t) => {
   fixerHorlogePaiement(t);
   const nomsPartages = {
+    "fiche-penal-general-l1": "Fiche complète de droit pénal général",
+    "maj-penal-l2-s1": "Majeures préparées de droit pénal général · L’infraction et la responsabilité pénale",
+    "maj-penal-l2-s2": "Majeures préparées de droit pénal général · Les peines",
+    "cas-pratique-penal-general-l1": "Cas pratiques corrigés de droit pénal général",
+    "flashcards-qcm-penal-general-l1": "Flashcards + QCM de droit pénal général",
     "fiche-commercial-l3-s1": "Fiche complète Droit commercial S1",
     "maj-commercial-l3-s1": "Majeures préparées Droit commercial S1",
     "cas-pratique-commercial-l3-s1": "Cas pratiques corrigés Droit commercial S1",

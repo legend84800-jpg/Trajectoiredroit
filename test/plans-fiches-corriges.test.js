@@ -49,3 +49,17 @@ test('les compilations de corrigés indiquent le volume du PDF et ouvrent tous s
   assert.doesNotMatch(carte, /data-apercu-sub="[^"]*\bsommaire\b/i);
   assert.match(carte, /data-apercu-plan="apercu-plan-cas-pratique-personnes-l1"/);
 });
+
+test('deux cartes du même produit gardent leur ancre et partagent un seul plan', () => {
+  const id = 'fiche-contrats-speciaux-l3';
+  const autreCarte = 'fiche-contrats-speciaux-autre-carte';
+  const html = readFileSync(join(__dirname, '..', 'formations.html'), 'utf8');
+  const source = html.match(new RegExp(`<article id="${id}"[\\s\\S]*?</article>`))[0];
+  const copie = source.replace(`id="${id}"`, `id="${autreCarte}"`);
+  const rendu = ajouterPlansProduits(copie + source + '</body>', 'formations.html');
+  for (const ancre of [autreCarte, id]) {
+    const carte = rendu.match(new RegExp(`<article id="${ancre}"[\\s\\S]*?</article>`))[0];
+    assert.match(carte, new RegExp(`id="${ancre}-sommaire"[^>]*data-apercu-plan="apercu-plan-${id}"`));
+  }
+  assert.equal(rendu.split(`<template id="apercu-plan-${id}">`).length, 2);
+});
