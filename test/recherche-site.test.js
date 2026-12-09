@@ -54,11 +54,14 @@ test('l’index exclut les pages privées ou techniques et les fichiers absents'
         continue;
       }
       if (chemin === '/cas-pratiques-corriges.html') {
-        const produit = destination.searchParams.get('matiere');
+        const choix = destination.searchParams.get('matiere');
         const selecteur = html.match(/<select\b[^>]* id="choixRecueil"[^>]*>([\s\S]*?)<\/select>/)?.[1];
         assert.equal(ancre, 'recueils-cas-pratiques');
         assert.ok(html.includes(`id="${ancre}"`), page.u);
-        assert.ok(selecteur?.includes(`value="${produit}"`), page.u);
+        const options = Array.from(selecteur.matchAll(/<option\b([^>]*)>/g), ([, attributs]) => attributs)
+          .filter((attributs) => attributs.includes(` value="${choix}"`));
+        assert.equal(options.length, 1, page.u);
+        const produit = options[0].match(/\bdata-catalogue-produit="([^"]+)"/)?.[1] || choix;
         assert.ok(PRODUITS[produit] && !PRODUITS[produit].venteSuspendue, page.u);
         continue;
       }
@@ -67,7 +70,7 @@ test('l’index exclut les pages privées ou techniques et les fichiers absents'
       assert.equal(carte.length, 1, page.u);
       const attributs = carte[0].split('>')[0];
       const estMajeure = chemin === '/majeures-preparees.html';
-      const produit = (estMajeure && attributs.match(/\bdata-catalogue-produit="([^"]+)"/)?.[1]) || ancre;
+      const produit = attributs.match(/\bdata-catalogue-produit="([^"]+)"/)?.[1] || ancre;
       assert.ok(carte[0].includes(`data-tjd-produit="${produit}"`), page.u);
       assert.ok(PRODUITS[produit] && !PRODUITS[produit].venteSuspendue, page.u);
       if (estMajeure) {
@@ -101,7 +104,7 @@ test('les flashcards et QCM de droit administratif mènent aux deux cartes de L2
 
 test('l’index couvre les cartes individuelles sans inventer de semestre', () => {
   const cartes = index.filter((p) => p.u.startsWith('/flashcards-qcm.html#'));
-  assert.equal(cartes.length, 19);
+  assert.equal(cartes.length, 20);
   assert.deepEqual(Array.from(rechercher(index, 'QCM droit des contrats semestre 2'), (p) => p.u),
     ['/flashcards-qcm.html#flashcards-qcm-obligations-l2-s2']);
   assert.equal(rechercher(index, 'flashcards droit constitutionnel').length, 2);
@@ -113,18 +116,11 @@ test('les fiches complètes actives mènent toutes à une carte au bon niveau da
   const prefixe = '/formations.html#';
   const fiches = index.filter((entree) => entree.u.startsWith(prefixe));
   const attendues = Object.entries(PRODUITS).filter(([, produit]) => produit.nom.startsWith('Fiche complète ') && !produit.venteSuspendue);
-  assert.equal(fiches.length, attendues.length);
-  assert.deepEqual(fiches.map((fiche) => fiche.u.slice(prefixe.length)).sort(), attendues.map(([id]) => id).sort());
+  const alias = ['fiche-penal-general-l2-s2', 'fiche-commercial-l2-s1'];
+  assert.deepEqual(fiches.map((fiche) => fiche.u.slice(prefixe.length)).sort(), [...attendues.map(([id]) => id), ...alias].sort());
   assert.ok(fiches.some((fiche) => fiche.u.endsWith('#cours-fiche-philo-droit-l2-s1')));
   for (const requete of ['fiche responsabilité civile L2S2', 'fiches complètes responsabilité civile L2-S2', 'fiche de révision obligations Licence 2 semestre 2']) {
     assert.equal(rechercher(index, requete)[0].u, prefixe + 'fiche-obligations-l2-s2', requete);
-  }
-  assert.equal(rechercher(index, 'fiche droit pénal L2 S1')[0].u, prefixe + 'fiche-penal-general-l1');
-  assert.equal(rechercher(index, 'fiche droit pénal L2 S2')[0].u, prefixe + 'fiche-penal-general-l1');
-  for (const semestre of ['S1', 'S2']) {
-    const [fiche] = rechercher(index, 'fiche droit pénal général L2 ' + semestre);
-    assert.equal(fiche.u, prefixe + 'fiche-penal-general-l1');
-    assert.match(fiche.t, /L2 S1 ou S2$/);
   }
   assert.equal(rechercher(index, 'fiche droit des biens L2 S1').filter((entree) => entree.u.startsWith(prefixe)).length, 0);
 });
@@ -162,7 +158,7 @@ test('les semestres universitaires 3 à 6 retrouvent le bon niveau et le bon sem
 });
 
 test('les majeures de droit administratif ouvrent la carte du semestre demandé', () => {
-  assert.equal(index.filter((entree) => entree.c === 'Majeures préparées').length, 19);
+  assert.equal(index.filter((entree) => entree.c === 'Majeures préparées').length, 20);
   for (const [semestre, requetes] of [
     ['s1', ['majeures droit administratif S1', 'Droit administratif S1 majeures préparées']],
     ['s2', ['majeure préparée en droit administratif L2-S2', 'majeures droit administratif licence 2 semestre 2']],
@@ -178,10 +174,10 @@ test('les majeures de droit administratif ouvrent la carte du semestre demandé'
 });
 
 test('les deux niveaux de droit des biens ouvrent deux cartes pour un seul produit', () => {
-  for (const niveau of ['l2', 'l3']) {
-    const offres = Array.from(rechercher(index, 'majeures droit des biens ' + niveau));
+  for (const [niveau, repere] of [['l2', 'L2'], ['l3', 'L3 S1']]) {
+    const offres = Array.from(rechercher(index, 'majeures droit des biens ' + repere));
     assert.deepEqual(offres.map(({ t, u }) => [t, u]), [
-      ['Droit des biens · ' + niveau.toUpperCase(), '/majeures-preparees.html?niveau=' + niveau + '#maj-biens-' + niveau],
+      ['Droit des biens · ' + repere, '/majeures-preparees.html?niveau=' + niveau + '#maj-biens-' + niveau],
     ]);
   }
   assert.equal(PRODUITS['maj-biens-l3'], undefined);
@@ -189,7 +185,7 @@ test('les deux niveaux de droit des biens ouvrent deux cartes pour un seul produ
 });
 
 test('les cas pratiques ouvrent le sélecteur public avec le bon semestre', () => {
-  assert.equal(index.filter((entree) => entree.c === 'Cas pratiques corrigés').length, 17);
+  assert.equal(index.filter((entree) => entree.c === 'Cas pratiques corrigés').length, 19);
   for (const [semestre, requetes] of [
     ['s1', ['cas pratiques droit administratif S1', 'cas pratiques corrigés droit administratif L2S1']],
     ['s2', ['cas pratique corrigé droit administratif S2', 'droit administratif cas pratiques corrigés semestre 2']],
@@ -278,7 +274,8 @@ test('la recherche retrouve les fiches d’arrêt de la matière et du semestre 
 test('les fiches d’arrêt vendues à l’unité ouvrent chacune leur carte publique', () => {
   const fichesArret = index.filter((page) => page.c === 'Fiches d’arrêt');
   const produitsActifs = Object.keys(PRODUITS).filter((produit) => produit.startsWith('fiche-arret-') && !PRODUITS[produit].venteSuspendue);
-  assert.deepEqual(fichesArret.map((page) => page.u).sort(), produitsActifs.map((produit) => '/revisions.html#' + produit).sort());
+  const destinations = [...produitsActifs, 'fiche-arret-penal-l2-s2'].map((id) => '/revisions.html#' + id);
+  assert.deepEqual(fichesArret.map((page) => page.u).sort(), destinations.sort());
 });
 
 test('la recherche explicite d’un guide ouvre la section publique correspondante', () => {
@@ -369,14 +366,29 @@ test('une carte sans ancre utilisable est ignorée et sa page reste dans l’ind
 
 test('les mêmes supports de droit commercial se trouvent en L2 et en L3', () => {
   assert.ok(rechercher(index, 'droit commercial L2').some((entree) => entree.u === '/droit-commercial-l2.html'));
-  for (const [format, destination] of [
-    ['fiche complète', '/formations.html#fiche-commercial-l3-s1'],
-    ['majeures préparées', '/majeures-preparees.html?niveau=l3#maj-commercial-l3-s1'],
-    ['cas pratiques corrigés', '/cas-pratiques-corriges.html?matiere=cas-pratique-commercial-l3-s1#recueils-cas-pratiques'],
+  for (const niveau of ['l2', 'l3']) {
+    for (const [format, destination] of [
+      ['fiche complète', `/formations.html#fiche-commercial-${niveau}-s1`],
+      ['majeures préparées', `/majeures-preparees.html?niveau=${niveau}#maj-commercial-${niveau}-s1`],
+      ['cas pratiques corrigés', `/cas-pratiques-corriges.html?matiere=cas-pratique-commercial-${niveau}-s1#recueils-cas-pratiques`],
+    ]) {
+      const requete = `${format} droit commercial ${niveau} S1`;
+      assert.equal(rechercher(index, requete)[0]?.u, destination, requete);
+    }
+  }
+});
+
+test('les supports de droit pénal général ouvrent la carte du semestre demandé', () => {
+  for (const [format, premiere, seconde] of [
+    ['fiche complète', '/formations.html#fiche-penal-general-l1', '/formations.html#fiche-penal-general-l2-s2'],
+    ['flashcards', '/flashcards-qcm.html#flashcards-qcm-penal-general-l1', '/flashcards-qcm.html#flashcards-qcm-penal-general-l2-s2'],
+    ['fiche d’arrêt', '/revisions.html#fiche-arret-penal', '/revisions.html#fiche-arret-penal-l2-s2'],
+    ['cas pratiques', '/cas-pratiques-corriges.html?matiere=cas-pratique-penal-general-l1#recueils-cas-pratiques', '/cas-pratiques-corriges.html?matiere=cas-pratique-penal-general-l2-s2#recueils-cas-pratiques'],
   ]) {
-    for (const niveau of ['L2', 'L3']) {
-      const resultats = Array.from(rechercher(index, format + ' droit commercial ' + niveau + ' S1'));
-      assert.equal(resultats.filter((entree) => entree.u === destination).length, 1, format + ' ' + niveau);
+    for (const [semestre, destination] of [['S1', premiere], ['S2', seconde]]) {
+      const [offre] = rechercher(index, `${format} droit pénal général L2 ${semestre}`);
+      assert.equal(offre?.u, destination, `${format} ${semestre}`);
+      assert.equal(offre.t, `Droit pénal général · L2 ${semestre}`);
     }
   }
 });

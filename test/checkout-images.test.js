@@ -93,14 +93,19 @@ test("les deux fiches aux anciens identifiants et les majeures ont la bonne couv
   }
 });
 
-test("chaque offre en vente transmet son propre visuel avec le prix et le nom du catalogue", async (t) => {
+test("chaque offre en vente transmet son visuel, son prix et son libellé de paiement", async (t) => {
   fixerHorlogePaiement(t);
+  const nomsPartages = {
+    "fiche-commercial-l3-s1": "Fiche complète Droit commercial S1",
+    "maj-commercial-l3-s1": "Majeures préparées Droit commercial S1",
+    "cas-pratique-commercial-l3-s1": "Cas pratiques corrigés Droit commercial S1",
+  };
   await capturerCheckout(async (envoyer) => {
     for (const [id, p] of VENDUS) {
       const params = await envoyer({ produitId: id });
       const ligne = params.line_items[0];
       assert.deepEqual(ligne.price_data.product_data.images, [IMAGES_PRODUITS[id]], id);
-      assert.equal(ligne.price_data.product_data.name, p.nom, id);
+      assert.equal(ligne.price_data.product_data.name, nomsPartages[id] || p.nom, id);
       assert.equal(ligne.price_data.unit_amount, p.prix, id);
       assert.equal(ligne.price_data.currency, "eur", id);
       assert.equal(ligne.quantity, 1, id);

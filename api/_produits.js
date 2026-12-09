@@ -47,7 +47,7 @@ const PRODUITS = {
   "fiche-biens-l2": { nom: "Fiche complète Droit des biens L2", prix: 1499, blobs: ["r2://tjd/fiche-biens-l2.pdf",
       "r2://tjd/fiche-biens-l2-plan.pdf",
       "r2://tjd/fiche-biens-l2-cartesmentales.pdf"] },
-  "fiche-commercial-l3-s1": { nom: "Fiche complète Droit commercial L3 S1", prix: 1499, blobs: ["r2://tjd/fiche-commercial-l3-s1.pdf",
+  "fiche-commercial-l3-s1": { nom: "Fiche complète Droit commercial L3 S1", nomPaiement: "Fiche complète Droit commercial S1", prix: 1499, blobs: ["r2://tjd/fiche-commercial-l3-s1.pdf",
       "r2://tjd/fiche-commercial-l3-s1-plan.pdf",
       "r2://tjd/fiche-commercial-l3-s1-cartesmentales.pdf"] },
   "fiche-societes-l3-s1": { nom: "Fiche complète Droit des sociétés L3 S1", prix: 1499, blobs: ["r2://tjd/fiche-societes-l3-s1.pdf",
@@ -102,7 +102,7 @@ const PRODUITS = {
       "r2://tjd/maj-penal-l2-s2-plan.pdf"] },
   "maj-biens-l2": { nom: "Majeures préparées de droit des biens", prix: 1499, blobs: ["r2://tjd/maj-biens-l2.pdf",
       "r2://tjd/maj-biens-l2-plan.pdf"] },
-  "maj-commercial-l3-s1": { nom: "Majeures préparées Droit commercial L3 S1", prix: 1499, blobs: ["r2://tjd/maj-commercial-l3-s1.pdf",
+  "maj-commercial-l3-s1": { nom: "Majeures préparées Droit commercial L3 S1", nomPaiement: "Majeures préparées Droit commercial S1", prix: 1499, blobs: ["r2://tjd/maj-commercial-l3-s1.pdf",
       "r2://tjd/maj-commercial-l3-s1-plan.pdf"] },
 
   // Cours complet – 19,99 €
@@ -315,7 +315,7 @@ const PRODUITS = {
   "cas-pratique-societes-l3": { nom: "Cas pratiques corrigés Droit des sociétés L3 S1", prix: 1499, blobs: ["r2://tjd/cas-pratique-societes-l3.pdf"] },
   "cas-pratique-contrats-speciaux-l3": { nom: "Cas pratiques corrigés Contrats spéciaux L3", prix: 1499, blobs: ["r2://tjd/cas-pratique-contrats-speciaux-l3.pdf"] },
   "cas-pratique-commercial-l3-s2": { nom: "Cas pratiques corrigés Droit commercial L3 S2", prix: 1499, blobs: ["r2://tjd/cas-pratique-commercial-l3-s2.pdf"] },
-  "cas-pratique-commercial-l3-s1": { nom: "Cas pratiques corrigés Droit commercial L2 et L3 S1", prix: 1499, blobs: ["r2://tjd/cas-pratique-commercial-l3-s1.pdf"] },
+  "cas-pratique-commercial-l3-s1": { nom: "Cas pratiques corrigés Droit commercial L2 et L3 S1", nomPaiement: "Cas pratiques corrigés Droit commercial S1", prix: 1499, blobs: ["r2://tjd/cas-pratique-commercial-l3-s1.pdf"] },
   "cas-pratique-biens-l2": { nom: "Cas pratiques corrigés Droit des biens L2", prix: 1499, blobs: ["r2://tjd/cas-pratique-biens-l2.pdf"] },
   "cas-pratique-obligations-l2-s2": { nom: "Cas pratiques corrigés Droit des obligations L2 S2", prix: 1499, blobs: ["r2://tjd/cas-pratique-obligations-l2-s2.pdf"] },
   "cas-pratique-da-l2-s2": { nom: "Cas pratiques corrigés Droit administratif L2 S2", prix: 1499, blobs: ["r2://tjd/cas-pratique-da-l2-s2.pdf"] },

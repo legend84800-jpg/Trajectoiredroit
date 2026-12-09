@@ -105,7 +105,7 @@ function cartesPage(nom) {
   return Array.from(html.matchAll(/<article\b([^>]*\bdata-niveau="([^"]+)"[^>]*)>([\s\S]*?)<\/article>/g), (m) => ({
     niveau: m[2], matiere: m[1].match(/data-matiere="([^"]+)"/)?.[1] || '',
     texte: m[3].replace(/<[^>]*>/g, ''),
-    id: m[3].match(/data-tjd-produit="([^"]+)"/)?.[1],
+    id: m[1].match(/\sid="([^"]+)"/)?.[1] || m[3].match(/data-tjd-produit="([^"]+)"/)?.[1],
     champs: Object.fromEntries(Array.from(
       m[3].matchAll(/<(\w+) [^>]*class="(?:badge )?(badge--format|product__(?:title|meta|edition|desc|sommaire-list))"[^>]*>([\s\S]*?)<\/\1>/g),
       ([, , classe, contenu]) => [classe, contenu.replace(/<[^>]*>/g, '')]
@@ -236,7 +236,7 @@ test('le refus du stockage conserve les filtres et le niveau porté par le lien 
 test('le catalogue de fiches reste cherchable sans accents et avec des mots dans un autre ordre', () => {
   const nom = 'formations.html';
   const cartes = cartesPage(nom);
-  assert.equal(cartes.length, 23, nom);
+  assert.equal(cartes.length, 25, nom);
   const e = environnement({ cartesReelles: cartes, format: 'fiches' });
   e.chercher('penal L2'); const sansAccents = e.visibles();
   assert.ok(sansAccents.length > 0, nom);
@@ -244,7 +244,7 @@ test('le catalogue de fiches reste cherchable sans accents et avec des mots dans
   assert.deepEqual(e.visibles(), sansAccents);
   e.niveau('L2'); e.chercher('L2 administratif');
   assert.equal(e.visibles().length, 2, nom);
-  assert.equal(e.cartes.length, 23);
+  assert.equal(e.cartes.length, 25);
 });
 
 test('une recherche que le niveau mémorisé masque propose les résultats dans le bon niveau', () => {
@@ -463,7 +463,7 @@ test('le semestre recherché correspond à la fiche et exclut les offres d’ajo
     ['contrats L2-S1', ['cours-images-contrats-l2-s1', 'fiche-contrats-l2-s1']],
     ['contrats L2 S1', ['cours-images-contrats-l2-s1', 'fiche-contrats-l2-s1']],
     ['droit pénal L2 S1', ['fiche-penal-general-l1']],
-    ['droit pénal L2-S2', ['fiche-penal-general-l1']],
+    ['droit pénal L2-S2', ['fiche-penal-general-l2-s2']],
     ['droit pénal général L2 S1', ['fiche-penal-general-l1']],
     ['responsabilité civile S2', ['fiche-obligations-l2-s2']],
     ['droit des biens', ['fiche-biens-l2']]

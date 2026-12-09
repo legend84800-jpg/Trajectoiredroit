@@ -8,20 +8,39 @@ const { libelleApercu, presentationPackMatiere } = require("../scripts/libelles-
 const { synchroniser, verifierPrix, presentationPack } = require("../scripts/synchroniser-presentations-catalogue");
 const ROOT = path.join(__dirname, "..");
 
-test("un même produit garde le même titre précis dans tous les aperçus", () => {
+test("les titres d’aperçu correspondent au produit et au niveau de la carte", () => {
+  const reperes = {
+    "maj-biens-l2": "L2 · Année",
+    "maj-biens-l3": "L3 S1",
+    "maj-commercial-l2-s1": "L2 S1",
+    "maj-commercial-l3-s1": "L3 S1",
+    "fiche-commercial-l2-s1": "L2 S1",
+    "fiche-commercial-l3-s1": "L3 S1",
+    "fiche-penal-general-l1": "L2 S1",
+    "fiche-penal-general-l2-s2": "L2 S2",
+  };
   let controles = 0;
   for (const fichier of fs.readdirSync(ROOT).filter((f) => f.endsWith(".html"))) {
     const html = fs.readFileSync(path.join(ROOT, fichier), "utf8");
-    for (const [tag] of html.matchAll(/<button\b[^>]*\bdata-apercu-title="[^"]*"[^>]*>/g)) {
+    for (const match of html.matchAll(/<button\b[^>]*\bdata-apercu-title="[^"]*"[^>]*>/g)) {
+      const [tag] = match;
       const id = tag.match(/data-apercu-cta="([^"]+)"/)?.[1];
-      const attendu = libelleApercu(id);
-      if (!attendu) continue;
-      assert.equal(tag.match(/data-apercu-title="([^"]+)"/)[1], attendu, `${fichier}, ${id}`);
-      if (id === "fiche-commercial-l3-s1" || id === "maj-commercial-l3-s1") {
-        assert.match(attendu, / · L2 et\/ou L3 · (Fiche complète|Majeures préparées)$/);
-      } else {
-        assert.match(attendu, / · L[123](?: S[12])? · (Fiche complète|Cours complet|Majeures préparées)$/);
+      const debutCarte = html.lastIndexOf("<article", match.index);
+      const dansCarte = debutCarte > html.lastIndexOf("</article>", match.index);
+      const ancre = dansCarte ? html.slice(debutCarte, html.indexOf(">", debutCarte)).match(/\sid="([^"]+)"/)?.[1] : null;
+      const guideCommercial = fichier.match(/^droit-commercial-l([23])\.html$/);
+      let repere = reperes[ancre];
+      if (guideCommercial && ["fiche-commercial-l3-s1", "maj-commercial-l3-s1"].includes(id)) {
+        repere = `L${guideCommercial[1]} S1`;
       }
+      const libelleProduit = libelleApercu(id);
+      const attendu = repere && id === "maj-biens-l2"
+        ? `Droit des biens · ${repere} · Majeures préparées`
+        : repere && libelleProduit
+          ? libelleProduit.replace(/ · [^·]+ · /, ` · ${repere} · `)
+          : libelleProduit;
+      if (!attendu) continue;
+      assert.equal(tag.match(/data-apercu-title="([^"]+)"/)[1], attendu, `${fichier}, ${ancre || id}`);
       controles++;
     }
   }

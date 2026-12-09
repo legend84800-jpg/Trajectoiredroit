@@ -36,9 +36,11 @@ const messagePaiement = (produits) => (produits.length && produits.every(livreDa
   : produits.reduce((n, p) => n + nombreFichiers(p), 0) > 1
   ? "Vérifie ton adresse email, car tes fichiers y sont envoyés juste après le paiement."
   : "Vérifie ton adresse email, car ton PDF y est envoyé juste après le paiement.");
-const donneesProduit = (p, estStage) => (estStage || nombreFichiers(p) === 0
-  ? { name: p.nom }
-  : { name: p.nom, description: descriptionLivraison(p) });
+function donneesProduit(p, estStage) {
+  const name = p.nomPaiement || p.nom;
+  if (estStage || nombreFichiers(p) === 0) return { name };
+  return { name, description: descriptionLivraison(p) };
+}
 
 // La garantie est affichée sous le bouton Payer de Stripe.
 // Le stage garde son propre texte.

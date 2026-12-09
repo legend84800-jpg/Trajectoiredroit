@@ -43,7 +43,7 @@ function cartesCatalogue(html, page, formatAttendu, categorieRecherche) {
     const format = texteHtml(corps.match(/<span\b[^>]*class=["'][^"']*\bbadge--format\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i)?.[1]);
     const meta = texteHtml(corps.match(/<div\b[^>]*class=["']product__meta["'][^>]*>([\s\S]*?)<\/div>/i)?.[1]);
     const majeure = formatAttendu === 'Majeure préparée';
-    const produitCatalogue = majeure ? attributs.match(/\bdata-catalogue-produit=["']([^"']+)["']/)?.[1] : null;
+    const produitCatalogue = attributs.match(/\bdata-catalogue-produit=["']([^"']+)["']/)?.[1];
     const libelleNiveaux = (majeure ? meta.match(/\b(L[123](?: et L[123])*)\b/) : meta.match(/^(L[123](?: et L[123])*)(?: ·|$)/))?.[1];
     const niveauxMeta = libelleNiveaux?.split(' et ') || [];
     if (!ancre || (ancre !== produit && produitCatalogue !== produit) || format !== formatAttendu || !titre) continue;
@@ -71,17 +71,18 @@ function choixCasPratiques(html) {
   const options = html.match(/<select\b[^>]*\bid=["']choixRecueil["'][^>]*>([\s\S]*?)<\/select>/i)?.[1] || '';
   const recueils = new Map();
   for (const [, attributs, contenu] of options.matchAll(/<option\b([^>]*)>([\s\S]*?)<\/option>/gi)) {
-    const produit = attributs.match(/\bvalue=["'](cas-pratique-[a-z0-9]+(?:-[a-z0-9]+)*)["']/)?.[1];
+    const choix = attributs.match(/\bvalue=["'](cas-pratique-[a-z0-9]+(?:-[a-z0-9]+)*)["']/)?.[1];
+    const produit = attributs.match(/\bdata-catalogue-produit=["']([^"']+)["']/)?.[1] || choix;
     const libelle = texteHtml(contenu).match(/^(.+?) (L[123])(?: (S[12]))?(?: · |$)/);
-    if (!produit || !Object.hasOwn(PRODUITS, produit) || PRODUITS[produit].venteSuspendue || !libelle || /\s(?:disabled|hidden)(?:\s|=|$)/i.test(attributs)) continue;
+    if (!choix || !Object.hasOwn(PRODUITS, produit) || PRODUITS[produit].venteSuspendue || !libelle || /\s(?:disabled|hidden)(?:\s|=|$)/i.test(attributs)) continue;
     const [, sujet, niveau, semestre] = libelle;
-    if (!recueils.has(produit)) recueils.set(produit, { sujet, niveaux: new Set(), semestre });
-    recueils.get(produit).niveaux.add(niveau);
+    if (!recueils.has(choix)) recueils.set(choix, { sujet, niveaux: new Set(), semestre });
+    recueils.get(choix).niveaux.add(niveau);
   }
   const categorieCarte = 'Cas pratiques corrigés';
-  return Array.from(recueils, ([produit, { sujet, niveaux, semestre }]) => ({
+  return Array.from(recueils, ([choix, { sujet, niveaux, semestre }]) => ({
     t: sujet + ' · ' + Array.from(niveaux).join(' et ') + (semestre ? ' ' + semestre : ''),
-    u: '/cas-pratiques-corriges.html?matiere=' + produit + '#' + ancre,
+    u: '/cas-pratiques-corriges.html?matiere=' + choix + '#' + ancre,
     c: categorieCarte,
     k: [categorieCarte + ' de ' + sujet, ...Array.from(niveaux, (niveau) => 'Licence ' + niveau.slice(1)), semestre && 'semestre ' + semestre.slice(1)].filter(Boolean).join(' '),
   }));
