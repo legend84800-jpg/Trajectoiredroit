@@ -1,6 +1,7 @@
 const majeures = require('./plans-majeures.json');
 const fichesEtCorriges = require('./plans-fiches-corriges.json');
 const plans = { ...majeures, ...fichesEtCorriges };
+const MAX_PAGES_APERCU = 6;
 
 const BOUTON_APERCU = /<button\b(?=[^>]*\bdata-apercu-cta="([a-z0-9-]+)")(?=[^>]*\bdata-apercu='([^']+)')[^>]*>[\s\S]*?<\/button>/g;
 const CARTE_PRODUIT = /<article\b(?=[^>]*\bclass="[^"]*\bcard--product\b)[^>]*>[\s\S]*?<\/article>/g;
@@ -47,20 +48,25 @@ function ajouterPlansProduits(html, fichier = '') {
     const plan = plans[id];
     if (!plan) return bouton;
     const originales = JSON.parse(source);
-    const pages = originales.filter(page => !plan.sommaires.includes(page.split(/[?#]/)[0].split('/').at(-1)));
-    if (!pages.length) throw new Error(`Aucun extrait rédigé pour ${id}.`);
+    const extraits = originales
+      .map((page, index) => ({ page, index }))
+      .filter(({ page }) => !plan.sommaires.includes(page.split(/[?#]/)[0].split('/').at(-1)))
+      .slice(0, MAX_PAGES_APERCU);
+    if (!extraits.length) throw new Error(`Aucun extrait rédigé pour ${id}.`);
     const titre = bouton.match(/\bdata-apercu-title="([^"]*)"/)?.[0] ?? '';
     const prix = bouton.match(/\bdata-apercu-price="([^"]*)"/)?.[0] ?? '';
     const semestre = bouton.match(/\(S([12])(?: · [^<]*)?\)\s*<\/button>$/)?.[1];
     const precision = semestre ? ` (S${semestre})` : '';
+    const pages = extraits.map(({ page }) => page);
     let extrait = bouton
       .replace(`data-apercu='${source}'`, `data-apercu='${echapper(JSON.stringify(pages))}' aria-haspopup="dialog"`)
       .replace(/\sdata-apercu-sub="[^"]*\b(?:sommaire|plan du cours)\b[^"]*"/gi, '')
       .replace(/(?:Voir un aperçu (?:de la |des )[^<]+|Aperçu du PDF)(?=\s*<\/button>)/, 'Voir un aperçu');
     if (pages.length !== originales.length) {
       extrait = extrait.replace(/data-apercu-legendes='([^']+)'/, (_, contenu) => {
-        const legendes = JSON.parse(contenu).filter((_, i) => pages.includes(originales[i]));
-        return `data-apercu-legendes='${echapper(JSON.stringify(legendes))}'`;
+        const legendes = JSON.parse(contenu);
+        const legendesExtraits = extraits.map(({ index }) => legendes[index]);
+        return `data-apercu-legendes='${echapper(JSON.stringify(legendesExtraits))}'`;
       });
     }
     const ancre = fichier === 'formations.html' && fichesEtCorriges[id] && !plan.nombre && !presents.has(id)

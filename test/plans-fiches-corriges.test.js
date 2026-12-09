@@ -15,6 +15,25 @@ test('les fiches gardent les ancres de plan des packs et une seule action pour o
     assert.ok(catalogue.includes(`<template id="apercu-plan-${id}">`), id);
   }
   assert.doesNotMatch(catalogue, /class="product__sommaire"/);
+  assert.doesNotMatch(catalogue, /premier-chapitre\.js/);
+});
+
+test('un aperçu garde six pages et leurs légendes, avec le plan complet à côté', () => {
+  const id = 'cas-pratique-personnes-l1';
+  const sommaire = plans[id].sommaires[0];
+  assert.ok(sommaire);
+  const pages = Array.from({ length: 8 }, (_, i) => `/apercus/chapitre-${i + 1}.webp`);
+  const sources = [`/apercus/${sommaire}?v=2026`, ...pages];
+  const legendes = sources.map((_, i) => `Page ${i + 1}`);
+  const bouton = `<button data-apercu-cta="${id}" data-apercu='${JSON.stringify(sources)}' data-apercu-legendes='${JSON.stringify(legendes)}'>Voir un aperçu</button>`;
+  const sortie = ajouterPlansProduits(`<body>${bouton}</body>`);
+  const choix = sortie.match(/<span class="apercu-choix-plan">([\s\S]+?)<\/span>/)[1];
+  const valeur = (attr) => JSON.parse(choix.match(new RegExp(`${attr}='([^']+)'`))[1].replaceAll('&quot;', '"'));
+  assert.deepEqual(valeur('data-apercu'), pages.slice(0, 6));
+  assert.deepEqual(valeur('data-apercu-legendes'), legendes.slice(1, 7));
+  assert.deepEqual([...choix.matchAll(/>([^<]+)<\/button>/g)].map(match => match[1]), ['Voir un aperçu', 'Voir le plan']);
+  const chapitres = plans[id].groupes.reduce((total, groupe) => total + groupe.titres.length, 0);
+  assert.equal([...sortie.matchAll(/<li>/g)].length, chapitres);
 });
 
 test('les compilations de corrigés indiquent le volume du PDF et ouvrent tous ses sujets', () => {
