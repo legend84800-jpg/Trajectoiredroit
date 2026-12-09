@@ -66,7 +66,7 @@ test('les pages françaises partagent quatre familles de navigation avec Portali
     assert.match(nav, />À propos\s*</, `${nom} doit proposer À propos`);
     const apropos = nav.slice(nav.indexOf('>À propos'));
     assert.equal((apropos.match(/href="ambassadeurs\.html"/g) || []).length, 1, nom);
-    assert.match(apropos, /<strong>Devenir ambassadeur de Trajectoire Droit<\/strong>/, nom);
+    assert.match(apropos, /<strong>Devenir ambassadeur<\/strong>/, nom);
     assert.doesNotMatch(nav, />Méthode\s*</, `${nom} ne doit plus afficher Méthode au premier niveau`);
   }
 });
@@ -144,7 +144,7 @@ test('le menu mobile reprend les quatre familles avec divulgation progressive', 
     const ambassadeurs = apropos.match(/<a\b[^>]*href="ambassadeurs\.html"[^>]*>/g) || [];
     assert.equal(ambassadeurs.length, 1, nom);
     assert.equal(ambassadeurs[0].includes('aria-current="page"'), nom === 'ambassadeurs.html', nom);
-    assert.match(apropos, /<span>Devenir ambassadeur de Trajectoire Droit<\/span>/, nom);
+    assert.match(apropos, /<span>Devenir ambassadeur<\/span>/, nom);
     assert.match(navMobile, /mobile-nav__quiz" href="quiz-methode\.html"/, `${nom} doit proposer le quiz dans Ressources`);
     assert.match(navMobile, /mobile-nav__quiz-time">3 min<\/span>/, `${nom} doit afficher la durée du quiz`);
     assert.match(navMobile, /href="blog\.html"[^>]*><span[^>]*>📰<\/span><span>Articles de droit<\/span>/, `${nom} doit illustrer les articles de droit`);
