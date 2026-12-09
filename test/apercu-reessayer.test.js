@@ -8,7 +8,7 @@ const source = readFileSync(join(__dirname, '../assets/js/main.js'), 'utf8');
 const dialogues = source.slice(source.indexOf('window.tjdDialogues ='), source.indexOf('/* ----- RECHERCHE SITE-WIDE'));
 const controleur = source.slice(source.indexOf('/* ----- APERÇU PDF'), source.indexOf('/* Sur téléphone, la barre basse'));
 
-function environnement({ recommandation = false } = {}) {
+function environnement({ recommandation = false, plan = false } = {}) {
   let focus, optionsRetour;
   function element() {
     const attributs = new Map(), classes = new Set(), ecouteurs = new Map(), controles = new Map();
@@ -62,6 +62,14 @@ function environnement({ recommandation = false } = {}) {
   lien.closest = selecteur => selecteur === 'a[data-apercu-direct]' ? lien : null;
   const liens = recommandation ? [] : [lien];
   const noeuds = Object.fromEntries(['Title', 'Sub', 'Imgs', 'Etat', 'Price', 'Cta'].map(id => ['apercu' + id, element()]));
+  if (plan) {
+    declencheur.setAttribute('data-apercu', '[]');
+    declencheur.setAttribute('data-apercu-plan', 'plan-personnes');
+    declencheur.setAttribute('data-apercu-cta', 'maj-personnes-l1');
+    declencheur.setAttribute('data-apercu-price', '14,99 €');
+    declencheur.setAttribute('data-apercu-title', 'Droit des personnes');
+    noeuds['plan-personnes'] = { content: { cloneNode() { return Object.assign(element(), { textContent: 'La personnalité juridique' }); } } };
+  }
   noeuds.matiere = { textContent: 'Droit administratif' };
   const document = Object.assign(element(), {
     baseURI: 'https://example.test/fiche.html', body: element(), createElement: element,
@@ -105,6 +113,24 @@ function environnement({ recommandation = false } = {}) {
     retoursDemandes: () => retoursDemandes
   };
 }
+
+test('le plan est lisible au clavier puis laisse place aux pages de l’aperçu', () => {
+  const { declencheur, document, images, noeuds, modal, focus } = environnement({ plan: true });
+  assert.equal(noeuds.apercuTitle.textContent, 'Plan · Droit des personnes');
+  assert.equal(noeuds.apercuImgs.children[0].textContent, 'La personnalité juridique');
+  assert.equal(noeuds.apercuImgs.getAttribute('tabindex'), '0');
+  assert.equal(noeuds.apercuCta.getAttribute('data-tjd-produit'), 'maj-personnes-l1');
+  assert.equal(modal.querySelector('.apercu-hint').hidden, true);
+  document.emettre('keydown', { key: 'Escape' });
+  assert.equal(focus(), declencheur);
+  declencheur.removeAttribute('data-apercu-plan');
+  declencheur.setAttribute('data-apercu', JSON.stringify(images));
+  declencheur.emettre('click');
+  assert.equal(noeuds.apercuTitle.textContent, 'Droit des personnes');
+  assert.equal(noeuds.apercuImgs.getAttribute('tabindex'), null);
+  assert.equal(noeuds.apercuImgs.children.length, images.length);
+  assert.equal(modal.querySelector('.apercu-hint').hidden, false);
+});
 
 test('la modale masque le sous-titre vide et retrouve le texte informatif à l’ouverture suivante', () => {
   const { declencheur, document, noeuds } = environnement();

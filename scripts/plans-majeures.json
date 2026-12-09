@@ -1,0 +1,3449 @@
+{
+  "maj-biens-l2": {
+    "sommaires": [
+      "8744761740f7-p002.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "Notion de bien et patrimoine",
+        "majeures": [
+          [
+            "1",
+            "La distinction des personnes et des choses, et la notion de bien"
+          ],
+          [
+            "2",
+            "Les meubles et les immeubles"
+          ],
+          [
+            "3",
+            "Les classifications complémentaires et le commerce juridique"
+          ],
+          [
+            "4",
+            "Droit réel et droit personnel"
+          ],
+          [
+            "5",
+            "La liste des droits réels et les droits de jouissance spéciale"
+          ],
+          [
+            "6",
+            "Le patrimoine et ses tempéraments"
+          ]
+        ]
+      },
+      {
+        "titre": "La possession",
+        "majeures": [
+          [
+            "7",
+            "La possession et la détention précaire"
+          ],
+          [
+            "8",
+            "Les qualités et les vices de la possession"
+          ],
+          [
+            "9",
+            "Les effets de la possession"
+          ]
+        ]
+      },
+      {
+        "titre": "Le droit de propriété",
+        "majeures": [
+          [
+            "10",
+            "Les attributs et les caractères de la propriété"
+          ],
+          [
+            "11",
+            "L’étendue de la propriété"
+          ],
+          [
+            "12",
+            "L’abus du droit de propriété"
+          ],
+          [
+            "13",
+            "Les troubles anormaux de voisinage"
+          ],
+          [
+            "14",
+            "L’action en revendication et la preuve de la propriété"
+          ],
+          [
+            "15",
+            "L’expropriation pour cause d’utilité publique"
+          ]
+        ]
+      },
+      {
+        "titre": "Les modes d’acquisition de la propriété",
+        "majeures": [
+          [
+            "16",
+            "L’accession immobilière"
+          ],
+          [
+            "17",
+            "L’occupation et la règle « possession vaut titre »"
+          ],
+          [
+            "18",
+            "La prescription acquisitive (usucapion)"
+          ],
+          [
+            "19",
+            "L’accession mobilière"
+          ],
+          [
+            "20",
+            "Le transfert par contrat et l’opposabilité aux tiers"
+          ]
+        ]
+      },
+      {
+        "titre": "Les démembrements de la propriété",
+        "majeures": [
+          [
+            "21",
+            "L’usufruit"
+          ],
+          [
+            "22",
+            "Le droit d’usage et le droit d’habitation"
+          ],
+          [
+            "23",
+            "La notion et la classification des servitudes"
+          ],
+          [
+            "24",
+            "La constitution, l’exercice et l’extinction des servitudes"
+          ],
+          [
+            "25",
+            "L’emphytéose et le bail à construction"
+          ]
+        ]
+      },
+      {
+        "titre": "La propriété collective",
+        "majeures": [
+          [
+            "26",
+            "L’indivision"
+          ],
+          [
+            "27",
+            "La copropriété des immeubles bâtis"
+          ],
+          [
+            "28",
+            "La mitoyenneté"
+          ]
+        ]
+      }
+    ]
+  },
+  "maj-commercial-l3-s1": {
+    "sommaires": [
+      "6529144d590b-p002.webp",
+      "6529144d590b-p003.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "La qualification des actes de commerce",
+        "majeures": [
+          [
+            "1",
+            "L’acte de commerce par nature"
+          ],
+          [
+            "2",
+            "L’acte de commerce par la forme"
+          ],
+          [
+            "3",
+            "L’acte de commerce par accessoire"
+          ],
+          [
+            "4",
+            "L’acte civil par accessoire"
+          ],
+          [
+            "5",
+            "Les actes mixtes et le régime distributif"
+          ]
+        ]
+      },
+      {
+        "titre": "Le régime des obligations commerciales et le contentieux",
+        "majeures": [
+          [
+            "6",
+            "La liberté de la preuve commerciale"
+          ],
+          [
+            "7",
+            "La prescription commerciale quinquennale"
+          ],
+          [
+            "8",
+            "La solidarité commerciale"
+          ],
+          [
+            "9",
+            "La compétence du tribunal de commerce et les clauses dérogatoires"
+          ],
+          [
+            "9 bis",
+            "Les procédures rapides devant le président du tribunal de commerce"
+          ]
+        ]
+      },
+      {
+        "titre": "Le commerçant",
+        "majeures": [
+          [
+            "10",
+            "La qualification de commerçant"
+          ],
+          [
+            "10 bis",
+            "Les groupements commerciaux par leur objet"
+          ],
+          [
+            "11",
+            "La distinction commerçant et acteurs voisins"
+          ],
+          [
+            "12",
+            "La liberté du commerce et de l’industrie et ses limites"
+          ],
+          [
+            "13",
+            "L’entrepreneur individuel et la séparation des patrimoines"
+          ],
+          [
+            "14",
+            "Le statut du conjoint du commerçant"
+          ],
+          [
+            "15",
+            "Les obligations professionnelles du commerçant"
+          ]
+        ]
+      },
+      {
+        "titre": "Le fonds de commerce",
+        "majeures": [
+          [
+            "16",
+            "La nature juridique du fonds de commerce"
+          ],
+          [
+            "17",
+            "La clientèle, élément essentiel du fonds"
+          ],
+          [
+            "18",
+            "Les éléments du fonds de commerce"
+          ],
+          [
+            "19",
+            "La vente du fonds de commerce, sa qualification et ses garanties"
+          ],
+          [
+            "20",
+            "La protection du vendeur du fonds"
+          ],
+          [
+            "21",
+            "La protection des créanciers du vendeur"
+          ],
+          [
+            "22",
+            "Le nantissement du fonds de commerce"
+          ],
+          [
+            "23",
+            "La location-gérance du fonds de commerce"
+          ]
+        ]
+      },
+      {
+        "titre": "Le bail commercial",
+        "majeures": [
+          [
+            "24",
+            "Le champ d’application du statut des baux commerciaux"
+          ],
+          [
+            "25",
+            "La durée du bail et le bail dérogatoire"
+          ],
+          [
+            "26",
+            "La révision du loyer en cours de bail"
+          ],
+          [
+            "27",
+            "Le droit au renouvellement du bail"
+          ],
+          [
+            "28",
+            "Le refus de renouvellement et l’indemnité d’éviction"
+          ],
+          [
+            "29",
+            "Le plafonnement et le déplafonnement du loyer du bail renouvelé"
+          ],
+          [
+            "29 bis",
+            "La clause résolutoire"
+          ],
+          [
+            "29 ter",
+            "La déspécialisation"
+          ],
+          [
+            "29 quater",
+            "L’inventaire et la répartition des charges"
+          ],
+          [
+            "29 quinquies",
+            "La cession du bail et la sous-location"
+          ],
+          [
+            "29 sexies",
+            "Le paiement du loyer et le dépôt de garantie"
+          ]
+        ]
+      },
+      {
+        "titre": "La concurrence déloyale et les pratiques restrictives",
+        "majeures": [
+          [
+            "30",
+            "La concurrence déloyale"
+          ],
+          [
+            "31",
+            "Le parasitisme économique"
+          ],
+          [
+            "32",
+            "La rupture brutale des relations commerciales établies"
+          ],
+          [
+            "33",
+            "Le déséquilibre significatif et les pratiques restrictives"
+          ],
+          [
+            "33 bis",
+            "Les pratiques anticoncurrentielles"
+          ]
+        ]
+      }
+    ]
+  },
+  "maj-contrats-l2-s1": {
+    "sommaires": [
+      "dbc1ada59b04-p002.webp",
+      "dbc1ada59b04-p003.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "La formation du contrat et les avant-contrats",
+        "majeures": [
+          [
+            "1",
+            "L’offre, l’acceptation et la date de formation du contrat"
+          ],
+          [
+            "2",
+            "La rupture fautive des pourparlers"
+          ],
+          [
+            "3",
+            "L’obligation précontractuelle d’information"
+          ],
+          [
+            "4",
+            "Le pacte de préférence"
+          ],
+          [
+            "5",
+            "La promesse unilatérale de contrat"
+          ]
+        ]
+      },
+      {
+        "titre": "Les vices du consentement, la capacité et la représentation",
+        "majeures": [
+          [
+            "6",
+            "L’erreur"
+          ],
+          [
+            "7",
+            "Le dol"
+          ],
+          [
+            "8",
+            "La violence"
+          ],
+          [
+            "9",
+            "L’abus de l’état de dépendance"
+          ],
+          [
+            "9 bis",
+            "L’insanité d’esprit"
+          ],
+          [
+            "9 ter",
+            "La capacité de contracter"
+          ],
+          [
+            "9 quater",
+            "La représentation"
+          ]
+        ]
+      },
+      {
+        "titre": "Contenu, forme, nullité et caducité",
+        "majeures": [
+          [
+            "10",
+            "La licéité du contenu du contrat"
+          ],
+          [
+            "10 bis",
+            "L’existence de la contrepartie"
+          ],
+          [
+            "10 ter",
+            "L’existence et la possibilité de la prestation"
+          ],
+          [
+            "10 quater",
+            "Le caractère déterminé ou déterminable de l’objet et du prix"
+          ],
+          [
+            "10 quinquies",
+            "L’équilibre du contrat et la lésion"
+          ],
+          [
+            "10 sexies",
+            "Les clauses qui déséquilibrent le contrat"
+          ],
+          [
+            "11",
+            "La forme du contrat"
+          ],
+          [
+            "12",
+            "La nullité du contrat"
+          ],
+          [
+            "13",
+            "La caducité et les ensembles contractuels"
+          ],
+          [
+            "13 bis",
+            "Les restitutions après l’anéantissement du contrat"
+          ]
+        ]
+      },
+      {
+        "titre": "Les effets du contrat",
+        "majeures": [
+          [
+            "14",
+            "La force obligatoire et l’imprévision"
+          ],
+          [
+            "14 bis",
+            "L’interprétation du contrat"
+          ],
+          [
+            "15",
+            "L’effet relatif et la stipulation pour autrui"
+          ],
+          [
+            "15 bis",
+            "La durée du contrat"
+          ]
+        ]
+      },
+      {
+        "titre": "Sanctions de l’inexécution et responsabilité contractuelle",
+        "majeures": [
+          [
+            "16",
+            "L’exception d’inexécution"
+          ],
+          [
+            "16 bis",
+            "La mise en demeure et le choix de la sanction"
+          ],
+          [
+            "17",
+            "L’exécution forcée en nature"
+          ],
+          [
+            "18",
+            "La réduction du prix"
+          ],
+          [
+            "19",
+            "La résolution du contrat"
+          ],
+          [
+            "20",
+            "La responsabilité contractuelle"
+          ],
+          [
+            "20 bis",
+            "La force majeure et les autres causes d’exonération"
+          ],
+          [
+            "21",
+            "Clauses limitatives, clause pénale et non-cumul des responsabilités"
+          ]
+        ]
+      }
+    ]
+  },
+  "maj-contrats-speciaux-l3": {
+    "sommaires": [
+      "18bc7f0fd986-p002.webp",
+      "18bc7f0fd986-p003.webp",
+      "18bc7f0fd986-p004.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "Introduction au droit des contrats spéciaux",
+        "majeures": [
+          [
+            "1",
+            "La qualification d’un contrat spécial"
+          ],
+          [
+            "2",
+            "L’articulation du droit commun et du droit spécial"
+          ],
+          [
+            "2 bis",
+            "Les accords de négociation avant la vente"
+          ]
+        ]
+      },
+      {
+        "titre": "La vente",
+        "majeures": [
+          [
+            "3",
+            "Le pacte de préférence"
+          ],
+          [
+            "4",
+            "La promesse unilatérale de vente"
+          ],
+          [
+            "4 bis",
+            "La promesse unilatérale d’achat"
+          ],
+          [
+            "5",
+            "La promesse synallagmatique de vente"
+          ],
+          [
+            "5 bis",
+            "La forme, la preuve et la publicité de la vente"
+          ],
+          [
+            "6",
+            "L’obligation précontractuelle d’information dans la vente"
+          ],
+          [
+            "7",
+            "La capacité et le pouvoir de vendre"
+          ],
+          [
+            "7 bis",
+            "La liberté d’acheter et de vendre"
+          ],
+          [
+            "7 ter",
+            "Les droits de préemption légaux dans la vente"
+          ],
+          [
+            "8",
+            "La vente de la chose d’autrui"
+          ],
+          [
+            "9",
+            "L’action en revendication du véritable propriétaire"
+          ],
+          [
+            "10",
+            "Les ventes conditionnelles et à l’essai"
+          ],
+          [
+            "10 bis",
+            "La conclusion de la vente par voie électronique"
+          ],
+          [
+            "11",
+            "Le droit de rétractation du consommateur"
+          ],
+          [
+            "11 bis",
+            "La vente aux enchères et le courtage électronique"
+          ],
+          [
+            "12",
+            "La chose vendue"
+          ],
+          [
+            "13",
+            "Le prix de la vente"
+          ],
+          [
+            "14",
+            "La rescision pour lésion"
+          ],
+          [
+            "15",
+            "Le transfert de propriété"
+          ],
+          [
+            "16",
+            "Le transfert des risques"
+          ],
+          [
+            "17",
+            "L’obligation de délivrance"
+          ],
+          [
+            "17 bis",
+            "La superficie des lots de copropriété"
+          ],
+          [
+            "18",
+            "La garantie légale de conformité"
+          ],
+          [
+            "19",
+            "La distinction entre délivrance non conforme et vice caché"
+          ],
+          [
+            "20",
+            "La garantie des vices cachés"
+          ],
+          [
+            "20 bis",
+            "La garantie commerciale"
+          ],
+          [
+            "21",
+            "La garantie d’éviction du fait personnel"
+          ],
+          [
+            "22",
+            "La garantie d’éviction du fait des tiers"
+          ],
+          [
+            "23",
+            "Les obligations de l’acheteur"
+          ],
+          [
+            "24",
+            "La vente en l’état futur d’achèvement"
+          ],
+          [
+            "25",
+            "L’échange"
+          ],
+          [
+            "25 bis",
+            "La vente internationale de marchandises"
+          ],
+          [
+            "25 ter",
+            "La vente avec faculté de rachat"
+          ]
+        ]
+      },
+      {
+        "titre": "Les contrats relatifs à l’usage d’une chose",
+        "majeures": [
+          [
+            "26",
+            "La qualification et la formation du bail"
+          ],
+          [
+            "27",
+            "La pluralité des régimes de bail"
+          ],
+          [
+            "28",
+            "Les obligations du bailleur"
+          ],
+          [
+            "29",
+            "Les obligations du preneur"
+          ],
+          [
+            "30",
+            "La circulation du bail"
+          ],
+          [
+            "31",
+            "L’extinction du bail"
+          ],
+          [
+            "32",
+            "Le prêt à usage"
+          ],
+          [
+            "33",
+            "Le prêt de consommation"
+          ],
+          [
+            "34",
+            "Le prêt d’argent"
+          ],
+          [
+            "34 bis",
+            "Le crédit-bail"
+          ]
+        ]
+      },
+      {
+        "titre": "Les contrats de service",
+        "majeures": [
+          [
+            "35",
+            "La qualification du contrat d’entreprise"
+          ],
+          [
+            "36",
+            "Le prix du contrat d’entreprise"
+          ],
+          [
+            "37",
+            "Les obligations de l’entrepreneur et la réception de l’ouvrage"
+          ],
+          [
+            "38",
+            "La sous-traitance"
+          ],
+          [
+            "39",
+            "Les garanties légales de la construction"
+          ],
+          [
+            "40",
+            "La formation et l’étendue du mandat"
+          ],
+          [
+            "41",
+            "Les obligations du mandataire, du mandant et le sort des tiers"
+          ],
+          [
+            "42",
+            "L’extinction du mandat"
+          ],
+          [
+            "43",
+            "La qualification et les variétés du dépôt"
+          ],
+          [
+            "44",
+            "Les obligations du dépositaire et du déposant"
+          ],
+          [
+            "45",
+            "Le séquestre et le dépôt nécessaire"
+          ],
+          [
+            "45 bis",
+            "Le dépôt hôtelier"
+          ]
+        ]
+      },
+      {
+        "titre": "Les contrats de distribution, de règlement et aléatoires",
+        "majeures": [
+          [
+            "46",
+            "Le contrat-cadre de distribution"
+          ],
+          [
+            "47",
+            "La concession exclusive"
+          ],
+          [
+            "47 bis",
+            "La distribution sélective"
+          ],
+          [
+            "47 ter",
+            "La franchise"
+          ],
+          [
+            "48",
+            "La rupture brutale des relations commerciales établies"
+          ],
+          [
+            "49",
+            "La fin des relations de distribution"
+          ],
+          [
+            "49 bis",
+            "La fin du contrat d’agent commercial"
+          ],
+          [
+            "50",
+            "La qualification de la transaction"
+          ],
+          [
+            "51",
+            "Les conditions de validité de la transaction"
+          ],
+          [
+            "52",
+            "Les effets de la transaction et leur remise en cause"
+          ],
+          [
+            "53",
+            "La notion de contrat aléatoire"
+          ],
+          [
+            "54",
+            "La rente viagère"
+          ],
+          [
+            "55",
+            "Le jeu et le pari"
+          ]
+        ]
+      },
+      {
+        "titre": "Les produits défectueux et les clauses abusives",
+        "majeures": [
+          [
+            "56",
+            "Les clauses abusives dans les contrats de consommation"
+          ],
+          [
+            "56 bis",
+            "Le déséquilibre significatif dans les contrats d’adhésion"
+          ]
+        ]
+      }
+    ]
+  },
+  "maj-da-l2-s1": {
+    "sommaires": [
+      "5426b80d767e-p003.webp",
+      "5426b80d767e-p004.webp",
+      "085bc5bddc27-p002.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "Les sources et la hiérarchie des normes",
+        "majeures": [
+          [
+            "1",
+            "Le contrôle d’un acte administratif par rapport à la Constitution"
+          ],
+          [
+            "2",
+            "Le partage des matières entre la loi du Parlement et le règlement du Gouvernement"
+          ],
+          [
+            "3",
+            "Le contrôle des ordonnances prises par le Gouvernement à la place du Parlement"
+          ],
+          [
+            "4",
+            "La loi-écran, quand la loi empêche le JA de contrôler un acte"
+          ],
+          [
+            "5",
+            "Le conflit entre la Constitution et un traité signé par la France"
+          ],
+          [
+            "6",
+            "Le contrôle par rapport à la Constitution d’une règle française qui transpose une directive européenne"
+          ],
+          [
+            "7",
+            "Les conditions pour invoquer un traité (contre une décision de l’administration)"
+          ],
+          [
+            "8",
+            "Le contrôle par le JA d’un acte administratif ou d’une loi par rapport à un traité"
+          ],
+          [
+            "9",
+            "Le contrôle des lois et des règlements français par rapport aux actes adoptés par l’Union européenne"
+          ],
+          [
+            "10",
+            "L’invocation d’une directive contre une décision individuelle de l’administration"
+          ],
+          [
+            "11",
+            "L’invocation d’une directive contre un acte réglementaire de l’administration"
+          ],
+          [
+            "12",
+            "Le contrôle de constitutionnalité d’un décret qui transpose une directive"
+          ],
+          [
+            "13",
+            "La contestation devant le JA ou le JJ de la validité d’un acte de l’Union européenne"
+          ],
+          [
+            "14",
+            "Les principes généraux du droit et leur force face aux décisions de l’administration, à la loi et aux traités"
+          ],
+          [
+            "15",
+            "La responsabilité de l’État pour un dommage causé par une loi ou par un traité"
+          ],
+          [
+            "16",
+            "Les circonstances exceptionnelles, qui permettent à l’administration d’écarter les règles ordinaires"
+          ],
+          [
+            "17",
+            "Les régimes de crise prévus par les textes et le contrôle du JA"
+          ]
+        ]
+      },
+      {
+        "titre": "Le service public et la distinction SPA/SPIC",
+        "majeures": [
+          [
+            "18",
+            "Les critères qui font d’une activité un service public"
+          ],
+          [
+            "19",
+            "La création d’un service public par une personne publique et son intervention dans l’économie"
+          ],
+          [
+            "20",
+            "La distinction entre service public administratif et service public industriel et commercial"
+          ],
+          [
+            "21",
+            "Les principes que tout service public doit respecter, appelés lois de Rolland"
+          ]
+        ]
+      },
+      {
+        "titre": "La police administrative",
+        "majeures": [
+          [
+            "22",
+            "La distinction entre police administrative et police judiciaire, qui désigne le JA ou le JJ"
+          ],
+          [
+            "23",
+            "Les composantes de l’ordre public, que la police générale protège"
+          ],
+          [
+            "24",
+            "Les autorités qui détiennent la police administrative générale et les polices spéciales"
+          ],
+          [
+            "25",
+            "Le concours de polices, quand deux pouvoirs de police visent la même situation"
+          ],
+          [
+            "26",
+            "Les quatre conditions de légalité d’une mesure de police"
+          ],
+          [
+            "27",
+            "L’interdiction pour une autorité de police de céder son pouvoir ou d’y renoncer"
+          ]
+        ]
+      },
+      {
+        "titre": "La compétence de la juridiction administrative",
+        "majeures": [
+          [
+            "28",
+            "Les critères qui rendent le JA compétent"
+          ],
+          [
+            "29",
+            "La voie de fait, qui rend le JJ compétent contre l’administration"
+          ],
+          [
+            "30",
+            "L’emprise irrégulière, quand l’administration occupe sans droit un immeuble privé"
+          ],
+          [
+            "31",
+            "Le déféré préfectoral, par lequel le préfet demande au tribunal administratif d’annuler un acte communal"
+          ]
+        ]
+      },
+      {
+        "titre": "L’organisation administrative",
+        "majeures": [
+          [
+            "32",
+            "La déconcentration de l’État et le pouvoir hiérarchique des supérieurs sur leurs subordonnés"
+          ],
+          [
+            "33",
+            "Le préfet, représentant de l’État dans le département et dans la région"
+          ],
+          [
+            "34",
+            "Le maire, autorité de la commune et agent de l’État"
+          ],
+          [
+            "35",
+            "La décentralisation et la libre administration des collectivités territoriales"
+          ],
+          [
+            "36",
+            "Les compétences des collectivités territoriales et le transfert aux intercommunalités"
+          ],
+          [
+            "37",
+            "La répartition des compétences entre le conseil élu et l’exécutif local"
+          ],
+          [
+            "38",
+            "Le contrôle budgétaire des collectivités territoriales"
+          ],
+          [
+            "39",
+            "L’établissement public et le groupement d’intérêt public"
+          ],
+          [
+            "40",
+            "Les autorités administratives et publiques indépendantes"
+          ],
+          [
+            "41",
+            "Les juridictions de l’ordre administratif et la répartition des compétences entre elles"
+          ],
+          [
+            "42",
+            "L’impartialité du JA et le rôle du rapporteur public"
+          ]
+        ]
+      },
+      {
+        "titre": "Identification et qualification des actes administratifs",
+        "majeures": [
+          [
+            "43",
+            "La notion d’acte administratif unilatéral décisoire"
+          ],
+          [
+            "44",
+            "La distinction entre acte réglementaire et acte individuel"
+          ],
+          [
+            "45",
+            "La distinction entre acte créateur de droits et acte non créateur de droits"
+          ],
+          [
+            "46",
+            "Les circulaires et les lignes directrices"
+          ],
+          [
+            "47",
+            "Les mesures d’ordre intérieur"
+          ],
+          [
+            "48",
+            "Les actes de droit souple contestables"
+          ],
+          [
+            "49",
+            "Les décisions implicites d’acceptation et de rejet"
+          ]
+        ]
+      },
+      {
+        "titre": "La légalité externe des actes administratifs",
+        "majeures": [
+          [
+            "50",
+            "L’incompétence de l’auteur d’un acte et les délégations de compétence et de signature"
+          ],
+          [
+            "51",
+            "Les consultations obligatoires avant une décision administrative"
+          ],
+          [
+            "52",
+            "La procédure contradictoire avant une décision qui vise une personne"
+          ],
+          [
+            "53",
+            "L’obligation de motiver les décisions individuelles défavorables"
+          ],
+          [
+            "54",
+            "Le vice de procédure substantiel"
+          ]
+        ]
+      },
+      {
+        "titre": "La légalité interne des actes administratifs",
+        "majeures": [
+          [
+            "55",
+            "L’erreur de droit, l’erreur de fait et l’erreur de qualification juridique des faits"
+          ],
+          [
+            "56",
+            "L’erreur manifeste d’appréciation et les degrés du contrôle du JA"
+          ],
+          [
+            "57",
+            "Le détournement de pouvoir et le détournement de procédure"
+          ],
+          [
+            "58",
+            "Le contrôle de proportionnalité des actes administratifs"
+          ]
+        ]
+      },
+      {
+        "titre": "Entrée en vigueur, retrait et abrogation des actes administratifs",
+        "majeures": [
+          [
+            "59",
+            "L’entrée en vigueur des actes administratifs et l’interdiction de régir le passé"
+          ],
+          [
+            "60",
+            "Le caractère exécutoire des décisions administratives et leur exécution par la force"
+          ],
+          [
+            "61",
+            "Le retrait d’un acte administratif, qui efface l’acte depuis son origine"
+          ],
+          [
+            "62",
+            "L’abrogation d’un acte administratif, qui le fait disparaître pour l’avenir"
+          ]
+        ]
+      },
+      {
+        "titre": "Le recours pour excès de pouvoir",
+        "majeures": [
+          [
+            "63",
+            "Les conditions de recevabilité du recours pour excès de pouvoir"
+          ],
+          [
+            "64",
+            "L’illégalité externe de l’acte administratif"
+          ],
+          [
+            "65",
+            "L’illégalité interne de l’acte administratif"
+          ],
+          [
+            "66",
+            "Le référé-suspension"
+          ],
+          [
+            "67",
+            "Le référé-liberté"
+          ]
+        ]
+      },
+      {
+        "titre": "Le contrat administratif",
+        "majeures": [
+          [
+            "68",
+            "Les critères qui rendent un contrat administratif"
+          ],
+          [
+            "69",
+            "Les pouvoirs de l’administration et les droits financiers du cocontractant pendant le contrat administratif"
+          ],
+          [
+            "70",
+            "La fin anticipée du contrat administratif, les sanctions du cocontractant et le contrôle du juge du contrat"
+          ]
+        ]
+      }
+    ]
+  },
+  "maj-da-l2-s2": {
+    "sommaires": [
+      "a8f6b4354e00-p002.webp",
+      "a8f6b4354e00-p003.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "Les modes de gestion du service public",
+        "majeures": [
+          [
+            "1",
+            "La régie directe et la régie autonome"
+          ],
+          [
+            "2",
+            "L’établissement public, administratif ou industriel et commercial"
+          ],
+          [
+            "3",
+            "La délégation de service public"
+          ],
+          [
+            "4",
+            "La création et la suppression du service public"
+          ]
+        ]
+      },
+      {
+        "titre": "Les types de contrats administratifs",
+        "majeures": [
+          [
+            "5",
+            "Le marché public"
+          ],
+          [
+            "6",
+            "La concession"
+          ],
+          [
+            "7",
+            "Le marché de partenariat (PPP)"
+          ]
+        ]
+      },
+      {
+        "titre": "Le contentieux du contrat administratif",
+        "majeures": [
+          [
+            "8",
+            "Le recours en validité du contrat par les parties"
+          ],
+          [
+            "9",
+            "Le recours des tiers au contrat"
+          ],
+          [
+            "10",
+            "Les référés précontractuel et contractuel"
+          ]
+        ]
+      },
+      {
+        "titre": "La responsabilité administrative pour faute",
+        "majeures": [
+          [
+            "11",
+            "Faute de service, faute personnelle et cumuls"
+          ],
+          [
+            "12",
+            "La gradation de la faute"
+          ],
+          [
+            "13",
+            "La présomption de faute et le défaut d’entretien normal"
+          ]
+        ]
+      },
+      {
+        "titre": "La responsabilité administrative sans faute",
+        "majeures": [
+          [
+            "14",
+            "La responsabilité pour risque"
+          ],
+          [
+            "15",
+            "Les collaborateurs occasionnels du service public"
+          ],
+          [
+            "16",
+            "La responsabilité pour rupture d’égalité devant les charges publiques"
+          ]
+        ]
+      },
+      {
+        "titre": "La responsabilité du fait des travaux publics",
+        "majeures": [
+          [
+            "17",
+            "La qualification de travail public et d’ouvrage public"
+          ],
+          [
+            "18",
+            "Le régime de responsabilité selon la qualité de la victime"
+          ]
+        ]
+      },
+      {
+        "titre": "Le recours de plein contentieux",
+        "majeures": [
+          [
+            "19",
+            "Le recours de plein contentieux en responsabilité"
+          ],
+          [
+            "20",
+            "L’injonction et l’astreinte"
+          ],
+          [
+            "21",
+            "Le plein contentieux objectif"
+          ]
+        ]
+      },
+      {
+        "titre": "Les référés administratifs",
+        "majeures": [
+          [
+            "22",
+            "Le référé-suspension"
+          ],
+          [
+            "23",
+            "Le référé-liberté"
+          ]
+        ]
+      }
+    ]
+  },
+  "maj-dip-l3-s2": {
+    "sommaires": [
+      "2fc510e392e3-p002.webp",
+      "2fc510e392e3-p003.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "La règle de conflit de lois et sa mise en œuvre",
+        "majeures": [
+          [
+            "1",
+            "Le conflit de lois et la méthode bilatérale"
+          ],
+          [
+            "2",
+            "La qualification en droit international privé"
+          ],
+          [
+            "3",
+            "Le renvoi"
+          ],
+          [
+            "4",
+            "Le conflit mobile, la question préalable et l’adaptation"
+          ],
+          [
+            "5",
+            "L’application de la loi étrangère par le juge"
+          ]
+        ]
+      },
+      {
+        "titre": "Les correctifs et les concurrents de la règle de conflit",
+        "majeures": [
+          [
+            "6",
+            "L’ordre public international"
+          ],
+          [
+            "7",
+            "L’effet atténué de l’ordre public et les situations créées à l’étranger"
+          ],
+          [
+            "8",
+            "La fraude à la loi"
+          ],
+          [
+            "9",
+            "Les lois de police"
+          ],
+          [
+            "10",
+            "La clause d’exception"
+          ],
+          [
+            "11",
+            "L’autonomie de la volonté en droit international privé"
+          ]
+        ]
+      },
+      {
+        "titre": "Les personnes et la famille",
+        "majeures": [
+          [
+            "12",
+            "La nationalité, le domicile et la résidence habituelle dans le statut personnel"
+          ],
+          [
+            "13",
+            "Le mariage international"
+          ],
+          [
+            "14",
+            "Le divorce international"
+          ],
+          [
+            "15",
+            "La filiation internationale"
+          ],
+          [
+            "16",
+            "L’accueil en France d’une filiation établie à l’étranger"
+          ],
+          [
+            "17",
+            "L’adoption internationale"
+          ],
+          [
+            "18",
+            "La protection internationale des mineurs"
+          ],
+          [
+            "19",
+            "Les obligations alimentaires internationales"
+          ]
+        ]
+      },
+      {
+        "titre": "Les biens, les régimes matrimoniaux et les successions",
+        "majeures": [
+          [
+            "20",
+            "Les régimes matrimoniaux internationaux"
+          ],
+          [
+            "21",
+            "La loi applicable aux biens"
+          ],
+          [
+            "22",
+            "Les successions internationales"
+          ]
+        ]
+      },
+      {
+        "titre": "Les contrats, la responsabilité et les sociétés",
+        "majeures": [
+          [
+            "23",
+            "La loi applicable aux contrats selon le règlement Rome I"
+          ],
+          [
+            "24",
+            "La vente internationale de marchandises"
+          ],
+          [
+            "25",
+            "La protection des parties faibles dans le règlement Rome I"
+          ],
+          [
+            "26",
+            "La loi applicable aux délits selon le règlement Rome II et les conventions de La Haye"
+          ],
+          [
+            "27",
+            "La loi applicable aux sociétés et la liberté d’établissement"
+          ]
+        ]
+      },
+      {
+        "titre": "La compétence internationale des juridictions",
+        "majeures": [
+          [
+            "28",
+            "La compétence internationale de droit commun et les privilèges de juridiction"
+          ],
+          [
+            "29",
+            "Le règlement Bruxelles I bis"
+          ],
+          [
+            "30",
+            "Les compétences exclusives et les clauses attributives de juridiction"
+          ],
+          [
+            "31",
+            "Les compétences protectrices des consommateurs et des salariés"
+          ],
+          [
+            "32",
+            "La pluralité de défendeurs et la prorogation tacite de compétence"
+          ],
+          [
+            "33",
+            "La litispendance internationale et la connexité"
+          ],
+          [
+            "34",
+            "Les immunités de juridiction et d’exécution des États étrangers"
+          ]
+        ]
+      },
+      {
+        "titre": "Les effets des décisions étrangères et l’arbitrage",
+        "majeures": [
+          [
+            "35",
+            "La reconnaissance et l’exécution des décisions étrangères"
+          ],
+          [
+            "36",
+            "L’arbitrage international"
+          ]
+        ]
+      }
+    ]
+  },
+  "maj-famille-l1-s2": {
+    "sommaires": [
+      "50d0cf58c94b-p002.webp",
+      "50d0cf58c94b-p003.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "Formation du mariage",
+        "majeures": [
+          [
+            "1",
+            "La rupture des fiançailles et la responsabilité civile"
+          ],
+          [
+            "2",
+            "Le sort des cadeaux à la rupture des fiançailles"
+          ],
+          [
+            "3",
+            "Les conditions de fond du mariage"
+          ],
+          [
+            "4",
+            "Les empêchements à mariage, bigamie et inceste"
+          ],
+          [
+            "5",
+            "La nullité relative pour vice du consentement"
+          ],
+          [
+            "6",
+            "Les nullités absolues du mariage"
+          ],
+          [
+            "7",
+            "Le mariage putatif"
+          ]
+        ]
+      },
+      {
+        "titre": "Effets du mariage, régime primaire",
+        "majeures": [
+          [
+            "8",
+            "Les devoirs personnels entre époux"
+          ],
+          [
+            "9",
+            "Contribution aux charges et solidarité ménagère"
+          ],
+          [
+            "10",
+            "Autonomie bancaire, mobilière et professionnelle"
+          ],
+          [
+            "11",
+            "La protection du logement familial"
+          ],
+          [
+            "12",
+            "Représentation entre époux et mesures de sauvegarde"
+          ]
+        ]
+      },
+      {
+        "titre": "Couples non mariés, concubinage et PACS",
+        "majeures": [
+          [
+            "13",
+            "Le concubinage"
+          ],
+          [
+            "14",
+            "Les compensations financières à la rupture du concubinage"
+          ],
+          [
+            "15",
+            "La formation du PACS"
+          ],
+          [
+            "16",
+            "Les effets du PACS"
+          ],
+          [
+            "17",
+            "La dissolution du PACS"
+          ]
+        ]
+      },
+      {
+        "titre": "Le divorce",
+        "majeures": [
+          [
+            "18",
+            "Le divorce par consentement mutuel par acte d’avocat"
+          ],
+          [
+            "19",
+            "Le divorce pour faute"
+          ],
+          [
+            "20",
+            "Le divorce pour altération définitive du lien conjugal"
+          ],
+          [
+            "21",
+            "Le divorce accepté"
+          ],
+          [
+            "22",
+            "La procédure du divorce contentieux après la réforme de 2021"
+          ],
+          [
+            "23",
+            "La date des effets du divorce"
+          ],
+          [
+            "24",
+            "La prestation compensatoire"
+          ],
+          [
+            "25",
+            "La séparation de corps"
+          ]
+        ]
+      },
+      {
+        "titre": "Établissement non contentieux de la filiation",
+        "majeures": [
+          [
+            "26",
+            "Les principes communs du droit de la filiation"
+          ],
+          [
+            "27",
+            "La filiation maternelle et l’accouchement sous le secret"
+          ],
+          [
+            "28",
+            "La présomption de paternité du mari"
+          ],
+          [
+            "29",
+            "La reconnaissance volontaire et la possession d’état"
+          ]
+        ]
+      },
+      {
+        "titre": "Actions en filiation, PMA, GPA et adoption",
+        "majeures": [
+          [
+            "30",
+            "La recherche de maternité et de paternité"
+          ],
+          [
+            "31",
+            "La contestation de la filiation"
+          ],
+          [
+            "32",
+            "La PMA et l’établissement de la filiation"
+          ],
+          [
+            "33",
+            "La GPA et les filiations étrangères"
+          ],
+          [
+            "34",
+            "L’adoption plénière"
+          ],
+          [
+            "35",
+            "L’adoption simple"
+          ]
+        ]
+      },
+      {
+        "titre": "Effets de la filiation, autorité parentale et obligations",
+        "majeures": [
+          [
+            "36",
+            "L’exercice de l’autorité parentale"
+          ],
+          [
+            "37",
+            "La délégation et le retrait de l’autorité parentale"
+          ],
+          [
+            "38",
+            "L’obligation alimentaire"
+          ],
+          [
+            "39",
+            "Le nom de l’enfant"
+          ]
+        ]
+      }
+    ]
+  },
+  "maj-intro-droit-l1": {
+    "sommaires": [
+      "fe3eff2f2338-p002.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "L’application de la loi dans le temps",
+        "majeures": [
+          [
+            "1",
+            "L’entrée en vigueur et l’abrogation de la loi"
+          ],
+          [
+            "2",
+            "La non-rétroactivité de la loi nouvelle et ses exceptions"
+          ],
+          [
+            "3",
+            "L’effet immédiat de la loi nouvelle et la survie de la loi ancienne"
+          ],
+          [
+            "4",
+            "La loi dans le temps en matière pénale"
+          ]
+        ]
+      },
+      {
+        "titre": "L’application de la loi dans l’espace",
+        "majeures": [
+          [
+            "5",
+            "L’application de la loi dans l’espace"
+          ]
+        ]
+      },
+      {
+        "titre": "La hiérarchie des normes et les conflits de normes",
+        "majeures": [
+          [
+            "6",
+            "Le contrôle de constitutionnalité"
+          ],
+          [
+            "7",
+            "Le contrôle de conventionnalité et la primauté du traité"
+          ],
+          [
+            "8",
+            "La légalité des actes réglementaires"
+          ]
+        ]
+      },
+      {
+        "titre": "Les sources non écrites",
+        "majeures": [
+          [
+            "9",
+            "La coutume comme source de droit"
+          ],
+          [
+            "10",
+            "La jurisprudence comme source et l’application des revirements"
+          ]
+        ]
+      },
+      {
+        "titre": "La distinction entre acte juridique et fait juridique",
+        "majeures": [
+          [
+            "11",
+            "La qualification des actes et faits juridiques"
+          ]
+        ]
+      },
+      {
+        "titre": "La preuve",
+        "majeures": [
+          [
+            "12",
+            "L’objet de la preuve"
+          ],
+          [
+            "13",
+            "La charge de la preuve et les présomptions"
+          ],
+          [
+            "14",
+            "L’admissibilité de la preuve, preuve libre ou preuve légale"
+          ],
+          [
+            "15",
+            "La loyauté de la preuve et le droit à la preuve"
+          ],
+          [
+            "16",
+            "Les modes de preuve, preuves parfaites et imparfaites"
+          ],
+          [
+            "17",
+            "La force probante des écrits"
+          ]
+        ]
+      },
+      {
+        "titre": "Les droits subjectifs",
+        "majeures": [
+          [
+            "18",
+            "Les droits patrimoniaux"
+          ],
+          [
+            "19",
+            "Les droits extrapatrimoniaux"
+          ]
+        ]
+      }
+    ]
+  },
+  "maj-obligations-l2-s2": {
+    "sommaires": [
+      "d25e50c5150e-p002.webp",
+      "d25e50c5150e-p003.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "Méthode · Comment enchaîner ces majeures en cas pratique",
+        "majeures": [
+          [
+            "0",
+            "La méthode du cas pratique en responsabilité civile"
+          ]
+        ]
+      },
+      {
+        "titre": "Introduction et frontière des responsabilités",
+        "majeures": [
+          [
+            "1",
+            "Le principe du non-cumul"
+          ],
+          [
+            "2",
+            "Le tiers qui invoque un manquement contractuel pour obtenir réparation"
+          ]
+        ]
+      },
+      {
+        "titre": "Le préjudice réparable",
+        "majeures": [
+          [
+            "3",
+            "Le préjudice réparable et la nomenclature Dintilhac"
+          ],
+          [
+            "4",
+            "La perte de chance"
+          ],
+          [
+            "5",
+            "Le préjudice par ricochet"
+          ]
+        ]
+      },
+      {
+        "titre": "Lien de causalité et causes d’exonération",
+        "majeures": [
+          [
+            "6",
+            "Le lien de causalité"
+          ],
+          [
+            "7",
+            "Les causes d’exonération"
+          ]
+        ]
+      },
+      {
+        "titre": "La responsabilité du fait personnel",
+        "majeures": [
+          [
+            "8",
+            "La faute civile"
+          ]
+        ]
+      },
+      {
+        "titre": "La responsabilité du fait des choses",
+        "majeures": [
+          [
+            "9",
+            "Le fait des choses et la garde"
+          ],
+          [
+            "10",
+            "Le fait des animaux"
+          ],
+          [
+            "11",
+            "Le fait des bâtiments en ruine"
+          ],
+          [
+            "12",
+            "La communication d’incendie"
+          ]
+        ]
+      },
+      {
+        "titre": "La responsabilité du fait d’autrui",
+        "majeures": [
+          [
+            "13",
+            "La responsabilité des parents du fait de leurs enfants"
+          ],
+          [
+            "14",
+            "La responsabilité des commettants du fait de leurs préposés"
+          ],
+          [
+            "15",
+            "Le principe général du fait d’autrui"
+          ]
+        ]
+      },
+      {
+        "titre": "Les régimes spéciaux de responsabilité",
+        "majeures": [
+          [
+            "16",
+            "La loi Badinter, accidents de la circulation"
+          ],
+          [
+            "17",
+            "La responsabilité du fait des produits défectueux"
+          ],
+          [
+            "18",
+            "Les troubles anormaux du voisinage"
+          ],
+          [
+            "19",
+            "La responsabilité médicale et hospitalière"
+          ]
+        ]
+      },
+      {
+        "titre": "Les quasi-contrats",
+        "majeures": [
+          [
+            "20",
+            "La gestion d’affaires"
+          ],
+          [
+            "21",
+            "Le paiement de l’indu"
+          ],
+          [
+            "22",
+            "L’enrichissement injustifié"
+          ]
+        ]
+      }
+    ]
+  },
+  "maj-penal-l2-s1": {
+    "sommaires": [
+      "b88253d7d96a-p002.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "Le cadre légal et l’applicabilité de la loi pénale",
+        "majeures": [
+          [
+            "1",
+            "Le principe de légalité criminelle"
+          ],
+          [
+            "1 bis",
+            "La classification tripartite des infractions"
+          ],
+          [
+            "2",
+            "L’application de la loi pénale dans le temps"
+          ],
+          [
+            "3",
+            "L’application de la loi pénale dans l’espace"
+          ]
+        ]
+      },
+      {
+        "titre": "L’élément matériel de l’infraction et la tentative",
+        "majeures": [
+          [
+            "4",
+            "L’élément matériel de l’infraction"
+          ],
+          [
+            "5",
+            "La tentative punissable"
+          ]
+        ]
+      },
+      {
+        "titre": "L’élément moral de l’infraction",
+        "majeures": [
+          [
+            "6",
+            "Le dol et les infractions intentionnelles"
+          ],
+          [
+            "7",
+            "La faute pénale et les infractions non intentionnelles"
+          ]
+        ]
+      },
+      {
+        "titre": "Les acteurs de l’infraction",
+        "majeures": [
+          [
+            "8",
+            "La responsabilité du fait personnel et la coaction"
+          ],
+          [
+            "9",
+            "La complicité"
+          ]
+        ]
+      },
+      {
+        "titre": "La responsabilité pénale élargie",
+        "majeures": [
+          [
+            "10",
+            "La responsabilité pénale des personnes morales"
+          ],
+          [
+            "11",
+            "La responsabilité du chef d’entreprise et la délégation de pouvoirs"
+          ]
+        ]
+      },
+      {
+        "titre": "Les faits justificatifs (causes objectives d’irresponsabilité)",
+        "majeures": [
+          [
+            "12",
+            "La légitime défense"
+          ],
+          [
+            "13",
+            "L’état de nécessité"
+          ],
+          [
+            "14",
+            "L’ordre de la loi, le commandement de l’autorité et le consentement de la victime"
+          ],
+          [
+            "15",
+            "Le lanceur d’alerte"
+          ]
+        ]
+      },
+      {
+        "titre": "Les causes subjectives d’irresponsabilité (la non-imputabilité)",
+        "majeures": [
+          [
+            "16",
+            "Le trouble psychique, la contrainte, l’erreur de droit et la minorité"
+          ]
+        ]
+      }
+    ]
+  },
+  "maj-penal-l2-s2": {
+    "sommaires": [
+      "10cef52260be-p002.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "La notion et la classification des peines",
+        "majeures": [
+          [
+            "1",
+            "La notion de peine et la mesure de sûreté"
+          ],
+          [
+            "2",
+            "La classification des peines"
+          ]
+        ]
+      },
+      {
+        "titre": "La détermination de la peine",
+        "majeures": [
+          [
+            "3",
+            "L’individualisation et la personnalisation de la peine"
+          ],
+          [
+            "4",
+            "Les causes de modification de la peine"
+          ],
+          [
+            "5",
+            "La récidive et la réitération"
+          ],
+          [
+            "6",
+            "Le concours réel d’infractions"
+          ],
+          [
+            "7",
+            "Les aménagements ab initio, sursis et alternatives"
+          ]
+        ]
+      },
+      {
+        "titre": "L’exécution et l’extinction de la peine",
+        "majeures": [
+          [
+            "8",
+            "L’application et l’aménagement des peines en cours d’exécution"
+          ],
+          [
+            "9",
+            "L’extinction de la peine et de la condamnation"
+          ]
+        ]
+      },
+      {
+        "titre": "Les issues avant jugement",
+        "majeures": [
+          [
+            "10",
+            "La prescription de l’action publique"
+          ],
+          [
+            "11",
+            "Les alternatives aux poursuites"
+          ]
+        ]
+      },
+      {
+        "titre": "L’exécution de la peine, ses aménagements et ses suites",
+        "majeures": [
+          [
+            "12",
+            "La libération sous contrainte"
+          ],
+          [
+            "13",
+            "L’exécution de l’amende et la contrainte judiciaire"
+          ],
+          [
+            "14",
+            "Le contentieux de l’exécution des peines"
+          ],
+          [
+            "15",
+            "Les conditions de détention et le recours de l’article 803-8 du Code de procédure pénale"
+          ]
+        ]
+      },
+      {
+        "titre": "Les régimes particuliers de la sanction pénale",
+        "majeures": [
+          [
+            "16",
+            "Les mesures de sûreté post-sentencielles"
+          ],
+          [
+            "17",
+            "Les peines applicables aux mineurs"
+          ],
+          [
+            "18",
+            "La justice restaurative"
+          ]
+        ]
+      }
+    ]
+  },
+  "maj-penal-special-l3": {
+    "sommaires": [
+      "faafae9c6708-p002.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "Les atteintes volontaires à la vie",
+        "majeures": [
+          [
+            "1",
+            "Le meurtre"
+          ],
+          [
+            "2",
+            "L’empoisonnement"
+          ]
+        ]
+      },
+      {
+        "titre": "Les atteintes volontaires à l’intégrité physique",
+        "majeures": [
+          [
+            "3",
+            "Les violences volontaires"
+          ],
+          [
+            "4",
+            "L’administration de substances nuisibles"
+          ]
+        ]
+      },
+      {
+        "titre": "Les atteintes involontaires à la vie et à l’intégrité",
+        "majeures": [
+          [
+            "5",
+            "L’homicide involontaire et les blessures involontaires"
+          ]
+        ]
+      },
+      {
+        "titre": "Les agressions et atteintes sexuelles",
+        "majeures": [
+          [
+            "6",
+            "La notion générale d’agression sexuelle et l’inceste"
+          ],
+          [
+            "7",
+            "Le viol"
+          ],
+          [
+            "8",
+            "Les agressions sexuelles autres que le viol"
+          ],
+          [
+            "9",
+            "Les atteintes sexuelles sur mineur de quinze ans et de plus de quinze ans"
+          ]
+        ]
+      },
+      {
+        "titre": "La mise en danger de la personne",
+        "majeures": [
+          [
+            "10",
+            "La non-assistance à personne en péril"
+          ]
+        ]
+      },
+      {
+        "titre": "Les infractions contre les biens",
+        "majeures": [
+          [
+            "11",
+            "Le vol"
+          ],
+          [
+            "12",
+            "L’escroquerie"
+          ],
+          [
+            "13",
+            "L’abus de confiance"
+          ],
+          [
+            "14",
+            "Le recel"
+          ]
+        ]
+      },
+      {
+        "titre": "Les atteintes à la paix publique",
+        "majeures": [
+          [
+            "15",
+            "L’association de malfaiteurs"
+          ]
+        ]
+      }
+    ]
+  },
+  "maj-personnes-l1": {
+    "sommaires": [
+      "b51bb50241b8-p002.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "La personnalité juridique",
+        "majeures": [
+          [
+            "1",
+            "L’acquisition de la personnalité juridique"
+          ],
+          [
+            "2",
+            "La mort et la fin de vie"
+          ],
+          [
+            "3",
+            "L’absence, de la présomption à la déclaration"
+          ],
+          [
+            "4",
+            "La disparition et le jugement déclaratif de décès"
+          ]
+        ]
+      },
+      {
+        "titre": "L’identification de la personne physique",
+        "majeures": [
+          [
+            "5",
+            "L’état civil"
+          ],
+          [
+            "6",
+            "Le nom de famille"
+          ],
+          [
+            "7",
+            "Le prénom"
+          ],
+          [
+            "8",
+            "Le domicile"
+          ],
+          [
+            "9",
+            "Le sexe et l’identité de genre"
+          ]
+        ]
+      },
+      {
+        "titre": "La protection du corps humain",
+        "majeures": [
+          [
+            "10",
+            "La protection du corps humain"
+          ],
+          [
+            "11",
+            "Le don d’organes"
+          ],
+          [
+            "12",
+            "La procréation médicalement assistée"
+          ],
+          [
+            "13",
+            "La gestation pour autrui"
+          ],
+          [
+            "14",
+            "L’IVG et le préjudice de naître"
+          ]
+        ]
+      },
+      {
+        "titre": "Les droits de la personnalité",
+        "majeures": [
+          [
+            "15",
+            "Le droit au respect de la vie privée"
+          ],
+          [
+            "16",
+            "Le droit à l’image et à la voix"
+          ],
+          [
+            "17",
+            "L’honneur protégé contre la diffamation et l’injure"
+          ],
+          [
+            "18",
+            "La présomption d’innocence"
+          ],
+          [
+            "19",
+            "La protection des données et le droit à l’oubli"
+          ]
+        ]
+      },
+      {
+        "titre": "Les incapacités",
+        "majeures": [
+          [
+            "20",
+            "La capacité juridique"
+          ],
+          [
+            "21",
+            "La protection du mineur"
+          ],
+          [
+            "22",
+            "Sauvegarde de justice, curatelle et tutelle des majeurs"
+          ],
+          [
+            "23",
+            "Mandat de protection future et habilitation familiale"
+          ]
+        ]
+      },
+      {
+        "titre": "Les personnes morales",
+        "majeures": [
+          [
+            "24",
+            "La notion et les attributs de la personne morale"
+          ],
+          [
+            "25",
+            "La classification et le régime des personnes morales"
+          ]
+        ]
+      }
+    ]
+  },
+  "maj-procedure-civile-l3-s1": {
+    "sommaires": [
+      "fbd512c36c3b-p002.webp",
+      "fbd512c36c3b-p003.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "L’action en justice et la compétence",
+        "majeures": [
+          [
+            "1",
+            "La définition et la nature de l’action en justice"
+          ],
+          [
+            "2",
+            "L’intérêt à agir"
+          ],
+          [
+            "3",
+            "La qualité pour agir"
+          ],
+          [
+            "4",
+            "Les fins de non-recevoir"
+          ],
+          [
+            "5",
+            "La compétence d’attribution"
+          ],
+          [
+            "6",
+            "La compétence territoriale"
+          ]
+        ]
+      },
+      {
+        "titre": "Les principes directeurs du procès civil",
+        "majeures": [
+          [
+            "7",
+            "Le principe dispositif"
+          ],
+          [
+            "8",
+            "Le principe du contradictoire"
+          ],
+          [
+            "9",
+            "Le principe d’impulsion et la loyauté procédurale"
+          ],
+          [
+            "10",
+            "L’accès au juge, les frais de justice et l’aide juridictionnelle"
+          ]
+        ]
+      },
+      {
+        "titre": "L’instance",
+        "majeures": [
+          [
+            "11",
+            "L’introduction de l’instance et le lien d’instance"
+          ],
+          [
+            "12",
+            "Les exceptions de procédure"
+          ],
+          [
+            "12 bis",
+            "L’exception d’incompétence"
+          ],
+          [
+            "12 ter",
+            "La litispendance et la connexité"
+          ],
+          [
+            "13",
+            "Les nullités des actes de procédure"
+          ],
+          [
+            "14",
+            "La mise en état devant le tribunal judiciaire"
+          ],
+          [
+            "14 bis",
+            "L’instruction conventionnelle"
+          ],
+          [
+            "15",
+            "L’intervention des tiers à l’instance"
+          ],
+          [
+            "15 bis",
+            "La suspension et l’interruption de l’instance"
+          ],
+          [
+            "15 ter",
+            "La péremption de l’instance"
+          ],
+          [
+            "15 quater",
+            "Le désistement, la caducité et l’acquiescement"
+          ]
+        ]
+      },
+      {
+        "titre": "Le jugement",
+        "majeures": [
+          [
+            "16",
+            "Les variétés de jugement selon la comparution des parties"
+          ],
+          [
+            "17",
+            "Les variétés de jugement selon leur objet et leur ressort"
+          ],
+          [
+            "18",
+            "L’autorité de la chose jugée"
+          ],
+          [
+            "19",
+            "L’exécution du jugement et l’exécution provisoire"
+          ],
+          [
+            "20",
+            "Le référé"
+          ],
+          [
+            "20 bis",
+            "L’ordonnance sur requête"
+          ],
+          [
+            "20 ter",
+            "La procédure accélérée au fond"
+          ],
+          [
+            "20 quater",
+            "La computation des délais de procédure"
+          ]
+        ]
+      },
+      {
+        "titre": "Les voies de recours",
+        "majeures": [
+          [
+            "21",
+            "La classification et les principes des voies de recours"
+          ],
+          [
+            "22",
+            "L’appel, ses conditions et son effet dévolutif"
+          ],
+          [
+            "23",
+            "La procédure devant la cour d’appel"
+          ],
+          [
+            "24",
+            "Le pourvoi en cassation"
+          ],
+          [
+            "25",
+            "L’opposition"
+          ],
+          [
+            "25 bis",
+            "La tierce opposition"
+          ],
+          [
+            "25 ter",
+            "Le recours en révision"
+          ]
+        ]
+      }
+    ]
+  },
+  "maj-procedure-penale-l3": {
+    "sommaires": [
+      "274b6ef5dc01-p002.webp",
+      "274b6ef5dc01-p003.webp",
+      "274b6ef5dc01-p004.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "Les principes directeurs du procès pénal",
+        "majeures": [
+          [
+            "1",
+            "La présomption d’innocence"
+          ],
+          [
+            "2",
+            "L’indépendance et l’impartialité de la juridiction"
+          ],
+          [
+            "3",
+            "Le droit à un procès équitable dans un délai raisonnable"
+          ],
+          [
+            "4",
+            "Les droits de la défense et le principe du contradictoire"
+          ],
+          [
+            "5",
+            "Le droit à la sûreté et le contrôle des mesures privatives de liberté"
+          ],
+          [
+            "6",
+            "La liberté de la preuve et ses limites"
+          ]
+        ]
+      },
+      {
+        "titre": "La découverte des infractions et les contrôles préalables",
+        "majeures": [
+          [
+            "7",
+            "Les contrôles d’identité judiciaires, administratifs et frontaliers"
+          ],
+          [
+            "8",
+            "Les fouilles préventives de véhicules"
+          ],
+          [
+            "9",
+            "Les plaintes, les dénonciations et les acteurs de l’enquête"
+          ]
+        ]
+      },
+      {
+        "titre": "L’enquête de police",
+        "majeures": [
+          [
+            "10",
+            "Le cadre de l’enquête, flagrance ou enquête préliminaire"
+          ],
+          [
+            "11",
+            "Les enquêtes de mort suspecte, de disparition et de recherche d’une personne en fuite"
+          ],
+          [
+            "12",
+            "Les perquisitions et les saisies"
+          ],
+          [
+            "13",
+            "Les auditions de témoins et de victimes"
+          ],
+          [
+            "14",
+            "L’audition libre du suspect"
+          ],
+          [
+            "15",
+            "Les conditions du placement en garde à vue"
+          ],
+          [
+            "16",
+            "Le déroulement, la durée et la prolongation de la garde à vue"
+          ],
+          [
+            "17",
+            "Les droits de la personne gardée à vue"
+          ],
+          [
+            "18",
+            "La géolocalisation"
+          ],
+          [
+            "19",
+            "Les interceptions de correspondances"
+          ],
+          [
+            "20",
+            "Les techniques spéciales d’enquête de la criminalité organisée"
+          ],
+          [
+            "21",
+            "Les nullités de la procédure pénale"
+          ],
+          [
+            "22",
+            "La loyauté de la preuve"
+          ]
+        ]
+      },
+      {
+        "titre": "Le déclenchement et l’orientation des poursuites",
+        "majeures": [
+          [
+            "23",
+            "Le principe de l’opportunité des poursuites"
+          ],
+          [
+            "24",
+            "Les causes d’extinction de l’action publique"
+          ],
+          [
+            "25",
+            "La prescription de l’action publique"
+          ],
+          [
+            "26",
+            "Les alternatives aux poursuites"
+          ],
+          [
+            "27",
+            "L’action civile devant le juge pénal"
+          ],
+          [
+            "28",
+            "Le droit d’option entre voie pénale et voie civile"
+          ]
+        ]
+      },
+      {
+        "titre": "La saisine des juridictions",
+        "majeures": [
+          [
+            "29",
+            "La saisine du juge d’instruction par réquisitoire introductif"
+          ],
+          [
+            "30",
+            "La saisine du juge d’instruction par plainte avec constitution de partie civile"
+          ],
+          [
+            "31",
+            "L’étendue de la saisine du juge d’instruction"
+          ],
+          [
+            "32",
+            "La citation directe"
+          ],
+          [
+            "32 bis",
+            "L’ordonnance pénale"
+          ],
+          [
+            "33",
+            "La comparution immédiate, la convocation par procès-verbal et la comparution à délai différé"
+          ],
+          [
+            "34",
+            "La comparution sur reconnaissance préalable de culpabilité"
+          ],
+          [
+            "35",
+            "L’étendue de la saisine de la juridiction de jugement et la requalification des faits"
+          ]
+        ]
+      },
+      {
+        "titre": "L’instruction préparatoire",
+        "majeures": [
+          [
+            "36",
+            "Les actes d’instruction et les commissions rogatoires"
+          ],
+          [
+            "37",
+            "Le témoin assisté et la mise en examen"
+          ],
+          [
+            "38",
+            "Les mandats de justice"
+          ],
+          [
+            "39",
+            "Le contrôle judiciaire et l’assignation à résidence avec surveillance électronique"
+          ],
+          [
+            "40",
+            "Les conditions de la détention provisoire"
+          ],
+          [
+            "41",
+            "La durée de la détention provisoire, ses recours et les conditions indignes de détention"
+          ],
+          [
+            "42",
+            "La clôture de l’instruction"
+          ]
+        ]
+      },
+      {
+        "titre": "Le jugement",
+        "majeures": [
+          [
+            "43",
+            "Le déroulement de l’audience de jugement"
+          ],
+          [
+            "44",
+            "L’intime conviction et l’appréciation des preuves"
+          ],
+          [
+            "45",
+            "Le prononcé du jugement"
+          ]
+        ]
+      },
+      {
+        "titre": "Les voies de recours",
+        "majeures": [
+          [
+            "46",
+            "L’opposition"
+          ],
+          [
+            "47",
+            "Les conditions et les effets de l’appel"
+          ],
+          [
+            "48",
+            "Le pourvoi en cassation"
+          ],
+          [
+            "49",
+            "Les voies de recours extraordinaires"
+          ]
+        ]
+      },
+      {
+        "titre": "L’autorité de la chose jugée",
+        "majeures": [
+          [
+            "50",
+            "L’autorité de la chose jugée au pénal sur le pénal et la règle non bis in idem"
+          ],
+          [
+            "51",
+            "L’autorité de la chose jugée au pénal sur le civil"
+          ]
+        ]
+      },
+      {
+        "titre": "La procédure pénale des mineurs",
+        "majeures": [
+          [
+            "52",
+            "La procédure de jugement des mineurs"
+          ],
+          [
+            "53",
+            "Les mesures de sûreté applicables aux mineurs"
+          ]
+        ]
+      }
+    ]
+  },
+  "maj-societes-l3-s1": {
+    "sommaires": [
+      "752217a4aeeb-p002.webp",
+      "752217a4aeeb-p003.webp",
+      "752217a4aeeb-p004.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "Introduction au droit des sociétés",
+        "majeures": [
+          [
+            "1",
+            "La qualification du contrat de société"
+          ],
+          [
+            "2",
+            "La distinction de la société avec les groupements voisins"
+          ],
+          [
+            "3",
+            "La classification des sociétés"
+          ]
+        ]
+      },
+      {
+        "titre": "La formation de la société, le contrat de société",
+        "majeures": [
+          [
+            "4",
+            "Le consentement des associés et la société fictive"
+          ],
+          [
+            "5",
+            "La capacité des associés"
+          ],
+          [
+            "6",
+            "L’objet social"
+          ],
+          [
+            "7",
+            "L’intérêt social, notamment depuis la loi PACTE"
+          ],
+          [
+            "8",
+            "La raison d’être et la société à mission"
+          ],
+          [
+            "9",
+            "Les apports"
+          ],
+          [
+            "10",
+            "La sanction du défaut d’apport (l’apport fictif)"
+          ],
+          [
+            "11",
+            "La participation aux résultats"
+          ],
+          [
+            "12",
+            "La prohibition des clauses léonines"
+          ],
+          [
+            "13",
+            "L’affectio societatis"
+          ],
+          [
+            "14",
+            "Les nullités de la société"
+          ],
+          [
+            "14 bis",
+            "La nullité d’une décision sociale"
+          ]
+        ]
+      },
+      {
+        "titre": "La personnalité morale",
+        "majeures": [
+          [
+            "15",
+            "L’acquisition de la personnalité morale"
+          ],
+          [
+            "16",
+            "Les limites de la personnalité morale"
+          ],
+          [
+            "17",
+            "La société en formation et la reprise des actes"
+          ],
+          [
+            "18",
+            "L’identification de la société"
+          ],
+          [
+            "19",
+            "Le patrimoine social"
+          ],
+          [
+            "20",
+            "La capacité de la personne morale"
+          ],
+          [
+            "21",
+            "La responsabilité de la personne morale"
+          ],
+          [
+            "22",
+            "La société en participation"
+          ],
+          [
+            "23",
+            "La société créée de fait"
+          ]
+        ]
+      },
+      {
+        "titre": "Le fonctionnement de la société",
+        "majeures": [
+          [
+            "24",
+            "La désignation et la révocation des dirigeants"
+          ],
+          [
+            "25",
+            "Les pouvoirs des dirigeants"
+          ],
+          [
+            "25 bis",
+            "La gestion externe par le commanditaire d’une SCS"
+          ],
+          [
+            "25 ter",
+            "La direction et la représentation de la SA"
+          ],
+          [
+            "26",
+            "Le cumul d’un mandat social et d’un contrat de travail"
+          ],
+          [
+            "26 bis",
+            "La rémunération des dirigeants"
+          ],
+          [
+            "27",
+            "La responsabilité civile des dirigeants envers la société"
+          ],
+          [
+            "28",
+            "La responsabilité civile des dirigeants envers les tiers"
+          ],
+          [
+            "29",
+            "La responsabilité pénale des dirigeants"
+          ],
+          [
+            "29 bis",
+            "La présentation de comptes infidèles et les dividendes fictifs"
+          ],
+          [
+            "30",
+            "La responsabilité des dirigeants en cas de procédure collective"
+          ],
+          [
+            "31",
+            "Le droit de vote de l’associé"
+          ],
+          [
+            "32",
+            "Le droit à l’information de l’associé"
+          ],
+          [
+            "33",
+            "Les conventions entre associés"
+          ],
+          [
+            "34",
+            "Les droits financiers de l’associé"
+          ],
+          [
+            "35",
+            "La qualité d’associé"
+          ],
+          [
+            "35 bis",
+            "Les devoirs et la responsabilité personnelle de l’associé"
+          ],
+          [
+            "35 ter",
+            "L’exclusion d’un associé et le rachat de ses actions en SAS"
+          ],
+          [
+            "36",
+            "La cession des droits sociaux"
+          ],
+          [
+            "36 bis",
+            "L’agrément et le rachat des parts d’une société civile"
+          ],
+          [
+            "37",
+            "L’abus de majorité"
+          ],
+          [
+            "38",
+            "L’abus de minorité"
+          ],
+          [
+            "39",
+            "L’abus d’égalité"
+          ],
+          [
+            "40",
+            "Le contrôle par le commissaire aux comptes"
+          ],
+          [
+            "41",
+            "Les conventions réglementées"
+          ],
+          [
+            "42",
+            "Les autres formes de contrôle"
+          ],
+          [
+            "42 bis",
+            "L’administrateur provisoire et le mandataire ad hoc"
+          ]
+        ]
+      },
+      {
+        "titre": "La disparition de la société",
+        "majeures": [
+          [
+            "43",
+            "Les causes de dissolution de la société"
+          ],
+          [
+            "44",
+            "La dissolution pour justes motifs"
+          ],
+          [
+            "45",
+            "Les effets de la dissolution"
+          ],
+          [
+            "46",
+            "La liquidation"
+          ],
+          [
+            "47",
+            "Le partage"
+          ],
+          [
+            "48",
+            "La transmission universelle du patrimoine"
+          ]
+        ]
+      },
+      {
+        "titre": "Les opérations sur le capital et les restructurations",
+        "majeures": [
+          [
+            "49",
+            "L’augmentation de capital et le droit préférentiel de souscription"
+          ],
+          [
+            "50",
+            "La réduction de capital et le coup d’accordéon"
+          ],
+          [
+            "51",
+            "La transformation de la société"
+          ],
+          [
+            "52",
+            "La fusion et la scission"
+          ],
+          [
+            "53",
+            "Les définitions du groupe de sociétés et les comptes consolidés"
+          ],
+          [
+            "54",
+            "L’intérêt du groupe et l’abus de biens sociaux"
+          ],
+          [
+            "55",
+            "La convocation et l’ordre du jour des assemblées"
+          ],
+          [
+            "56",
+            "Le quorum et la majorité dans les décisions collectives"
+          ]
+        ]
+      }
+    ]
+  },
+  "maj-travail-l3-s1": {
+    "sommaires": [
+      "072a974bc520-p002.webp",
+      "072a974bc520-p003.webp",
+      "072a974bc520-p004.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "Introduction au droit du travail",
+        "majeures": [
+          [
+            "1",
+            "Le contrat de travail, définition et critères constitutifs"
+          ],
+          [
+            "2",
+            "Le lien de subordination juridique"
+          ],
+          [
+            "3",
+            "Le domaine du droit du travail et le conseil de prud’hommes"
+          ],
+          [
+            "4",
+            "Les sources du droit du travail et leur articulation"
+          ]
+        ]
+      },
+      {
+        "titre": "La formation de la relation de travail",
+        "majeures": [
+          [
+            "5",
+            "La qualification du contrat de travail, imposée par les faits"
+          ],
+          [
+            "6",
+            "Les travailleurs des plateformes numériques"
+          ],
+          [
+            "7",
+            "Le recrutement, l’embauche et la non-discrimination"
+          ],
+          [
+            "8",
+            "L’égalité de traitement entre salariés"
+          ],
+          [
+            "9",
+            "Le CDI et la période d’essai"
+          ],
+          [
+            "10",
+            "Le contrat à durée déterminée"
+          ],
+          [
+            "11",
+            "Le travail temporaire"
+          ],
+          [
+            "11 bis",
+            "Le travail à temps partiel"
+          ],
+          [
+            "12",
+            "La clause de mobilité et le dédit-formation"
+          ],
+          [
+            "12 bis",
+            "La clause de non-concurrence"
+          ]
+        ]
+      },
+      {
+        "titre": "L’exécution de la relation de travail",
+        "majeures": [
+          [
+            "13",
+            "Le pouvoir de direction et le règlement intérieur"
+          ],
+          [
+            "13 bis",
+            "La religion en entreprise"
+          ],
+          [
+            "14",
+            "La surveillance des salariés et la preuve"
+          ],
+          [
+            "15",
+            "Le pouvoir disciplinaire et sa procédure"
+          ],
+          [
+            "16",
+            "La modification du contrat de travail"
+          ],
+          [
+            "17",
+            "La suspension du contrat de travail"
+          ],
+          [
+            "18",
+            "Les congés payés"
+          ],
+          [
+            "19",
+            "Le transfert du contrat de travail"
+          ]
+        ]
+      },
+      {
+        "titre": "La rupture de la relation de travail",
+        "majeures": [
+          [
+            "20",
+            "La cause réelle et sérieuse"
+          ],
+          [
+            "21",
+            "La procédure de licenciement"
+          ],
+          [
+            "22",
+            "Les protections particulières et la nullité du licenciement"
+          ],
+          [
+            "23",
+            "Le licenciement disciplinaire et les trois degrés de faute"
+          ],
+          [
+            "24",
+            "Le licenciement pour un motif personnel non fautif"
+          ],
+          [
+            "25",
+            "La vie personnelle du salarié et le licenciement"
+          ],
+          [
+            "26",
+            "Le licenciement pour motif économique"
+          ],
+          [
+            "27",
+            "Les licenciements collectifs pour motif économique et le plan de sauvegarde de l’emploi"
+          ],
+          [
+            "28",
+            "Les sanctions du licenciement injustifié"
+          ],
+          [
+            "29",
+            "La démission"
+          ],
+          [
+            "30",
+            "La prise d’acte et la résiliation judiciaire"
+          ],
+          [
+            "31",
+            "La rupture conventionnelle individuelle"
+          ],
+          [
+            "32",
+            "Le départ et la mise à la retraite"
+          ],
+          [
+            "33",
+            "La transaction après la rupture"
+          ],
+          [
+            "33 bis",
+            "La non-concurrence et les autres suites de la rupture"
+          ]
+        ]
+      },
+      {
+        "titre": "La durée du travail",
+        "majeures": [
+          [
+            "34",
+            "Le temps de travail effectif et les temps qui s’en distinguent"
+          ],
+          [
+            "34 bis",
+            "L’aménagement du temps de travail sur plusieurs semaines"
+          ],
+          [
+            "35",
+            "La durée légale et les heures supplémentaires"
+          ],
+          [
+            "36",
+            "Les durées maximales de travail et les temps de repos"
+          ],
+          [
+            "36 bis",
+            "Le travail de nuit"
+          ],
+          [
+            "37",
+            "Les conventions de forfait en heures et en jours"
+          ],
+          [
+            "38",
+            "Les congés autres que les congés payés"
+          ]
+        ]
+      },
+      {
+        "titre": "Le harcèlement moral et sexuel",
+        "majeures": [
+          [
+            "39",
+            "Le harcèlement moral"
+          ],
+          [
+            "40",
+            "Le harcèlement sexuel et les agissements sexistes"
+          ]
+        ]
+      },
+      {
+        "titre": "L’obligation de sécurité de l’employeur",
+        "majeures": [
+          [
+            "41",
+            "L’obligation de sécurité de l’employeur"
+          ]
+        ]
+      },
+      {
+        "titre": "Le salaire",
+        "majeures": [
+          [
+            "42",
+            "La fixation du salaire et le SMIC"
+          ],
+          [
+            "43",
+            "Le paiement du salaire"
+          ]
+        ]
+      },
+      {
+        "titre": "La prescription des actions",
+        "majeures": [
+          [
+            "44",
+            "La prescription des actions en droit du travail"
+          ]
+        ]
+      }
+    ]
+  }
+}

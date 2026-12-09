@@ -426,20 +426,34 @@ window.tjdDialogues = (function () {
     }
     function open(btn) {
       offreGalerie = btn;
+      var idPlan = btn.getAttribute('data-apercu-plan');
+      var modelePlan = idPlan && document.getElementById(idPlan)?.content;
       var imgs;
       try { imgs = JSON.parse(btn.getAttribute('data-apercu') || '[]'); } catch (e) { imgs = []; }
       var legendes;
       try { legendes = JSON.parse(btn.getAttribute('data-apercu-legendes') || '[]'); } catch (_) { legendes = []; }
       if (!Array.isArray(legendes)) legendes = [];
-      document.getElementById('apercuTitle').textContent = btn.getAttribute('data-apercu-title') || 'Aperçu';
+      var titre = btn.getAttribute('data-apercu-title') || 'Aperçu';
+      document.getElementById('apercuTitle').textContent = modelePlan ? 'Plan · ' + titre : titre;
       var sousTitre = document.getElementById('apercuSub');
       sousTitre.textContent = btn.getAttribute('data-apercu-sub')?.trim() || '';
       sousTitre.hidden = !sousTitre.textContent;
       document.getElementById('apercuPrice').textContent = btn.getAttribute('data-apercu-price') || '';
       reglerAchatApercu(document.getElementById('apercuCta'), btn);
       imgsBox.innerHTML = '';
+      if (modelePlan) {
+        imgsBox.appendChild(modelePlan.cloneNode(true));
+        imgsBox.setAttribute('tabindex', '0');
+        imgsBox.setAttribute('role', 'region');
+        imgsBox.setAttribute('aria-labelledby', 'apercuTitle');
+      } else {
+        imgsBox.removeAttribute('tabindex');
+        imgsBox.removeAttribute('role');
+        imgsBox.removeAttribute('aria-labelledby');
+      }
       etatApercu.textContent = '';
       chargementApercu.hidden = imgs.length === 0;
+      aideApercu.hidden = Boolean(modelePlan);
       aideApercu.classList.add('apercu-hint--attente');
       var pagesEnAttente = imgs.length;
       function terminerAttente(bouton, imageChargee) {
@@ -568,7 +582,11 @@ window.tjdDialogues = (function () {
           ajouterHistorique({ type: 'apercu', index: index });
           open(bouton);
         }
-        try { if (window.gtag) gtag('event', 'apercu_open', { matiere: bouton.getAttribute('data-apercu-title') || '' }); } catch (_) {}
+        try {
+          if (window.gtag && !bouton.getAttribute('data-apercu-plan')) {
+            gtag('event', 'apercu_open', { matiere: bouton.getAttribute('data-apercu-title') || '' });
+          }
+        } catch (_) {}
       });
     });
     liensDirects().forEach(function (lien) { lien.setAttribute('aria-haspopup', 'dialog'); });

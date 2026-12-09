@@ -17,6 +17,12 @@
     return (carte.getAttribute('data-niveau') || '').split(',');
   }
 
+  function contenuCarte(carte) {
+    var idPlan = carte.querySelector('[data-apercu-plan]')?.getAttribute('data-apercu-plan');
+    var textePlan = idPlan && document.getElementById(idPlan)?.content?.textContent;
+    return normaliser(carte.textContent + (textePlan ? ' ' + textePlan : ''));
+  }
+
   document.querySelectorAll('[data-filtre-recherche]').forEach(function (input) {
     var grille = document.querySelector(input.getAttribute('data-filtre-recherche'));
     if (!grille) return;
@@ -27,7 +33,7 @@
     if (typeof window.tjdAppliquerFiltreRecherche !== 'function' && typeof window.tjdCartesSemestres === 'function') {
       cards.forEach(function (carte) {
         if (!carte.getAttribute('data-catalogue-paire')) return;
-        donneesSemestres.set(carte, { contenu: normaliser(carte.textContent), semestres: semestresCarte(carte) });
+        donneesSemestres.set(carte, { contenu: contenuCarte(carte), semestres: semestresCarte(carte) });
       });
       groupes = window.tjdCartesSemestres(grille, function (article) {
         var ancre = document.getElementById(window.location.hash.slice(1));
@@ -75,7 +81,7 @@
           }).match(/[\p{L}\p{N}]+/gu) || [];
         correspondances = cards.filter(function (card) {
           var donnees = donneesSemestres.get(card);
-          var contenu = donnees ? donnees.contenu : normaliser(card.textContent);
+          var contenu = donnees ? donnees.contenu : contenuCarte(card);
           var semestres = donnees ? donnees.semestres : semestresCarte(card);
           return mots.every(function (mot) { return contenu.includes(mot); })
             && (!semestresDemandes.length || semestresDemandes.some(function (semestre) { return semestres.includes(semestre); }))
