@@ -14,10 +14,12 @@ vm.runInContext(source, contexte);
 const rechercher = contexte.window.tjdRechercherPages;
 const index = construireIndex(racine);
 
-test('la recherche retrouve KPMG et Portalis parmi les pages publiées', () => {
+test('la recherche retrouve KPMG et ExoDroit IA, y compris avec l’ancien nom', () => {
   assert.ok(index.length >= 330);
   assert.ok(rechercher(index, 'arrêt KPMG').some((p) => p.u === '/arret-kpmg-2006-explique.html'));
-  assert.ok(rechercher(index, 'Portalis').some((p) => p.u === '/portalis.html'));
+  for (const requete of ['ExoDroit IA', 'exo droit', 'Portalis']) {
+    assert.ok(rechercher(index, requete).some((p) => p.u === '/exodroit.html'));
+  }
 });
 
 test('les mots peuvent changer d’ordre et les accents restent facultatifs', () => {

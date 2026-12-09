@@ -79,7 +79,7 @@
       if (address.searchParams.get("tjd_test") !== "0" &&
           (window.tjdTestInterne || safeGet("tjd_internal_test") === "1")) return false;
       var pathname = decodeURIComponent(address.pathname);
-      return !/^\/(?:portalis|mon-compte|connexion|merci(?:-[^/]*)?|donner-mon-avis|complements)(?:\.html)?\/?$/i.test(pathname) &&
+      return !/^\/(?:exodroit|portalis|mon-compte|connexion|merci(?:-[^/]*)?|donner-mon-avis|complements)(?:\.html)?\/?$/i.test(pathname) &&
         !/^\/(?:api|members|learn)(?:\/|$)/i.test(pathname);
     } catch (error) {
       return false;

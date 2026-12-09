@@ -750,13 +750,13 @@
           if (retour.get("retour") === "portalis") {
             var paiement = retour.get("session_id");
             if (/^cs_(live|test)_[a-zA-Z0-9]+$/.test(paiement || "")) {
-              window.location.assign("portalis.html?session_id=" + encodeURIComponent(paiement) + "#espace");
+              window.location.assign("exodroit.html?session_id=" + encodeURIComponent(paiement) + "#espace");
               return;
             }
             var formule = retour.get("formule");
             var choix = ["portalis", "classique", "pro"].includes(formule)
               ? "?formule=" + encodeURIComponent(formule) : "";
-            window.location.assign(choix ? "portalis.html" + choix + "#choix" : "portalis.html#espace");
+            window.location.assign(choix ? "exodroit.html" + choix + "#choix" : "exodroit.html#espace");
             return;
           }
           await chargerAchats(session.access_token, generation, reprise);

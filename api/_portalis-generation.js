@@ -124,7 +124,7 @@ async function generer(body,user) {
   const debut=Date.now();
   let preparation=await preparer(body,user);
   const state=await rpc('portalis_etat',{p_user:user});
-  if (!state.actif) throw new ErreurPortalis('abonnement_requis','Choisis une formule pour utiliser Portalis IA.',403);
+  if (!state.actif) throw new ErreurPortalis('abonnement_requis','Choisis une formule pour utiliser ExoDroit IA.',403);
   const compter=preparation=>anthropic('/count_tokens',{model:MODELE,system:preparation.system,messages:preparation.messages},15000);
   const limiteEntree=preparation.style?LIMITES.jetonsEntreeCanonique:
     preparation.mode==='corriger'?LIMITES.jetonsEntreeCorrection:LIMITES.jetonsEntree;
@@ -269,7 +269,7 @@ async function importer(user,id) {
     const explications={
       pages:'Ce PDF dépasse 15 pages.',
       caracteres:'Ce PDF dépasse 30 000 caractères.',
-      sans_texte:'Le texte de ce PDF est illisible pour Portalis IA. Tu peux ajouter un scan plus net ou coller le texte dans le formulaire.',
+      sans_texte:'Le texte de ce PDF est illisible pour ExoDroit IA. Tu peux ajouter un scan plus net ou coller le texte dans le formulaire.',
       taille:'Le PDF dépasse 20 Mo.',
       delai:'La lecture du PDF a pris trop de temps. Joins seulement les pages à étudier et réessaie.'
     };

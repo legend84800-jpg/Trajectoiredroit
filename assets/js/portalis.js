@@ -201,7 +201,7 @@
     });
     if(state?.formule){
       const plan=config?.formules?.[state.formule];
-      $('formuleActive').textContent=nomsFormules[state.formule]||'Portalis IA';
+      $('formuleActive').textContent=nomsFormules[state.formule]||'ExoDroit IA';
       $('quota').textContent=compteurEnAttente?'Le compteur doit être actualisé. Recharge la page pour le vérifier.':actif?`Il te reste ${compterReponses(state.restant)} sur ${quotaMensuel()} dans ton abonnement et ${compterReponses(state.recharges)} dans tes recharges.`:'Abonnement inactif';
       const date=state.renouvellement?new Date(state.renouvellement).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
       $('renouvellement').textContent=date?(state.resilieFin?'Accès jusqu’au ':'Prochain renouvellement le ')+date:'';
@@ -514,9 +514,9 @@
     const current=epoch,id=crypto.randomUUID();working=true;savePending(id);renderState();renderDocuments();
     $('resultat').hidden=true;message('travailMessage',estCreation(modeCourant())?
       'Ta réponse est en préparation. Garde cette page ouverte.':modeCourant()==='corriger'?
-      'Portalis IA examine ta copie et prépare les explications de sa correction. Le rapport et la note sont ensuite relus. Garde cette page ouverte pendant la préparation.':exerciceDemande()==='commentaire-compare'?
-      arretsCourants().length?'Portalis IA recherche les textes des arrêts, puis rédige et relit ton commentaire comparé. Les liens vers les décisions accompagneront le résultat. Garde cette page ouverte pendant la préparation.':'Portalis IA rédige puis relit ton commentaire comparé. La préparation peut donc prendre plusieurs minutes. Garde cette page ouverte.':
-      'Portalis IA travaille sur ton exercice. Garde cette page ouverte pendant la préparation de la réponse.');
+      'ExoDroit IA examine ta copie et prépare les explications de sa correction. Le rapport et la note sont ensuite relus. Garde cette page ouverte pendant la préparation.':exerciceDemande()==='commentaire-compare'?
+      arretsCourants().length?'ExoDroit IA recherche les textes des arrêts, puis rédige et relit ton commentaire comparé. Les liens vers les décisions accompagneront le résultat. Garde cette page ouverte pendant la préparation.':'ExoDroit IA rédige puis relit ton commentaire comparé. La préparation peut donc prendre plusieurs minutes. Garde cette page ouverte.':
+      'ExoDroit IA travaille sur ton exercice. Garde cette page ouverte pendant la préparation de la réponse.');
     try{
       const result=await api('/api/generer',construireDemande({demandeId:id,mode:modeCourant(),exercice:exerciceDemande(),texte:$('texte').value,copie:$('copie').value,question:$('question').value,documents,arrets:arretsCourants()}));
       if(current!==epoch)return;clearPending();if(result.etat)state=result.etat;compteurEnAttente=!result.etat;renderAnswer(result.reponse);message('travailMessage','Ta réponse est prête. Un crédit a été utilisé.');
@@ -531,7 +531,7 @@
     config=data;
     renderConfig();
     ouvrirFormuleInitiale();
-  }).catch(error=>{console.warn('Portalis IA configuration',error.message);message('paiementMessage','Les formules n’ont pas pu être chargées. Actualise la page.',true);});
+  }).catch(error=>{console.warn('ExoDroit IA configuration',error.message);message('paiementMessage','Les formules n’ont pas pu être chargées. Actualise la page.',true);});
   sb?.auth.onAuthStateChange((_event,next)=>{setTimeout(()=>changeSession(next),0);});
   if(sb)sb.auth.getSession().then(result=>changeSession(result.data.session)).catch(()=>changeSession(null));
   else changeSession(null);

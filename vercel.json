@@ -120,7 +120,7 @@
       ]
     },
     {
-      "source": "/(mon-compte|portalis).html",
+      "source": "/(mon-compte|exodroit).html",
       "headers": [
         {
           "key": "Cache-Control",
@@ -172,14 +172,17 @@
       "destination": "/formations.html",
       "permanent": false
     },
+    {"source": "/portalis.html", "destination": "/exodroit.html", "permanent": true},
+    {"source": "/portalis", "destination": "/exodroit.html", "permanent": true},
+    {"source": "/exodroit", "destination": "/exodroit.html", "permanent": true},
     {
       "source": "/outil-fiche-arret.html",
-      "destination": "/portalis.html",
+      "destination": "/exodroit.html",
       "permanent": true
     },
     {
       "source": "/outil-fiche-arret",
-      "destination": "/portalis.html",
+      "destination": "/exodroit.html",
       "permanent": true
     },
     {

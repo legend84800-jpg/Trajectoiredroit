@@ -5,7 +5,7 @@ class ErreurPortalis extends Error {
 async function authentifier(req) {
   const match=/^Bearer (\S+)$/.exec(req.headers.authorization || '');
   const user=match && await utilisateurDepuisJWT(match[1]);
-  if (!user) throw new ErreurPortalis('connexion_requise','Connecte-toi pour utiliser Portalis.',401);
+  if (!user) throw new ErreurPortalis('connexion_requise','Connecte-toi pour utiliser ExoDroit IA.',401);
   return user;
 }
 async function service(path, options={}) {

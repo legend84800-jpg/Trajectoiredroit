@@ -1,9 +1,9 @@
 const LIMITES = Object.freeze({ reponses: 70, caracteres: 30000, pages: 15, octetsPDF: 20 * 1024 * 1024, jetonsEntree: 20000, jetonsEntreeCanonique: 420000, jetonsEntreeCorrection: 40000, jetonsEntreeRelecture: 40000 });
 // Tarifs mensuels choisis par Julien, exprimés en centimes.
 const FORMULES = Object.freeze({
-  portalis: Object.freeze({ nom: "Portalis IA", effort: "medium", prix: 800, recharges: {20:300,60:800} }),
-  classique: Object.freeze({ nom: "Portalis IA Classique", effort: "high", prix: 1200, recharges: {20:400,60:1100} }),
-  pro: Object.freeze({ nom: "Portalis IA Pro", effort: "xhigh", prix: 1800, recharges: {20:600,60:1600} }),
+  portalis: Object.freeze({ nom: "ExoDroit IA Classique", effort: "medium", prix: 800, recharges: {20:300,60:800} }),
+  classique: Object.freeze({ nom: "ExoDroit IA Expert", effort: "high", prix: 1200, recharges: {20:400,60:1100} }),
+  pro: Object.freeze({ nom: "ExoDroit IA Élite", effort: "xhigh", prix: 1800, recharges: {20:600,60:1600} }),
 });
 const ABONNEMENTS_OUVERTS = true;
 const MODELE = "claude-sonnet-5-5";

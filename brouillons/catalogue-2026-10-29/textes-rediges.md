@@ -8,7 +8,7 @@ Le cours en images porte sur les contrats de L2 S1. Les podcasts et les vidéos 
 
 Rédiger mes exercices
 
-Les majeures donnent les règles déjà rédigées pour le cas pratique. Les corrigés montrent comment traiter les sujets proposés. Avec Portalis, tu ajoutes ton propre sujet pour obtenir un corrigé.
+Les majeures donnent les règles déjà rédigées pour le cas pratique. Les corrigés montrent comment traiter les sujets proposés. Avec ExoDroit IA, tu ajoutes ton propre sujet pour obtenir un corrigé.
 
 Mémoriser et me tester
 
@@ -30,7 +30,7 @@ Le pack réunit 6 fiches de L3, dont le droit des sociétés S1 et S2. Chaque fi
 
 Le pack réunit 21 fiches pour les trois années de licence, avec les deux semestres de droit des sociétés. Chaque fiche est accompagnée de son plan. Les cartes mentales de 20 fiches sont aussi incluses.
 
-Les PDF s’achètent en une fois. Les podcasts et vidéos se lisent dans Mon compte. Portalis fonctionne par abonnement mensuel.
+Les PDF s’achètent en une fois. Les podcasts et vidéos se lisent dans Mon compte. ExoDroit IA fonctionne par abonnement mensuel.
 
 Chaque lien ouvre la page du support, où tu peux vérifier son contenu avant d’acheter.
 

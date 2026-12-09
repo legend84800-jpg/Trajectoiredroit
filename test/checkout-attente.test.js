@@ -51,7 +51,7 @@ function environnement({ panier = null, jeton, catalogue = true } = {}) {
   vm.runInNewContext(sourcePortalis, contexte);
   return { window, bouton, retraits, demandes, entetes, redirections, messages, evenements, timers, elements,
     choisirPortalis(formule, accueil = true) {
-      const lien = { dataset: { tjdPortalisFormule: formule }, closest: () => accueil, href: 'portalis.html?formule=' + formule + '#choix' };
+      const lien = { dataset: { tjdPortalisFormule: formule }, closest: () => accueil, href: 'exodroit.html?formule=' + formule + '#choix' };
       const clic = { target: { closest: selecteur => selecteur === 'a[data-tjd-portalis-formule]' ? lien : null },
         preventDefault() { this.defaultPrevented = true; } };
       clics.forEach(fn => fn(clic));
@@ -63,10 +63,10 @@ function environnement({ panier = null, jeton, catalogue = true } = {}) {
   };
 }
 
-test('les cartes Portalis ouvrent Stripe et le bouton de comparaison ouvre les formules', async () => {
+test('les cartes ExoDroit IA ouvrent Stripe et le bouton de comparaison ouvre les formules', async () => {
   const accueil = fs.readFileSync(require.resolve('../index.html'), 'utf8');
-  const portalis = fs.readFileSync(require.resolve('../portalis.html'), 'utf8');
-  assert.match(accueil, /<a class="ph-button" href="portalis\.html#formules">Comparer les modèles<\/a>/);
+  const portalis = fs.readFileSync(require.resolve('../exodroit.html'), 'utf8');
+  assert.match(accueil, /<a class="ph-button" href="exodroit\.html#formules">Comparer les modèles<\/a>/);
   assert.match(portalis, /<section id="formules" class="plans-section"/);
 
   for (const formule of ['portalis', 'classique', 'pro']) {
@@ -85,7 +85,7 @@ test('les cartes Portalis ouvrent Stripe et le bouton de comparaison ouvre les f
   }
 });
 
-test('un lien Portalis ouvre Stripe sur une page sans panier', async () => {
+test('un lien ExoDroit IA ouvre Stripe sur une page sans panier', async () => {
   const e = environnement({ catalogue: false });
   e.repondre('succes');
   e.choisirPortalis('pro', false);
@@ -104,7 +104,7 @@ test('le clic de l’abonné ouvre le récapitulatif seulement si le serveur le 
   e.choisirPortalis('pro');
   await flush();
   assert.equal(e.entetes[0].Authorization, 'Bearer fixture');
-  assert.deepEqual(e.redirections, ['portalis.html?formule=pro#choix']);
+  assert.deepEqual(e.redirections, ['exodroit.html?formule=pro#choix']);
 });
 
 test('un paiement suspendu rend le bouton disponible et ignore une réponse tardive', async () => {

@@ -47,16 +47,16 @@ async function rattacherInvite(stripe,session,user) {
   if(!UUID.test(user?.id||'')||!email||email!==adressePaiement(session.customer_details?.email))
     throw new ErreurPortalis('paiement','Connecte-toi avec l’adresse email utilisée pour ce paiement.',403);
   if(session.mode!=='subscription'||session.status!=='complete'||session.currency!=='eur'||!id(session.subscription)||!id(session.customer))
-    throw new ErreurPortalis('paiement','Ce paiement ne correspond pas à un abonnement Portalis.',400);
+    throw new ErreurPortalis('paiement','Ce paiement ne correspond pas à un abonnement ExoDroit IA.',400);
   const subscription=await stripe.subscriptions.retrieve(id(session.subscription));
   const formule=formuleStripe(subscription);
   if(!invite(subscription.metadata)||id(subscription.customer)!==id(session.customer)
     ||!subscription.items?.data?.[0]?.price||!formuleValide(formule))
-    throw new ErreurPortalis('paiement','Ce paiement ne correspond pas à un abonnement Portalis.',400);
+    throw new ErreurPortalis('paiement','Ce paiement ne correspond pas à un abonnement ExoDroit IA.',400);
   const titulaire=subscription.metadata.supabase_user_id;
   if(titulaire&&titulaire!==user.id) throw new ErreurPortalis('paiement','Ce paiement appartient à un autre compte.',403);
   if(!titulaire) {
-    if(formule!==session.metadata.formule) throw new ErreurPortalis('paiement','Ce paiement ne correspond pas à un abonnement Portalis.',400);
+    if(formule!==session.metadata.formule) throw new ErreurPortalis('paiement','Ce paiement ne correspond pas à un abonnement ExoDroit IA.',400);
     if(subscription.status!=='active') throw new ErreurPortalis('abonnement_inactif','Cet abonnement n’est plus actif.',409);
     await reserverRattachement(stripe,user.id,subscription);
     await stripe.subscriptions.update(subscription.id,{metadata:{supabase_user_id:user.id}},

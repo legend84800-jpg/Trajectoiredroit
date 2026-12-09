@@ -64,12 +64,12 @@ test('un paiement Pro crédite sa période après une synchronisation HTTP 204',
   assert.equal(calls[1].args.p_formule,'pro');
   assert.equal(calls[1].args.p_facture,'in_fixture');
 });
-test('les anciens liens conduisent à Portalis et le compte retrouve son espace',()=>{
+test('les anciens liens conduisent à ExoDroit IA et le compte retrouve son espace',()=>{
   const redirects=JSON.parse(lire('vercel.json')).redirects;
-  for(const source of ['/outil-fiche-arret.html','/outil-fiche-arret'])assert.equal(redirects.find(r=>r.source===source).destination,'/portalis.html');
-  assert.match(lire('mon-compte.html'),/href="portalis.html#espace"/);
-  assert.match(lire('index.html'),/href="portalis\.html\?formule=portalis#choix"[^>]*data-tjd-portalis-formule="portalis"/);
-  assert.match(lire('sitemap.xml'),/https:\/\/trajectoiredroit.com\/portalis.html/);
+  for(const source of ['/portalis.html','/portalis','/exodroit','/outil-fiche-arret.html','/outil-fiche-arret'])assert.equal(redirects.find(r=>r.source===source).destination,'/exodroit.html');
+  assert.match(lire('mon-compte.html'),/href="exodroit.html#espace"/);
+  assert.match(lire('index.html'),/href="exodroit\.html\?formule=portalis#choix"[^>]*data-tjd-portalis-formule="portalis"/);
+  assert.match(lire('sitemap.xml'),/https:\/\/trajectoiredroit.com\/exodroit.html/);
 });
 test('la génération, la récupération et la gestion refusent une identité non vérifiée',async()=>{
   const store=require('../api/_portalis-store');
@@ -95,7 +95,7 @@ test('les limites incluent documents et consigne, les pages du PDF viennent du s
   assert.throws(()=>generation.validerCorps({exercice:'cas',demandeId:ID,documents:[ID,ID]}),{code:'documents'});
   await assert.rejects(generation.preparer({exercice:'fiche',demandeId:ID,texte:'',documents:[]},USER),{code:'document_expire'});
 });
-test('Portalis ouvre le web après examen des sources privées et débite seulement la réponse contrôlée',async t=>{
+test('ExoDroit IA ouvre le web après examen des sources privées et débite seulement la réponse contrôlée',async t=>{
   const {createHash}=require('node:crypto');
   const {gzipSync}=require('node:zlib');
   const sha=texte=>createHash('sha256').update(texte).digest('hex');
@@ -444,7 +444,7 @@ test('le chargement public des tarifs survit à la première notification de ses
   const choices=['portalis','classique','pro'].map(code=>({dataset:{choisir:code},addEventListener(){}}));
   let aborted=false;
   const sb={auth:{onAuthStateChange(cb){cb('INITIAL_SESSION',null);},getSession:async()=>({data:{session:null}})}};
-  const location={search:'',pathname:'/portalis.html'};
+  const location={search:'',pathname:'/exodroit.html'};
   const storage={getItem(){return null;},removeItem(){},setItem(){}};
   const exercice={value:'commentaire',checked:true,parentElement:{textContent:'Commentaire d’arrêt'},addEventListener(){}};
   const document={getElementById:node,querySelectorAll:selector=>selector==='[data-price]'?prices:selector==='[data-choisir]'?choices:selector==='input[name="exercice"]'?[exercice]:[]};
@@ -472,7 +472,7 @@ test('le commentaire comparé transmet les deux décisions et propose le corrig�
   const compare=Object.assign(node('compare'),{value:'commentaire-compare',checked:false,parentElement:{textContent:'Commentaire d’arrêt comparé'}});
   const document={getElementById:node,querySelectorAll:selector=>selector==='input[name="exercice"]'?[commentaire,compare]:[],createElement:tag=>node('element-'+nodes.size+'-'+tag),createTextNode:text=>({textContent:text})};
   const storage={getItem(){return null;},setItem(){},removeItem(){}};
-  const location={search:'?exercice=commentaire-compare',pathname:'/portalis.html'};
+  const location={search:'?exercice=commentaire-compare',pathname:'/exodroit.html'};
   const sb={auth:{onAuthStateChange(){},getSession:async()=>({data:{session:{user:{id:USER},access_token:'fixture'}}})}};
   vm.runInNewContext(lire('assets/js/portalis.js'),{document,location,localStorage:storage,sessionStorage:storage,AbortController,URLSearchParams,Intl,console,setTimeout,clearTimeout,
     crypto:{randomUUID:()=>ID},window:{supabase:{createClient:()=>sb},location},fetch:async(url,options)=>{
@@ -496,7 +496,7 @@ test('le commentaire comparé transmet les deux décisions et propose le corrig�
   compare.checked=false;commentaire.checked=true;commentaire.events.change();
   assert.equal(node('commentaireCompareAide').hidden,true);assert.equal(node('generer').textContent,'Rédiger ma copie');
   assert.equal(node('texte').value,texte);
-  assert.match(lire('portalis.html'),/name="exercice" type="radio" value="commentaire-compare">Commentaire d’arrêt comparé/);
+  assert.match(lire('exodroit.html'),/name="exercice" type="radio" value="commentaire-compare">Commentaire d’arrêt comparé/);
 });
 test('les fiches suivent le plan I., A., B., C. et reprennent les séries sous chaque parent',()=>{
   const {verifierPlanFiche}=require('../api/_portalis-fiches');
@@ -689,7 +689,7 @@ test('le visiteur paie la formule demandée avant de créer son compte',async()=
   assert.equal(conditions.optional,false);
   assert.equal(conditions.dropdown.options.length,1);
   assert.equal(conditions.dropdown.options[0].value,'acceptees');
-  assert.match(paiement.custom_text.submit.message,/https:\/\/trajectoiredroit\.com\/cgu\.html#portalis/);
+  assert.match(paiement.custom_text.submit.message,/https:\/\/trajectoiredroit\.com\/cgu\.html#exodroit/);
   assert.equal(paiement.metadata.invite,'1');
   assert.equal(paiement.metadata.supabase_user_id,undefined);
   assert.equal(paiement.line_items[0].price,'price_canonique');

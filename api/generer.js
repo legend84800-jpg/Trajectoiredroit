@@ -59,7 +59,7 @@ module.exports=async function handler(req,res){
         if(typeof body.sessionId!=='string'||!/^cs_(live|test)_[a-zA-Z0-9]+$/.test(body.sessionId)) throw new ErreurPortalis('paiement','Paiement invalide.');
         if(process.env.VERCEL_ENV==='production'&&body.sessionId.startsWith('cs_test_')) throw new ErreurPortalis('paiement','Paiement de test.',403);
         const session=await billing.synchroniserSession(creerClientStripe(process.env.STRIPE_SECRET_KEY),body.sessionId,user);
-        if(!session) throw new ErreurPortalis('paiement','Ce paiement ne correspond pas à Portalis.',404);
+        if(!session) throw new ErreurPortalis('paiement','Ce paiement ne correspond pas à ExoDroit IA.',404);
       }else{
         const retrouve=await billing.retrouverAbonnementInvite(creerClientStripe(process.env.STRIPE_SECRET_KEY),user);
         if(!retrouve) throw new ErreurPortalis('paiement_introuvable','Aucun abonnement à activer avec cette adresse. Utilise l’adresse email du paiement.',404);
@@ -70,6 +70,6 @@ module.exports=async function handler(req,res){
     res.status(200).json(await generer(body,user.id));
   }catch(error){
     if(!(error instanceof ErreurPortalis)) console.error('Portalis API',{code:error.name==='SyntaxError'?'json':error.message});
-    res.status(error.status||(error instanceof SyntaxError?400:503)).json({code:error.code||'indisponible',erreur:error.status?error.message:'Portalis est temporairement indisponible. Réessaie dans un instant.'});
+    res.status(error.status||(error instanceof SyntaxError?400:503)).json({code:error.code||'indisponible',erreur:error.status?error.message:'ExoDroit IA est temporairement indisponible. Réessaie dans un instant.'});
   }
 };

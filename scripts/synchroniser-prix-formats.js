@@ -40,11 +40,11 @@ function synchroniserPrixQcm(html) {
 }
 
 function synchroniserLiensPortalis(html) {
-  let sortie = html.replace(/<a\b[^>]*href="portalis\.html(?:\?formule=(?:portalis|pro)#choix)?"[^>]*>[\s\S]*?<\/a>/g, (bloc) => {
+  let sortie = html.replace(/<a\b[^>]*href="exodroit\.html(?:\?formule=(?:portalis|pro)#choix)?"[^>]*>[\s\S]*?<\/a>/g, (bloc) => {
     if (bloc.includes('role="menuitem"'))
-      return '<a href="portalis.html" role="menuitem"><span aria-hidden="true">🤖</span> Portalis IA</a>';
+      return '<a href="exodroit.html" role="menuitem"><span aria-hidden="true">🤖</span> ExoDroit IA</a>';
     if (bloc.includes('class="mobile-nav__format"'))
-      return '<a class="mobile-nav__format" href="portalis.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>Portalis IA</span></a>';
+      return '<a class="mobile-nav__format" href="exodroit.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>ExoDroit IA</span></a>';
     return bloc;
   });
   if (!sortie.includes("data-tjd-portalis-formule=")) return sortie;

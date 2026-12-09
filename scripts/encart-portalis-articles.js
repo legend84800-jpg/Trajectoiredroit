@@ -15,7 +15,7 @@ const formules = [
 ];
 
 const cartes = formules.map(({ code, nom, note }) => `
-          <a class="portalis-article__offre" href="/portalis.html?formule=${code}#choix" data-tjd-portalis-formule="${code}">
+          <a class="portalis-article__offre" href="/exodroit.html?formule=${code}#choix" data-tjd-portalis-formule="${code}">
             <span class="portalis-article__offre-entete">
               <strong class="portalis-article__nom">${nom}</strong>
               <span class="portalis-article__prix"><strong>${prixMensuel(code)}</strong> par mois</span>
@@ -28,10 +28,10 @@ const encart = `
     <section class="portalis-article" id="portalis-article" aria-labelledby="portalis-article-titre" data-emplacement="article-portalis">
       <div class="portalis-article__entete">
         <div>
-          <p class="portalis-article__marque">Portalis IA</p>
+          <p class="portalis-article__marque">ExoDroit IA</p>
           <h2 id="portalis-article-titre">L’IA qui te permet de viser 20/20 en droit</h2>
           <ul class="portalis-article__usages" role="list">
-            <li>Envoie le texte de ton arrêt à Portalis pour obtenir un <strong>commentaire d’arrêt entièrement rédigé</strong>.</li>
+            <li>Envoie le texte de ton arrêt à ExoDroit IA pour obtenir un <strong>commentaire d’arrêt entièrement rédigé</strong>.</li>
             <li>Elle rédige également <strong>les cas pratiques, les citations et les commentaires de texte</strong>.</li>
             <li><strong>Entraînée sur plusieurs centaines de copies</strong> que j’ai rédigées moi-même (niveau professeur de droit, ancien major de promo).</li>
           </ul>
@@ -42,7 +42,7 @@ const encart = `
       </div>
       <div class="portalis-article__bas">
         <p><strong>${LIMITES.reponses} réponses</strong> par mois dans chaque formule</p>
-        <a class="portalis-article__abonnement" href="/portalis.html?formule=pro#choix" data-tjd-portalis-formule="pro">S’abonner à Portalis IA · ${prixMensuel('pro')} par mois</a>
+        <a class="portalis-article__abonnement" href="/exodroit.html?formule=pro#choix" data-tjd-portalis-formule="pro">S’abonner à ExoDroit IA · ${prixMensuel('pro')} par mois</a>
       </div>
     </section>
 `;

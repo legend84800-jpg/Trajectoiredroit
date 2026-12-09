@@ -108,7 +108,7 @@
               <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
               <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
               <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
-              <a href="portalis.html" role="menuitem"><span aria-hidden="true">🤖</span> Portalis IA</a>
+              <a href="exodroit.html" role="menuitem"><span aria-hidden="true">🤖</span> ExoDroit IA</a>
 
               <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
               <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
@@ -306,7 +306,7 @@
         <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
         <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
         <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
-        <a class="mobile-nav__format" href="portalis.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>Portalis IA</span></a>
+        <a class="mobile-nav__format" href="exodroit.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>ExoDroit IA</span></a>
 
         <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
         <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
@@ -400,8 +400,8 @@
             <p>Les visites masquées et leurs mesures de navigation dans Atelier Comportement sont conservées pendant <strong>30 jours</strong>, puis supprimées automatiquement. Tu peux aussi demander leur suppression en écrivant à <a href="mailto:julien.prof1@gmail.com">julien.prof1@gmail.com</a>.</p>
           </section>
 
-          <section id="portalis">
-            <h2 class="h3">Tes documents dans Portalis IA</h2>
+          <section id="exodroit">
+            <h2 id="portalis" class="h3">Tes documents dans ExoDroit IA</h2>
             <p>Les textes et les consignes que tu fournis servent à préparer ta réponse. Ils sont envoyés à l’API d’Anthropic.</p><p>Le PDF importé est lu sur notre serveur, puis son fichier est supprimé. Le texte extrait reste disponible pendant une heure pour préparer ton exercice. Le nettoyage des fichiers restants et des textes expirés s’effectue chaque heure.</p>
             <p>Une réponse reste récupérable dans ton espace pendant 24 heures. Elle est ensuite retirée de notre stockage lors du nettoyage horaire.</p><p>Nous conservons les compteurs et les traces de paiement nécessaires au fonctionnement de ton abonnement. Les durées appliquées par Anthropic sont décrites dans sa <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" target="_blank" rel="noopener">politique de conservation des données de l’API</a>.</p>
           </section>
@@ -412,8 +412,8 @@
             <ul style="margin:0; padding-left:20px; color:var(--body)">
               <li><strong>Vercel</strong> (hébergement), États-Unis, conforme au Data Privacy Framework.</li>
               <li><strong>Stripe</strong> (paiements), conforme PCI-DSS niveau 1.</li>
-              <li><strong>Supabase</strong> pour les comptes, les quotas et le stockage temporaire des documents Portalis IA.</li>
-              <li><strong>Anthropic</strong> pour préparer les réponses Portalis IA à partir des textes et des consignes fournis.</li>
+              <li><strong>Supabase</strong> pour les comptes, les quotas et le stockage temporaire des documents transmis à ExoDroit IA.</li>
+              <li><strong>Anthropic</strong> pour préparer les réponses d’ExoDroit IA à partir des textes et des consignes fournis.</li>
               <li><strong>Brevo</strong> (newsletter), France.</li>
               <li><strong>Matomo</strong> (mesure d’audience) et <strong>Atelier Comportement</strong> (relecture de navigation masquée), hébergés sur notre serveur Hostinger au Brésil.</li>
               <li><strong>Google Analytics</strong> (mesure d'audience), Irlande / États-Unis, conforme au Data Privacy Framework.</li>
@@ -439,7 +439,7 @@
             <p>Si tu acceptes la description actuelle de cette collecte dans tes préférences, une référence temporaire peut aussi relier cette visite à son achat confirmé par Stripe. Cette référence expire après vingt-quatre heures.</p>
             <p>Le serveur vérifie le paiement, puis conserve le montant et l’état du remboursement. Une preuve technique remplace ensuite la référence Stripe dans Atelier Comportement. L’identité et l’adresse email restent dans les outils commerciaux.</p>
             <p>Un ancien choix de relecture garde son effet sur la navigation, tandis que ce nouveau rapprochement attend un nouvel accord.</p>
-            <p>La relecture masque les textes des pages, et les champs des formulaires sont bloqués avant l’envoi. L’observation porte ainsi sur les déplacements, les clics et les mesures techniques. Les espaces de compte et Portalis sont exclus, comme les pages de confirmation d’achat ou d’avis.</p>
+            <p>La relecture masque les textes des pages, et les champs des formulaires sont bloqués avant l’envoi. L’observation porte ainsi sur les déplacements, les clics et les mesures techniques. Les espaces de compte et ExoDroit IA sont exclus, comme les pages de confirmation d’achat ou d’avis.</p>
             <p>Ce choix reste distinct de Google Analytics et de la publicité. Tu peux donc autoriser la relecture seule dans tes préférences. Si tu retires ton accord, l’enregistrement s’arrête et les observations encore présentes dans ton navigateur sont effacées. Les observations déjà reçues sont toutefois conservées pendant 30 jours au maximum.</p>
             <p>Quand tu remplis un formulaire du site pour recevoir un corrigé, une fiche ou un plan, le serveur dépose aussi un cookie qui garde ton adresse email pendant six mois. Ce cookie sert seulement aux rappels de paiement. En effet, si tu commences un achat sans le terminer, il permet de t’envoyer deux rappels au maximum, puisque tu as accepté les emails de Trajectoire Droit en validant le formulaire. Pour effacer ce cookie, il suffit de supprimer les cookies du site dans ton navigateur. De plus, un clic sur le lien de désinscription d’un de nos emails arrête ces rappels.</p>
             <p>Le site utilise aussi Matomo, un outil de mesure d'audience hébergé sur notre propre serveur et non chez Google. Il ne pose aucun cookie sur ton navigateur et ne transmet aucune donnée à un tiers, ce qui lui permet de fonctionner sans ton accord, conformément aux règles de la CNIL (l'autorité qui protège les données personnelles en France) pour ce type d'outil. Cet outil nous sert uniquement à savoir combien de personnes visitent le site et quelles pages elles lisent, sans jamais savoir qui tu es.</p>

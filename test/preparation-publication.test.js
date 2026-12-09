@@ -90,7 +90,7 @@ test('les inclusions du panier sont publiées sans les références des fichiers
   assert.ok(enTetes.some(({ key, value }) => key === 'Cache-Control' && value.includes('must-revalidate')));
 });
 
-test('les articles d’arrêt et de décision affichent chacun les trois cartes Portalis', (t) => {
+test('les articles d’arrêt et de décision affichent chacun les trois cartes ExoDroit IA', (t) => {
   const p = projet(t);
   const contenu = '<main><article>Le contenu de l’article</article></main>';
   for (const page of ['arret-exemple.html', 'decision-exemple.html', 'blog.html']) {
@@ -102,7 +102,7 @@ test('les articles d’arrêt et de décision affichent chacun les trois cartes 
     assert.equal([...rendu.matchAll(/id="portalis-article"/g)].length, 1);
     assert.match(rendu, /<section class="portalis-article"[\s\S]*?<\/section>\s*<\/main>/);
     assert.deepEqual(
-      [...rendu.matchAll(/<a class="portalis-article__offre" href="\/portalis\.html\?formule=([a-z]+)#choix" data-tjd-portalis-formule="\1">/g)].map((m) => m[1]),
+      [...rendu.matchAll(/<a class="portalis-article__offre" href="\/exodroit\.html\?formule=([a-z]+)#choix" data-tjd-portalis-formule="\1">/g)].map((m) => m[1]),
       ['portalis', 'classique', 'pro'],
     );
     assert.match(rendu, /<a class="portalis-article__abonnement" [^>]*data-tjd-portalis-formule="pro"/);

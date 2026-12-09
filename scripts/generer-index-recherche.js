@@ -18,7 +18,7 @@ function categorie(nom) {
   if (/^(methode-|methodologie|fiche-arrets)/.test(nom)) return 'Méthode';
   if (/corrige|annales|cas-pratique|dissertation|commentaire-arret/.test(nom)) return 'Exercice corrigé';
   if (/^(quiz-|jeu)/.test(nom)) return 'Outil gratuit';
-  if (/^(formations|cours-|pack-|majeures|revisions|flashcards|portalis|top-ventes)/.test(nom)) return 'Cours et fiches';
+  if (/^(formations|cours-|pack-|majeures|revisions|flashcards|exodroit|top-ventes)/.test(nom)) return 'Cours et fiches';
   return 'Page';
 }
 
@@ -147,7 +147,7 @@ function construireIndex(racine) {
       t: titre,
       u: nom === 'index.html' ? '/' : '/' + nom,
       c: categorie(nom),
-      k: h1 + ' ' + nom.replace(/\.html$/, '').replace(/-/g, ' '),
+      k: h1 + ' ' + nom.replace(/\.html$/, '').replace(/-/g, ' ') + (nom === 'exodroit.html' ? ' exo droit exodroitia portalis' : ''),
       ...(guides.has(nom) ? { g: guides.get(nom) } : {}),
     });
     const guide = guideIndexe(html, nom);

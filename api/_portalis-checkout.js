@@ -23,7 +23,7 @@ async function configurationPortail(stripe) {
   const found=configs.data.find(c=>c.metadata?.portalis==='v1');
   if(found) return found.id;
   const config=await stripe.billingPortal.configurations.create({metadata:{portalis:'v1'},
-    business_profile:{headline:'Ton abonnement Portalis IA'},
+    business_profile:{headline:'Ton abonnement ExoDroit IA'},
     features:{customer_update:{enabled:false},invoice_history:{enabled:true},payment_method_update:{enabled:true},
       subscription_cancel:{enabled:true,mode:'at_period_end'},subscription_update:{enabled:false}}},
     {idempotencyKey:'portalis-portal-v1'});
@@ -79,7 +79,7 @@ async function checkout(req,res,body) {
     const recharge=body.type==='portalis_recharge';
     const portail=body.type==='portal';
     const user=req.headers.authorization||recharge||portail?await authentifier(req):null;
-    if(!ABONNEMENTS_OUVERTS&&body.type!=='portal') throw new ErreurPortalis('offre_en_preparation','Les abonnements Portalis IA seront disponibles prochainement.',503);
+    if(!ABONNEMENTS_OUVERTS&&body.type!=='portal') throw new ErreurPortalis('offre_en_preparation','Les abonnements ExoDroit IA seront disponibles prochainement.',503);
     const emailInvite=user?'':adressePaiement(body.emailAchat);
     const formule=body.formule;
     if(!portail&&!formuleValide(formule)) throw new ErreurPortalis('formule','Choisis une formule.');
@@ -90,7 +90,7 @@ async function checkout(req,res,body) {
     if (portail) {
       if(!current?.stripe_customer_id) throw new ErreurPortalis('abonnement_absent','Aucun abonnement à gérer.');
       const portal=await stripe.billingPortal.sessions.create({customer:current.stripe_customer_id,
-        configuration:await configurationPortail(stripe),return_url:`${ORIGIN}/portalis.html#espace`});
+        configuration:await configurationPortail(stripe),return_url:`${ORIGIN}/exodroit.html#espace`});
       res.status(200).json({url:portal.url}); return;
     }
     const nombre=recharge?Number(body.nombre):undefined;
@@ -120,7 +120,7 @@ async function checkout(req,res,body) {
     if(!recharge&&email){
       const sessions=await sessionsPortalis(stripe,email);
       if(sessions.some(session=>abonnementAGerer(session.subscription)))
-        throw new ErreurPortalis('abonnement_existant','Cette adresse est déjà liée à un abonnement Portalis. Ouvre ton espace pour gérer ta formule.',409);
+        throw new ErreurPortalis('abonnement_existant','Cette adresse est déjà liée à un abonnement ExoDroit IA. Ouvre ton espace pour gérer ta formule.',409);
     }
     const metadata={portalis:recharge?'recharge':'abonnement',...(user?{supabase_user_id:user.id}:{invite:'1'}),formule,
       ...(recharge?{nombre:String(nombre)}:{accord_vente:'checkout'})};
@@ -134,11 +134,11 @@ async function checkout(req,res,body) {
       locale:'fr',payment_method_types:['card'],wallet_options:{link:{display:'never'}},
       line_items:[{price:await prixStripe(stripe,formule,nombre),quantity:1}],metadata,
       ...(!recharge?{subscription_data:{metadata}}:{}),
-      success_url:`${ORIGIN}/portalis.html?session_id={CHECKOUT_SESSION_ID}#espace`,
-      cancel_url:recharge?`${ORIGIN}/portalis.html#espace`:`${ORIGIN}/portalis.html#formules`,expires_at:Math.floor(debut/1000)+3600,
+      success_url:`${ORIGIN}/exodroit.html?session_id={CHECKOUT_SESSION_ID}#espace`,
+      cancel_url:recharge?`${ORIGIN}/exodroit.html#espace`:`${ORIGIN}/exodroit.html#formules`,expires_at:Math.floor(debut/1000)+3600,
       custom_text:{submit:{message:recharge?'Cette recharge est un achat ponctuel. Elle reste disponible avec la même formule active.':LIMITES.reponses+' réponses par période mensuelle. Résiliation depuis ton espace, avec accès jusqu’à la fin de la période payée.'}}};
     if(!recharge) {
-      params.custom_text.submit.message += ` [Lis les conditions de vente de Portalis IA](${ORIGIN}/cgu.html#portalis).`;
+      params.custom_text.submit.message += ` [Lis les conditions de vente d’ExoDroit IA](${ORIGIN}/cgu.html#exodroit).`;
       params.custom_fields=[{
         key:'conditionsvente',label:{type:'custom',custom:'Conditions de vente'},
         type:'dropdown',optional:false,

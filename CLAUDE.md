@@ -62,8 +62,8 @@ Stocke les fichiers payants en privé. Les acheteurs reçoivent leurs liens d’
 | Dossier | Contenu |
 |---|---|
 | racine | les pages HTML, une par produit, matière ou page pilier |
-| `api/` | fonctions serverless Vercel (Stripe, webhooks, leads, méthodes Portalis) |
+| `api/` | fonctions serverless Vercel (Stripe, webhooks, leads, méthodes ExoDroit IA) |
 | `assets/` | `css/style.css`, `js/main.js`, `js/achat.js`, images |
-| `supabase/` | comptes utilisateurs et essais gratuits de Portalis |
+| `supabase/` | comptes utilisateurs et essais gratuits d’ExoDroit IA |
 | `seo-reports/` | sorties des routines SEO, pas du contenu servi |
 | `brouillons/` | travail en cours, jamais publié tel quel |

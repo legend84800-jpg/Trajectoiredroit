@@ -73,7 +73,7 @@ function renderComparateur() {
     const supports = besoin.supports.map((s) => {
       const prix = prixSupport(s);
       if (s.choixMatieres) return `<li>${renderChoixMatieres(s, prix)}</li>`;
-      const achat = s.portalis ? ` data-tjd-portalis-formule="pro" aria-label="S’abonner à Portalis IA Élite pour ${escape(prix)}"` : "";
+      const achat = s.portalis ? ` data-tjd-portalis-formule="pro" aria-label="S’abonner à ExoDroit IA Élite pour ${escape(prix)}"` : "";
       return `<li><a href="${escape(s.href)}"${achat}>${escape(s.nom)}</a>${s.portalis ? " " : ""}<span class="compare-needs__price">${escape(prix)}</span></li>`;
     }).join("");
     const lien = besoin.lien ? ` <a href="${escape(besoin.lien.href)}">${escape(besoin.lien.nom)}</a>` : "";

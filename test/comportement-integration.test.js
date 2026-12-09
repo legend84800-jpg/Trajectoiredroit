@@ -315,7 +315,7 @@ test('la préférence publiée et le détail d’événement ne peuvent pas chan
 
 for (const address of [
   'https://trajectoiredroit.com/mon-compte.html',
-  'https://trajectoiredroit.com/portalis.html',
+  'https://trajectoiredroit.com/exodroit.html',
   'https://trajectoiredroit.com/connexion.html',
   'https://trajectoiredroit.com/merci.html',
   'https://trajectoiredroit.com/merci-achat.html?session_id=cs_factice',
@@ -401,12 +401,12 @@ test('Vercel transfère le préfixe isolé sans remplacer les routes Conversion'
   assert.equal(config.rewrites.find((rule) => rule.source === '/public/:path*').destination, 'https://stats.trajectoiredroit.com/public/:path*');
 });
 
-test('la couverture du consentement est conservée et Portalis reste exclu', () => {
+test('la couverture du consentement est conservée et ExoDroit IA reste exclu', () => {
   let references = 0;
   for (const file of fs.readdirSync(root).filter((name) => name.endsWith('.html'))) {
     const html = fs.readFileSync(path.join(root, file), 'utf8');
     references += (html.match(/assets\/js\/cookie-consent\.js\?v=[a-f0-9]+/g) || []).length;
   }
   assert.ok(references >= 340, 'Couverture des pages publiques existantes conservée');
-  assert.ok(!fs.readFileSync(path.join(root, 'portalis.html'), 'utf8').includes('cookie-consent.js'));
+  assert.ok(!fs.readFileSync(path.join(root, 'exodroit.html'), 'utf8').includes('cookie-consent.js'));
 });

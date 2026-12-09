@@ -13,7 +13,7 @@ const CONTEXTE=[
 
 const METHODE_SKILL='Applique les fichiers du skill correspondant à l’exercice et les règles de Rédaction Julien. Les autres supports servent à compléter le fond et les exemples. En cas d’écart de méthode, suis le skill correspondant à l’exercice. Les tâches de fabrication et de publication du PDF relèvent du catalogue de Julien.';
 const METHODE_PROJET=['Les instructions du projet ChatGPT de Julien fixent la méthode du commentaire d’arrêt comparé. Si une autre méthode donne une consigne différente, les instructions du projet s’appliquent.', 'Les quatre exemples des séances 5 à 8 montrent comment appliquer les instructions du projet. Rédaction Julien s’applique à la rédaction et à la relecture.'].join('\n\n');
-const SORTIE='Dans Portalis, la réponse s’affiche en Markdown simple. Relis-la, puis rends-la sans balises HTML.';
+const SORTIE='Dans ExoDroit IA, la réponse s’affiche en Markdown simple. Relis-la, puis rends-la sans balises HTML.';
 
 const TACHES={
   'fiche-detaillee':'Rédige une fiche détaillée sur le thème demandé avec la méthode de création de fiches détaillées. Si la demande couvre une matière entière, organise d’abord ses chapitres et délimite précisément la partie développée dans la réponse.',

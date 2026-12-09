@@ -47,7 +47,7 @@ function navigateur({search='?mode=corriger',connecte=true,abonnement,horlogeSim
   const storage={getItem:k=>stockage.get(k)||null,setItem:(k,v)=>stockage.set(k,v),removeItem:k=>stockage.delete(k)};
   const sb={auth:{onAuthStateChange(fn){changementSession=fn;},getSession:async()=>({data:{session:connecte?session:null}})},
     storage:{from:()=>({uploadToSignedUrl:async()=>({})})}};
-  const location={search,pathname:'/portalis.html',assign:url=>destinations.push(url)};
+  const location={search,pathname:'/exodroit.html',assign:url=>destinations.push(url)};
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../assets/js/portalis.js'),'utf8'),{document,location,history:{replaceState:(_state,_title,url)=>historique.push(url)},localStorage:storage,sessionStorage:storage,AbortController,URL,URLSearchParams,Intl,console,
     Date:horlogeSimulee?DateSimulee:Date,setTimeout:horlogeSimulee?planifier:setTimeout,clearTimeout:horlogeSimulee?id=>minuteries.delete(id):clearTimeout,
     crypto:{randomUUID:()=> '20000000-0000-4000-8000-000000000001'},window:{supabase:{createClient:()=>sb},location},fetch:async(url,options)=>{
@@ -61,7 +61,7 @@ function navigateur({search='?mode=corriger',connecte=true,abonnement,horlogeSim
       return {ok:true,json:async()=>({url:'https://checkout.stripe.com/c/pay/fixture'})};
     if(['synchroniser','retrouver_abonnement'].includes(body?.action))
       return {ok:true,json:async()=>({...state,actif:true,formule:'pro'})};
-    const data=url.includes('configuration')?{abonnementsOuverts:true,formules:{portalis:{nom:'Portalis IA',prix:800,recharges:{}},classique:{nom:'Classique',prix:1200,recharges:{}},pro:{nom:'Pro',prix:1800,recharges:{}}}}:url==='/api/create-checkout'?{termine:true,etat:{...state,formule:'pro'}}:body?{reponse:'Une correction complète.\n\n## Estimation indicative · 14/20',etat:{...state,restant:59}}:state;
+    const data=url.includes('configuration')?{abonnementsOuverts:true,formules:{portalis:{nom:'ExoDroit IA',prix:800,recharges:{}},classique:{nom:'Classique',prix:1200,recharges:{}},pro:{nom:'Pro',prix:1800,recharges:{}}}}:url==='/api/create-checkout'?{termine:true,etat:{...state,formule:'pro'}}:body?{reponse:'Une correction complète.\n\n## Estimation indicative · 14/20',etat:{...state,restant:59}}:state;
     return {ok:true,json:async()=>data};
   }});
   return {node,posts,destinations,historique,avancer,choisirExercice,echouerProchainImport:()=>{echecImport=true;},deconnecter:()=>changementSession('SIGNED_OUT',null)};
@@ -188,7 +188,7 @@ test('un abonné voit les 10 euros de différence avant de payer et retrouve ses
 
 test('les liens de repli de l’accueil ouvrent Stripe pour la bonne formule',async()=>{
   const accueil=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-  const liens=[...accueil.matchAll(/class="ph-plan-link" href="portalis\.html\?formule=([a-z]+)#choix" aria-label="Choisir ([^"]+)" data-tjd-portalis-formule="\1">/g)];
+  const liens=[...accueil.matchAll(/class="ph-plan-link" href="exodroit\.html\?formule=([a-z]+)#choix" aria-label="Choisir ([^"]+)" data-tjd-portalis-formule="\1">/g)];
   assert.deepEqual(liens.map(([,code,nom])=>[code,nom]),[['portalis','Classique'],['classique','Expert'],['pro','Élite']]);
   for(const [,code] of liens){
     const {node,posts,destinations}=navigateur({search:`?formule=${code}`,abonnement:{actif:false}});
@@ -200,7 +200,7 @@ test('les liens de repli de l’accueil ouvrent Stripe pour la bonne formule',as
   }
 });
 
-test('un clic sur une carte Portalis ouvre Stripe sans formulaire intermédiaire',async()=>{
+test('un clic sur une carte ExoDroit IA ouvre Stripe sans formulaire intermédiaire',async()=>{
   const {node,posts,destinations}=navigateur({search:'',connecte:false});
   await attendre();
   node('choisir-pro').click();
@@ -222,7 +222,7 @@ test('le retour Stripe propose la connexion puis active le paiement conservé',a
   assert.equal(invite.node('connexion').href,`mon-compte.html?retour=portalis&session_id=${sid}`);
   assert.deepEqual(invite.posts,[]);
   assert.deepEqual(connecte.posts,[{action:'synchroniser',sessionId:sid}]);
-  assert.deepEqual(connecte.historique,['/portalis.html#espace']);
+  assert.deepEqual(connecte.historique,['/exodroit.html#espace']);
   assert.equal(connecte.node('travailMessage').textContent,'Ton abonnement est disponible.');
 });
 
