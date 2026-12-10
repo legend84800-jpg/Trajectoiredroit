@@ -148,4 +148,24 @@ function rendreEvaluation(evaluation,sujet){
   const origine=evaluation.origine==='fourni'?'Le calcul suit le barème fourni.':evaluation.origine==='mixte'?'Le barème partiel est complété par des critères proposés.\n\n'+evaluation.hypotheses:'Le calcul suit une grille proposée pour cette estimation.';
   return `## Estimation indicative · ${n(note)}/20\n\n${origine}\n\n${criteres}\n\nTotal du barème · ${n(total)}/${n(maximum)}.\n\nCette estimation porte sur la copie originale envoyée. Les réécritures proposées dans le rapport restent distinctes du travail évalué.`;
 }
-module.exports={METHODE,SCHEMA_RAPPORT,consignesRelecture,formaterCopie,retirerEvaluation,verifierCitations,verifierEvaluation,rendreEvaluation};
+function preparerRelectureEvaluation(evaluation, sujet) {
+  const version = structuredClone(evaluation);
+  const champs = [];
+  if (version.origine === 'non_estimable') champs.push([version, 'appreciation']);
+  if (version.origine === 'mixte') champs.push([version, 'hypotheses']);
+  for (const critere of version.criteres) {
+    if (version.origine !== 'fourni' && critere.origine !== 'fourni') champs.push([critere, 'intitule']);
+    champs.push([critere, 'justification']);
+    for (const retrait of critere.retraits) champs.push([retrait, 'motif']);
+  }
+  return {
+    textes: champs.map(([objet, cle]) => objet[cle]),
+    rendre(textes) {
+      if (!Array.isArray(textes) || textes.length !== champs.length ||
+          textes.some(texte => typeof texte !== 'string' || !texte.trim())) throw Error('redaction_evaluation_incomplete');
+      for (const [index, [objet, cle]] of champs.entries()) objet[cle] = textes[index].trim();
+      return '\n\n' + rendreEvaluation(version, sujet);
+    },
+  };
+}
+module.exports={METHODE,SCHEMA_RAPPORT,consignesRelecture,formaterCopie,retirerEvaluation,verifierCitations,verifierEvaluation,rendreEvaluation,preparerRelectureEvaluation};

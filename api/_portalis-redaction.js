@@ -1,8 +1,21 @@
 const {createHash,createHmac}=require('node:crypto');
 const {MODELE_RELECTURE}=require('./_portalis-config');
+const {retirerEvaluation} = require('./_portalis-correction');
 const {sha256:version}=require('./_portalis-skills-manifest.json');
 
 const ETAPES=['vale','anti-ia','style-positif'];
+const FORMAT_CORRECTION = {
+  type: 'json_schema',
+  schema: {
+    type: 'object',
+    properties: {
+      reponse: {type: 'string'},
+      textesEvaluation: {type: 'array', items: {type: 'string'}},
+    },
+    required: ['reponse', 'textesEvaluation'],
+    additionalProperties: false,
+  },
+};
 const INSTRUCTIONS=[
   'Relis ce texte du point de vue de l’étudiant. Applique la checklist de Rédaction Julien à chaque phrase. Reprends ensuite la réponse entière et corrige ce qui manque de clarté.',
   'Vérifie les passages où l’étudiant doit deviner qui agit ou quelles conséquences suivent. Conserve les citations fidèles au dossier et les différences de droit qui changent la solution.',
@@ -35,15 +48,20 @@ async function verifierTexte(texte){
   return donnees;
 }
 
-async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',consigne='',verifierStructure},controle=verifierTexte){
+async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,consigne='',verifierStructure},controle=verifierTexte){
   const usage={input_tokens:0,output_tokens:0};
   let rapport=verifierStructure?.(reponse)||'';
+  let textesEvaluation = note?.textes;
+  let renduEvaluation = note ? note.rendre(textesEvaluation) : '';
   for(let passage=0;passage<3;passage++){
     const system=INSTRUCTIONS.join('\n\n')+'\n\n'+consigne+'\n\n'+style;
-    const message=JSON.stringify({dossier,reponse,annexes,rapport});
-    const budgetRelecture=Math.max(16000,Math.ceil(reponse.length/2)+10000);
+    const message = JSON.stringify({ dossier, reponse, annexes, rapport,
+      ...(note ? { renduEvaluation, textesEvaluation } : {}),
+    });
+    const budgetRelecture = Math.max(16000, Math.ceil((reponse.length + renduEvaluation.length) / 2) + 10000);
     const resultat=await appeler('',{
-      model:MODELE_RELECTURE,stream:true,thinking:{type:'adaptive'},output_config:{effort:'low'},
+      model:MODELE_RELECTURE,stream:true,thinking:{type:'adaptive'},
+      output_config: { effort: 'low', ...(note ? { format: FORMAT_CORRECTION } : {}) },
       system:[{type:'text',text:system,cache_control:{type:'ephemeral'}}],
       messages:[{role:'user',content:message}],
       max_tokens: Math.min(60000,budgetRelecture+passage*5000),
@@ -54,16 +72,32 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',consig
       usage[cle]+=nombre;
     }
     if(resultat.stop_reason==='max_tokens')continue;
-    const corrige=resultat.content?.filter(bloc=>bloc.type==='text').map(bloc=>bloc.text).join('\n\n').trim();
-    if(resultat.stop_reason!=='end_turn'||!corrige||corrige.length<20||corrige.length+annexes.length>100000)
-      throw Object.assign(Error('relecture_redaction_incomplete'),{raison:resultat.stop_reason||'contenu'});
+    const brut = resultat.content?.filter(bloc=>bloc.type==='text').map(bloc=>bloc.text).join('\n\n').trim();
+    if (resultat.stop_reason !== 'end_turn' || !brut)
+      throw Object.assign(Error('relecture_redaction_incomplete'), { raison: resultat.stop_reason || 'contenu' });
+    let corrige = brut;
+    if (note) {
+      try {
+        const version = JSON.parse(brut);
+        if (!version || typeof version.reponse !== 'string') throw Error('relecture_redaction_incomplete');
+        renduEvaluation = note.rendre(version.textesEvaluation);
+        textesEvaluation = version.textesEvaluation;
+        corrige = retirerEvaluation(version.reponse);
+      } catch (error) {
+        if (!(error instanceof SyntaxError) && !['redaction_evaluation_incomplete', 'relecture_redaction_incomplete'].includes(error.message)) throw error;
+        rapport = 'redaction_evaluation_incomplete';
+        continue;
+      }
+    }
+    if (corrige.length < 20 || corrige.length + renduEvaluation.length + annexes.length > 100000)
+      throw Object.assign(Error('relecture_redaction_incomplete'), { raison: 'contenu' });
     const problemeStructure=verifierStructure?.(corrige);
     if(problemeStructure){
       reponse=corrige;
       rapport=problemeStructure;
       continue;
     }
-    const finale=corrige+annexes;
+    const finale = corrige + renduEvaluation + annexes;
     const verification=await controle(finale);
     if(verification.valide)return {reponse:finale,usage};
     reponse=corrige;

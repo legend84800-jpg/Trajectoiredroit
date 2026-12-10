@@ -101,12 +101,17 @@ def verifier(texte, fichiers, executable):
             ("style-positif", [sys.executable, "verificateur_style_positif.py", "reponse.md", "--json"]),
         )
         etapes = []
+        echecs = []
         for nom, commande in commandes:
             test = subprocess.run(commande, cwd=dossier, capture_output=True, text=True, timeout=10)
             etapes.append(nom)
             if test.returncode != 0:
-                rapport = (test.stdout or test.stderr).replace(dossier + "/", "")[:6000]
-                return {"valide": False, "etapes": etapes, "rapport": rapport}
+                rapport = (test.stdout or test.stderr).replace(dossier + "/", "")
+                echecs.append((nom, rapport))
+    if echecs:
+        taille_rapport = 5800 // len(echecs)
+        rapport = "\n\n".join(f"{nom}\n{detail[:taille_rapport]}" for nom, detail in echecs)
+        return {"valide": False, "etapes": etapes, "rapport": rapport}
     return {"valide": True, "etapes": etapes}
 
 

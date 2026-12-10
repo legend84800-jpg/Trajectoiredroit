@@ -1,6 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const correction=require('../api/_portalis-correction');
 const config=require('../api/_portalis-config');
+const {relireEtVerifier} = require('../api/_portalis-redaction');
 const USER='10000000-0000-4000-8000-000000000001',ID='20000000-0000-4000-8000-000000000001',PDF='30000000-0000-4000-8000-000000000001';
 const sujet='Sujet fourni. Explique la réponse du juge à partir de cette décision.';
 const copie='La Cour rejette la demande pour le motif indiqué dans la décision.';
@@ -10,7 +11,7 @@ const proposition=()=>({origine:'propose',extraitBareme:'',criteres:[critere('Dr
 function charger({docs=[],rpc,fetch}={}){
   const fichier=path.join(__dirname,'../api/_portalis-generation.js'),real=require('node:module').createRequire(fichier),module={exports:{}};
   const store={...real('./_portalis-store'),documents:async(_user,ids)=>docs.filter(d=>ids.includes(d.id)),rpc:rpc||(async()=>({}))};
-  const requireStub=n=>n==='./_portalis-skills'?{chargerMethode:async()=>({system:'',style:''})}:n==='./_portalis-redaction'?{relireEtVerifier:async(_,{reponse,annexes=''})=>({reponse:reponse+annexes,usage:{input_tokens:0,output_tokens:0}})}:n==='./_portalis-store'?store:n==='./_portalis-corpus'?{...real(n),rechercher:async()=>({version:'test',passages:[]})}:real(n);requireStub.resolve=real.resolve;
+  const requireStub=n=>n==='./_portalis-skills'?{chargerMethode:async()=>({system:'',style:''})}:n==='./_portalis-redaction'?{relireEtVerifier:async(_,{reponse,annexes='',note})=>({reponse:reponse+(note?note.rendre(note.textes):'')+annexes,usage:{input_tokens:0,output_tokens:0}})}:n==='./_portalis-store'?store:n==='./_portalis-corpus'?{...real(n),rechercher:async()=>({version:'test',passages:[]})}:real(n);requireStub.resolve=real.resolve;
   vm.runInNewContext(fs.readFileSync(fichier,'utf8'),{module,require:requireStub,Buffer,AbortSignal,setTimeout,clearTimeout,URLSearchParams,console:{error(){}},process:{env:{ANTHROPIC_API_KEY:'fixture'}},fetch});return module.exports;
 }
 const demande=extra=>({mode:'corriger',exercice:'fiche',demandeId:ID,texte:sujet,copie,...extra});
@@ -76,6 +77,37 @@ test('un barème partiel complété garde les critères proposés visibles',()=>
   assert.match(correction.rendreEvaluation(e,[texte]),/Critère complémentaire proposé/);
   delete e.hypotheses;assert.throws(()=>correction.verifierEvaluation(e,[texte]),/bareme_mixte_invalide/);
 });
+test('la relecture améliore les justifications de la note sans recalculer les points', async () => {
+  const evaluation = proposition();
+  const note = correction.preparerRelectureEvaluation(evaluation, [sujet]);
+  const phrase = evaluation.criteres[0].justification;
+  const versionRelue = evaluation.criteres[1].justification;
+  const controles = [];
+  let tentatives = 0;
+  const resultat = await relireEtVerifier(async (_, requete) => {
+    const message = JSON.parse(requete.messages[0].content);
+    assert.equal(requete.output_config.format.type, 'json_schema');
+    tentatives++;
+    const textesEvaluation = tentatives === 1 ? message.textesEvaluation
+      : message.textesEvaluation.map(texte => texte === phrase ? versionRelue : texte);
+    return {
+      stop_reason: 'end_turn',
+      content: [{ type: 'text', text: JSON.stringify({ reponse: feedback, textesEvaluation }) }],
+      usage: { input_tokens: 100, output_tokens: 150 },
+    };
+  }, { reponse: feedback, style: '', dossier: sujet, note }, async texte => {
+    controles.push(texte);
+    return { valide: !texte.includes(phrase), etapes: ['vale','anti-ia','style-positif'], rapport: 'style-positif' };
+  });
+  assert.equal(controles.length, 2);
+  assert.equal(resultat.reponse, controles[1]);
+  assert.match(resultat.reponse, /Estimation indicative · 15\/20/);
+  assert.match(resultat.reponse, /Droit · 6\/8/);
+  assert.ok(resultat.reponse.includes(versionRelue));
+  assert.equal(evaluation.criteres[0].justification, phrase);
+  assert.throws(() => note.rendre([]), /redaction_evaluation_incomplete/);
+});
+
 test('une lecture insuffisante ne devient pas une note nulle',()=>{
   const e={origine:'non_estimable',extraitBareme:'',criteres:[],appreciation:'Une page du développement manque dans le document disponible.'};
   assert.equal(correction.verifierEvaluation(e,[]).note,null);assert.match(correction.rendreEvaluation(e,[]),/Estimation indisponible/);assert.doesNotMatch(correction.rendreEvaluation(e,[]),/0\/20/);

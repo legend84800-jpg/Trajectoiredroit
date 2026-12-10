@@ -172,17 +172,47 @@ async function generer(body,user) {
     const corriger=preparation.mode==='corriger',compare=body.exercice==='commentaire-compare',relecture=compare||corriger,pro=reservation.formule==='pro',budget=budgetSortie(body.exercice,reservation.formule,preparation.mode);
     const examen=preparation.style&&!compare?await examinerSources(appeler,preparation.messages):null;
     const decisionAFaireVerifier=body.exercice.startsWith('fiche-')&&preparation.sourcesSujet.some(texte=>REFERENCE_ARRET.test(texte));
+    const redactionEliteLongue = pro && !corriger && REDACTION_ELITE_LONGUE.exercices.includes(body.exercice);
     const outputConfig = { effort: plan.effort };
     if (pro && corriger) {
       outputConfig.task_budget = { type: 'tokens', total: Math.max(24000, compte.input_tokens + 16000) };
-    } else if (pro && REDACTION_ELITE_LONGUE.exercices.includes(body.exercice)) {
+    } else if (redactionEliteLongue) {
       outputConfig.task_budget = { type: 'tokens', total: REDACTION_ELITE_LONGUE.cible };
     }
-    const resultat=await genererAvecRecherche(appeler,{model:MODELE,system:preparation.style?
-        [{type:'text',text:preparation.system,cache_control:{type:'ephemeral'}}]:preparation.system,messages:preparation.messages,
-      max_tokens:relecture?budget-20000-usageRecherche.output_tokens:budget,stream:true,thinking:{type:'adaptive'},
-      output_config:outputConfig},
-      {timeoutMs:Math.min(relecture?400000:DELAI_TOTAL,DELAI_TOTAL-(Date.now()-debut)),lireSources:compare||decisionAFaireVerifier,autoriser:compare||decisionAFaireVerifier||(examen?.chercher??true),...(relecture?{allowedDomains:DOMAINES_JURIDIQUES,budgetTotal:budget-20000-usageRecherche.output_tokens}:{})});
+    const plafondRedaction = relecture ? budget - 20000 - usageRecherche.output_tokens : budget;
+    const requeteRedaction = {
+      model: MODELE,
+      system: preparation.style
+        ? [{ type: 'text', text: preparation.system, cache_control: { type: 'ephemeral' } }]
+        : preparation.system,
+      messages: preparation.messages,
+      max_tokens: plafondRedaction,
+      stream: true,
+      thinking: { type: 'adaptive' },
+    };
+    const lancerRedaction = configuration => genererAvecRecherche(appeler, {
+      ...requeteRedaction,
+      output_config: configuration,
+    }, {
+      timeoutMs: Math.max(1, Math.min(relecture ? 400000 : DELAI_TOTAL, DELAI_TOTAL - (Date.now() - debut))),
+      lireSources: compare || decisionAFaireVerifier,
+      autoriser: compare || decisionAFaireVerifier || (examen?.chercher ?? true),
+      ...(relecture ? { allowedDomains: DOMAINES_JURIDIQUES, budgetTotal: plafondRedaction } : {}),
+    });
+    let resultat;
+    try {
+      resultat = await lancerRedaction(outputConfig);
+    } catch (error) {
+      if (!redactionEliteLongue || error.message !== 'reponse_incomplete' ||
+          !['max_tokens', 'budget_depasse', 'budget_epuise'].includes(error.raison)) throw error;
+
+      etape = 'redaction_reprise';
+      tracer();
+      resultat = await lancerRedaction({ ...outputConfig, effort: 'high' });
+      resultat.usage.input_tokens += error.usage.input_tokens;
+      resultat.usage.output_tokens += error.usage.output_tokens;
+      etape = 'redaction';
+    }
     for(const cle of ['input_tokens','output_tokens'])resultat.usage[cle]+=usageRecherche[cle]+(examen?.usage[cle]||0);
     let reponse=resultat.reponse;
     if (resultat.stop_reason!=='end_turn'||reponse.length<20) throw new Error('reponse_incomplete');
@@ -210,15 +240,23 @@ async function generer(body,user) {
         if(resultat.usage.output_tokens>budget)throw Error('reponse_incomplete');
       }
     }
-    const note=corriger?'\n\n'+correctionCopie.rendreEvaluation(evaluation,preparation.sourcesSujet):'';
-    const annexes=note+(decisions.length?formaterSources(decisions):'');
+    const note = corriger ? correctionCopie.preparerRelectureEvaluation(evaluation, preparation.sourcesSujet) : undefined;
+    const annexes = decisions.length ? formaterSources(decisions) : '';
     etape='redaction_julien';tracer();
     const fiche=FORMATS.includes(body.exercice);
     const consigne=fiche?PLAN_FICHE+'\n\nConserve le plan lorsqu’il est conforme. Rattache les paragraphes au titre qui les développe.':annexes?'Relis la réponse principale. Le serveur ajoute les annexes fournies après la réponse.':'';
+    const verifierStructure = fiche ? verifierPlanFiche : corriger ? texte => {
+      try {
+        correctionCopie.verifierCitations(texte, preparation.sourcesCopie);
+        return '';
+      } catch (error) {
+        return error.message;
+      }
+    } : undefined;
     const controle=await relireEtVerifier(appeler,{
-      reponse,style:preparation.style,dossier:preparation.messages[0].content+sourcesVerifiees,annexes,
+      reponse,style:preparation.style,dossier:preparation.messages[0].content+sourcesVerifiees,annexes,note,
       consigne:[consigne,preparation.methodeProjet].filter(Boolean).join('\n\n'),
-      ...(fiche?{verifierStructure:verifierPlanFiche}:{}),
+      verifierStructure,
     });
     reponse=controle.reponse;
     for(const cle of ['input_tokens','output_tokens'])resultat.usage[cle]+=controle.usage[cle];

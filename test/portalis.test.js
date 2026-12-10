@@ -200,6 +200,39 @@ test('une réponse tronquée restitue la réservation et ne se termine jamais',a
   await assert.rejects(generation.generer({exercice:'cas',demandeId:ID,texte:'Un sujet suffisamment long pour être traité.'},USER),{code:'generation_echouee'});
   assert.ok(calls.includes('portalis_echouer'));assert.ok(!calls.includes('portalis_terminer'));
 });
+test('une rédaction Élite tronquée peut reprendre sans deuxième débit', async () => {
+  const appels = [], efforts = [];
+  const generation = charger('api/_portalis-generation.js', {
+    './_portalis-store': { ...require('../api/_portalis-store'), documents: async () => [], rpc: async (nom, args) => {
+      appels.push({ nom, args });
+      if (nom === 'portalis_etat') return { actif: true };
+      if (nom === 'portalis_reserver') return { code: 'reservee', formule: 'pro' };
+      return true;
+    } },
+  }, { fetch: async (url, options) => {
+    if (url.endsWith('/count_tokens')) return Response.json({ input_tokens: 100 });
+    const { output_config } = JSON.parse(options.body);
+    efforts.push(output_config.effort);
+    if (efforts.length === 1) {
+      return Response.json({ stop_reason: 'max_tokens', content: [], usage: { input_tokens: 100, output_tokens: 32000 } });
+    }
+    return Response.json({
+      stop_reason: 'end_turn', content: [{ type: 'text', text: 'La règle est expliquée avec sa source officielle.' }],
+      usage: { input_tokens: 120, output_tokens: 300 },
+    });
+  } });
+
+  const obtenu = await generation.generer({ exercice: 'cas', demandeId: ID, texte: 'Un sujet de droit des contrats suffisamment long.' }, USER);
+  assert.deepEqual(efforts, ['xhigh', 'high']);
+  assert.equal(appels.filter(c => c.nom === 'portalis_reserver').length, 1);
+  const terminaisons = appels.filter(c => c.nom === 'portalis_terminer');
+  assert.equal(terminaisons.length, 1);
+  assert.equal(terminaisons[0].args.p_entree, 220);
+  assert.equal(terminaisons[0].args.p_sortie, 32300);
+  assert.equal(terminaisons[0].args.p_reponse, obtenu.reponse);
+  assert.ok(!appels.some(c => c.nom === 'portalis_echouer'));
+});
+
 test('une recherche en pause reprend sous la même réservation et enregistre les usages cumulés',async()=>{
   const calls=[],payloads=[];
   const pause={stop_reason:'pause_turn',content:[{type:'server_tool_use',id:'srv1',name:'web_search',input:{query:'article 1117 Legifrance'}},
