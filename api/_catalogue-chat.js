@@ -7,6 +7,7 @@
 // catalogue tapé à la main dans chat.js ignorait ces deux formats et attribuait les
 // flashcards + QCM à la mauvaise page.
 
+const INDEX_RECHERCHE = require("../assets/data/search-index.json");
 const PRODUITS = require("./_produits");
 const { CATALOGUE_ANALYSE } = require("./_suggestions-post-achat");
 
@@ -24,6 +25,13 @@ function prixTexte(ids) {
   const valeurs = [...new Set(ids.map((id) => PRODUITS[id].prix))].sort((a, b) => a - b);
   if (valeurs.length === 1) return euros(valeurs[0]);
   return `${euros(valeurs[0])} à ${euros(valeurs[valeurs.length - 1])}`;
+}
+
+function liensCatalogue(format) {
+  return INDEX_RECHERCHE
+    .filter(({ c, u }) => c === format && u.includes("#"))
+    .map(({ t, u }) => `${t} (${u})`)
+    .join("\n");
 }
 
 function genererProduitsEtServices() {
@@ -46,7 +54,15 @@ flashcards-qcm.html — flashcards + QCM par matière avec deck Anki inclus (${p
 corriges.html — cas pratiques corrigés (${casPratique.length} matières), commentaires d'arrêt corrigés (${commentaire.length} matières) et dissertations corrigées (${dissertation.length} matières), ${prixTexte(exercices)} chacun, plus des packs annuels par année
 pages matière de L1, L2 et L3 (#podcasts-videos) — podcasts et vidéos par matière, un podcast et une vidéo par leçon du cours, écoutés depuis Mon compte (${prixTexte(podcasts)}, ${podcasts.length} options), inclus dans les Packs Ultra des cinq semestres vendus
 cours-particuliers.html — cours particuliers de droit en visio avec Julien, 98 €/h
-quiz-methode.html — quiz gratuit en 3 minutes pour voir où on perd des points (sans inscription)`;
+quiz-methode.html — quiz gratuit en 3 minutes pour voir où on perd des points (sans inscription)
+
+FICHES COMPLÈTES PAR ANNÉE ET SEMESTRE
+${liensCatalogue("Fiche complète")}
+
+FLASHCARDS ET QCM PAR ANNÉE ET SEMESTRE
+${liensCatalogue("Flashcards + QCM")}
+
+Cas pratiques corrigés de droit pénal général en L1 S2 (/corriges.html#cas-pratique-penal-general-l1-s2).`;
 }
 
 module.exports = { genererProduitsEtServices };

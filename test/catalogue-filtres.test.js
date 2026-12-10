@@ -236,7 +236,7 @@ test('le refus du stockage conserve les filtres et le niveau porté par le lien 
 test('le catalogue de fiches reste cherchable sans accents et avec des mots dans un autre ordre', () => {
   const nom = 'formations.html';
   const cartes = cartesPage(nom);
-  assert.equal(cartes.length, 26, nom);
+  assert.equal(cartes.length, 27, nom);
   const e = environnement({ cartesReelles: cartes, format: 'fiches' });
   e.chercher('penal L2'); const sansAccents = e.visibles();
   assert.ok(sansAccents.length > 0, nom);
@@ -244,7 +244,7 @@ test('le catalogue de fiches reste cherchable sans accents et avec des mots dans
   assert.deepEqual(e.visibles(), sansAccents);
   e.niveau('L2'); e.chercher('L2 administratif');
   assert.equal(e.visibles().length, 2, nom);
-  assert.equal(e.cartes.length, 26);
+  assert.equal(e.cartes.length, cartes.length);
 });
 
 test('une recherche que le niveau mémorisé masque propose les résultats dans le bon niveau', () => {

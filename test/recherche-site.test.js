@@ -104,7 +104,9 @@ test('les flashcards et QCM de droit administratif mènent aux deux cartes de L2
 
 test('l’index couvre les cartes individuelles sans inventer de semestre', () => {
   const cartes = index.filter((p) => p.u.startsWith('/flashcards-qcm.html#'));
-  assert.equal(cartes.length, 21);
+  assert.equal(cartes.length, 22);
+  assert.equal(rechercher(index, 'QCM droit pénal général L1 S2')[0]?.u,
+    '/flashcards-qcm.html#flashcards-qcm-penal-general-l1-s2');
   assert.deepEqual(Array.from(rechercher(index, 'QCM droit des contrats semestre 2'), (p) => p.u),
     ['/flashcards-qcm.html#flashcards-qcm-obligations-l2-s2']);
   assert.equal(rechercher(index, 'flashcards droit constitutionnel').length, 2);
@@ -116,7 +118,8 @@ test('les fiches complètes actives mènent toutes à une carte au bon niveau da
   const prefixe = '/formations.html#';
   const fiches = index.filter((entree) => entree.u.startsWith(prefixe));
   const attendues = Object.entries(PRODUITS).filter(([, produit]) => produit.nom.startsWith('Fiche complète ') && !produit.venteSuspendue);
-  const alias = ['fiche-penal-general-l2-s2', 'fiche-penal-general-l3-s1', 'fiche-commercial-l2-s1'];
+  const alias = ['fiche-penal-general-l1-s2', 'fiche-penal-general-l2-s2', 'fiche-penal-general-l3-s1', 'fiche-commercial-l2-s1'];
+  assert.equal(rechercher(index, 'fiche droit pénal général L1 S2')[0]?.u, prefixe + 'fiche-penal-general-l1-s2');
   assert.deepEqual(fiches.map((fiche) => fiche.u.slice(prefixe.length)).sort(), [...attendues.map(([id]) => id), ...alias].sort());
   assert.ok(fiches.some((fiche) => fiche.u.endsWith('#cours-fiche-philo-droit-l2-s1')));
   for (const requete of ['fiche responsabilité civile L2S2', 'fiches complètes responsabilité civile L2-S2', 'fiche de révision obligations Licence 2 semestre 2']) {
