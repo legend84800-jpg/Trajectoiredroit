@@ -1,6 +1,6 @@
 const {createHash}=require('node:crypto');
 const {Worker}=require('node:worker_threads');
-const {LIMITES,FORMULES,MODELE,MODELE_RELECTURE,UUID,EXERCICES_CREATION,budgetSortie}=require('./_portalis-config');
+const {LIMITES,FORMULES,MODELE,MODELE_RELECTURE,UUID,EXERCICES_CREATION,REDACTION_ELITE_LONGUE,budgetSortie}=require('./_portalis-config');
 const {ErreurPortalis,service,rpc,documents,retirerObjet}=require('./_portalis-store');
 const METHODES=require('./_portalis-methodes');
 const {chargerMethode}=require('./_portalis-skills');
@@ -172,10 +172,16 @@ async function generer(body,user) {
     const corriger=preparation.mode==='corriger',compare=body.exercice==='commentaire-compare',relecture=compare||corriger,pro=reservation.formule==='pro',budget=budgetSortie(body.exercice,reservation.formule,preparation.mode);
     const examen=preparation.style&&!compare?await examinerSources(appeler,preparation.messages):null;
     const decisionAFaireVerifier=body.exercice.startsWith('fiche-')&&preparation.sourcesSujet.some(texte=>REFERENCE_ARRET.test(texte));
+    const outputConfig = { effort: plan.effort };
+    if (pro && corriger) {
+      outputConfig.task_budget = { type: 'tokens', total: Math.max(24000, compte.input_tokens + 16000) };
+    } else if (pro && REDACTION_ELITE_LONGUE.exercices.includes(body.exercice)) {
+      outputConfig.task_budget = { type: 'tokens', total: REDACTION_ELITE_LONGUE.cible };
+    }
     const resultat=await genererAvecRecherche(appeler,{model:MODELE,system:preparation.style?
         [{type:'text',text:preparation.system,cache_control:{type:'ephemeral'}}]:preparation.system,messages:preparation.messages,
       max_tokens:relecture?budget-20000-usageRecherche.output_tokens:budget,stream:true,thinking:{type:'adaptive'},
-      output_config:{effort:plan.effort,...(corriger&&pro?{task_budget:{type:'tokens',total:Math.max(24000,compte.input_tokens+16000)}}:{})}},
+      output_config:outputConfig},
       {timeoutMs:Math.min(relecture?400000:DELAI_TOTAL,DELAI_TOTAL-(Date.now()-debut)),lireSources:compare||decisionAFaireVerifier,autoriser:compare||decisionAFaireVerifier||(examen?.chercher??true),...(relecture?{allowedDomains:DOMAINES_JURIDIQUES,budgetTotal:budget-20000-usageRecherche.output_tokens}:{})});
     for(const cle of ['input_tokens','output_tokens'])resultat.usage[cle]+=usageRecherche[cle]+(examen?.usage[cle]||0);
     let reponse=resultat.reponse;

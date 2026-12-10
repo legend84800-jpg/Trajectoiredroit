@@ -1,5 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const {appliquerCorrections,verifierReperes,relire,verifierTitres}=require('../api/_portalis-relecture');
+const {verifierCitations}=require('../api/_portalis-correction');
 const titresQualifies=[
   "## I. L'admission encadrée de l'erreur du vendeur sur l'authenticité",
   "### A. La reconnaissance légitime de l'authenticité comme qualité substantielle",
@@ -78,7 +79,7 @@ const copie='La conviction du vendeur est déjà prouvée. Le juge doit examiner
 const rapportValide=()=>({reperes:[{reference:'Décision',points:[{statut:'a_rechercher',enonce:'La conviction reste à rechercher.',extrait:message}]}],
   corrections:[{avant:'La conviction du vendeur est déjà prouvée.',apres:'La conviction du vendeur reste à rechercher.'}],blocages:[]});
 test('un rapport inutilisable est repris sur la copie originale et ses deux usages restent comptés',async()=>{
-  for(const defaut of ['json','blocages','correction_ambigue']){
+  for(const defaut of ['json','blocages','correction_ambigue','citation_copie_inexacte']){
     const requetes=[];
     const anthropic=async(endpoint,payload)=>{
       if(endpoint==='/count_tokens')return{input_tokens:500};
@@ -88,13 +89,23 @@ test('un rapport inutilisable est repris sur la copie originale et ses deux usag
         if(defaut==='blocages')rapport.blocages=['Le passage doit être reformulé avant sa livraison.'];
         if(defaut==='correction_ambigue')rapport.corrections.push({avant:'Un passage absent du texte.',apres:'Une correction.'});
       }
+      if (defaut === 'citation_copie_inexacte') {
+        const extrait = requetes.length === 1 ? message : 'Le juge doit examiner les éléments du dossier.';
+        rapport.corrections = [{ avant: copie, apres: copie + '\n\n> ' + extrait }];
+      }
       return{stop_reason:'end_turn',content:[{type:'text',text:requetes.length===1&&defaut==='json'?'{"corrections":[':JSON.stringify(rapport)}],usage:{input_tokens:500,output_tokens:700}};
     };
-    const r=await relire(anthropic,{message,copie,budget:3000,effort:'low',timeoutMs:15000});
-    assert.equal(r.reponse,'La conviction du vendeur reste à rechercher. Le juge doit examiner les éléments du dossier.');
+    const r=await relire(anthropic,{message,copie,budget:3000,effort:'low',timeoutMs:15000,
+      ...(defaut === 'citation_copie_inexacte' ? { verifierRapport: (_, reponse) => verifierCitations(reponse, [copie]) } : {}),
+    });
+    const attendu = defaut === 'citation_copie_inexacte'
+      ? copie + '\n\n> Le juge doit examiner les éléments du dossier.'
+      : 'La conviction du vendeur reste à rechercher. Le juge doit examiner les éléments du dossier.';
+    assert.equal(r.reponse, attendu);
     assert.deepEqual(r.usage,{input_tokens:1000,output_tokens:1400});
     assert.deepEqual(requetes.map(p=>p.max_tokens),[3000,2300]);
     assert.match(requetes[1].messages[0].content,/<rapport_a_reprendre>/);
+    if (defaut === 'citation_copie_inexacte') assert.match(requetes[1].messages[0].content,/citation_copie_inexacte/);
     assert.ok(requetes.every(p=>p.messages[0].content.includes(copie)));
     assert.equal(requetes[0].output_config.format.type,'json_schema');
   }

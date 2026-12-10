@@ -224,7 +224,7 @@ async function relire(anthropic,{message,copie,budget,effort,timeoutMs,modele=MO
       if(verifierRapport)verifierRapport(rapport,reponse);
       return {reponse,usage,corrections:rapport.corrections.length,...(rapport.evaluation?{evaluation:rapport.evaluation}:{})};
     }catch(error){
-      const recuperable=['reperes_absents','reperes_invalides','extrait_absent','correction_invalide','correction_ambigue'].includes(error.message)||
+      const recuperable=['reperes_absents','reperes_invalides','extrait_absent','correction_invalide','correction_ambigue','citation_copie_inexacte'].includes(error.message)||
         (error.message==='relecture_incomplete'&&!['refusal','arret_absent'].includes(error.raison));
       if(essai||!recuperable||budget-usage.output_tokens<1024||restant()<=0)throw error;
       precedent=JSON.stringify({code:error.message,raison:error.raison,blocages:rapport?.blocages,corrections:rapport?.corrections}).slice(0,12000);

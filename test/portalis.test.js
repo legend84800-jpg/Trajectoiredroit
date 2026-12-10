@@ -239,13 +239,15 @@ test('les quinze combinaisons utilisent les budgets et les efforts de la formule
   const systemes=new Map();
   for(const exercice of ['fiche','commentaire','commentaire-compare','cas','dissertation'])for(const [formule,effort,index] of [['portalis','medium',0],['classique','high',1],['pro','xhigh',2]])await t.test(`${exercice} ${formule}`,async()=>{
     const calls=[],payloads=[],timeouts=[],headers=[];
+    const redactionEliteLongue = formule === 'pro' && ['cas', 'commentaire'].includes(exercice);
     const generation=charger('api/_portalis-generation.js',{'./_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async(name)=>{
       calls.push(name);if(name==='portalis_etat')return{actif:true};if(name==='portalis_reserver')return{code:'reservee',formule};return true;
     }}},{AbortSignal:{timeout:ms=>{timeouts.push(ms);return undefined;},any:signals=>signals.find(Boolean)},fetch:async(url,options)=>{const p=JSON.parse(options.body);payloads.push(p);headers.push(options.headers);return{ok:true,json:async()=>url.endsWith('count_tokens')?{input_tokens:100}:p.system.includes('# Relecture finale du commentaire comparé')?
       {stop_reason:'end_turn',content:[{type:'text',text:JSON.stringify(rapportRelecture(p))}],usage:{input_tokens:100,output_tokens:40}}:
-      {stop_reason:'end_turn',content:[{type:'thinking',thinking:'Réflexion privée.'},{type:'text',text:'Une première partie complète pour cet exercice.'},{type:'redacted_thinking',data:'fixture'},{type:'text',text:'Une seconde partie qui termine la réponse.'}],usage:{input_tokens:100,output_tokens:300}}};}});
+      {stop_reason:'end_turn',content:[{type:'thinking',thinking:'Réflexion privée.'},{type:'text',text:'Une première partie complète pour cet exercice.'},{type:'redacted_thinking',data:'fixture'},{type:'text',text:'Une seconde partie qui termine la réponse.'}],usage:{input_tokens:100,output_tokens:redactionEliteLongue?24500:300}}};}});
     const result=await generation.generer({exercice,demandeId:ID,texte:'Un sujet suffisamment long pour être traité.',formule:'pro',effort:'max',max_tokens:99999},USER);
-    const budget=(exercice==='fiche'?[6000,8000,10000]:exercice==='commentaire-compare'?[42000,48000,60000]:[12000,14000,24000])[index];
+    const budgets=exercice==='fiche'?[6000,8000,10000]:exercice==='commentaire-compare'?[42000,48000,60000]:[12000,14000,24000];
+    const budget = redactionEliteLongue ? 32000 : budgets[index];
     assert.equal(budgetSortie(exercice,formule),budget);
     const compare=exercice==='commentaire-compare';
     assert.equal(payloads[1].stream,true);
@@ -266,7 +268,11 @@ test('les quinze combinaisons utilisent les budgets et les efforts de la formule
     if(systemes.has(exercice))assert.equal(payloads[1].system,systemes.get(exercice));else systemes.set(exercice,payloads[1].system);
     assert.doesNotMatch(payloads[1].system,/900\s*mots/i);assert.equal(timeouts[0],15000);assert.ok(timeouts[1]>0&&timeouts[1]<=720000);
     assert.equal(payloads[0].tools,undefined);assert.equal(payloads[1].tools[0].name,'web_search');
-    for(let i=0;i<headers.length;i++)if(!compare||![3,5].includes(i))assert.equal(headers[i]['anthropic-beta'],undefined);
+    assert.deepEqual(payloads[1].output_config.task_budget, redactionEliteLongue ? { type: 'tokens', total: 24000 } : undefined);
+    for (const [i, header] of headers.entries()) {
+      const utiliseBudgetIndicatif = (redactionEliteLongue && i === 1) || (compare && [3, 5].includes(i));
+      assert.equal(header['anthropic-beta'], utiliseBudgetIndicatif ? 'task-budgets-2026-03-13' : undefined);
+    }
     assert.deepEqual(payloads[1].tools[0].allowed_domains,compare?require('../api/_portalis-web').DOMAINES_JURIDIQUES:undefined);
     assert.equal(result.reponse,'Une première partie complète pour cet exercice.\n\nUne seconde partie qui termine la réponse.');
     assert.ok(calls.includes('portalis_terminer'));assert.ok(!calls.includes('portalis_echouer'));
