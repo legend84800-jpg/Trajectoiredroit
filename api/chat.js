@@ -4,7 +4,7 @@
 
 const { genererProduitsEtServices } = require("./_catalogue-chat");
 
-const MODEL = "claude-haiku-4-5-20251001";
+const MODEL = "claude-haiku-5-5";
 const MAX_TOKENS = 500;
 const MAX_HISTORY = 16; // garde-fou coût : on ne renvoie jamais plus de 16 messages
 const MAX_CHARS = 1500; // garde-fou coût : un message visiteur plus long est tronqué
@@ -94,6 +94,7 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({
         model: MODEL,
         max_tokens: MAX_TOKENS,
+        thinking: { type: "disabled" },
         system: SYSTEM,
         messages,
       }),
