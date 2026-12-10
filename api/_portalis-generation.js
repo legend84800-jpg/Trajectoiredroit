@@ -180,7 +180,7 @@ async function generer(body,user) {
       outputConfig.task_budget = { type: 'tokens', total: REDACTION_ELITE_LONGUE.cible };
     }
     const plafondRedaction = relecture ? budget - 20000 - usageRecherche.output_tokens : budget;
-    const requeteRedaction = {
+    const resultat = await genererAvecRecherche(appeler, {
       model: MODELE,
       system: preparation.style
         ? [{ type: 'text', text: preparation.system, cache_control: { type: 'ephemeral' } }]
@@ -189,30 +189,13 @@ async function generer(body,user) {
       max_tokens: plafondRedaction,
       stream: true,
       thinking: { type: 'adaptive' },
-    };
-    const lancerRedaction = configuration => genererAvecRecherche(appeler, {
-      ...requeteRedaction,
-      output_config: configuration,
+      output_config: outputConfig,
     }, {
       timeoutMs: Math.max(1, Math.min(relecture ? 400000 : DELAI_TOTAL, DELAI_TOTAL - (Date.now() - debut))),
       lireSources: compare || decisionAFaireVerifier,
       autoriser: compare || decisionAFaireVerifier || (examen?.chercher ?? true),
       ...(relecture ? { allowedDomains: DOMAINES_JURIDIQUES, budgetTotal: plafondRedaction } : {}),
     });
-    let resultat;
-    try {
-      resultat = await lancerRedaction(outputConfig);
-    } catch (error) {
-      if (!redactionEliteLongue || error.message !== 'reponse_incomplete' ||
-          !['max_tokens', 'budget_depasse', 'budget_epuise'].includes(error.raison)) throw error;
-
-      etape = 'redaction_reprise';
-      tracer();
-      resultat = await lancerRedaction({ ...outputConfig, effort: 'high' });
-      resultat.usage.input_tokens += error.usage.input_tokens;
-      resultat.usage.output_tokens += error.usage.output_tokens;
-      etape = 'redaction';
-    }
     for(const cle of ['input_tokens','output_tokens'])resultat.usage[cle]+=usageRecherche[cle]+(examen?.usage[cle]||0);
     let reponse=resultat.reponse;
     if (resultat.stop_reason!=='end_turn'||reponse.length<20) throw new Error('reponse_incomplete');

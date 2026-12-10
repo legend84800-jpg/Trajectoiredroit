@@ -200,37 +200,30 @@ test('une réponse tronquée restitue la réservation et ne se termine jamais',a
   await assert.rejects(generation.generer({exercice:'cas',demandeId:ID,texte:'Un sujet suffisamment long pour être traité.'},USER),{code:'generation_echouee'});
   assert.ok(calls.includes('portalis_echouer'));assert.ok(!calls.includes('portalis_terminer'));
 });
-test('une rédaction Élite tronquée peut reprendre sans deuxième débit', async () => {
-  const appels = [], efforts = [];
+test('une rédaction Élite tronquée rend le crédit sans redémarrer la rédaction', async () => {
+  const appels = [], redactions = [];
   const generation = charger('api/_portalis-generation.js', {
-    './_portalis-store': { ...require('../api/_portalis-store'), documents: async () => [], rpc: async (nom, args) => {
-      appels.push({ nom, args });
+    './_portalis-store': { ...require('../api/_portalis-store'), documents: async () => [], rpc: async nom => {
+      appels.push(nom);
       if (nom === 'portalis_etat') return { actif: true };
       if (nom === 'portalis_reserver') return { code: 'reservee', formule: 'pro' };
       return true;
     } },
   }, { fetch: async (url, options) => {
     if (url.endsWith('/count_tokens')) return Response.json({ input_tokens: 100 });
-    const { output_config } = JSON.parse(options.body);
-    efforts.push(output_config.effort);
-    if (efforts.length === 1) {
-      return Response.json({ stop_reason: 'max_tokens', content: [], usage: { input_tokens: 100, output_tokens: 32000 } });
-    }
+    const { output_config, max_tokens } = JSON.parse(options.body);
+    redactions.push({ effort: output_config.effort, max_tokens });
     return Response.json({
-      stop_reason: 'end_turn', content: [{ type: 'text', text: 'La règle est expliquée avec sa source officielle.' }],
-      usage: { input_tokens: 120, output_tokens: 300 },
+      stop_reason: 'max_tokens', content: [], usage: { input_tokens: 100, output_tokens: 64000 },
     });
   } });
 
-  const obtenu = await generation.generer({ exercice: 'cas', demandeId: ID, texte: 'Un sujet de droit des contrats suffisamment long.' }, USER);
-  assert.deepEqual(efforts, ['xhigh', 'high']);
-  assert.equal(appels.filter(c => c.nom === 'portalis_reserver').length, 1);
-  const terminaisons = appels.filter(c => c.nom === 'portalis_terminer');
-  assert.equal(terminaisons.length, 1);
-  assert.equal(terminaisons[0].args.p_entree, 220);
-  assert.equal(terminaisons[0].args.p_sortie, 32300);
-  assert.equal(terminaisons[0].args.p_reponse, obtenu.reponse);
-  assert.ok(!appels.some(c => c.nom === 'portalis_echouer'));
+  await assert.rejects(generation.generer({ exercice: 'cas', demandeId: ID, texte: 'Un sujet de droit des contrats suffisamment long.' }, USER),
+    { code: 'generation_echouee' });
+  assert.deepEqual(redactions, [{ effort: 'xhigh', max_tokens: 64000 }]);
+  assert.equal(appels.filter(nom => nom === 'portalis_reserver').length, 1);
+  assert.equal(appels.filter(nom => nom === 'portalis_echouer').length, 1);
+  assert.ok(!appels.includes('portalis_terminer'));
 });
 
 test('une recherche en pause reprend sous la même réservation et enregistre les usages cumulés',async()=>{
@@ -277,11 +270,12 @@ test('les quinze combinaisons utilisent les budgets et les efforts de la formule
       calls.push(name);if(name==='portalis_etat')return{actif:true};if(name==='portalis_reserver')return{code:'reservee',formule};return true;
     }}},{AbortSignal:{timeout:ms=>{timeouts.push(ms);return undefined;},any:signals=>signals.find(Boolean)},fetch:async(url,options)=>{const p=JSON.parse(options.body);payloads.push(p);headers.push(options.headers);return{ok:true,json:async()=>url.endsWith('count_tokens')?{input_tokens:100}:p.system.includes('# Relecture finale du commentaire comparé')?
       {stop_reason:'end_turn',content:[{type:'text',text:JSON.stringify(rapportRelecture(p))}],usage:{input_tokens:100,output_tokens:40}}:
-      {stop_reason:'end_turn',content:[{type:'thinking',thinking:'Réflexion privée.'},{type:'text',text:'Une première partie complète pour cet exercice.'},{type:'redacted_thinking',data:'fixture'},{type:'text',text:'Une seconde partie qui termine la réponse.'}],usage:{input_tokens:100,output_tokens:redactionEliteLongue?24500:300}}};}});
+      {stop_reason:'end_turn',content:[{type:'thinking',thinking:'Réflexion privée.'},{type:'text',text:'Une première partie complète pour cet exercice.'},{type:'redacted_thinking',data:'fixture'},{type:'text',text:'Une seconde partie qui termine la réponse.'}],usage:{input_tokens:100,output_tokens:redactionEliteLongue?40000:300}}};}});
     const result=await generation.generer({exercice,demandeId:ID,texte:'Un sujet suffisamment long pour être traité.',formule:'pro',effort:'max',max_tokens:99999},USER);
     const budgets=exercice==='fiche'?[6000,8000,10000]:exercice==='commentaire-compare'?[42000,48000,60000]:[12000,14000,24000];
-    const budget = redactionEliteLongue ? 32000 : budgets[index];
+    const budget = redactionEliteLongue ? 64000 : budgets[index];
     assert.equal(budgetSortie(exercice,formule),budget);
+    if (redactionEliteLongue) assert.equal(payloads.length, 2);
     const compare=exercice==='commentaire-compare';
     assert.equal(payloads[1].stream,true);
     assert.equal(payloads[1].model,'claude-sonnet-5-5');assert.equal(payloads[1].output_config.effort,effort);assert.equal(payloads[1].max_tokens,compare?budget-20000:budget);

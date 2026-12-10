@@ -11,7 +11,7 @@ const MODELE_RELECTURE = "claude-opus-5-5";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 function formuleValide(v) { return typeof v === "string" && Object.hasOwn(FORMULES, v); }
 const EXERCICES_CREATION = Object.freeze(['fiche-detaillee', 'fiche-complete', 'sujets']);
-const REDACTION_ELITE_LONGUE = Object.freeze({ exercices: Object.freeze(['cas', 'commentaire']), cible: 24000, plafond: 32000 });
+const REDACTION_ELITE_LONGUE = Object.freeze({ exercices: Object.freeze(['cas', 'commentaire']), cible: 24000, plafond: 64000 });
 function budgetSortie(exercice,formule,mode='rediger') {
   const creation=EXERCICES_CREATION.includes(exercice);
   if (!formuleValide(formule)||(!creation&&!['fiche','commentaire','commentaire-compare','cas','dissertation'].includes(exercice))) throw new Error('configuration_budget');

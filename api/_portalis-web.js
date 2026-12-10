@@ -56,7 +56,7 @@ async function genererAvecRecherche(anthropic,payload,{timeoutMs=DELAI_TOTAL,mai
     !Number.isFinite(timeoutMs)||timeoutMs<=0||!Number.isSafeInteger(budgetTotal)||budgetTotal<payload.max_tokens)throw new Error('configuration_recherche');
   const limite=Math.min(timeoutMs,DELAI_TOTAL),debut=maintenant();
   const usage={input_tokens:0,output_tokens:0,server_tool_use:{web_search_requests:0}};
-  const incomplet = raison => Object.assign(new Error('reponse_incomplete'), { raison, usage });
+  const incomplet = raison => Object.assign(new Error('reponse_incomplete'), { raison });
   const erreurs=new Set(),appels=new Set(),termines=new Set(),contenus=[];
   let messages=payload.messages.slice(),reussies=0;
   for(let reprise=0;reprise<=MAX_REPRISES;reprise++) {
