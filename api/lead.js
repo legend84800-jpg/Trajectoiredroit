@@ -814,17 +814,18 @@ async function handler(req, res) {
       if (proposition && body.confirmerDomaine !== true) {
         return res.status(409).json({ error: 'Vérifie le domaine de ton adresse email.', suggestion: proposition });
       }
+      const varianteEssai = ESSAI.lireVariante(body.variante);
       if (typeof body.site === "string" && body.site.trim()) return res.status(200).json({ ok: true, kit: ESSAI.KIT_URL });
       if (limiteAtteinte(ipVisiteur(req)) || limiteAtteinte("email:" + email)) {
         return res.status(429).json({ error: "Trop de demandes. Réessaie dans quelques minutes." });
       }
       let remise = null;
       try {
-        remise = await ESSAI.creerCode(process.env.STRIPE_SECRET_KEY);
+        remise = await ESSAI.creerCode(process.env.STRIPE_SECRET_KEY, varianteEssai);
       } catch (e) {
         console.error("essai-majeures code Stripe impossible", e && e.code ? e.code : e && e.message);
       }
-      const { ESSAI_URL_DA, ESSAI_URL_TOUTES, ...attributs } = ESSAI.attributsEssai(remise);
+      const { ESSAI_URL_DA, ESSAI_URL_TOUTES, ESSAI_VARIANTE, ...attributs } = ESSAI.attributsEssai(remise, varianteEssai);
       // Liste 9 « Essai majeures préparées ». Elle déclenche sa propre séquence de
       // bienvenue dans Brevo, sans le premier email générique de la liste 3 (08/11/2026).
       const profil = await lireProfil(email, apiKey);
@@ -837,6 +838,7 @@ async function handler(req, res) {
         ...attributs,
         ESSAI_URL_DA,
         ESSAI_URL_TOUTES,
+        ESSAI_VARIANTE,
         PRENOM: prenomDuContact(profil?.attributes),
       }, apiKey);
       poserCookieContact(res, email);

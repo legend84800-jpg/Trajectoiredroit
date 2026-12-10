@@ -1,4 +1,4 @@
-const { KIT } = require("./_essai-majeures");
+const { cheminKit } = require("./_essai-majeures");
 
 module.exports = function handler(req, res) {
   if (req.method !== "GET" && req.method !== "HEAD") {
@@ -7,6 +7,6 @@ module.exports = function handler(req, res) {
   }
   // Les liens des anciens emails restent utilisables avec le PDF actuel.
   res.setHeader("Cache-Control", "no-store");
-  res.setHeader("Location", KIT);
+  res.setHeader("Location", cheminKit(req.query && req.query.matiere));
   return res.status(302).end();
 };

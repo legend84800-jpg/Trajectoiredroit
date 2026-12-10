@@ -766,6 +766,17 @@ function donneesAchat(session, email, produitIds, montantEuros, estRelance) {
     utm_campaign: (session.metadata && session.metadata.utmCampaign) || null,
     utm_content: (session.metadata && session.metadata.utmContent) || null,
     relance: !!estRelance,
+    // Parcours offre → commande (A5, 10/12/2026).
+    page_achat: (session.metadata && session.metadata.currentPage) || null,
+    emplacement: (session.metadata && session.metadata.emplacement) || null,
+    remise_centimes: session.total_details && session.total_details.amount_discount != null
+      ? session.total_details.amount_discount : null,
+    code_promo_id: (() => {
+      const d = (session.discounts || [])[0];
+      const id = d && (typeof d.promotion_code === "string" ? d.promotion_code : d.promotion_code && d.promotion_code.id);
+      return id || null;
+    })(),
+    attempt_id: (session.metadata && session.metadata.attemptId) || null,
   };
 }
 

@@ -97,7 +97,7 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            email: email, essai: true, source: 'essai-majeures-' + page,
+            email: email, essai: true, source: 'essai-majeures-' + page, variante: bloc.getAttribute('data-variante') || '',
             site: champPiege.value, confirmerDomaine: domaineAConfirmer === email.toLowerCase()
           })
         });

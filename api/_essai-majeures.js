@@ -16,6 +16,32 @@ const DUREE_SECONDES = 48 * 60 * 60;
 const OBJET_ESSAI = "Tes deux majeures offertes";
 const MODELE_ESSAI_BREVO = 71;
 
+// Kits propres à une matière (A3 de l'audit commercial, 10/12/2026). La page qui porte
+// le formulaire choisit la variante. Sans variante, le kit commun reste envoyé.
+const VARIANTES = Object.freeze({
+  societes: Object.freeze({
+    kit: "/assets/downloads/deux-majeures-societes.pdf",
+    titres: ["L’abus de majorité", "L’abus de minorité"],
+    recueil: "maj-societes-l3-s1",
+    matiere: "Droit des sociétés L3 S1",
+    nomMatiere: "droit des sociétés",
+    semestre: "du semestre 1 de L3",
+  }),
+});
+
+function lireVariante(valeur) {
+  return typeof valeur === "string" && Object.prototype.hasOwnProperty.call(VARIANTES, valeur) ? valeur : "";
+}
+
+function kitUrl(variante) {
+  return variante ? KIT_URL + "?matiere=" + variante : KIT_URL;
+}
+
+function cheminKit(variante) {
+  const v = lireVariante(variante);
+  return v ? VARIANTES[v].kit : KIT;
+}
+
 function dateFin(timestamp) {
   return new Intl.DateTimeFormat("fr-FR", {
     day: "numeric", month: "long",
@@ -23,7 +49,8 @@ function dateFin(timestamp) {
   }).format(new Date(timestamp * 1000));
 }
 
-async function creerCode(stripeCle) {
+async function creerCode(stripeCle, variante = "") {
+  const recueil = VARIANTES[lireVariante(variante)]?.recueil || RECUEIL_PROPOSE;
   if (!stripeCle) return null;
   const stripe = require("stripe")(stripeCle, { timeout: 8000, maxNetworkRetries: 1 });
   const code = "ESSAI-" + crypto.randomBytes(4).toString("hex").toUpperCase();
@@ -34,7 +61,7 @@ async function creerCode(stripeCle) {
     expires_at: expire,
     max_redemptions: 1,
     promotion: { type: "coupon", coupon: COUPON },
-    metadata: { campaign: "essai-majeures", produit: RECUEIL_PROPOSE },
+    metadata: { campaign: "essai-majeures", produit: recueil, variante: lireVariante(variante) || "commun" },
   });
   return { code: promo.code, expire };
 }
@@ -52,9 +79,32 @@ function lienMajeures(produit, code) {
   return url.href;
 }
 
-function attributsEssai(remise) {
+function attributsEssai(remise, variante = "") {
   const code = remise?.code || "";
+  const v = lireVariante(variante);
+  if (v) {
+    const conf = VARIANTES[v];
+    return {
+      SOURCE: "essai-majeures",
+      MATIERE: conf.recueil,
+      ESSAI_VARIANTE: v,
+      ESSAI_MATIERE: conf.matiere,
+      ESSAI_MAJ_A: conf.titres[0],
+      ESSAI_MAJ_B: conf.titres[1],
+      ESSAI_KIT: kitUrl(v),
+      ESSAI_CP: "",
+      ESSAI_NB: "",
+      ESSAI_PRIX: "",
+      ESSAI_PRIX_REMISE: "",
+      ESSAI_CODE: code,
+      ESSAI_FIN: remise ? dateFin(remise.expire) : "",
+      ESSAI_URL: lienMajeures(conf.recueil, code),
+      ESSAI_URL_DA: "",
+      ESSAI_URL_TOUTES: lienMajeures("", code),
+    };
+  }
   return {
+    ESSAI_VARIANTE: "",
     SOURCE: "essai-majeures",
     MATIERE: RECUEIL_PROPOSE,
     ESSAI_MATIERE: "Droit des contrats et droit administratif",
@@ -70,6 +120,25 @@ function attributsEssai(remise) {
     ESSAI_URL: lienMajeures(RECUEIL_PROPOSE, code),
     ESSAI_URL_DA: lienMajeures(MAJEURES_DROIT_ADMINISTRATIF, code),
     ESSAI_URL_TOUTES: lienMajeures("", code),
+  };
+}
+
+function paragraphesEssaiVariante(a, salutation) {
+  const conf = VARIANTES[a.ESSAI_VARIANTE];
+  const communs = paragraphesEssai(a, salutation);
+  return {
+    debut: [
+      salutation,
+      "Tu as demandé les deux majeures offertes, les voici.",
+      `Dans le PDF, tu trouveras **« ${a.ESSAI_MAJ_A} »** et **« ${a.ESSAI_MAJ_B} »** en ${conf.nomMatiere}. Les conditions et les exceptions sont présentées une par une.`,
+      ...communs.debut.slice(3),
+    ],
+    offres: [
+      `Si tu veux obtenir les **majeures préparées complètes de ${conf.nomMatiere} ${conf.semestre}**, ton code **${a.ESSAI_CODE}** te donne **15 % de réduction** jusqu’au ${a.ESSAI_FIN}.`,
+      { lien: a.ESSAI_URL, texte: `Voir les majeures préparées de ${conf.nomMatiere} avec mes 15 % de réduction`, offre: true },
+      ...communs.offres.slice(4),
+    ],
+    fin: communs.fin,
   };
 }
 
@@ -123,7 +192,7 @@ function documentHtml(corps) {
 
 function construireEmailEssai(a) {
   const salutation = a.PRENOM ? `Salut ${a.PRENOM},` : "Salut,";
-  const { debut, offres, fin } = paragraphesEssai(a, salutation);
+  const { debut, offres, fin } = (a.ESSAI_VARIANTE && VARIANTES[a.ESSAI_VARIANTE] ? paragraphesEssaiVariante : paragraphesEssai)(a, salutation);
   const paragraphes = [...debut, ...(a.ESSAI_CODE ? offres : []), ...fin];
   const texte = paragraphes.map(p => typeof p === "string" ? p.replace(/\*\*/g, "") : p.texte + "\n" + p.lien).join("\n\n");
   return { sujet: OBJET_ESSAI, html: documentHtml(paragraphesHtml(paragraphes)), texte };
@@ -141,6 +210,27 @@ function construireModeleBrevoEssai() {
 }
 
 async function envoyerEssai(email, attributs, apiKey) {
+  // Une variante de matière a son propre texte : le mail est construit ici,
+  // avec l'expéditeur et l'adresse de réponse du modèle 71.
+  const variante = lireVariante(attributs.ESSAI_VARIANTE);
+  if (variante) {
+    const mail = construireEmailEssai(attributs);
+    const r = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "api-key": apiKey, accept: "application/json" },
+      body: JSON.stringify({
+        sender: { name: "Julien", email: "julien@trajectoiredroit.com" },
+        replyTo: { email: "julien.prof1@gmail.com" },
+        to: [{ email }],
+        subject: mail.sujet,
+        htmlContent: mail.html,
+        textContent: mail.texte,
+        tags: ["essai-majeures", VARIANTES[variante].recueil],
+      }),
+    });
+    if (!r.ok) throw new Error(`Brevo ${r.status}: ${await r.text()}`);
+    return;
+  }
   const resp = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: { "Content-Type": "application/json", "api-key": apiKey, accept: "application/json" },
@@ -154,4 +244,4 @@ async function envoyerEssai(email, attributs, apiKey) {
   if (!resp.ok) throw new Error(`Brevo ${resp.status}: ${await resp.text()}`);
 }
 
-module.exports = { KIT, KIT_URL, LISTE_BREVO, creerCode, attributsEssai, construireEmailEssai, construireModeleBrevoEssai, envoyerEssai };
+module.exports = { KIT, KIT_URL, VARIANTES, lireVariante, cheminKit, LISTE_BREVO, creerCode, attributsEssai, construireEmailEssai, construireModeleBrevoEssai, envoyerEssai };

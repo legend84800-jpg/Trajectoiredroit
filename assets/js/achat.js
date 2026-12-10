@@ -40,7 +40,21 @@
       : 'Le paiement est momentanément indisponible. Tu peux réessayer.';
   }
 
+  // Identifiant anonyme du navigateur (A5, 10/12/2026) : il permet de compter une
+  // seule fois les ouvertures répétées du paiement par la même personne.
+  function visiteurAnonyme() {
+    try {
+      var v = localStorage.getItem('tjd_vid');
+      if (!v || !/^[a-z0-9]{8,40}$/.test(v)) {
+        v = (Date.now().toString(36) + Math.random().toString(36).slice(2, 12)).slice(0, 24);
+        localStorage.setItem('tjd_vid', v);
+      }
+      return v;
+    } catch (_) { return ''; }
+  }
+
   function demanderPaiement(corps, bouton, texteInitial) {
+    if (corps && !corps.visiteur) corps.visiteur = visiteurAnonyme();
     var controle = typeof AbortController === 'function' ? new AbortController() : null;
     var minuteur;
     var message = bouton.parentNode && bouton.parentNode.querySelector('.tjd-checkout-message');

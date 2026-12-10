@@ -97,7 +97,8 @@ test('Mon compte propose les nouveaux fichiers sur deux anciens achats fictifs',
       selectionner: async () => lignes,
     },
     './_liens-telechargement': { construireLiensTelechargement },
-    './_suggestions-post-achat': { suggererComplements: () => [] },
+    './_suggestions-post-achat': { suggererComplements: () => [], suggererSuiteSemestre: () => null },
+    './_deduction-pack': { offresDeduction: () => [] },
   };
   const contexte = {
     module: { exports: {} }, require: id => modules[id], process: { env: { DOWNLOAD_SECRET: 'secret-de-test' } }, console,

@@ -8,7 +8,7 @@ const attributionAtelier = require("./_atelier-attribution");
 const crypto = require("crypto");
 const PRODUITS = require("./_produits");
 const { avecImagesProduits } = require("./_images-produits");
-const { selectionner, utilisateurDepuisJWT } = require("./_supabase");
+const { selectionner, inserer, utilisateurDepuisJWT } = require("./_supabase");
 const { calculerDeduction } = require("./_deduction-pack");
 const { creerClientStripe, INTEGRATION_IDS } = require("./_stripe");
 const { nombreEcheancesValide, versCheckoutEcheances, montantEcheance } = require("./_echeances");
@@ -215,6 +215,26 @@ async function appliquerCodePromoAuxProduits(params, { stripe, ids, codeDemande,
 
 // Crée la session. Si Stripe refuse la remise (code expiré ou épuisé entre la
 // recherche et la création), la session repart sans remise, avec le champ affiché.
+// Parcours offre → commande (A5, 10/12/2026). Chaque ouverture de paiement est notée
+// avec la page, l'emplacement du bouton et un identifiant anonyme de navigateur.
+// Le relevé distingue ainsi les ouvertures répétées d'une même personne des abandons.
+function lireVisiteur(valeur) {
+  return typeof valeur === "string" && /^[a-z0-9]{8,40}$/i.test(valeur) ? valeur : null;
+}
+
+async function noterOuverture(session, champs) {
+  if (!session || !session.id || champs.test) return;
+  const { test, ...ligne } = champs;
+  try {
+    await Promise.race([
+      inserer("ouvertures_paiement", { session_id: session.id, montant_centimes: session.amount_total ?? null, ...ligne }),
+      new Promise((resolve) => setTimeout(resolve, 1500)),
+    ]);
+  } catch (e) {
+    console.error("create-checkout ouverture non notée:", e.message);
+  }
+}
+
 async function creerSessionAvecRepli(stripe, params, cle, offre) {
   const creerAvecOffre = (parametres = params) => {
     const parametresOffre = avecPrixOffrePartiels(parametres, offre);
@@ -478,6 +498,17 @@ async function handler(req, res) {
 
     try {
       const sessionPanier = await creerSessionAvecRepli(stripe, paramsPanierFinaux, `checkout-panier-${attemptId}`, offre);
+      await noterOuverture(sessionPanier, {
+        test: internalTestPanier,
+        attempt_id: attemptId,
+        visiteur: lireVisiteur(corps.visiteur),
+        produit_ids: idsAchetesPanier,
+        page: pageActuellePanier || null,
+        emplacement: "panier",
+        appareil: deviceTypePanier || null,
+        code_demande: !!corps.code,
+        panier: true,
+      });
       res.status(200).json({
         url: sessionPanier.url,
         sessionId: sessionPanier.id,
@@ -793,6 +824,17 @@ async function handler(req, res) {
 
   try {
     const sessionCheckout = await creerSessionAvecRepli(stripe, paramsSession, cleIdempotence, nombreEcheances ? null : offreAchat);
+    await noterOuverture(sessionCheckout, {
+      test: internalTest,
+      attempt_id: attemptId,
+      visiteur: lireVisiteur(corps.visiteur),
+      produit_ids: idsAchetes,
+      page: pageActuelle || null,
+      emplacement: (paramsSession.metadata && paramsSession.metadata.emplacement) || emplacement || null,
+      appareil: deviceType || null,
+      code_demande: !!corps.code,
+      panier: false,
+    });
     res.status(200).json({
       url: sessionCheckout.url,
       sessionId: sessionCheckout.id,
