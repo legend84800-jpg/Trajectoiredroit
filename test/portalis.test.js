@@ -265,7 +265,7 @@ test('les quinze combinaisons utilisent les budgets et les efforts de la formule
   const systemes=new Map();
   for(const exercice of ['fiche','commentaire','commentaire-compare','cas','dissertation'])for(const [formule,effort,index] of [['portalis','medium',0],['classique','high',1],['pro','xhigh',2]])await t.test(`${exercice} ${formule}`,async()=>{
     const calls=[],payloads=[],timeouts=[],headers=[];
-    const redactionEliteLongue = formule === 'pro' && ['cas', 'commentaire'].includes(exercice);
+    const redactionEliteLongue = formule === 'pro' && ['cas', 'commentaire', 'dissertation'].includes(exercice);
     const generation=charger('api/_portalis-generation.js',{'./_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async(name)=>{
       calls.push(name);if(name==='portalis_etat')return{actif:true};if(name==='portalis_reserver')return{code:'reservee',formule};return true;
     }}},{AbortSignal:{timeout:ms=>{timeouts.push(ms);return undefined;},any:signals=>signals.find(Boolean)},fetch:async(url,options)=>{const p=JSON.parse(options.body);payloads.push(p);headers.push(options.headers);return{ok:true,json:async()=>url.endsWith('count_tokens')?{input_tokens:100}:p.system.includes('# Relecture finale du commentaire comparé')?
