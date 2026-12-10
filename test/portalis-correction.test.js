@@ -95,13 +95,14 @@ test('la relecture améliore les justifications de la note sans recalculer les p
       content: [{ type: 'text', text: JSON.stringify({ reponse: feedback, textesEvaluation }) }],
       usage: { input_tokens: 100, output_tokens: 150 },
     };
-  }, { reponse: feedback, style: '', dossier: sujet, note }, async texte => {
+  }, { reponse: feedback, style: '', dossier: sujet, note, verifierStructure:()=>'' }, async texte => {
     controles.push(texte);
     return { valide: !texte.includes(phrase), etapes: ['vale','anti-ia','style-positif'], rapport: 'style-positif' };
   });
   assert.equal(controles.length, 3);
   assert.match(controles[0], /- \*\*Droit[\s\S]+\n\n- \*\*/);
-  assert.equal(resultat.reponse, controles[2]);
+  assert.match(resultat.reponse, /^> /m);
+  for (const texteControle of controles) assert.doesNotMatch(texteControle, /^> /m);
   assert.match(resultat.reponse, /Estimation indicative · 15\/20/);
   assert.match(resultat.reponse, /Droit · 6\/8/);
   assert.ok(resultat.reponse.includes(versionRelue));
@@ -135,6 +136,30 @@ test('une alerte localisée reprend seulement le paragraphe que le contrôle ref
   assert.equal(resultat.reponse, introduction + '\n\n' + correction);
   assert.deepEqual(recensements, [texte, texte, resultat.reponse]);
   assert.deepEqual(resultat.usage, { input_tokens:200, output_tokens:280 });
+});
+test('une relecture longue peut réparer des alertes successives sans réécrire tout le devoir', async () => {
+  const paragraphes = Array.from({length:5}, (_, i) => 'Ce passage doit encore être relu en entier, repère ' + (i+1) + '.');
+  const texte = paragraphes.join('\n\n');
+  let reprise = 0;
+  const rendu = await relireEtVerifier(async (_, requete) => {
+    const entree = JSON.parse(requete.messages[0].content);
+    let resultat = texte;
+    if (entree.paragraphes) {
+      reprise++;
+      resultat = JSON.stringify({ paragraphes:entree.paragraphes.map(p=>({
+        indice:p.indice, texte:p.texte.replace('doit encore être relu en entier','explique le mécanisme du droit'),
+      })) });
+    }
+    return { stop_reason:'end_turn',content:[{type:'text',text:resultat}],
+      usage:{input_tokens:100,output_tokens:200} };
+  }, {reponse:texte,style:'',dossier:sujet}, async candidat => {
+    const extrait = candidat.split('\n\n').find(p=>p.includes('doit encore être relu'));
+    return { valide:!extrait, etapes:['vale','anti-ia','style-positif'],
+      rapport:extrait ? 'style-positif\n'+JSON.stringify({type:'connecteurs',paragraphe:1,extrait}) : '' };
+  });
+  assert.equal(reprise,5);
+  assert.equal(rendu.reponse.split('\n\n').length,5);
+  assert.doesNotMatch(rendu.reponse,/doit encore être relu/);
 });
 test('une lecture insuffisante ne devient pas une note nulle',()=>{
   const e={origine:'non_estimable',extraitBareme:'',criteres:[],appreciation:'Une page du développement manque dans le document disponible.'};

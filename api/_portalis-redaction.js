@@ -37,6 +37,12 @@ const normaliserExtrait = texte => texte.replace(/[’‘]/g, "'").replace(/\s+/
 
 function preparerReprise(reponse, rapport) {
   const blocs = reponse.split(/(\n[ \t]*\n+)/);
+  let document = '';
+  const plages = blocs.map(bloc => {
+    const debut = document.length;
+    document += normaliserExtrait(bloc) || (bloc ? ' ' : '');
+    return { debut, fin:document.length };
+  });
   const indices = new Set();
   for (const section of rapport.trim().split(/\n\n(?=(?:anti-ia|style-positif)\n)/)) {
     const [nom, ...lignes] = section.split('\n');
@@ -57,10 +63,13 @@ function preparerReprise(reponse, rapport) {
     for (const extrait of extraits) {
       if (typeof extrait !== 'string' || extrait.length < 10) return null;
       const fragment = normaliserExtrait(extrait);
-      const candidats = blocs.flatMap((bloc, indice) =>
-        !bloc.trimStart().startsWith('>') && normaliserExtrait(bloc).includes(fragment) ? [indice] : []);
-      if (candidats.length !== 1) return null;
-      indices.add(candidats[0]);
+      const debut = document.indexOf(fragment);
+      if (debut < 0 || document.indexOf(fragment, debut+1) >= 0) return null;
+      const fin = debut + fragment.length;
+      for (const [indice, plage] of plages.entries()) {
+        if (indice%2===0 && plage.debut<fin && plage.fin>debut && !blocs[indice].trimStart().startsWith('>'))
+          indices.add(indice);
+      }
     }
   }
   if (!indices.size) return null;
@@ -121,15 +130,17 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
   let rapport=verifierStructure?.(reponse)||'';
   let textesEvaluation = note?.textes;
   let renduEvaluation = note ? note.rendre(textesEvaluation) : '';
-  const brouillon = separerListes(reponse + renduEvaluation + annexes);
+  const texteRedige = texte => note && verifierStructure ? texte.replace(/^ {0,3}>[^\r\n]*$/gm,'').trim() : texte;
+  const brouillon = texteRedige(separerListes(reponse + renduEvaluation + annexes));
   if (brouillon.length >= 20 && brouillon.length <= 100000) {
     const diagnostic = await controle(brouillon);
     if (!diagnostic.valide) rapport = [rapport, diagnostic.rapport || diagnostic.etapes.join(', ')].filter(Boolean).join('\n\n');
   }
-  let repriseIntegrale = false;
-  for(let passage=0;passage<3;passage++){
+  let repriseIntegrale = false, lecturesIntegrales = 0, raison;
+  for(let passage=0;passage<7;passage++){
     const system=INSTRUCTIONS.join('\n\n')+'\n\n'+consigne+'\n\n'+style;
-    const reprise = passage && !note && !repriseIntegrale ? preparerReprise(reponse, rapport) : null;
+    const reprise = passage && !repriseIntegrale ? preparerReprise(reponse, rapport) : null;
+    if (!reprise && ++lecturesIntegrales > 3) break;
     const message = JSON.stringify(reprise ? { dossier, paragraphes:reprise.paragraphes, rapport } : {
       dossier, reponse, annexes, rapport,
       ...(note ? { renduEvaluation, textesEvaluation } : {}),
@@ -139,17 +150,17 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
     const format = reprise ? FORMAT_REPRISE : note ? FORMAT_CORRECTION : null;
     const resultat=await appeler('',{
       model:MODELE_RELECTURE,stream:true,thinking:{type:'adaptive'},
-      output_config: { effort: 'low', ...(format ? { format } : {}) },
+      output_config: { effort: reprise && passage>=3 ? 'medium' : 'low', ...(format ? { format } : {}) },
       system:[{type:'text',text:system,cache_control:{type:'ephemeral'}}],
       messages:[{role:'user',content:message}],
       max_tokens: Math.min(60000,budgetRelecture+passage*5000),
-    },170000);
+    },reprise?70000:170000);
     for(const cle of Object.keys(usage)){
       const nombre=resultat.usage?.[cle];
       if(!Number.isSafeInteger(nombre)||nombre<0)throw Error('usage_relecture_redaction');
       usage[cle]+=nombre;
     }
-    if(resultat.stop_reason==='max_tokens')continue;
+    if(resultat.stop_reason==='max_tokens'){raison='max_tokens';continue;}
     const brut = resultat.content?.filter(bloc=>bloc.type==='text').map(bloc=>bloc.text).join('\n\n').trim();
     if (resultat.stop_reason !== 'end_turn' || !brut)
       throw Object.assign(Error('relecture_redaction_incomplete'), { raison: resultat.stop_reason || 'contenu' });
@@ -158,7 +169,7 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
       repriseIntegrale = true;
       continue;
     }
-    if (note) {
+    if (note && !reprise) {
       try {
         const version = JSON.parse(brut);
         if (!version || typeof version.reponse !== 'string') throw Error('relecture_redaction_incomplete');
@@ -167,7 +178,7 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
         corrige = retirerEvaluation(version.reponse);
       } catch (error) {
         if (!(error instanceof SyntaxError) && !['redaction_evaluation_incomplete', 'relecture_redaction_incomplete'].includes(error.message)) throw error;
-        rapport = 'redaction_evaluation_incomplete';
+        raison = rapport = 'redaction_evaluation_incomplete';
         continue;
       }
     }
@@ -176,15 +187,18 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
     const problemeStructure=verifierStructure?.(corrige);
     if(problemeStructure){
       reponse=corrige;
+      raison='structure';
       rapport=problemeStructure;
       continue;
     }
+    if (!reprise) repriseIntegrale = false;
     const finale = separerListes(corrige + renduEvaluation + annexes);
-    const verification=await controle(finale);
+    const verification=await controle(texteRedige(finale));
     if(verification.valide)return {reponse:finale,usage};
     reponse=separerListes(corrige);
     rapport=verification.rapport||verification.etapes.join(', ');
+    raison=ETAPES.filter(etape=>rapport.startsWith(etape+'\n')||rapport.includes('\n\n'+etape+'\n')).join(',')||'controle';
   }
-  throw Error('redaction_a_reprendre');
+  throw Object.assign(Error('redaction_a_reprendre'),{raison});
 }
 module.exports={relireEtVerifier,signer};
