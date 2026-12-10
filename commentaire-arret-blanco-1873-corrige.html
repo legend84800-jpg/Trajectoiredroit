@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>Commentaire d’arrêt Blanco corrigé : plan détaillé (L2)</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="Commentaire d’arrêt Blanco corrigé (Tribunal des conflits, 1873) : introduction, plan détaillé et partie I. Le reste du corrigé arrive gratuitement par email.">
+  <link rel="canonical" href="https://trajectoiredroit.com/commentaire-arret-blanco-1873-corrige.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Commentaire d’arrêt Blanco corrigé : plan détaillé (L2)">
+  <meta property="og:description" content="Commentaire d’arrêt Blanco corrigé (Tribunal des conflits, 1873) : introduction, plan détaillé et partie I. Le reste du corrigé arrive gratuitement par email.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/commentaire-arret-blanco-1873-corrige.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/commentaire-arret-blanco-1873-corrige.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Commentaire d’arrêt Blanco corrigé : plan détaillé (L2)">
+  <meta name="twitter:description" content="Commentaire d’arrêt Blanco corrigé (Tribunal des conflits, 1873) : introduction, plan détaillé et partie I. Le reste du corrigé arrive gratuitement par email.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/commentaire-arret-blanco-1873-corrige.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Commentaire d’arrêt Blanco corrigé : introduction, plan détaillé et partie I rédigée",
+      "description": "Commentaire d’arrêt Blanco corrigé (Tribunal des conflits, 1873) : introduction, plan détaillé et partie I. Le reste du corrigé arrive gratuitement par email.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Commentaire d’arrêt corrigé de l’arrêt Blanco du Tribunal des conflits, 8 février 1873"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/commentaire-arret-blanco-1873-corrige.html"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/commentaire-arret-blanco-1873-corrige.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Commentaire d’arrêt Blanco corrigé",
+          "item": "https://trajectoiredroit.com/commentaire-arret-blanco-1873-corrige.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quel plan choisir pour le commentaire de l’arrêt Blanco ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le plan le plus naturel suit les trois phrases du deuxième considérant, puis étudie l’évolution ultérieure de l’arrêt. La partie I montre que le Tribunal des conflits écarte le Code civil et admet des règles spéciales. La partie II montre que le service public désigne le juge administratif, puis que ce critère a été remis en cause."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle est la problématique du commentaire de l’arrêt Blanco ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La responsabilité de l’État pour les fautes des personnes qu’il emploie dans un service public relève-t-elle du Code civil et du juge judiciaire, ou d’un droit propre à l’État et du juge administratif ? C’est la question de droit de l’arrêt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi est-ce le Tribunal des conflits qui rend l’arrêt Blanco ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le préfet de la Gironde a pris un arrêté de conflit pour demander que l’action dirigée contre l’État soit jugée par la juridiction administrative. Le Tribunal des conflits tranche ce désaccord de compétence entre le préfet et le tribunal civil de Bordeaux. Il désigne donc le juge qui doit se charger de la responsabilité de l’État, sans la juger lui-même."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=a4ca1e5b">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="exodroit.html" role="menuitem"><span aria-hidden="true">🤖</span> ExoDroit IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 199 € au lieu de 209,83 €, 5 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-5 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 32 ressources, 199 € au lieu de 394,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">394,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 38 ressources, 229 € au lieu de 479,62 €, 52 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-52 %</span></span>
+                    <span class="megamenu__pack-tile-meta">38 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">479,62 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#une-seance" role="menuitem" data-formule-cours="formule-cours-1">
+              <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span>
+              <span><strong>1 séance</strong> <small>104 €</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
+            <a class="dropdown__item" href="ambassadeurs.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-target"/></svg></span><span><strong>Devenir ambassadeur</strong></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="exodroit.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>ExoDroit IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="ambassadeurs.html"><span class="mobile-nav__item-icon" aria-hidden="true">🤝</span><span>Devenir ambassadeur</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">Commentaire d’arrêt Blanco corrigé : introduction, plan détaillé et partie I rédigée</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">Ce commentaire d’arrêt Blanco corrigé s’organise en deux parties. D’abord, le Tribunal des conflits juge que le Code civil ne régit pas la responsabilité de l’État. Ensuite, il retient le service public pour désigner le juge compétent. Tu lis ici l’introduction, le plan (détaillé pour la partie I) et la partie I rédigée, puis tu reçois la suite gratuitement par email.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--primary btn--lg" href="#sujet">Préparer le commentaire →</a>
+<a class="btn btn--outline btn--lg" href="#plan">Le plan détaillé</a>
+</div>
+<div data-tjd-pdf-offert="exercice" data-id="commentaire-arret-blanco-1873-corrige" data-titre="L’arrêt et son commentaire en PDF" data-texte="Je t’envoie par email « Commentaire corrigé de l’arrêt Blanco ». Le PDF contient le commentaire complet. Tu peux commenter l’arrêt toi-même, puis comparer ta copie avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-revision-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/exercices-20260923/commentaire-arret-da-l2-s1.webp?v=65fd5804" alt="Couverture de la compilation de commentaires d’arrêt corrigés de droit administratif L2 S1, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async">
+</div>
+<div>
+<p class="conversion-offer__eyebrow">Commentaires d’arrêt corrigés de droit administratif L2 S1</p>
+<h2 class="conversion-offer__title" id="offre-revision-titre">Droit administratif L2 S1, dix commentaires d’arrêt corrigés</h2>
+<p class="conversion-offer__summary">La compilation réunit dix décisions du premier semestre de droit administratif. Chacune commence par le texte de l’arrêt, puis donne le commentaire corrigé, avec son introduction et ses deux parties rédigées. Le commentaire de Blanco ouvre la compilation. Les neuf autres décisions comprennent notamment les arrêts Narcy (le service public géré par une personne privée) et Koenig.</p>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/commentaire-arret-da-l2-s1/2585b396f079-p001.webp","assets/apercus/recueils-20261115/commentaire-arret-da-l2-s1/2585b396f079-p007.webp","assets/apercus/recueils-20261115/commentaire-arret-da-l2-s1/2585b396f079-p008.webp","assets/apercus/recueils-20261115/commentaire-arret-da-l2-s1/2585b396f079-p009.webp"]' data-apercu-title="Commentaires d&#x27;arrêt Droit administratif L2 S1" data-apercu-price="14,99 €" data-apercu-cta="commentaire-arret-da-l2-s1" data-apercu-sub="Le sommaire, puis l&#x27;introduction et le début du premier commentaire d&#x27;arrêt corrigé."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des commentaires d’arrêt corrigés</button>
+<div class="conversion-offer__choices">
+<div class="conversion-offer__option"><button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="commentaire-arret-da-l2-s1">Commentaires d’arrêt corrigés · 14,99 €</button><p class="conversion-offer__objectif">Pour rédiger tes propres commentaires d’arrêt</p></div>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="fiche-da-l2-s1">Fiche complète · 14,99 €</button><p class="conversion-offer__objectif">Pour revoir tout le cours du premier semestre</p></div>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="pack-matiere-da-l2">Pack Droit administratif L2 · 29,98 €</button><p class="conversion-offer__objectif">Pour couvrir les deux semestres de la matière</p></div>
+</div>
+<p class="conversion-offer__note">Paiement sécurisé. Pour revoir le cours avant de t’entraîner, la page de <a href="droit-administratif-l2.html">droit administratif L2</a> présente le programme et les notions à connaître.</p>
+<div data-tjd-avis data-matiere="da-l2"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="sujet">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#sujet-titre">Comment préparer le commentaire de l’arrêt Blanco</a></li>
+<li><a href="#introduction">L’introduction rédigée en six étapes</a></li>
+<li><a href="#plan">Le plan détaillé</a></li>
+<li><a href="#copie">La première partie de la copie rédigée</a></li>
+<li><a href="#erreurs">Les erreurs qui font perdre des points</a></li>
+<li><a href="#autres">Deux plans possibles pour commenter Blanco</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/commentaire-arret-blanco-1873-corrige.webp" srcset="assets/blog/commentaire-arret-blanco-1873-corrige-640.webp 640w, assets/blog/commentaire-arret-blanco-1873-corrige.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Dans la cour pavée et humide d’une ancienne manufacture en brique rouge, un wagonnet métallique rouillé est arrêté sur une petite voie ferrée, devant un haut portail en fer fermé." width="1200" height="675" decoding="async" style="width:100%;height:auto;border-radius:12px"></figure>
+<h2 id="sujet-titre">Comment préparer le commentaire de l’arrêt Blanco ?</h2>
+<p>Un commentaire d’arrêt de droit administratif demande de montrer ce que le juge décide et pourquoi il le décide, puis ce que cette décision change pour le droit. Pour Blanco, le travail commence par la lecture du texte, car l’arrêt tient en quelques lignes. Si tu n’as pas encore préparé ta fiche d’arrêt, la page sur la <a href="methode-fiche-arret.html">méthode de la fiche d’arrêt</a> montre comment séparer les faits de la procédure.</p>
+<h3>Le texte à lire avant de commenter</h3>
+<p>L’arrêt Blanco est une décision du Tribunal des conflits, la juridiction que la loi du 24 mai 1872 a rétablie. Cette juridiction tranche les désaccords entre le juge judiciaire et le juge administratif sur la question de savoir lequel doit juger une affaire. Le juge judiciaire est celui des tribunaux civils et pénaux, tandis que le juge administratif juge les litiges entre un particulier et l’administration. Un juge est compétent quand la loi lui donne le pouvoir de juger l’affaire. Le Tribunal des conflits désigne donc le juge compétent, sans juger le fond du litige, autrement dit sans décider qui doit payer ni combien.</p>
+<p>Un service public est une activité d’intérêt général que prend en charge une personne publique. En 1873, la manufacture des tabacs de l’État est un service public. Le deuxième considérant, qui est le deuxième paragraphe de motivation de l’arrêt, contient la règle que l’arrêt pose.</p>
+<blockquote>« Considérant que la responsabilité, qui peut incomber à l’État, pour les dommages causés aux particuliers par le fait des personnes qu’il emploie dans le service public, ne peut être régie par les principes qui sont établis dans le Code civil, pour les rapports de particulier à particulier ;<br>Que cette responsabilité n’est ni générale, ni absolue ; qu’elle a ses règles spéciales qui varient suivant les besoins du service et la nécessité de concilier les droits de l’État avec les droits privés ;<br>Que, dès lors, aux termes des lois ci-dessus visées, l’autorité administrative est seule compétente pour en connaître ; »</blockquote>
+<h3>Ce que dit chaque phrase de l’arrêt</h3>
+<p>Le tableau relie chaque passage du deuxième considérant à ce qu’il juge et à l’endroit du commentaire où le citer.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Les passages de l’arrêt Blanco, ce qu’ils jugent et leur place dans le commentaire" style="overflow-x:auto">
+<table style="width:100%;min-width:680px;border-collapse:collapse">
+<thead><tr><th scope="col">Passage de l’arrêt</th><th scope="col">Ce qu’il juge</th><th scope="col">Où l’utiliser</th></tr></thead>
+<tbody>
+<tr><th scope="row">« ne peut être régie par les principes qui sont établis dans le Code civil »</th><td>Le père de l’enfant blessée demandait au tribunal civil de Bordeaux d’appliquer à l’État les articles 1382 à 1384 du Code civil. Le Tribunal des conflits écarte le Code civil.</td><td>Introduction, puis partie I.A</td></tr>
+<tr><th scope="row">« n’est ni générale, ni absolue » et « a ses règles spéciales »</th><td>Le Tribunal admet que la responsabilité de l’État puisse être engagée, mais selon des règles propres, qui changent avec les besoins de chaque service.</td><td>Partie I.B</td></tr>
+<tr><th scope="row">« l’autorité administrative est seule compétente pour en connaître »</th><td>Le juge judiciaire ne peut pas juger la demande dirigée contre l’État, car le Tribunal désigne l’autorité administrative, dont relève le juge administratif.</td><td>Partie II.A</td></tr>
+<tr><th scope="row">Le dispositif, la partie finale de l’arrêt où le Tribunal dit ce qu’il décide, qui rend la procédure civile non avenue (sans effet) « en ce qui concerne l’État »</th><td>Le tribunal civil de Bordeaux ne peut plus juger l’État. La demande dirigée contre les quatre employés de la manufacture n’est pas touchée par cette décision.</td><td>Introduction (solution), puis partie I.A</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Le piège : confondre la responsabilité et la compétence</h3>
+<p>Si tu mélanges les deux questions dans une même partie, tes titres se chevauchent et ton plan perd sa logique.</p>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="introduction">
+<div class="container container--narrow">
+<div class="prose">
+<h2>L’introduction rédigée en six étapes</h2>
+<h3>1. L’accroche</h3>
+<p>Pour le Tribunal des conflits, la responsabilité de l’État pour les dommages causés par ceux qu’il emploie dans le service public « ne peut être régie par les principes qui sont établis dans le Code civil, pour les rapports de particulier à particulier ». Cette phrase de l’arrêt Blanco, rendu le 8 février 1873, sépare les règles faites pour les particuliers de celles qui s’appliquent à l’État. Cette décision répond à deux questions liées, celle du droit applicable à la responsabilité de l’État et celle du juge compétent pour en connaître.</p>
+<h3>2. Les faits</h3>
+<p>Le 3 novembre 1871, à Bordeaux, une enfant de cinq ans et demi, Agnès Blanco, passe sur la voie publique devant l’entrepôt de la manufacture des tabacs. Des employés poussent alors un wagonnet depuis l’intérieur de l’entrepôt. Le wagonnet renverse l’enfant et lui passe sur la cuisse, si bien qu’il faut l’amputer. Les employés travaillent pour l’État, car l’État exploite lui-même cette manufacture.</p>
+<h3>3. La procédure</h3>
+<p>Le père de l’enfant veut obtenir réparation. C’est pourquoi, le 24 janvier 1872, il fait délivrer un exploit introductif d’instance. Cet acte, remis par un huissier, convoque l’adversaire devant le juge. Le père convoque ainsi devant le tribunal civil de Bordeaux l’État, représenté par le préfet de la Gironde, et quatre employés de la manufacture. Il demande leur condamnation solidaire, de sorte que chacun pourrait être obligé de payer la totalité des 40 000 francs réclamés. Il soutient en effet que l’accident vient de la faute des employés et que l’État doit répondre de leurs fautes, comme un employeur répond de celles de son personnel. Il invoque pour cela les articles 1382, 1383 et 1384 du Code civil.</p>
+<p>Le préfet propose le 29 avril 1872 un déclinatoire de compétence. Par cet acte, il demande au tribunal civil de reconnaître qu’il n’a pas le pouvoir de juger l’affaire, puisque l’action dirigée contre l’État relève selon lui de l’autorité administrative. Le tribunal rejette cependant ce déclinatoire par un jugement du 17 juillet 1872. Il se déclare donc compétent à l’égard de l’État comme à l’égard des employés.</p>
+<p>Le préfet prend alors, le 22 juillet 1872, un arrêté de conflit. Cet acte demande que l’action dirigée contre l’État soit jugée par le juge administratif, ce qui oblige le tribunal civil à suspendre son jugement. Le préfet avance deux motifs. D’abord, la responsabilité des agents de l’État doit se juger selon des règles qui changent d’un service public à l’autre. Ensuite, plusieurs textes de la Révolution interdisent aux tribunaux judiciaires de juger les demandes qui obligent l’État à payer une somme. Le tribunal civil attend la décision du Tribunal des conflits avant de juger. Il sursoit à statuer par un second jugement du 24 juillet 1872.</p>
+<h3>4. La question de droit</h3>
+<p>Certains chargés de TD (les enseignants qui animent les travaux dirigés) appellent cette étape le problème de droit.</p>
+<p>La responsabilité de l’État pour les fautes des personnes qu’il emploie dans un service public relève-t-elle du Code civil et du juge judiciaire, ou d’un droit propre à l’État et du juge administratif ?</p>
+<h3>5. La solution</h3>
+<p>Le Tribunal des conflits répond que cette responsabilité obéit à des règles propres et que l’autorité administrative, dont relève le juge administratif, est seule compétente. Il confirme donc l’arrêté de conflit du 22 juillet 1872. Il déclare en outre non avenus, autrement dit sans effet, « en ce qui concerne l’État », l’exploit du 24 janvier 1872 et le jugement du 17 juillet 1872. La demande dirigée contre les employés reste donc possible devant le juge judiciaire.</p>
+<h3>6. L’annonce du plan</h3>
+<p>Le Tribunal des conflits écarte d’abord le Code civil au profit d’un droit propre à l’administration (I). Il fait ensuite du service public le critère qui désigne le juge compétent, même si la loi et la jurisprudence postérieure ont corrigé ce critère (II).</p>
+</div>
+</div>
+</section>
+<section class="section" id="plan">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quel plan détaillé pour le commentaire de l’arrêt Blanco ?</h2>
+<p>Cette page donne le détail de la partie I et seulement les titres de la partie II, dont le contenu se trouve dans le PDF envoyé par email. Un bon plan de commentaire garde l’ordre des idées de l’arrêt en les reformulant.</p>
+<h3>I. L’éviction volontaire du Code civil en matière de responsabilité de l’État</h3>
+<h4>A. Le rejet explicite de la responsabilité civile de droit commun</h4>
+<ul>
+<li>Le deuxième considérant écarte « les principes qui sont établis dans le Code civil ». Les articles 1382 et 1384, devenus les articles 1240 et 1242, ne règlent donc pas la responsabilité de l’État.</li>
+<li>Le refus tient à la place de l’État dans le service public. L’État poursuit l’intérêt général et détient des prérogatives de puissance publique (des pouvoirs qu’aucun particulier ne possède). Selon David, l’État emploie en outre un grand nombre d’agents dans des emplois de toute sorte.</li>
+<li>Ce refus prolonge l’arrêt Rothschild de 1855. L’arrêt Pelletier de 1873 en reprend l’opposition entre l’acte de haute police de l’administration et le fait personnel de l’agent.</li>
+</ul>
+<h4>B. L’affirmation souple d’un régime spécial de responsabilité</h4>
+<ul>
+<li>La responsabilité de l’État « n’est ni générale, ni absolue ». Elle varie avec le service, car certains régimes exigent une faute lourde (une faute particulièrement grave), d’autres une faute simple, et d’autres n’exigent aucune faute.</li>
+<li>Le juge administratif crée lui-même ces règles. Les arrêts Époux V. (sans faute lourde), Cames, Regnault-Desroziers et La Fleurette (sans faute) en donnent quatre exemples.</li>
+<li>Cette autonomie reste souple, puisque le juge peut reprendre une règle civile quand elle convient au litige.</li>
+</ul>
+<h3>II. Le choix novateur du service public comme critère de compétence</h3>
+<h4>A. L’attribution logique du litige au juge administratif</h4>
+<h4>B. La remise en cause progressive du critère du service public</h4>
+</div>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="container container--narrow">
+<div class="article-produit-inline" data-emplacement="milieu-majeures">
+<img class="article-produit-inline__thumb" src="assets/majeures/administratif-l2s1-couleur.webp" width="60" height="80" alt="Couverture des majeures préparées de droit administratif L2 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Majeures préparées</p>
+<p class="article-produit-inline__title">Droit administratif L2 S1</p>
+<p class="article-produit-inline__meta">La majeure 28, « Les critères qui rendent le juge administratif compétent », donne les critères de compétence condition par condition. L’arrêt Blanco y illustre le principe selon lequel les tribunaux judiciaires ne jugent pas l’administration.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="maj-da-l2-s1">Acheter les majeures préparées · 14,99 €</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="copie">
+<div class="container container--narrow">
+<div class="prose">
+<h2>La première partie de la copie rédigée</h2>
+<h3>I. L’éviction volontaire du Code civil en matière de responsabilité de l’État</h3>
+<p>Le Tribunal des conflits refuse d’abord de juger la responsabilité de l’État comme celle d’un particulier (A). Il doit alors dire quelles règles remplacent le Code civil, et il retient des règles spéciales, propres à l’action administrative (B).</p>
+<h4>A. Le rejet explicite de la responsabilité civile de droit commun</h4>
+<p>Au deuxième considérant, le Tribunal des conflits juge que la responsabilité de l’État « ne peut être régie par les principes qui sont établis dans le Code civil, pour les rapports de particulier à particulier ». Par ces mots, il écarte le droit civil, alors que le père fondait sa demande sur les articles du Code civil.</p>
+<p>Le texte écarté est d’abord l’article 1382 du Code civil, devenu l’article 1240 depuis l’ordonnance du 10 février 2016. Cet article pose le principe de la responsabilité pour faute. Il prévoit que « tout fait quelconque de l’homme, qui cause à autrui un dommage, oblige celui par la faute duquel il est arrivé à le réparer ». Autrement dit, celui qui cause un dommage par sa faute doit le réparer. Sa rédaction large semble donc viser toute personne, y compris l’État.</p>
+<p>Le père invoque ensuite l’article 1384, aujourd’hui l’article 1242. Cet article rend les commettants (les employeurs) responsables du dommage que causent leurs préposés (leurs salariés) dans les fonctions auxquelles ils les ont employés. Dans cette affaire, il aurait obligé l’État à payer comme n’importe quel employeur dont un ouvrier blesse un passant. Le Tribunal refuse pourtant ce raisonnement.</p>
+<p>On comprend ce refus par la place particulière de l’État. Quand il agit dans un service public, l’État poursuit l’intérêt de toute la collectivité. Il dispose en outre de pouvoirs qu’aucun particulier ne possède, les prérogatives de puissance publique. Par exemple, il peut imposer une décision sans l’accord de la personne concernée. De plus, David relève que l’État assure les services publics parce que ce rôle lui est imposé dans l’intérêt de tous. Ces services emploient aussi un grand nombre d’agents (les personnes que l’État emploie), dans des emplois de toute sorte. David en conclut que le juge administratif, mieux placé que le juge judiciaire, connaît les besoins de chaque service. Ainsi, un juge qui appliquerait mécaniquement le Code civil à l’État utiliserait une règle qui n’a pas été pensée pour lui.</p>
+<p>Sur ce point, le Tribunal suit les conclusions du commissaire du gouvernement David. Ce magistrat, l’ancêtre de l’actuel rapporteur public, proposait une solution au juge avant que les juges ne décident, et il demandait de confirmer l’arrêté de conflit. Dans ses conclusions, David distingue deux rôles de l’État. Il reconnaît d’abord que l’État, « comme propriétaire, comme personne civile capable de s’obliger par des contrats dans les termes du droit commun », reste soumis au droit civil dans ses rapports avec les particuliers. L’affaire Blanco concerne en revanche « l’État puissance publique », à qui l’on demande compte d’un dommage causé par ses préposés dans l’accomplissement de leur service. L’arrêt aboutit à la même solution, sans reprendre les mots de David sur ces deux rôles.</p>
+<p>En effet, selon David, la loi des 16-24 août 1790 rend les tribunaux judiciaires « radicalement incompétents pour connaître de toutes les demandes formées contre l’administration à raison des services publics ». Il limite pourtant cette règle à l’État puissance publique. Elle s’applique seulement en l’absence de loi spéciale qui soumet l’État aux tribunaux judiciaires.</p>
+<p>Pendant longtemps, la responsabilité de l’État n’a été admise que par exception, lorsqu’elle était contractuelle ou qu’une loi la prévoyait, comme la loi du 28 pluviôse an VIII pour les dommages causés par des travaux publics. Les juges divergeaient d’ailleurs sur le droit applicable. La Cour de cassation appliquait l’article 1384 à l’État, alors que le Conseil d’État le contestait, ce que David décrit comme une « dissidence constante » entre les deux juridictions. L’arrêt Blanco, lui, admet que la responsabilité de l’État puisse être engagée du fait du service public, mais selon un régime spécial.</p>
+<p>Ce refus prolonge la position que le Conseil d’État défendait déjà. Dans l’arrêt Rothschild du 6 décembre 1855, un négociant de Londres réclame 30 000 francs à un employé du bureau de poste restante de Paris, où le courrier attend son destinataire, et à l’administration des postes, qu’il tient pour responsable des fautes de cet employé. L’employé aurait remis par erreur à un autre destinataire une lettre qui contenait des diamants. Le Conseil d’État juge en effet que les rapports entre l’État, ses agents et les particuliers « ne peuvent être réglés selon les principes et les dispositions du seul droit civil ». Il juge en outre que la responsabilité de l’État en cas de faute, de négligence ou d’erreur d’un agent « n’est ni générale ni absolue » et « se modifie suivant la nature et les nécessités de chaque service ». Il laisse en revanche aux tribunaux judiciaires l’action dirigée contre l’employé, pour les faits qui lui sont personnels. Blanco reprend donc la formule « n’est ni générale, ni absolue » et la complète par l’idée de règles spéciales qui varient « suivant les besoins du service ». David emploie déjà cette formule dans ses conclusions.</p>
+<p>Quelques mois plus tard, l’arrêt Pelletier du Tribunal des conflits, rendu le 30 juillet 1873, applique cette opposition entre l’acte de l’administration et le fait personnel de l’agent. Dans l’Oise, l’état de siège est un régime d’exception qui donne des pouvoirs spéciaux à l’autorité militaire. Le général qui le commande saisit le journal que Pelletier voulait publier. Pelletier demande au tribunal civil de Senlis de déclarer cette saisie illégale et réclame 2 000 francs de dommages-intérêts au général, au préfet et à un commissaire de police. Le Tribunal juge que cette saisie est une mesure préventive de haute police administrative, prise par le général au nom de la puissance publique. Il relève ensuite que la demande se fonde exclusivement sur cet acte, car elle n’impute aux agents « aucun fait personnel de nature à engager leur responsabilité particulière ». Le juge judiciaire est donc incompétent. Par la suite, les auteurs rattachent à cet arrêt la distinction entre la faute de service, commise dans l’exercice des fonctions, et la faute personnelle, dont l’agent répond lui-même devant le juge judiciaire.</p>
+<p>Blanco laisse de côté la demande contre les employés. Le préfet n’avait revendiqué que l’action dirigée contre l’État, comme le notait le commissaire du gouvernement, et le Tribunal efface la procédure civile « en ce qui concerne l’État » seulement. La demande contre les quatre employés reste donc possible devant le tribunal civil de Bordeaux, ce qui rejoint la solution de l’arrêt Rothschild pour l’employé des postes. Les auteurs rapprochent aussi cette solution de l’arrêt Pelletier, car l’agent peut répondre lui-même d’un fait personnel devant le juge judiciaire.</p>
+<p>Enfin, la France aurait pu soumettre l’État aux tribunaux judiciaires. Elle retient pourtant deux ordres de juridiction, c’est-à-dire deux ensembles de tribunaux, l’un judiciaire et l’autre administratif, chacun avec ses règles. Ce choix protège l’action administrative contre l’intervention des tribunaux judiciaires, mais il oblige la victime à trouver le bon juge avant même de discuter du fond, sinon sa demande est rejetée pour incompétence. Il reste alors à savoir quelles règles s’appliquent à l’État, puisque le Code civil ne s’applique plus à lui.</p>
+<h4>B. L’affirmation souple d’un régime spécial de responsabilité</h4>
+<p>Dans la suite du même considérant, le Tribunal juge que la responsabilité de l’État « n’est ni générale, ni absolue ». Il ajoute qu’elle « a ses règles spéciales qui varient suivant les besoins du service et la nécessité de concilier les droits de l’État avec les droits privés ». Par ces mots, il remplace le Code civil par un ensemble de règles propres à l’État.</p>
+<p>Avec la formule « ni générale, ni absolue », le Tribunal refuse d’abord un régime unique pour tous les dommages et admet que la responsabilité de l’État n’ait pas la même étendue selon les services. En principe, la responsabilité de l’État repose sur une faute prouvée, comme la responsabilité civile. Elle se divise toutefois en régimes différents selon l’activité en cause. Certains exigent une faute lourde, qui doit être grave. D’autres se contentent d’une faute simple. D’autres encore n’exigent aucune faute. Le juge administratif adapte donc son exigence au service concerné.</p>
+<p>L’arrêt Époux V. du Conseil d’État, rendu le 10 avril 1992, en donne un exemple, celui d’un régime où une faute médicale suffit. Mme V. subit une césarienne sous anesthésie péridurale à l’hôpital clinique du Belvédère, à Mont-Saint-Aignan. Une succession d’erreurs médicales, dont une dose excessive d’un médicament qui fait baisser la tension et un produit anesthésique contre-indiqué, provoque un arrêt cardiaque. Mme V. garde ensuite d’importants troubles neurologiques et physiques. Le Conseil d’État juge donc que ces erreurs constituent « une faute médicale de nature à engager la responsabilité de l’hôpital ». Les motifs de l’arrêt n’exigent pas que cette faute soit lourde, ce qui avantage la victime d’un acte médical, puisqu’elle n’a pas à prouver une faute d’une gravité particulière.</p>
+<p>Le juge administratif construit lui-même ces règles spéciales, sans les tirer du Code civil. Le droit administratif devient ainsi un droit largement jurisprudentiel, car les juges le créent au fil des affaires.</p>
+<p>Le Conseil d’État utilise ensuite cette liberté. Dans l’arrêt Cames du 21 juin 1895, un ouvrier de l’arsenal de Tarbes est blessé à la main gauche par un éclat de métal que projette un marteau-pilon, un marteau mécanique lourd, et il ne peut plus s’en servir. Le Conseil d’État relève qu’aucune faute ne peut être reprochée à l’ouvrier. Le ministre de la Guerre soutient que l’État n’est pas responsable. Le Conseil d’État écarte cet argument et fixe une rente viagère de 600 francs, c’est-à-dire une somme que l’État verse chaque année à l’ouvrier pendant toute sa vie. L’ouvrier obtient ainsi réparation sans avoir à prouver une faute de l’État. Le commissaire du gouvernement Romieu avait proposé cette solution en ces termes : « si un accident se produit dans le travail et s’il n’y a pas faute de l’ouvrier, le service public est responsable et doit indemniser la victime ».</p>
+<p>Le juge étend ensuite cette absence de faute aux voisins d’une activité dangereuse. Dans l’arrêt Regnault-Desroziers du 28 mars 1919, l’autorité militaire a accumulé dès 1915 une grande quantité de grenades dans le fort de la Double-Couronne, près des habitations d’une agglomération importante. Le dépôt explose le 4 mars 1916 et cause des dommages dans le voisinage. Le Conseil d’État juge en effet que ces opérations comportaient des risques excédant ceux du voisinage normal. Ces risques engagent « indépendamment de toute faute » la responsabilité de l’État en cas d’accident survenu en dehors de tout fait de guerre. Un industriel obtient donc le droit à réparation sans prouver une faute. Le Conseil d’État le renvoie devant le ministre de la Guerre, qui doit fixer l’indemnité.</p>
+<p>Plus tard, l’arrêt La Fleurette du Conseil d’État, rendu le 14 janvier 1938, indemnise une entreprise que la loi a privée de son activité. Une loi du 29 juin 1934 interdit de fabriquer un produit qui a l’aspect de la crème sans provenir exclusivement du lait. La société La Fleurette fabrique un tel produit, la « Gradine », et doit cesser cette fabrication. Le Conseil d’État constate que rien ne montre que le législateur ait voulu imposer à la société une charge qui ne lui revient pas normalement. Cette charge, créée dans l’intérêt général, doit donc être supportée par la collectivité, et l’État doit indemniser la société. Les auteurs y voient une rupture d’égalité devant les charges publiques, puisqu’une entreprise supporte seule ce qui a été décidé dans l’intérêt de tous. Blanco permet ainsi au juge administratif de créer lui-même de nouveaux régimes de responsabilité.</p>
+<p>Pourtant, cette autonomie reste une liberté de choix. Le juge administratif peut reprendre le contenu d’une règle civile, ou même appliquer l’article du Code civil lui-même, quand cette règle convient au litige. Le commentaire officiel du Conseil d’État rappelle d’ailleurs que le Code civil et les principes dont il s’inspire s’appliquent parfois, comme le montre la responsabilité décennale des constructeurs (article 1792 du Code civil), qui porte sur les dommages compromettant la solidité de l’ouvrage. La différence avec le droit civil reste donc mesurée. En effet, la faute prouvée demeure en principe la règle des deux responsabilités. Avec Blanco, le juge qui apprécie la faute devient le juge administratif, et il reçoit la liberté d’adapter la règle.</p>
+<p>L’autonomie du droit applicable est désormais posée. Il reste à comprendre par quel mécanisme l’arrêt désigne le juge compétent. Le Tribunal s’appuie pour cela sur le service public.</p>
+</div>
+<!-- 10/12/2026 : partie II retirée, corrigé complet par email et compilation des commentaires corrigés de la matière -->
+<div data-exercice="commentaire-arret-blanco-1873-corrige" data-titre="Commentaire corrigé de l’arrêt Blanco" data-accroche="La partie II rédigée, offerte par email" data-texte="La page donne l’introduction, le plan et la partie I rédigée. Le PDF envoyé par email contient **la partie II rédigée**, qui montre comment le Tribunal choisit le service public pour désigner le juge. Il est **gratuit**." data-bouton="Recevoir la partie II par email" data-tjd-corrige-offert=""></div>
+<aside class="conversion-offer" aria-label="Commentaires d’arrêt corrigés Droit administratif L2 S1">
+  <div class="conversion-offer__card">
+    <div class="conversion-offer__visual">
+      <img src="assets/covers/exercices-20260923/commentaire-arret-da-l2-s1.webp" alt="Couverture du PDF Commentaires d’arrêt corrigés Droit administratif L2 S1" loading="lazy" width="960" height="540" decoding="async">
+    </div>
+    <div>
+      <p class="conversion-offer__eyebrow">Pour t’entraîner sur dix décisions du semestre</p>
+      <p class="conversion-offer__title">Commentaires d’arrêt corrigés Droit administratif L2 S1</p>
+      <p class="conversion-offer__summary">Chacun des <strong>dix commentaires d’arrêt</strong> est précédé du texte de l’arrêt.</p>
+      <button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/commentaire-arret-da-l2-s1/2585b396f079-p001.webp","assets/apercus/recueils-20261115/commentaire-arret-da-l2-s1/2585b396f079-p007.webp","assets/apercus/recueils-20261115/commentaire-arret-da-l2-s1/2585b396f079-p008.webp","assets/apercus/recueils-20261115/commentaire-arret-da-l2-s1/2585b396f079-p009.webp"]' data-apercu-title="Commentaires d&#x27;arrêt Droit administratif L2 S1" data-apercu-price="14,99 €" data-apercu-cta="commentaire-arret-da-l2-s1" data-apercu-sub="Le sommaire, puis l&#x27;introduction et le début du premier commentaire d&#x27;arrêt corrigé."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des commentaires d’arrêt corrigés</button>
+      <div class="conversion-offer__choices">
+        <button type="button" class="btn btn--primary" data-tjd-produit="commentaire-arret-da-l2-s1">Acheter les commentaires corrigés · 14,99 €</button>
+      </div>
+      <p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+      <p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+    </div>
+  </div>
+</aside>
+</div>
+</section>
+<section class="section section--alt" id="erreurs">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quelles erreurs font perdre des points dans le commentaire de Blanco ?</h2>
+<h3>Attribuer l’arrêt au Conseil d’État</h3>
+<p>Blanco est une décision du Tribunal des conflits. Cette juridiction dit si l’affaire relève du juge judiciaire ou du juge administratif, sans juger le fond. Si tu attribues l’arrêt au Conseil d’État, tu te trompes sur la juridiction et sur ce que l’arrêt décide.</p>
+<h3>Dire que l’arrêt condamne l’État</h3>
+<p>Le dispositif confirme l’arrêté de conflit et efface la procédure civile à l’égard de l’État. Il faut écrire que le Tribunal désigne le juge administratif, devant lequel le père pourra ensuite porter sa demande contre l’État.</p>
+<h3>Présenter Blanco comme la première décision qui écarte le Code civil</h3>
+<p>Le Conseil d’État avait déjà jugé, le 6 décembre 1855 dans l’arrêt Rothschild, que la responsabilité de l’État pour la faute de ses agents « n’est ni générale ni absolue ». Citer Rothschild montre que Blanco prolonge une jurisprudence plus ancienne.</p>
+<h3>Oublier que les employés peuvent encore être poursuivis</h3>
+<p>Le Tribunal efface la procédure civile « en ce qui concerne l’État » seulement. Le père peut donc continuer son action contre les quatre employés devant le tribunal civil de Bordeaux.</p>
+<h3>Croire que Blanco crée la responsabilité sans faute</h3>
+<p>Si tu écris que Blanco crée la responsabilité sans faute, tu anticipes sur Cames (1895) et Regnault-Desroziers (1919). En 1873, le Tribunal juge que le Code civil ne régit pas la responsabilité de l’État et que celle-ci obéit à des règles spéciales.</p>
+</div>
+</div>
+</section>
+<section class="section" id="autres">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quels plans possibles pour commenter Blanco ?</h2>
+<p>Un chargé de TD peut préférer une autre construction que celle de cette page. Le tableau rappelle le plan de cette page et en présente un autre, qui met en avant d’autres idées.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Deux plans possibles pour commenter l’arrêt Blanco" style="overflow-x:auto">
+<table style="width:100%;min-width:600px;border-collapse:collapse">
+<thead><tr><th scope="col">Plan</th><th scope="col">Les deux parties</th><th scope="col">Quand le choisir</th></tr></thead>
+<tbody>
+<tr><th scope="row">Droit applicable, puis juge compétent</th><td>I. Le Code civil est écarté. II. Le service public désigne le juge administratif.</td><td>C’est le plan de cette page, car il suit l’ordre des trois phrases du deuxième considérant, avant d’étudier l’évolution de l’arrêt.</td></tr>
+<tr><th scope="row">Un arrêt fondateur, puis un arrêt nuancé</th><td>I. Une solution fondatrice qui pose l’autonomie du droit administratif. II. Une solution que la loi et la jurisprudence ont nuancée.</td><td>Ce plan donne la première place à l’histoire du droit administratif, mais il oblige à bien séparer ce que l’arrêt dit en 1873 de ce qu’il est devenu.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Pour aller plus loin</h2>
+<ul>
+<li><a href="arret-blanco-explique.html">La fiche de l’arrêt Blanco</a>, pour relire les faits et la procédure de l’affaire.</li>
+<li><a href="methode-commentaire-arret.html">La méthode du commentaire d’arrêt</a>, pour revoir chaque étape de l’introduction et la construction du plan.</li>
+<li><a href="tableau-grands-arrets-droit-administratif-l2.html">Le tableau des grands arrêts de droit administratif L2</a>, pour placer Blanco parmi les décisions du semestre.</li>
+<li><a href="responsabilite-sans-faute-droit-administratif.html">La page sur la responsabilité sans faute</a>, pour approfondir les régimes que le juge administratif construit après Blanco.</li>
+</ul>
+<div class="author-box">
+<img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">167 avis 5/5</a>. J'aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, je leur apprends une méthode qu'ils réutilisent ensuite seuls, à chaque copie. Sur TrajectoireDroit, j'ai donc réuni mes fiches complètes et mes majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir mon profil LinkedIn &#8594;</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur le commentaire de l’arrêt Blanco</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">Quel plan choisir pour le commentaire de l’arrêt Blanco ?</summary><div class="accordion__body"><p>Le plan le plus naturel suit les trois phrases du deuxième considérant, puis étudie l’évolution ultérieure de l’arrêt. La partie I montre que le Tribunal des conflits écarte le Code civil et admet des règles spéciales. La partie II montre que le service public désigne le juge administratif, puis que ce critère a été remis en cause.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Quelle est la problématique du commentaire de l’arrêt Blanco ?</summary><div class="accordion__body"><p>La responsabilité de l’État pour les fautes des personnes qu’il emploie dans un service public relève-t-elle du Code civil et du juge judiciaire, ou d’un droit propre à l’État et du juge administratif ? C’est la question de droit de l’arrêt.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Pourquoi est-ce le Tribunal des conflits qui rend l’arrêt Blanco ?</summary><div class="accordion__body"><p>Le préfet de la Gironde a pris un arrêté de conflit pour demander que l’action dirigée contre l’État soit jugée par la juridiction administrative. Le Tribunal des conflits tranche ce désaccord de compétence entre le préfet et le tribunal civil de Bordeaux. Il désigne donc le juge qui doit se charger de la responsabilité de l’État, sans la juger lui-même.</p></div></details>
+</div>
+</div>
+</section>
+<!-- fin-article:pack-ultra -->
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L2 semestre 1 réunit les ressources du premier semestre de L2 pour 199 €. <a href="pack-ultra.html#pack-ultra-l2-s1">Voir les supports inclus →</a></p></div></section>
+</main>
+
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Droit administratif L2, commentaire corrigé de l’arrêt Blanco">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Droit administratif L2, commentaire corrigé de l’arrêt Blanco">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Droit administratif L2 S1</strong>
+      <small>Dix commentaires d’arrêt corrigés</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="commentaire-arret-da-l2-s1" aria-label="Acheter les commentaires corrigés · 14,99 €">Acheter les commentaires corrigés · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=217ad41c" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=5341a4d8" defer></script>
+  <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=04fbc7ad" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+<script src="assets/js/corrige-offert.js?v=377e4482" defer></script>
+<script src="assets/js/corrige-exercice.js?v=72a95c7b" defer></script>
+</body>
+</html>
