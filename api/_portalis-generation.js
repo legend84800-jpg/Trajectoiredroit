@@ -180,6 +180,7 @@ async function generer(body,user) {
     }
     const plafondRedaction = relecture ? budget - 20000 - usageRecherche.output_tokens : budget;
     const plafondAppel = !corriger || compare ? plafondRedaction - 4000 : plafondRedaction;
+    const delaiRedaction = compare ? 480000 : relecture ? 400000 : DELAI_TOTAL;
     const resultat = await genererAvecRecherche(appeler, {
       model: MODELE,
       system: preparation.style
@@ -191,7 +192,7 @@ async function generer(body,user) {
       thinking: { type: 'adaptive' },
       output_config: outputConfig,
     }, {
-      timeoutMs: Math.max(1, Math.min(relecture ? 400000 : DELAI_TOTAL, DELAI_TOTAL - (Date.now() - debut))),
+      timeoutMs: Math.max(1, Math.min(delaiRedaction, DELAI_TOTAL - (Date.now() - debut))),
       lireSources: compare || decisionAFaireVerifier,
       autoriser: compare || decisionAFaireVerifier || (examen?.chercher ?? true),
       budgetTotal: plafondRedaction,
@@ -253,7 +254,9 @@ async function generer(body,user) {
     try {etat=await rpc('portalis_etat',{p_user:user});} catch(_) {console.error('Portalis compteur à actualiser');}
     return {reponse,etat};
   } catch(error) {
-    const code=error.code||(error.name==='TimeoutError'?'delai':/^[a-z0-9_]+$/i.test(error.message||'')?error.message:'generation_interrompue');
+    const code=error.name==='TimeoutError'?'delai':
+      typeof error.code==='string'&&error.code?error.code:
+      /^[a-z0-9_]+$/i.test(error.message||'')?error.message:'generation_interrompue';
     try { await rpc('portalis_echouer',{p_user:user,p_id:body.demandeId}); }catch(_){}
     try { await rpc('portalis_signaler_echec',{p_user:user,p_id:body.demandeId,p_code:code}); }catch(_){}
     console.error('Portalis génération', {code,...(error.raison?{raison:error.raison}:{}),demandeId:body.demandeId,exercice:body.exercice,mode:preparation.mode,formule:reservation.formule,etape,dureeMs:Date.now()-debut});

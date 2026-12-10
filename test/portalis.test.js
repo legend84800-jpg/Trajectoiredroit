@@ -229,6 +229,26 @@ test('une rédaction Élite tronquée rend le crédit sans redémarrer la rédac
   assert.ok(!appels.includes('portalis_terminer'));
 });
 
+test('une expiration du modèle rend le crédit et signale un délai', async () => {
+  const appels = [];
+  const generation = charger('api/_portalis-generation.js', {
+    './_portalis-store': { ...require('../api/_portalis-store'), documents:async()=>[], rpc:async(nom,args)=>{
+      appels.push({nom,args});
+      if(nom==='portalis_etat')return {actif:true};
+      if(nom==='portalis_reserver')return {code:'reservee',formule:'pro'};
+      return true;
+    } },
+  }, { fetch:async url=>{
+    if(url.endsWith('/count_tokens'))return Response.json({input_tokens:100});
+    throw new DOMException('Délai de lecture dépassé.','TimeoutError');
+  } });
+  await assert.rejects(generation.generer({exercice:'commentaire-compare',demandeId:ID,
+    texte:'Deux décisions de justice suffisent pour traiter le sujet fictif.'},USER),{code:'generation_echouee'});
+  assert.equal(appels.find(a=>a.nom==='portalis_signaler_echec').args.p_code,'delai');
+  assert.equal(appels.filter(a=>a.nom==='portalis_echouer').length,1);
+  assert.ok(!appels.some(a=>a.nom==='portalis_terminer'));
+});
+
 test('une recherche en pause reprend sous la même réservation et enregistre les usages cumulés',async()=>{
   const calls=[],payloads=[];
   const pause={stop_reason:'pause_turn',content:[{type:'server_tool_use',id:'srv1',name:'web_search',input:{query:'article 1117 Legifrance'}},
@@ -297,6 +317,7 @@ test('les quinze combinaisons utilisent les budgets et les efforts de la formule
     assert.equal(payloads[1].system,payloads[0].system);assert.deepEqual(payloads[1].messages,payloads[0].messages);
     if(systemes.has(exercice))assert.equal(payloads[1].system,systemes.get(exercice));else systemes.set(exercice,payloads[1].system);
     assert.doesNotMatch(payloads[1].system,/900\s*mots/i);assert.equal(timeouts[0],15000);assert.ok(timeouts[1]>0&&timeouts[1]<=720000);
+    if (compare) assert.ok(timeouts[1]>400000&&timeouts[1]<=480000);
     assert.equal(payloads[0].tools,undefined);assert.equal(payloads[1].tools[0].name,'web_search');
     assert.deepEqual(payloads[1].output_config.task_budget, { type: 'tokens', total: 24000 });
     for (const [i, header] of headers.entries()) {
