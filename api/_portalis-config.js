@@ -1,4 +1,4 @@
-const LIMITES = Object.freeze({ reponses: 70, caracteres: 30000, pages: 15, octetsPDF: 20 * 1024 * 1024, jetonsEntree: 20000, jetonsEntreeCanonique: 420000, jetonsEntreeCorrection: 40000, jetonsEntreeRelecture: 40000 });
+const LIMITES = Object.freeze({ reponses: 70, caracteres: 30000, pages: 15, octetsPDF: 20 * 1024 * 1024, jetonsEntree: 20000, jetonsEntreeCanonique: 420000, jetonsEntreeCorrection: 40000, jetonsEntreeRelecture: 40000, jetonsEntreeRelectureProjet: 80000 });
 // Tarifs mensuels choisis par Julien, exprimés en centimes.
 const FORMULES = Object.freeze({
   portalis: Object.freeze({ nom: "ExoDroit IA Classique", effort: "medium", prix: 800, recharges: {20:300,60:800} }),
@@ -11,7 +11,7 @@ const MODELE_RELECTURE = "claude-opus-5-5";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 function formuleValide(v) { return typeof v === "string" && Object.hasOwn(FORMULES, v); }
 const EXERCICES_CREATION = Object.freeze(['fiche-detaillee', 'fiche-complete', 'sujets']);
-const REDACTION_ELITE_LONGUE = Object.freeze({ exercices: Object.freeze(['cas', 'commentaire', 'dissertation']), cible: 24000, plafond: 64000 });
+const REDACTION_ELITE_LONGUE = Object.freeze({ exercices: Object.freeze(['cas', 'commentaire']), cible: 24000, plafond: 64000 });
 function budgetSortie(exercice,formule,mode='rediger') {
   const creation=EXERCICES_CREATION.includes(exercice);
   if (!formuleValide(formule)||(!creation&&!['fiche','commentaire','commentaire-compare','cas','dissertation'].includes(exercice))) throw new Error('configuration_budget');
@@ -21,8 +21,10 @@ function budgetSortie(exercice,formule,mode='rediger') {
   if (mode === 'rediger' && formule === 'pro' && REDACTION_ELITE_LONGUE.exercices.includes(exercice)) {
     return REDACTION_ELITE_LONGUE.plafond;
   }
+  if (exercice === 'commentaire-compare') return { portalis:66000, classique:74000, pro:88000 }[formule];
+  if (exercice === 'dissertation' && mode === 'rediger') return { portalis:42000, classique:48000, pro:68000 }[formule];
   const budgets=mode==='corriger'?{portalis:42000,classique:48000,pro:60000}:exercice==='fiche'?{portalis:6000,classique:8000,pro:10000}:
-    exercice==='commentaire-compare'?{portalis:42000,classique:48000,pro:60000}:{portalis:12000,classique:14000,pro:24000};
+    {portalis:12000,classique:14000,pro:24000};
   return budgets[formule];
 }
 function configurationPublique() {

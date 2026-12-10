@@ -3,13 +3,19 @@ const {COHERENCE_COMPAREE}=require('./_portalis-relecture');
 const chaine={type:'string'},nombre={type:'number'};
 const objet=properties=>({type:'object',properties,required:Object.keys(properties),additionalProperties:false});
 const tableau=items=>({type:'array',items});
-const SCHEMA_RAPPORT={type:'json_schema',schema:objet({
+const schemaRapport = evaluation => ({ type: 'json_schema', schema: objet({
   reperes:tableau(objet({reference:chaine,points:tableau(objet({statut:{type:'string',enum:['constate','allegue','a_rechercher','solution']},enonce:chaine,extrait:chaine}))})),
   corrections:tableau(objet({avant:chaine,apres:chaine})),blocages:tableau(chaine),
-  evaluation:{anyOf:[{type:'null'},objet({origine:{type:'string',enum:['fourni','propose','mixte','non_estimable']},extraitBareme:chaine,
-    criteres:tableau(objet({intitule:chaine,maximum:nombre,justification:chaine,retraits:tableau(objet({points:nombre,motif:chaine})),origine:{anyOf:[{type:'null'},{type:'string',enum:['fourni','propose']}]}})),
-    appreciation:chaine,hypotheses:{anyOf:[{type:'null'},chaine]}})]}
-})};
+  evaluation,
+}) });
+const SCHEMA_PREMIERE_RELECTURE = schemaRapport({ type: 'null' });
+const SCHEMA_RAPPORT = schemaRapport(objet({
+  origine:{type:'string',enum:['fourni','propose','mixte','non_estimable']},
+  extraitBareme:chaine,
+  criteres:tableau(objet({intitule:chaine,maximum:nombre,justification:chaine,retraits:tableau(objet({points:nombre,motif:chaine})),origine:{anyOf:[{type:'null'},{type:'string',enum:['fourni','propose']}]}})),
+  appreciation:chaine,
+  hypotheses:{anyOf:[{type:'null'},chaine]},
+}));
 const normaliser=texte=>texte.normalize('NFKC').replace(/[’‘]/g,"'").replace(/\s+/gu,' ').trim();
 const FORMAT=`Le rendu interne est un objet JSON avec les clés suivantes.
 
@@ -168,4 +174,4 @@ function preparerRelectureEvaluation(evaluation, sujet) {
     },
   };
 }
-module.exports={METHODE,SCHEMA_RAPPORT,consignesRelecture,formaterCopie,retirerEvaluation,verifierCitations,verifierEvaluation,rendreEvaluation,preparerRelectureEvaluation};
+module.exports={METHODE,SCHEMA_PREMIERE_RELECTURE,SCHEMA_RAPPORT,consignesRelecture,formaterCopie,retirerEvaluation,verifierCitations,verifierEvaluation,rendreEvaluation,preparerRelectureEvaluation};

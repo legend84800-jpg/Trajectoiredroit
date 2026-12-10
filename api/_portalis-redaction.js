@@ -4,6 +4,7 @@ const {retirerEvaluation} = require('./_portalis-correction');
 const {sha256:version}=require('./_portalis-skills-manifest.json');
 
 const ETAPES=['vale','anti-ia','style-positif'];
+const separerListes = texte => texte.replace(/([^\r\n])\r?\n(?=[ \t]*(?:[-+*▪]|\d+[.)])[ \t]+\S)/g, '$1\n\n');
 const FORMAT_CORRECTION = {
   type: 'json_schema',
   schema: {
@@ -53,6 +54,11 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
   let rapport=verifierStructure?.(reponse)||'';
   let textesEvaluation = note?.textes;
   let renduEvaluation = note ? note.rendre(textesEvaluation) : '';
+  const brouillon = separerListes(reponse + renduEvaluation + annexes);
+  if (brouillon.length >= 20 && brouillon.length <= 100000) {
+    const diagnostic = await controle(brouillon);
+    if (!diagnostic.valide) rapport = [rapport, diagnostic.rapport || diagnostic.etapes.join(', ')].filter(Boolean).join('\n\n');
+  }
   for(let passage=0;passage<3;passage++){
     const system=INSTRUCTIONS.join('\n\n')+'\n\n'+consigne+'\n\n'+style;
     const message = JSON.stringify({ dossier, reponse, annexes, rapport,
@@ -97,7 +103,7 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
       rapport=problemeStructure;
       continue;
     }
-    const finale = corrige + renduEvaluation + annexes;
+    const finale = separerListes(corrige + renduEvaluation + annexes);
     const verification=await controle(finale);
     if(verification.valide)return {reponse:finale,usage};
     reponse=corrige;

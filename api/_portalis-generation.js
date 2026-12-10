@@ -170,23 +170,25 @@ async function generer(body,user) {
     }
     const plan=FORMULES[reservation.formule];
     const corriger=preparation.mode==='corriger',compare=body.exercice==='commentaire-compare',relecture=compare||corriger,pro=reservation.formule==='pro',budget=budgetSortie(body.exercice,reservation.formule,preparation.mode);
+    const dissertation = !corriger && body.exercice === "dissertation";
     const examen=preparation.style&&!compare?await examinerSources(appeler,preparation.messages):null;
     const decisionAFaireVerifier=body.exercice.startsWith('fiche-')&&preparation.sourcesSujet.some(texte=>REFERENCE_ARRET.test(texte));
     const redactionEliteLongue = pro && !corriger && REDACTION_ELITE_LONGUE.exercices.includes(body.exercice);
     const outputConfig = { effort: plan.effort };
     if (pro && corriger) {
       outputConfig.task_budget = { type: 'tokens', total: Math.max(24000, compte.input_tokens + 16000) };
-    } else if (redactionEliteLongue) {
+    } else if (redactionEliteLongue || compare || dissertation) {
       outputConfig.task_budget = { type: 'tokens', total: REDACTION_ELITE_LONGUE.cible };
     }
     const plafondRedaction = relecture ? budget - 20000 - usageRecherche.output_tokens : budget;
+    const plafondAppel = compare || dissertation ? plafondRedaction - 4000 : plafondRedaction;
     const resultat = await genererAvecRecherche(appeler, {
       model: MODELE,
       system: preparation.style
         ? [{ type: 'text', text: preparation.system, cache_control: { type: 'ephemeral' } }]
         : preparation.system,
       messages: preparation.messages,
-      max_tokens: plafondRedaction,
+      max_tokens: plafondAppel,
       stream: true,
       thinking: { type: 'adaptive' },
       output_config: outputConfig,
@@ -194,7 +196,8 @@ async function generer(body,user) {
       timeoutMs: Math.max(1, Math.min(relecture ? 400000 : DELAI_TOTAL, DELAI_TOTAL - (Date.now() - debut))),
       lireSources: compare || decisionAFaireVerifier,
       autoriser: compare || decisionAFaireVerifier || (examen?.chercher ?? true),
-      ...(relecture ? { allowedDomains: DOMAINES_JURIDIQUES, budgetTotal: plafondRedaction } : {}),
+      budgetTotal: plafondRedaction,
+      ...(relecture ? { allowedDomains: DOMAINES_JURIDIQUES } : {}),
     });
     for(const cle of ['input_tokens','output_tokens'])resultat.usage[cle]+=usageRecherche[cle]+(examen?.usage[cle]||0);
     let reponse=resultat.reponse;
@@ -211,7 +214,7 @@ async function generer(body,user) {
         const revue=await relire(appeler,{message:dossierRelecture,copie:reponse,modele:MODELE_RELECTURE,methode:preparation.methodeProjet,
           budget:Math.min(20000,budget-resultat.usage.output_tokens-(finale?0:10000)),
           effort:finale?'medium':'low',timeoutMs:Math.min(180000,DELAI_TOTAL-(Date.now()-debut)),finale,
-          ...(corriger?{consignes:correctionCopie.consignesRelecture(METHODES[body.exercice],finale,body.exercice),format:correctionCopie.SCHEMA_RAPPORT,
+          ...(corriger?{consignes:correctionCopie.consignesRelecture(METHODES[body.exercice],finale,body.exercice),format:finale?correctionCopie.SCHEMA_RAPPORT:correctionCopie.SCHEMA_PREMIERE_RELECTURE,
             ...(finale?{verifierRapport:(rapport,texte)=>{correctionCopie.verifierCitations(texte,preparation.sourcesCopie);correctionCopie.verifierEvaluation(rapport.evaluation,preparation.sourcesSujet);}}:{})}:{})});
         reponse=corriger?correctionCopie.retirerEvaluation(revue.reponse):revue.reponse;
         if(corriger&&finale)evaluation=revue.evaluation;

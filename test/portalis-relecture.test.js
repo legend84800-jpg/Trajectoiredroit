@@ -110,6 +110,19 @@ test('un rapport inutilisable est repris sur la copie originale et ses deux usag
     assert.equal(requetes[0].output_config.format.type,'json_schema');
   }
 });
+test('la relecture du projet de commentaire comparé accepte un dossier enrichi', async () => {
+  let messages = 0;
+  async function anthropic(endpoint) {
+    if (endpoint === '/count_tokens') return { input_tokens: 52000 };
+    messages++;
+    return { stop_reason:'end_turn',content:[{type:'text',text:JSON.stringify(rapportValide())}],
+      usage:{input_tokens:52000,output_tokens:500} };
+  }
+  const r = await relire(anthropic, {message,copie,methode:'Méthode complète du projet.',
+    budget:3000,effort:'low',timeoutMs:15000});
+  assert.match(r.reponse, /reste à rechercher/);
+  assert.equal(messages, 1);
+});
 test('un blocage confirmé ou une citation inventée restent des échecs après la reprise',async()=>{
   for(const defaut of ['blocages','extrait_absent']){
     let appels=0;

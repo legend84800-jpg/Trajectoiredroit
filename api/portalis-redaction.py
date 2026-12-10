@@ -86,6 +86,17 @@ def fichiers_controle(version):
     return fichiers
 
 
+def condenser_alertes_style(rapport):
+    try:
+        alertes = json.loads(rapport)["reponse.md"]
+        return "\n".join(
+            json.dumps(alerte, ensure_ascii=False, separators=(",", ":"))
+            for alerte in alertes
+        )
+    except (ValueError, KeyError, TypeError):
+        return rapport
+
+
 def verifier(texte, fichiers, executable):
     with tempfile.TemporaryDirectory(prefix="portalis-redaction-") as dossier:
         racine = Path(dossier)
@@ -107,9 +118,11 @@ def verifier(texte, fichiers, executable):
             etapes.append(nom)
             if test.returncode != 0:
                 rapport = (test.stdout or test.stderr).replace(dossier + "/", "")
+                if nom == "style-positif":
+                    rapport = condenser_alertes_style(rapport)
                 echecs.append((nom, rapport))
     if echecs:
-        taille_rapport = 5800 // len(echecs)
+        taille_rapport = 16000 // len(echecs)
         rapport = "\n\n".join(f"{nom}\n{detail[:taille_rapport]}" for nom, detail in echecs)
         return {"valide": False, "etapes": etapes, "rapport": rapport}
     return {"valide": True, "etapes": etapes}

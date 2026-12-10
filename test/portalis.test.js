@@ -133,11 +133,13 @@ test('ExoDroit IA ouvre le web après examen des sources privées et débite seu
         return Response.json({input_tokens:192000});
       }
       if(url.endsWith('/portalis-redaction')){
-        ordre.push('contrôles');
-        assert.equal(p.texte,revision);
+        const diagnostic = p.texte === brouillon;
+        ordre.push(diagnostic ? 'diagnostic' : 'contrôles');
+        if (!diagnostic) assert.equal(p.texte,revision);
         assert.equal(p.version,manifeste.sha256);
         assert.match(options.headers['X-Portalis-Signature'],/^[a-f0-9]{64}$/);
-        return Response.json({valide:scenario.valide,sha256:sha(p.texte),etapes:scenario.valide?['vale','anti-ia','style-positif']:['vale'],rapport:'Une phrase à reprendre.'});
+        return Response.json({valide:scenario.valide&&!diagnostic,sha256:sha(p.texte),
+          etapes:['vale','anti-ia','style-positif'],rapport:'Une phrase à reprendre.'});
       }
       let texte;
       if(p.output_config?.format){
@@ -152,6 +154,7 @@ test('ExoDroit IA ouvre le web après examen des sources privées et débite seu
         texte=brouillon;
       }else{
         ordre.push('relecture');
+        if (ordre.filter(etape=>etape==='relecture').length===1) assert.match(JSON.parse(p.messages[0].content).rapport,/Une phrase à reprendre\./);
         assert.equal(p.tools,undefined);
         assert.ok(p.system[0].text.includes(canon));
         if(scenario.reprise&&!debutRelecture){
@@ -185,10 +188,10 @@ test('ExoDroit IA ouvre le web après examen des sources privées et débite seu
     const demande=generation.generer({exercice:scenario.exercice,demandeId:ID,documents:[ID],question:'Travaille à partir du cours.'},USER);
     if(scenario.valide){
       assert.equal((await demande).reponse,revision);
-      assert.deepEqual(ordre,['réserver','tri','rédaction','relecture',...(scenario.reprise?['relecture','relecture']:[]),'contrôles','terminer']);
+      assert.deepEqual(ordre,['réserver','tri','rédaction','diagnostic','relecture',...(scenario.reprise?['relecture','relecture']:[]),'contrôles','terminer']);
     }else{
       await assert.rejects(demande,{code:'generation_echouee'});
-      assert.deepEqual(ordre,['réserver','tri','rédaction','relecture','contrôles','relecture','contrôles','relecture','contrôles','restituer']);
+      assert.deepEqual(ordre,['réserver','tri','rédaction','diagnostic','relecture','contrôles','relecture','contrôles','relecture','contrôles','restituer']);
     }
   });
 });
@@ -265,22 +268,24 @@ test('les quinze combinaisons utilisent les budgets et les efforts de la formule
   const systemes=new Map();
   for(const exercice of ['fiche','commentaire','commentaire-compare','cas','dissertation'])for(const [formule,effort,index] of [['portalis','medium',0],['classique','high',1],['pro','xhigh',2]])await t.test(`${exercice} ${formule}`,async()=>{
     const calls=[],payloads=[],timeouts=[],headers=[];
-    const redactionEliteLongue = formule === 'pro' && ['cas', 'commentaire', 'dissertation'].includes(exercice);
+    const redactionEliteLongue = formule === 'pro' && ['cas', 'commentaire'].includes(exercice);
+    const compare=exercice==='commentaire-compare';
+    const dissertation = exercice === "dissertation";
+    const jetonsRedaction = compare ? [32000,36000,45000][index] : dissertation ? [22000,28000,41000][index] : redactionEliteLongue ? 40000 : 300;
     const generation=charger('api/_portalis-generation.js',{'./_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async(name)=>{
       calls.push(name);if(name==='portalis_etat')return{actif:true};if(name==='portalis_reserver')return{code:'reservee',formule};return true;
     }}},{AbortSignal:{timeout:ms=>{timeouts.push(ms);return undefined;},any:signals=>signals.find(Boolean)},fetch:async(url,options)=>{const p=JSON.parse(options.body);payloads.push(p);headers.push(options.headers);return{ok:true,json:async()=>url.endsWith('count_tokens')?{input_tokens:100}:p.system.includes('# Relecture finale du commentaire comparé')?
       {stop_reason:'end_turn',content:[{type:'text',text:JSON.stringify(rapportRelecture(p))}],usage:{input_tokens:100,output_tokens:40}}:
-      {stop_reason:'end_turn',content:[{type:'thinking',thinking:'Réflexion privée.'},{type:'text',text:'Une première partie complète pour cet exercice.'},{type:'redacted_thinking',data:'fixture'},{type:'text',text:'Une seconde partie qui termine la réponse.'}],usage:{input_tokens:100,output_tokens:redactionEliteLongue?40000:300}}};}});
+      {stop_reason:'end_turn',content:[{type:'thinking',thinking:'Réflexion privée.'},{type:'text',text:'Une première partie complète pour cet exercice.'},{type:'redacted_thinking',data:'fixture'},{type:'text',text:'Une seconde partie qui termine la réponse.'}],usage:{input_tokens:100,output_tokens:jetonsRedaction}}};}});
     const result=await generation.generer({exercice,demandeId:ID,texte:'Un sujet suffisamment long pour être traité.',formule:'pro',effort:'max',max_tokens:99999},USER);
-    const budgets=exercice==='fiche'?[6000,8000,10000]:exercice==='commentaire-compare'?[42000,48000,60000]:[12000,14000,24000];
-    const budget = redactionEliteLongue ? 64000 : budgets[index];
+    const budgets=exercice==='fiche'?[6000,8000,10000]:compare?[66000,74000,88000]:dissertation?[42000,48000,68000]:[12000,14000,24000];
+    const budget = redactionEliteLongue && !dissertation ? 64000 : budgets[index];
     assert.equal(budgetSortie(exercice,formule),budget);
     if (redactionEliteLongue) assert.equal(payloads.length, 2);
-    const compare=exercice==='commentaire-compare';
     assert.equal(payloads[1].stream,true);
-    assert.equal(payloads[1].model,'claude-sonnet-5-5');assert.equal(payloads[1].output_config.effort,effort);assert.equal(payloads[1].max_tokens,compare?budget-20000:budget);
+    assert.equal(payloads[1].model,'claude-sonnet-5-5');assert.equal(payloads[1].output_config.effort,effort);assert.equal(payloads[1].max_tokens,compare?budget-24000:dissertation?budget-4000:budget);
     if(compare){
-      assert.equal(payloads.length,6);assert.equal(payloads[3].max_tokens,Math.min(20000,budget-300-10000));
+      assert.equal(payloads.length,6);assert.equal(payloads[3].max_tokens,Math.min(20000,budget-jetonsRedaction-10000));
       assert.equal(payloads[5].max_tokens,20000);assert.match(payloads[5].system,/Dernier contrôle de cohérence/);
       assert.equal(payloads[3].output_config.effort,'low');assert.equal(payloads[5].output_config.effort,'medium');
       for(const i of [3,5]){assert.equal(payloads[i].model,'claude-opus-5-5');assert.equal(payloads[i].stream,true);}
@@ -295,9 +300,9 @@ test('les quinze combinaisons utilisent les budgets et les efforts de la formule
     if(systemes.has(exercice))assert.equal(payloads[1].system,systemes.get(exercice));else systemes.set(exercice,payloads[1].system);
     assert.doesNotMatch(payloads[1].system,/900\s*mots/i);assert.equal(timeouts[0],15000);assert.ok(timeouts[1]>0&&timeouts[1]<=720000);
     assert.equal(payloads[0].tools,undefined);assert.equal(payloads[1].tools[0].name,'web_search');
-    assert.deepEqual(payloads[1].output_config.task_budget, redactionEliteLongue ? { type: 'tokens', total: 24000 } : undefined);
+    assert.deepEqual(payloads[1].output_config.task_budget, redactionEliteLongue || compare || dissertation ? { type: 'tokens', total: 24000 } : undefined);
     for (const [i, header] of headers.entries()) {
-      const utiliseBudgetIndicatif = (redactionEliteLongue && i === 1) || (compare && [3, 5].includes(i));
+      const utiliseBudgetIndicatif = ((redactionEliteLongue || compare || dissertation) && i === 1) || (compare && [3, 5].includes(i));
       assert.equal(header['anthropic-beta'], utiliseBudgetIndicatif ? 'task-budgets-2026-03-13' : undefined);
     }
     assert.deepEqual(payloads[1].tools[0].allowed_domains,compare?require('../api/_portalis-web').DOMAINES_JURIDIQUES:undefined);

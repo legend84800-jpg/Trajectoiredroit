@@ -7,6 +7,10 @@ const SCHEMA_RAPPORT={type:'json_schema',schema:objet({
   corrections:tableau(objet({avant:chaine,apres:chaine})),blocages:tableau(chaine)
 })};
 const incomplete=raison=>Object.assign(Error('relecture_incomplete'),{raison});
+const ERREURS_EVALUATION = new Set([
+  'evaluation_invalide', 'retrait_invalide', 'bareme_propose_invalide',
+  'bareme_mixte_invalide', 'bareme_fourni_absent',
+]);
 const REPRISE=`Le premier rapport de relecture contient une erreur indiquée dans le bloc rapport_a_reprendre. Relis donc la copie d’origine et fournis un nouveau rapport complet. Tous les contrôles demandés lors de la première relecture continuent de s’appliquer. Si la raison commence par titre_, vérifie les six intitulés. Chaque titre commence par un déterminant. Le nom d’action reçoit ensuite un adjectif que le développement justifie. L’annonce du plan et les chapeaux reprennent les titres corrigés. Lorsque le dossier permet de corriger un passage, le rapport donne ce remplacement dans corrections. En revanche, un blocage indique une difficulté que les documents disponibles ne permettent pas de résoudre et qui empêche de répondre au sujet. De plus, chaque extrait cité dans le rapport reproduit un passage exact du dossier. Utilise tous tes tokens et toute ta puissance, fais un truc génial.`;
 const REGLE_TITRES=`Chacun des six titres I, A, B, II, A, B commence par un déterminant. Le nom d’action vient ensuite, immédiatement suivi d’un adjectif. Le développement justifie cet adjectif. En effet, dans « la reconnaissance explicite de l’authenticité comme qualité substantielle », explicite qualifie la reconnaissance et substantielle qualifie la qualité. De plus, une expression composée comme mise en œuvre reçoit l’adjectif après le groupe entier.
 
@@ -195,6 +199,7 @@ async function relire(anthropic,{message,copie,budget,effort,timeoutMs,modele=MO
   const payload={model:modele,system:[consignes||(finale?CONSIGNES_CONTROLE:CONSIGNES),methode].filter(Boolean).join('\n\n'),
     messages:[{role:'user',content:message+'\n\n<copie_a_relire>\n'+copie+'\n</copie_a_relire>'}]};
   const usage={input_tokens:0,output_tokens:0};
+  const limiteEntree = methode ? LIMITES.jetonsEntreeRelectureProjet : LIMITES.jetonsEntreeRelecture;
   let precedent;
   for(let essai=0;essai<2;essai++){
     const restant=()=>timeoutMs-(Date.now()-debut);
@@ -202,7 +207,7 @@ async function relire(anthropic,{message,copie,budget,effort,timeoutMs,modele=MO
     const requete=precedent?{...payload,system:payload.system+'\n\n'+REPRISE,
       messages:[{role:'user',content:payload.messages[0].content+'\n\n<rapport_a_reprendre>\n'+precedent+'\n</rapport_a_reprendre>'}]}:payload;
     const compter=await anthropic('/count_tokens',requete,Math.min(15000,restant()));
-    if(!Number.isInteger(compter.input_tokens)||compter.input_tokens<0||compter.input_tokens>LIMITES.jetonsEntreeRelecture)throw Error('volume_relecture');
+    if(!Number.isInteger(compter.input_tokens)||compter.input_tokens<0||compter.input_tokens>limiteEntree)throw Error('volume_relecture');
     if(restant()<=0)throw Error('delai_relecture');
     const output_config={effort,format:format||SCHEMA_RAPPORT,task_budget:{type:'tokens',total:Math.max(24000,compter.input_tokens+12000)}};
     const resultat=await anthropic('',{...requete,max_tokens:budget-usage.output_tokens,stream:true,thinking:{type:'adaptive'},output_config},restant());
@@ -224,10 +229,14 @@ async function relire(anthropic,{message,copie,budget,effort,timeoutMs,modele=MO
       if(verifierRapport)verifierRapport(rapport,reponse);
       return {reponse,usage,corrections:rapport.corrections.length,...(rapport.evaluation?{evaluation:rapport.evaluation}:{})};
     }catch(error){
-      const recuperable=['reperes_absents','reperes_invalides','extrait_absent','correction_invalide','correction_ambigue','citation_copie_inexacte'].includes(error.message)||
+      const evaluationAReprendre = finale && ERREURS_EVALUATION.has(error.message);
+      const recuperable=evaluationAReprendre||
+        ['reperes_absents','reperes_invalides','extrait_absent','correction_invalide','correction_ambigue','citations_copie_absentes','citation_copie_inexacte'].includes(error.message)||
         (error.message==='relecture_incomplete'&&!['refusal','arret_absent'].includes(error.raison));
       if(essai||!recuperable||budget-usage.output_tokens<1024||restant()<=0)throw error;
-      precedent=JSON.stringify({code:error.message,raison:error.raison,blocages:rapport?.blocages,corrections:rapport?.corrections}).slice(0,12000);
+      precedent=JSON.stringify({code:error.message,raison:error.raison,
+        ...(evaluationAReprendre?{evaluation:rapport?.evaluation}:{}),
+        blocages:rapport?.blocages,corrections:rapport?.corrections}).slice(0,12000);
       console.warn('Portalis relecture à reprendre',{code:error.message,raison:error.raison,finale});
     }
   }

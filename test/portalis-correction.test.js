@@ -99,8 +99,9 @@ test('la relecture améliore les justifications de la note sans recalculer les p
     controles.push(texte);
     return { valide: !texte.includes(phrase), etapes: ['vale','anti-ia','style-positif'], rapport: 'style-positif' };
   });
-  assert.equal(controles.length, 2);
-  assert.equal(resultat.reponse, controles[1]);
+  assert.equal(controles.length, 3);
+  assert.match(controles[0], /- \*\*Droit[\s\S]+\n\n- \*\*/);
+  assert.equal(resultat.reponse, controles[2]);
   assert.match(resultat.reponse, /Estimation indicative · 15\/20/);
   assert.match(resultat.reponse, /Droit · 6\/8/);
   assert.ok(resultat.reponse.includes(versionRelue));
@@ -112,12 +113,12 @@ test('une lecture insuffisante ne devient pas une note nulle',()=>{
   const e={origine:'non_estimable',extraitBareme:'',criteres:[],appreciation:'Une page du développement manque dans le document disponible.'};
   assert.equal(correction.verifierEvaluation(e,[]).note,null);assert.match(correction.rendreEvaluation(e,[]),/Estimation indisponible/);assert.doesNotMatch(correction.rendreEvaluation(e,[]),/0\/20/);
 });
-async function cycle({citation=feedback,evaluation=proposition(),inputTokens=100}={}){
+async function cycle({citation=feedback,evaluation=proposition(),premiereEvaluation=evaluation,inputTokens=100}={}){
   const calls=[],payloads=[];let messages=0;
   const g=charger({rpc:async(n,args)=>{calls.push({n,args});if(n==='portalis_etat')return{actif:true};if(n==='portalis_reserver')return{code:'reservee',formule:'classique'};return true;},fetch:async(url,options)=>{
     const payload=JSON.parse(options.body);payloads.push(payload);
     if(url.endsWith('count_tokens'))return new Response(JSON.stringify({input_tokens:inputTokens}));
-    messages++;const rapport={reperes:[{reference:'Sujet',points:[{statut:'constate',enonce:'Le sujet est fourni.',extrait:sujet}]}],corrections:[],blocages:[],evaluation:messages===3?evaluation:null};
+    messages++;const rapport={reperes:[{reference:'Sujet',points:[{statut:'constate',enonce:'Le sujet est fourni.',extrait:sujet}]}],corrections:[],blocages:[],evaluation:messages===3?premiereEvaluation:messages>3?evaluation:null};
     return new Response(JSON.stringify({stop_reason:'end_turn',content:[{type:'text',text:messages===1?citation:JSON.stringify(rapport)}],usage:{input_tokens:100,output_tokens:500}}));
   }});
   let result,error;try{result=await g.generer(demande(),USER);}catch(e){error=e;}
@@ -131,6 +132,20 @@ test('la correction utilise une réservation, deux relectures et une note calcul
   assert.equal(payloads.filter(p=>p.stream).length,3);
   assert.equal(payloads.filter(p=>p.output_config?.format?.type==='json_schema').length,2);
   assert.equal(config.budgetSortie('fiche','classique'),8000);assert.equal(config.budgetSortie('fiche','classique','corriger'),48000);
+});
+test('une évaluation absente est reprise avant le débit de la réponse', async () => {
+  const { result, error, calls, payloads } = await cycle({ premiereEvaluation: null });
+  assert.equal(error, undefined);
+  assert.match(result.reponse, /15\/20/);
+  assert.equal(calls.filter(c => c.n === 'portalis_reserver').length, 1);
+  assert.equal(calls.filter(c => c.n === 'portalis_terminer').length, 1);
+  assert.equal(calls.filter(c => c.n === 'portalis_echouer').length, 0);
+
+  const relectures = payloads.filter(p => p.output_config?.format);
+  assert.equal(relectures.length, 3);
+  assert.equal(relectures[0].output_config.format.schema.properties.evaluation.type, 'null');
+  assert.equal(relectures[1].output_config.format.schema.properties.evaluation.type, 'object');
+  assert.match(relectures[2].messages[0].content, /"code":"evaluation_invalide","evaluation":null/);
 });
 test('seule la note calculée est affichée et les citations de la copie restent intactes',async()=>{
   const texte=feedback+'\n\n## Ancienne analyse\n\nUne remarque utile.\n\n## Estimation de la copie\n\nAncienne note 10/20.\n\n### Détail ancien\n\nUne justification devenue fausse.\n\n## Reprises\n\nLe prochain devoir.\n\n> ## Note écrite dans la copie\n> Ancienne appréciation de l’enseignant.';
