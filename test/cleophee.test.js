@@ -18,7 +18,7 @@ test("Cléophée peut choisir un seul produit jusqu'à 20 euros", () => {
   for (const code of ["POSTA-12345678", "constructor", "__proto__", null]) assert.equal(codeCadeauEleve(code), "");
 });
 
-async function avecStripe(operation, { promo = PROMO, erreurCreation = null } = {}) {
+async function avecStripe(operation, { promo = PROMO, erreurCreation = null, montant = 0 } = {}) {
   const moduleStripe = require("../api/_stripe");
   const original = moduleStripe.creerClientStripe;
   const creations = [];
@@ -28,7 +28,7 @@ async function avecStripe(operation, { promo = PROMO, erreurCreation = null } = 
     checkout: { sessions: { create: async (params) => {
       creations.push(params);
       if (erreurCreation) throw erreurCreation;
-      return { id: "cs_test_cleophee", url: "https://checkout.stripe.com/test" };
+      return { id: "cs_test_cleophee", url: "https://checkout.stripe.com/test", amount_total: montant };
     } } },
   });
   const chemin = require.resolve("../api/create-checkout");
@@ -83,4 +83,50 @@ test("si le cadeau est utilisé entre la vérification et la création, aucun pa
     assert.equal((await creer({ produitId: "fiche-da-l2-s1" })).statusCode, 502);
     assert.equal(creations.length, 1);
   }, { erreurCreation: { type: "StripeInvalidRequestError", code: "promotion_code_max_redemptions_exceeded" } });
+});
+
+const CODE_TEST_CADEAU_15 = "CADEAU15-0123456789ABCDEF0123";
+const PROMO_CADEAU_15 = { ...PROMO, id: "promo_cadeau_15_test", code: CODE_TEST_CADEAU_15 };
+
+test("le lien cadeau de 15 euros accepte un seul produit et inclut le prix de 15 euros", () => {
+  const produits = {
+    fiche: { prix: 1499 },
+    plafond: { prix: 1500 },
+    tropCher: { prix: 1501 },
+  };
+  const code = CODE_TEST_CADEAU_15.toLowerCase();
+  for (const id of ["fiche", "plafond"]) {
+    assert.equal(lireCadeauEleve({ code, produitId: id }, produits).id, id);
+  }
+  for (const choix of [
+    { produitId: "tropCher" },
+    { produitIds: ["fiche", "plafond"] },
+    { produitId: "fiche", bumpId: "plafond" },
+    { produitId: "fiche", mode: "subscription" },
+  ]) {
+    assert.equal(lireCadeauEleve({ code, ...choix }, produits).code, "cadeau_ineligible");
+  }
+});
+
+test("le lien cadeau de 15 euros applique la remise et garde le produit choisi pour la livraison", async () => {
+  await avecStripe(async ({ creer, creations }) => {
+    for (const choix of [{ produitId: "fiche-da-l2-s1" }, { produitIds: ["fiche-da-l2-s1"] }]) {
+      assert.equal((await creer({ ...choix, code: CODE_TEST_CADEAU_15 })).statusCode, 200);
+    }
+    for (const params of creations) {
+      assert.equal(params.line_items.length, 1);
+      assert.equal(params.line_items[0].price_data.product, PRODUITS_STRIPE_CADEAUX.CLEOPHEE);
+      assert.deepEqual(params.discounts, [{ promotion_code: PROMO_CADEAU_15.id }]);
+      assert.equal(params.metadata.produitIds, "fiche-da-l2-s1");
+    }
+  }, { promo: PROMO_CADEAU_15 });
+});
+
+test("le lien cadeau de 15 euros ne renvoie aucune adresse Stripe si le total est payant", async () => {
+  await avecStripe(async ({ creer, creations }) => {
+    const res = await creer({ code: CODE_TEST_CADEAU_15, produitId: "fiche-da-l2-s1" });
+    assert.equal(res.statusCode, 502);
+    assert.equal(res.payload.url, undefined);
+    assert.equal(creations.length, 1);
+  }, { promo: PROMO_CADEAU_15, montant: 1499 });
 });

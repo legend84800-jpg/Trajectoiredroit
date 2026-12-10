@@ -13,7 +13,7 @@ const { creerClientStripe, INTEGRATION_IDS } = require("./_stripe");
 const { nombreEcheancesValide, versCheckoutEcheances, montantEcheance } = require("./_echeances");
 const { offrePartielsActive, prixOffrePartiels, bornerSessionOffrePartiels, avecPrixOffrePartiels } = require("./_offre-partiels");
 const { lireCadeauFormulaire, appliquerCadeauCheckout } = require("./_cadeau");
-const { codeCadeauEleve, lireCadeauEleve, avecProduitCadeauEleve } = require("./_cadeau-eleve");
+const { CODE_CADEAU_15, codeCadeauEleve, lireCadeauEleve, avecProduitCadeauEleve } = require("./_cadeau-eleve");
 
 // Textes affichés par Stripe sur la page de paiement des produits livrés par email.
 // Sur mobile, Stripe replie le récapitulatif : le message sous le bouton Payer
@@ -228,7 +228,11 @@ async function creerSessionAvecRepli(stripe, params, cle, offre) {
     return stripe.checkout.sessions.create(avecImagesProduits(params), { idempotencyKey: cle, timeout: 12000, maxNetworkRetries: 0 });
   }
   try {
-    return await stripe.checkout.sessions.create(avecImagesProduits(params), { idempotencyKey: `${cle}-remise`, timeout: 12000, maxNetworkRetries: 0 });
+    const session = await stripe.checkout.sessions.create(avecImagesProduits(params), { idempotencyKey: `${cle}-remise`, timeout: 12000, maxNetworkRetries: 0 });
+    if (CODE_CADEAU_15.test(params.metadata?.codePromoLien) && session.amount_total !== 0) {
+      throw new Error("Une commande cadeau de 15 euros doit avoir un total nul");
+    }
+    return session;
   } catch (e) {
     if (!e || e.type !== "StripeInvalidRequestError") throw e;
     if (codeCadeauEleve(params.metadata?.codePromoLien)) throw e;

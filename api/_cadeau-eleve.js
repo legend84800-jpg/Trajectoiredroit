@@ -3,10 +3,14 @@ const PRODUITS_STRIPE_CADEAUX = Object.freeze({
   CLEOPHEE: "prod_tjd_cadeau_cleophee_20",
 });
 const MAXIMUM_CENTIMES = 2000;
+const MAXIMUM_CADEAU_15_CENTIMES = 1500;
+const CODE_CADEAU_15 = /^CADEAU15-[A-F0-9]{20}$/i;
+// Ce produit Stripe affiche le libellé commun « Produit offert par Julien ».
+const PRODUIT_STRIPE_CADEAU_15 = PRODUITS_STRIPE_CADEAUX.CLEOPHEE;
 
 function codeCadeauEleve(valeur) {
   const code = typeof valeur === "string" ? valeur.trim().toUpperCase() : "";
-  return Object.hasOwn(PRODUITS_STRIPE_CADEAUX, code) ? code : "";
+  return Object.hasOwn(PRODUITS_STRIPE_CADEAUX, code) || CODE_CADEAU_15.test(code) ? code : "";
 }
 
 function lireCadeauEleve(corps, produits) {
@@ -17,10 +21,15 @@ function lireCadeauEleve(corps, produits) {
     : [corps.produitId, corps.bumpId].filter(Boolean);
   const uniques = [...new Set(ids.filter((id) => typeof id === "string" && id.trim()).map((id) => id.trim()))];
   const produit = uniques.length === 1 ? produits[uniques[0]] : null;
+  const cadeau15 = CODE_CADEAU_15.test(code);
+  const plafond = cadeau15 ? MAXIMUM_CADEAU_15_CENTIMES : MAXIMUM_CENTIMES;
   if (!produit || produit.venteSuspendue || !Number.isInteger(produit.prix)
-    || produit.prix < 0 || produit.prix > MAXIMUM_CENTIMES || corps.echeances
+    || produit.prix < 0 || produit.prix > plafond || corps.echeances
     || corps.mode === "subscription" || corps.type) {
-    return { erreur: `Le code ${code} offre un seul produit par commande, jusqu’à 20 €.`, code: "cadeau_ineligible" };
+    const erreur = cadeau15
+      ? "Choisis un seul produit dont le prix est de 15 € maximum."
+      : `Le code ${code} offre un seul produit par commande, jusqu’à 20 €.`;
+    return { erreur, code: "cadeau_ineligible" };
   }
   return { produit, id: uniques[0], code };
 }
@@ -28,9 +37,10 @@ function lireCadeauEleve(corps, produits) {
 function avecProduitCadeauEleve(params, produit, code) {
   const ligne = params.line_items[0];
   const { product_data, ...prix } = ligne.price_data;
+  const produitStripe = PRODUITS_STRIPE_CADEAUX[code] ?? PRODUIT_STRIPE_CADEAU_15;
   return {
     ...params,
-    line_items: [{ ...ligne, price_data: { ...prix, product: PRODUITS_STRIPE_CADEAUX[code] } }],
+    line_items: [{ ...ligne, price_data: { ...prix, product: produitStripe } }],
     custom_text: {
       ...params.custom_text,
       submit: { message: `Tu as choisi « ${produit.nom} ». Vérifie ton adresse email, car tes fichiers y sont envoyés juste après la confirmation.` },
@@ -38,4 +48,4 @@ function avecProduitCadeauEleve(params, produit, code) {
   };
 }
 
-module.exports = { PRODUITS_STRIPE_CADEAUX, codeCadeauEleve, lireCadeauEleve, avecProduitCadeauEleve };
+module.exports = { CODE_CADEAU_15, PRODUITS_STRIPE_CADEAUX, codeCadeauEleve, lireCadeauEleve, avecProduitCadeauEleve };
