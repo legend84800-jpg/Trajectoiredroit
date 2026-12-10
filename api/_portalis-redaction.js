@@ -93,13 +93,17 @@ function appliquerReprise(reprise, brut) {
   }
 }
 
+const CLARTE = 'Vérifie les passages où l’étudiant doit deviner qui agit ou quelles conséquences suivent. Conserve les citations fidèles au dossier et les différences de droit qui changent la solution.';
+const REFERENCES = 'Garde les références vérifiées. Suis le texte du juge figurant dans les références consultées pour expliquer la portée de sa décision. Laisse les consignes internes dans le dossier de travail.';
+const REPRISE = 'Quand un rapport désigne des passages, conserve les autres passages et reprends les passages signalés. Si le défaut porte sur les liaisons, relie les faits à la règle par une cause ou une conséquence que le lecteur peut suivre.';
 const INSTRUCTIONS=[
   'Relis ce texte du point de vue de l’étudiant. Applique la checklist de Rédaction Julien à chaque phrase. Reprends ensuite la réponse entière et corrige ce qui manque de clarté.',
-  'Vérifie les passages où l’étudiant doit deviner qui agit ou quelles conséquences suivent. Conserve les citations fidèles au dossier et les différences de droit qui changent la solution.',
+  CLARTE,
   'Rends le texte final intégral. Dans une liste de sujets, commence par le premier énoncé. Le dossier sert de source et le rapport de contrôle désigne les passages à reprendre.',
-  'Garde les références vérifiées. Suis le texte du juge figurant dans les références consultées pour expliquer la portée de sa décision. Laisse les consignes internes dans le dossier de travail.',
-  'Quand un rapport désigne des passages, conserve les autres passages et reprends les passages signalés. Si le défaut porte sur les liaisons, relie les faits à la règle par une cause ou une conséquence que le lecteur peut suivre.',
+  REFERENCES,
+  REPRISE,
 ];
+const INSTRUCTIONS_REPRISE = [CLARTE,REFERENCES,REPRISE];
 
 function signer(cle,instant,corps){
   return createHmac('sha256',cle).update('portalis:redaction:v1\n'+instant+'\n'+corps).digest('hex');
@@ -130,7 +134,14 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
   let rapport=verifierStructure?.(reponse)||'';
   let textesEvaluation = note?.textes;
   let renduEvaluation = note ? note.rendre(textesEvaluation) : '';
-  const texteRedige = texte => note && verifierStructure ? texte.replace(/^ {0,3}>[^\r\n]*$/gm,'').trim() : texte;
+  const sources = normaliserExtrait(dossier || '');
+  const texteRedige = texte => {
+    const prose = note && verifierStructure ? texte.replace(/^ {0,3}>[^\r\n]*$/gm,'') : texte;
+    return prose.replace(/«([^»]+)»|“([^”]+)”/gu, (citation, francaise, anglaise) => {
+      const extrait = normaliserExtrait(francaise ?? anglaise);
+      return extrait.length >= 10 && sources.includes(extrait) ? ' ' : citation;
+    }).trim();
+  };
   const brouillon = texteRedige(separerListes(reponse + renduEvaluation + annexes));
   if (brouillon.length >= 20 && brouillon.length <= 100000) {
     const diagnostic = await controle(brouillon);
@@ -138,9 +149,9 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
   }
   let repriseIntegrale = false, lecturesIntegrales = 0, raison;
   for(let passage=0;passage<7;passage++){
-    const system=INSTRUCTIONS.join('\n\n')+'\n\n'+consigne+'\n\n'+style;
     const reprise = passage && !repriseIntegrale ? preparerReprise(reponse, rapport) : null;
     if (!reprise && ++lecturesIntegrales > 3) break;
+    const system=(reprise ? INSTRUCTIONS_REPRISE : INSTRUCTIONS).join('\n\n')+'\n\n'+consigne+'\n\n'+style;
     const message = JSON.stringify(reprise ? { dossier, paragraphes:reprise.paragraphes, rapport } : {
       dossier, reponse, annexes, rapport,
       ...(note ? { renduEvaluation, textesEvaluation } : {}),
@@ -150,7 +161,7 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
     const format = reprise ? FORMAT_REPRISE : note ? FORMAT_CORRECTION : null;
     const resultat=await appeler('',{
       model:MODELE_RELECTURE,stream:true,thinking:{type:'adaptive'},
-      output_config: { effort: reprise && passage>=3 ? 'medium' : 'low', ...(format ? { format } : {}) },
+      output_config: { effort: reprise ? 'medium' : 'low', ...(format ? { format } : {}) },
       system:[{type:'text',text:system,cache_control:{type:'ephemeral'}}],
       messages:[{role:'user',content:message}],
       max_tokens: Math.min(60000,budgetRelecture+passage*5000),

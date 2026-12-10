@@ -133,6 +133,7 @@ test('une alerte localisée reprend seulement le paragraphe que le contrôle ref
   assert.equal(demande.paragraphes.length, 1);
   assert.equal(demande.paragraphes[0].texte, passage);
   assert.equal(demande.reponse, undefined);
+  assert.doesNotMatch(requetes[1].system[0].text,/Rends le texte final intégral/);
   assert.equal(resultat.reponse, introduction + '\n\n' + correction);
   assert.deepEqual(recensements, [texte, texte, resultat.reponse]);
   assert.deepEqual(resultat.usage, { input_tokens:200, output_tokens:280 });
@@ -160,6 +161,21 @@ test('une relecture longue peut réparer des alertes successives sans réécrire
   assert.equal(reprise,5);
   assert.equal(rendu.reponse.split('\n\n').length,5);
   assert.doesNotMatch(rendu.reponse,/doit encore être relu/);
+});
+test('la relecture laisse la citation exacte du dossier hors des alertes de style', async () => {
+  const extraitExact = 'Chacun est libre de contracter ou de ne pas contracter, de choisir son cocontractant et de déterminer le contenu du contrat.';
+  const autreExtrait = 'Cette phrase absente du dossier reste à contrôler comme du texte rédigé.';
+  const reponse = 'L’article pose cette règle. « ' + extraitExact + ' »\n\n« ' + autreExtrait + ' »';
+  const textes = [];
+  const r = await relireEtVerifier(async () => ({
+    stop_reason:'end_turn',content:[{type:'text',text:reponse}],usage:{input_tokens:100,output_tokens:30},
+  }), {reponse, style:'', dossier:extraitExact}, async texte => {
+    textes.push(texte);
+    return {valide:true,etapes:['vale','anti-ia','style-positif']};
+  });
+  assert.equal(r.reponse,reponse);
+  assert.equal(textes.length,2);
+  assert.ok(textes.every(t=>!t.includes(extraitExact)&&t.includes(autreExtrait)));
 });
 test('une lecture insuffisante ne devient pas une note nulle',()=>{
   const e={origine:'non_estimable',extraitBareme:'',criteres:[],appreciation:'Une page du développement manque dans le document disponible.'};
