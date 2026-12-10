@@ -1,6 +1,6 @@
 const {createHash}=require('node:crypto');
 const {Worker}=require('node:worker_threads');
-const {LIMITES,FORMULES,MODELE,MODELE_RELECTURE,UUID,EXERCICES_CREATION,REDACTION_ELITE_LONGUE,budgetSortie}=require('./_portalis-config');
+const {LIMITES,FORMULES,MODELE,MODELE_RELECTURE,UUID,EXERCICES_CREATION,budgetSortie}=require('./_portalis-config');
 const {ErreurPortalis,service,rpc,documents,retirerObjet}=require('./_portalis-store');
 const METHODES=require('./_portalis-methodes');
 const {chargerMethode}=require('./_portalis-skills');
@@ -170,18 +170,16 @@ async function generer(body,user) {
     }
     const plan=FORMULES[reservation.formule];
     const corriger=preparation.mode==='corriger',compare=body.exercice==='commentaire-compare',relecture=compare||corriger,pro=reservation.formule==='pro',budget=budgetSortie(body.exercice,reservation.formule,preparation.mode);
-    const dissertation = !corriger && body.exercice === "dissertation";
     const examen=preparation.style&&!compare?await examinerSources(appeler,preparation.messages):null;
     const decisionAFaireVerifier=body.exercice.startsWith('fiche-')&&preparation.sourcesSujet.some(texte=>REFERENCE_ARRET.test(texte));
-    const redactionEliteLongue = pro && !corriger && REDACTION_ELITE_LONGUE.exercices.includes(body.exercice);
     const outputConfig = { effort: plan.effort };
     if (pro && corriger) {
       outputConfig.task_budget = { type: 'tokens', total: Math.max(24000, compte.input_tokens + 16000) };
-    } else if (redactionEliteLongue || compare || dissertation) {
-      outputConfig.task_budget = { type: 'tokens', total: REDACTION_ELITE_LONGUE.cible };
+    } else if (!corriger || compare) {
+      outputConfig.task_budget = { type: 'tokens', total: 24000 };
     }
     const plafondRedaction = relecture ? budget - 20000 - usageRecherche.output_tokens : budget;
-    const plafondAppel = compare || dissertation ? plafondRedaction - 4000 : plafondRedaction;
+    const plafondAppel = !corriger || compare ? plafondRedaction - 4000 : plafondRedaction;
     const resultat = await genererAvecRecherche(appeler, {
       model: MODELE,
       system: preparation.style

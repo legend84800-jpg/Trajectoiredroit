@@ -110,6 +110,30 @@ test('un rapport inutilisable est repris sur la copie originale et ses deux usag
     assert.equal(requetes[0].output_config.format.type,'json_schema');
   }
 });
+test('la relecture applique un passage unique malgré les espaces ou apostrophes typographiques', () => {
+  const original = "La règle s’applique\naux contrats conclus.";
+  const corrections = [{ avant:"La règle s'applique aux contrats conclus.", apres:"La règle régit les contrats conclus." }];
+  assert.equal(appliquerCorrections(original, { corrections, blocages:[] }), corrections[0].apres);
+  assert.throws(() => appliquerCorrections(original+'\n\n'+original,{corrections,blocages:[]}),
+    { message:'correction_ambigue', raison:'avant_non_unique' });
+});
+test('une correction ambiguë est signalée et reprise sans accepter un passage incertain', async () => {
+  const demandes = [];
+  async function anthropic(endpoint,payload) {
+    if (endpoint === '/count_tokens') return { input_tokens:500 };
+    demandes.push(payload);
+    const rapport = rapportValide();
+    if(demandes.length<3)rapport.corrections.push({ avant:'Un passage absent du devoir.',apres:'Un remplacement.' });
+    return {stop_reason:'end_turn',content:[{type:'text',text:JSON.stringify(rapport)}],
+      usage:{input_tokens:500,output_tokens:300}};
+  }
+  const r=await relire(anthropic,{message,copie,budget:3500,effort:'low',timeoutMs:15000});
+  assert.match(r.reponse,/reste à rechercher/);
+  assert.deepEqual(demandes.map(p=>p.max_tokens),[3500,3200,2900]);
+  assert.match(demandes[2].messages[0].content,/"raison":"avant_absent"/);
+  assert.match(demandes[2].messages[0].content,/"indiceCorrection":2/);
+  assert.equal(r.usage.output_tokens,900);
+});
 test('la relecture du projet de commentaire comparé accepte un dossier enrichi', async () => {
   let messages = 0;
   async function anthropic(endpoint) {

@@ -179,15 +179,32 @@ function verifierTitres(copie){
   }
 }
 
+function trouverPassage(texte, avant, indiceCorrection) {
+  const exact = texte.indexOf(avant);
+  const erreur = raison => Object.assign(Error('correction_ambigue'), { raison, indiceCorrection });
+  if (exact >= 0) {
+    if (texte.indexOf(avant, exact + 1) >= 0) throw erreur('avant_non_unique');
+    return { debut:exact, fin:exact+avant.length };
+  }
+
+  const motif = avant.trim().replace(/[.*+?^$\{\}()|[\]\\]/g, '\\$&').replace(/[’‘']/g, "[’‘']").replace(/\s+/g, '\\s+');
+  if (!motif) throw erreur('avant_absent');
+  const recherche = new RegExp(motif, 'gu');
+  const premier = recherche.exec(texte);
+  if (!premier) throw erreur('avant_absent');
+  recherche.lastIndex = premier.index + 1;
+  if (recherche.test(texte)) throw erreur('avant_non_unique');
+  return { debut:premier.index, fin:premier.index+premier[0].length };
+}
+
 function appliquerCorrections(copie,rapport){
   if(!rapport||!Array.isArray(rapport.corrections)||!Array.isArray(rapport.blocages))throw incomplete('format_rapport');
   if(rapport.blocages.length)throw incomplete('blocages');
   let texte=copie;
-  for(const correction of rapport.corrections){
+  for(const [index,correction] of rapport.corrections.entries()){
     if(!correction||typeof correction.avant!=='string'||!correction.avant||typeof correction.apres!=='string')throw Error('correction_invalide');
-    const index=texte.indexOf(correction.avant);
-    if(index<0||texte.indexOf(correction.avant,index+1)>=0)throw Error('correction_ambigue');
-    texte=texte.slice(0,index)+correction.apres+texte.slice(index+correction.avant.length);
+    const {debut,fin}=trouverPassage(texte,correction.avant,index+1);
+    texte=texte.slice(0,debut)+correction.apres+texte.slice(fin);
   }
   if(texte.trim().length<20)throw incomplete('texte_absent');
   return texte;
@@ -201,7 +218,7 @@ async function relire(anthropic,{message,copie,budget,effort,timeoutMs,modele=MO
   const usage={input_tokens:0,output_tokens:0};
   const limiteEntree = methode ? LIMITES.jetonsEntreeRelectureProjet : LIMITES.jetonsEntreeRelecture;
   let precedent;
-  for(let essai=0;essai<2;essai++){
+  for(let essai=0;essai<3;essai++){
     const restant=()=>timeoutMs-(Date.now()-debut);
     if(restant()<=0||!Number.isInteger(budget)||budget<1)throw Error('delai_relecture');
     const requete=precedent?{...payload,system:payload.system+'\n\n'+REPRISE,
@@ -233,9 +250,11 @@ async function relire(anthropic,{message,copie,budget,effort,timeoutMs,modele=MO
       const recuperable=evaluationAReprendre||
         ['reperes_absents','reperes_invalides','extrait_absent','correction_invalide','correction_ambigue','citations_copie_absentes','citation_copie_inexacte'].includes(error.message)||
         (error.message==='relecture_incomplete'&&!['refusal','arret_absent'].includes(error.raison));
-      if(essai||!recuperable||budget-usage.output_tokens<1024||restant()<=0)throw error;
+      const maximumEssais = error.message === 'correction_ambigue' ? 3 : 2;
+      if(essai+1>=maximumEssais||!recuperable||budget-usage.output_tokens<1024||restant()<=0)throw error;
       precedent=JSON.stringify({code:error.message,raison:error.raison,
         ...(evaluationAReprendre?{evaluation:rapport?.evaluation}:{}),
+        ...(error.indiceCorrection?{indiceCorrection:error.indiceCorrection,correction:rapport?.corrections[error.indiceCorrection-1]}:{}),
         blocages:rapport?.blocages,corrections:rapport?.corrections}).slice(0,12000);
       console.warn('Portalis relecture à reprendre',{code:error.message,raison:error.raison,finale});
     }

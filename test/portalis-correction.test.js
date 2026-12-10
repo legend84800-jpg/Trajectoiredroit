@@ -158,7 +158,7 @@ test('la correction utilise une réservation, deux relectures et une note calcul
   assert.equal(calls.find(c=>c.n==='portalis_terminer').args.p_sortie,1500);
   assert.equal(payloads.filter(p=>p.stream).length,3);
   assert.equal(payloads.filter(p=>p.output_config?.format?.type==='json_schema').length,2);
-  assert.equal(config.budgetSortie('fiche','classique'),8000);assert.equal(config.budgetSortie('fiche','classique','corriger'),48000);
+  assert.equal(config.budgetSortie('fiche','classique'),48000);assert.equal(config.budgetSortie('fiche','classique','corriger'),48000);
 });
 test('une évaluation absente est reprise avant le débit de la réponse', async () => {
   const { result, error, calls, payloads } = await cycle({ premiereEvaluation: null });
