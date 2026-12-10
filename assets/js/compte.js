@@ -299,6 +299,69 @@
       boite.hidden = false;
     }
 
+    // Déduction du premier achat sur le pack de la matière (test A4, 10/12/2026).
+    var NOMS_PACKS_DEDUCTION = { "pack-matiere-da-l2": "le pack Droit administratif L2" };
+    function afficherDeduction(deductions){
+      var boite = document.getElementById("deductionBox");
+      if (!boite) return;
+      var offre = deductions && deductions[0];
+      if (!offre || !NOMS_PACKS_DEDUCTION[offre.packId]){ boite.hidden = true; return; }
+      function euros(c){ return (c / 100).toFixed(2).replace(".", ",") + " €"; }
+      function minuscule(t){ return t ? t.charAt(0).toLowerCase() + t.slice(1) : ""; }
+      var nomPack = NOMS_PACKS_DEDUCTION[offre.packId];
+      var produits = (offre.produitsDeduits || []).map(minuscule).join(" et ");
+      document.getElementById("deductionTitre").textContent = "Ton prix pour " + nomPack;
+      document.getElementById("deductionTexte").textContent = "Tu as déjà payé " + euros(offre.deduction) + " pour " + produits + ". Ce montant est déduit du prix du pack, donc tu paies " + euros(offre.prixFinal) + " au lieu de " + euros(offre.prixPack) + ".";
+      var bouton = document.getElementById("deductionBouton");
+      var message = document.getElementById("deductionMessage");
+      bouton.textContent = "Prendre le pack · " + euros(offre.prixFinal);
+      bouton.disabled = false;
+      message.textContent = "";
+      bouton.onclick = async function(){
+        if (!jetonAchats) return;
+        bouton.disabled = true;
+        message.textContent = "";
+        try {
+          var r = await fetch("/api/create-checkout", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ produitId: offre.packId, deductionPack: true, accessToken: jetonAchats, pageActuelle: "mon-compte.html", emplacement: "mon-compte-deduction" })
+          });
+          var d = await r.json().catch(function(){ return {}; });
+          if (!r.ok || !d.url) throw new Error(d.code || "paiement");
+          window.location.href = d.url;
+        } catch (e){
+          bouton.disabled = false;
+          message.textContent = "Le paiement est momentanément indisponible. Tu peux réessayer.";
+        }
+      };
+      boite.hidden = false;
+    }
+
+    // Passage du S1 au S2 (B2, 10/12/2026) : une seule ressource pour la suite.
+    function afficherSuiteSemestre(suite, remise){
+      var boite = document.getElementById("suiteSemestreBox");
+      if (!boite) return;
+      if (!suite){ boite.hidden = true; return; }
+      function euros(c){ return (c / 100).toFixed(2).replace(".", ",") + " €"; }
+      function minuscule(t){ return t ? t.charAt(0).toLowerCase() + t.slice(1) : ""; }
+      document.getElementById("suiteSemestreTexte").textContent = "Tu as acheté " + minuscule(suite.depuis) + ". Pour le semestre 2, je te propose " + minuscule(suite.nom) + ", dans le même format.";
+      var bouton = document.getElementById("suiteSemestreBouton");
+      bouton.setAttribute("data-tjd-produit", suite.id);
+      if (remise && remise.code) bouton.setAttribute("data-tjd-code", remise.code); else bouton.removeAttribute("data-tjd-code");
+      bouton.textContent = "Acheter · " + euros(suite.prix);
+      var extrait = document.getElementById("suiteSemestreExtrait");
+      if (suite.extrait && suite.extrait.url){
+        extrait.href = suite.extrait.url;
+        extrait.textContent = suite.extrait.libelle;
+        extrait.setAttribute("data-apercu-alt", suite.nom);
+        extrait.hidden = false;
+      } else {
+        extrait.hidden = true;
+      }
+      boite.hidden = false;
+    }
+
     var parrainageBouton = document.getElementById("parrainageCopier");
     var parrainageLien = document.getElementById("parrainageLien");
     var parrainageStatut = document.getElementById("parrainageStatut");
@@ -408,6 +471,8 @@
       }
       jetonAchats = accessToken;
       afficherComplements(data && data.suggestions, data && data.remise);
+      afficherDeduction(data && data.deductions);
+      afficherSuiteSemestre(data && data.suiteSemestre, data && data.remise);
       afficherParrainage(data && data.parrainage);
       if (achatsConserves) {
         afficherEtatDesAchats(!achatsListe.innerHTML);

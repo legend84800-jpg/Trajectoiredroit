@@ -6,7 +6,8 @@
 const PRODUITS = require("./_produits");
 const { utilisateurDepuisJWT, selectionner } = require("./_supabase");
 const { construireLiensTelechargement } = require("./_liens-telechargement");
-const { suggererComplements } = require("./_suggestions-post-achat");
+const { suggererComplements, suggererSuiteSemestre } = require("./_suggestions-post-achat");
+const { offresDeduction } = require("./_deduction-pack");
 
 const DUREE_LIEN_SECONDES = 15 * 60;
 
@@ -47,7 +48,7 @@ module.exports = async (req, res) => {
   try {
     lignes = await selectionner(
       "achats",
-      `email=eq.${encodeURIComponent(utilisateur.email)}&select=produit_ids,cree_le,session_id&order=cree_le.desc`
+      `email=eq.${encodeURIComponent(utilisateur.email)}&select=produit_ids,cree_le,session_id,montant&order=cree_le.desc`
     );
   } catch (e) {
     console.error("mes-telechargements erreur Supabase:", e.message);
@@ -113,5 +114,26 @@ module.exports = async (req, res) => {
     }
   }
 
-  res.status(200).json({ achats, suggestions, remise, parrainage });
+  let suiteSemestre = null;
+  try {
+    suiteSemestre = suggererSuiteSemestre(idsPossedes);
+    if (suiteSemestre) suggestions = suggestions.filter((s) => s.id !== suiteSemestre.id);
+  } catch (e) {
+    console.error("mes-telechargements suite S2 indisponible:", e.message);
+  }
+
+  let deductions = [];
+  try {
+    deductions = offresDeduction(lignes).map((o) => ({
+      packId: o.packId,
+      prixPack: o.prixPack,
+      deduction: o.deduction,
+      prixFinal: o.prixFinal,
+      produitsDeduits: o.produitsDeduits.map((p) => p.nom),
+    }));
+  } catch (e) {
+    console.error("mes-telechargements déduction indisponible:", e.message);
+  }
+
+  res.status(200).json({ achats, suggestions, remise, parrainage, deductions, suiteSemestre });
 };

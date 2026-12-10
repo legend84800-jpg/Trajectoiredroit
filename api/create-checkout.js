@@ -8,7 +8,8 @@ const attributionAtelier = require("./_atelier-attribution");
 const crypto = require("crypto");
 const PRODUITS = require("./_produits");
 const { avecImagesProduits } = require("./_images-produits");
-const { selectionner } = require("./_supabase");
+const { selectionner, utilisateurDepuisJWT } = require("./_supabase");
+const { calculerDeduction } = require("./_deduction-pack");
 const { creerClientStripe, INTEGRATION_IDS } = require("./_stripe");
 const { nombreEcheancesValide, versCheckoutEcheances, montantEcheance } = require("./_echeances");
 const { offrePartielsActive, prixOffrePartiels, bornerSessionOffrePartiels, avecPrixOffrePartiels } = require("./_offre-partiels");
@@ -572,6 +573,44 @@ async function handler(req, res) {
     return;
   }
   const idsAchetes = bump ? [produitId, bumpId] : [produitId];
+
+  // Déduction du premier achat sur le pack de la matière (test A4, 10/12/2026).
+  // Réservée à l'acheteur connecté dans Mon compte, sans code promo ni échéances.
+  let deductionPack = null;
+  let emailDeduction = "";
+  if (corps.deductionPack === true) {
+    if (bump || cadeau || corps.echeances != null) {
+      res.status(400).json({ erreur: "Déduction indisponible", code: "deduction_indisponible" });
+      return;
+    }
+    const jeton = typeof corps.accessToken === "string" ? corps.accessToken.trim() : "";
+    let utilisateur = null;
+    try {
+      utilisateur = jeton ? await utilisateurDepuisJWT(jeton) : null;
+    } catch (e) {
+      console.error("create-checkout (déduction) erreur JWT:", e.message);
+    }
+    if (!utilisateur || !utilisateur.email) {
+      res.status(401).json({ erreur: "Session invalide", code: "session_invalide" });
+      return;
+    }
+    try {
+      const lignes = await selectionner(
+        "achats",
+        `email=eq.${encodeURIComponent(utilisateur.email)}&select=produit_ids,montant,session_id`
+      );
+      deductionPack = calculerDeduction(produitId, lignes);
+    } catch (e) {
+      console.error("create-checkout (déduction) erreur Supabase:", e.message);
+      res.status(500).json({ erreur: "Erreur interne", code: "interne" });
+      return;
+    }
+    if (!deductionPack) {
+      res.status(400).json({ erreur: "Déduction indisponible", code: "deduction_indisponible" });
+      return;
+    }
+    emailDeduction = utilisateur.email;
+  }
   const contientStage = idsAchetes.includes("stage-methode");
   const autoriserRelance = !internalTest && !contientStage;
   const pageSucces = produitId === "stage-methode" ? "merci-stage.html" : "merci-achat.html";
@@ -626,6 +665,22 @@ async function handler(req, res) {
     },
     integration_identifier: INTEGRATION_IDS.checkout,
   };
+
+  if (deductionPack) {
+    const euros = (c) => (c / 100).toFixed(2).replace(".", ",") + " €";
+    params.line_items[0].price_data.unit_amount = deductionPack.prixFinal;
+    params.line_items[0].price_data.product_data = {
+      ...params.line_items[0].price_data.product_data,
+      description: [
+        params.line_items[0].price_data.product_data.description,
+        `Le pack coûte ${euros(deductionPack.prixPack)}. Les ${euros(deductionPack.deduction)} déjà payés pour ${deductionPack.produitsDeduits.map((p) => p.nom).join(" et ")} sont déduits.`,
+      ].filter(Boolean).join(" "),
+    };
+    params.customer_email = emailDeduction;
+    params.metadata.deductionPack = produitId;
+    params.metadata.deductionCentimes = String(deductionPack.deduction);
+    params.metadata.emplacement = "mon-compte-deduction";
+  }
 
   // Stripe génère à l'expiration un lien de récupération sécurisé, valable
   // 30 jours. Les stages datés et les tests internes restent exclus. Le lien de
@@ -689,7 +744,7 @@ async function handler(req, res) {
     res.status(400).json({ erreur: "Mode de paiement indisponible", code: "echeances_indisponibles" });
     return;
   }
-  const offreAchat = contientStage ? null : offre;
+  const offreAchat = contientStage || deductionPack ? null : offre;
   const offreEcheances = nombreEcheances ? offreAchat : null;
   const produitEcheances = offreEcheances ? { ...produit, prix: prixOffrePartiels(produit.prix, offreEcheances) } : produit;
   const paramsEcheances = nombreEcheances ? versCheckoutEcheances(params, produitEcheances, nombreEcheances) : params;
@@ -720,7 +775,7 @@ async function handler(req, res) {
       emailContact: lireEmailContact(req),
     });
   }
-  if (!contientStage && !nombreEcheances) {
+  if (!contientStage && !nombreEcheances && !deductionPack) {
     const codeDemande = lireCodePromo(corps.code);
     paramsSession = await appliquerCodePromoAuxProduits(paramsSession, {
       stripe,

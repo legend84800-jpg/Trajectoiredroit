@@ -536,6 +536,23 @@
               <ul class="achats-liste" id="parrainageBons"></ul>
             </div>
 
+            <div class="compte-box" id="deductionBox" hidden>
+              <h2 id="deductionTitre">Ton prix pour le pack</h2>
+              <p id="deductionTexte" style="margin:0 0 8px"></p>
+              <p style="margin:0 0 8px">Le pack contient 17 fichiers. Il ajoute notamment les cas pratiques corrigés des deux semestres et les fiches d’arrêt, avec les QCM et les flashcards pour vérifier ce que tu as retenu. La déduction s’applique une seule fois, sans code promo en plus.</p>
+              <button type="button" class="btn btn--primary" id="deductionBouton">Prendre le pack</button>
+              <p id="deductionMessage" role="alert" style="margin:8px 0 0"></p>
+            </div>
+
+            <div class="compte-box" id="suiteSemestreBox" hidden data-apercus-dynamiques>
+              <h2>Pour ton semestre 2</h2>
+              <p id="suiteSemestreTexte" style="margin:0 0 10px"></p>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px">
+                <button type="button" class="btn btn--primary btn--sm" id="suiteSemestreBouton" data-emplacement="mon-compte-suite-s2">Acheter</button>
+                <a class="apercu-link" id="suiteSemestreExtrait" href="#" data-apercu-direct aria-haspopup="dialog" target="_blank" rel="noopener" hidden>Voir un extrait</a>
+              </div>
+            </div>
+
             <div class="compte-box" id="complementsBox" hidden>
               <h2>Pour compléter tes révisions</h2>
               <p style="margin:0 0 8px">Je te propose ces documents à partir de ceux que tu as déjà achetés.</p>
@@ -584,7 +601,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="assets/js/main.js?v=dd4b8c20" defer></script>
   <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
-  <script src="assets/js/compte.js?v=03b601d7" defer></script>
+  <script src="assets/js/compte.js?v=8232ce38" defer></script>
   <script src="assets/js/achat.js?v=217ad41c" defer></script>
   <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
 </body>

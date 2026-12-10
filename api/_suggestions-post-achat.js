@@ -298,6 +298,33 @@ function suggererComplements(produitIdsAchetes, max = 4, historique = [], niveau
   return resultat;
 }
 
+// Passage du S1 au S2 (B2, 10/12/2026) : une seule ressource pour la suite,
+// le même format dans la même matière, pour le semestre 2. Les identifiants
+// arrivent du plus récent au plus ancien achat, et le plus récent l'emporte.
+function suggererSuiteSemestre(produitIdsAchetes) {
+  const ids = (produitIdsAchetes || []).filter((id) => PAR_ID.has(id));
+  if (!ids.length) return null;
+  const { idsPossedes, fichiersPossedes } = inventaireAchete(ids);
+  const possede = (p) => idsPossedes.has(p.id)
+    || (p.blobs.length > 0 && p.blobs.every((b) => fichiersPossedes.has(b)));
+  for (const id of ids) {
+    const achat = PAR_ID.get(id);
+    if (!achat || achat.semestre !== "s1" || !achat.groupe) continue;
+    const suite = CATALOGUE_ANALYSE.find((p) => proposable(p)
+      && p.famille !== "pack-matiere"
+      && p.groupe === achat.groupe
+      && p.famille === achat.famille
+      && p.semestre === "s2"
+      && (!achat.niveau || !p.niveau || p.niveau === achat.niveau)
+      && !possede(p));
+    if (suite) {
+      const detail = detailComplement(suite.id);
+      if (detail) return { ...detail, depuis: achat.nom };
+    }
+  }
+  return null;
+}
+
 function niveauProduit(p) {
   return p?.niveau || p?.id.match(/-(l[123])(?:-s[12])?(?:-revision(?:-2)?)?$/)?.[1];
 }
@@ -397,6 +424,7 @@ function attributsObjetPostAchat(complementId, remise, maintenant = Date.now()) 
 }
 
 module.exports = {
+  suggererSuiteSemestre,
   suggererComplements,
   CATALOGUE_ANALYSE,
   suggererMajeuresPostAchat,
