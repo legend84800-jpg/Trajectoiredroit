@@ -107,7 +107,8 @@ function verifierCitations(rapport,sources){
   const copies=sources.map(normaliser);
   for(const citation of citations){
     const extrait=normaliser(citation);
-    if(extrait.length<10||!copies.some(c=>c.includes(extrait)))throw Error('citation_copie_inexacte');
+    if(extrait.length<10||!copies.some(c=>c.includes(extrait)))
+      throw Object.assign(Error('citation_copie_inexacte'),{citationAReprendre:citation});
   }
 }
 function verifierEvaluation(evaluation,sujet){

@@ -134,6 +134,24 @@ test('une correction ambiguë est signalée et reprise sans accepter un passage 
   assert.match(demandes[2].messages[0].content,/"indiceCorrection":2/);
   assert.equal(r.usage.output_tokens,900);
 });
+test('un dernier contrôle reçoit la citation inexacte et attend un extrait fidèle', async () => {
+  const demandes = [];
+  const invalide = "Le juge doit déclarer la conviction du vendeur déjà établie.";
+  const valide = "Le juge doit examiner les éléments du dossier.";
+  async function anthropic(endpoint,payload) {
+    if (endpoint === '/count_tokens') return { input_tokens:500 };
+    demandes.push(payload);
+    const rapport = rapportValide();
+    rapport.corrections=[{avant:copie,apres:copie+'\n\n> '+(demandes.length<3?invalide:valide)}];
+    return {stop_reason:'end_turn',content:[{type:'text',text:JSON.stringify(rapport)}],
+      usage:{input_tokens:500,output_tokens:300}};
+  }
+  const r=await relire(anthropic,{message,copie,budget:3500,effort:'low',timeoutMs:15000,
+    verifierRapport:(_,texte)=>verifierCitations(texte,[copie])});
+  assert.match(r.reponse,/^> Le juge doit examiner/m);
+  assert.equal(demandes.length,3);
+  assert.match(demandes[2].messages[0].content,/"citationAReprendre":"Le juge doit déclarer/);
+});
 test('la relecture du projet de commentaire comparé accepte un dossier enrichi', async () => {
   let messages = 0;
   async function anthropic(endpoint) {

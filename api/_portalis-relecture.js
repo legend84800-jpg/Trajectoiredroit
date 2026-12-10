@@ -250,9 +250,9 @@ async function relire(anthropic,{message,copie,budget,effort,timeoutMs,modele=MO
       const recuperable=evaluationAReprendre||
         ['reperes_absents','reperes_invalides','extrait_absent','correction_invalide','correction_ambigue','citations_copie_absentes','citation_copie_inexacte'].includes(error.message)||
         (error.message==='relecture_incomplete'&&!['refusal','arret_absent'].includes(error.raison));
-      const maximumEssais = error.message === 'correction_ambigue' ? 3 : 2;
+      const maximumEssais = ['correction_ambigue','citations_copie_absentes','citation_copie_inexacte'].includes(error.message) ? 3 : 2;
       if(essai+1>=maximumEssais||!recuperable||budget-usage.output_tokens<1024||restant()<=0)throw error;
-      precedent=JSON.stringify({code:error.message,raison:error.raison,
+      precedent=JSON.stringify({code:error.message,raison:error.raison,citationAReprendre:error.citationAReprendre,
         ...(evaluationAReprendre?{evaluation:rapport?.evaluation}:{}),
         ...(error.indiceCorrection?{indiceCorrection:error.indiceCorrection,correction:rapport?.corrections[error.indiceCorrection-1]}:{}),
         blocages:rapport?.blocages,corrections:rapport?.corrections}).slice(0,12000);
