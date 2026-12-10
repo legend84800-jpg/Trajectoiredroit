@@ -109,6 +109,33 @@ test('la relecture améliore les justifications de la note sans recalculer les p
   assert.throws(() => note.rendre([]), /redaction_evaluation_incomplete/);
 });
 
+test('une alerte localisée reprend seulement le paragraphe que le contrôle refuse', async () => {
+  const introduction = 'La liberté contractuelle reste le point de départ de la dissertation.';
+  const passage = 'Le juge exerce un contrôle précis sur ce contrat entre les parties.';
+  const correction = 'Le juge exerce un contrôle précis. En effet, la loi en fixe les conditions.';
+  const texte = introduction + '\n\n' + passage;
+  const rapport = 'style-positif\n' + JSON.stringify({ type:'connecteurs', paragraphe:2, extrait:passage });
+  const requetes = [], recensements = [];
+  const resultat = await relireEtVerifier(async (_, requete) => {
+    requetes.push(requete);
+    const contenu = JSON.parse(requete.messages[0].content);
+    const reponse = requetes.length === 1 ? texte
+      : JSON.stringify({ paragraphes:[{ indice:contenu.paragraphes[0].indice, texte:correction }] });
+    return { stop_reason:'end_turn', content:[{ type:'text', text:reponse }],
+      usage:{ input_tokens:100, output_tokens:140 } };
+  }, { reponse:texte, style:'', dossier:sujet }, async resultat => {
+    recensements.push(resultat);
+    return { valide:resultat.includes(correction), etapes:['vale','anti-ia','style-positif'], rapport };
+  });
+  assert.equal(requetes.length, 2);
+  const demande = JSON.parse(requetes[1].messages[0].content);
+  assert.equal(demande.paragraphes.length, 1);
+  assert.equal(demande.paragraphes[0].texte, passage);
+  assert.equal(demande.reponse, undefined);
+  assert.equal(resultat.reponse, introduction + '\n\n' + correction);
+  assert.deepEqual(recensements, [texte, texte, resultat.reponse]);
+  assert.deepEqual(resultat.usage, { input_tokens:200, output_tokens:280 });
+});
 test('une lecture insuffisante ne devient pas une note nulle',()=>{
   const e={origine:'non_estimable',extraitBareme:'',criteres:[],appreciation:'Une page du développement manque dans le document disponible.'};
   assert.equal(correction.verifierEvaluation(e,[]).note,null);assert.match(correction.rendreEvaluation(e,[]),/Estimation indisponible/);assert.doesNotMatch(correction.rendreEvaluation(e,[]),/0\/20/);

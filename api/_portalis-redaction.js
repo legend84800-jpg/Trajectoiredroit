@@ -17,6 +17,73 @@ const FORMAT_CORRECTION = {
     additionalProperties: false,
   },
 };
+const FORMAT_REPRISE = {
+  type: 'json_schema',
+  schema: {
+    type: 'object',
+    properties: {
+      paragraphes: { type: 'array', items: {
+        type: 'object',
+        properties: { indice: { type:'integer' }, texte: { type:'string' } },
+        required: ['indice','texte'],
+        additionalProperties: false,
+      } },
+    },
+    required: ['paragraphes'],
+    additionalProperties: false,
+  },
+};
+const normaliserExtrait = texte => texte.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+
+function preparerReprise(reponse, rapport) {
+  const blocs = reponse.split(/(\n[ \t]*\n+)/);
+  const indices = new Set();
+  for (const section of rapport.trim().split(/\n\n(?=(?:anti-ia|style-positif)\n)/)) {
+    const [nom, ...lignes] = section.split('\n');
+    let extraits;
+    if (nom === 'style-positif') {
+      try {
+        extraits = lignes.filter(Boolean).map(ligne => JSON.parse(ligne).extrait);
+      } catch (_) {
+        return null;
+      }
+    } else if (nom === 'anti-ia') {
+      extraits = lignes.filter(ligne => /^\s+(?:CERTAIN|PROBABLE)\s*:/.test(ligne))
+        .map(ligne => ligne.match(/(?:[:,]) « (.+) »$/u)?.[1]);
+    } else {
+      return null;
+    }
+    if (!extraits.length) return null;
+    for (const extrait of extraits) {
+      if (typeof extrait !== 'string' || extrait.length < 10) return null;
+      const fragment = normaliserExtrait(extrait);
+      const candidats = blocs.flatMap((bloc, indice) =>
+        !bloc.trimStart().startsWith('>') && normaliserExtrait(bloc).includes(fragment) ? [indice] : []);
+      if (candidats.length !== 1) return null;
+      indices.add(candidats[0]);
+    }
+  }
+  if (!indices.size) return null;
+  const paragraphes = [...indices].sort((a,b)=>a-b).map(indice => ({ indice, texte:blocs[indice] }));
+  return { blocs, paragraphes };
+}
+
+function appliquerReprise(reprise, brut) {
+  try {
+    const { paragraphes } = JSON.parse(brut);
+    if (!Array.isArray(paragraphes) || paragraphes.length !== reprise.paragraphes.length) return '';
+    const corriges = new Map(paragraphes.map(({ indice, texte }) => [indice, texte]));
+    for (const { indice } of reprise.paragraphes) {
+      const texte = corriges.get(indice);
+      if (typeof texte !== 'string' || !texte.trim()) return '';
+      reprise.blocs[indice] = texte.trim();
+    }
+    return reprise.blocs.join('');
+  } catch (_) {
+    return '';
+  }
+}
+
 const INSTRUCTIONS=[
   'Relis ce texte du point de vue de l’étudiant. Applique la checklist de Rédaction Julien à chaque phrase. Reprends ensuite la réponse entière et corrige ce qui manque de clarté.',
   'Vérifie les passages où l’étudiant doit deviner qui agit ou quelles conséquences suivent. Conserve les citations fidèles au dossier et les différences de droit qui changent la solution.',
@@ -59,15 +126,20 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
     const diagnostic = await controle(brouillon);
     if (!diagnostic.valide) rapport = [rapport, diagnostic.rapport || diagnostic.etapes.join(', ')].filter(Boolean).join('\n\n');
   }
+  let repriseIntegrale = false;
   for(let passage=0;passage<3;passage++){
     const system=INSTRUCTIONS.join('\n\n')+'\n\n'+consigne+'\n\n'+style;
-    const message = JSON.stringify({ dossier, reponse, annexes, rapport,
+    const reprise = passage && !note && !repriseIntegrale ? preparerReprise(reponse, rapport) : null;
+    const message = JSON.stringify(reprise ? { dossier, paragraphes:reprise.paragraphes, rapport } : {
+      dossier, reponse, annexes, rapport,
       ...(note ? { renduEvaluation, textesEvaluation } : {}),
     });
-    const budgetRelecture = Math.max(16000, Math.ceil((reponse.length + renduEvaluation.length) / 2) + 10000);
+    const longueur = reprise ? reprise.paragraphes.reduce((n,p)=>n+p.texte.length,0) : reponse.length + renduEvaluation.length;
+    const budgetRelecture = Math.max(16000, Math.ceil(longueur / 2) + 10000);
+    const format = reprise ? FORMAT_REPRISE : note ? FORMAT_CORRECTION : null;
     const resultat=await appeler('',{
       model:MODELE_RELECTURE,stream:true,thinking:{type:'adaptive'},
-      output_config: { effort: 'low', ...(note ? { format: FORMAT_CORRECTION } : {}) },
+      output_config: { effort: 'low', ...(format ? { format } : {}) },
       system:[{type:'text',text:system,cache_control:{type:'ephemeral'}}],
       messages:[{role:'user',content:message}],
       max_tokens: Math.min(60000,budgetRelecture+passage*5000),
@@ -81,7 +153,11 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
     const brut = resultat.content?.filter(bloc=>bloc.type==='text').map(bloc=>bloc.text).join('\n\n').trim();
     if (resultat.stop_reason !== 'end_turn' || !brut)
       throw Object.assign(Error('relecture_redaction_incomplete'), { raison: resultat.stop_reason || 'contenu' });
-    let corrige = brut;
+    let corrige = reprise ? appliquerReprise(reprise, brut) : brut;
+    if (!corrige) {
+      repriseIntegrale = true;
+      continue;
+    }
     if (note) {
       try {
         const version = JSON.parse(brut);
@@ -106,7 +182,7 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
     const finale = separerListes(corrige + renduEvaluation + annexes);
     const verification=await controle(finale);
     if(verification.valide)return {reponse:finale,usage};
-    reponse=corrige;
+    reponse=separerListes(corrige);
     rapport=verification.rapport||verification.etapes.join(', ');
   }
   throw Error('redaction_a_reprendre');
