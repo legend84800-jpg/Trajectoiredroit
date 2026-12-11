@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>Commentaire d’arrêt Manoukian corrigé : plan détaillé (L2)</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="Commentaire d’arrêt Manoukian corrigé (chambre commerciale, 2003) : introduction, plan détaillé et partie I. Le reste du corrigé arrive gratuitement par email.">
+  <link rel="canonical" href="https://trajectoiredroit.com/commentaire-arret-manoukian-2003-corrige.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Commentaire d’arrêt Manoukian corrigé : plan détaillé (L2)">
+  <meta property="og:description" content="Commentaire d’arrêt Manoukian corrigé (chambre commerciale, 2003) : introduction, plan détaillé et partie I. Le reste du corrigé arrive gratuitement par email.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/commentaire-arret-manoukian-2003-corrige.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/commentaire-arret-manoukian-2003-corrige.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Commentaire d’arrêt Manoukian corrigé : plan détaillé (L2)">
+  <meta name="twitter:description" content="Commentaire d’arrêt Manoukian corrigé (chambre commerciale, 2003) : introduction, plan détaillé et partie I. Le reste du corrigé arrive gratuitement par email.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/commentaire-arret-manoukian-2003-corrige.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Commentaire d’arrêt Manoukian corrigé : introduction, plan détaillé et partie I rédigée",
+      "description": "Commentaire d’arrêt Manoukian corrigé (chambre commerciale, 2003) : introduction, plan détaillé et partie I. Le reste du corrigé arrive gratuitement par email.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Commentaire d’arrêt corrigé de l’arrêt Manoukian de la chambre commerciale de la Cour de cassation, 26 novembre 2003"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/commentaire-arret-manoukian-2003-corrige.html"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/commentaire-arret-manoukian-2003-corrige.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Commentaire d’arrêt Manoukian corrigé",
+          "item": "https://trajectoiredroit.com/commentaire-arret-manoukian-2003-corrige.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quel plan choisir pour le commentaire de l’arrêt Manoukian ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le plan le plus naturel consacre une partie à la faute et une partie à la réparation. La partie I traite la faute des cédants et l’absence de faute de la société Les Complices. La partie II montre que la réparation se limite aux frais de la négociation et exclut les gains du contrat qui n’a pas été conclu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle est la problématique du commentaire de l’arrêt Manoukian ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quand une partie rompt de mauvaise foi des pourparlers, commet-elle une faute alors que chacun reste libre de rompre, et la victime peut-elle obtenir, en l’absence d’accord ferme et définitif, la réparation de la perte de chance de réaliser les gains que le contrat lui permettait d’espérer ? L’arrêt pose aussi la question de la faute de la société Les Complices."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "L’arrêt Manoukian s’applique-t-il encore depuis 2016 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La solution reste valable pour l’essentiel, car le Code civil a repris la liberté de rompre et l’exclusion des gains espérés. L’article 1112 dispose que la rupture des négociations est libre et doit respecter la bonne foi. Dans sa rédaction actuelle, son alinéa 2 ajoute que la réparation ne compense ni la perte des avantages attendus du contrat non conclu, ni la perte de chance d’obtenir ces avantages."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=a4ca1e5b">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="exodroit.html" role="menuitem"><span aria-hidden="true">🤖</span> ExoDroit IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 199 € au lieu de 209,83 €, 5 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-5 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 32 ressources, 199 € au lieu de 394,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">394,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 38 ressources, 229 € au lieu de 479,62 €, 52 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-52 %</span></span>
+                    <span class="megamenu__pack-tile-meta">38 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">479,62 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#une-seance" role="menuitem" data-formule-cours="formule-cours-1">
+              <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span>
+              <span><strong>1 séance</strong> <small>104 €</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
+            <a class="dropdown__item" href="ambassadeurs.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-target"/></svg></span><span><strong>Devenir ambassadeur</strong></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="exodroit.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>ExoDroit IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="ambassadeurs.html"><span class="mobile-nav__item-icon" aria-hidden="true">🤝</span><span>Devenir ambassadeur</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">Commentaire d’arrêt Manoukian corrigé : introduction, plan détaillé et partie I rédigée</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">Ce commentaire d’arrêt Manoukian corrigé s’organise en deux parties. D’abord, la chambre commerciale de la Cour de cassation juge que chacun reste libre de quitter une négociation (on parle de rupture des pourparlers), mais que cette rupture devient une faute quand elle est déloyale. Ensuite, elle limite la réparation due à la victime aux frais qu’elle a engagés pour négocier. Tu lis ici l’introduction, le plan et la partie I rédigée, puis tu reçois la suite gratuitement par email.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--primary btn--lg" href="#sujet">Préparer le commentaire →</a>
+<a class="btn btn--outline btn--lg" href="#plan">Le plan détaillé</a>
+</div>
+<div data-tjd-pdf-offert="exercice" data-id="commentaire-arret-manoukian-2003-corrige" data-titre="L’arrêt et son commentaire en PDF" data-texte="Je t’envoie par email « Commentaire corrigé de l’arrêt Manoukian ». Le PDF contient le commentaire complet. Tu peux commenter l’arrêt toi-même, puis comparer ta copie avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-revision-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/exercices-20260923/commentaire-arret-contrats-l2-s1.webp?v=709a4d87" alt="Couverture de la compilation de commentaires d’arrêt corrigés de droit des contrats L2 S1, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async">
+</div>
+<div>
+<p class="conversion-offer__eyebrow">Commentaires d’arrêt corrigés de droit des contrats L2 S1</p>
+<h2 class="conversion-offer__title" id="offre-revision-titre">Droit des contrats L2 S1, onze commentaires d’arrêt corrigés</h2>
+<p class="conversion-offer__summary">La compilation réunit onze décisions du premier semestre de droit des contrats. Pour chaque décision, elle donne d’abord le texte de l’arrêt, puis le commentaire corrigé, avec son introduction et ses deux parties rédigées. Le commentaire de Manoukian ouvre la compilation. Les dix autres décisions comprennent notamment l’arrêt sur le pacte de préférence de 2006 et l’arrêt Baldus.</p>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/commentaire-arret-contrats-l2-s1/733b7c815bbe-p001.webp","assets/apercus/recueils-20261115/commentaire-arret-contrats-l2-s1/733b7c815bbe-p008.webp","assets/apercus/recueils-20261115/commentaire-arret-contrats-l2-s1/733b7c815bbe-p009.webp","assets/apercus/recueils-20261115/commentaire-arret-contrats-l2-s1/733b7c815bbe-p010.webp"]' data-apercu-title="Commentaires d&#x27;arrêt Droit des contrats L2 S1" data-apercu-price="14,99 €" data-apercu-cta="commentaire-arret-contrats-l2-s1" data-apercu-sub="Le sommaire, puis l&#x27;introduction et le début du premier commentaire d&#x27;arrêt corrigé."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des commentaires d’arrêt corrigés</button>
+<div class="conversion-offer__choices">
+<div class="conversion-offer__option"><button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="commentaire-arret-contrats-l2-s1">Commentaires d’arrêt corrigés · 14,99 €</button><p class="conversion-offer__objectif">Pour rédiger tes propres commentaires d’arrêt</p></div>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="fiche-contrats-l2-s1">Fiche complète · 14,99 €</button><p class="conversion-offer__objectif">Pour revoir tout le cours du premier semestre</p></div>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="pack-matiere-contrats-l2">Pack Droit des contrats L2 S1 · 29,98 €</button><p class="conversion-offer__objectif">Pour réviser le premier semestre, du cours aux exercices corrigés</p></div>
+</div>
+<p class="conversion-offer__note">Paiement sécurisé. Pour revoir le cours avant de t’entraîner, la page de <a href="droit-des-contrats-l2.html">droit des contrats L2</a> présente le programme et les notions à connaître.</p>
+<div data-tjd-avis data-matiere="contrats-l2"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="sujet">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#sujet-titre">Comment préparer le commentaire de l’arrêt Manoukian</a></li>
+<li><a href="#introduction">L’introduction rédigée en six étapes</a></li>
+<li><a href="#plan">Le plan détaillé</a></li>
+<li><a href="#copie">La première partie de la copie rédigée</a></li>
+<li><a href="#decisions">Les décisions à citer pour compléter ta copie</a></li>
+<li><a href="#erreurs">Les erreurs qui font perdre des points</a></li>
+<li><a href="#autres">Deux plans possibles pour commenter Manoukian</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/commentaire-arret-manoukian-2003-corrige.webp" srcset="assets/blog/commentaire-arret-manoukian-2003-corrige-640.webp 640w, assets/blog/commentaire-arret-manoukian-2003-corrige.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Dans une salle de réunion vide, un dossier ouvert sur une table en bois, avec un stylo noir posé sur ses feuilles." width="1200" height="675" decoding="async" style="width:100%;height:auto;border-radius:12px"></figure>
+<h2 id="sujet-titre">Comment préparer le commentaire de l’arrêt Manoukian ?</h2>
+<p>Commenter l’arrêt Manoukian revient à montrer ce que la chambre commerciale de la Cour de cassation décide quand une entreprise rompt une négociation, puis comment elle fixe la réparation due à celui qui a négocié en vain. Deux pourvois attaquent le même arrêt de cour d’appel, et la Cour de cassation répond donc à plusieurs questions à la fois. Si tu n’as pas encore préparé ta fiche d’arrêt, la page sur la <a href="methode-fiche-arret.html">méthode de la fiche d’arrêt</a> montre comment séparer les faits de la procédure.</p>
+<h3>Les mots à connaître avant de lire l’arrêt</h3>
+<p>Des pourparlers sont les négociations qui précèdent la signature d’un contrat. Dans cette affaire, elles portent sur la vente d’une société, la société Stuck. Les actionnaires de la société Stuck possèdent chacun des parts du capital de cette société, qu’on appelle des actions. Ils veulent vendre leurs actions à la société Alain Manoukian, ce qui revient à lui vendre la société Stuck. L’arrêt appelle ces actionnaires « les consorts X... ». Ce commentaire les appelle les cédants, car un cédant est celui qui cède, donc qui vend, ses actions.</p>
+<p>Les parties rédigent un projet d’accord, qui prévoit des conditions suspensives. Une condition suspensive est un événement futur et incertain dont dépend l’effet de l’engagement pris par les parties. Ainsi, tant qu’il ne se produit pas, la vente ne produit pas ses effets. Les parties fixent en outre une date limite pour réaliser ces conditions, puis elles repoussent cette date. À la différence d’un projet d’accord, un accord ferme et définitif engage les parties sans retour.</p>
+<p>Un pourvoi est un recours formé devant la Cour de cassation contre un arrêt de cour d’appel. Le préjudice est le dommage que subit la victime, par exemple des dépenses faites pour rien. La perte de chance est la disparition d’une possibilité de gagner quelque chose, ici la possibilité de réaliser les gains que le contrat aurait procurés.</p>
+<h3>Le passage de l’arrêt sur la réparation</h3>
+<p>L’arrêt répond à trois critiques, celle des cédants puis les deux de la société Alain Manoukian. La règle sur la réparation se trouve dans la réponse à la société Alain Manoukian.</p>
+<blockquote>« Mais attendu que les circonstances constitutives d’une faute commise dans l’exercice du droit de rupture unilatérale des pourparlers précontractuels ne sont pas la cause du préjudice consistant dans la perte d’une chance de réaliser les gains que permettait d’espérer la conclusion du contrat ;<br>Attendu que la cour d’appel a décidé à bon droit qu’en l’absence d’accord ferme et définitif, le préjudice subi par la société Alain Manoukian n’incluait que les frais occasionnés par la négociation et les études préalables auxquelles elle avait fait procéder et non les gains qu’elle pouvait, en cas de conclusion du contrat, espérer tirer de l’exploitation du fonds de commerce ni même la perte d’une chance d’obtenir ces gains ; »</blockquote>
+<h3>Ce que dit chaque passage de l’arrêt</h3>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Les passages de l’arrêt Manoukian, ce qu’ils jugent et leur place dans le commentaire" style="overflow-x:auto">
+<table style="width:100%;min-width:680px;border-collapse:collapse">
+<thead><tr><th scope="col">Passage de l’arrêt</th><th scope="col">Ce qu’il juge</th><th scope="col">Où l’utiliser</th></tr></thead>
+<tbody>
+<tr><th scope="row">« rompu unilatéralement et avec mauvaise foi des pourparlers qu’ils n’avaient jamais paru abandonner »</th><td>La Cour approuve la cour d’appel, qui a vu une faute dans la rupture. Les cédants avaient laissé la société Alain Manoukian croire à la vente pendant qu’ils concluaient avec une autre société.</td><td>Introduction (solution), puis partie I.B</td></tr>
+<tr><th scope="row">« ne sont pas la cause du préjudice consistant dans la perte d’une chance de réaliser les gains »</th><td>La Cour distingue deux pertes. Les frais de la négociation se réparent. La perte d’une chance de réaliser les gains que l’achat des actions aurait procurés ne se répare pas, car la faute n’en est pas la cause.</td><td>Partie II.A</td></tr>
+<tr><th scope="row">« n’incluait que les frais occasionnés par la négociation et les études préalables »</th><td>La réparation se limite à ces dépenses, parce que les parties n’avaient conclu aucun accord ferme et définitif.</td><td>Partie II.B</td></tr>
+<tr><th scope="row">« sauf s’il est dicté par l’intention de nuire ou s’accompagne de manœuvres frauduleuses »</th><td>Une société qui signe avec des vendeurs déjà en négociation avec une autre société ne commet pas de faute pour ce seul motif. La société Les Complices est donc mise hors de cause.</td><td>Partie I.B</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Un piège à éviter</h3>
+<p>Le plan de cette page consacre une partie à la faute et une partie à la réparation. Si tu traites les deux dans chaque partie sans critère clair, tes titres se chevauchent, donc ton plan perd sa logique. Un autre plan reste possible quand chaque partie suit un seul critère, comme dans le second plan du tableau plus bas.</p>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="introduction">
+<div class="container container--narrow">
+<div class="prose">
+<h2>L’introduction rédigée en six étapes</h2>
+<h3>1. L’accroche</h3>
+<p>Pour la chambre commerciale de la Cour de cassation, celui qui rompt des pourparlers exerce un « droit de rupture unilatérale des pourparlers précontractuels ». Cette formule de l’arrêt Manoukian, rendu le 26 novembre 2003 sur les pourvois n° 00-10.243 et n° 00-10.949, reconnaît à chacun la liberté de quitter une négociation. Elle laisse pourtant des questions à résoudre, celle de savoir quand cette liberté devient une faute, puis celle de la réparation due à celui qui a négocié en vain.</p>
+<h3>2. Les faits</h3>
+<p>Au printemps 1997, la société Alain Manoukian négocie avec des actionnaires de la société Stuck, appelés ici les cédants, l’achat de toutes les actions de cette société. Après plusieurs rencontres et des échanges de courriers, les parties établissent le 24 septembre 1997 un projet d’accord. Ce projet prévoit plusieurs conditions suspensives à réaliser avant le 10 octobre, date ensuite repoussée au 31 octobre. Après de nouvelles discussions, la société Alain Manoukian accepte, le 16 octobre, les modifications demandées par les cédants et propose de repousser la date limite au 15 novembre. Les cédants ne formulent aucune observation, et un nouveau projet de cession leur est alors adressé le 13 novembre 1997.</p>
+<p>Pourtant, le 10 novembre, les cédants ont déjà consenti à une autre société, la société Les Complices, une promesse de cession de leurs actions. Cette promesse est un engagement de lui vendre ces actions. Les cédants ne l’ont pas dit à la société Alain Manoukian, qui l’apprend seulement le 24 novembre, soit quatorze jours après la signature de cette promesse.</p>
+<h3>3. La procédure</h3>
+<p>La société Alain Manoukian demande que les cédants et la société Les Complices soient condamnés à réparer le préjudice que lui cause la rupture fautive des pourparlers. Par un arrêt du 29 octobre 1999, la cour d’appel de Paris condamne les cédants à lui payer 400 000 francs de dommages et intérêts, une somme qui compense son préjudice. Elle relève en effet que les cédants menaient en même temps une négociation avec la société Les Complices, et qu’ils ont laissé croire à la société Alain Manoukian que seule l’absence de l’expert-comptable retardait la signature du protocole, le document qui doit constater par écrit l’accord définitif des parties. La cour d’appel en conclut donc que les cédants ont rompu unilatéralement et de mauvaise foi des pourparlers qu’ils n’avaient jamais paru abandonner.</p>
+<p>La cour d’appel limite pourtant la réparation. Faute d’accord ferme et définitif, le préjudice de la société Alain Manoukian comprend seulement les frais de la négociation et des études préalables. La cour d’appel exclut les gains que cette société espérait tirer du fonds de commerce, autrement dit du commerce de la société Stuck, ainsi que la perte de chance d’obtenir ces gains. Elle met enfin hors de cause la société Les Complices (elle ne la condamne pas). Cette société s’était engagée, dans la promesse de cession, à garantir les cédants contre toute indemnité due à un tiers pour rupture abusive des pourparlers. Pour la cour d’appel, cette clause de garantie ne suffit à établir ni un procédé déloyal de la société Les Complices ni une connaissance exacte de l’état des négociations.</p>
+<p>Deux pourvois attaquent cet arrêt, l’un formé par les cédants, l’autre par la société Alain Manoukian. Les cédants soutiennent que leur liberté de rompre les pourparlers a pour seule limite l’abus, soit le fait de tromper la confiance du partenaire. Ils ajoutent que la société Alain Manoukian n’a fait aucune démarche pour réaliser les conditions suspensives, donc qu’elle ne peut pas leur reprocher une rupture survenue après la date limite. La société Alain Manoukian demande de son côté la réparation de la perte de chance d’obtenir les gains que le contrat lui permettait d’espérer, et elle conteste la mise hors de cause de la société Les Complices. Selon elle, la garantie donnée aux cédants les incitait à rompre sans risque des pourparlers sur le point d’aboutir, puisque la société Les Complices devait payer à leur place les indemnités éventuelles. Comme les deux pourvois attaquent le même arrêt, la Cour de cassation les joint, autrement dit elle les juge ensemble.</p>
+<h3>4. La question de droit</h3>
+<p>Dans cette affaire, l’arrêt pose trois questions.</p>
+<p>La rupture de pourparlers de mauvaise foi est-elle une faute, alors que chacun reste libre de rompre ? Si la rupture est fautive, la victime peut-elle obtenir, en l’absence d’accord ferme et définitif, la réparation de la perte de chance de réaliser les gains que la conclusion du contrat lui permettait d’espérer ? Enfin, la société qui conclut avec des vendeurs déjà engagés dans des pourparlers avec une autre société commet-elle une faute du seul fait de cette conclusion ?</p>
+<h3>5. La solution</h3>
+<p>La chambre commerciale de la Cour de cassation rejette les deux pourvois. Elle approuve d’abord la cour d’appel d’avoir retenu une rupture unilatérale et de mauvaise foi, et elle juge sans effet l’argument de la date limite, puisque les parties avaient repoussé cette date d’un commun accord. Ensuite, la faute commise dans la rupture n’est pas, selon elle, la cause du préjudice consistant dans la perte d’une chance de réaliser les gains que permettait d’espérer la conclusion du contrat. En l’absence d’accord ferme et définitif, la réparation se limite donc aux frais de la négociation et des études préalables, sans les gains espérés ni la perte d’une chance de les obtenir. Enfin, le simple fait de contracter, même en connaissance de cause, avec une personne qui négocie avec un tiers n’est pas une faute, sauf intention de nuire ou manœuvres frauduleuses.</p>
+<h3>6. L’annonce du plan</h3>
+<p>La Cour de cassation approuve d’abord la cour d’appel d’avoir retenu la faute des cédants, qui ont rompu de façon déloyale alors que la liberté de rompre reste la règle. Elle l’approuve aussi d’avoir écarté la faute de la société Les Complices, qui contracte à leur place (I). Elle limite ensuite la réparation de la faute des cédants aux frais de la négociation, sans y ajouter les gains du contrat qui n’a pas été conclu (II).</p>
+</div>
+</div>
+</section>
+<section class="section" id="plan">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quel plan détaillé pour le commentaire de l’arrêt Manoukian ?</h2>
+<p>Cette page donne le détail de la partie I et seulement les titres de la partie II, car le contenu de la partie II se trouve dans le PDF envoyé par email. Les titres de la partie II emploient deux notions que les juristes utilisent pour mesurer la réparation, l’intérêt négatif et l’intérêt positif. L’intérêt négatif correspond à ce que la victime a perdu ou dépensé en vain pour négocier. En revanche, l’intérêt positif correspond aux gains que le contrat lui aurait procurés.</p>
+<h3>I. La sanction d’une rupture de pourparlers contraire à la bonne foi</h3>
+<h4>A. La liberté de rompre, conséquence de la liberté de contracter</h4>
+<ul>
+<li>La Cour parle d’un « droit de rupture unilatérale des pourparlers précontractuels ». Chacun reste donc libre de quitter une négociation tant qu’aucun contrat n’est conclu.</li>
+<li>Cette liberté découle de la liberté de contracter. Selon l’article 1102 du Code civil, chacun est libre de contracter ou de ne pas contracter, et le Conseil constitutionnel rattache cette liberté à l’article 4 de la Déclaration de 1789. Le gouvernement a ensuite réformé le droit des contrats par l’ordonnance du 10 février 2016. Ainsi, l’article 1112, alinéa 1er, de ce texte reprend la liberté de rompre reconnue par l’arrêt de 2003.</li>
+</ul>
+<h4>B. La déloyauté des cédants et l’absence de faute de la société Les Complices</h4>
+<ul>
+<li>La faute naît de la manière de rompre. Les cédants menaient une négociation parallèle avec la société Les Complices. Ils ont laissé croire à la société Alain Manoukian que seule l’absence de l’expert-comptable retardait la signature du protocole, y compris pendant les quatorze jours qui ont suivi leur promesse à la société Les Complices.</li>
+<li>La société Les Complices, qui contracte à la place de la société Alain Manoukian, ne commet pas de faute par ce seul fait. Le simple fait de contracter n’est pas une faute en lui-même, sauf s’il est dicté par l’intention de nuire ou s’il s’accompagne de manœuvres frauduleuses.</li>
+</ul>
+<h3>II. La réparation limitée aux pertes nées de la négociation</h3>
+<h4>A. L’exclusion des gains du contrat non conclu</h4>
+<h4>B. La limite entre l’intérêt négatif réparé et l’intérêt positif refusé</h4>
+</div>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="container container--narrow">
+<div class="article-produit-inline" data-emplacement="milieu-majeures">
+<img class="article-produit-inline__thumb" src="assets/majeures/contrats-l2s1-couleur.webp" width="60" height="80" alt="Couverture des majeures préparées de droit des contrats L2 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Majeures préparées</p>
+<p class="article-produit-inline__title">Droit des contrats L2 S1</p>
+<p class="article-produit-inline__meta">La majeure 2, « La rupture fautive des pourparlers », donne les conditions de la responsabilité condition par condition. L’arrêt Manoukian y illustre la limite de la réparation aux frais de la négociation.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="maj-contrats-l2-s1">Acheter les majeures préparées · 14,99 €</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="copie">
+<div class="container container--narrow">
+<div class="prose">
+<h2>La première partie de la copie rédigée</h2>
+<h3>I. La sanction d’une rupture de pourparlers contraire à la bonne foi</h3>
+<p>La Cour de cassation reconnaît d’abord un droit de rupture unilatérale des pourparlers, que l’on rattache à la liberté de contracter (A). Elle approuve ensuite la cour d’appel d’avoir retenu une faute quand la rupture est déloyale, et elle écarte la faute de la société Les Complices, qui se contente de contracter (B).</p>
+<h4>A. La liberté de rompre, conséquence de la liberté de contracter</h4>
+<p>Dans sa réponse à la société Alain Manoukian, la Cour de cassation parle du « droit de rupture unilatérale des pourparlers précontractuels ». Par ces mots, elle reconnaît que chacun reste libre de quitter une négociation tant qu’aucun contrat n’est formé. En effet, les pourparlers sont la période pendant laquelle les parties discutent sans être encore engagées.</p>
+<p>Cette liberté découle de la liberté de contracter. L’article 1102 du Code civil, dans sa rédaction issue de l’ordonnance du 10 février 2016, qui a réformé le droit des contrats, dispose que chacun est libre de contracter ou de ne pas contracter. Celui qui refuse de conclure après des pourparlers exerce donc normalement ce droit. De plus, le Conseil constitutionnel juge, dans sa décision du 13 juin 2013, que la liberté contractuelle découle de l’article 4 de la Déclaration des droits de l’homme et du citoyen de 1789.</p>
+<p>Le Code civil dispose désormais de cette règle. En effet, l’ordonnance de 2016 prévoit à l’article 1112, alinéa 1er, que « l’initiative, le déroulement et la rupture des négociations précontractuelles sont libres ». Avant 2016, en revanche, les parties et les juges s’appuyaient sur la responsabilité délictuelle, soit l’obligation de réparer le dommage causé à autrui par sa faute, en dehors de tout contrat. Cette responsabilité figurait aux anciens articles 1382 et 1383 du Code civil, que les parties invoquaient devant la Cour de cassation en 2003.</p>
+<p>Cette liberté permet en outre des négociations sincères. Si le seul fait d’entamer des pourparlers obligeait à conclure, personne n’oserait négocier sérieusement. La responsabilité de celui qui rompt reste donc une exception.</p>
+<p>Pourtant, plus la négociation avance, plus une rupture risque d’être fautive. Un projet d’accord complet permet en effet au partenaire de croire que le contrat sera conclu.</p>
+<h4>B. La déloyauté des cédants et l’absence de faute de la société Les Complices</h4>
+<p>La Cour de cassation approuve la cour d’appel d’avoir jugé que les cédants avaient « rompu unilatéralement et avec mauvaise foi des pourparlers qu’ils n’avaient jamais paru abandonner ». Elle retient ainsi une faute, alors que la décision de rompre reste libre. La faute vient de la manière dont les cédants rompent et du moment où ils le font.</p>
+<p>D’abord, les négociations sont avancées. Un projet d’accord règle la plupart des difficultés, de sorte que la société Alain Manoukian est en droit de penser que les cédants veulent toujours lui vendre leurs actions. Ensuite, les cédants mènent en parallèle une négociation avec la société Les Complices et concluent avec elle une promesse de cession. Enfin, ils informent la société Alain Manoukian de cette promesse quatorze jours seulement après sa signature, tout en lui laissant croire que seule l’absence de l’expert-comptable retarde la signature du protocole.</p>
+<p>La bonne foi est aujourd’hui écrite deux fois dans le Code civil. La bonne foi consiste à négocier honnêtement. D’abord, l’article 1104 impose que les contrats soient négociés, formés et exécutés de bonne foi, et il précise que cette disposition est d’ordre public, autrement dit que les parties ne peuvent pas l’écarter par une clause de leur contrat. Ensuite, l’article 1112, alinéa 1er, ajoute que l’initiative, le déroulement et la rupture des négociations doivent impérativement satisfaire aux exigences de la bonne foi.</p>
+<p>Les juges tiennent compte du degré d’avancement des négociations pour savoir si la rupture est fautive. Ainsi, en 1972, la chambre commerciale de la Cour de cassation approuve une cour d’appel. Celle-ci avait relevé qu’une société avait rompu sans raison légitime, et de façon unilatérale, des pourparlers avancés. Cette société avait maintenu volontairement dans l’incertitude un partenaire qui avait déjà engagé de gros frais. De même, en 2011, la chambre commerciale approuve la condamnation d’un actionnaire. Il avait pris l’initiative de céder ses actions à un tiers sans prévenir celui qui négociait avec lui et avait engagé des frais. À l’inverse, en 2012, la première chambre civile approuve une cour d’appel d’avoir jugé non abusive la rupture de pourparlers qui n’avaient abouti qu’à une ébauche de pacte d’associés (un projet de contrat entre associés). En effet, la société qui avait engagé prématurément des démarches et des investissements pour un rapprochement entre deux laboratoires dont le principe n’était pas acquis ne pouvait pas invoquer la mauvaise foi de son partenaire.</p>
+<p>Il reste à examiner le cas de la société Les Complices, qui a obtenu des cédants une promesse de cession de leurs actions à la place de la société Alain Manoukian. La Cour de cassation retient que « le simple fait de contracter, même en connaissance de cause, avec une personne ayant engagé des pourparlers avec un tiers ne constitue pas, en lui-même et sauf s’il est dicté par l’intention de nuire ou s’accompagne de manœuvres frauduleuses, une faute de nature à engager la responsabilité de son auteur ». Autrement dit, signer avec une personne dont on sait qu’elle négocie déjà avec une autre n’est pas une faute en soi, sauf intention de nuire ou manœuvres frauduleuses. Elle approuve donc la cour d’appel d’avoir mis la société Les Complices hors de cause, car la clause de garantie donnée aux cédants ne suffit à établir ni un procédé déloyal ni une connaissance exacte de l’état des négociations. Elle juge cette mise hors de cause justifiée, « peu important qu’elle ait en définitive profité des manœuvres déloyales » des cédants. Le profit tiré de la déloyauté d’autrui ne suffit donc pas à engager la responsabilité de la société.</p>
+<p>Cette solution se comprend, puisque la liberté de contracter permet aussi de signer avec une personne qui négocie déjà ailleurs. Elle est cependant exigeante pour la victime, qui doit prouver une intention de nuire ou des manœuvres frauduleuses. La situation de l’acquéreur d’un bien soumis à un pacte de préférence est différente de celle de la société Les Complices. Un pacte de préférence est un contrat par lequel une personne promet, si elle décide un jour de vendre, de proposer d’abord son bien au bénéficiaire du pacte. Un contrat existe donc déjà entre le propriétaire du bien et le bénéficiaire. La chambre mixte est une formation de la Cour de cassation qui réunit des juges de plusieurs chambres. En 2006, elle juge que le bénéficiaire du pacte peut demander l’annulation du contrat conclu avec l’acquéreur. Il peut aussi demander à prendre la place de l’acquéreur dans ce contrat. Ces demandes ne sont admises que si l’acquéreur a connu le pacte et a su que le bénéficiaire voulait s’en prévaloir, soit l’invoquer.</p>
+<p>La faute des cédants est donc retenue, et celle de la société Les Complices écartée. Il reste à savoir ce que la société Alain Manoukian peut obtenir. L’arrêt répond que la réparation se limite aux pertes nées de la négociation elle-même.</p>
+</div>
+<!-- 11/12/2026 : partie II retirée, corrigé complet par email et compilation des commentaires corrigés de la matière -->
+<div data-exercice="commentaire-arret-manoukian-2003-corrige" data-titre="Commentaire corrigé de l’arrêt Manoukian" data-accroche="La partie II rédigée, offerte par email" data-texte="La page donne l’introduction, le plan et la partie I rédigée. Le PDF envoyé par email contient **la partie II rédigée**, qui montre pourquoi la réparation se limite aux frais de la négociation. Il est **gratuit**." data-bouton="Recevoir la partie II par email" data-tjd-corrige-offert=""></div>
+<aside class="conversion-offer" aria-label="Commentaires d’arrêt corrigés Droit des contrats L2 S1">
+  <div class="conversion-offer__card">
+    <div class="conversion-offer__visual">
+      <img src="assets/covers/exercices-20260923/commentaire-arret-contrats-l2-s1.webp" alt="Couverture du PDF Commentaires d’arrêt corrigés Droit des contrats L2 S1" loading="lazy" width="960" height="540" decoding="async">
+    </div>
+    <div>
+      <p class="conversion-offer__eyebrow">Pour t’entraîner sur onze décisions du semestre</p>
+      <p class="conversion-offer__title">Commentaires d’arrêt corrigés Droit des contrats L2 S1</p>
+      <p class="conversion-offer__summary">Chacun des <strong>onze commentaires d’arrêt</strong> est précédé du texte de l’arrêt.</p>
+      <button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/commentaire-arret-contrats-l2-s1/733b7c815bbe-p001.webp","assets/apercus/recueils-20261115/commentaire-arret-contrats-l2-s1/733b7c815bbe-p008.webp","assets/apercus/recueils-20261115/commentaire-arret-contrats-l2-s1/733b7c815bbe-p009.webp","assets/apercus/recueils-20261115/commentaire-arret-contrats-l2-s1/733b7c815bbe-p010.webp"]' data-apercu-title="Commentaires d&#x27;arrêt Droit des contrats L2 S1" data-apercu-price="14,99 €" data-apercu-cta="commentaire-arret-contrats-l2-s1" data-apercu-sub="Le sommaire, puis l&#x27;introduction et le début du premier commentaire d&#x27;arrêt corrigé."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des commentaires d’arrêt corrigés</button>
+      <div class="conversion-offer__choices">
+        <button type="button" class="btn btn--primary" data-tjd-produit="commentaire-arret-contrats-l2-s1">Acheter les commentaires corrigés · 14,99 €</button>
+      </div>
+      <p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+      <p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+    </div>
+  </div>
+</aside>
+</div>
+</section>
+<section class="section" id="decisions">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quelles décisions citer pour compléter ta copie ?</h2>
+<p>Si ton chargé de TD attend des exemples sur le degré d’avancement des négociations, tu cites en partie I.B les trois premières décisions du tableau. Les deux premières retiennent une faute, la troisième l’écarte. Une décision « non publiée au Bulletin » n’a pas été reprise dans le Bulletin des arrêts de la Cour de cassation.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Les décisions qui complètent l’arrêt Manoukian, ce qu’elles jugent et leur place dans la copie" style="overflow-x:auto">
+<table style="width:100%;min-width:680px;border-collapse:collapse">
+<thead><tr><th scope="col">Décision</th><th scope="col">Ce qu’elle juge</th><th scope="col">Où l’utiliser</th></tr></thead>
+<tbody>
+<tr><th scope="row">Chambre commerciale de la Cour de cassation, 20 mars 1972, n° 70-14.154</th><td>Une société rompt sans raison légitime et de façon unilatérale des pourparlers avancés, alors que son partenaire a engagé de gros frais. La Cour retient une responsabilité délictuelle.</td><td>Partie I.B, pour montrer que la solution existait avant Manoukian</td></tr>
+<tr><th scope="row">Chambre commerciale de la Cour de cassation, 18 janvier 2011, n° 09-14.617 (non publié au Bulletin)</th><td>Un actionnaire prend l’initiative de céder ses actions à un tiers sans prévenir celui qui négocie avec lui et a engagé des frais. La Cour approuve la condamnation pour rupture sans raison légitime de pourparlers avancés.</td><td>Partie I.B, pour une faute proche de celle des cédants</td></tr>
+<tr><th scope="row">Première chambre civile de la Cour de cassation, 20 décembre 2012, n° 11-27.340 (non publié au Bulletin)</th><td>La rupture de pourparlers qui n’avaient abouti qu’à une ébauche de pacte d’associés n’est pas abusive, même si elle est subite. La société qui se plaignait de la rupture avait engagé prématurément des démarches pour un rapprochement entre deux laboratoires dont le principe n’était pas acquis, et elle ne pouvait pas invoquer la mauvaise foi de son partenaire.</td><td>Partie I.B, pour le degré d’avancement des négociations</td></tr>
+<tr><th scope="row">Chambre mixte de la Cour de cassation, 26 mai 2006, n° 03-19.376</th><td>Le bénéficiaire d’un pacte de préférence peut demander l’annulation du contrat conclu avec un acquéreur et demander à prendre la place de cet acquéreur, mais seulement si celui-ci connaissait le pacte et savait que le bénéficiaire voulait en profiter.</td><td>Partie I.B, pour comparer avec la société Les Complices</td></tr>
+<tr><th scope="row">Conseil constitutionnel, 13 juin 2013, n° 2013-672 DC</th><td>La liberté contractuelle découle de l’article 4 de la Déclaration de 1789.</td><td>Partie I.A</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="erreurs">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quelles erreurs font perdre des points dans le commentaire de Manoukian ?</h2>
+<h3>Écrire que la rupture est fautive en elle-même</h3>
+<p>La Cour parle d’un droit de rupture unilatérale des pourparlers. La rupture devient fautive à cause de la mauvaise foi des cédants, qui ont mené une négociation parallèle en laissant croire à la société Alain Manoukian que seule l’absence de l’expert-comptable retardait la signature du protocole. Il faut donc décrire cette déloyauté avant de conclure à la faute.</p>
+<h3>Dire que la Cour condamne la société Les Complices</h3>
+<p>La société Les Complices est mise hors de cause. La Cour juge que le simple fait de contracter avec une personne en pourparlers n’est pas une faute, sauf intention de nuire ou manœuvres frauduleuses. Si tu lui attribues la faute, tu inverses les rôles, car les cédants ont rompu.</p>
+<h3>Citer la perte de chance sans dire laquelle</h3>
+<p>L’arrêt écarte la perte d’une chance d’obtenir les gains que le contrat permettait d’espérer. Si tu écris seulement que la perte de chance ne donne pas lieu à une indemnisation, tu dis plus que l’arrêt. Il faut préciser que la chance perdue est celle de réaliser les gains du contrat non conclu.</p>
+<h3>Appliquer l’article 1112 à des faits de 1997</h3>
+<p>Les faits datent de 1997 et l’arrêt de 2003, tandis que l’article 1112 du Code civil date de l’ordonnance de 2016. Une copie qui présente l’article 1112 comme le texte appliqué par la Cour de cassation se trompe donc de date, car la Cour ne le vise pas. Cet article sert à montrer que le Code civil a repris la solution, et il se cite avec le mot « aujourd’hui » ou « désormais ».</p>
+<h3>Discuter la date limite des conditions suspensives comme si elle changeait la solution</h3>
+<p>Les cédants soutenaient que la rupture était survenue après cette date. La Cour répond que les parties avaient repoussé la date d’un commun accord, si bien que cet argument reste sans effet. Une copie qui le discute perd du temps sur un point que l’arrêt écarte.</p>
+</div>
+</div>
+</section>
+<section class="section" id="autres">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quels sont les plans possibles pour commenter Manoukian ?</h2>
+<p>Si ton chargé de TD préfère une autre construction que celle de cette page, le tableau présente un second plan.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Deux plans possibles pour commenter l’arrêt Manoukian" style="overflow-x:auto">
+<table style="width:100%;min-width:600px;border-collapse:collapse">
+<thead><tr><th scope="col">Plan</th><th scope="col">Les deux parties</th><th scope="col">Quand le choisir</th></tr></thead>
+<tbody>
+<tr><th scope="row">La faute, puis la réparation</th><td>I. La rupture déloyale constitue une faute. II. La réparation se limite aux frais de la négociation.</td><td>C’est le plan de cette page. Il examine d’abord la faute, celle des cédants puis l’absence de faute de la société Les Complices, et ensuite la réparation.</td></tr>
+<tr><th scope="row">Ce que la Cour protège, puis ce qu’elle sanctionne</th><td>I. La protection de la liberté de ne pas conclure. II. La sanction de la déloyauté.</td><td>Ce plan donne la priorité à la liberté contractuelle. La partie I réunit ce que la Cour protège (la liberté de rompre, l’exclusion des gains, l’absence de faute de la société Les Complices). La partie II réunit ce qu’elle sanctionne (la faute des cédants et la réparation des frais).</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Pour aller plus loin</h2>
+<ul>
+<li><a href="arret-manoukian-explique.html">La fiche de l’arrêt Manoukian</a>, pour relire les faits et la procédure.</li>
+<li><a href="methode-commentaire-arret.html">La méthode du commentaire d’arrêt</a>, pour revoir l’introduction et le plan.</li>
+<li><a href="article-1112-code-civil.html">La page sur l’article 1112 du Code civil</a>, pour lire le texte sur les négociations qui précèdent un contrat.</li>
+<li><a href="arret-pacte-de-preference-2006-explique.html">La fiche de l’arrêt sur le pacte de préférence de 2006</a>, pour comparer la situation de l’acquéreur d’un bien soumis à un pacte avec celle de la société Les Complices.</li>
+</ul>
+<div class="author-box">
+<img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">167 avis 5/5</a>. J'aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, je leur apprends une méthode qu'ils réutilisent ensuite seuls, à chaque copie. Sur TrajectoireDroit, j'ai donc réuni mes fiches complètes et mes majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir mon profil LinkedIn &#8594;</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur le commentaire de l’arrêt Manoukian</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">Quel plan choisir pour le commentaire de l’arrêt Manoukian ?</summary><div class="accordion__body"><p>Le plan le plus naturel consacre une partie à la faute et une partie à la réparation. La partie I traite la faute des cédants et l’absence de faute de la société Les Complices. La partie II montre que la réparation se limite aux frais de la négociation et exclut les gains du contrat qui n’a pas été conclu.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Quelle est la problématique du commentaire de l’arrêt Manoukian ?</summary><div class="accordion__body"><p>Quand une partie rompt de mauvaise foi des pourparlers, commet-elle une faute alors que chacun reste libre de rompre, et la victime peut-elle obtenir, en l’absence d’accord ferme et définitif, la réparation de la perte de chance de réaliser les gains que le contrat lui permettait d’espérer ? L’arrêt pose aussi la question de la faute de la société Les Complices.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">L’arrêt Manoukian s’applique-t-il encore depuis 2016 ?</summary><div class="accordion__body"><p>La solution reste valable pour l’essentiel, car le Code civil a repris la liberté de rompre et l’exclusion des gains espérés. L’article 1112 dispose que la rupture des négociations est libre et doit respecter la bonne foi. Dans sa rédaction actuelle, son alinéa 2 ajoute que la réparation ne compense ni la perte des avantages attendus du contrat non conclu, ni la perte de chance d’obtenir ces avantages.</p></div></details>
+</div>
+</div>
+</section>
+<!-- fin-article:pack-ultra -->
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L2 semestre 1 réunit les ressources du premier semestre de L2 pour 199 €. <a href="pack-ultra.html#pack-ultra-l2-s1">Voir les supports inclus →</a></p></div></section>
+</main>
+
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Droit des contrats L2, commentaire corrigé de l’arrêt Manoukian">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Droit des contrats L2, commentaire corrigé de l’arrêt Manoukian">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Droit des contrats L2 S1</strong>
+      <small>Onze commentaires d’arrêt corrigés</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="commentaire-arret-contrats-l2-s1" aria-label="Acheter les commentaires corrigés · 14,99 €">Acheter les commentaires corrigés · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=63ef8232" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=5341a4d8" defer></script>
+  <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=04fbc7ad" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+<script src="assets/js/corrige-offert.js?v=377e4482" defer></script>
+<script src="assets/js/corrige-exercice.js?v=72a95c7b" defer></script>
+</body>
+</html>

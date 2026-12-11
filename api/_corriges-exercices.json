@@ -408,5 +408,12 @@
     "page": "commentaire-arret-blanco-1873-corrige.html",
     "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/commentaire-arret-blanco-1873-corrige.pdf",
     "hors_compilation": true
+  },
+  "commentaire-arret-manoukian-2003-corrige": {
+    "titre": "Commentaire corrigé de l’arrêt Manoukian",
+    "produit": "commentaire-arret-contrats-l2-s1",
+    "page": "commentaire-arret-manoukian-2003-corrige.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/commentaire-arret-manoukian-2003-corrige.pdf",
+    "hors_compilation": true
   }
 }
