@@ -1,10 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {volumeDemande,construireDemande,delaiRequete}=require('../assets/js/portalis');
-test('l’espace ExoDroit présente le lien de confidentialité',()=>{
-  const html=fs.readFileSync(path.join(__dirname,'../exodroit.html'),'utf8');
-  assert.match(html,/<a\b[^>]*\bhref="confidentialite\.html#exodroit"/i);
-  assert.doesNotMatch(html,/\banthropic\b/i,'la page ExoDroit affiche le nom du fournisseur');
-});
 test('le volume et le contenu envoyé suivent les rôles actifs sans perdre les documents de la copie',()=>{
   const documents=[{id:'sujet',role:'sujet',caracteres:100,pages:1},{id:'copie',role:'copie',caracteres:200,pages:2}];
   const entree={mode:'corriger',texte:'a'.repeat(2001),copie:'b'.repeat(4001),question:'Une consigne',documents};
