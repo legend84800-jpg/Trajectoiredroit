@@ -7,7 +7,7 @@ const source = fs.readFileSync(require.resolve('../assets/js/achat.js'), 'utf8')
 const sourcePortalis = fs.readFileSync(require.resolve('../assets/js/portalis-achat.js'), 'utf8');
 const flush = () => new Promise(setImmediate);
 
-function environnement({ panier = null, jeton, catalogue = true } = {}) {
+function environnement({ panier = null, jeton, catalogue = true, search = '' } = {}) {
   const demandes = [], entetes = [], redirections = [], messages = [], timers = new Map(), evenements = {}, clics = [];
   let sequence = 0, comportement = 'suspendu';
   const bouton = { id: panier ? 'tjdPanierCta' : '', textContent: panier ? 'Passer au paiement' : 'Acheter · 14,99 €', disabled: false, getAttribute: () => null };
@@ -16,7 +16,7 @@ function environnement({ panier = null, jeton, catalogue = true } = {}) {
   const retraits = (panier || []).map(() => ({ disabled: false, addEventListener() {} }));
   const elements = { tjdPanierCta: bouton, tjdPanierListe: { innerHTML: '', querySelectorAll: () => retraits }, tjdPanierTotal: {}, tjdPanierTotalMontant: {}, tjdPanierTemporaire: {}, portalisAccueilPaiement: {} };
   const window = {
-    location: { search: '', hostname: 'localhost', pathname: '/formations.html', hash: '', protocol: 'http:', assign: url => redirections.push(url) },
+    location: { search, hostname: 'localhost', pathname: '/formations.html', hash: '', protocol: 'http:', assign: url => redirections.push(url) },
     crypto: { randomUUID: () => 'tentative-attente-' + (++sequence) },
     addEventListener: (nom, fn) => {
       const precedent = evenements[nom];
@@ -49,7 +49,7 @@ function environnement({ panier = null, jeton, catalogue = true } = {}) {
   };
   if (catalogue) vm.runInNewContext(sourceTest, contexte);
   vm.runInNewContext(sourcePortalis, contexte);
-  return { window, bouton, retraits, demandes, entetes, redirections, messages, evenements, timers, elements,
+  return { window, document, bouton, retraits, demandes, entetes, redirections, messages, evenements, timers, elements,
     choisirPortalis(formule, accueil = true) {
       const lien = { dataset: { tjdPortalisFormule: formule }, closest: () => accueil, href: 'exodroit.html?formule=' + formule + '#choix' };
       const clic = { target: { closest: selecteur => selecteur === 'a[data-tjd-portalis-formule]' ? lien : null },
@@ -333,3 +333,47 @@ test('le retour depuis une autre page reste celui de la page et de son ancre', a
   assert.equal(e.demandes[0].pageActuelle, 'contrats-speciaux-l3.html#programme');
   assert.deepEqual(e.redirections, ['https://checkout.stripe.com/paiement']);
 });
+
+for (const depuisPanier of [false, true]) {
+  test('le client choisit le plein tarif après un refus cadeau ' + (depuisPanier ? 'dans le panier' : 'sur un bouton produit'), async () => {
+    const produit = { id: 'pack-l1-revision', nom: 'Pack Licence 1', prixCentimes: 8700 };
+    const e = environnement({
+      search: '?code=CADEAU15-0123456789ABCDEF0123',
+      panier: depuisPanier ? [produit] : null,
+    });
+    let bloc;
+    e.document.createElement = () => ({
+      style: {}, enfants: [], setAttribute() {},
+      appendChild(enfant) { this.enfants.push(enfant); },
+      addEventListener(_nom, fn) { this.cliquer = fn; },
+      remove() { bloc = null; },
+    });
+    e.bouton.parentNode = { querySelector: () => bloc };
+    e.bouton.insertAdjacentElement = (_position, message) => { bloc = message; };
+    if (depuisPanier) e.window.__payerPanier();
+    else e.window.tjdAcheter(produit.id, e.bouton);
+    await flush();
+    const premiere = e.demandes[0];
+    premiere.resoudre({ ok: false, status: 400, json: async () => ({
+      code: 'cadeau_ineligible', repriseCadeau: { prixCentimes: 8700, plafondCentimes: 1500 },
+    }) });
+    await flush();
+    assert.equal(e.demandes.length, 1);
+    assert.deepEqual(e.redirections, []);
+    assert.match(bloc.enfants[0].textContent, /15\s€ maximum/);
+    const reprise = bloc.enfants[1];
+    assert.match(reprise.textContent, /Continuer à 87\s€ sans le code/);
+
+    e.repondre('succes');
+    reprise.cliquer();
+    reprise.cliquer();
+    await flush();
+    assert.equal(e.demandes.length, 2);
+    assert.notEqual(e.demandes[1].attemptId, premiere.attemptId);
+    assert.equal(e.demandes[1].code, premiere.code);
+    assert.deepEqual(e.demandes[1].repriseCadeau, {
+      prixCentimes: 8700, tentativeInitiale: premiere.attemptId,
+    });
+    assert.deepEqual(e.redirections, ['https://checkout.stripe.com/paiement']);
+  });
+}

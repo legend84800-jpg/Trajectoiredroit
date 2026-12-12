@@ -55,10 +55,11 @@ async function inserer(table, donnees) {
 // Réserve une ligne sans écraser celle qui existe déjà. Avec une contrainte
 // unique sur colonneConflit, un tableau vide signifie que l'événement a déjà
 // été traité. Ce mécanisme sert de verrou durable pour les webhooks Stripe.
-async function insererSiAbsent(table, donnees, colonneConflit) {
+async function insererSiAbsent(table, donnees, colonneConflit, { signal } = {}) {
   const { url, serviceKey } = base();
   const resp = await fetch(`${url}/rest/v1/${table}?on_conflict=${encodeURIComponent(colonneConflit)}`, {
     method: "POST",
+    signal,
     headers: {
       apikey: serviceKey,
       Authorization: `Bearer ${serviceKey}`,

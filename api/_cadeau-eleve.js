@@ -17,7 +17,9 @@ function codeCadeauEleve(valeur) {
 
 function lireCadeauEleve(corps, produits, offre) {
   const code = codeCadeauEleve(corps.code);
-  if (!code) return null;
+  if (!code) {
+    return corps.repriseCadeau ? { erreur: "Reprise du paiement indisponible.", code: "cadeau_reprise_invalide" } : null;
+  }
   const ids = Array.isArray(corps.produitIds)
     ? corps.produitIds
     : [corps.produitId, corps.bumpId].filter(Boolean);
@@ -25,22 +27,24 @@ function lireCadeauEleve(corps, produits, offre) {
   const produit = uniques.length === 1 ? produits[uniques[0]] : null;
   const cadeau15 = CODE_CADEAU_15.test(code);
   const plafond = cadeau15 ? MAXIMUM_CADEAU_15_CENTIMES : MAXIMUM_CENTIMES;
-  if (Number.isInteger(corps.prixAfficheSansCadeauMemorise)
-    && ids.length === 1 && uniques[0]?.startsWith("pack-") && !produit?.venteSuspendue
+  let reprise;
+  if (ids.length === 1 && uniques[0]?.startsWith("pack-") && !produit?.venteSuspendue
     && Number.isInteger(produit?.prix) && produit.prix > plafond
     && !corps.bumpId && !corps.echeances && !corps.mode && !corps.type
     && !corps.cadeauEmail && !corps.deductionPack) {
     const prix = offre ? prixOffrePartiels(produit.prix, offre) : produit.prix;
-    if (prix > 0 && corps.prixAfficheSansCadeauMemorise === prix) return { ignorerCode: true };
+    const prixAccepte = corps.repriseCadeau ? corps.repriseCadeau.prixCentimes : corps.prixAfficheSansCadeauMemorise;
+    if (prix > 0 && prixAccepte === prix) return { ignorerCode: true };
+    if (prix > 0) reprise = { prixCentimes: prix, plafondCentimes: plafond };
   }
 
-  if (!produit || produit.venteSuspendue || !Number.isInteger(produit.prix)
+  if (corps.repriseCadeau || !produit || produit.venteSuspendue || !Number.isInteger(produit.prix)
     || produit.prix < 0 || produit.prix > plafond || corps.echeances
     || corps.mode === "subscription" || corps.type) {
     const erreur = cadeau15
       ? "Choisis un seul produit dont le prix est de 15 € maximum."
       : `Le code ${code} offre un seul produit par commande, jusqu’à 20 €.`;
-    return { erreur, code: "cadeau_ineligible" };
+    return { erreur, code: "cadeau_ineligible", ...(reprise && { repriseCadeau: reprise }) };
   }
   return { produit, id: uniques[0], code };
 }

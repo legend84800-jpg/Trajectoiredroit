@@ -8,7 +8,7 @@ const attributionAtelier = require("./_atelier-attribution");
 const crypto = require("crypto");
 const PRODUITS = require("./_produits");
 const { avecImagesProduits } = require("./_images-produits");
-const { selectionner, inserer, utilisateurDepuisJWT } = require("./_supabase");
+const { selectionner, inserer, insererSiAbsent, utilisateurDepuisJWT } = require("./_supabase");
 const { calculerDeduction } = require("./_deduction-pack");
 const { creerClientStripe, INTEGRATION_IDS } = require("./_stripe");
 const { nombreEcheancesValide, versCheckoutEcheances, montantEcheance } = require("./_echeances");
@@ -283,11 +283,41 @@ async function creerSessionAvecRepli(stripe, params, cle, offre) {
 }
 
 
+function lireAttemptId(valeur) {
+  return typeof valeur === "string" && /^[a-zA-Z0-9_-]{16,80}$/.test(valeur.trim()) ? valeur.trim() : null;
+}
+
 function normaliserAttemptId(valeur) {
-  if (typeof valeur === "string" && /^[a-zA-Z0-9_-]{16,80}$/.test(valeur.trim())) {
-    return valeur.trim();
+  return lireAttemptId(valeur) || crypto.randomUUID();
+}
+
+async function noterTentative(corps, attemptId, { refusCadeau = null, cadeauEcarte = false } = {}) {
+  if (!lireAttemptId(corps.attemptId) || typeof corps.pageActuelle !== "string") return;
+  const page = corps.pageActuelle.trim().replace(/^\//, "").split("#")[0] || "index.html";
+  if (page.length > 200 || !/^[a-z0-9/_-]+\.html$/i.test(page)) return;
+  const panier = Array.isArray(corps.produitIds);
+  const ids = panier ? corps.produitIds : [corps.produitId, corps.bumpId];
+  const produits = [...new Set(ids.filter(id => typeof id === "string").map(id => id.trim()))]
+    .filter(id => Object.hasOwn(PRODUITS, id));
+  if (!produits.length) return;
+  const reprise = lireAttemptId(corps.repriseCadeau?.tentativeInitiale);
+  const emplacement = typeof corps.emplacement === "string" && /^[a-z0-9-]{1,30}$/.test(corps.emplacement)
+    ? corps.emplacement : null;
+
+  try {
+    await insererSiAbsent("tentatives_paiement", {
+      attempt_id: attemptId,
+      reprise_de: reprise === attemptId ? null : reprise,
+      page,
+      emplacement: panier ? "panier" : emplacement,
+      produit_ids: produits,
+      motif_refus_cadeau: refusCadeau,
+      cadeau_ecarte: cadeauEcarte,
+      test_interne: corps.internalTest === true,
+    }, "attempt_id", { signal: AbortSignal.timeout(800) });
+  } catch (e) {
+    console.error("create-checkout suivi de la tentative indisponible:", e?.name || "Error");
   }
-  return crypto.randomUUID();
 }
 
 function normaliserAttemptTimestamp(valeur) {
@@ -351,14 +381,12 @@ async function handler(req, res) {
   corps = corps || {};
 
   const offre = offrePartielsActive();
-  let cadeauEleve = lireCadeauEleve(corps, PRODUITS, offre);
+  const attemptId = normaliserAttemptId(corps.attemptId);
+  const cadeauEleve = lireCadeauEleve(corps, PRODUITS, offre);
   if (cadeauEleve?.erreur) {
+    await noterTentative(corps, attemptId, { refusCadeau: cadeauEleve.code });
     res.status(400).json(cadeauEleve);
     return;
-  }
-  if (cadeauEleve?.ignorerCode) {
-    corps = { ...corps, code: "" };
-    cadeauEleve = null;
   }
 
   if (corps.mode === "subscription" || corps.type === "portalis_recharge" || corps.type === "portal") {
@@ -368,14 +396,29 @@ async function handler(req, res) {
   }
 
   const stripeKey = process.env.STRIPE_SECRET_KEY;
-  if (!stripeKey) { res.status(500).json({ erreur: "Configuration Stripe manquante", code: "configuration" }); return; }
+  if (!stripeKey) {
+    await noterTentative(corps, attemptId);
+    res.status(500).json({ erreur: "Configuration Stripe manquante", code: "configuration" });
+    return;
+  }
   const stripe = creerClientStripe(stripeKey);
-  const promoCadeauEleve = cadeauEleve ? await chercherCodePromo(stripe, cadeauEleve.code) : null;
-  if (cadeauEleve && !promoCadeauEleve) {
+  const cadeauEcarte = cadeauEleve?.ignorerCode === true;
+  const promoCadeauEleve = cadeauEleve && !cadeauEcarte ? await chercherCodePromo(stripe, cadeauEleve.code) : null;
+  if (cadeauEleve && !cadeauEcarte && !promoCadeauEleve) {
+    await noterTentative(corps, attemptId, { refusCadeau: "cadeau_indisponible" });
     res.status(400).json({ erreur: `Le code ${cadeauEleve.code} est épuisé ou indisponible.`, code: "cadeau_indisponible" });
     return;
   }
-  const attemptId = normaliserAttemptId(corps.attemptId);
+  const suivi = noterTentative(corps, attemptId, { cadeauEcarte });
+  const achat = cadeauEcarte ? { ...corps, code: "" } : corps;
+  try {
+    await creerPaiement(req, res, achat, { stripe, offre, attemptId, promoCadeauEleve });
+  } finally {
+    await suivi;
+  }
+}
+
+async function creerPaiement(req, res, corps, { stripe, offre, attemptId, promoCadeauEleve }) {
   const attemptTimestamp = normaliserAttemptTimestamp(corps.attemptCreatedAt);
 
   const origin = "https://trajectoiredroit.com";

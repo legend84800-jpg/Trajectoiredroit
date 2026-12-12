@@ -183,3 +183,46 @@ test("le prix affiché tient compte d'une offre active pour le pack", () => {
   assert.equal(lireCadeauEleve({ ...corps, prixAfficheSansCadeauMemorise: 8700 }, produits, offre).code, "cadeau_ineligible");
   assert.equal(lireCadeauEleve({ ...corps, prixAfficheSansCadeauMemorise: 7400 }, produits, offre).ignorerCode, true);
 });
+
+test("la reprise suit le prix accepté et se rattache au refus initial", async (t) => {
+  const supabase = require("../api/_supabase");
+  const mesures = new Map();
+  t.mock.method(supabase, "insererSiAbsent", async (table, ligne, cle) => {
+    assert.equal(table, "tentatives_paiement");
+    assert.equal(cle, "attempt_id");
+    if (!mesures.has(ligne.attempt_id)) mesures.set(ligne.attempt_id, ligne);
+  });
+  await avecStripe(async ({ creer, creations }) => {
+    const corps = {
+      produitId: "pack-l1-revision", code: CODE_TEST_CADEAU_15, internalTest: true,
+      pageActuelle: "sujets-droit-constitutionnel-l1.html#offre", emplacement: "haut",
+    };
+    const tentativeInitiale = "premier-clic-cadeau-20261212";
+    const refus = await creer({ ...corps, attemptId: tentativeInitiale });
+    assert.equal(refus.statusCode, 400);
+    assert.deepEqual(refus.payload.repriseCadeau, { prixCentimes: 8700, plafondCentimes: 1500 });
+    assert.equal(creations.length, 0);
+    assert.equal(mesures.get(tentativeInitiale).motif_refus_cadeau, "cadeau_ineligible");
+
+    const prixChange = await creer({
+      ...corps, attemptId: "reprise-prix-perime-20261212",
+      repriseCadeau: { tentativeInitiale, prixCentimes: 8699 },
+    });
+    assert.equal(prixChange.statusCode, 400);
+    assert.equal(prixChange.payload.repriseCadeau.prixCentimes, 8700);
+    assert.equal(creations.length, 0);
+
+    const attemptId = "reprise-confirmee-20261212";
+    const accord = {
+      ...corps, attemptId, repriseCadeau: { tentativeInitiale, prixCentimes: 8700 },
+    };
+    assert.equal((await creer(accord)).statusCode, 200);
+    assert.equal(creations[0].line_items[0].price_data.unit_amount, 8700);
+    assert.equal(creations[0].discounts, undefined);
+    assert.equal(mesures.get(attemptId).reprise_de, tentativeInitiale);
+    assert.equal(mesures.get(attemptId).page, "sujets-droit-constitutionnel-l1.html");
+    assert.equal(mesures.get(attemptId).test_interne, true);
+    assert.equal(mesures.get(attemptId).cadeau_ecarte, true);
+    assert.equal(Object.hasOwn(mesures.get(attemptId), "code"), false);
+  }, { promo: PROMO_CADEAU_15 });
+});

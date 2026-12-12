@@ -22,11 +22,40 @@
     return corps;
   }
 
-  function messagePaiement(bouton, erreur) {
+  function formaterPrixPaiement(centimes) {
+    return new Intl.NumberFormat('fr-FR', {
+      style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2
+    }).format(centimes / 100);
+  }
+
+  function messagePaiement(bouton, erreur, reprendre) {
     if (!document.createElement || !bouton.parentNode) {
       alert('Le paiement est momentanément indisponible. Tu peux réessayer.');
       return;
     }
+    var reprise = erreur && erreur.tjdRepriseCadeau;
+    if (reprise && reprendre) {
+      var bloc = document.createElement('div');
+      bloc.className = 'tjd-checkout-message';
+      bloc.style.cssText = 'font-size:.9rem;line-height:1.5;margin:10px 0;color:var(--ink,#17223b)';
+      var raison = document.createElement('p');
+      raison.setAttribute('role', 'alert');
+      raison.textContent = 'Ce code cadeau s’applique à un seul produit à '
+        + formaterPrixPaiement(reprise.plafondCentimes) + ' maximum.';
+      var choix = document.createElement('button');
+      choix.type = 'button';
+      choix.className = 'btn btn--outline';
+      choix.style.cssText = 'display:block;width:100%;white-space:normal;margin-top:8px';
+      choix.textContent = 'Continuer à ' + formaterPrixPaiement(reprise.prixCentimes) + ' sans le code';
+      choix.addEventListener('click', function () {
+        if (reprendre(reprise.prixCentimes) === false) bloc.remove();
+      });
+      bloc.appendChild(raison);
+      bloc.appendChild(choix);
+      bouton.insertAdjacentElement('afterend', bloc);
+      return;
+    }
+
     var message = bouton.parentNode.querySelector('.tjd-checkout-message');
     if (!message) {
       message = document.createElement('p');
@@ -72,6 +101,12 @@
           var erreur = creerErreurCheckout(d.erreur || 'Création du paiement impossible', d.code || 'http', r.status);
           if (erreur.tjdType === 'produit_indisponible' && Array.isArray(d.produitIdsIndisponibles)) {
             erreur.tjdIndisponibles = d.produitIdsIndisponibles;
+          }
+          var reprise = d.repriseCadeau;
+          if (erreur.tjdType === 'cadeau_ineligible' && reprise
+            && Number.isInteger(reprise.prixCentimes) && reprise.prixCentimes > 0
+            && Number.isInteger(reprise.plafondCentimes) && reprise.plafondCentimes > 0) {
+            erreur.tjdRepriseCadeau = reprise;
           }
           throw erreur;
         }
@@ -307,7 +342,21 @@
     return texte && texte.split('€').length === 2 ? euroVersCentimes(texte) : null;
   }
 
-  function ajouterCodePromo(corps, codeContextuel, elementPrixPack) {
+  function reprendreSansCadeau(corps, prixCentimes) {
+    return {
+      code: corps.code,
+      prixCentimes: prixCentimes,
+      tentativeInitiale: corps.repriseCadeau?.tentativeInitiale || corps.attemptId
+    };
+  }
+
+  function ajouterCodePromo(corps, codeContextuel, elementPrixPack, reprise) {
+    if (estDejaAcheteur()) corps.dejaAcheteur = true;
+    if (reprise) {
+      corps.code = reprise.code;
+      corps.repriseCadeau = { prixCentimes: reprise.prixCentimes, tentativeInitiale: reprise.tentativeInitiale };
+      return;
+    }
     var codeChoisi = typeof codeContextuel === 'string' && CODE_PROMO_VALIDE.test(codeContextuel)
       ? codeContextuel : (lireCodePromoPage() || CODE_PROMO_PAGE);
     var code = codeChoisi || lireCodePromo();
@@ -316,7 +365,6 @@
       var prixAffiche = lirePrixAffiche(elementPrixPack);
       if (prixAffiche > 0) corps.prixAfficheSansCadeauMemorise = prixAffiche;
     }
-    if (estDejaAcheteur()) corps.dejaAcheteur = true;
   }
 
   // Emplacement du bouton cliqué (C9, 15/11/2026) : attribut data-emplacement
@@ -431,7 +479,7 @@
     window.location.assign(url);
   }
 
-  function tjdAcheter(produitId, btnEl) {
+  function tjdAcheter(produitId, btnEl, reprise) {
     if (!btnEl) btnEl = document.querySelector('[data-tjd-produit="' + produitId + '"]');
     if (!btnEl) return;
     if (btnEl.disabled || btnEl.tjdPaiementEnCours) return;
@@ -471,7 +519,7 @@
       + 'x' + Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
     corps.internalTest = estTestInterne();
     var boutonPack = !bumpActif && !corps.echeances && produitId.startsWith('pack-') ? btnEl : null;
-    ajouterCodePromo(corps, btnEl.getAttribute('data-tjd-code'), boutonPack);
+    ajouterCodePromo(corps, btnEl.getAttribute('data-tjd-code'), boutonPack, reprise);
     var referrerSession = lireStockage('sessionStorage', 'tjd_referrer');
     if (referrerSession) corps.referrer = referrerSession;
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (cle) {
@@ -525,7 +573,9 @@
             type: erreur && erreur.tjdType ? erreur.tjdType : 'reseau',
             statut: erreur && Number.isInteger(erreur.tjdStatut) ? erreur.tjdStatut : 0
           });
-          messagePaiement(btnEl, erreur);
+          messagePaiement(btnEl, erreur, function (prixCentimes) {
+            tjdAcheter(produitId, btnEl, reprendreSansCadeau(corps, prixCentimes));
+          });
           btnEl.disabled = false;
           if (btnEl.tjdActualiserAchatBarre) btnEl.tjdActualiserAchatBarre();
           else btnEl.textContent = TEXTES_ORIGINAUX[idx] || 'Acheter';
@@ -1293,7 +1343,7 @@
     });
   }
 
-  function panierLancerPaiement(liste) {
+  function panierLancerPaiement(liste, reprise) {
     var cta = document.getElementById('tjdPanierCta');
     var texteOriginal = cta.textContent;
     var generation = generationPanier;
@@ -1319,7 +1369,7 @@
     corps.internalTest = estTestInterne();
     var totalPack = liste.length === 1 && liste[0].id.startsWith('pack-')
       ? document.getElementById('tjdPanierTotalMontant') : null;
-    ajouterCodePromo(corps, null, totalPack);
+    ajouterCodePromo(corps, null, totalPack, reprise);
     var referrerSession = lireStockage('sessionStorage', 'tjd_referrer');
     if (referrerSession) corps.referrer = referrerSession;
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (cle) {
@@ -1382,7 +1432,10 @@
             return;
           }
         }
-        messagePaiement(cta, erreur);
+        messagePaiement(cta, erreur, function (prixCentimes) {
+          if (cta.disabled || cta.tjdPaiementEnCours || !panierToujoursCourant()) return false;
+          panierLancerPaiement(liste, reprendreSansCadeau(corps, prixCentimes));
+        });
         cta.disabled = false;
         cta.textContent = texteOriginal;
         panierDesactiverRetraits(false);
