@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>Commentaire d’arrêt Baldus corrigé : plan détaillé (L2)</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="Commentaire d’arrêt Baldus corrigé (première chambre civile, 2000) : introduction, plan détaillé et partie I. Le reste du corrigé arrive gratuitement par email.">
+  <link rel="canonical" href="https://trajectoiredroit.com/commentaire-arret-baldus-2000-corrige.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Commentaire d’arrêt Baldus corrigé : plan détaillé (L2)">
+  <meta property="og:description" content="Commentaire d’arrêt Baldus corrigé (première chambre civile, 2000) : introduction, plan détaillé et partie I. Le reste du corrigé arrive gratuitement par email.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/commentaire-arret-baldus-2000-corrige.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/commentaire-arret-baldus-2000-corrige.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Commentaire d’arrêt Baldus corrigé : plan détaillé (L2)">
+  <meta name="twitter:description" content="Commentaire d’arrêt Baldus corrigé (première chambre civile, 2000) : introduction, plan détaillé et partie I. Le reste du corrigé arrive gratuitement par email.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/commentaire-arret-baldus-2000-corrige.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Commentaire d’arrêt Baldus corrigé : introduction, plan détaillé et partie I rédigée",
+      "description": "Commentaire d’arrêt Baldus corrigé (première chambre civile, 2000) : introduction, plan détaillé et partie I. Le reste du corrigé arrive gratuitement par email.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Commentaire d’arrêt corrigé de l’arrêt Baldus de la première chambre civile de la Cour de cassation, 3 mai 2000"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/commentaire-arret-baldus-2000-corrige.html"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/commentaire-arret-baldus-2000-corrige.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Commentaire d’arrêt Baldus corrigé",
+          "item": "https://trajectoiredroit.com/commentaire-arret-baldus-2000-corrige.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quel plan choisir pour le commentaire de l’arrêt Baldus ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le plan de cette page consacre la partie I au silence de l’acheteur et la partie II au droit actuel. La partie I montre que la bonne foi n’oblige pas l’acheteur à révéler la valeur et que l’erreur du vendeur relève d’autres règles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle est la problématique du commentaire de l’arrêt Baldus ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L’acheteur qui connaît mieux que le vendeur la valeur du bien doit-il, au nom de la bonne foi, la lui révéler, sous peine de commettre un dol par réticence ? La première chambre civile de la Cour de cassation répond par la négative."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "La solution de l’arrêt Baldus s’applique-t-elle encore depuis la réforme de 2016 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La solution reste valable dans le droit actuel. La partie II du corrigé explique comment le Code civil l’a reprise, et tu la reçois gratuitement par email avec la suite du commentaire."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=a4ca1e5b">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="exodroit.html" role="menuitem"><span aria-hidden="true">🤖</span> ExoDroit IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 199 € au lieu de 209,83 €, 5 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-5 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 32 ressources, 199 € au lieu de 394,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">394,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 38 ressources, 229 € au lieu de 479,62 €, 52 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-52 %</span></span>
+                    <span class="megamenu__pack-tile-meta">38 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">479,62 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#une-seance" role="menuitem" data-formule-cours="formule-cours-1">
+              <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span>
+              <span><strong>1 séance</strong> <small>104 €</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
+            <a class="dropdown__item" href="ambassadeurs.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-target"/></svg></span><span><strong>Devenir ambassadeur</strong></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="exodroit.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>ExoDroit IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="ambassadeurs.html"><span class="mobile-nav__item-icon" aria-hidden="true">🤝</span><span>Devenir ambassadeur</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">Commentaire d’arrêt Baldus corrigé : introduction, plan détaillé et partie I rédigée</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">Ce commentaire d’arrêt Baldus corrigé s’organise en deux parties. D’abord, la première chambre civile de la Cour de cassation juge que l’acheteur de photographies n’avait aucune obligation d’informer la venderesse de leur valeur, et son silence n’est donc pas un dol, soit une tromperie. Ensuite, cette liberté de garder son estimation pour soi existe encore aujourd’hui. Tu lis ici l’introduction, le plan et la partie I rédigée, puis tu reçois la suite gratuitement par email.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--primary btn--lg" href="#sujet">Préparer le commentaire →</a>
+<a class="btn btn--outline btn--lg" href="#plan">Le plan détaillé</a>
+</div>
+<div data-tjd-pdf-offert="exercice" data-id="commentaire-arret-baldus-2000-corrige" data-titre="L’arrêt et son commentaire en PDF" data-texte="Je t’envoie par email « Commentaire corrigé de l’arrêt Baldus ». Le PDF contient le commentaire complet. Tu peux commenter l’arrêt toi-même, puis comparer ta copie avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-revision-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/exercices-20260923/commentaire-arret-contrats-l2-s1.webp?v=709a4d87" alt="Couverture de la compilation de commentaires d’arrêt corrigés de droit des contrats L2 S1, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async">
+</div>
+<div>
+<p class="conversion-offer__eyebrow">Compilation du premier semestre</p>
+<h2 class="conversion-offer__title" id="offre-revision-titre">Droit des contrats L2 S1, onze commentaires d’arrêt corrigés</h2>
+<p class="conversion-offer__summary">La compilation réunit onze décisions du premier semestre de droit des contrats. Pour chaque décision, elle donne d’abord le texte de l’arrêt, puis le commentaire corrigé, avec son introduction et ses deux parties rédigées. Le commentaire de l’arrêt Baldus y figure en entier, à côté de celui de l’arrêt Manoukian et de celui de l’arrêt Chronopost.</p>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/commentaire-arret-contrats-l2-s1/733b7c815bbe-p001.webp","assets/apercus/recueils-20261115/commentaire-arret-contrats-l2-s1/733b7c815bbe-p008.webp","assets/apercus/recueils-20261115/commentaire-arret-contrats-l2-s1/733b7c815bbe-p009.webp","assets/apercus/recueils-20261115/commentaire-arret-contrats-l2-s1/733b7c815bbe-p010.webp"]' data-apercu-title="Commentaires d&#x27;arrêt Droit des contrats L2 S1" data-apercu-price="14,99 €" data-apercu-cta="commentaire-arret-contrats-l2-s1" data-apercu-sub="Le sommaire, puis l&#x27;introduction et le début du premier commentaire d&#x27;arrêt corrigé."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des commentaires d’arrêt corrigés</button>
+<div class="conversion-offer__choices">
+<div class="conversion-offer__option"><button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="commentaire-arret-contrats-l2-s1">Commentaires d’arrêt corrigés · 14,99 €</button><p class="conversion-offer__objectif">Pour rédiger tes propres commentaires d’arrêt</p></div>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="fiche-contrats-l2-s1">Fiche complète · 14,99 €</button><p class="conversion-offer__objectif">Pour revoir tout le cours du premier semestre</p></div>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="pack-matiere-contrats-l2">Pack Droit des contrats L2 S1 · 29,98 €</button><p class="conversion-offer__objectif">Pour réviser le premier semestre, du cours aux exercices corrigés</p></div>
+</div>
+<p class="conversion-offer__note">Paiement sécurisé. Pour revoir le cours avant de t’entraîner, la page de <a href="droit-des-contrats-l2.html">droit des contrats L2</a> présente le programme et les notions à connaître.</p>
+<div data-tjd-avis data-matiere="contrats-l2"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="sujet">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#sujet-titre">Comment préparer le commentaire de l’arrêt Baldus</a></li>
+<li><a href="#introduction">L’introduction rédigée en six étapes</a></li>
+<li><a href="#plan">Le plan détaillé</a></li>
+<li><a href="#copie">La première partie de la copie rédigée</a></li>
+<li><a href="#decisions">Les décisions à citer pour compléter ta copie</a></li>
+<li><a href="#erreurs">Les erreurs qui font perdre des points</a></li>
+<li><a href="#autres">Deux plans possibles pour commenter Baldus</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/commentaire-arret-baldus-2000-corrige.webp" srcset="assets/blog/commentaire-arret-baldus-2000-corrige-640.webp 640w, assets/blog/commentaire-arret-baldus-2000-corrige.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Des tirages photographiques en noir et blanc, étalés sur une table en bois, avec une loupe posée à côté." width="1200" height="675" decoding="async" style="width:100%;height:auto;border-radius:12px"></figure>
+<h2 id="sujet-titre">Comment préparer le commentaire de l’arrêt Baldus ?</h2>
+<p>Commenter l’arrêt Baldus revient à montrer jusqu’où va le devoir d’un acheteur d’informer un vendeur qui sous-estime son bien. L’arrêt tire son nom du photographe dont les photographies sont vendues. Le problème de droit tient dans une seule question, celle de l’obligation d’information de l’acheteur, car la Cour de cassation ne juge qu’une critique du pourvoi. Si tu n’as pas encore préparé ta fiche d’arrêt, la page sur la <a href="methode-fiche-arret.html">méthode de la fiche d’arrêt</a> montre d’abord comment séparer les faits de la procédure.</p>
+<h3>Les mots à connaître avant de lire l’arrêt</h3>
+<p>Le dol est une tromperie qui pousse une personne à signer un contrat qu’elle n’aurait pas signé autrement. La victime peut demander la nullité du contrat, car un consentement obtenu par tromperie n’est pas libre. Si le juge prononce la nullité, le contrat est alors effacé comme s’il n’avait jamais existé. Quand le dol vient d’un silence, on parle de réticence dolosive, parce qu’une personne cache volontairement à l’autre une information qu’elle sait importante pour l’autre.</p>
+<p>L’obligation d’information est le devoir de donner une information à l’autre partie avant la signature. La bonne foi est l’exigence de se comporter honnêtement envers l’autre partie, aujourd’hui pendant la négociation comme pendant l’exécution du contrat. Ces deux notions se rejoignent dans cette affaire, car la cour d’appel tire de la bonne foi un devoir de révéler la valeur de photographies. Une estimation de la valeur est le prix qu’une personne croit juste pour un bien, et la cour d’appel en fait ainsi un objet de l’obligation d’information.</p>
+<p>Un pourvoi est un recours devant la Cour de cassation contre un arrêt de cour d’appel. Le demandeur y présente un moyen, soit un argument contre l’arrêt attaqué. Ce moyen se divise parfois en branches, chacune étant une critique distincte. Si la Cour de cassation annule l’arrêt de la cour d’appel, elle prononce une cassation. Le visa est la mention, au début de la motivation, du texte que la Cour juge violé. Il montre ainsi sur quel fondement elle statue, car la cassation repose sur la violation de ce texte.</p>
+<h3>Le passage de l’arrêt qui donne la solution</h3>
+<p>L’arrêt tient en trois attendus, soit trois paragraphes de motivation qui commencent par « Attendu que ». Le premier expose les faits, le deuxième rapporte la décision de la cour d’appel et le troisième donne la réponse de la Cour de cassation. La règle se trouve dans ce dernier attendu.</p>
+<blockquote>« Attendu qu’en statuant ainsi, alors qu’aucune obligation d’information ne pesait sur l’acheteur, la cour d’appel a violé le texte susvisé ; »</blockquote>
+<h3>Ce que dit chaque passage de l’arrêt</h3>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Les passages de l’arrêt Baldus, ce qu’ils jugent et leur place dans le commentaire" style="overflow-x:auto">
+<table style="width:100%;min-width:680px;border-collapse:collapse">
+<thead><tr><th scope="col">Passage de l’arrêt</th><th scope="col">Ce qu’il juge</th><th scope="col">Où l’utiliser</th></tr></thead>
+<tbody>
+<tr><th scope="row">« Vu l’article 1116 du Code civil »</th><td>La Cour examine le dol. L’article 1116 ancien permet d’annuler un contrat quand les manœuvres d’une partie ont déterminé l’autre à le signer, et la Cour juge que la cour d’appel l’a mal appliqué.</td><td>Introduction (solution), puis partie I.A</td></tr>
+<tr><th scope="row">« manquant ainsi à l’obligation de contracter de bonne foi qui pèse sur tout contractant »</th><td>Ce passage rapporte la règle que la cour d’appel a tirée de la bonne foi. Les juges du fond y voient un devoir de révéler la valeur, et la Cour de cassation censure ce raisonnement.</td><td>Introduction (procédure), puis partie I.A</td></tr>
+<tr><th scope="row">« aucune obligation d’information ne pesait sur l’acheteur »</th><td>C’est la règle posée par la Cour. L’acheteur pouvait se taire sur la valeur des photographies, donc son silence n’est pas un dol.</td><td>Introduction (solution), puis parties I.A et II.A</td></tr>
+<tr><th scope="row">« CASSE ET ANNULE, dans toutes ses dispositions »</th><td>La cassation est totale, ce qui efface toute la décision de la cour d’appel de Versailles, y compris la condamnation à payer 1 915 000 francs. L’affaire est renvoyée devant la cour d’appel d’Amiens, qui la juge de nouveau.</td><td>Introduction (solution)</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="introduction">
+<div class="container container--narrow">
+<div class="prose">
+<h2>L’introduction rédigée en six étapes</h2>
+<h3>1. L’accroche</h3>
+<p>« [...] dans les contrats intéressés [...] la bonne foi ne défend pas seulement tout mensonge, mais toute réticence de tout ce que celui avec qui nous contractons, a intérêt de savoir, touchant la chose, qui fait l’objet du contrat. » Le juriste Robert-Joseph Pothier écrit cette phrase dans son Traité du contrat de vente, publié en 1762. Un contrat intéressé est un contrat où chacun cherche son avantage, comme une vente. Une réticence est un silence gardé sur une information. Pothier demande donc à chaque contractant de dire à l’autre tout ce que cette personne a intérêt à savoir sur la chose du contrat. C’est dans ce contexte que s’inscrit l’arrêt rendu par la première chambre civile de la Cour de cassation le 3 mai 2000 (pourvoi n° 98-11.381, publié au Bulletin), qui porte sur le silence d’un acheteur de photographies à propos de la valeur de ces photographies.</p>
+<h3>2. Les faits</h3>
+<p>En 1986, une venderesse vend aux enchères publiques cinquante photographies d’un même photographe, au prix de 1 000 francs chacune. En 1989, elle retrouve l’acquéreur de cette vente et lui vend directement, sans enchères, trente-cinq photographies du même photographe, puis cinquante autres. Le prix reste de 1 000 francs par photographie, et c’est elle qui l’a fixé.</p>
+<p>La venderesse apprend ensuite que ce photographe est de très grande notoriété. Elle dépose alors une plainte pour escroquerie, une infraction qui consiste à tromper quelqu’un pour obtenir de l’argent ou un bien. En se constituant partie civile, elle se présente comme la victime dans la procédure pénale, ce qui ouvre une information pénale, c’est-à-dire une enquête confiée à un juge d’instruction. Cette information se termine par une ordonnance de non-lieu, par laquelle le juge met fin aux poursuites.</p>
+<h3>3. La procédure</h3>
+<p>La venderesse assigne alors l’acheteur (elle le convoque devant un tribunal) pour demander la nullité des ventes pour dol, parce qu’il l’aurait trompée. Par un arrêt du 5 décembre 1997, la cour d’appel de Versailles accueille cette demande. Quand des ventes sont annulées, chacun rend ce qu’il a reçu. Ici, la cour d’appel condamne l’acheteur à payer 1 915 000 francs, ce qui correspond à la valeur des photographies vendues en 1989 (une restitution en valeur), une fois retirés les 85 000 francs de prix que la venderesse a encaissés.</p>
+<p>La cour d’appel relève d’abord qu’avant les ventes de 1989, l’acheteur avait déjà revendu des photographies du même photographe, achetées aux enchères publiques, à des prix sans rapport avec leur prix d’achat, que la cour d’appel juge très supérieurs. Pour elle, il savait donc qu’il achetait les nouvelles photographies à un prix dérisoire par rapport à leur valeur sur le marché de l’art. Elle retient ensuite qu’il a manqué à l’obligation de contracter de bonne foi, qui pèse sur tout contractant. Enfin, elle juge que l’acheteur n’a pas révélé la valeur des photographies et que ce silence a poussé la venderesse à conclure une vente qu’elle n’aurait pas envisagée dans ces conditions.</p>
+<p>L’acheteur forme alors un pourvoi en cassation. La Cour de cassation examine la deuxième branche de son moyen unique, soit l’une des critiques qu’il adresse à l’arrêt de la cour d’appel.</p>
+<h3>4. La question de droit</h3>
+<p>L’acheteur qui connaît mieux que le vendeur la valeur du bien doit-il, au nom de la bonne foi, la lui révéler, sous peine de commettre un dol par réticence ?</p>
+<h3>5. La solution</h3>
+<p>La première chambre civile de la Cour de cassation répond par la négative et casse l’arrêt de la cour d’appel de Versailles. Au visa de l’article 1116 ancien du Code civil, elle juge en effet que l’acheteur n’était tenu d’aucune obligation d’information sur la valeur des photographies. Le silence qu’il a gardé sur cette valeur n’est donc pas un dol, si bien que la cour d’appel a violé ce texte en jugeant le contraire. Enfin, la Cour casse l’arrêt dans toutes ses dispositions et renvoie l’affaire devant la cour d’appel d’Amiens.</p>
+<h3>6. L’annonce du plan</h3>
+<p>Cette solution limite d’abord le dol face au silence de l’acheteur, car la bonne foi ne l’oblige pas à révéler son estimation et l’erreur du vendeur sur la valeur relève d’autres règles (I). Elle laisse ensuite à chacun la liberté de garder son estimation pour soi, puisque le droit actuel conserve cette règle malgré l’élargissement de la réticence dolosive (II).</p>
+</div>
+</div>
+</section>
+<section class="section" id="plan">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quel plan détaillé pour le commentaire de l’arrêt Baldus ?</h2>
+<p>Cette page donne le détail de la partie I et seulement les titres de la partie II, car le contenu de la partie II se trouve dans le PDF envoyé par email. La partie I explique pourquoi la Cour refuse de faire de la bonne foi une obligation de révéler la valeur. La partie II montre ensuite que cette solution reste vraie dans le droit actuel.</p>
+<h3>I. La limitation logique du dol face au silence de l’acheteur</h3>
+<h4>A. Le refus d’une obligation générale de révélation fondée sur la bonne foi</h4>
+<ul>
+<li>La Cour casse l’arrêt d’appel parce qu’« aucune obligation d’information ne pesait sur l’acheteur ». Elle écarte ainsi la règle que la cour d’appel avait tirée de la bonne foi.</li>
+<li>La réticence dolosive suppose un silence volontaire sur une information déterminante, ce que la jurisprudence admet depuis le début des années 1970. La valeur du bien reste en dehors de cette notion.</li>
+<li>La liberté de négocier explique cette solution, car une partie peut tirer profit de ce qu’elle sait mieux estimer un bien que l’autre.</li>
+</ul>
+<h4>B. Le recours pertinent au dol face à la simple erreur d’estimation</h4>
+<ul>
+<li>La venderesse s’est sans doute trompée sur la valeur des photographies. Depuis 2016, cette erreur sur la seule valeur n’annule pas le contrat, car la loi n’y voit qu’une mauvaise estimation du prix. L’erreur sur une qualité essentielle peut au contraire annuler le contrat, et l’arrêt Poussin de 1978 demande au juge de rechercher cette erreur. Elle disparaît toutefois quand les parties ont accepté un aléa, comme dans l’arrêt Fragonard de 1987.</li>
+<li>L’erreur provoquée par un dol reste toujours excusable. Le dol est donc la voie la plus favorable à la victime, à condition de prouver une tromperie.</li>
+<li>Les autres protections du contrat ont leurs conditions propres. Le défaut d’équivalence des prestations n’annule pas le contrat, la lésion de l’article 1674 ne concerne que les ventes d’immeubles, et la contrepartie dérisoire relève aujourd’hui de l’article 1169, créé en 2016.</li>
+</ul>
+<h3>II. La préservation durable de la liberté d’estimation</h3>
+<h4>A. L’exclusion de l’estimation du devoir d’information</h4>
+<h4>B. Le maintien de cette exclusion face à l’extension de la réticence dolosive</h4>
+</div>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="container container--narrow">
+<div class="article-produit-inline" data-emplacement="milieu-majeures">
+<img class="article-produit-inline__thumb" src="assets/majeures/contrats-l2s1-couleur.webp" width="60" height="80" alt="Couverture des majeures préparées de droit des contrats L2 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Majeures préparées</p>
+<p class="article-produit-inline__title">Droit des contrats L2 S1</p>
+<p class="article-produit-inline__meta">Une majeure préparée présente une règle de droit sous forme de conditions numérotées une par une. La majeure 8, « Le dol », donne celles du dol, de la manœuvre à la réticence dolosive. L’arrêt Baldus y sert d’exemple d’un silence sur la valeur, qui n’est pas un dol.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="maj-contrats-l2-s1">Acheter les majeures préparées · 14,99 €</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="copie">
+<div class="container container--narrow">
+<div class="prose">
+<h2>La première partie de la copie rédigée</h2>
+<h3>I. La limitation logique du dol face au silence de l’acheteur</h3>
+<p>La Cour de cassation refuse d’abord de faire de la bonne foi une obligation de révéler la valeur d’un bien (A). Elle laisse ensuite l’erreur du vendeur sur cette valeur à ses règles propres, ce qui explique pourquoi la venderesse a cherché la nullité par le dol (B).</p>
+<h4>A. Le refus d’une obligation générale de révélation fondée sur la bonne foi</h4>
+<p>La première chambre civile casse l’arrêt d’appel parce qu’« aucune obligation d’information ne pesait sur l’acheteur ». Les juges de la cour d’appel raisonnent en deux temps. D’abord, ils constatent que l’acheteur connaît la valeur des photographies, puisqu’il en a déjà revendu à des prix sans rapport avec ceux de l’achat. Ensuite, ils jugent qu’il doit la révéler, au nom de la bonne foi. Pour la Cour de cassation, au contraire, l’acheteur pouvait garder cette connaissance pour lui.</p>
+<p>Pour comprendre ce refus, il faut partir du dol. À l’époque des ventes, l’article 1116 du Code civil, dans sa rédaction ancienne, permettait d’annuler un contrat quand les manœuvres d’une partie avaient déterminé l’autre à contracter. Une manœuvre est un acte monté pour tromper, comme un faux document ou une mise en scène. Le texte visait seulement les manœuvres. La jurisprudence a pourtant élargi cette notion en deux temps. Ainsi, par un arrêt du 6 novembre 1970, la troisième chambre civile de la Cour de cassation juge qu’« un simple mensonge, non appuyé d’actes extérieurs, peut constituer un dol ». Dans cette affaire, la propriétaire d’un immeuble voisin avait signé un accord sur une cour commune aux deux immeubles. Cet accord lui annonçait un avantage futur, calculé à partir de distances qui ne pouvaient pas exister, puisque les façades des deux immeubles étaient perpendiculaires.</p>
+<p>Ensuite, la jurisprudence a admis que le silence puisse tromper lui aussi. Par un arrêt du 15 janvier 1971, la troisième chambre civile retient que « le dol peut être constitué par le silence d’une partie dissimulant à son cocontractant un fait qui, s’il avait été connu de lui, l’aurait empêché de contracter ». Dans cette affaire, une société immobilière avait écrit à son partenaire que le préfet refusait le permis de construire. Elle ne lui avait pas dit que l’administration ne poursuivrait pas l’infraction et suggérait une régularisation. Les juristes appellent cette dissimulation la réticence dolosive. Par exemple, un vendeur sait que sa maison est inondée chaque hiver et il le cache à un acheteur qui veut y vivre toute l’année. Ce silence trompe l’acheteur autant qu’un mensonge, donc l’acheteur peut demander la nullité du contrat.</p>
+<p>La réticence dolosive réunit trois éléments. D’abord, la partie connaît l’information. Ensuite, elle la cache volontairement pour obtenir l’accord de l’autre. Enfin, l’information est déterminante, c’est-à-dire que l’autre partie aurait refusé le contrat, ou l’aurait signé à d’autres conditions, si elle l’avait connue. Dans Baldus, la cour d’appel retient que l’acheteur connaissait la valeur des photographies, qu’il s’est tu et que ce silence a incité la venderesse à conclure une vente qu’elle n’aurait pas envisagée dans ces conditions. La cour d’appel a donc retenu, en substance, ces trois éléments.</p>
+<p>Il faut alors se demander si la réticence dolosive couvre toutes les informations, y compris la valeur du bien. La Cour de cassation répond par la négative. En effet, l’acheteur n’avait pas à dire ce que valaient les photographies. La réticence dolosive vise les faits qui touchent le bien ou le contrat, comme une inondation ou un permis refusé. L’estimation de la valeur reste en dehors de la réticence dolosive, même quand l’acheteur la connaît et sait qu’elle compte pour la venderesse. Son silence est donc permis, et la vente ne peut pas être annulée pour dol pour cette seule raison.</p>
+<p>Certes, la bonne foi impose à chaque partie un devoir de loyauté envers l’autre. Pour les contrats de 1989, le texte de l’ancien article 1134, alinéa 3, du Code civil ne visait que l’exécution des conventions, soit des contrats. Or la cour d’appel, dans l’affaire Baldus, parlait d’une obligation de « contracter » de bonne foi. Depuis la réforme du droit des contrats, faite par l’ordonnance du 10 février 2016 (un texte pris par le gouvernement avec l’autorisation du Parlement), l’article 1104 du même code dispose que les contrats doivent être négociés, formés et exécutés de bonne foi. Ce texte s’applique toutefois aux contrats conclus à partir du 1er octobre 2016, alors que les ventes de 1989 relèvent du droit ancien.</p>
+<p>La motivation de la Cour reste brève, et sa solution s’explique par la liberté de négocier. Pour les ventes de 1989, la venderesse avait elle-même fixé le prix de 1 000 francs par photographie, le même qu’en 1986, et l’acheteur s’est contenté de l’accepter. Si la bonne foi l’obligeait à révéler le prix auquel il pensait revendre, il perdrait l’avantage que lui donne son expérience du marché, et chaque vendeur pourrait lui demander davantage. La solution admet donc qu’une négociation débouche sur une bonne affaire pour l’une des parties, même quand cet avantage vient de connaissances que l’autre n’a pas. En outre, l’article 1102 du Code civil, créé en 2016, reconnaît la liberté contractuelle, soit celle de déterminer le contenu du contrat dans les limites de la loi. Le juge respecte ainsi le prix que les parties ont accepté.</p>
+<p>Cette solution rejoint ce que des auteurs de droit pensaient déjà au XIXe siècle. Dès 1861, Bugnet, qui annotait les œuvres de Pothier, jugeait excessif le devoir de tout dire à l’acheteur : « Pothier nous paraît dans cet article exagérer un peu les principes d’équité ; il ne faut pas émettre une morale impraticable. » Un devoir d’information sans limite gênerait en effet le commerce, puisque chaque vendeur devrait tout dire, y compris ce que l’acheteur pouvait découvrir seul. Cette solution a pourtant un inconvénient pour le vendeur, qui peut vendre très en dessous du prix du marché, surtout face à un acheteur qui connaît bien ce marché. Cet inconvénient ne change pas la règle que l’arrêt pose.</p>
+<p>En somme, la Cour refuse que la bonne foi impose à l’acheteur de révéler sa bonne affaire. Il reste à examiner l’erreur du vendeur sur la valeur. Les règles qui la concernent montrent pourquoi la venderesse a demandé la nullité pour dol.</p>
+<h4>B. Le recours pertinent au dol face à la simple erreur d’estimation</h4>
+<p>La cour d’appel de Versailles avait annulé les ventes pour dol. Pour annuler des ventes, la venderesse pouvait invoquer l’erreur ou le dol, et chacune de ces causes a ses conditions. La venderesse s’est sans doute aussi trompée sur la valeur. Elle a vendu les photographies 1 000 francs chacune, puis elle a appris que leur photographe était de très grande notoriété. L’arrêt ne dit pas ce qu’elle croyait au moment de vendre. Le droit traite l’erreur et le dol différemment, et cette différence explique donc le choix du dol.</p>
+<p>D’abord, l’erreur sur la valeur consiste à se tromper dans l’estimation économique d’un bien. Une personne sait qu’elle vend une photographie authentique de Baldus, mais elle pense en obtenir 1 000 francs alors que les acheteurs du marché paieraient davantage. Depuis 2016, l’article 1136 du Code civil dispose qu’une telle appréciation économique inexacte n’est pas une cause de nullité, tant que le contractant ne se trompe pas sur les qualités essentielles de la prestation (ce qui est vendu). Les ventes de 1989 et l’arrêt de 2000 sont antérieurs à ce texte, qui n’existait donc pas encore. La distinction qu’il pose éclaire pourtant la situation de la venderesse.</p>
+<p>En revanche, une erreur sur une qualité essentielle concerne une caractéristique du bien en considération de laquelle la personne a contracté. L’auteur d’un tableau ou son authenticité peuvent constituer une telle caractéristique. Dans l’arrêt Poussin du 22 février 1978, la première chambre civile casse une décision qui refusait d’annuler la vente d’un tableau. Les vendeurs avaient chargé un commissaire-priseur (la personne qui dirige une vente aux enchères) de vendre un tableau que l’expert attribuait à l’école des Carrache, puis la Réunion des musées nationaux l’a acheté en exerçant son droit de préemption, autrement dit en prenant la place de l’acheteur au prix de la dernière enchère, et l’a présenté comme une œuvre originale de Nicolas Poussin. La Cour reproche aux juges du fond de ne pas avoir recherché si, au moment de la vente, les vendeurs croyaient à tort que le tableau ne pouvait pas être de Poussin. La question portait donc sur l’attribution de l’œuvre. Cet arrêt statue au visa de l’article 1110 ancien du Code civil, qui visait l’erreur sur la substance. Aujourd’hui, l’article 1133, alinéa 1er, du Code civil définit les qualités essentielles de la prestation comme celles qui ont été expressément ou tacitement convenues et en considération desquelles les parties ont contracté.</p>
+<p>Ensuite, l’aléa accepté écarte l’erreur. Un aléa est un risque que les deux parties acceptent de courir. Dans l’arrêt Fragonard du 24 mars 1987, la première chambre civile examine la vente aux enchères, en 1933, d’un tableau décrit comme « attribué à Fragonard ». Son authenticité a été reconnue plus tard, et les héritiers du vendeur demandent l’annulation de la vente pour erreur. Leur moyen invoquait déjà l’article 1110 ancien du Code civil. La Cour rejette leur pourvoi, parce que les parties avaient accepté un aléa sur l’authenticité de l’œuvre. L’article 1133, alinéa 3, du Code civil reprend aujourd’hui cette règle : « L’acceptation d’un aléa sur une qualité de la prestation exclut l’erreur relative à cette qualité. » Ainsi, dans Baldus, un prix faible ne suffit pas à régler la question. Il faudrait savoir ce que la venderesse croyait au moment de vendre et si elle avait accepté le risque de se tromper.</p>
+<p>Ensuite, l’erreur doit être excusable. L’article 1132 du Code civil permet d’annuler un contrat pour une erreur sur les qualités essentielles de la prestation, sauf si cette erreur est inexcusable, soit une erreur qu’une personne normalement attentive n’aurait pas commise. Dans Baldus, cette discussion aurait pu s’ouvrir si la venderesse avait invoqué une telle erreur, puisqu’elle a vendu en 1989 au même prix qu’en 1986. La Cour de cassation ne qualifie pourtant pas son erreur d’inexcusable, et elle casse parce que l’acheteur n’avait aucune obligation d’information.</p>
+<p>À l’inverse, la victime d’un dol obtient plus facilement la nullité, car l’erreur qu’il provoque est toujours excusable. Par un arrêt du 21 février 2001, la troisième chambre civile de la Cour de cassation casse la décision d’une cour d’appel qui refusait d’annuler pour dol la vente d’un hôtel et de son fonds de commerce. La cour d’appel jugeait que l’acquéreur, engagé dans une opération professionnelle, aurait dû se renseigner sur la situation administrative de l’hôtel. La Cour de cassation répond que ces motifs ne permettent pas d’exclure une réticence dolosive, et qu’une telle réticence, à la supposer établie, rend toujours excusable l’erreur qu’elle provoque. L’article 1139 du Code civil prévoit aujourd’hui que l’erreur qui résulte d’un dol est toujours excusable, et qu’elle entraîne la nullité alors même qu’elle porte sur la valeur de la prestation. Dans Baldus, cette protection ne s’applique pas, car il n’y a pas de dol. Le silence de l’acheteur sur son estimation n’en est pas un.</p>
+<p>L’erreur et le dol sont des vices du consentement, autrement dit des défauts qui faussent la décision de signer. Le déséquilibre du prix est une autre question. L’article 1168 du Code civil dispose que, dans un contrat où chaque partie s’engage envers l’autre, le défaut d’équivalence des prestations n’est pas une cause de nullité, sauf texte contraire. Une bonne affaire reste donc possible. Pour la vente d’immeuble, l’article 1674 du Code civil permet toutefois au vendeur lésé de plus de sept douzièmes dans le prix de demander la rescision de la vente, autrement dit son annulation, et cette règle ne s’applique donc pas à des photographies. La contrepartie dérisoire relève aujourd’hui de l’article 1169, créé en 2016. La cour d’appel emploie seulement le mot « dérisoire » pour comparer le prix à la valeur des photographies, et la Cour de cassation statue sur le dol. Cet article n’existait ni en 1989 ni en 2000.</p>
+<p>Ainsi, le juge cherche d’abord une cause de nullité prévue par la loi, avec ses conditions, avant d’annuler un contrat qui est une mauvaise affaire pour l’une des parties. Faute de dol, la venderesse ne peut pas obtenir la nullité sur le seul fondement d’une erreur sur la valeur, puisque cette erreur n’annule pas la vente. L’arrêt ne dit rien des autres fondements qu’elle aurait pu invoquer. Il reste à examiner le droit actuel et les limites de la liberté de garder son estimation pour soi (II).</p>
+</div>
+<!-- 12/12/2026 : partie II retirée, corrigé complet par email et compilation des commentaires corrigés de la matière -->
+<div data-exercice="commentaire-arret-baldus-2000-corrige" data-titre="Commentaire corrigé de l’arrêt Baldus" data-accroche="La partie II rédigée, offerte par email" data-texte="La page donne l’introduction, le plan et la partie I rédigée. Le PDF envoyé par email contient **la partie II rédigée**, qui montre pourquoi la liberté de garder son estimation pour soi existe toujours dans le droit actuel. Il est **gratuit**." data-bouton="Recevoir la partie II par email" data-tjd-corrige-offert=""></div>
+<aside class="conversion-offer" aria-label="Commentaires d’arrêt corrigés Droit des contrats L2 S1">
+  <div class="conversion-offer__card">
+    <div class="conversion-offer__visual">
+      <img src="assets/covers/exercices-20260923/commentaire-arret-contrats-l2-s1.webp" alt="Couverture du PDF Commentaires d’arrêt corrigés Droit des contrats L2 S1" loading="lazy" width="960" height="540" decoding="async">
+    </div>
+    <div>
+      <p class="conversion-offer__eyebrow">Pour t’entraîner sur onze décisions du semestre</p>
+      <p class="conversion-offer__title">Commentaires d’arrêt corrigés Droit des contrats L2 S1</p>
+      <p class="conversion-offer__summary">Chacun des <strong>onze commentaires d’arrêt</strong> est précédé du texte de l’arrêt.</p>
+      <button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/commentaire-arret-contrats-l2-s1/733b7c815bbe-p001.webp","assets/apercus/recueils-20261115/commentaire-arret-contrats-l2-s1/733b7c815bbe-p008.webp","assets/apercus/recueils-20261115/commentaire-arret-contrats-l2-s1/733b7c815bbe-p009.webp","assets/apercus/recueils-20261115/commentaire-arret-contrats-l2-s1/733b7c815bbe-p010.webp"]' data-apercu-title="Commentaires d&#x27;arrêt Droit des contrats L2 S1" data-apercu-price="14,99 €" data-apercu-cta="commentaire-arret-contrats-l2-s1" data-apercu-sub="Le sommaire, puis l&#x27;introduction et le début du premier commentaire d&#x27;arrêt corrigé."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des commentaires d’arrêt corrigés</button>
+      <div class="conversion-offer__choices">
+        <button type="button" class="btn btn--primary" data-tjd-produit="commentaire-arret-contrats-l2-s1">Acheter les commentaires corrigés · 14,99 €</button>
+      </div>
+      <p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+      <p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+    </div>
+  </div>
+</aside>
+</div>
+</section>
+<section class="section" id="decisions">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quelles décisions citer pour compléter ta copie ?</h2>
+<p>Si ton chargé de TD attend des exemples pour la partie I, tu cites en I.A les deux premières décisions du tableau, qui montrent que le dol ne se limite plus aux manœuvres. En I.B, tu cites les trois suivantes pour distinguer l’erreur et le dol. Les cinq décisions sont publiées au Bulletin des arrêts de la Cour de cassation.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Les décisions qui complètent l’arrêt Baldus, ce qu’elles jugent et leur place dans la copie" style="overflow-x:auto">
+<table style="width:100%;min-width:680px;border-collapse:collapse">
+<thead><tr><th scope="col">Décision</th><th scope="col">Ce qu’elle juge</th><th scope="col">Où l’utiliser</th></tr></thead>
+<tbody>
+<tr><th scope="row">Troisième chambre civile de la Cour de cassation, 6 novembre 1970, n° 69-11.665</th><td>Une propriétaire signe un accord sur une cour commune qui lui annonce un avantage futur, calculé à partir de distances impossibles, car les façades des deux immeubles sont perpendiculaires. La Cour juge qu’un simple mensonge, non appuyé d’actes extérieurs, peut constituer un dol.</td><td>Partie I.A, pour montrer que le dol peut aussi résulter d’un simple mensonge</td></tr>
+<tr><th scope="row">Troisième chambre civile de la Cour de cassation, 15 janvier 1971, n° 69-12.180</th><td>Une société immobilière écrit à son partenaire que le préfet refuse le permis de construire, sans lui dire que l’administration ne poursuivra pas l’infraction et suggère une régularisation. La Cour juge que le dol peut résulter du silence sur un fait qui aurait empêché de contracter.</td><td>Partie I.A, pour définir la réticence dolosive</td></tr>
+<tr><th scope="row">Première chambre civile de la Cour de cassation, 22 février 1978, n° 76-11.551 (arrêt Poussin)</th><td>Des vendeurs font vendre un tableau attribué à l’école des Carrache, présenté ensuite comme une œuvre de Poussin. La Cour casse, car les juges n’ont pas recherché si les vendeurs croyaient à tort que le tableau ne pouvait pas être de Poussin.</td><td>Partie I.B, pour l’erreur sur une qualité essentielle</td></tr>
+<tr><th scope="row">Première chambre civile de la Cour de cassation, 24 mars 1987, n° 85-15.736 (arrêt Fragonard)</th><td>Un tableau vendu en 1933 comme « attribué à Fragonard » est reconnu authentique plus tard. La Cour rejette le pourvoi des héritiers du vendeur, parce que les parties avaient accepté un aléa sur l’authenticité.</td><td>Partie I.B, pour l’aléa accepté</td></tr>
+<tr><th scope="row">Troisième chambre civile de la Cour de cassation, 21 février 2001, n° 98-20.817</th><td>Une cour d’appel refuse d’annuler pour dol la vente d’un hôtel, parce que l’acquéreur aurait dû se renseigner. La Cour casse, car ces motifs n’excluent pas une réticence dolosive qui, à la supposer établie, rend toujours excusable l’erreur provoquée.</td><td>Partie I.B, pour l’erreur provoquée par un dol</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="erreurs">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quelles erreurs font perdre des points dans le commentaire de Baldus ?</h2>
+<h3>Écrire que la Cour juge le prix de 1 000 francs équitable</h3>
+<p>La Cour de cassation répond à la question de l’obligation d’information. Elle ne dit rien de l’équité du prix de 1 000 francs. Une copie qui présente ce prix comme équitable prête donc à l’arrêt une décision qu’il ne contient pas.</p>
+<h3>Qualifier la venderesse de profane (qui ne connaît pas le marché) et l’acheteur de professionnel</h3>
+<p>L’arrêt ne dit rien de la profession des parties. La cour d’appel déduit la connaissance de l’acheteur de ses reventes précédentes. Si tu ajoutes ces qualités, tu inventes des faits.</p>
+<h3>Présenter l’article 1137 comme le fondement de la cassation</h3>
+<p>La Cour vise l’article 1116 ancien du Code civil. L’article 1137 est en revanche postérieur à l’arrêt de 2000, donc une copie qui le cite comme le texte appliqué en 2000 se trompe de date. Il faut le citer avec le mot « aujourd’hui » ou « désormais ».</p>
+<h3>Confondre l’erreur sur la valeur et l’erreur sur une qualité essentielle</h3>
+<p>L’erreur sur la valeur est une mauvaise estimation du prix. L’erreur sur une qualité essentielle porte sur une caractéristique du bien, comme son auteur ou son authenticité. Si tu cites l’arrêt Poussin pour annuler une vente à cause d’un prix trop bas, tu détournes cette décision de son sens, car elle porte sur l’attribution d’un tableau.</p>
+<h3>Mal qualifier la décision ou mal compter les photographies</h3>
+<p>La Cour de cassation casse l’arrêt de la cour d’appel de Versailles, ce qui donne raison à l’acheteur qui avait formé le pourvoi. Les ventes de 1989 portent sur quatre-vingt-cinq photographies, soit trente-cinq puis cinquante, ce qui correspond, à 1 000 francs chacune, aux 85 000 francs de prix déduits de la condamnation. Les cinquante photographies de 1986 forment une vente distincte, faite aux enchères.</p>
+</div>
+</div>
+</section>
+<section class="section" id="autres">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quels sont les plans possibles pour commenter Baldus ?</h2>
+<p>Si ton chargé de TD préfère une autre construction que celle de cette page, le tableau présente un second plan.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Deux plans possibles pour commenter l’arrêt Baldus" style="overflow-x:auto">
+<table style="width:100%;min-width:600px;border-collapse:collapse">
+<thead><tr><th scope="col">Plan</th><th scope="col">Les deux parties</th><th scope="col">Quand le choisir</th></tr></thead>
+<tbody>
+<tr><th scope="row">Le silence de l’acheteur, puis le droit actuel</th><td>I. Le silence de l’acheteur sur la valeur n’est pas un dol. II. Cette solution se retrouve dans le droit actuel.</td><td>C’est le plan de cette page. Il montre d’abord pourquoi la bonne foi ne crée pas de devoir de révéler la valeur, puis comment le droit actuel reprend cette règle.</td></tr>
+<tr><th scope="row">La règle posée, puis ses limites</th><td>I. L’acheteur n’a aucune obligation d’informer le vendeur de la valeur. II. Le silence peut être un dol pour d’autres informations déterminantes sur le bien.</td><td>Ce plan convient si ton chargé de TD insiste sur la frontière entre l’estimation, qui reste libre, et les informations déterminantes sur le bien, dont le silence peut constituer un dol. Il demande de connaître d’autres décisions sur le silence en matière de dol.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Pour aller plus loin</h2>
+<ul>
+<li><a href="arret-baldus-explique.html">La fiche de l’arrêt Baldus</a>, pour relire les faits et la solution.</li>
+<li><a href="methode-commentaire-arret.html">La méthode du commentaire d’arrêt</a>, pour revoir l’introduction et le plan.</li>
+<li><a href="les-vices-du-consentement.html">La page sur les vices du consentement</a>, pour revoir l’erreur et le dol.</li>
+<li><a href="cas-pratique-dol-reticence-dolosive-corrige.html">Le cas pratique corrigé sur la réticence dolosive</a>, pour appliquer ces règles à un énoncé.</li>
+</ul>
+<div class="author-box">
+<img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">167 avis 5/5</a>. J'aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, je leur apprends une méthode qu'ils réutilisent ensuite seuls, à chaque copie. Sur TrajectoireDroit, j'ai donc réuni mes fiches complètes et mes majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir mon profil LinkedIn &#8594;</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur le commentaire de l’arrêt Baldus</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">Quel plan choisir pour le commentaire de l’arrêt Baldus ?</summary><div class="accordion__body"><p>Le plan de cette page consacre la partie I au silence de l’acheteur et la partie II au droit actuel. La partie I montre que la bonne foi n’oblige pas l’acheteur à révéler la valeur et que l’erreur du vendeur relève d’autres règles.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Quelle est la problématique du commentaire de l’arrêt Baldus ?</summary><div class="accordion__body"><p>L’acheteur qui connaît mieux que le vendeur la valeur du bien doit-il, au nom de la bonne foi, la lui révéler, sous peine de commettre un dol par réticence ? La première chambre civile de la Cour de cassation répond par la négative.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">La solution de l’arrêt Baldus s’applique-t-elle encore depuis la réforme de 2016 ?</summary><div class="accordion__body"><p>La solution reste valable dans le droit actuel. La partie II du corrigé explique comment le Code civil l’a reprise, et tu la reçois gratuitement par email avec la suite du commentaire.</p></div></details>
+</div>
+</div>
+</section>
+<!-- fin-article:pack-ultra -->
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L2 semestre 1 réunit les ressources du premier semestre de L2 pour 199 €. <a href="pack-ultra.html#pack-ultra-l2-s1">Voir les supports inclus →</a></p></div></section>
+</main>
+
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Droit des contrats L2, commentaire corrigé de l’arrêt Baldus">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Droit des contrats L2, commentaire corrigé de l’arrêt Baldus">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Droit des contrats L2 S1</strong>
+      <small>Onze commentaires d’arrêt corrigés</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="commentaire-arret-contrats-l2-s1" aria-label="Acheter les commentaires corrigés · 14,99 €">Acheter les commentaires corrigés · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=63ef8232" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=5341a4d8" defer></script>
+  <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=04fbc7ad" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+<script src="assets/js/corrige-offert.js?v=377e4482" defer></script>
+<script src="assets/js/corrige-exercice.js?v=72a95c7b" defer></script>
+</body>
+</html>
