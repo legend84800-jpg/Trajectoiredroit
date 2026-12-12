@@ -8,12 +8,14 @@ const CODE_CADEAU_15 = /^CADEAU15-[A-F0-9]{20}$/i;
 // Ce produit Stripe affiche le libellé commun « Produit offert par Julien ».
 const PRODUIT_STRIPE_CADEAU_15 = PRODUITS_STRIPE_CADEAUX.CLEOPHEE;
 
+const { prixOffrePartiels } = require("./_offre-partiels");
+
 function codeCadeauEleve(valeur) {
   const code = typeof valeur === "string" ? valeur.trim().toUpperCase() : "";
   return Object.hasOwn(PRODUITS_STRIPE_CADEAUX, code) || CODE_CADEAU_15.test(code) ? code : "";
 }
 
-function lireCadeauEleve(corps, produits) {
+function lireCadeauEleve(corps, produits, offre) {
   const code = codeCadeauEleve(corps.code);
   if (!code) return null;
   const ids = Array.isArray(corps.produitIds)
@@ -23,6 +25,15 @@ function lireCadeauEleve(corps, produits) {
   const produit = uniques.length === 1 ? produits[uniques[0]] : null;
   const cadeau15 = CODE_CADEAU_15.test(code);
   const plafond = cadeau15 ? MAXIMUM_CADEAU_15_CENTIMES : MAXIMUM_CENTIMES;
+  if (Number.isInteger(corps.prixAfficheSansCadeauMemorise)
+    && ids.length === 1 && uniques[0]?.startsWith("pack-") && !produit?.venteSuspendue
+    && Number.isInteger(produit?.prix) && produit.prix > plafond
+    && !corps.bumpId && !corps.echeances && !corps.mode && !corps.type
+    && !corps.cadeauEmail && !corps.deductionPack) {
+    const prix = offre ? prixOffrePartiels(produit.prix, offre) : produit.prix;
+    if (prix > 0 && corps.prixAfficheSansCadeauMemorise === prix) return { ignorerCode: true };
+  }
+
   if (!produit || produit.venteSuspendue || !Number.isInteger(produit.prix)
     || produit.prix < 0 || produit.prix > plafond || corps.echeances
     || corps.mode === "subscription" || corps.type) {

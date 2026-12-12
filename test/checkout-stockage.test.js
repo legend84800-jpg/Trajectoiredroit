@@ -109,6 +109,52 @@ test('le code du lien et les UTM restent utilisables dans cette page si les écr
   assert.equal(env.appels.at(-1).redirection, 'https://checkout.stripe.com/test');
 });
 
+const CODE_CADEAU = 'CADEAU15-0123456789ABCDEF0123';
+
+function conserverCodeCadeau(env) {
+  env.memoire.localStorage.tjd_code_promo = JSON.stringify({ code: CODE_CADEAU, expire: Date.now() + 60000 });
+}
+
+for (const scenario of [
+  { nom: 'code mémorisé', texte: 'Pack Licence 1 · 87 €', montant: 8700 },
+  { nom: 'prix décimal', texte: 'Acheter le Pack Partiel · 69,90 €', montant: 6990 },
+  { nom: 'offre en cours', texte: 'Acheter · 87 € 74 €', prixReduit: '74 €', montant: 7400 },
+  { nom: 'code dans le lien', texte: 'Pack Licence 1 · 87 €', search: '?code=' + CODE_CADEAU },
+  { nom: 'code sur le bouton', texte: 'Pack Licence 1 · 87 €', codeBouton: CODE_CADEAU },
+  { nom: 'prix ambigu', texte: 'Acheter · 87 € 74 €' }
+]) {
+  test('le prix du pack suit le choix du lecteur avec ' + scenario.nom, async () => {
+    const env = environnement({ search: scenario.search });
+    conserverCodeCadeau(env);
+    env.bouton.textContent = scenario.texte;
+    env.bouton.getAttribute = (nom) => nom === 'data-tjd-code' ? scenario.codeBouton : null;
+    if (scenario.prixReduit) {
+      env.bouton.querySelectorAll = () => [{ textContent: scenario.prixReduit }];
+    }
+    env.window.tjdAcheter('pack-l1-revision', env.bouton);
+    await new Promise(setImmediate);
+    const { corps } = env.appels.find((appel) => appel.corps);
+    assert.equal(corps.code, CODE_CADEAU);
+    assert.equal(corps.prixAfficheSansCadeauMemorise, scenario.montant);
+    assert.equal(JSON.parse(env.memoire.localStorage.tjd_code_promo).code, CODE_CADEAU);
+  });
+}
+
+test('seul le panier qui affiche un pack seul transmet son prix avec le cadeau mémorisé', async () => {
+  for (const plusieurs of [false, true]) {
+    const env = environnement();
+    conserverCodeCadeau(env);
+    env.window.__panier.ajouter('pack-l1-revision', 'Pack L1', 8700);
+    if (plusieurs) env.window.__panier.ajouter('fiche-da-l2-s1', 'Fiche DA', 1499);
+    env.window.__panier.rendre();
+    env.window.__panier.payer();
+    await new Promise(setImmediate);
+    const { corps } = env.appels.find((appel) => appel.corps);
+    assert.equal(corps.code, CODE_CADEAU);
+    assert.equal(corps.prixAfficheSansCadeauMemorise, plusieurs ? undefined : 8700);
+  }
+});
+
 test('un consentement explicitement conservé reste respecté lorsque le stockage fonctionne', async () => {
   const env = environnement();
   env.memoire.localStorage.tjd_consent = 'granted';

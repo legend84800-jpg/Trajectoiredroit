@@ -350,10 +350,15 @@ async function handler(req, res) {
   if (typeof corps === "string") { try { corps = JSON.parse(corps); } catch { corps = {}; } }
   corps = corps || {};
 
-  const cadeauEleve = lireCadeauEleve(corps, PRODUITS);
+  const offre = offrePartielsActive();
+  let cadeauEleve = lireCadeauEleve(corps, PRODUITS, offre);
   if (cadeauEleve?.erreur) {
     res.status(400).json(cadeauEleve);
     return;
+  }
+  if (cadeauEleve?.ignorerCode) {
+    corps = { ...corps, code: "" };
+    cadeauEleve = null;
   }
 
   if (corps.mode === "subscription" || corps.type === "portalis_recharge" || corps.type === "portal") {
@@ -374,7 +379,6 @@ async function handler(req, res) {
   const attemptTimestamp = normaliserAttemptTimestamp(corps.attemptCreatedAt);
 
   const origin = "https://trajectoiredroit.com";
-  const offre = offrePartielsActive();
 
   // Panier multi-produits (chantier 5.12, ajouté le 21/09/2026). Reçoit { produitIds: [...] }
   // au lieu de { produitId, bumpId? }. Reste une branche séparée, retournée avant la validation

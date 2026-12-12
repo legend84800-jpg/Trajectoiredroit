@@ -269,14 +269,19 @@
   var DUREE_CODE_PROMO = 30 * 24 * 60 * 60 * 1000;
   var CODE_PROMO_VALIDE = /^[A-Za-z0-9_-]{3,40}$/;
 
-  function memoriserCodePromo() {
+  function lireCodePromoPage() {
     try {
       var code = (new URLSearchParams(window.location.search).get('code') || '').trim();
-      if (!CODE_PROMO_VALIDE.test(code)) return;
-      ecrireStockage('localStorage', CLE_CODE_PROMO, JSON.stringify({ code: code, expire: Date.now() + DUREE_CODE_PROMO }));
-    } catch (_) { /* Le code reste utilisable dans cette page si le stockage est indisponible. */ }
+      return CODE_PROMO_VALIDE.test(code) ? code : '';
+    } catch (_) { return ''; }
   }
-  memoriserCodePromo();
+
+  var CODE_PROMO_PAGE = lireCodePromoPage();
+  if (CODE_PROMO_PAGE) {
+    ecrireStockage('localStorage', CLE_CODE_PROMO, JSON.stringify({
+      code: CODE_PROMO_PAGE, expire: Date.now() + DUREE_CODE_PROMO
+    }));
+  }
 
   function lireCodePromo() {
     try {
@@ -295,10 +300,22 @@
     try { return lireStockage('localStorage', CLE_DEJA_ACHETEUR) === '1'; } catch (_) { return false; }
   }
 
-  function ajouterCodePromo(corps, codeContextuel) {
-    var code = typeof codeContextuel === 'string' && CODE_PROMO_VALIDE.test(codeContextuel)
-      ? codeContextuel : lireCodePromo();
+  function lirePrixAffiche(element) {
+    var prixReduits = element.querySelectorAll?.('.tjd-prix-remise strong') || [];
+    if (prixReduits.length > 1) return null;
+    var texte = prixReduits.length ? prixReduits[0].textContent : (element.innerText || element.textContent);
+    return texte && texte.split('€').length === 2 ? euroVersCentimes(texte) : null;
+  }
+
+  function ajouterCodePromo(corps, codeContextuel, elementPrixPack) {
+    var codeChoisi = typeof codeContextuel === 'string' && CODE_PROMO_VALIDE.test(codeContextuel)
+      ? codeContextuel : (lireCodePromoPage() || CODE_PROMO_PAGE);
+    var code = codeChoisi || lireCodePromo();
     if (code) corps.code = code;
+    if (code && !codeChoisi && elementPrixPack) {
+      var prixAffiche = lirePrixAffiche(elementPrixPack);
+      if (prixAffiche > 0) corps.prixAfficheSansCadeauMemorise = prixAffiche;
+    }
     if (estDejaAcheteur()) corps.dejaAcheteur = true;
   }
 
@@ -453,7 +470,8 @@
     corps.viewport = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0)
       + 'x' + Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
     corps.internalTest = estTestInterne();
-    ajouterCodePromo(corps, btnEl.getAttribute('data-tjd-code'));
+    var boutonPack = !bumpActif && !corps.echeances && produitId.startsWith('pack-') ? btnEl : null;
+    ajouterCodePromo(corps, btnEl.getAttribute('data-tjd-code'), boutonPack);
     var referrerSession = lireStockage('sessionStorage', 'tjd_referrer');
     if (referrerSession) corps.referrer = referrerSession;
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (cle) {
@@ -1299,7 +1317,9 @@
     corps.viewport = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0)
       + 'x' + Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
     corps.internalTest = estTestInterne();
-    ajouterCodePromo(corps);
+    var totalPack = liste.length === 1 && liste[0].id.startsWith('pack-')
+      ? document.getElementById('tjdPanierTotalMontant') : null;
+    ajouterCodePromo(corps, null, totalPack);
     var referrerSession = lireStockage('sessionStorage', 'tjd_referrer');
     if (referrerSession) corps.referrer = referrerSession;
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (cle) {

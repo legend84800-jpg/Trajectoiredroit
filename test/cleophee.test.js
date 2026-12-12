@@ -130,3 +130,56 @@ test("le lien cadeau de 15 euros ne renvoie aucune adresse Stripe si le total es
     assert.equal(creations.length, 1);
   }, { promo: PROMO_CADEAU_15, montant: 1499 });
 });
+
+test("le cadeau mémorisé trop bas laisse acheter un pack seul au prix affiché", async () => {
+  await avecStripe(async ({ creer, creations, recherches }) => {
+    for (const [produit, montant] of [["pack-l1-revision", 8700], ["pack-partiel-l1-s1", 6990]]) {
+      for (const choix of [{ produitId: produit }, { produitIds: [produit] }]) {
+        const res = await creer({
+          ...choix, code: CODE_TEST_CADEAU_15, internalTest: true, prixAfficheSansCadeauMemorise: montant,
+        });
+        assert.equal(res.statusCode, 200);
+        const session = creations.at(-1);
+        assert.equal(session.metadata.produitIds, produit);
+        assert.equal(session.metadata.codePromoLien, undefined);
+        assert.equal(session.discounts, undefined);
+        assert.equal(session.line_items[0].price_data.unit_amount, montant);
+        assert.ok(session.line_items[0].price_data.product_data);
+      }
+    }
+    assert.equal(creations.length, 4);
+    assert.equal(recherches.length, 0);
+  }, { promo: PROMO_CADEAU_15 });
+});
+
+test("le repli garde le plafond cadeau et exige le prix du pack seul", async () => {
+  await avecStripe(async ({ creer, creations, recherches }) => {
+    for (const choix of [
+      { produitId: "pack-l1-revision" },
+      { produitId: "pack-l1-revision", prixAfficheSansCadeauMemorise: 1499 },
+      { produitId: "pack-l1-revision", prixAfficheSansCadeauMemorise: "8700" },
+      { produitId: "pack-l1-revision", prixAfficheSansCadeauMemorise: 8700, echeances: 2 },
+      { produitIds: ["pack-l1-revision", "fiche-da-l2-s1"], prixAfficheSansCadeauMemorise: 8700 },
+    ]) {
+      const res = await creer({ ...choix, code: CODE_TEST_CADEAU_15, internalTest: true });
+      assert.equal(res.statusCode, 400);
+      assert.equal(res.payload.code, "cadeau_ineligible");
+    }
+    assert.equal(recherches.length, 0);
+    const fiche = await creer({
+      produitId: "fiche-da-l2-s1", code: CODE_TEST_CADEAU_15, internalTest: true,
+      prixAfficheSansCadeauMemorise: 1499,
+    });
+    assert.equal(fiche.statusCode, 200);
+    assert.equal(creations.length, 1);
+    assert.deepEqual(creations[0].discounts, [{ promotion_code: PROMO_CADEAU_15.id }]);
+  }, { promo: PROMO_CADEAU_15 });
+});
+
+test("le prix affiché tient compte d'une offre active pour le pack", () => {
+  const produits = { "pack-test": { prix: 8700 } };
+  const offre = { taux: 15, prix_ronds_centimes: { 8700: 7400 } };
+  const corps = { code: CODE_TEST_CADEAU_15, produitId: "pack-test" };
+  assert.equal(lireCadeauEleve({ ...corps, prixAfficheSansCadeauMemorise: 8700 }, produits, offre).code, "cadeau_ineligible");
+  assert.equal(lireCadeauEleve({ ...corps, prixAfficheSansCadeauMemorise: 7400 }, produits, offre).ignorerCode, true);
+});
