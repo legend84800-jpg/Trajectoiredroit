@@ -76,7 +76,9 @@ function ajouterPlansProduits(html, fichier = '') {
       if (aliasSommaire) ancre += ` data-catalogue-alias="${echapper(aliasSommaire)}"`;
       ancres.add(idCarte);
     }
-    const lienPlan = `<button type="button" class="apercu-link"${ancre} aria-haspopup="dialog" data-apercu="[]" data-apercu-plan="apercu-plan-${id}" ${titre} ${prix} data-apercu-cta="${id}">${ICONE_PLAN}Voir le plan${precision}</button>`;
+    const libellePlan = bouton.match(/\bdata-apercu-plan-libelle="([^"]+)"/)?.[1];
+    const textePlan = libellePlan ? echapper(libellePlan) : `Voir le plan${precision}`;
+    const lienPlan = `<button type="button" class="apercu-link"${ancre} aria-haspopup="dialog" data-apercu="[]" data-apercu-plan="apercu-plan-${id}" ${titre} ${prix} data-apercu-cta="${id}">${ICONE_PLAN}${textePlan}</button>`;
     presents.add(id);
     return `<span class="apercu-choix-plan">${extrait}${lienPlan}</span>`;
   });
