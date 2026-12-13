@@ -12,6 +12,9 @@ const { upsert, insererSiAbsent, supprimer } = require("./_supabase");
 const { construireLiensTelechargement } = require("./_liens-telechargement");
 const { creerClientStripe } = require("./_stripe");
 const parrainage = require("./_parrainage");
+// 13/12/2026 : Julien arrête la création des codes PARRAIN (33 émis, aucun utilisé).
+// Les codes déjà envoyés restent valables et Mon compte continue de les afficher.
+const CREATION_PARRAINAGE = false;
 const { diagnostiquerRelance } = require("./_relance-diagnostic");
 const { bornerAbonnement } = require("./_echeances");
 const { attributsRecommandationsPostAchat, attributsObjetPostAchat } = require("./_suggestions-post-achat");
@@ -908,7 +911,7 @@ async function traiterAchatPaye(session, contexte) {
         );
       } else {
         let codeParrainage = null;
-        if (parrainage.achatBoutique(session) && operations.assurerCodeParrainage) {
+        if (CREATION_PARRAINAGE && parrainage.achatBoutique(session) && operations.assurerCodeParrainage) {
           try {
             const { individual_name, name } = session.customer_details;
             codeParrainage = await operations.assurerCodeParrainage(contexte.stripe, email, individual_name || name);

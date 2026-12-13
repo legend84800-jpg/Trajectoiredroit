@@ -4,6 +4,10 @@ const { creerClientStripe } = require("./_stripe");
 const { COUPON_REMISE_POST_ACHAT } = require("./_remise-post-achat");
 
 const LISTE_BIENVENUE = 3;
+// 13/12/2026 : Julien arrête les codes BIENVENUE (165 émis, aucun utilisé). Plus aucun
+// code n'est créé. Les codes déjà envoyés restent valables, pour qu'aucun étudiant qui
+// a reçu le mail ne tombe sur un code refusé.
+const EMISSION_BIENVENUE = false;
 const SOURCES_SANS_CODE = new Set(["corrige-offert", "corrige-exercice", "fiche-arret"]);
 const FORMAT_FIN = new Intl.DateTimeFormat("fr-FR", {
   dateStyle: "long",
@@ -78,7 +82,7 @@ module.exports = async function remiseBienvenue(req, res) {
     // Contacts arrivés par un document offert : pas de code BIENVENUE (C40, 23/11/2026).
     // Leurs 112 codes envoyés n'ont jamais servi. Le PDF, le mail J+0 et la relance J+3
     // leur donnent à la place le lien direct vers le produit de la même matière.
-    if (SOURCES_SANS_CODE.has(contact.attributes?.SOURCE)) {
+    if (!EMISSION_BIENVENUE || SOURCES_SANS_CODE.has(contact.attributes?.SOURCE)) {
       if (contact.attributes?.BIENVENUE_CODE) {
         await brevo(contact.id, { method: "PUT", body: JSON.stringify({ attributes: { BIENVENUE_CODE: "", BIENVENUE_FIN: "" } }) });
       }
