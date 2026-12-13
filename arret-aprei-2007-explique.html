@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>Arrêt APREI (2007) : service public et faisceau d’indices</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="L’arrêt APREI de 2007 expliqué : comment le Conseil d’État décide si une association gère un service public, avec le faisceau d’indices et ses limites.">
+  <link rel="canonical" href="https://trajectoiredroit.com/arret-aprei-2007-explique.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Arrêt APREI (2007) : service public et faisceau d’indices">
+  <meta property="og:description" content="L’arrêt APREI de 2007 expliqué : comment le Conseil d’État décide si une association gère un service public, avec le faisceau d’indices et ses limites.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/arret-aprei-2007-explique.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/arret-aprei-2007-explique.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Arrêt APREI (2007) : service public et faisceau d’indices">
+  <meta name="twitter:description" content="L’arrêt APREI de 2007 expliqué : comment le Conseil d’État décide si une association gère un service public, avec le faisceau d’indices et ses limites.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/arret-aprei-2007-explique.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Arrêt APREI (2007) : comment savoir si une personne privée gère un service public",
+      "description": "L’arrêt APREI de 2007 expliqué : comment le Conseil d’État décide si une association gère un service public, avec le faisceau d’indices et ses limites.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit pénal à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "L’arrêt APREI du Conseil d’État du 22 février 2007 sur le service public géré par une personne privée"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/arret-aprei-2007-explique.html"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/arret-aprei-2007-explique.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://trajectoiredroit.com/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Arrêt APREI expliqué",
+          "item": "https://trajectoiredroit.com/arret-aprei-2007-explique.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Que dit l’arrêt APREI en une phrase ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Une personne privée gère un service public quand elle assure une mission d’intérêt général sous le contrôle de l’administration avec des prérogatives de puissance publique, ou, sans ces prérogatives, quand un faisceau d’indices montre que l’administration a voulu lui confier cette mission. Une loi peut aussi exclure l’existence d’un service public."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "L’arrêt APREI reconnaît-il un service public ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non, pas dans l’affaire jugée. Le Conseil d’État reconnaît que la mission des centres d’aide par le travail est d’intérêt général. Il juge pourtant que la loi du 30 juin 1975 a exclu que les personnes privées qui les gèrent exercent une mission de service public."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle est la différence entre l’arrêt Narcy et l’arrêt APREI ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L’arrêt Narcy, de 1963, sert de source à trois critères réunis, dont des prérogatives de puissance publique. L’arrêt APREI reprend ces critères pour les personnes privées qui ont des prérogatives, et il admet qu’une personne privée sans prérogatives gère aussi un service public lorsqu’un faisceau d’indices montre la volonté de l’administration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment citer l’arrêt APREI en copie ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Conseil d’État, Section, 22 février 2007, Association du personnel relevant des établissements pour inadaptés, requête n° 264541. Dans un devoir, on écrit le plus souvent « CE, Sect., 22 février 2007, APREI »."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=a4ca1e5b">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="exodroit.html" role="menuitem"><span aria-hidden="true">🤖</span> ExoDroit IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 199 € au lieu de 209,83 €, 5 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-5 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 32 ressources, 199 € au lieu de 394,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">394,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 38 ressources, 229 € au lieu de 479,62 €, 52 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-52 %</span></span>
+                    <span class="megamenu__pack-tile-meta">38 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">479,62 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#une-seance" role="menuitem" data-formule-cours="formule-cours-1">
+              <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span>
+              <span><strong>1 séance</strong> <small>104 €</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn, WhatsApp</small></span></a>
+            <a class="dropdown__item" href="ambassadeurs.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-target"/></svg></span><span><strong>Devenir ambassadeur</strong></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="exodroit.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>ExoDroit IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="ambassadeurs.html"><span class="mobile-nav__item-icon" aria-hidden="true">🤝</span><span>Devenir ambassadeur</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">Arrêt APREI (2007) : comment savoir si une personne privée gère un service public</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">L’arrêt APREI du 22 février 2007 dit comment reconnaître qu’une association gère un service public. Elle en gère un quand elle remplit une mission d’intérêt général sous le contrôle de l’administration, avec des pouvoirs qu’un particulier n’a pas. Sans ces pouvoirs, le juge examine quatre indices, car il doit savoir si l’administration a voulu lui confier cette mission. Une loi peut toutefois exclure le service public, comme dans l’affaire jugée, où le Conseil d’État refuse de le reconnaître.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--outline btn--lg" href="#solution">Lire la solution →</a>
+<a class="btn btn--primary btn--lg" href="#copie">Voir le cas pratique corrigé sur la page</a>
+</div>
+<div data-tjd-pdf-offert="matiere" data-id="cas-pratique-da-l2-s1" data-titre="Un cas pratique corrigé en droit administratif L2 S1, en PDF" data-texte="Je t&#x27;envoie par email l&#x27;énoncé et le début de sa correction, rédigée comme une copie de partiel. Tu peux ainsi t&#x27;entraîner sur papier, puis comparer ta réponse avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-aprei-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual"><img src="assets/covers/fiche-da-l2-s1.webp?v=dossier-universitaire-20260915" alt="Couverture de la fiche complète Droit administratif L2, semestre 1, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async"></div>
+<div>
+<p class="conversion-offer__eyebrow">Droit administratif L2, semestre 1</p>
+<h2 class="conversion-offer__title" id="offre-aprei-titre">Le service public géré par une personne privée dans la fiche de droit administratif</h2>
+<p class="conversion-offer__summary"><strong>Le chapitre 2 de la fiche complète explique ce qu’est un service public et les critères qui permettent de savoir si une activité relève du droit administratif.</strong> Il montre comment le Conseil d’État a posé cette solution arrêt après arrêt, de l’arrêt Caisse primaire Aide et Protection de 1938 à l’arrêt APREI, en passant par l’arrêt Narcy. Les majeures préparées donnent ensuite la règle déjà rédigée condition par condition, pour l’appliquer à un énoncé de cas pratique.</p>
+<ul class="conversion-offer__benefits">
+<li>122 pages pour le semestre 1, avec les grands arrêts expliqués</li>
+<li>Accès à vie et mises à jour comprises</li>
+</ul>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/2026-11-30/fiche-da-l2-s1/8698a0304a7f-p089.webp","assets/apercus/finition-20261114/fiche-da-l2-s1/507acea54720-p119.webp"]' data-apercu-title="Droit administratif · L2 S1 · Fiche complète" data-apercu-price="14,99 €" data-apercu-cta="fiche-da-l2-s1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu de la fiche complète</button>
+<div class="conversion-offer__choices">
+<button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="fiche-da-l2-s1">Acheter la fiche complète · 14,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="maj-da-l2-s1">Acheter les majeures préparées · 14,99 €</button>
+</div>
+<p class="conversion-offer__note">Si tu hésites entre les deux PDF, la fiche complète sert à revoir tout le cours, et les majeures préparées servent à rédiger la règle au début d’un cas pratique. La <a href="droit-administratif-l2.html">page du droit administratif L2</a> présente tous les supports.</p>
+<div data-tjd-avis data-matiere="da-l2"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="arret-aprei">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#mots">Quatre mots à connaître</a></li>
+<li><a href="#essentiel">L’arrêt APREI en bref</a></li>
+<li><a href="#faits">Les faits, un refus de communiquer des documents</a></li>
+<li><a href="#procedure">La procédure, du tribunal de Montpellier au Conseil d’État</a></li>
+<li><a href="#arguments">Ce que chaque partie défend</a></li>
+<li><a href="#probleme">Le problème de droit</a></li>
+<li><a href="#solution">La solution du Conseil d’État</a></li>
+<li><a href="#sens">Pourquoi l’arrêt APREI compte</a></li>
+<li><a href="#portee">La portée, de 1990 à aujourd’hui</a></li>
+<li><a href="#critique">Les arguments pour et contre la méthode</a></li>
+<li><a href="#copie">L’utiliser dans une copie</a></li>
+<li><a href="#erreurs">Les erreurs à éviter</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/arret-aprei-2007-explique.webp" srcset="assets/blog/arret-aprei-2007-explique-640.webp 640w, assets/blog/arret-aprei-2007-explique.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="L’atelier vide d’un centre d’aide par le travail, avec un classeur gris posé sur une table usée." width="1200" height="675" decoding="async"></figure>
+
+<h2 id="mots">Quatre mots à connaître avant de lire l’arrêt</h2>
+<p>L’arrêt emploie quatre notions qu’il faut connaître avant de le lire.</p>
+<ul>
+<li><strong>Un service public</strong> est une activité d’intérêt général, c’est-à-dire une activité qui répond à un besoin de la collectivité, comme le ramassage des poubelles d’une commune. Une personne publique, comme l’État ou une commune, prend cette activité en charge, soit en l’exerçant elle-même, soit en la confiant à une personne privée qu’elle contrôle. Une personne privée est un particulier ou un groupement comme une association ou une société.</li>
+<li><strong>Une prérogative de puissance publique</strong> est un pouvoir qu’un particulier n’a pas, par exemple imposer une obligation à une personne sans son accord ou la contraindre à payer une cotisation.</li>
+<li><strong>Un document administratif</strong> est un document que produit ou reçoit une administration, ou une personne privée chargée d’un service public, dans le cadre de cette mission. Toute personne peut demander à le consulter ou à en recevoir une copie.</li>
+<li><strong>Un faisceau d’indices</strong> est un ensemble de faits que le juge examine tous ensemble avant de conclure. Chacun de ces faits est un indice.</li>
+</ul>
+
+<h2 id="essentiel">Que dit l’arrêt APREI ?</h2>
+<p>La Section du contentieux est une formation solennelle du Conseil d’État, qui juge les affaires importantes. Le 22 février 2007, elle fixe la méthode qui permet de savoir si une personne privée, comme une association, gère un <a href="notion-service-public-droit-administratif.html">service public</a>. Cette méthode se déroule en trois questions, posées dans cet ordre.</p>
+<p>D’abord, le juge regarde si une loi a elle-même reconnu ou exclu l’existence d’un service public, car il suit alors la volonté du législateur, soit celle du Parlement qui a voté la loi. Quand la loi ne dit rien, il applique ses propres critères. Une personne privée qui remplit une mission d’intérêt général sous le contrôle de l’administration, avec des prérogatives de puissance publique, gère un service public. Sans ces prérogatives, elle peut encore en gérer un, lorsqu’un faisceau d’indices montre que l’administration a voulu lui confier cette mission.</p>
+<p>Dans l’affaire jugée, le Conseil d’État refuse pourtant de reconnaître un service public. Il s’agit d’une association qui gère un centre d’aide par le travail, un établissement qui propose des activités professionnelles à des personnes handicapées. Ces centres servent l’intérêt général, mais la loi du 30 juin 1975 a exclu que les personnes privées qui les gèrent exercent une mission de service public. Le Conseil d’État rejette donc le pourvoi de l’APREI, qui n’obtient pas les documents. Il faut retenir cet arrêt pour sa méthode.</p>
+
+<div class="key-callout">
+<div class="key-callout__label"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg>À retenir</div>
+<p>L’arrêt APREI pose trois questions dans cet ordre. D’abord, une loi a-t-elle tranché ? Si elle ne l’a pas fait, la personne privée a-t-elle des prérogatives de puissance publique ? Si elle n’en a pas, un faisceau d’indices montre-t-il que l’administration a voulu lui confier la mission ? Une copie répond donc à la première question avant de passer aux indices.</p>
+</div>
+
+<div class="case-timeline">
+<div class="case-timeline__step">
+<div class="case-timeline__dot"></div>
+<div class="case-timeline__date">Avant 1999</div>
+<div class="case-timeline__label">Les faits</div>
+<p class="case-timeline__text">L’APREI, une association du personnel d’établissements pour personnes handicapées, demande à l’AFDAIM, l’association qui gère le centre d’aide par le travail La Clape, les états du personnel de ce centre. L’AFDAIM refuse.</p>
+</div>
+<div class="case-timeline__step">
+<div class="case-timeline__dot"></div>
+<div class="case-timeline__date">1999 à 2003</div>
+<div class="case-timeline__label">La procédure</div>
+<p class="case-timeline__text">Le tribunal administratif de Montpellier annule le refus le 27 janvier 1999. La cour administrative d’appel de Marseille annule ce jugement le 19 décembre 2003, car le tribunal administratif n’avait pas le pouvoir de juger ce litige.</p>
+</div>
+<div class="case-timeline__step">
+<div class="case-timeline__dot"></div>
+<div class="case-timeline__date">22 février 2007</div>
+<div class="case-timeline__label">La décision</div>
+<p class="case-timeline__text">Le Conseil d’État rejette le pourvoi. La loi de 1975 a exclu que les gestionnaires de ces centres exercent une mission de service public.</p>
+</div>
+<div class="case-timeline__step">
+<div class="case-timeline__dot"></div>
+<div class="case-timeline__date">Depuis 2007</div>
+<div class="case-timeline__label">La portée</div>
+<p class="case-timeline__text">Le Conseil d’État reprend la règle de l’arrêt APREI, avec les mêmes mots, dans plusieurs décisions de 2007 à 2023.</p>
+</div>
+</div>
+
+<h2 id="faits">Les faits, une association refuse de communiquer des documents sur son centre d’aide par le travail</h2>
+<p>L’<strong>APREI</strong>, l’Association du personnel relevant des établissements pour inadaptés, a son siège à Narbonne. D’après son nom, elle regroupe le personnel d’établissements pour « inadaptés », mot qui désigne ici des personnes handicapées. Elle demande à l’Association familiale départementale d’aide aux infirmes mentaux de l’Aude, abrégée en <strong>AFDAIM</strong>, de lui communiquer les états du personnel du centre d’aide par le travail La Clape, soit, d’après le sens courant de l’expression, les documents qui recensent le personnel du centre.</p>
+<p>Un <strong>centre d’aide par le travail</strong> est d’abord un établissement pour des adolescents et des adultes handicapés qui ne peuvent travailler ni dans une entreprise ordinaire ni dans un atelier protégé. Il leur propose des activités à caractère professionnel et un soutien médico-social et éducatif. Cette définition vient de l’article 167 du code de la famille et de l’aide sociale, alors en vigueur. L’AFDAIM, qui gère ce centre, est une association de droit privé. Elle refuse de communiquer ces états du personnel, si bien que l’APREI conteste ce refus.</p>
+<p>Ce refus pose une question de service public à cause de l’article 2 de la loi du 17 juillet 1978, qui organisait l’accès aux documents administratifs. Dans sa rédaction de l’époque, cet article rendait les documents administratifs communicables de plein droit à toute personne qui les demandait, sous réserve des exceptions prévues par son article 6. Il visait les documents de l’État, des collectivités territoriales, des établissements publics ou d’« organismes, fussent-ils de droit privé, chargés de la gestion d’un service public ». Si l’AFDAIM gère un service public, les documents qu’elle produit ou reçoit dans le cadre de cette mission, comme les états du personnel du centre, sont donc des documents administratifs que l’APREI peut en principe obtenir. En revanche, si elle n’en gère pas, l’APREI ne peut pas les demander sur ce fondement.</p>
+<p>Le litige porte sur des documents, mais la question que tu traites dans une fiche d’arrêt est celle du service public. Ce lien existe toujours aujourd’hui, à l’article L300-2 du code des relations entre le public et l’administration.</p>
+
+<h2 id="procedure">La procédure, du tribunal de Montpellier au Conseil d’État</h2>
+<p>L’APREI conteste d’abord le refus devant le tribunal administratif de Montpellier. Par un jugement du 27 janvier 1999, un magistrat délégué par le président du tribunal lui donne raison. Il annule le refus de l’AFDAIM et lui ordonne de communiquer les documents dans un délai de deux mois.</p>
+<p>L’AFDAIM fait alors appel. Le 19 décembre 2003, la cour administrative d’appel de Marseille annule ce jugement en tant qu’il avait annulé le refus de l’AFDAIM. Elle juge que l’AFDAIM ne gère pas de service public. Un litige sur les documents d’une association privée n’appartient donc pas au juge administratif, et la cour rejette la demande de l’APREI, parce que le tribunal administratif n’avait pas le pouvoir de la juger.</p>
+<p>L’APREI forme alors un <strong>pourvoi en cassation</strong> devant le Conseil d’État, enregistré le 13 février 2004. Dans un pourvoi en cassation, le Conseil d’État vérifie seulement si la cour d’appel a commis une erreur de droit, soit une règle de droit mal comprise ou mal appliquée. Il vérifie aussi que l’arrêt de la cour d’appel est suffisamment motivé. Dans une fiche d’arrêt, tu notes donc qu’il statue en cassation. Enfin, avant de rendre son arrêt le 22 février 2007, en Section du contentieux, il entend le commissaire du gouvernement, Mlle Célia Verot, un magistrat du Conseil d’État qui propose une solution à la formation de jugement.</p>
+
+<h2 id="arguments">Ce que chaque partie défend</h2>
+<p>Les arguments des parties se déduisent de leur position dans le procès et des motifs de l’arrêt APREI. Dans une fiche d’arrêt, tu précises que ces arguments sont déduits. L’APREI veut obtenir les états du personnel, donc elle soutient que l’AFDAIM gère un service public et que ses documents sont des documents administratifs. Elle reproche à la cour administrative d’appel d’avoir jugé que l’AFDAIM ne gère pas de service public, mais la décision précise aussi que l’arrêt de la cour est suffisamment motivé, ce qui laisse penser que l’APREI critiquait aussi sa motivation.</p>
+<p>L’AFDAIM, qui avait fait appel du jugement de Montpellier, défend l’arrêt de la cour administrative d’appel de Marseille, qui lui a donné raison. Elle soutient donc qu’elle ne gère pas de service public, et que le refus de communiquer ses documents ne relève pas du juge administratif.</p>
+
+<h2 id="probleme">Le problème de droit</h2>
+<p>Tu peux formuler le problème de droit ainsi. Une association de droit privé gère un centre d’aide par le travail, un établissement utile aux personnes handicapées et dont la création est soumise à une autorisation du président du conseil général ou du représentant de l’État. Est-elle chargée d’un service public au sens de la loi du 17 juillet 1978, de sorte que ses documents soient communicables et que le juge administratif soit compétent ?</p>
+
+<h2 id="solution">La solution du Conseil d’État</h2>
+<p>Le Conseil d’État rejette le pourvoi de l’APREI. Il répond en deux temps. Il énonce d’abord la méthode générale, puis il l’applique aux centres d’aide par le travail.</p>
+
+<div class="citation-box">
+<p class="citation-box__label">Le considérant de principe de l’arrêt APREI</p>
+<blockquote>« Considérant qu’indépendamment des cas dans lesquels le législateur a lui-même entendu reconnaître ou, à l’inverse, exclure l’existence d’un service public, une personne privée qui assure une mission d’intérêt général sous le contrôle de l’administration et qui est dotée à cette fin de prérogatives de puissance publique est chargée de l’exécution d’un service public ; que, même en l’absence de telles prérogatives, une personne privée doit également être regardée, dans le silence de la loi, comme assurant une mission de service public lorsque, eu égard à l’intérêt général de son activité, aux conditions de sa création, de son organisation ou de son fonctionnement, aux obligations qui lui sont imposées ainsi qu’aux mesures prises pour vérifier que les objectifs qui lui sont assignés sont atteints, il apparaît que l’administration a entendu lui confier une telle mission ; »</blockquote>
+<cite>Conseil d’État, Section, 22 février 2007, Association du personnel relevant des établissements pour inadaptés, req. n° 264541</cite>
+</div>
+
+<p>Ce considérant est le paragraphe où le Conseil d’État énonce sa méthode. Il contient trois règles, que le juge applique dans cet ordre.</p>
+<p>La première règle donne la priorité à la loi. Les mots « indépendamment des cas dans lesquels le législateur a lui-même entendu reconnaître ou, à l’inverse, exclure l’existence d’un service public » signifient que le juge respecte la volonté du législateur. Quand une loi dit qu’une activité est un service public, ou qu’elle n’en est pas un, le juge ne cherche pas plus loin.</p>
+<p>La deuxième règle s’applique quand la loi ne dit rien. Une personne privée qui assure une mission d’intérêt général sous le contrôle de l’administration et qui a des prérogatives de puissance publique gère un service public. Ces trois conditions sont les trois critères que la doctrine, soit les professeurs et les auteurs juridiques, tire de l’arrêt Narcy de 1963.</p>
+<p>La troisième règle ajoute un second cas, celui d’une personne privée sans prérogatives. Les mots « même en l’absence de telles prérogatives » l’annoncent en effet. Le juge examine alors quatre indices.</p>
+<ol>
+<li>L’intérêt général de son activité.</li>
+<li>Les conditions de sa création, de son organisation ou de son fonctionnement.</li>
+<li>Les obligations qui lui sont imposées.</li>
+<li>Les mesures que l’administration prend pour vérifier que les objectifs qui lui sont assignés sont atteints.</li>
+</ol>
+<p>Le juge les apprécie ensemble et il en déduit si l’administration a voulu confier une mission de service public à cette personne privée.</p>
+
+<p>Le Conseil d’État applique ensuite cette méthode aux centres d’aide par le travail. Il relève d’abord que la loi du 30 juin 1975 soumet leur création, leur transformation ou leur extension à une autorisation du président du conseil général, soit le chef du département, ou du représentant de l’État. Cette autorisation est accordée selon les « besoins quantitatifs et qualitatifs de la population », que la collectivité publique compétente apprécie. Ces centres doivent aussi accueillir les adultes handicapés que leur adresse la commission technique d’orientation et de reclassement professionnel créée dans chaque département. Ces règles montrent que l’administration intervient dans la création de ces centres et dans l’accueil de leurs publics, mais le Conseil d’État ne les analyse pas comme des indices et s’en tient à la volonté de la loi.</p>
+<p>Le Conseil d’État reconnaît ensuite que l’insertion sociale et professionnelle des personnes handicapées constitue une mission d’intérêt général. Il ajoute pourtant que le législateur a entendu exclure que la mission assurée par les organismes privés gestionnaires de ces centres revête le caractère d’une mission de service public. Il le déduit de la loi du 30 juin 1975, éclairée par ses travaux préparatoires, soit les rapports et les débats du Parlement qui ont précédé son vote. La cour administrative d’appel n’a donc pas commis d’erreur de droit en jugeant que l’AFDAIM ne gère pas de service public. Son arrêt est aussi suffisamment motivé, c’est-à-dire qu’il explique les raisons de sa solution.</p>
+<p>Le pourvoi est rejeté, ainsi que les demandes de frais de procès. L’APREI n’obtient pas les états du personnel sur le fondement de la loi de 1978, et le juge administratif n’était pas compétent pour en connaître.</p>
+
+<div class="article-produit-inline" data-emplacement="milieu-majeures">
+<img class="article-produit-inline__thumb" src="assets/majeures/administratif-l2s1-couleur.webp" width="60" height="80" alt="Couverture des majeures préparées de droit administratif L2 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Majeures préparées</p>
+<p class="article-produit-inline__title">Droit administratif L2 S1</p>
+<p class="article-produit-inline__meta">La majeure « Les critères qui font d’une activité un service public » commence par la volonté de la loi, puis applique les trois critères de l’arrêt Narcy aux personnes privées. Quand la personne privée n’a pas de prérogatives, la majeure passe au faisceau d’indices de l’arrêt APREI et l’illustre avec les arrêts Ville de Melun, UGC-Ciné-Cité et Nice Volley-Ball.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="maj-da-l2-s1">Acheter les majeures préparées · 14,99 €</button>
+</div>
+</div>
+
+<h2 id="sens">Pourquoi l’arrêt APREI compte-t-il pour reconnaître un service public ?</h2>
+<p>Avant 2007, la méthode de référence tirait de l’arrêt Narcy, rendu par la Section du Conseil d’État le 28 juin 1963, trois critères réunis. Le premier est une mission d’intérêt général, le deuxième le contrôle de l’administration et le troisième l’existence de prérogatives de puissance publique. Or beaucoup d’associations qui gèrent une activité d’intérêt général pour une commune ou pour l’État n’ont aucune prérogative de ce genre. Si on lisait les critères de Narcy à la lettre, ces associations ne géreraient donc pas de service public, car aucune d’elles ne remplirait le troisième critère.</p>
+<p>Le Conseil d’État avait déjà écarté cette difficulté dans l’arrêt Ville de Melun du 20 juillet 1990. Dans cette affaire, la commune avait créé l’association et la finançait à plus de moitié. L’association occupait des locaux municipaux, et son conseil comptait une majorité d’élus. Le Conseil d’État a jugé qu’elle gérait un service public communal, « alors même que l’exercice de ses missions ne comporterait pas la mise en œuvre de prérogatives de puissance publique ». Cette décision se limitait toutefois à décrire les liens entre la commune et l’association.</p>
+<p>L’arrêt APREI donne cette règle générale. Il garde les trois critères de Narcy pour les personnes privées qui ont des prérogatives, et il ajoute le faisceau d’indices pour celles qui n’en ont pas. Il place en outre la volonté de la loi avant ces deux méthodes. Dans une copie, tu suis ainsi cet ordre.</p>
+
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Les trois questions à poser dans l’ordre" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Question à poser</th><th scope="col">Si la réponse est oui</th><th scope="col">Si la réponse est non</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Une loi a-t-elle reconnu ou exclu elle-même le service public ?</th><td>Le juge suit la loi, car elle prime sur ses propres critères. Ainsi, dans l’arrêt APREI, la loi de 1975 exclut le service public pour les centres d’aide par le travail.</td><td>Passe à la question 2.</td></tr>
+<tr><th scope="row">2. La personne privée assure-t-elle une mission d’intérêt général sous le contrôle de l’administration, avec des prérogatives de puissance publique ?</th><td>Elle gère donc un service public, car ce sont les trois critères de l’arrêt Narcy.</td><td>Passe à la question 3.</td></tr>
+<tr><th scope="row">3. Le faisceau d’indices montre-t-il que l’administration a voulu lui confier la mission ?</th><td>Elle gère alors un service public, même sans prérogatives.</td><td>Dans le cas contraire, elle ne gère pas de service public. C’est le cas de la société d’économie mixte de l’arrêt UGC-Ciné-Cité de 2007, une société qui associe des personnes publiques et des actionnaires privés, car la ville ne lui imposait aucune obligation.</td></tr>
+</tbody>
+</table>
+</div>
+<p>La question 1 vient avant les deux autres, car la loi prime sur tous les indices. Dans l’arrêt APREI, la création des centres d’aide par le travail dépend d’une autorisation de l’administration. Le Conseil d’État s’en tient pourtant à la volonté de la loi, qui a déjà tranché.</p>
+
+<h2 id="portee">La portée de l’arrêt, de 1990 à aujourd’hui</h2>
+<p>Le Conseil d’État reprend la règle de l’arrêt APREI, avec les mêmes mots, dans plusieurs décisions de 2007 à 2023. Cinq décisions montrent comment le juge a préparé cette méthode, puis comment il l’applique.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Décisions qui appliquent la méthode de l’arrêt APREI" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Décision</th><th scope="col">Ce que le Conseil d’État juge</th><th scope="col">Ce que tu en retiens</th></tr></thead>
+<tbody>
+<tr><th scope="row">CE, 20 juillet 1990, Ville de Melun, n° 69867 et 72160</th><td>La commune a créé l’association et la finance pour plus de la moitié de ses recettes, et un conseil composé en majorité de conseillers municipaux la dirige. Le Conseil d’État juge qu’elle gère un service public communal, « alors même que l’exercice de ses missions ne comporterait pas la mise en œuvre de prérogatives de puissance publique ».</td><td>Cette décision annonce le second cas de l’arrêt APREI.</td></tr>
+<tr><th scope="row">CE, 5 octobre 2007, Société UGC-Ciné-Cité, n° 298773</th><td>Une société d’économie mixte qui exploite un cinéma à Épinal a une mission d’intérêt général dans ses statuts, mais aucune prérogative de puissance publique. En outre, la ville ne lui impose aucune obligation et ne contrôle aucun objectif. Elle ne gère donc pas de service public.</td><td>L’intérêt général de l’activité ne suffit pas à lui seul à faire reconnaître un service public.</td></tr>
+<tr><th scope="row">CE, 25 juillet 2008, Commissariat à l’énergie atomique, n° 280162</th><td>Une association a été créée par Électricité de France, alors établissement public, et par le Commissariat à l’énergie atomique. Elle travaille pour eux et reçoit leurs subventions. Le Conseil d’État juge que le tribunal administratif n’a pas commis d’erreur de droit en l’estimant chargée d’une mission de service public au sens de la loi de 1978, eu égard à son objet et à ses conditions de création et de fonctionnement.</td><td>Le juge s’appuie donc sur l’objet de l’association et sur ses liens avec les personnes publiques qui l’ont créée et la financent, mais il ne relève aucune prérogative de puissance publique.</td></tr>
+<tr><th scope="row">CE, 24 décembre 2021, ATINA, n° 444711</th><td>Une association qui met en œuvre des mesures de protection des majeurs, comme la curatelle (une mesure ordonnée par le juge pour aider un adulte à gérer ses affaires), sert l’intérêt général. Les lois de 1975 et de 2002 ont pourtant exclu que cette mission soit un service public. Le juge administratif n’est donc pas compétent pour juger son refus de communiquer des documents.</td><td>L’exclusion décidée par la loi de 1975, vue dans l’arrêt APREI, s’applique encore.</td></tr>
+<tr><th scope="row">CE, 25 mai 2022, Société Spie Batignolles, n° 450003</th><td>Un tribunal administratif ne peut pas écarter un service public en constatant seulement que la société d’économie mixte n’a aucune prérogative de puissance publique. Il doit chercher si le faisceau d’indices existe, sinon il commet une erreur de droit.</td><td>Même sans prérogatives, le juge doit encore examiner les indices.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Pour ta copie, la décision de 2022 indique la marche à suivre. Quand l’énoncé présente une association sans prérogatives de puissance publique, tu passes à la question 3 du tableau et tu examines les indices. La conclusion « pas de prérogatives, donc pas de service public » est une erreur de droit.</p>
+
+<aside class="key-callout" data-emplacement="pour-aller-plus-loin">
+<div class="key-callout__label">Pour aller plus loin</div>
+<ul>
+<li><a href="arret-narcy-1963-explique.html">L’arrêt Narcy expliqué</a>, dont l’arrêt APREI reprend les trois critères</li>
+<li><a href="arret-magnier-1961-explique.html">L’arrêt Magnier expliqué</a>, sur les prérogatives de puissance publique d’une personne privée</li>
+</ul>
+</aside>
+
+<h2 id="critique">Les arguments pour et contre la méthode de l’arrêt APREI</h2>
+<p>La méthode de l’arrêt APREI a un avantage. Elle s’adapte à des situations différentes, comme une association de quartier créée par une commune ou une association qui travaille pour deux établissements publics. Le juge regarde la réalité des liens avec l’administration, au-delà du statut juridique de l’association.</p>
+<p>Elle a aussi deux limites. D’abord, le Conseil d’État énumère les quatre indices et laisse le juge libre de décider lesquels comptent le plus et combien sont nécessaires. Le résultat dépend donc des faits de chaque affaire. Ainsi, le juge a refusé de reconnaître un service public dans l’arrêt UGC-Ciné-Cité et a validé sa reconnaissance dans l’arrêt Commissariat à l’énergie atomique. Ensuite, l’exclusion décidée par la loi peut l’emporter sur les indices. L’insertion des personnes handicapées est une mission d’intérêt général et la création des centres dépend d’une autorisation de l’administration, mais la loi de 1975 suffit à écarter le service public. Il faut donc connaître le texte de la loi avant d’examiner les indices. Dans le commentaire de l’arrêt Narcy, tu présentes cet avantage et ces limites dans ta seconde partie.</p>
+
+<h2 id="copie">Comment utiliser l’arrêt APREI dans une copie ?</h2>
+
+<h3>Dans un cas pratique</h3>
+<p>L’arrêt sert dès qu’un énoncé présente une association ou une société qui exerce une activité d’intérêt général et que la question porte sur ses documents, sur ses décisions ou sur le juge compétent. La réponse suit alors le raisonnement de tout cas pratique corrigé. On pose d’abord la problématique, puis la majeure donne la règle, et enfin la mineure l’applique aux faits condition par condition. Le raisonnement se voit sur un énoncé type.</p>
+<p><strong>Les faits.</strong> La commune de Lamballe a créé en 2019 l’association Les Ateliers du Quai, qui gère le centre culturel de la ville. La commune lui prête les locaux, et cinq des neuf administrateurs sont des élus municipaux. En outre, une convention impose à l’association d’ouvrir le centre six jours par semaine et de ne pas dépasser huit euros par atelier. Elle l’oblige aussi à accueillir tous les habitants. Chaque année, l’association remet un rapport d’activité au conseil municipal, qui peut réduire sa subvention si les objectifs ne sont pas atteints. Enfin, aucune loi ne dit si cette activité est un service public. Camille, une habitante, demande à l’association la liste de ses animateurs, mais l’association refuse. Camille peut-elle contester ce refus devant le tribunal administratif ?</p>
+<p><strong>Problématique.</strong> Une association créée par une commune, qui gère un centre culturel sans aucune prérogative de puissance publique, gère-t-elle un service public, de sorte que ses documents soient communicables ?</p>
+<p><strong>Majeure.</strong> L’article L300-2 du code des relations entre le public et l’administration range parmi les documents administratifs ceux que produisent ou reçoivent, dans le cadre de leur mission de service public, les personnes de droit privé chargées d’une telle mission. Pour savoir si une association gère un service public, le juge vérifie d’abord si une loi a reconnu ou exclu elle-même l’existence d’un service public. Selon l’arrêt APREI, rendu par la Section du Conseil d’État le 22 février 2007, il applique ses propres critères seulement si le législateur n’a pas tranché. Ensuite, quand la loi ne dit rien et que la personne privée n’a aucune prérogative de puissance publique, il examine un faisceau d’indices pour savoir si l’administration a voulu lui confier cette mission. Le juge apprécie ces quatre indices ensemble, et l’intérêt général de l’activité ne suffit pas à lui seul.</p>
+<ol>
+<li><strong>D’abord, l’activité est d’intérêt général.</strong> Elle répond à un besoin de la collectivité, au-delà de l’intérêt de la personne qui l’exerce.</li>
+<li><strong>Ensuite, la création et le fonctionnement de la personne privée montrent que l’administration l’a voulue.</strong> Le juge regarde par exemple si la commune a voulu créer l’association et si des élus siègent à son conseil d’administration. Il regarde aussi si la commune lui prête des locaux. Dans l’arrêt Ville de Melun du 20 juillet 1990, la commune avait créé l’association et la finançait pour plus de la moitié de ses recettes. Un conseil composé en majorité de conseillers municipaux la dirigeait en outre.</li>
+<li><strong>De plus, l’administration lui impose des obligations.</strong> Une convention peut par exemple fixer les horaires d’ouverture et plafonner les tarifs. Elle peut aussi obliger l’association à accueillir tous les habitants. À l’inverse, dans l’arrêt UGC-Ciné-Cité du 5 octobre 2007, la ville n’imposait aucune obligation à la société d’économie mixte.</li>
+<li><strong>Enfin, l’administration vérifie que la personne privée atteint les objectifs qu’elle lui a fixés.</strong> Par exemple, l’association remet un rapport d’activité au conseil municipal, et la commune peut réduire sa subvention si les objectifs ne sont pas atteints.</li>
+</ol>
+<p><strong>Mineure.</strong> En l’espèce, aucune loi ne dit si l’activité du centre culturel est un service public, et l’énoncé ne décrit aucune prérogative de puissance publique de l’association. Le juge applique donc le faisceau d’indices de l’arrêt APREI.</p>
+<p>D’abord, l’activité est d’intérêt général, car le centre culturel est ouvert à tous les habitants de la commune. L’indice de l’intérêt général est donc établi.</p>
+<p>Ensuite, la création et le fonctionnement de l’association montrent la volonté de la commune, puisqu’elle l’a créée et qu’elle lui prête les locaux. Cinq administrateurs sur neuf sont en outre des élus municipaux. L’indice de la création et du fonctionnement est donc établi.</p>
+<p>De plus, la convention impose à l’association d’ouvrir le centre six jours par semaine et de plafonner le prix de chaque atelier à huit euros. Elle l’oblige aussi à accueillir tous les habitants, et ces obligations révèlent la mission voulue par la commune. L’indice des obligations imposées est donc établi.</p>
+<p>Enfin, l’association remet chaque année un rapport d’activité au conseil municipal, et la commune peut réduire sa subvention si les objectifs ne sont pas atteints. L’indice du contrôle des objectifs est donc établi.</p>
+<p><strong>Conclusion.</strong> Les indices concordent, et aucune loi n’exclut le service public. L’association gère donc un service public. De plus, sa liste d’animateurs est un document administratif. Camille doit d’abord saisir la Commission d’accès aux documents administratifs, qui donne un avis sur les refus de communiquer. Cet avis est un préalable obligatoire d’après l’article L342-1 du code des relations entre le public et l’administration. Camille peut ensuite saisir le tribunal administratif pour faire annuler le refus de l’association et, sous les réserves prévues par la loi, obtenir la communication de la liste.</p>
+<p>La solution change si une loi exclut le service public. Dans ce cas, comme pour les centres d’aide par le travail de l’arrêt APREI, le juge s’arrête à la première question et n’examine pas les indices. Le tribunal administratif n’est alors pas compétent.</p>
+
+<div class="article-produit-inline" data-emplacement="copie-cas-pratique">
+<img class="article-produit-inline__thumb" src="assets/covers/exercices-20260923/cas-pratique-da-l2-s1.webp" width="60" height="80" alt="Couverture des cas pratiques corrigés de droit administratif L2 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Cas pratiques corrigés</p>
+<p class="article-produit-inline__title">Droit administratif L2 S1</p>
+<p class="article-produit-inline__meta">La compilation contient au moins trois cas où l’énoncé oblige à qualifier un service public. Ils portent sur la collecte des déchets ménagers d’une commune, sur le portage de repas aux personnes âgées et sur une clinique privée liée à un hôpital public. Dans les corrigés sur les déchets et sur le portage de repas, la majeure détaille ainsi les trois critères de l’arrêt Narcy et le faisceau d’indices de l’arrêt APREI. Le corrigé sur la clinique applique en revanche l’arrêt APREI à une personne privée, mais il ne détaille pas les critères de l’arrêt Narcy.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="cas-pratique-da-l2-s1">Acheter les cas pratiques corrigés · 14,99 €</button>
+</div>
+</div>
+
+<h3>Dans un commentaire d’arrêt</h3>
+<p>Si ton sujet est le commentaire de l’arrêt Narcy, l’arrêt APREI te sert pour la seconde partie, car il assouplit le critère des prérogatives de puissance publique que Narcy avait posé. Le commentaire corrigé de l’arrêt Narcy part de la question de droit suivante.</p>
+<p><strong>Un organisme privé gère-t-il un service public lorsqu’il exerce une mission d’intérêt général, sous le contrôle de l’administration, avec des prérogatives de puissance publique ?</strong></p>
+<p>Le plan du commentaire en découle, puisque la première partie applique les trois critères de Narcy et que la seconde montre comment l’arrêt APREI a assoupli l’exigence de prérogatives de puissance publique.</p>
+<ul>
+<li><strong>I. La reconnaissance exigeante de la gestion privée d’un service public</strong><br>A. L’identification classique d’une mission d’intérêt général sous le contrôle de l’administration<br>B. L’exigence sélective de prérogatives de puissance publique</li>
+<li><strong>II. L’assouplissement tardif du critère des prérogatives de puissance publique</strong><br>A. La longévité discutable du triple critère<br>B. L’admission bienvenue d’un faisceau d’indices pour les organismes sans prérogatives</li>
+</ul>
+<p>L’arrêt APREI trouve surtout sa place dans la sous-partie II.B, où tu montres que le juge admet un faisceau d’indices, puis que la loi peut encore l’écarter. <a href="methode-commentaire-arret.html">Ma page sur le commentaire d’arrêt</a> détaille les étapes de l’introduction.</p>
+<div class="article-produit-inline" data-emplacement="copie-commentaire">
+<img class="article-produit-inline__thumb" src="assets/covers/exercices-20260923/commentaire-arret-da-l2-s1.webp" width="60" height="80" alt="Couverture des commentaires corrigés de droit administratif L2 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Commentaires d’arrêt corrigés</p>
+<p class="article-produit-inline__title">Droit administratif L2 S1</p>
+<p class="article-produit-inline__meta">Le commentaire de l’arrêt Narcy du 28 juin 1963 y est rédigé en entier, de l’introduction jusqu’à la dernière sous-partie. Sa seconde partie traite l’arrêt APREI et d’autres décisions du Conseil d’État sur le même sujet, comme Ville de Melun et UGC-Ciné-Cité. La compilation réunit <strong>10 commentaires d’arrêt corrigés</strong> au total.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="commentaire-arret-da-l2-s1">Acheter les commentaires corrigés · 14,99 €</button>
+</div>
+</div>
+
+<h3>Dans une dissertation</h3>
+<p>L’arrêt sert dès que le sujet porte sur la notion de service public ou sur la gestion d’un service public par une personne privée, par exemple « Service public et personne privée » ou « La notion de service public ». Dans la sous-partie qui l’utilise, l’idée vient d’abord, puis l’arrêt la prouve. Voici le début d’une sous-partie, que tu peux continuer avec les arrêts Ville de Melun et UGC-Ciné-Cité.</p>
+<p><em>« Une personne privée peut gérer un service public sans disposer d’aucune prérogative de puissance publique. Le juge cherche alors si l’administration a voulu lui confier cette mission, et il le déduit d’un ensemble d’indices. Ainsi, dans l’arrêt APREI du 22 février 2007, la Section du Conseil d’État pose que le juge examine l’intérêt général de l’activité et les conditions de création, d’organisation ou de fonctionnement de la personne privée, ainsi que les obligations qui lui sont imposées et les mesures prises pour vérifier ses résultats. Une association que la commune a créée et qu’elle contrôle peut donc gérer un service public, même sans prérogatives. Cette possibilité a pourtant une limite, que la loi peut fixer elle-même. »</em></p>
+<p>La <a href="dissertation-service-public-corrigee.html">dissertation corrigée sur le service public et l’intérêt général</a> applique cette démarche avec son plan détaillé, et <a href="methode-dissertation-juridique.html">ma page sur la dissertation juridique</a> explique comment construire chaque sous-partie.</p>
+
+<h2 id="erreurs">Les erreurs à éviter avec l’arrêt APREI</h2>
+<ul>
+<li><strong>Écrire que l’arrêt APREI reconnaît un service public.</strong> Dans l’affaire jugée, le Conseil d’État juge l’inverse, car la loi de 1975 exclut le service public pour les centres d’aide par le travail. L’arrêt compte donc pour sa méthode. Pour son résultat, il faut écrire que le pourvoi est rejeté.</li>
+<li><strong>Commencer par les indices.</strong> Le juge regarde d’abord si une loi a tranché, et tu dois faire de même. Un cas pratique qui passe directement au faisceau d’indices saute la première question du raisonnement.</li>
+<li><strong>S’arrêter à l’absence de prérogatives de puissance publique.</strong> Dans sa décision du 25 mai 2022, le Conseil d’État censure un tribunal qui avait écarté le service public pour ce seul motif. Il faut examiner les indices.</li>
+<li><strong>Traiter les quatre indices comme quatre conditions cumulatives.</strong> Le juge les apprécie ensemble, puis il conclut que l’administration a voulu confier une mission de service public à la personne privée, ou qu’elle ne l’a pas voulu. Les trois critères de l’arrêt Narcy, eux, sont cumulatifs.</li>
+<li><strong>Confondre les deux méthodes.</strong> Les trois critères de l’arrêt Narcy visent une personne privée qui a des prérogatives de puissance publique. Le faisceau d’indices de l’arrêt APREI vise une personne privée qui n’en a pas, car il sert à chercher la volonté de l’administration. Une copie qui mélange les deux perd donc les points de la question sur le service public.</li>
+<li><strong>Citer l’arrêt avec la mauvaise formation de jugement.</strong> La référence est « CE, Section, 22 février 2007, APREI, n° 264541 ». L’arrêt émane de la Section du contentieux, une formation distincte de l’Assemblée et des formations plus petites, comme les chambres réunies.</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur l’arrêt APREI</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">Que dit l’arrêt APREI en une phrase ?</summary><div class="accordion__body"><p>Une personne privée gère un service public quand elle assure une mission d’intérêt général sous le contrôle de l’administration avec des prérogatives de puissance publique, ou, sans ces prérogatives, quand un faisceau d’indices montre que l’administration a voulu lui confier cette mission. Une loi peut aussi exclure l’existence d’un service public.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">L’arrêt APREI reconnaît-il un service public ?</summary><div class="accordion__body"><p>Non, pas dans l’affaire jugée. Le Conseil d’État reconnaît que la mission des centres d’aide par le travail est d’intérêt général. Il juge pourtant que la loi du 30 juin 1975 a exclu que les personnes privées qui les gèrent exercent une mission de service public.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Quelle est la différence entre l’arrêt Narcy et l’arrêt APREI ?</summary><div class="accordion__body"><p>L’arrêt Narcy, de 1963, sert de source à trois critères réunis, dont des prérogatives de puissance publique. L’arrêt APREI reprend ces critères pour les personnes privées qui ont des prérogatives, et il admet qu’une personne privée sans prérogatives gère aussi un service public lorsqu’un faisceau d’indices montre la volonté de l’administration.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Comment citer l’arrêt APREI en copie ?</summary><div class="accordion__body"><p>Conseil d’État, Section, 22 février 2007, Association du personnel relevant des établissements pour inadaptés, requête n° 264541. Dans un devoir, on écrit le plus souvent « CE, Sect., 22 février 2007, APREI ».</p></div></details>
+</div>
+</div>
+</section>
+<!-- fin-article:pack-ultra -->
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L2 S1 réunit les 32 ressources de ton premier semestre de L2 pour 199 €. <a href="pack-ultra.html#pack-ultra-l2-s1">Voir le contenu du pack →</a></p></div></section>
+</main>
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+            <a href="https://whatsapp.com/channel/0029Vb9a3KIFsn0mFSNjE52b" aria-label="WhatsApp" target="_blank" rel="noopener" data-canal="pied-de-page"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.9L0 24l6.3-1.6A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Droit administratif L2, l’arrêt APREI (2007)">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Droit administratif L2, l’arrêt APREI (2007)">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Droit administratif L2 S1 · 14,99 €</strong>
+      <small>Fiche complète · accès à vie</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="fiche-da-l2-s1" aria-label="Acheter la fiche complète · 14,99 €">Acheter · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=652ea61d" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=dd4b8c20" defer></script>
+  <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=04fbc7ad" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+<script src="assets/js/corrige-offert.js?v=377e4482" defer></script>
+<script src="assets/js/corrige-exercice.js?v=72a95c7b" defer></script>
+</body>
+</html>
