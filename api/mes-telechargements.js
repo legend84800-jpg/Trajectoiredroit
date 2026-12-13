@@ -126,6 +126,7 @@ module.exports = async (req, res) => {
   try {
     deductions = offresDeduction(lignes).map((o) => ({
       packId: o.packId,
+      nomCourt: o.nomCourt,
       prixPack: o.prixPack,
       deduction: o.deduction,
       prixFinal: o.prixFinal,

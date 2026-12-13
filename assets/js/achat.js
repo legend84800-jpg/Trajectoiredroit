@@ -430,6 +430,9 @@
     diagnostic = diagnostic || {};
     var typeErreur = codeDiagnostic(diagnostic.type, 'inconnue');
     var statutErreur = Number.isInteger(diagnostic.statut) ? diagnostic.statut : 0;
+    // Nom de l'erreur JavaScript (TypeError, AbortError...), ajouté le 13/12/2026 pour
+    // comprendre les erreurs réseau du navigateur intégré de l'appli Google.
+    var nomErreur = codeDiagnostic(String(diagnostic.nom || '').toLowerCase(), 'inconnu');
     if (typeof window.gtag === 'function') {
       try {
         var parametresGtag = {
@@ -439,6 +442,7 @@
         if (action === 'CheckoutErreur') {
           parametresGtag.error_type = typeErreur;
           parametresGtag.http_status = statutErreur;
+          parametresGtag.error_name = nomErreur;
         }
         gtag('event', action === 'CheckoutCree' ? 'checkout_session_created' : 'checkout_error', parametresGtag);
       } catch (_) {
@@ -453,7 +457,7 @@
             'trackEvent',
             'EcommerceDiagnostic',
             'CheckoutErreurDetail',
-            produitId + '|' + typeErreur + '|' + statutErreur
+            produitId + '|' + typeErreur + '|' + statutErreur + '|' + nomErreur
           ]);
         }
       } catch (_) {
@@ -571,7 +575,8 @@
         .catch(function (erreur) {
           mesurerCheckout('CheckoutErreur', produitId, {
             type: erreur && erreur.tjdType ? erreur.tjdType : 'reseau',
-            statut: erreur && Number.isInteger(erreur.tjdStatut) ? erreur.tjdStatut : 0
+            statut: erreur && Number.isInteger(erreur.tjdStatut) ? erreur.tjdStatut : 0,
+            nom: erreur && erreur.name ? String(erreur.name).slice(0, 40) : 'inconnu'
           });
           messagePaiement(btnEl, erreur, function (prixCentimes) {
             tjdAcheter(produitId, btnEl, reprendreSansCadeau(corps, prixCentimes));

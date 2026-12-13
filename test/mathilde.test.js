@@ -42,7 +42,7 @@ async function avecStripe(operation, { promo = PROMO, erreurCreation = null } = 
   process.env.STRIPE_SECRET_KEY = "sk_test_factice";
   const creer = async (body) => {
     const res = { statusCode: 200, setHeader() {}, status(code) { this.statusCode = code; return this; }, json(value) { this.payload = value; return this; } };
-    await handler({ method: "POST", body: { code: "MATHILDE", attemptId: "mathilde-test-20261027", ...body } }, res);
+    await handler({ method: "POST", body: { code: "MATHILDE", attemptId: "mathilde-test-20261027", pageActuelle: "formations.html", deviceType: "ordinateur", ...body } }, res);
     return res;
   };
   try { await operation({ creer, creations, recherches }); }
@@ -134,4 +134,15 @@ test("la page de confirmation accepte l'achat gratuit et indique zéro euro", as
     if (ancienneCle === undefined) delete process.env.STRIPE_SECRET_KEY;
     else process.env.STRIPE_SECRET_KEY = ancienneCle;
   }
+});
+
+// 13/12/2026 : un appel sans page ni appareil (script, test curl) n'est ni compté
+// comme un vrai panier ni relancé par Stripe.
+test("un appel direct à l'API est classé à part et ne reçoit aucune relance", async () => {
+  await avecStripe(async ({ creer, creations }) => {
+    assert.equal((await creer({ produitId: "fiche-da-l2-s1", pageActuelle: "", deviceType: "" })).statusCode, 200);
+    assert.equal(creations[0].metadata.source, "appel_direct");
+    assert.equal(creations[0].metadata.reminderPlan, "none");
+    assert.equal(creations[0].after_expiration, undefined);
+  });
 });

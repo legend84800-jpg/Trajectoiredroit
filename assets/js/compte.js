@@ -300,15 +300,15 @@
     }
 
     // Déduction du premier achat sur le pack de la matière (test A4, 10/12/2026).
-    var NOMS_PACKS_DEDUCTION = { "pack-matiere-da-l2": "le pack Droit administratif L2" };
+    // Étendue à tous les packs matière le 13/12/2026 : le serveur envoie le nom court du pack.
     function afficherDeduction(deductions){
       var boite = document.getElementById("deductionBox");
       if (!boite) return;
       var offre = deductions && deductions[0];
-      if (!offre || !NOMS_PACKS_DEDUCTION[offre.packId]){ boite.hidden = true; return; }
+      if (!offre || !offre.nomCourt){ boite.hidden = true; return; }
       function euros(c){ return (c / 100).toFixed(2).replace(".", ",") + " €"; }
       function minuscule(t){ return t ? t.charAt(0).toLowerCase() + t.slice(1) : ""; }
-      var nomPack = NOMS_PACKS_DEDUCTION[offre.packId];
+      var nomPack = offre.nomCourt;
       var produits = (offre.produitsDeduits || []).map(minuscule).join(" et ");
       document.getElementById("deductionTitre").textContent = "Ton prix pour " + nomPack;
       document.getElementById("deductionTexte").textContent = "Tu as déjà payé " + euros(offre.deduction) + " pour " + produits + ". Ce montant est déduit du prix du pack, donc tu paies " + euros(offre.prixFinal) + " au lieu de " + euros(offre.prixPack) + ".";

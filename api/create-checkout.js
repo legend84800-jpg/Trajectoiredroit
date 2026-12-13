@@ -469,6 +469,9 @@ async function creerPaiement(req, res, corps, { stripe, offre, attemptId, promoC
       ? tronquerPanier(corps.viewport, 20)
       : "inconnu";
     const internalTestPanier = corps.internalTest === true;
+    // Un appel sans page ni appareil ne vient pas d'un bouton du site (script, test curl).
+    // Il ne doit ni compter comme un panier abandonné ni recevoir de relance (13/12/2026).
+    const appelDirectPanier = !internalTestPanier && !pageActuellePanier && deviceTypePanier === "inconnu";
     const idsAchetesPanier = produitsPanier.map((p) => p.id);
 
     const paramsPanier = {
@@ -492,12 +495,12 @@ async function creerPaiement(req, res, corps, { stripe, offre, attemptId, promoC
         ...attributionAtelier(corps),
         produitIds: idsAchetesPanier.join(","),
         attemptId,
-        source: internalTestPanier ? "test_interne" : "site",
+        source: internalTestPanier ? "test_interne" : appelDirectPanier ? "appel_direct" : "site",
         currentPage: pageActuellePanier || "formations.html",
         deviceType: deviceTypePanier,
         viewport: viewportPanier,
         internalTest: internalTestPanier ? "1" : "0",
-        reminderPlan: internalTestPanier ? "none" : "h1-h24-v1",
+        reminderPlan: internalTestPanier || appelDirectPanier ? "none" : "h1-h24-v1",
         panier: "1",
       },
       payment_intent_data: { metadata: { produitIds: idsAchetesPanier.join(",") } },
@@ -606,6 +609,8 @@ async function creerPaiement(req, res, corps, { stripe, offre, attemptId, promoC
     ? tronquer(corps.viewport, 20)
     : "inconnu";
   const internalTest = corps.internalTest === true;
+  // Même repérage des appels directs que pour le panier (13/12/2026).
+  const appelDirect = !internalTest && !pageActuelle && deviceType === "inconnu";
 
   const produit = PRODUITS[produitId];
   if (!produit) {
@@ -690,7 +695,7 @@ async function creerPaiement(req, res, corps, { stripe, offre, attemptId, promoC
     emailDeduction = utilisateur.email;
   }
   const contientStage = idsAchetes.includes("stage-methode");
-  const autoriserRelance = !internalTest && !contientStage;
+  const autoriserRelance = !internalTest && !appelDirect && !contientStage;
   const pageSucces = produitId === "stage-methode" ? "merci-stage.html" : "merci-achat.html";
 
   const params = {
@@ -724,7 +729,7 @@ async function creerPaiement(req, res, corps, { stripe, offre, attemptId, promoC
       ...attributionAtelier(corps),
       produitIds: idsAchetes.join(","),
       attemptId,
-      source: internalTest ? "test_interne" : "site",
+      source: internalTest ? "test_interne" : appelDirect ? "appel_direct" : "site",
       currentPage: pageActuelle || "formations.html",
       deviceType,
       viewport,

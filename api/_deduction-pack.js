@@ -1,12 +1,15 @@
 // Déduction du premier achat sur le pack de la matière (test A4 du 10/12/2026).
 // Un acheteur qui possède déjà un support contenu dans le pack paie seulement la
 // différence entre le prix du pack et ce qu'il a réellement payé pour ce support.
-// Le test porte d'abord sur une seule matière, le droit administratif L2.
+// Le test a commencé le 10/12/2026 sur le droit administratif L2. Le 13/12/2026,
+// Julien l'étend à tous les packs matière en vente.
 // La déduction ne se cumule avec aucun code promo et ne peut servir qu'une fois,
 // puisqu'un acheteur qui possède déjà le pack ne reçoit plus l'offre.
 const PRODUITS = require("./_produits");
 
-const PACKS_AVEC_DEDUCTION = new Set(["pack-matiere-da-l2"]);
+const PACKS_AVEC_DEDUCTION = new Set(
+  Object.keys(PRODUITS).filter((id) => /^pack-matiere-/.test(id) && !PRODUITS[id].venteSuspendue)
+);
 // Le pack garde un prix plancher : il apporte toujours des fichiers en plus
 // (cas pratiques corrigés, fiches d'arrêt, QCM), même après deux fiches achetées.
 const PRIX_MINIMUM_CENTIMES = 999;
@@ -63,6 +66,8 @@ function calculerDeduction(packId, lignes) {
   return {
     packId,
     nom: pack.nom,
+    // « le pack Droit administratif L2 », pour la phrase affichée dans Mon compte.
+    nomCourt: "le pack " + pack.nom.replace(/^Pack /, "").replace(/ complet.*$/, "").replace(/ \(.*$/, ""),
     prixPack: pack.prix,
     deduction: deductionAppliquee,
     prixFinal,
@@ -70,11 +75,13 @@ function calculerDeduction(packId, lignes) {
   };
 }
 
-// Pour Mon compte : la première offre de déduction qui s'applique à l'acheteur.
+// Pour Mon compte : les offres de déduction qui s'appliquent à l'acheteur, la plus
+// forte en premier, puisque Mon compte affiche la première.
 function offresDeduction(lignes) {
   return [...PACKS_AVEC_DEDUCTION]
     .map((packId) => calculerDeduction(packId, lignes))
-    .filter(Boolean);
+    .filter(Boolean)
+    .sort((a, b) => b.deduction - a.deduction);
 }
 
 module.exports = { calculerDeduction, offresDeduction, PACKS_AVEC_DEDUCTION, PRIX_MINIMUM_CENTIMES };
