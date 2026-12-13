@@ -763,6 +763,8 @@ async function creerPaiement(req, res, corps, { stripe, offre, attemptId, promoC
     params.metadata.deductionPack = produitId;
     params.metadata.deductionCentimes = String(deductionPack.deduction);
     params.metadata.emplacement = "mon-compte-deduction";
+    // Copié sur le paiement pour que le suivi des rachats à 30 jours du pilotage le retrouve (13/12/2026).
+    params.payment_intent_data.metadata.deductionPack = produitId;
   }
 
   // Stripe génère à l'expiration un lien de récupération sécurisé, valable
