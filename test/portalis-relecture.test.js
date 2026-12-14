@@ -210,3 +210,20 @@ test('un titre encore sans qualification déclenche une reprise de tous les titr
   assert.match(requetes[1].system,/L’annonce du plan et les chapeaux reprennent les titres corrigés/);
   assert.deepEqual(r.usage,{input_tokens:1000,output_tokens:1000});
 });
+
+test('reprise de citation avec un dossier à la limite de la relecture',async()=>{
+  const appels=[];
+  let controles=0;
+  const anthropic=async(endpoint,p)=>{
+    if(endpoint==='/count_tokens')return {input_tokens:p.messages[0].content.includes('<rapport_a_reprendre>')?41000:40000};
+    appels.push(p);
+    return {stop_reason:'end_turn',content:[{type:'text',text:JSON.stringify(rapportValide())}],usage:{input_tokens:40000,output_tokens:500}};
+  };
+  const r=await relire(anthropic,{message,copie,finale:true,budget:3000,effort:'low',timeoutMs:15000,
+    verifierRapport:()=>{if(++controles===1)throw Error('citation_copie_inexacte');}});
+  assert.equal(controles,2);
+  assert.deepEqual(appels[1].messages,appels[0].messages);
+  assert.equal(appels[1].system,appels[0].system);
+  assert.equal(appels[1].max_tokens,2500);
+  assert.deepEqual(r.usage,{input_tokens:80000,output_tokens:1000});
+});

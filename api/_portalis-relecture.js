@@ -217,13 +217,18 @@ async function relire(anthropic,{message,copie,budget,effort,timeoutMs,modele=MO
     messages:[{role:'user',content:message+'\n\n<copie_a_relire>\n'+copie+'\n</copie_a_relire>'}]};
   const usage={input_tokens:0,output_tokens:0};
   const limiteEntree = methode ? LIMITES.jetonsEntreeRelectureProjet : LIMITES.jetonsEntreeRelecture;
-  let precedent;
+  let precedent,volumeInitial;
   for(let essai=0;essai<3;essai++){
     const restant=()=>timeoutMs-(Date.now()-debut);
     if(restant()<=0||!Number.isInteger(budget)||budget<1)throw Error('delai_relecture');
-    const requete=precedent?{...payload,system:payload.system+'\n\n'+REPRISE,
+    let requete=precedent?{...payload,system:payload.system+'\n\n'+REPRISE,
       messages:[{role:'user',content:payload.messages[0].content+'\n\n<rapport_a_reprendre>\n'+precedent+'\n</rapport_a_reprendre>'}]}:payload;
-    const compter=await anthropic('/count_tokens',requete,Math.min(15000,restant()));
+    let compter=await anthropic('/count_tokens',requete,Math.min(15000,restant()));
+    if(precedent&&Number.isSafeInteger(compter.input_tokens)&&compter.input_tokens>limiteEntree){
+      requete=payload;
+      compter={input_tokens:volumeInitial};
+    }
+    if(essai===0)volumeInitial=compter.input_tokens;
     if(!Number.isInteger(compter.input_tokens)||compter.input_tokens<0||compter.input_tokens>limiteEntree)throw Error('volume_relecture');
     if(restant()<=0)throw Error('delai_relecture');
     const output_config={effort,format:format||SCHEMA_RAPPORT,task_budget:{type:'tokens',total:Math.max(24000,compter.input_tokens+12000)}};
