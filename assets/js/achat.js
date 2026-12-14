@@ -474,11 +474,121 @@
     return id && id !== produitId && caseComplement ? { id: id, caseComplement: caseComplement } : null;
   }
 
+  // Les filtres et les ancres du catalogue restent indépendants du retour Stripe.
+  var retourStripe = window.location.search && new URLSearchParams(window.location.search).get('retour_tjd');
+  var cleRetour = 'tjd_depart_stripe';
+
+  function preparerRetour(corps, bouton) {
+    if (corps.produitIds) corps.retourPanier = true;
+    else if (bouton && /^[a-z0-9-]+$/.test(corps.produitId)) {
+      var choix = document.querySelectorAll('[data-tjd-produit="' + corps.produitId + '"]');
+      var rang = Array.prototype.indexOf.call(choix, bouton);
+      if (rang >= 0) corps.rangOffre = rang;
+    }
+  }
+
+  function mesureRetourAutorisee() {
+    try {
+      return !window.tjdTestInterne && !estTestInterne()
+        && window.tjdCookieConsent?.getPreferences?.()?.analytics === true
+        && window.tjdCookieConsent?.allowsPurchaseLink?.() === true;
+    } catch (_) { return false; }
+  }
+
+  function retenirDepart(corps) {
+    var selection = corps.retourPanier && document.querySelector?.('[data-offre-partiels] [data-annee]:not([hidden]).offre-partiels__panneau .offre-partiels__cta');
+    ecrireStockage('sessionStorage', cleRetour, JSON.stringify({
+      page: window.location.pathname,
+      choix: corps.retourPanier ? 'panier' : corps.rangOffre + '-' + corps.produitId,
+      pack: selection && selection.getAttribute('data-tjd-produit'),
+      tentative: !corps.internalTest && mesureRetourAutorisee() ? corps.attemptId : null
+    }));
+  }
+
+  // Aucun travail de mesure avant affichage. En cas de refus, de panne ou de
+  // navigateur sans créneau libre, on laisse simplement le retour sans mesure.
+  function compterRetour(cible, tentative) {
+    if (!tentative || !window.requestIdleCallback || !window.IntersectionObserver || !window.crypto?.subtle) return;
+    function autorise() {
+      return mesureRetourAutorisee() && document.visibilityState === 'visible' && window._paq;
+    }
+    window.requestIdleCallback(function () {
+      if (!autorise()) return;
+      var observation = new IntersectionObserver(function (entrees) {
+        observation.disconnect();
+        if (!autorise() || !entrees.some(function (e) { return e.isIntersecting && e.intersectionRatio > 0; })) return;
+        Promise.resolve().then(function () {
+          return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode('retour:' + tentative));
+        }).then(function (empreinte) {
+          var repere = Array.from(new Uint8Array(empreinte).slice(0, 12), function (n) {
+            return n.toString(16).padStart(2, '0');
+          }).join('');
+          if (autorise()) window._paq.push(['trackEvent', 'Ecommerce', 'RetourOffreStripe', repere]);
+        }).catch(function () {});
+      });
+      observation.observe(cible);
+    });
+  }
+
+  function retrouverOffre() {
+    var correspondance = /^(\d{1,4})-([a-z0-9-]{1,100})$/.exec(retourStripe);
+    if (!correspondance && retourStripe !== 'panier') return;
+    var depart;
+    try { depart = JSON.parse(lireStockage('sessionStorage', cleRetour)); } catch (_) {}
+    if (depart?.page !== window.location.pathname || depart?.choix !== retourStripe) depart = null;
+    if (depart) retirerStockage('sessionStorage', cleRetour);
+    try {
+      var url = new URL(window.location.href);
+      url.searchParams.delete('retour_tjd');
+      window.history.replaceState(window.history.state, '', url);
+    } catch (_) {}
+    var produit = correspondance ? correspondance[2] : depart?.pack;
+    var encart = document.querySelector('[data-offre-partiels]');
+    if (encart && produit && produit.startsWith('pack-partiel-')) {
+      encart.retablirPack?.(produit);
+      initPanierBoutons();
+    }
+    if (!correspondance) {
+      if (!panierLire().length) return;
+      document.getElementById('tjdPanierFab').click();
+      compterRetour(document.getElementById('tjdPanierTitre'), depart?.tentative);
+      return;
+    }
+    var boutons = Array.from(document.querySelectorAll('[data-tjd-produit="' + produit + '"]'));
+    var bouton = boutons[Number(correspondance[1])] || boutons[0];
+    function memeAnnee() {
+      var niveau = /(?:^|-)(l[123])(?:-|$)/.exec(produit);
+      if (niveau) window.location.replace('/formations.html?niveau=' + niveau[1] + '#a-l-unite');
+    }
+    if (!bouton || bouton.disabled) { memeAnnee(); return; }
+    // La barre flottante peut être masquée au chargement. L'offre correspondante
+    // dans l'article permet de relire le nom et le prix dans ce cas aussi.
+    if (bouton.closest('#stickyCta, .sticky-cta-bar')) {
+      bouton = boutons.find(function (b) { return !b.closest('#stickyCta, .sticky-cta-bar') && b.getClientRects().length; }) || bouton;
+    }
+    var parent = bouton.closest('details');
+    if (parent) parent.open = true;
+    var bloc = bouton.closest('.offre-partiels__achat, .conversion-offer__option, .partiels-carte, .card--product, [data-emplacement], .sticky-cta-bar') || bouton.parentElement;
+    if (!bloc || !bouton.getClientRects().length) return;
+    if (!bloc.hasAttribute('tabindex')) bloc.tabIndex = -1;
+    bloc.focus({ preventScroll: true });
+    bouton.scrollIntoView({ block: 'center', behavior: 'instant' });
+    if (!/-l[123](?:-|$)/.test(produit)) return compterRetour(bouton, depart?.tentative);
+    // Une offre peut avoir été suspendue depuis le chargement de l'article.
+    panierChargerInclusions().then(function () {
+      if (document.activeElement === bloc && inclusionsPanier?.noms && Object.keys(inclusionsPanier.noms).length
+        && !Object.hasOwn(inclusionsPanier.noms, produit)) return memeAnnee();
+      compterRetour(bouton, depart?.tentative);
+    });
+  }
+
+
   function adresseRetourPaiement() {
     return window.tjdRetourCatalogue?.adresse() || window.location.pathname.replace(/^\//, '') + window.location.hash;
   }
 
-  function ouvrirPaiement(url, adresseRetour) {
+  function ouvrirPaiement(url, adresseRetour, corps) {
+    try { retenirDepart(corps); } catch (_) {}
     window.tjdRetourCatalogue?.memoriser(adresseRetour);
     window.location.assign(url);
   }
@@ -519,6 +629,7 @@
     corps.pageActuelle = adresseRetourPaiement();
     corps.deviceType = typeAppareil();
     corps.emplacement = emplacementClic(btnEl);
+    preparerRetour(corps, btnEl);
     corps.viewport = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0)
       + 'x' + Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
     corps.internalTest = estTestInterne();
@@ -566,7 +677,7 @@
             } catch (_) {}
             mesurerCheckout('CheckoutCree', produitId);
             delete TENTATIVES_PAIEMENT[idx];
-            ouvrirPaiement(d.url, corps.pageActuelle);
+            ouvrirPaiement(d.url, corps.pageActuelle, corps);
           }
           else {
             throw creerErreurCheckout('URL Stripe absente', 'reponse_incomplete', 200);
@@ -837,6 +948,15 @@
   var PRODUIT_EXCLU_PANIER = { 'stage-methode': true };
 
   function panierNomSecours(bouton, produitId, texte) {
+    if (produitId.startsWith('pack-partiel-')) {
+      var titrePack = bouton.closest('.offre-partiels__panneau')?.querySelector('.offre-partiels__titre');
+      var nomPack = bouton.getAttribute('aria-label') || '';
+      if (titrePack && !produitId.startsWith('pack-partiel-l3-')) nomPack = titrePack.textContent;
+      var cartePack = bouton.closest('.partiels-carte');
+      var matieres = cartePack?.querySelector('h2, h3')?.textContent.trim();
+      if (matieres) nomPack = 'Pack Partiel ' + produitId.split('-')[2].toUpperCase() + ', ' + matieres.charAt(0).toLowerCase() + matieres.slice(1);
+      if (nomPack.includes(',')) return nomPack.trim().replace(/^Acheter le /, '').split(' · ')[0].replace(/(L[123]),/, '$1 S1,');
+    }
     var libelle = texte.replace(/[·\-–:]?\s*\d+(?:[,.]\d{1,2})?\s*€\s*$/, '').replace(/^\s*Acheter\s*/i, '').trim();
     var carte = bouton.closest('.card--product');
     var titre = carte && carte.querySelector('.product__title');
@@ -1357,6 +1477,7 @@
     panierDesactiverRetraits(true);
 
     var corps = { produitIds: liste.map(function (a) { return a.id; }) };
+    preparerRetour(corps);
     corps.attemptId = creerAttemptId();
     corps.attemptCreatedAt = Math.floor(Date.now() / 1000);
     if (lireStockage('localStorage', 'tjd_consent') === 'granted') {
@@ -1419,7 +1540,7 @@
         } catch (_) {}
         mesurerCheckout('CheckoutCree', 'panier');
         delete TENTATIVES_PAIEMENT.panier;
-        ouvrirPaiement(d.url, corps.pageActuelle);
+        ouvrirPaiement(d.url, corps.pageActuelle, corps);
       })
       .catch(function (erreur) {
         if (!panierToujoursCourant()) { restaurerPanier(); return; }
@@ -1454,6 +1575,7 @@
     panierInjecterMarkup();
     panierRafraichir();
     initPanierBoutons();
+    if (retourStripe) window.requestAnimationFrame(retrouverOffre);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initPanier);

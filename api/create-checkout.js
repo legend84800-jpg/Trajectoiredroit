@@ -418,6 +418,12 @@ async function handler(req, res) {
   }
 }
 
+function adresseAnnulation(origin, page, retour) {
+  const [chemin, ancre] = (page || "formations.html").split("#");
+  const repere = retour ? "?retour_tjd=" + encodeURIComponent(retour) : "";
+  return origin + "/" + chemin + repere + (ancre ? "#" + ancre : "");
+}
+
 async function creerPaiement(req, res, corps, { stripe, offre, attemptId, promoCadeauEleve }) {
   const attemptTimestamp = normaliserAttemptTimestamp(corps.attemptCreatedAt);
 
@@ -489,7 +495,7 @@ async function creerPaiement(req, res, corps, { stripe, offre, attemptId, promoC
       wallet_options: { link: { display: "never" } },
       allow_promotion_codes: false,
       success_url: `${origin}/merci-achat.html?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: pageActuellePanier ? `${origin}/${pageActuellePanier}` : `${origin}/formations.html`,
+      cancel_url: adresseAnnulation(origin, pageActuellePanier, corps.retourPanier === true ? "panier" : null),
       expires_at: attemptTimestamp + 3600,
       metadata: {
         ...attributionAtelier(corps),
@@ -718,7 +724,8 @@ async function creerPaiement(req, res, corps, { stripe, offre, attemptId, promoC
     // session datée.
     allow_promotion_codes: false,
     success_url: `${origin}/${pageSucces}?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: pageActuelle ? `${origin}/${pageActuelle}` : `${origin}/formations.html`,
+    cancel_url: adresseAnnulation(origin, pageActuelle, pageActuelle && Number.isInteger(corps.rangOffre)
+      && corps.rangOffre >= 0 && corps.rangOffre < 10000 ? corps.rangOffre + "-" + produitId : null),
     // L'expiration à H+1 déclenche le webhook de panier abandonné. Stripe fournit
     // alors son lien de récupération natif et le webhook programme les deux rappels.
     expires_at: attemptTimestamp + 3600,

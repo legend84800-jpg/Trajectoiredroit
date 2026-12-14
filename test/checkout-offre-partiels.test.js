@@ -221,3 +221,18 @@ test("prix ronds de la campagne en achat direct, panier et échéances", async (
     }
   }, offre);
 });
+
+test("Le retour Stripe distingue un achat direct, son emplacement et le panier", async (t) => {
+  await avecCheckoutFactice(t, DATE_HORS_OFFRE, async ouvrir => {
+    const pageActuelle = "sujets-droit-constitutionnel-l1.html#programme";
+    const produitId = "pack-partiel-l3-societes-contrats-speciaux";
+    const base = "https://trajectoiredroit.com/sujets-droit-constitutionnel-l1.html";
+    const direct = await ouvrir({ pageActuelle, produitId, rangOffre: 2 });
+    assert.equal(direct.params.cancel_url, base + "?retour_tjd=2-" + produitId + "#programme");
+    assert.equal(direct.params.metadata.currentPage, pageActuelle);
+    for (const produitIds of [[produitId],[produitId,FICHE]]) {
+      const panier = await ouvrir({ pageActuelle, produitIds, retourPanier: true });
+      assert.equal(panier.params.cancel_url, base + "?retour_tjd=panier#programme");
+    }
+  });
+});

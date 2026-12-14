@@ -443,7 +443,7 @@ test("une confirmation supporte un panier ancien illisible", async () => {
 });
 
 test("les téléchargements prêts précèdent le rappel concernant les indésirables", () => {
-  assert.match(page, /id="purchaseConfirmedContent" hidden>\s*<div class="card" id="purchaseDownloads" hidden\b/);
+  assert.match(page, /id="purchaseConfirmedContent" hidden>\s*<div id="purchaseReceipt" hidden>[\s\S]*?<\/div>\s*<div class="card" id="purchaseDownloads" tabindex="-1" hidden\b/);
   assert.ok(page.indexOf('id="purchaseDownloads"') < page.indexOf('id="purchaseSpamReminder"'));
 });
 
@@ -511,10 +511,17 @@ test("les états non confirmés donnent une action adaptée et gardent le panier
     await laisserRepondre();
     assert.equal(nav.element("purchaseStatusTitle").textContent, titre);
     assert.equal(nav.element("purchaseStatusRetry").hidden, !revoir);
-    assert.equal(nav.element("purchaseStatusLink").hidden, revoir);
-    const introuvable = reponse[0] === 404;
-    assert.equal(nav.element("purchaseStatusLink").href, introuvable ? "mon-compte.html" : "formations.html");
-    assert.equal(nav.element("purchaseStatusLink").textContent, introuvable ? "Retrouver mes documents" : "Revenir aux formations");
+    if (titre === "Vérification indisponible") {
+      assert.equal(nav.element("purchaseStatusLink").hidden, false);
+      assert.equal(nav.element("purchaseStatusLink").href, "mon-compte.html");
+      assert.equal(nav.element("purchaseStatusLink").textContent, "Ouvrir Mon compte");
+    } else {
+      assert.equal(nav.element("purchaseStatusLink").hidden, revoir);
+      const introuvable = reponse[0] === 404;
+      assert.equal(nav.element("purchaseStatusLink").href, introuvable ? "mon-compte.html" : "formations.html");
+      assert.equal(nav.element("purchaseStatusLink").textContent, introuvable ? "Retrouver mes documents" : "Revenir aux formations");
+    }
+    if (titre === "Échec du paiement") assert.match(nav.element("purchaseStatusMessage").textContent, /Vérifie ton moyen de paiement/);
     assert.equal(nav.element("purchaseConfirmedContent").hidden, true);
     assert.equal(nav.stockage.get("tjd_panier"), JSON.stringify(panierInitial));
     assert.equal(nav.mesures.length, 0);
@@ -699,4 +706,41 @@ test("le stockage bloqué laisse le navigateur vérifier une commande gratuite",
   assert.equal(nav.requetes.length, 1);
   assert.equal(nav.element("purchaseConfirmedContent").hidden, false);
   assert.equal(nav.mesures.length, 0);
+});
+
+test("Un pack expiré renvoie au duo exact sans délivrer de fichier ni rouvrir le paiement", async () => {
+  const id = "pack-partiel-l3-societes-contrats-speciaux";
+  const stripe = apiFactice(donneesStripe({ status: "expired", metadata: { produitIds: id } }));
+  const { donnees } = await stripe.appeler("GET", sessionId, "confirmation");
+  assert.deepEqual(donnees, { etat: "expire", packPartiel: id });
+  const nav = navigateur([[200, donnees]]);
+  await laisserRepondre();
+  assert.equal(nav.element("purchaseStatusLink").href, "packs-partiels.html#" + id);
+  assert.equal(nav.element("purchaseStatusLink").textContent, "Retrouver mon Pack Partiel");
+  assert.equal(nav.element("purchaseConfirmedContent").hidden, true);
+  assert.equal(nav.requetes.length, 1);
+});
+
+test("La confirmation du Pack Partiel donne le prix réglé, y compris après remise", async () => {
+  const id = "pack-partiel-l1-s1";
+  for (const prix of [6990,5942]) {
+    const stripe = apiFactice(donneesStripe({ payment_status: "paid", amount_total: prix, metadata: { produitIds: id } }));
+    const { donnees } = await stripe.appeler("GET", sessionId, "confirmation");
+    assert.equal(donnees.liens.length, 16);
+    const nav = navigateur([[200, donnees]]);
+    await laisserRepondre();
+    assert.equal(nav.element("purchaseReceipt").hidden, false);
+    assert.equal(nav.element("purchaseFilesLink").hidden, false);
+    assert.equal(nav.element("purchaseProduct").textContent, require("../api/_produits")[id].nom);
+    assert.equal(nav.element("purchaseAmount").textContent, "Paiement reçu · " + (prix/100).toFixed(2).replace(".",",") + " €");
+  }
+});
+
+test("Un paiement en attente reste manuel et garde les fichiers cachés", async () => {
+  const nav = navigateur([[200, { etat: "en_attente" }]]);
+  await laisserRepondre();
+  assert.equal(nav.rappels.length, 0);
+  assert.equal(nav.element("purchaseStatusRetry").hidden, false);
+  assert.equal(nav.element("purchaseStatusLink").hidden, true);
+  assert.equal(nav.element("purchaseConfirmedContent").hidden, true);
 });

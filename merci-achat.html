@@ -61,6 +61,17 @@
     #purchaseSteps[hidden], #purchaseGiftSteps[hidden], #purchaseStatusEyebrow[hidden],
     #purchaseStatusMessage[hidden], #purchaseSpamReminder[hidden], #purchaseEmailSupport[hidden],
     #purchaseStatusActions [hidden] { display: none !important; }
+    #purchaseReceipt:not([hidden]) {
+      display:grid; justify-items:center; gap:10px; max-width:520px; margin:20px auto;
+      padding:18px; border:1px solid #94c7af; border-radius:18px;
+      color:#113d32; background:linear-gradient(135deg,#e3f6ef,#f4faf7); overflow-wrap:anywhere;
+    }
+    #purchaseReceipt [hidden], #purchaseReceipt[hidden] { display:none !important }
+    #purchaseAmount { font-weight:800; background:#105843; color:white; border-radius:99px; padding:5px 14px }
+    #purchaseFilesLink { background:#153862; color:white; white-space:normal; min-height:44px }
+    #purchaseFilesLink:focus-visible { outline:3px solid #153862; outline-offset:4px }
+    #purchaseDownloads { scroll-margin-top:110px }
+    #purchaseStatusActions:not([hidden]) { display:flex; justify-content:center; flex-wrap:wrap; gap:12px }
     #purchaseDownloadsHelp a { text-decoration: underline; text-underline-offset: .15em; }
     .achat-retour__volet > summary {
       display: flex;
@@ -450,7 +461,12 @@
         </div>
 
         <div id="purchaseConfirmedContent" hidden>
-          <div class="card" id="purchaseDownloads" hidden style="margin-top:24px; max-width:520px; margin-left:auto; margin-right:auto; text-align:center; padding:28px 32px">
+          <div id="purchaseReceipt" hidden>
+            <span id="purchaseAmount"></span>
+            <strong id="purchaseProduct"></strong>
+            <a id="purchaseFilesLink" class="btn btn--primary" href="#purchaseDownloads" hidden>Voir les fichiers de mon Pack Partiel ↓</a>
+          </div>
+          <div class="card" id="purchaseDownloads" tabindex="-1" hidden style="margin-top:24px; max-width:520px; margin-left:auto; margin-right:auto; text-align:center; padding:28px 32px">
             <h2 class="h4" style="margin-top:0">Tes fichiers</h2>
             <p id="purchaseDownloadsPdfIntro" style="margin:8px 0 0; color:var(--body)">Chaque bouton ouvre ton PDF à ton nom, prêt à être enregistré sur ton ordinateur ou ton téléphone.</p>
             <div id="purchaseDownloadsList" style="display:flex; flex-direction:column; gap:12px; margin-top:20px"></div>
@@ -685,7 +701,7 @@
       },
       echec: {
         titre: 'Échec du paiement',
-        message: ''
+        message: 'Vérifie ton moyen de paiement avant de réessayer.'
       },
       introuvable: {
         titre: 'Session de paiement introuvable',
@@ -695,7 +711,8 @@
       },
       indisponible: {
         titre: 'Vérification indisponible',
-        message: 'Il faut réessayer dans un instant pour connaître l’état du paiement.',
+        message: 'Réessaie dans un instant pour connaître l’état du paiement. Si tu as reçu l’email de confirmation, tu peux retrouver tes documents dans Mon compte.',
+        href: 'mon-compte.html', libelle: 'Ouvrir Mon compte',
         verifier: true
       }
     };
@@ -839,6 +856,13 @@
       document.getElementById('purchaseSurveyEmail').hidden = confirmationSimple;
       if (fichiersVisibles) {
         afficherTelechargements(liens, d.nomsProduits);
+        if (confirmationSimple && d.montant > 0 && d.devise === 'EUR' && Array.isArray(d.nomsCommande)
+            && ids.length && d.nomsCommande.length === ids.length) {
+          document.getElementById('purchaseAmount').textContent = 'Paiement reçu · ' + euros(Math.round(d.montant * 100));
+          document.getElementById('purchaseProduct').textContent = d.nomsCommande.join(' · ');
+          document.getElementById('purchaseFilesLink').hidden = ids.length !== 1 || !ids[0].startsWith('pack-partiel-');
+          document.getElementById('purchaseReceipt').hidden = false;
+        }
         statusTitle.textContent = 'Tes fichiers sont prêts';
         statusMessage.textContent = confirmationSimple ? '' : 'Les fichiers à télécharger sont juste en dessous.';
       }
@@ -871,7 +895,7 @@
       statusActions.hidden = true;
     }
 
-    function afficherPaiementNonConfirme(etat) {
+    function afficherPaiementNonConfirme(etat, pack) {
       var message = Object.hasOwn(etatsPaiement, etat) ? etatsPaiement[etat] : etatsPaiement.indisponible;
       document.title = message.titre + ' · TrajectoireDroit';
       statusIcon.textContent = message.verifier ? '⌛' : 'ℹ️';
@@ -882,7 +906,12 @@
       statusRetry.hidden = !message.verifier;
       statusLink.href = message.href || 'formations.html';
       statusLink.textContent = message.libelle || 'Revenir aux formations';
-      statusLink.hidden = message.verifier === true;
+      statusLink.hidden = message.verifier === true && !message.href;
+      statusLink.className = message.verifier ? 'btn btn--outline btn--lg' : 'btn btn--primary btn--lg';
+      if (etat === 'expire' && /^pack-partiel-l[123]-[a-z0-9-]+$/.test(pack)) {
+        statusLink.href = 'packs-partiels.html#' + pack;
+        statusLink.textContent = 'Retrouver mon Pack Partiel';
+      }
       statusActions.hidden = false;
     }
 
@@ -1103,7 +1132,7 @@
           if (d === undefined) return;
           statusRetry.disabled = false;
           if (!d || d.etat || !Number.isFinite(d.montant)) {
-            afficherPaiementNonConfirme(d && d.etat);
+            afficherPaiementNonConfirme(d && d.etat, d && d.packPartiel);
             return;
           }
           donneesSession = d;

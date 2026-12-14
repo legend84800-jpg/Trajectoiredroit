@@ -43,28 +43,40 @@
       });
     });
 
-    Array.prototype.forEach.call(encart.querySelectorAll('.offre-partiels__duo'), function (bouton) {
-      bouton.addEventListener('click', function () {
-        var panneau = bouton.closest('.offre-partiels__panneau');
-        Array.prototype.forEach.call(panneau.querySelectorAll('.offre-partiels__duo'), function (autre) {
-          autre.setAttribute('aria-pressed', autre === bouton ? 'true' : 'false');
-        });
-        var cta = panneau.querySelector('.offre-partiels__cta');
-        var visuel = panneau.querySelector('.offre-partiels__visuel');
-        cta.setAttribute('data-tjd-produit', bouton.getAttribute('data-produit'));
-        cta.setAttribute('aria-label', 'Acheter le ' + bouton.getAttribute('data-nom') + ' · 69,90 €');
-        var panier = panneau.querySelector('.tjd-panier-lien');
-        if (panier) {
-          panier.setAttribute('data-tjd-panier-lien', bouton.getAttribute('data-produit'));
-          panier.dataset.produitId = bouton.getAttribute('data-produit');
-          panier.dataset.nom = bouton.getAttribute('data-nom');
-          panier.disabled = false;
-        }
-        visuel.src = bouton.getAttribute('data-visuel');
-        visuel.alt = 'Couverture du ' + bouton.getAttribute('data-nom') + ', Trajectoire Droit';
-        suivre('Duo', bouton.getAttribute('data-produit'));
+    var duos = Array.from(encart.querySelectorAll('.offre-partiels__duo'));
+    function choisirDuo(bouton, parClic) {
+      var panneau = bouton.closest('.offre-partiels__panneau');
+      Array.prototype.forEach.call(panneau.querySelectorAll('.offre-partiels__duo'), function (autre) {
+        autre.setAttribute('aria-pressed', autre === bouton ? 'true' : 'false');
       });
+      var cta = panneau.querySelector('.offre-partiels__cta');
+      var visuel = panneau.querySelector('.offre-partiels__visuel');
+      cta.setAttribute('data-tjd-produit', bouton.getAttribute('data-produit'));
+      cta.setAttribute('aria-label', 'Acheter le ' + bouton.getAttribute('data-nom') + ' · 69,90 €');
+      var panier = panneau.querySelector('.tjd-panier-lien');
+      if (panier) {
+        panier.setAttribute('data-tjd-panier-lien', bouton.getAttribute('data-produit'));
+        panier.dataset.produitId = bouton.getAttribute('data-produit');
+        panier.dataset.nom = bouton.getAttribute('data-nom').replace('L3,', 'L3 S1,');
+        panier.disabled = false;
+      }
+      visuel.src = bouton.getAttribute('data-visuel');
+      visuel.alt = 'Couverture du ' + bouton.getAttribute('data-nom') + ', Trajectoire Droit';
+      if (parClic) suivre('Duo', bouton.getAttribute('data-produit'));
+    }
+    duos.forEach(function (bouton) {
+      bouton.addEventListener('click', function () { choisirDuo(bouton, true); });
     });
+    encart.retablirPack = function (id) {
+      var duo = duos.find(function (b) { return b.getAttribute('data-produit') === id; });
+      var panneau = panneaux.find(function (p) {
+        return p.querySelector('.offre-partiels__cta')?.getAttribute('data-tjd-produit') === id;
+      });
+      if (duo) panneau = duo.closest('.offre-partiels__panneau');
+      if (!panneau) return;
+      choisirAnnee(panneau.getAttribute('data-annee'), false);
+      if (duo) choisirDuo(duo, false);
+    };
 
     choisirAnnee(encart.getAttribute('data-annee-defaut') || 'l1', false);
 
