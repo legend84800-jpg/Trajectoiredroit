@@ -1575,12 +1575,19 @@
     panierInjecterMarkup();
     panierRafraichir();
     initPanierBoutons();
-    if (retourStripe) window.requestAnimationFrame(retrouverOffre);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initPanier);
   } else {
     initPanier();
+  }
+
+  // Avec defer, une première image peut apparaître avant que le script
+  // des onglets ait rendu le duo L3 sélectionnable.
+  if (retourStripe) {
+    function reprendreApresChargement() { window.requestAnimationFrame(retrouverOffre); }
+    if (document.readyState === 'complete') reprendreApresChargement();
+    else document.addEventListener('DOMContentLoaded', reprendreApresChargement, { once: true });
   }
 
   function initAchatsBarresAvecComplement() {

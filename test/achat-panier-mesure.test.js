@@ -205,3 +205,24 @@ test('un ancien accord mémorisé ne coche pas le choix de rappel de la nouvelle
   assert.equal(corps.accordRelance, undefined);
   assert.equal(resultat.appels.at(-1), 'redirige:https://checkout.stripe.com/test');
 });
+
+test('le retour L3 attend les onglets même si le navigateur affiche déjà la page', () => {
+  const extrait = source.slice(source.indexOf('  function initPanier() {'), source.indexOf('  function initAchatsBarresAvecComplement() {'));
+  for (const readyState of ['loading', 'interactive', 'complete']) {
+    const evenements = [], images = [], appels = [];
+    const rien = () => {};
+    const contexte = {
+      retourStripe: '0-pack-partiel-l3-societes-contrats-speciaux',
+      panierUIPrete: false,
+      panierInjecterCSS: rien, panierInjecterMarkup: rien, panierRafraichir: rien, initPanierBoutons: rien,
+      document: { readyState, addEventListener(nom, fn) { if (nom === 'DOMContentLoaded') evenements.push(fn); } },
+      window: { requestAnimationFrame(fn) { images.push(fn); } },
+      retrouverOffre() { appels.push('retour'); }
+    };
+    vm.runInNewContext(extrait, contexte);
+    if (readyState !== 'complete') assert.equal(images.length, 0);
+    evenements.forEach(fn => fn());
+    images.forEach(fn => fn());
+    assert.deepEqual(appels, ['retour']);
+  }
+});
