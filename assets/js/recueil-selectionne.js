@@ -38,5 +38,6 @@
     }
     price.dataset.tjdPrixRecueil = x.prix;
     block.appendChild(price);block.appendChild(button);block.hidden=false;
+    if (source && params.get('apercu') === 'sommaire') source.click();
   }).catch(function(){block.hidden=false;block.textContent='Le PDF choisi est momentanément indisponible ici. Tu peux retrouver les corrigés dans les rubriques ci-dessous.';});
 })();

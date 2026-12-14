@@ -2,6 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const lead = require('../api/lead');
+const { attributsExercice } = require('../api/_corriges-exercices');
 
 let ip = 0;
 function preparer(t, profil) {
@@ -52,6 +53,61 @@ test('le même corrigé est renvoyé à la même adresse', async t => {
   ({ demander } = preparer(t, { listIds: [3], attributes: recu }));
   assert.equal((await demander({ email: 'perdu@example.org', matiere: 'cas-pratique-da-l2-s1' })).code, 200);
   assert.equal((await demander({ email: 'perdu@example.org', matiere: 'cas-pratique-biens-l2' })).code, 403);
+});
+
+test('le bouton de renvoi livre le premier corrigé sans réinscrire le contact', async t => {
+  const premier = attributsExercice('dissertation-separation-des-pouvoirs-corrige');
+  const email = 'renvoi@example.org';
+  const { appels, demander } = preparer(t, { listIds: [3], attributes: { ...premier, PRENOM: 'Camille' } });
+  const demande = { email, exercice: 'td-droit-constitutionnel-l1-corrige' };
+  const refus = await demander(demande);
+  assert.equal(refus.code, 403);
+  assert.equal(refus.data.renvoiPossible, true);
+  assert.match(refus.data.error, /l’objet commence par « Ton corrigé offert »/);
+
+  const renvoi = await demander({ ...demande, renvoyerCorrige: true });
+  assert.equal(renvoi.code, 200);
+  assert.equal(renvoi.data.renvoye, true);
+  assert.equal(renvoi.data.titreCorrige, 'La séparation des pouvoirs');
+  assert.match(renvoi.data.suiteCorrige.url, /produit=dissertation-constit-l1-s1/);
+  assert.deepEqual(appels.map(a => a.route), ['/v3/contacts/renvoi%40example.org', '/v3/smtp/email']);
+  assert.deepEqual(appels[1].corps.to, [{ email }]);
+  assert.equal(appels[1].corps.params.CORRIGE_PDF, premier.CORRIGE_PDF);
+  assert.equal(appels[1].corps.params.CORRIGE_OBJET_TITRE, 'La séparation des pouvoirs');
+  assert.match(appels[1].corps.params.CORRIGE_INCLUSION, /neuf autres dissertations corrigées/);
+  assert.equal(appels[1].corps.params.PRENOM, 'Camille');
+  assert.ok(appels[1].corps.tags.includes('renvoi-corrige'));
+});
+
+test('un renvoi avec un ancien corrigé de matière reprend le PDF déjà associé', async t => {
+  const premier = lead.attributsCorrige('cas-pratique-da-l2-s1');
+  const { appels, demander } = preparer(t, { attributes: premier });
+  const renvoi = await demander({
+    email: 'ancien-renvoi@example.org', matiere: 'cas-pratique-intro-droit-l1', renvoyerCorrige: true,
+  });
+  assert.equal(renvoi.code, 200);
+  assert.equal(renvoi.data.renvoye, true);
+  assert.equal(appels[1].corps.params.CORRIGE_PDF, premier.CORRIGE_PDF);
+  assert.equal(appels[1].corps.params.MATIERE, 'cas-pratique-da-l2-s1');
+});
+
+test('le renvoi exige un premier corrigé associé à l’adresse', async t => {
+  const { appels, demander } = preparer(t, 404);
+  const res = await demander({ email: 'sans-corrige@example.org', matiere: 'cas-pratique-da-l2-s1', renvoyerCorrige: true });
+  assert.equal(res.code, 409);
+  assert.deepEqual(appels.map(a => a.route), ['/v3/contacts/sans-corrige%40example.org']);
+});
+
+test('la confirmation du référendum ouvre le sommaire du semestre 2 sans annoncer son inclusion', async t => {
+  const { appels, demander } = preparer(t, 404);
+  const res = await demander({ email: 'ref-s2@example.org', exercice: 'td-droit-constitutionnel-l1-corrige' });
+  assert.equal(res.code, 200);
+  assert.equal(res.data.titreCorrige, 'Le référendum législatif sous la Ve République');
+  assert.equal(res.data.suiteCorrige.url, '/corriges.html?produit=dissertation-constit-l1-s2&apercu=sommaire#recueil-selectionne');
+  assert.equal(res.data.suiteCorrige.texte, 'Voir les sujets du semestre 2');
+  const email = appels.find(a => a.route === '/v3/smtp/email').corps;
+  assert.equal(email.params.CORRIGE_OBJET_TITRE, res.data.titreCorrige);
+  assert.equal(email.params.CORRIGE_INCLUSION, '');
 });
 
 test('la source initiale est posée une fois et jamais réécrite', async t => {

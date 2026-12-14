@@ -18,6 +18,9 @@
     rgpd: 'En validant, tu reçois ce PDF et les emails de Trajectoire Droit.',
     rgpdLien: 'Politique de confidentialité',
     succesTitre: 'C’est envoyé.',
+    titreCorrige: 'Ton corrigé « {titre} » est envoyé.',
+    titreRenvoye: 'Ton corrigé « {titre} » est renvoyé.',
+    renvoyer: 'Renvoyer le corrigé déjà reçu',
     succes: 'Le PDF part à l’adresse {email}. Si tu ne le vois pas d’ici quelques minutes, il se trouve sans doute dans les spams ou dans l’onglet Promotions.',
     erreur: 'L’envoi n’a pas fonctionné. Vérifie ton adresse email, puis réessaie dans quelques secondes.'
   };
@@ -44,6 +47,7 @@
     '.tjd-po__statut button{margin:6px 6px 0 0;padding:6px 10px;font:inherit;font-size:.85rem;border:1px solid var(--navy,#1A2851);border-radius:6px;background:#fff;color:var(--navy,#1A2851);cursor:pointer}',
     '.tjd-po__succes strong{display:block;margin-bottom:4px;font-size:1rem;color:var(--emerald,#257952)}',
     '.tjd-po__succes p{margin:0;font-size:.92rem;line-height:1.5;color:var(--body,#475569)}',
+    '.tjd-po__succes > a.tjd-po__bouton{margin-top:10px;text-align:center;text-decoration:none;white-space:normal}',
     '.tjd-po__suite{margin-top:10px}',
     '.tjd-po__suite a{color:var(--blue-600);font-weight:600;text-decoration:underline;text-underline-offset:2px}',
     '@container (min-width:520px){.tjd-po__form{grid-template-columns:1fr auto}.tjd-po__form--menu{grid-template-columns:1fr 1fr auto}.tjd-po__rgpd,.tjd-po__statut{grid-column:1 / -1}}'
@@ -136,16 +140,13 @@
 
     var domaineConfirme = '';
     var libelle = bouton.textContent;
-    form.addEventListener('submit', function (evenement) {
-      evenement.preventDefault();
+    input.addEventListener('input', function () { statut.textContent = ''; });
+    if (select) select.addEventListener('change', function () { statut.textContent = ''; });
+
+    function envoyer(corps) {
+      if (bouton.disabled) return;
       statut.textContent = '';
       statut.className = 'tjd-po__statut';
-      var valeur = select ? select.value : id;
-      if (!valeur) { select.focus(); if (select.reportValidity) select.reportValidity(); return; }
-      if (!input.value || !input.checkValidity()) { input.focus(); if (input.reportValidity) input.reportValidity(); return; }
-      var email = input.value.trim();
-      var corps = { email: email, source: 'pdf-premier-ecran-' + page, site: champPiege.value, confirmerDomaine: domaineConfirme === email.toLowerCase() };
-      corps[type] = valeur;
       bouton.disabled = true;
       bouton.textContent = TEXTES.envoi;
 
@@ -158,35 +159,60 @@
           if (!reponse.ok) {
             var e = new Error('lead');
             e.suggestion = donnees.suggestion;
-            e.message429 = (reponse.status === 429 || reponse.status === 403) && donnees && donnees.error;
+            e.messageLead = (reponse.status === 429 || reponse.status === 403 || reponse.status === 409) && donnees.error;
+            e.renvoiPossible = reponse.status === 403 && donnees.renvoiPossible === true;
             throw e;
           }
           return donnees;
         });
-      }).then(function () {
-        mesurer('pdf-premier-ecran', type + ':' + valeur);
+      }).then(function (donnees) {
+        if (!donnees.renvoye) mesurer('pdf-premier-ecran', type + ':' + corps[type]);
         var succes = el('div', { 'class': 'tjd-po__succes', role: 'status', 'aria-live': 'polite' });
-        succes.appendChild(el('strong', null, TEXTES.succesTitre));
-        succes.appendChild(el('p', null, TEXTES.succes.replace('{email}', email)));
+        var titre = donnees.titreCorrige
+          ? (donnees.renvoye ? TEXTES.titreRenvoye : TEXTES.titreCorrige).replace('{titre}', donnees.titreCorrige)
+          : TEXTES.succesTitre;
+        succes.appendChild(el('strong', null, titre));
+        succes.appendChild(el('p', null, TEXTES.succes.replace('{email}', corps.email)));
         var idSuite = bloc.getAttribute('data-tjd-suite');
-        var suite = idSuite && document.getElementById(idSuite);
+        var suite = !donnees.renvoye && idSuite && document.getElementById(idSuite);
         if (suite && suite.content) succes.appendChild(suite.content.cloneNode(true));
+        else if (donnees.suiteCorrige) succes.appendChild(el('a', {
+          href: donnees.suiteCorrige.url, 'class': 'tjd-po__bouton'
+        }, donnees.suiteCorrige.texte));
         form.replaceWith(succes);
       }).catch(function (erreur) {
         bouton.disabled = false;
         bouton.textContent = libelle;
         statut.className = 'tjd-po__statut tjd-po__statut--erreur';
-        statut.textContent = (erreur && erreur.message429) || TEXTES.erreur;
-        if (erreur && erreur.suggestion) {
+        statut.textContent = erreur.messageLead || TEXTES.erreur;
+        if (erreur.renvoiPossible && corps.email === input.value.trim() && corps[type] === (select ? select.value : id)) {
+          var renvoi = el('button', { type: 'button' }, TEXTES.renvoyer);
+          renvoi.addEventListener('click', function () {
+            envoyer(Object.assign({}, corps, { renvoyerCorrige: true }));
+          });
+          statut.appendChild(renvoi);
+        }
+        if (erreur.suggestion) {
           statut.textContent = 'Le domaine de ton adresse ressemble à une faute de frappe. Tu peux choisir l’adresse à utiliser. ';
           var corriger = el('button', { type: 'button' }, 'Utiliser ' + erreur.suggestion);
           var garder = el('button', { type: 'button' }, 'Garder mon adresse');
           corriger.addEventListener('click', function () { input.value = erreur.suggestion; domaineConfirme = ''; form.requestSubmit(); });
-          garder.addEventListener('click', function () { domaineConfirme = input.value.trim().toLowerCase(); form.requestSubmit(); });
+          garder.addEventListener('click', function () { domaineConfirme = corps.email.toLowerCase(); form.requestSubmit(); });
           statut.appendChild(corriger);
           statut.appendChild(garder);
         }
       });
+    }
+
+    form.addEventListener('submit', function (evenement) {
+      evenement.preventDefault();
+      var valeur = select ? select.value : id;
+      if (!valeur) { if (select) { select.focus(); if (select.reportValidity) select.reportValidity(); } return; }
+      if (!input.value || !input.checkValidity()) { input.focus(); if (input.reportValidity) input.reportValidity(); return; }
+      var email = input.value.trim();
+      var corps = { email: email, source: 'pdf-premier-ecran-' + page, site: champPiege.value, confirmerDomaine: domaineConfirme === email.toLowerCase() };
+      corps[type] = valeur;
+      envoyer(corps);
     });
   }
 

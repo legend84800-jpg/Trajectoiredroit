@@ -44,6 +44,9 @@
     rgpd: 'En validant, tu reçois ce corrigé et les emails de Trajectoire Droit.',
     rgpdLien: 'Politique de confidentialité',
     succesTitre: 'C’est envoyé.',
+    titreCorrige: 'Ton corrigé « {titre} » est envoyé.',
+    titreRenvoye: 'Ton corrigé « {titre} » est renvoyé.',
+    renvoyer: 'Renvoyer le corrigé déjà reçu',
     succes: 'Le PDF part à l’adresse {email}. Si tu ne le vois pas d’ici quelques minutes, il se trouve sans doute dans les spams ou dans l’onglet Promotions.',
     erreur: 'L’envoi n’a pas fonctionné. Vérifie ton adresse email, puis réessaie dans quelques secondes.'
   };
@@ -200,46 +203,60 @@
     bloc.innerHTML = '';
     bloc.appendChild(carte);
 
-    form.addEventListener('submit', function (evenement) {
-      evenement.preventDefault();
+    input.addEventListener('input', function () { statut.textContent = ''; });
+    select.addEventListener('change', function () { statut.textContent = ''; });
+
+    function envoyer(corps) {
+      if (bouton.disabled) return;
       statut.textContent = '';
       statut.className = 'tjd-co__statut';
-      if (!select.value) { select.focus(); select.reportValidity && select.reportValidity(); return; }
-      if (!input.value || !input.checkValidity()) { input.focus(); input.reportValidity && input.reportValidity(); return; }
-
-      var matiere = select.value;
-      var email = input.value.trim();
       bouton.disabled = true;
       bouton.textContent = TEXTES.envoi;
 
       fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, source: sourcePage, matiere: matiere, site: champPiege.value, confirmerDomaine: domaineConfirme === email })
+        body: JSON.stringify(corps)
       }).then(function (reponse) {
         return reponse.json().catch(function () { return {}; }).then(function (donnees) {
           if (!reponse.ok) {
             var e = new Error('lead');
             e.suggestion = donnees.suggestion;
-            e.message429 = (reponse.status === 429 || reponse.status === 403) && donnees && donnees.error;
+            e.messageLead = (reponse.status === 429 || reponse.status === 403 || reponse.status === 409) && donnees.error;
+            e.renvoiPossible = reponse.status === 403 && donnees.renvoiPossible === true;
             throw e;
           }
           return donnees;
         });
-      }).then(function () {
-        if (!estTestInterne() && window._paq && typeof window._paq.push === 'function') {
-          window._paq.push(['trackEvent', 'lead', 'corrige-offert', matiere]);
+      }).then(function (donnees) {
+        if (!donnees.renvoye && !estTestInterne() && window._paq && typeof window._paq.push === 'function') {
+          window._paq.push(['trackEvent', 'lead', 'corrige-offert', corps.matiere]);
         }
         var succes = el('div', { 'class': 'tjd-co__succes', role: 'status', 'aria-live': 'polite' });
-        succes.appendChild(el('strong', null, TEXTES.succesTitre));
-        succes.appendChild(el('p', null, TEXTES.succes.replace('{email}', email)));
+        var titre = donnees.titreCorrige
+          ? (donnees.renvoye ? TEXTES.titreRenvoye : TEXTES.titreCorrige).replace('{titre}', donnees.titreCorrige)
+          : TEXTES.succesTitre;
+        succes.appendChild(el('strong', null, titre));
+        succes.appendChild(el('p', null, TEXTES.succes.replace('{email}', corps.email)));
+        if (donnees.suiteCorrige && (donnees.renvoye || suite.hidden)) succes.appendChild(el('a', {
+          href: donnees.suiteCorrige.url, 'class': 'tjd-co__bouton',
+          style: 'margin-top:10px;text-align:center;text-decoration:none'
+        }, donnees.suiteCorrige.texte));
+        if (donnees.renvoye) suite.remove();
         form.replaceWith(succes);
       }).catch(function (erreur) {
         bouton.disabled = false;
         bouton.textContent = TEXTES.bouton;
         statut.className = 'tjd-co__statut tjd-co__statut--erreur';
-        statut.textContent = (erreur && erreur.message429) || TEXTES.erreur;
-        if (erreur && erreur.suggestion) {
+        statut.textContent = erreur.messageLead || TEXTES.erreur;
+        if (erreur.renvoiPossible && corps.email === input.value.trim() && corps.matiere === select.value) {
+          var renvoi = el('button', { type: 'button' }, TEXTES.renvoyer);
+          renvoi.addEventListener('click', function () {
+            envoyer(Object.assign({}, corps, { renvoyerCorrige: true }));
+          });
+          statut.appendChild(renvoi);
+        }
+        if (erreur.suggestion) {
           statut.textContent = 'Le domaine de ton adresse ressemble à une faute de frappe. Tu peux choisir l’adresse à utiliser. ';
           var corriger = el('button', {type:'button'}, 'Utiliser '+erreur.suggestion), garder = el('button', {type:'button'}, 'Garder mon adresse');
           corriger.addEventListener('click', function(){input.value=erreur.suggestion;domaineConfirme='';form.requestSubmit();});
@@ -247,6 +264,14 @@
           statut.appendChild(corriger);statut.appendChild(garder);
         }
       });
+    }
+
+    form.addEventListener('submit', function (evenement) {
+      evenement.preventDefault();
+      if (!select.value) { select.focus(); select.reportValidity && select.reportValidity(); return; }
+      if (!input.value || !input.checkValidity()) { input.focus(); input.reportValidity && input.reportValidity(); return; }
+      var email = input.value.trim();
+      envoyer({ email: email, source: sourcePage, matiere: select.value, site: champPiege.value, confirmerDomaine: domaineConfirme === email });
     });
   }
 

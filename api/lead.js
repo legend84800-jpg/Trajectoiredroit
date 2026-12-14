@@ -11,7 +11,7 @@
 const { poserCookieContact } = require("./_contact-relance");
 const PRODUITS = require("./_produits");
 const ESSAI = require("./_essai-majeures");
-const { attributsExercice, suggestionEmail, emailDepuisAttributs, COMPTES } = require('./_corriges-exercices');
+const { attributsExercice, suggestionEmail, emailDepuisAttributs, EXERCICES, COMPTES } = require('./_corriges-exercices');
 const { SUJETS, sujetDe } = require('./_offres-matieres');
 // Produit de la même matière présenté à la dernière page du PDF offert (C40, 23/11/2026).
 const { offreDocument } = require('./_offre-pdf');
@@ -235,8 +235,48 @@ function corrigeDejaRecu(email, attributs, profil) {
 
 function messageCorrigeDejaRecu(titre) {
   return `Tu as déjà reçu un corrigé offert avec cette adresse, celui de « ${titre} ». `
-    + "Il se trouve dans ta boîte mail, sous le titre « Ton corrigé offert ». "
+    + "Dans ta boîte mail, l’objet commence par « Ton corrigé offert ». "
     + "Pour t’entraîner sur d’autres exercices, tu trouveras les corrigés réunis dans la compilation de chaque matière.";
+}
+
+function corrigeInitial(profil) {
+  const pdf = profil?.attributes?.CORRIGE_PDF;
+  if (!pdf) return null;
+  const exercice = Object.keys(EXERCICES).find(id => EXERCICES[id].pdf === pdf);
+  const attributs = exercice && attributsExercice(exercice);
+  if (attributs) return { attributs, tags: ["corrige-exercice", exercice] };
+  const matiere = Object.keys(CORRIGES_OFFERTS).find(id => matiereValide(id) && urlPdf(id) === pdf);
+  return matiere ? { attributs: attributsCorrige(matiere), tags: ["corrige-offert", matiere] } : null;
+}
+
+function titreCorrige(attributs, tags) {
+  return EXERCICES[tags[1]]?.titreCourt || attributs.CORRIGE_MATIERE;
+}
+
+function reponseCorrige(attributs, tags, renvoye = false) {
+  const resultat = { ok: true, envoye: true, titreCorrige: titreCorrige(attributs, tags), renvoye };
+  if (!attributs.CORRIGE_CAS) return resultat;
+  const matiere = attributs.MATIERE;
+  const semestreDeux = matiere === "dissertation-constit-l1-s2";
+  const params = new URLSearchParams({ produit: matiere });
+  if (semestreDeux) params.set("apercu", "sommaire");
+  resultat.suiteCorrige = {
+    url: "/corriges.html?" + params.toString() + "#recueil-selectionne",
+    texte: semestreDeux ? "Voir les sujets du semestre 2" : "Voir la compilation de corrigés",
+  };
+  return resultat;
+}
+
+function precisionCompilation(attributs, tags) {
+  const exercice = EXERCICES[tags[1]];
+  if (!exercice?.dansCompilation || exercice.hors_compilation) return "";
+  if (attributs.MATIERE === "dissertation-constit-l1-s1" && attributs.CORRIGE_CAS === "10") {
+    return "La compilation du semestre 1 contient le corrigé complet de ce sujet et neuf autres dissertations corrigées.";
+  }
+  if (attributs.MATIERE.startsWith("dissertation-") && attributs.CORRIGE_CAS === "10") {
+    return "La compilation contient le corrigé complet de ce sujet et neuf autres dissertations corrigées.";
+  }
+  return "La compilation contient le corrigé complet de cet exercice.";
 }
 
 async function envoyerCorrigeOffert(email, attributs, tags, apiKey) {
@@ -250,7 +290,11 @@ async function envoyerCorrigeOffert(email, attributs, tags, apiKey) {
       // contact@trajectoiredroit.com, jamais lue par Julien.
       replyTo: { email: "julien.prof1@gmail.com", name: "Julien" },
       templateId: 33,
-      params: attributs,
+      params: {
+        ...attributs,
+        CORRIGE_OBJET_TITRE: titreCorrige(attributs, tags),
+        CORRIGE_INCLUSION: precisionCompilation(attributs, tags),
+      },
       tags,
     }),
   });
@@ -258,6 +302,36 @@ async function envoyerCorrigeOffert(email, attributs, tags, apiKey) {
     const err = await resp.text();
     throw new Error(`Brevo ${resp.status}: ${err}`);
   }
+}
+
+async function traiterCorrige(req, res, body, email, apiKey, attributs, tags) {
+  if (typeof body.site === "string" && body.site.trim()) return res.status(200).json({ ok: true });
+  if (limiteAtteinte(ipVisiteur(req)) || limiteAtteinte("email:" + email)) {
+    return res.status(429).json({ error: "Trop de demandes. Réessaie dans quelques minutes." });
+  }
+  const profil = await lireProfil(email, apiKey);
+  const dejaRecu = corrigeDejaRecu(email, attributs, profil);
+  const premier = dejaRecu ? corrigeInitial(profil) : null;
+  if (body.renvoyerCorrige === true) {
+    if (!premier) {
+      return res.status(409).json({ error: "Le premier corrigé est momentanément indisponible. Réessaie dans quelques minutes." });
+    }
+    await envoyerCorrigeOffert(email, { ...premier.attributs, PRENOM: prenomDuContact(profil.attributes) },
+      [...premier.tags, "renvoi-corrige"], apiKey);
+    return res.status(200).json(reponseCorrige(premier.attributs, premier.tags, true));
+  }
+  if (dejaRecu) {
+    poserCookieContact(res, email);
+    return res.status(403).json({
+      error: messageCorrigeDejaRecu(premier ? titreCorrige(premier.attributs, premier.tags) : dejaRecu),
+      dejaRecu: true,
+      renvoiPossible: Boolean(premier),
+    });
+  }
+  const envoye = await livrerPdf(email, attributs, apiKey, a => envoyerCorrigeOffert(email, a, tags, apiKey), profil);
+  if (!envoye) return res.status(502).json({ error: "Inscription impossible pour le moment." });
+  poserCookieContact(res, email);
+  return res.status(200).json(reponseCorrige(attributs, tags));
 }
 
 function planValide(plan) {
@@ -848,21 +922,10 @@ async function handler(req, res) {
       return res.status(409).json({ error: 'Vérifie le domaine de ton adresse email.', suggestion: proposition });
     }
     if (body.exercice) {
-      const attributs = attributsExercice(String(body.exercice));
+      const exercice = String(body.exercice);
+      const attributs = attributsExercice(exercice);
       if (!attributs) return res.status(400).json({ error: 'Exercice inconnu.' });
-      if (typeof body.site === 'string' && body.site.trim()) return res.status(200).json({ ok: true });
-      if (limiteAtteinte(ipVisiteur(req)) || limiteAtteinte('email:' + email)) return res.status(429).json({ error: 'Trop de demandes. Réessaie dans quelques minutes.' });
-      const profilExercice = await lireProfil(email, apiKey);
-      const dejaExercice = corrigeDejaRecu(email, attributs, profilExercice);
-      if (dejaExercice) {
-        poserCookieContact(res, email);
-        return res.status(403).json({ error: messageCorrigeDejaRecu(dejaExercice), dejaRecu: true });
-      }
-      const envoye = await livrerPdf(email, attributs, apiKey, a =>
-        envoyerCorrigeOffert(email, a, ["corrige-exercice", String(body.exercice)], apiKey), profilExercice);
-      if (!envoye) return res.status(502).json({ error: "Inscription impossible pour le moment." });
-      poserCookieContact(res, email);
-      return res.status(200).json({ ok: true, envoye: true });
+      return await traiterCorrige(req, res, body, email, apiKey, attributs, ["corrige-exercice", exercice]);
     }
     if (body.fiche !== undefined && body.fiche !== null && body.fiche !== "") {
       const fiche = String(body.fiche).trim();
@@ -912,29 +975,7 @@ async function handler(req, res) {
       return;
     }
 
-    // Champ piège invisible du formulaire : un robot le remplit, un visiteur jamais.
-    if (typeof body.site === "string" && body.site.trim()) {
-      res.status(200).json({ ok: true });
-      return;
-    }
-
-    if (limiteAtteinte(ipVisiteur(req)) || limiteAtteinte("email:" + email)) {
-      res.status(429).json({ error: "Trop de demandes. Réessaie dans quelques minutes." });
-      return;
-    }
-
-    const attributs = attributsCorrige(matiere);
-    const profilMatiere = await lireProfil(email, apiKey);
-    const dejaMatiere = corrigeDejaRecu(email, attributs, profilMatiere);
-    if (dejaMatiere) {
-      poserCookieContact(res, email);
-      return res.status(403).json({ error: messageCorrigeDejaRecu(dejaMatiere), dejaRecu: true });
-    }
-    const envoye = await livrerPdf(email, attributs, apiKey, a =>
-      envoyerCorrigeOffert(email, a, ["corrige-offert", matiere], apiKey), profilMatiere);
-    if (!envoye) return res.status(502).json({ error: "Inscription impossible pour le moment." });
-    poserCookieContact(res, email);
-    res.status(200).json({ ok: true, envoye: true });
+    return await traiterCorrige(req, res, body, email, apiKey, attributsCorrige(matiere), ["corrige-offert", matiere]);
   } catch (err) {
     console.error("lead handler error:", err);
     res.status(500).json({ error: "Une erreur est survenue." });

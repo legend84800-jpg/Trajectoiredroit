@@ -78,7 +78,14 @@ test('chaque PDF est envoyé par le site avant le déclenchement du suivi', asyn
       listesExistantes = index === 1 ? [3, 17] : [];
       res = await demander(demande);
       assert.equal(res.code, 200);
-      assert.deepEqual(res.data, { ok: true, envoye: true });
+      if (clePdf === 'CORRIGE_PDF') {
+        assert.equal(res.data.ok, true);
+        assert.equal(res.data.envoye, true);
+        assert.equal(res.data.renvoye, false);
+        assert.ok(res.data.titreCorrige);
+      } else {
+        assert.deepEqual(res.data, { ok: true, envoye: true });
+      }
       const routes = ['/v3/contacts/' + encodeURIComponent(demande.email), '/v3/contacts', '/v3/smtp/email'];
       if (listesExistantes.length === 0) routes.push('/v3/contacts');
       assert.deepEqual(appels.map(appel => appel.route), routes);
@@ -93,6 +100,7 @@ test('chaque PDF est envoyé par le site avant le déclenchement du suivi', asyn
         assert.equal(mail.templateId, 33);
         assert.equal(mail.params.CORRIGE_PDF, contact.attributes.CORRIGE_PDF);
         assert.equal(mail.params.PRENOM, 'Camille');
+        assert.equal(mail.params.CORRIGE_OBJET_TITRE, res.data.titreCorrige);
       } else if (clePdf === 'PLAN_PDF') {
         assert.equal(mail.templateId, 70);
         assert.equal(mail.htmlContent, undefined);

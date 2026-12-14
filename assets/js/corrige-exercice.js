@@ -16,26 +16,70 @@
     form.appendChild(el('a',{href:'/confidentialite.html','class':'tjd-co__rgpd'},'Politique de confidentialité'));
     var status=el('p',{role:'status','aria-live':'polite','class':'tjd-co__statut'});form.appendChild(status);
     var confirme='';input.addEventListener('input',function(){confirme='';status.textContent='';});
-    function envoyer(){
-      if(!input.checkValidity()){input.reportValidity();return;}button.disabled=true;button.textContent='Envoi…';status.textContent='';
-      var email=input.value.trim().toLowerCase();
-      var req=interne()?Promise.resolve({ok:true,json:function(){return Promise.resolve({ok:true});}}):fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,exercice:id,site:piege.value,confirmerDomaine:confirme===email})});
-      req.then(function(r){return r.json().then(function(d){
-        if(r.status===409&&d.suggestion){
-          button.disabled=false;button.textContent=libelle;status.appendChild(document.createTextNode('Le domaine de ton adresse ressemble à une faute de frappe. Tu peux choisir l’adresse à utiliser. '));
-          var corriger=el('button',{type:'button','class':'btn btn--outline'},'Utiliser '+d.suggestion),garder=el('button',{type:'button','class':'btn btn--outline'},'Garder mon adresse');
-          corriger.addEventListener('click',function(){input.value=d.suggestion;confirme='';envoyer();});garder.addEventListener('click',function(){confirme=email;envoyer();});status.appendChild(corriger);status.appendChild(garder);return;
-        }
-        if(!r.ok)throw new Error(d.error||'L’envoi a échoué. Tu peux réessayer dans quelques minutes.');
-        carte.textContent='';carte.appendChild(el('h3',{'class':'tjd-co__titre'},'Ton corrigé est envoyé.'));
-        carte.appendChild(el('p',null,'Tu vas recevoir le PDF de « '+bloc.dataset.titre+' » à l’adresse '+email+'. Tu peux aussi vérifier les spams et l’onglet Promotions.'));
-        var suite = bloc.dataset.tjdSuite && document.getElementById(bloc.dataset.tjdSuite);
-        if (suite && suite.content) carte.appendChild(suite.content.cloneNode(true));
-        if(!interne()&&window._paq)window._paq.push(['trackEvent','Lead','CorrigeExercice',id]);
-        if(!interne()&&typeof window.gtag==='function')window.gtag('event','generate_lead',{lead_source:'corrige-exercice',exercice:id});
-      });}).catch(function(e){button.disabled=false;button.textContent=libelle;status.textContent=e.message;});
+    function soumettre() {
+      if (!input.checkValidity()) { input.reportValidity(); return; }
+      var email = input.value.trim().toLowerCase();
+      envoyer({ email: email, exercice: id, site: piege.value, confirmerDomaine: confirme === email });
     }
-    form.addEventListener('submit',function(e){e.preventDefault();envoyer();});carte.appendChild(form);bloc.textContent='';bloc.appendChild(carte);
+
+    async function envoyer(corps) {
+      if (button.disabled) return;
+      button.disabled = true;
+      button.textContent = 'Envoi…';
+      status.textContent = '';
+      var simulation = interne();
+      try {
+        var d = {};
+        if (!simulation) {
+          var r = await fetch('/api/lead', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(corps)
+          });
+          d = await r.json();
+          if (r.status === 409 && d.suggestion) {
+            status.textContent = 'Le domaine de ton adresse ressemble à une faute de frappe. Tu peux choisir l’adresse à utiliser. ';
+            var corriger = el('button', { type: 'button', 'class': 'btn btn--outline' }, 'Utiliser ' + d.suggestion);
+            var garder = el('button', { type: 'button', 'class': 'btn btn--outline' }, 'Garder mon adresse');
+            corriger.addEventListener('click', function () { input.value = d.suggestion; confirme = ''; soumettre(); });
+            garder.addEventListener('click', function () { confirme = corps.email; soumettre(); });
+            status.appendChild(corriger);
+            status.appendChild(garder);
+            return;
+          }
+          if (r.status === 403 && d.renvoiPossible && corps.email === input.value.trim().toLowerCase()) {
+            status.textContent = d.error;
+            var renvoi = el('button', { type: 'button', 'class': 'btn btn--outline' }, 'Renvoyer le corrigé déjà reçu');
+            renvoi.addEventListener('click', function () {
+              envoyer(Object.assign({}, corps, { renvoyerCorrige: true }));
+            });
+            status.appendChild(renvoi);
+            return;
+          }
+          if (!r.ok) throw new Error(d.error || 'L’envoi a échoué. Tu peux réessayer dans quelques minutes.');
+        }
+        var titre = d.titreCorrige || bloc.dataset.titre;
+        carte.textContent = '';
+        carte.appendChild(el('h3', {'class':'tjd-co__titre'}, titre
+          ? 'Ton corrigé « ' + titre + ' » est ' + (d.renvoye ? 'renvoyé.' : 'envoyé.')
+          : 'Ton corrigé est envoyé.'));
+        carte.appendChild(el('p', null, 'Le PDF part à l’adresse ' + corps.email + '. Tu peux aussi vérifier les spams et l’onglet Promotions.'));
+        var suite = !d.renvoye && bloc.dataset.tjdSuite && document.getElementById(bloc.dataset.tjdSuite);
+        if (suite && suite.content) carte.appendChild(suite.content.cloneNode(true));
+        else if (d.suiteCorrige) carte.appendChild(el('a', {
+          href: d.suiteCorrige.url, 'class': 'btn btn--primary'
+        }, d.suiteCorrige.texte));
+        if (simulation || d.renvoye) return;
+        if (window._paq) window._paq.push(['trackEvent','Lead','CorrigeExercice',id]);
+        if (typeof window.gtag === 'function') window.gtag('event','generate_lead',{lead_source:'corrige-exercice',exercice:id});
+      } catch (e) {
+        status.textContent = e.message;
+      } finally {
+        button.disabled = false;
+        button.textContent = libelle;
+      }
+    }
+    form.addEventListener('submit',function(e){e.preventDefault();soumettre();});carte.appendChild(form);bloc.textContent='';bloc.appendChild(carte);
   }
   function init(){document.querySelectorAll('[data-exercice]').forEach(monter);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
