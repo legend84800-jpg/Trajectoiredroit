@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>Arrêt Arrighi (1936) : la loi-écran et le juge administratif</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="L’arrêt Arrighi de 1936 expliqué : pourquoi le Conseil d’État refuse de contrôler une loi et comment naît la théorie de la loi-écran, avec ses limites.">
+  <link rel="canonical" href="https://trajectoiredroit.com/arret-arrighi-1936-explique.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Arrêt Arrighi (1936) : la loi-écran et le juge administratif">
+  <meta property="og:description" content="L’arrêt Arrighi de 1936 expliqué : pourquoi le Conseil d’État refuse de contrôler une loi et comment naît la théorie de la loi-écran, avec ses limites.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/arret-arrighi-1936-explique.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/arret-arrighi-1936-explique.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Arrêt Arrighi (1936) : la loi-écran et le juge administratif">
+  <meta name="twitter:description" content="L’arrêt Arrighi de 1936 expliqué : pourquoi le Conseil d’État refuse de contrôler une loi et comment naît la théorie de la loi-écran, avec ses limites.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/arret-arrighi-1936-explique.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Arrêt Arrighi (1936) : le juge administratif applique la loi sans juger sa constitutionnalité",
+      "description": "L’arrêt Arrighi de 1936 expliqué : pourquoi le Conseil d’État refuse de contrôler une loi et comment naît la théorie de la loi-écran, avec ses limites.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit pénal à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "L’arrêt Arrighi du Conseil d’État du 6 novembre 1936 et la théorie de la loi-écran"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/arret-arrighi-1936-explique.html"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/arret-arrighi-1936-explique.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://trajectoiredroit.com/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Arrêt Arrighi expliqué",
+          "item": "https://trajectoiredroit.com/arret-arrighi-1936-explique.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Que dit l’arrêt Arrighi, en résumé ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le Conseil d’État juge, le 6 novembre 1936, que le moyen tiré de l’inconstitutionnalité d’une loi n’est pas de nature à être discuté devant lui. Le juge administratif applique donc la loi sans juger sa conformité à la Constitution. La jurisprudence en a ensuite déduit que la loi protège les actes qui l’appliquent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qu’est-ce que la théorie de la loi-écran ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En droit administratif, la loi-écran est le nom que la doctrine donne à la protection que la loi accorde aux actes administratifs qui se contentent de l’appliquer. Le juge administratif refuse de contrôler la conformité de ces actes à la Constitution, parce que le faire reviendrait à contrôler la loi elle-même."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "L’arrêt Arrighi est-il encore valable depuis la QPC ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, sur un point, car le juge administratif ne juge toujours pas lui-même la loi. Depuis le 1er mars 2010, un justiciable peut toutefois poser une question prioritaire de constitutionnalité. Le Conseil d’État décide alors s’il la renvoie au Conseil constitutionnel, et le Conseil constitutionnel peut abroger la loi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment citer l’arrêt Arrighi en copie ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Conseil d’État, Section, 6 novembre 1936, Arrighi, requête n° 41221, Recueil Lebon p. 966. Dans un devoir, on écrit le plus souvent « CE, Sect., 6 novembre 1936, Arrighi »."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=a4ca1e5b">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="exodroit.html" role="menuitem"><span aria-hidden="true">🤖</span> ExoDroit IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 199 € au lieu de 209,83 €, 5 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-5 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 32 ressources, 199 € au lieu de 394,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">394,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 38 ressources, 229 € au lieu de 479,62 €, 52 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-52 %</span></span>
+                    <span class="megamenu__pack-tile-meta">38 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">479,62 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#une-seance" role="menuitem" data-formule-cours="formule-cours-1">
+              <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span>
+              <span><strong>1 séance</strong> <small>104 €</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn, WhatsApp</small></span></a>
+            <a class="dropdown__item" href="ambassadeurs.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-target"/></svg></span><span><strong>Devenir ambassadeur</strong></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="exodroit.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>ExoDroit IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="ambassadeurs.html"><span class="mobile-nav__item-icon" aria-hidden="true">🤝</span><span>Devenir ambassadeur</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">Arrêt Arrighi (1936) : le juge administratif applique la loi sans juger sa constitutionnalité</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">Le 6 novembre 1936, dans l’arrêt Arrighi, le Conseil d’État refuse de discuter l’argument d’un fonctionnaire qui soutient qu’une loi viole la Constitution. Le juge administratif applique donc les lois sans juger leur conformité à la Constitution. Une loi protège aussi contre ce contrôle les actes qui l’appliquent, comme un écran, et la doctrine (les juristes qui écrivent sur le droit) parle pour cette raison de théorie de la loi-écran.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--outline btn--lg" href="#solution">Lire la solution →</a>
+<a class="btn btn--primary btn--lg" href="#copie">Voir le cas pratique corrigé sur la page</a>
+</div>
+<div data-tjd-pdf-offert="matiere" data-id="cas-pratique-da-l2-s1" data-titre="Un cas pratique corrigé en droit administratif L2 S1, en PDF" data-texte="Je t&#x27;envoie par email l&#x27;énoncé et le début de sa correction, rédigée comme une copie de partiel. Tu peux ainsi t&#x27;entraîner sur papier, puis comparer ta réponse avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-arrighi-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual"><img src="assets/covers/fiche-da-l2-s1.webp?v=dossier-universitaire-20260915" alt="Couverture de la fiche complète Droit administratif L2, semestre 1, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async"></div>
+<div>
+<p class="conversion-offer__eyebrow">Droit administratif L2, semestre 1</p>
+<h2 class="conversion-offer__title" id="offre-arrighi-titre">La loi-écran et le contrôle de constitutionnalité dans la fiche de droit administratif</h2>
+<p class="conversion-offer__summary"><strong>Le chapitre 11 de la fiche complète traite les sources constitutionnelles du droit administratif.</strong> Sa troisième partie explique la théorie de la loi-écran à partir de l’arrêt Arrighi, puis donne les quatre cas où l’écran ne protège plus l’acte. Les majeures préparées proposent ensuite, dans la majeure 4, la règle déjà rédigée condition par condition, avec l’arrêt Société Smanor de 1986 pour exemple.</p>
+<ul class="conversion-offer__benefits">
+<li>122 pages pour le semestre 1, avec les grands arrêts expliqués</li>
+<li>Accès à vie et mises à jour comprises</li>
+</ul>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/2026-11-30/fiche-da-l2-s1/8698a0304a7f-p089.webp","assets/apercus/finition-20261114/fiche-da-l2-s1/507acea54720-p119.webp"]' data-apercu-title="Droit administratif · L2 S1 · Fiche complète" data-apercu-price="14,99 €" data-apercu-cta="fiche-da-l2-s1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu de la fiche complète</button>
+<div class="conversion-offer__choices">
+<button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="fiche-da-l2-s1">Acheter la fiche complète · 14,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="maj-da-l2-s1">Acheter les majeures préparées · 14,99 €</button>
+</div>
+<p class="conversion-offer__note">Si tu hésites entre les deux PDF, la fiche complète sert à revoir tout le cours, et les majeures préparées servent à rédiger la règle au début d’un cas pratique. La <a href="droit-administratif-l2.html">page du droit administratif L2</a> présente tous les supports.</p>
+<div data-tjd-avis data-matiere="da-l2"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="arret-arrighi">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#mots">Quatre mots à connaître</a></li>
+<li><a href="#essentiel">L’arrêt Arrighi en bref</a></li>
+<li><a href="#faits">Les faits, une mise à la retraite d’office pour réduire les dépenses</a></li>
+<li><a href="#procedure">La procédure, une requête portée devant le Conseil d’État</a></li>
+<li><a href="#arguments">Ce que chaque partie défend</a></li>
+<li><a href="#probleme">Le problème de droit</a></li>
+<li><a href="#solution">La solution du Conseil d’État</a></li>
+<li><a href="#sens">Pourquoi une loi fait écran</a></li>
+<li><a href="#portee">La portée, de 1968 à 2025</a></li>
+<li><a href="#critique">Les arguments pour et contre la solution</a></li>
+<li><a href="#copie">L’utiliser dans une copie</a></li>
+<li><a href="#erreurs">Les erreurs à éviter</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/arret-arrighi-1936-explique.webp" srcset="assets/blog/arret-arrighi-1936-explique-640.webp 640w, assets/blog/arret-arrighi-1936-explique.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Un bureau de fonctionnaire des années 1930, avec une machine à écrire et une pile de dossiers attachés par une sangle." width="1200" height="675" decoding="async"></figure>
+
+<h2 id="mots">Quatre mots à connaître avant de lire l’arrêt</h2>
+<ul>
+<li><strong>Le contrôle de constitutionnalité</strong> est la vérification qu’une règle respecte la Constitution, le texte placé au sommet des règles de droit d’un pays. En 1936, la Constitution se compose des lois constitutionnelles de 1875. Le Conseil constitutionnel, qui contrôle aujourd’hui les lois, n’existe pas encore, puisque la Constitution de 1958 le crée.</li>
+<li><strong>Un moyen</strong> est un argument juridique qu’un requérant avance pour obtenir l’annulation d’une décision, par exemple « cette décision viole telle règle ». Le juge répond à chaque moyen.</li>
+<li><strong>Une habilitation</strong> est l’autorisation que donne une loi au Gouvernement de prendre des décrets dans un domaine que le Parlement règle d’ordinaire lui-même. Le Gouvernement reçoit alors des pouvoirs exceptionnels, et la loi qui les lui donne fixe leur limite.</li>
+<li><strong>Une mise à la retraite d’office</strong> est la décision par laquelle l’administration met un fonctionnaire à la retraite sans qu’il l’ait demandé. Le fonctionnaire reçoit alors une pension.</li>
+</ul>
+
+<h2 id="essentiel">Que dit l’arrêt Arrighi ?</h2>
+<p>La Section du contentieux est un groupe de juges du Conseil d’État qui se réunit pour juger les affaires importantes. Le 6 novembre 1936, elle rejette la requête d’Arrighi, un fonctionnaire que le ministre de la guerre a mis à la retraite d’office. Arrighi soutient que la loi sur laquelle repose cette décision viole la Constitution, mais le Conseil d’État refuse de discuter ce moyen. Le juge administratif refuse encore aujourd’hui de contrôler la constitutionnalité d’une loi en dehors de la question prioritaire de constitutionnalité, par exemple dans une décision du 21 octobre 2025.</p>
+<p>Pour comprendre ce refus, pars de la règle normale. Le juge administratif contrôle les actes de l’administration, par exemple un décret ou la décision individuelle d’un ministre. Il peut notamment vérifier qu’un acte respecte la Constitution. Prends maintenant un acte qui se contente d’appliquer une loi, sans rien y ajouter. Comme cet acte reprend seulement ce que dit la loi, l’annuler pour inconstitutionnalité reviendrait à dire que la loi elle-même viole la Constitution. Or le Conseil d’État juge en 1936 que le moyen tiré de l’inconstitutionnalité d’une loi ne peut pas être discuté devant lui. Il ne peut donc pas contrôler l’acte pour ce motif.</p>
+<p>La loi protège ainsi l’acte, comme un écran placé entre la Constitution et lui. La doctrine a donné à cette protection le nom de théorie de la loi-écran. Le mot « écran » ne figure pourtant pas dans l’arrêt Arrighi. La décision dit seulement que le moyen tiré de l’inconstitutionnalité de la loi ne peut pas être discuté devant le Conseil d’État. L’écran est le nom que la doctrine donne à la conséquence que la jurisprudence a tirée de ce refus pour les actes qui appliquent la loi.</p>
+
+<div class="key-callout">
+<div class="key-callout__label"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg>À retenir</div>
+<p>L’arrêt Arrighi contient deux solutions, et la jurisprudence en a tiré une troisième. D’abord, le juge administratif refuse de contrôler la constitutionnalité d’une loi, autrement dit de vérifier qu’elle respecte la Constitution. Ensuite, il continue de contrôler la légalité de l’acte, par exemple si le ministre a respecté la loi. Plus tard, la jurisprudence en déduit qu’un acte qui se contente d’appliquer cette loi échappe lui aussi à ce contrôle de constitutionnalité, car annuler cet acte pour inconstitutionnalité reviendrait à juger la loi elle-même. Aujourd’hui, la conformité de la loi à la Constitution reste hors du contrôle du juge administratif.</p>
+</div>
+
+<div class="case-timeline">
+<div class="case-timeline__step">
+<div class="case-timeline__dot"></div>
+<div class="case-timeline__date">1934</div>
+<div class="case-timeline__label">La loi et les décrets</div>
+<p class="case-timeline__text">Une loi autorise le Gouvernement à prendre des mesures d’économie. Deux décrets modifient les règles de retraite des fonctionnaires.</p>
+</div>
+<div class="case-timeline__step">
+<div class="case-timeline__dot"></div>
+<div class="case-timeline__date">Avant novembre 1936</div>
+<div class="case-timeline__label">La retraite d’office et la procédure</div>
+<p class="case-timeline__text">Le ministre de la guerre applique le second décret à Arrighi et le met à la retraite d’office. Arrighi attaque cette décision devant le Conseil d’État. Un membre du Conseil d’État, le commissaire du gouvernement Latournerie, propose une solution à la Section du contentieux, puis la Section statue.</p>
+</div>
+<div class="case-timeline__step">
+<div class="case-timeline__dot"></div>
+<div class="case-timeline__date">6 novembre 1936</div>
+<div class="case-timeline__label">La décision</div>
+<p class="case-timeline__text">La Section du contentieux rejette la requête. Elle refuse de discuter le moyen tiré de l’inconstitutionnalité de la loi.</p>
+</div>
+<div class="case-timeline__step">
+<div class="case-timeline__dot"></div>
+<div class="case-timeline__date">Depuis 1936</div>
+<div class="case-timeline__label">La portée</div>
+<p class="case-timeline__text">L’écran de la loi reçoit des limites. Depuis le 1er mars 2010, la question prioritaire de constitutionnalité (QPC) permet à une personne engagée dans un procès de demander que le Conseil constitutionnel juge la loi.</p>
+</div>
+</div>
+
+<h2 id="faits">Les faits, un fonctionnaire mis à la retraite d’office pour réduire les dépenses de l’État</h2>
+<p>En 1934, l’État cherche à rétablir l’équilibre de son budget. Le Parlement vote donc l’article 36 de la loi du 28 février 1934, qui autorise le Gouvernement à prendre « les mesures d’économie qu’exigera l’équilibre du budget ». Cette loi, que la doctrine qualifie de loi de pleins pouvoirs, est une habilitation. Elle s’inscrit en outre dans la politique d’économies que le gouvernement de Gaston Doumergue mène en 1934.</p>
+<p>Sur ce fondement, le Gouvernement prend deux décrets, le 4 avril puis le 10 mai 1934. Ces deux décrets changent les règles de la retraite des fonctionnaires. L’article 2 du second prévoit que « pourront être mis à la retraite d’office, avec droit à pension d’ancienneté, les fonctionnaires justifiant d’un nombre d’années de service au moins égal au minimum exigé », sans condition d’âge. Autrement dit, l’administration peut mettre à la retraite, avant l’âge normal, un fonctionnaire qui a assez d’années de service.</p>
+<p>Arrighi a quitté l’armée, et il compte au total plus de trente ans de services, civils et militaires additionnés. Le ministre de la guerre le met donc à la retraite d’office, avec droit à pension d’ancienneté, en appliquant l’article 2 du décret du 10 mai 1934.</p>
+<p>Arrighi veut donc faire annuler cette décision. Il reproche au ministre d’avoir appliqué un décret qui repose sur une loi contraire aux lois constitutionnelles, et il soutient en outre que ce décret ne s’applique pas à lui. Ces faits mettent trois règles en chaîne. Un acte individuel, la mise à la retraite, applique un décret, et ce décret applique une loi. Arrighi s’en prend à la loi, qui est la règle la plus élevée de cette chaîne.</p>
+
+<h2 id="procedure">La procédure, une requête portée devant le Conseil d’État</h2>
+<p>Arrighi attaque d’abord devant le Conseil d’État la décision individuelle par laquelle le ministre de la guerre le met à la retraite d’office. Il invoque contre cette décision l’illégalité des décrets de 1934 qu’elle applique. Ce moyen s’appelle l’<a href="l-exception-d-illegalite-et-la-theorie-de-l-ecran.html">exception d’illégalité</a>. Le requérant attaque une décision individuelle et soutient, pour la faire annuler, que le décret qu’elle applique est illégal. Son argument principal vise toutefois la loi qui autorise ces décrets.</p>
+<p>La décision est rendue par la Section du contentieux. Le commissaire du gouvernement Roger Latournerie, que l’on appelle aujourd’hui rapporteur public, est un membre du Conseil d’État. Avant que la Section statue, il propose une solution aux juges dans ses conclusions. En outre, ces conclusions sont publiées dans le Dalloz de 1938, avec une note de Charles Eisenmann. Latournerie y recommande de ne pas étendre le contrôle du Conseil d’État au-delà des actes administratifs. La Section suit ensuite cette recommandation en écartant le moyen d’Arrighi, mais l’arrêt ne reprend pas les raisons que Latournerie donne.</p>
+<p>Une institutrice, Mme veuve Coudert, mise elle aussi à la retraite d’office en application des mêmes décrets, avait formé un recours du même type. Le Conseil d’État juge son affaire dans l’arrêt Veuve Coudert, qui applique la même solution.</p>
+
+<h2 id="arguments">Ce que chaque partie défend</h2>
+<p>Les arguments des parties se déduisent de la décision, qui répond à trois groupes de moyens.</p>
+<p><strong>Premier moyen d’Arrighi, la loi viole les lois constitutionnelles.</strong> Il soutient que l’article 36 de la loi du 28 février 1934, « en vertu duquel ont été pris les décrets des 4 avr. et 10 mai 1934 », serait contraire aux lois constitutionnelles. Si cet article viole les lois constitutionnelles, les décrets perdent leur base valable, et la mise à la retraite aussi. La décision ne précise pas l’argument, mais les conclusions du commissaire du gouvernement Latournerie, que rapporte le professeur Olivier Beaud dans un article de 2024, l’expliquent. En effet, Arrighi estime que le Parlement ne pouvait pas confier au Gouvernement son pouvoir de faire la loi.</p>
+<p><strong>Deuxième moyen, le Gouvernement a dépassé ses pouvoirs.</strong> Le Conseil d’État répond que le Gouvernement n’a pas excédé les pouvoirs exceptionnels que la loi lui donnait. Cette réponse laisse penser qu’Arrighi soutenait que les décrets allaient plus loin que l’habilitation, puisque le Gouvernement aurait modifié les règles de retraite alors que la loi l’autorisait seulement à faire des économies.</p>
+<p><strong>Troisième moyen, le décret ne s’applique pas à Arrighi.</strong> Arrighi soutient aussi que l’article 2 du décret du 10 mai 1934 ne s’applique pas à lui, parce qu’il n’a pas accompli trente ans de services depuis qu’il a quitté l’armée. Selon lui, seuls ses services civils comptent.</p>
+<p><strong>La défense de l’administration.</strong> La décision ne rapporte pas les observations du ministre de la guerre, mais sa position se déduit de la solution. Il défend donc sans doute que le moyen tiré de l’inconstitutionnalité de la loi ne peut pas être discuté. Il soutient sans doute aussi que le décret respecte la loi d’habilitation et que les services militaires s’ajoutent aux services civils pour calculer les trente ans.</p>
+
+<h2 id="probleme">Le problème de droit</h2>
+<p>Un fonctionnaire conteste une décision prise en application d’un décret, qui applique lui-même une loi, et il soutient que cette loi viole la Constitution. Le juge administratif peut-il vérifier que cette loi respecte la Constitution et, s’il constate qu’elle ne la respecte pas, annuler la décision ?</p>
+
+<h2 id="solution">La solution du Conseil d’État</h2>
+<p>Le Conseil d’État rejette la requête d’Arrighi. Il répond en trois temps, dans l’ordre des moyens, et le premier temps est celui que les manuels retiennent.</p>
+
+<div class="citation-box">
+<p class="citation-box__label">Le considérant de principe de l’arrêt Arrighi</p>
+<blockquote>« Considérant qu’en l’état actuel du droit public français, ce moyen n’est pas de nature à être discuté devant le Conseil d’État statuant au contentieux ; »</blockquote>
+<cite>Conseil d’État, Section, 6 novembre 1936, Arrighi, req. n° 41221, Rec. p. 966</cite>
+</div>
+
+<p>Le « moyen » dont parle ce considérant est celui que l’arrêt énonce juste avant, selon lequel l’article 36 de la loi du 28 février 1934 serait contraire aux lois constitutionnelles. Le Conseil d’État refuse de discuter ce moyen. Il ne dit donc rien de la conformité de l’article 36 aux lois constitutionnelles, car les mots « en l’état actuel du droit public français » renvoient seulement à l’état du droit en 1936.</p>
+<p>La Cour de cassation refuse d’ailleurs, à cette époque, de contrôler elle aussi la constitutionnalité des lois. L’expression « en l’état actuel » figure déjà un an plus tôt dans l’arrêt Dame Weiss du 23 novembre 1935, où le Conseil d’État constate que les femmes n’ont pas le droit de vote. Daniel Labetoulle relève cet emploi, et Olivier Beaud y voit le signe qu’une évolution du droit était possible. En effet, cette évolution a lieu en 1944, neuf ans après l’arrêt Dame Weiss, quand les femmes obtiennent le droit de vote.</p>
+<p>Le Conseil d’État examine ensuite les « autres moyens ». Il lit l’article 36 « compte tenu des conditions dans lesquelles il a été voté » et il juge que le législateur a voulu permettre « toutes les réformes susceptibles de conduire à une réduction des charges financières de l’État ». Il en conclut que le Gouvernement, en modifiant « dans un intérêt d’économie » la législation sur la mise à la retraite des fonctionnaires, « n’a pas excédé les pouvoirs exceptionnels » que la loi lui donnait. Cette réponse montre ainsi que le Conseil d’État contrôle bien les décrets. Il vérifie en effet qu’ils respectent la loi qui les autorise, et il refuse seulement de juger cette loi par rapport à la Constitution.</p>
+<p>Le Conseil d’État répond enfin au troisième moyen, selon lequel l’article 2 du décret du 10 mai 1934 ne s’applique pas à Arrighi. Il juge que, d’après l’article 12 de la loi du 14 avril 1924, les services militaires comptent aussi, avec les services civils, pour déterminer le droit à pension. Or Arrighi compte plus de trente ans de services civils et militaires. Le ministre de la guerre a donc pu légalement le mettre à la retraite d’office. L’article 1er de l’arrêt rejette la requête.</p>
+
+<div class="article-produit-inline" data-emplacement="milieu-majeures">
+<img class="article-produit-inline__thumb" src="assets/majeures/administratif-l2s1-couleur.webp" width="60" height="80" alt="Couverture des majeures préparées de droit administratif L2 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Majeures préparées</p>
+<p class="article-produit-inline__title">Droit administratif L2 S1</p>
+<p class="article-produit-inline__meta">La majeure 4, consacrée à la loi-écran, pose la règle, puis l’exception de la loi-écran, qu’elle décompose en trois conditions. Elle illustre ces conditions avec l’arrêt Arrighi et l’arrêt Société Smanor de 1986. Elle donne ensuite les trois cas où le juge contrôle directement l’acte, dont l’écran transparent de l’arrêt Quintin.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="maj-da-l2-s1">Acheter les majeures préparées · 14,99 €</button>
+</div>
+</div>
+
+<h2 id="sens">Pourquoi une loi fait-elle écran entre la Constitution et l’acte administratif ?</h2>
+<p>En 1936, le Parlement vote la loi et le juge administratif l’applique. L’arrêt ne motive pas son refus, et les raisons se trouvent dans les conclusions du commissaire du gouvernement Latournerie. Latournerie invoque d’abord la <a href="la-separation-des-pouvoirs.html">séparation des pouvoirs</a>, que proclame l’article 16 de la Déclaration de 1789, article qu’Arrighi invoque expressément. Il rappelle ensuite qu’en France ce principe est entièrement dominé par la souveraineté de la loi, c’est-à-dire par la souveraineté du Parlement qui vote la loi. Pour les révolutionnaires, un contrôle de la loi par un juge aurait été un « scandale ».</p>
+<p>Enfin, son argument central est que le Parlement « reste l’expression de la volonté générale et ne relève à ce titre que de lui-même et de cette même volonté ». Selon Olivier Beaud, Latournerie juge ainsi déraisonnable qu’un juge s’oppose au Parlement, plus encore qu’à la loi elle-même.</p>
+<p>Reprends maintenant le raisonnement qui protège l’acte, étape par étape, avec l’affaire Arrighi. D’abord, la mise à la retraite applique le décret du 10 mai 1934, qui applique lui-même l’article 36 de la loi du 28 février 1934. Ensuite, Arrighi soutient que cet article viole la Constitution. Pour annuler la mise à la retraite, le Conseil d’État devrait donc constater que l’article 36 viole la Constitution. Or il refuse de discuter ce moyen. Il ne peut par conséquent pas annuler la mise à la retraite pour ce motif.</p>
+<p>Le mot « écran » arrive plus tard. Il apparaît en 1950, dans les conclusions du commissaire du gouvernement Bernard Agid sur l’arrêt Fédération nationale de l’éclairage et des forces motrices. Le professeur Jean Rivero reprend ensuite l’image en 1951 dans un article. Olivier Beaud date ainsi de 1950 la naissance de la théorie de la loi-écran.</p>
+<p>Ce raisonnement s’applique seulement quand l’acte se contente d’appliquer la loi. Si l’administration ajoute une règle de son choix, le juge peut contrôler cette règle, car elle ne vient plus de la loi. Quatre situations se présentent quand une loi est en jeu.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Ce que le juge administratif fait selon l’argument du requérant" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Ce que le requérant soutient</th><th scope="col">Ce que fait le juge administratif</th><th scope="col">Décision ou texte à citer</th></tr></thead>
+<tbody>
+<tr><th scope="row">Un acte administratif pris en application d’une loi, sans rien y ajouter, viole la Constitution.</th><td>Il refuse de contrôler l’acte pour ce motif, car la loi fait écran.</td><td>CE, Section, 6 novembre 1936, Arrighi.</td></tr>
+<tr><th scope="row">La loi elle-même viole la Constitution.</th><td>Il ne juge pas la loi. Depuis 2010, un tribunal administratif peut transmettre la question prioritaire de constitutionnalité au Conseil d’État, qui décide s’il la renvoie au Conseil constitutionnel.</td><td>Article 61-1 de la Constitution.</td></tr>
+<tr><th scope="row">Un acte qui ajoute à la loi viole la Constitution, ou la loi ne fixe pas le point contesté.</th><td>Il contrôle l’acte par rapport à la Constitution, car le choix vient de l’administration.</td><td>CE, 17 mai 1991, Quintin. CE, Assemblée, 12 juillet 2013, Fédération nationale de la pêche en France.</td></tr>
+<tr><th scope="row">La loi viole un traité.</th><td>Il compare la loi au traité et peut l’écarter dans le litige.</td><td>CE, Assemblée, 20 octobre 1989, <a href="arret-nicolo-explique.html">Nicolo</a>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Quand le requérant invoque la Constitution, l’écran subsiste, mais le juge contrôle directement l’acte qui ajoute à la loi, et la question prioritaire de constitutionnalité permet de contester la loi elle-même. Quand le requérant invoque un traité, l’écran a disparu depuis l’arrêt Nicolo.</p>
+
+<h2 id="portee">La portée de l’arrêt, de 1968 à 2025</h2>
+<p>Le refus de 1936 connaît des limites, mais il subsiste quand le requérant invoque la Constitution.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Décisions qui précisent l’écran de la loi" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Décision</th><th scope="col">Ce que le Conseil d’État juge</th><th scope="col">Ce que tu en retiens</th></tr></thead>
+<tbody>
+<tr><th scope="row">CE, Section, 1er mars 1968, Syndicat général des fabricants de semoules de France, n° 62814</th><td>Un syndicat demande l’annulation de décisions du ministre de l’agriculture qui autorisent l’importation de semoules d’Algérie sans le prélèvement que prévoit un règlement, texte adopté par la Communauté économique européenne. Le Conseil d’État constate qu’une ordonnance du 19 septembre 1962, qui a valeur de loi, fait obstacle à ce prélèvement, et il rejette la requête. Cette ordonnance est postérieure à ce règlement, et le Conseil d’État ne l’écarte pas.</td><td>La loi postérieure fait aussi écran entre le juge et la norme européenne invoquée, ici un règlement. Cette variante de l’écran dure jusqu’en 1989.</td></tr>
+<tr><th scope="row">CE, Assemblée, 20 octobre 1989, Nicolo, n° 108243</th><td>Un requérant conteste l’élection des représentants français au Parlement européen, parce que des citoyens français d’outre-mer y ont participé comme électeurs et comme candidats. Le Conseil d’État compare la loi du 7 juillet 1977, postérieure au traité de Rome, avec l’article 227-1 de ce traité. Il juge ces règles compatibles et il rejette la requête.</td><td>Le juge accepte de comparer une loi postérieure à un traité. L’écran disparaît donc pour les traités, mais il subsiste pour la Constitution.</td></tr>
+<tr><th scope="row">CE, 17 mai 1991, Quintin, n° 100436</th><td>Le préfet du Finistère délivre un certificat d’urbanisme négatif, qui indique qu’un terrain ne peut pas recevoir la construction projetée. Le demandeur invoque alors le droit de propriété contre le règlement d’urbanisme appliqué. Ce règlement a été pris sur le fondement d’une habilitation que donne l’article L. 111-1 du code de l’urbanisme. Le Conseil d’État juge ensuite que ce règlement ne méconnaît pas le principe constitutionnel du droit de propriété.</td><td>Le juge contrôle le règlement par rapport à la Constitution, car la loi se bornait à habiliter le pouvoir réglementaire (l’autorité qui prend les règlements). Le commissaire du gouvernement Abraham parle, dans ses conclusions, d’écran transparent, parce que la loi ne cache pas le règlement au juge.</td></tr>
+<tr><th scope="row">CE, Assemblée, 16 décembre 2005, Syndicat national des huissiers de justice, n° 259584</th><td>Le Conseil d’État rappelle que « s’il n’appartient pas au juge administratif d’apprécier la conformité d’un texte législatif aux dispositions constitutionnelles en vigueur à la date de sa promulgation », il lui revient en revanche de constater l’abrogation, même implicite, d’une disposition législative incompatible avec un texte postérieur, y compris constitutionnel. Il constate ainsi que le Préambule de 1946 a abrogé une disposition d’une ordonnance de 1945 sur les huissiers.</td><td>Le juge ne juge toujours pas la loi. Il constate qu’une loi ancienne a disparu, parce qu’une norme constitutionnelle postérieure la contredit. Cette disparition s’appelle une abrogation implicite, car aucun texte ne supprime expressément la loi ancienne.</td></tr>
+<tr><th scope="row">CE, Assemblée, 8 février 2007, Arcelor Atlantique et Lorraine, n° 287110</th><td>Un décret transpose les dispositions claires et sans condition d’une directive de l’Union européenne, c’est-à-dire d’un texte que les États doivent intégrer à leur droit. Des sociétés soutiennent que ce décret viole des principes constitutionnels. Le Conseil d’État cherche d’abord s’il existe un principe du droit de l’Union qui protège la même chose que le principe constitutionnel invoqué. Si oui, il vérifie si la directive respecte ce principe, et il interroge la Cour de justice en cas de difficulté sérieuse. Sinon, il contrôle directement le décret par rapport à la Constitution.</td><td>Pour un décret qui transpose une directive, la méthode posée par cette décision consiste à chercher d’abord un principe équivalent dans le droit de l’Union.</td></tr>
+<tr><th scope="row">CE, Assemblée, 12 juillet 2013, Fédération nationale de la pêche en France, n° 344522</th><td>Une fédération conteste un décret sur la pêche de l’anguille. Le Conseil d’État juge d’abord que des dispositions législatives qui définissent le cadre de la prévention des atteintes à l’environnement, ou leur absence, ne peuvent pas être jugées contraires à l’article 3 de la Charte de l’environnement devant le juge administratif « en dehors de la procédure prévue à l’article 61-1 de la Constitution ». Il vérifie ensuite, en revanche, les mesures prises pour appliquer la loi, « dans la mesure où elles ne se bornent pas à en tirer les conséquences nécessaires ».</td><td>Cette décision dit où passe la limite aujourd’hui. La loi reste hors du contrôle du juge administratif, et l’acte qui ajoute à la loi reste contrôlé.</td></tr>
+<tr><th scope="row">CE, 14 juin 2024, Confédération générale du travail et autres, n° 472376</th><td>Des syndicats demandent l’annulation d’un décret sur l’assurance chômage. Ils soutiennent que l’article L. 5422-2-2 du code du travail, sur lequel le décret repose, est inconstitutionnel. Le 5 juillet 2023, le Conseil d’État avait toutefois refusé de renvoyer au Conseil constitutionnel la question prioritaire de constitutionnalité posée sur cet article. Il écarte donc l’argument.</td><td>La question prioritaire de constitutionnalité est la voie prévue pour contester la conformité à la Constitution d’une loi qui sert de base à un décret. Quand la question n’est pas renvoyée, le décret n’est pas annulé pour ce motif.</td></tr>
+<tr><th scope="row">CE, 21 octobre 2025, Fédération générale des fonctionnaires Force ouvrière, n° 496110</th><td>Une fédération syndicale demande l’abrogation d’une circulaire et d’un guide, au motif qu’ils reprennent une condition fixée par la loi et que cette condition méconnaît le principe d’égalité devant la loi. Le Conseil d’État juge que la conformité de cette condition à ce principe « ne saurait être contestée devant le Conseil d’État, statuant au contentieux, en dehors de la procédure prévue à l’article 61-1 de la Constitution ». Ces documents se bornent à rappeler la règle posée par la loi, donc le moyen est écarté comme inopérant, c’est-à-dire sans effet sur la solution du litige.</td><td>L’écran de la loi s’applique encore en 2025, dans une formule proche de celle de 2013.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Depuis le 1er mars 2010, la <a href="qpc-question-prioritaire-de-constitutionnalite.html">question prioritaire de constitutionnalité</a> change la situation du justiciable. En effet, l’article 61-1 de la Constitution prévoit que, lorsqu’il est soutenu qu’une disposition législative porte atteinte aux droits et libertés que la Constitution garantit, le Conseil constitutionnel peut être saisi sur renvoi du Conseil d’État ou de la Cour de cassation. Le justiciable ne demande donc pas au juge administratif de juger la loi. Il lui demande de transmettre la question, et c’est le Conseil constitutionnel qui juge la loi. Selon l’article 62, il abroge alors la disposition qu’il déclare inconstitutionnelle, à compter de la publication de sa décision ou d’une date ultérieure.</p>
+<p>L’arrêt Arrighi reste ainsi applicable sur un point. Le juge administratif ne juge pas lui-même la loi, et il l’applique tant qu’elle n’a pas disparu, par exemple après une question prioritaire de constitutionnalité. Quand un énoncé contient un décret ou un arrêté pris pour appliquer une loi, tu poses deux questions dans l’ordre. Le requérant invoque-t-il la Constitution ? L’acte se contente-t-il d’appliquer la loi ? Si les deux réponses sont oui, la loi fait écran, mais il reste alors à chercher les limites. La première est l’écran transparent, quand la loi laisse le choix à l’administration. La deuxième est la question prioritaire de constitutionnalité, qui permet de contester la loi elle-même. La troisième est l’abrogation implicite, quand une norme constitutionnelle postérieure contredit une loi ancienne.</p>
+
+<aside class="key-callout" data-emplacement="pour-aller-plus-loin">
+<div class="key-callout__label">Pour aller plus loin</div>
+<ul>
+<li><a href="l-exception-d-illegalite-et-la-theorie-de-l-ecran.html">L’exception d’illégalité et la théorie de l’écran législatif</a>, qui explique aussi l’écran transparent et la question prioritaire de constitutionnalité</li>
+<li><a href="arret-nicolo-explique.html">L’arrêt Nicolo expliqué</a>, qui met fin à l’écran de la loi face aux traités</li>
+<li><a href="tableau-grands-arrets-droit-administratif-l2.html">Le tableau des grands arrêts de droit administratif L2</a>, où l’arrêt Arrighi figure avec Sémoules et Nicolo</li>
+</ul>
+</aside>
+
+<h2 id="critique">Les arguments pour et contre la solution de l’arrêt Arrighi</h2>
+<p>La solution de 1936 a des défenseurs, à commencer par Latournerie. Selon ses conclusions, que reproduit Olivier Beaud, un contrôle des lois serait « une entreprise non moins vaine que dangereuse », car le juge risquerait de perdre « tout l’acquis de la jurisprudence », soit les progrès de son contrôle de l’administration. Latournerie ajoute que les règles posées par la jurisprudence du Conseil d’État ont « une influence salutaire et comme une sorte d’irradiation » même en dehors du domaine des actes administratifs. En outre, Ariane Vidal-Naquet répond par la négative à la question « Abandonner la jurisprudence du Conseil d’État Arrighi ? », dans une étude de 2007 qu’Olivier Beaud cite. Cette étude précède la question prioritaire de constitutionnalité.</p>
+<p>La solution a pourtant un défaut évident. Un requérant pouvait soutenir qu’une loi violait la Constitution sans qu’aucun juge examine son argument. Dans l’affaire Arrighi, la loi de pleins pouvoirs a ainsi échappé à tout contrôle de constitutionnalité. Olivier Beaud écrit que l’arrêt a rendu impossible de contrôler la pratique des décrets-lois, ces décrets que le Gouvernement prend dans le domaine de la loi. Il juge aussi arbitraire de réduire la séparation des pouvoirs à la souveraineté de la loi, car l’article 16 de la Déclaration de 1789 ne parle pas de la loi. Charles Eisenmann, dans sa note de 1938, estime qu’une autre décision était juridiquement possible. Il approuve la solution seulement par opportunité, car heurter de front les idées de l’époque, qui n’étaient pas favorables à un contrôle des lois par un juge, risquait de faire plus de mal que de bien.</p>
+<p>Olivier Beaud compare l’arrêt Arrighi à l’arrêt américain Marbury contre Madison, mais à l’envers. En 1803, la Cour suprême des États-Unis accepte de contrôler une loi alors que la Constitution ne le dit pas. Le Conseil d’État refuse de le faire en 1936 devant le même silence de la Constitution.</p>
+<p>Depuis 2010, la question prioritaire de constitutionnalité répond à une partie de cette critique, puisque le justiciable peut faire examiner la loi par le Conseil constitutionnel. Olivier Beaud estime pourtant que la jurisprudence Arrighi reste en vigueur, même si elle est de moins en moins utilisée. Il lui reproche d’être devenue anachronique depuis 1958, car la Constitution de 1958 a enlevé à la loi sa place de règle souveraine.</p>
+
+<h2 id="copie">Comment utiliser l’arrêt Arrighi dans une copie ?</h2>
+
+<h3>Dans un cas pratique</h3>
+<p>L’arrêt sert en droit administratif quand un énoncé présente un acte administratif qui se borne à appliquer une loi et qu’un requérant le conteste en invoquant la Constitution, car la solution de 1936 répond alors à son argument. La réponse pose d’abord la problématique. La majeure donne ensuite la règle, puis la mineure l’applique aux faits condition par condition.</p>
+<p><strong>Les faits.</strong> Une loi du 12 mars 2024 interdit aux moniteurs d’auto-école d’enseigner après 67 ans. Un décret du 3 janvier 2025, pris pour appliquer cette loi, reprend cet âge de 67 ans sans rien y ajouter. Nadège, monitrice d’auto-école de 68 ans, demande au préfet de renouveler son autorisation d’enseigner, mais le préfet refuse en appliquant le décret. Nadège conteste ensuite ce refus devant le tribunal administratif, car elle soutient que l’interdiction viole la liberté d’entreprendre, que la Constitution garantit. Peut-elle obtenir l’annulation du refus ?</p>
+<p><strong>Problématique.</strong> Le juge administratif peut-il annuler, pour inconstitutionnalité, le refus d’un préfet qui applique un décret reprenant sans rien y ajouter une interdiction posée par la loi ?</p>
+<p><strong>Majeure.</strong> Le juge administratif contrôle en principe la conformité d’un acte administratif à la Constitution. Il refuse pourtant de le faire quand une loi fait écran entre l’acte et la Constitution, car contrôler l’acte reviendrait à contrôler la loi. Trois conditions sont nécessaires.</p>
+<ol>
+<li><strong>D’abord, l’acte est pris en application d’une loi.</strong> Sans loi, aucun écran n’existe, et le juge contrôle l’acte directement par rapport à la Constitution.</li>
+<li><strong>Ensuite, la loi impose elle-même le point contesté.</strong> L’acte doit se limiter à tirer les conséquences nécessaires de la loi. Dans l’arrêt Fédération nationale de la pêche en France du 12 juillet 2013, le Conseil d’État contrôle au contraire les mesures qui ne se bornent pas à tirer les conséquences nécessaires de la loi.</li>
+<li><strong>Enfin, le requérant invoque la Constitution pour faire annuler l’acte administratif.</strong> Si le requérant invoque un traité, le juge compare la loi au traité depuis l’arrêt Nicolo du 20 octobre 1989, et l’écran disparaît. Dans l’arrêt Arrighi du 6 novembre 1936, un fonctionnaire soutenait, pour faire annuler sa mise à la retraite, que la loi qui fondait les décrets appliqués violait les lois constitutionnelles. Le Conseil d’État a pourtant refusé de discuter ce moyen.</li>
+</ol>
+<p><strong>Mineure.</strong> D’abord, le refus du préfet est pris en application d’une loi, car il applique le décret du 3 janvier 2025, lui-même pris pour appliquer la loi du 12 mars 2024. La première condition est donc remplie.</p>
+<p>Ensuite, la loi impose elle-même le point contesté. L’âge de 67 ans figure dans la loi, et le décret reprend ce chiffre sans rien y ajouter. Le préfet ne disposait d’aucun choix, puisqu’il devait refuser le renouvellement au-delà de 67 ans. Annuler son refus pour atteinte à la liberté d’entreprendre reviendrait à juger la loi elle-même.</p>
+<p>Enfin, Nadège invoque la Constitution, car elle soutient que l’interdiction viole la liberté d’entreprendre. Elle ne soulève aucun moyen tiré d’un traité.</p>
+<p><strong>Conclusion.</strong> Les trois conditions sont réunies, donc la loi fait écran. Le tribunal administratif rejette le moyen de Nadège et ne juge pas la loi. Nadège peut en revanche poser une question prioritaire de constitutionnalité contre la loi du 12 mars 2024. Le tribunal administratif peut la transmettre au Conseil d’État, et le Conseil d’État décide s’il la renvoie au Conseil constitutionnel.</p>
+<p>La solution change si la loi laisse au Gouvernement le soin de fixer l’âge limite, sans le fixer elle-même. Le décret contient alors un choix du Gouvernement, et le juge peut le contrôler par rapport à la liberté d’entreprendre, comme dans l’arrêt Quintin du 17 mai 1991. La loi ne fait plus écran.</p>
+
+<div class="article-produit-inline" data-emplacement="copie-cas-pratique">
+<img class="article-produit-inline__thumb" src="assets/covers/exercices-20260923/cas-pratique-da-l2-s1.webp" width="60" height="80" alt="Couverture des cas pratiques corrigés de droit administratif L2 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Cas pratiques corrigés</p>
+<p class="article-produit-inline__title">Droit administratif L2 S1</p>
+<p class="article-produit-inline__meta">Le cas pratique consacré aux sources et à la hiérarchie des normes réunit trois situations devant le Conseil d’État. Le premier requérant attaque un décret qui reprend les termes d’une loi, et le corrigé applique donc la loi-écran. Le deuxième demande en revanche d’écarter une loi au profit d’une directive européenne. Le troisième conteste enfin un arrêté pris sur une loi qui se borne à confier au Gouvernement le soin de fixer les conditions d’un agrément.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="cas-pratique-da-l2-s1">Acheter les cas pratiques corrigés · 14,99 €</button>
+</div>
+</div>
+
+<h3>Dans un commentaire d’arrêt</h3>
+<p>L’arrêt Arrighi peut servir dans le commentaire d’un autre arrêt sur le contrôle des lois par le juge, comme Nicolo ou Quintin, ou faire lui-même l’objet d’un commentaire. Dans ce second cas, la question de droit se pose ainsi.</p>
+<p><strong>Le juge administratif peut-il vérifier la conformité à la Constitution d’une loi sur laquelle repose l’acte qu’il contrôle ?</strong></p>
+<p>Le plan suit le refus de 1936, puis sa portée.</p>
+<ul>
+<li><strong>I. Le refus de juger la loi</strong><br>A. L’incompétence du juge administratif face à la loi<br>B. Le fondement de ce refus, la séparation des pouvoirs</li>
+<li><strong>II. La protection de l’acte par la loi</strong><br>A. L’extension du refus aux actes qui appliquent la loi<br>B. Un écran réduit par la jurisprudence et par la question prioritaire de constitutionnalité</li>
+</ul>
+<p>Les décisions Nicolo, Quintin et Fédération nationale de la pêche en France trouvent leur place dans la sous-partie II.B. <a href="methode-commentaire-arret.html">Ma page sur le commentaire d’arrêt</a> détaille les sept temps de l’introduction.</p>
+
+<h3>Dans une dissertation</h3>
+<p>L’arrêt sert dès que le sujet porte sur le rôle du juge face à la loi, par exemple « Le Conseil d’État et la loi » ou « Le juge administratif et la Constitution ». Dans la sous-partie qui l’utilise, l’idée vient d’abord, puis l’arrêt la prouve. Voici le début d’une sous-partie, que tu peux continuer avec les arrêts Nicolo et Quintin.</p>
+<p><em>« Le juge administratif contrôle les actes de l’administration, mais il laisse la loi hors de son contrôle. Ainsi, dans l’arrêt Arrighi du 6 novembre 1936, la Section du contentieux du Conseil d’État refuse de discuter le moyen tiré de ce que la loi sur laquelle reposaient des décrets serait contraire aux lois constitutionnelles. Un acte qui se contente d’appliquer la loi échappe donc au même contrôle, car l’annuler reviendrait à juger la loi. Cette règle connaît pourtant des limites, que le juge a lui-même posées. »</em></p>
+<p>Deux dissertations corrigées appliquent cette démarche avec leur plan détaillé. L’une porte sur <a href="dissertation-conseil-etat-et-la-loi-corrigee.html">le Conseil d’État et la loi</a>, l’autre sur <a href="dissertation-le-juge-et-la-loi-corrigee.html">le juge et la loi</a>. <a href="methode-dissertation-juridique.html">Ma page sur la dissertation juridique</a> explique comment construire chaque sous-partie.</p>
+
+<h2 id="erreurs">Les erreurs à éviter avec l’arrêt Arrighi</h2>
+<ul>
+<li><strong>Écrire que le juge administratif ne contrôle pas les actes qui appliquent une loi.</strong> Il contrôle en effet leur légalité. Dans l’arrêt Arrighi, le Conseil d’État examine ainsi les autres moyens d’Arrighi et vérifie que les décrets respectent la loi qui les autorise. L’écran bloque seulement le moyen tiré de la Constitution.</li>
+<li><strong>Écrire que l’arrêt Arrighi emploie le mot « écran ».</strong> L’arrêt refuse de discuter l’inconstitutionnalité de la loi. L’écran est le nom que la doctrine donne à la conséquence de ce refus pour les actes qui appliquent la loi.</li>
+<li><strong>Citer l’arrêt Arrighi pour un argument tiré d’un traité.</strong> Depuis l’arrêt Nicolo de 1989, le juge compare une loi à un traité. L’arrêt Arrighi vise seulement l’argument tiré de la Constitution.</li>
+<li><strong>Présenter la question prioritaire de constitutionnalité comme la fin de l’arrêt Arrighi.</strong> Le juge administratif ne juge toujours pas la loi. Il transmet la question, et le Conseil constitutionnel juge la loi.</li>
+<li><strong>Expliquer le refus de 1936 par l’existence du Conseil constitutionnel.</strong> Le Conseil constitutionnel apparaît en 1958. En 1936, le Conseil d’État écarte le moyen en précisant « en l’état actuel du droit public français », et les raisons de ce refus se trouvent dans les conclusions de Latournerie, centrées sur la souveraineté de la loi.</li>
+<li><strong>Croire que l’écran protège tout acte pris en application d’une loi.</strong> Il protège seulement l’acte qui se contente d’en tirer les conséquences nécessaires. Une mesure que le Gouvernement choisit lui-même reste contrôlée, comme dans les arrêts Quintin et Fédération nationale de la pêche en France.</li>
+<li><strong>Citer l’arrêt avec le mauvais groupe de juges du Conseil d’État.</strong> La référence est « CE, Section, 6 novembre 1936, Arrighi, n° 41221, Rec. p. 966 », car l’arrêt émane de la Section du contentieux. L’Assemblée du contentieux, qui juge les affaires les plus importantes, est en revanche un autre groupe de juges du Conseil d’État.</li>
+<li><strong>Confondre l’écran transparent et l’abrogation de la loi.</strong> Dans l’arrêt Quintin, la loi reste applicable et le juge contrôle seulement le règlement qui ajoute à elle. Dans l’arrêt Syndicat national des huissiers de justice, le juge constate au contraire qu’une loi ancienne a disparu, parce qu’une règle constitutionnelle postérieure la contredit.</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur l’arrêt Arrighi</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">Que dit l’arrêt Arrighi, en résumé ?</summary><div class="accordion__body"><p>Le Conseil d’État juge, le 6 novembre 1936, que le moyen tiré de l’inconstitutionnalité d’une loi n’est pas de nature à être discuté devant lui. Le juge administratif applique donc la loi sans juger sa conformité à la Constitution. La jurisprudence en a ensuite déduit que la loi protège les actes qui l’appliquent.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Qu’est-ce que la théorie de la loi-écran ?</summary><div class="accordion__body"><p>En droit administratif, la loi-écran est le nom que la doctrine donne à la protection que la loi accorde aux actes administratifs qui se contentent de l’appliquer. Le juge administratif refuse de contrôler la conformité de ces actes à la Constitution, parce que le faire reviendrait à contrôler la loi elle-même.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">L’arrêt Arrighi est-il encore valable depuis la QPC ?</summary><div class="accordion__body"><p>Oui, sur un point, car le juge administratif ne juge toujours pas lui-même la loi. Depuis le 1er mars 2010, un justiciable peut toutefois poser une question prioritaire de constitutionnalité. Le Conseil d’État décide alors s’il la renvoie au Conseil constitutionnel, et le Conseil constitutionnel peut abroger la loi.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Comment citer l’arrêt Arrighi en copie ?</summary><div class="accordion__body"><p>Conseil d’État, Section, 6 novembre 1936, Arrighi, requête n° 41221, Recueil Lebon p. 966. Dans un devoir, on écrit le plus souvent « CE, Sect., 6 novembre 1936, Arrighi ».</p></div></details>
+</div>
+</div>
+</section>
+<!-- fin-article:pack-ultra -->
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L2 S1 réunit les 32 ressources de ton premier semestre de L2 pour 199 €. <a href="pack-ultra.html#pack-ultra-l2-s1">Voir le contenu du pack →</a></p></div></section>
+</main>
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+            <a href="https://whatsapp.com/channel/0029Vb9a3KIFsn0mFSNjE52b" aria-label="WhatsApp" target="_blank" rel="noopener" data-canal="pied-de-page"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.9L0 24l6.3-1.6A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Droit administratif L2, l’arrêt Arrighi (1936)">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Droit administratif L2, l’arrêt Arrighi (1936)">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Droit administratif L2 S1 · 14,99 €</strong>
+      <small>Fiche complète · accès à vie</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="fiche-da-l2-s1" aria-label="Acheter la fiche complète · 14,99 €">Acheter · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=652ea61d" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=dd4b8c20" defer></script>
+  <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=65cee3a6" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+<script src="assets/js/corrige-offert.js?v=d5649262" defer></script>
+<script src="assets/js/corrige-exercice.js?v=08c537d6" defer></script>
+</body>
+</html>
