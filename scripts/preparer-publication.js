@@ -31,6 +31,34 @@ function ajouterPastillesCatalogue(html) {
   });
 }
 
+function preciserOffres(html) {
+  const formulaires = html.replace(/<div\b[^>]*data-tjd-pdf-offert="(?:exercice|matiere)"[^>]*>/g, bloc => {
+    if (bloc.includes('data-tjd-pdf-offert="matiere"')) {
+      return bloc.replace(/data-bouton="Recevoir (?:le corrigé|le cas pratique|le PDF)"/, 'data-bouton="Recevoir le cas pratique gratuit par mail"');
+    }
+    if (bloc.includes('data-id="dissertation-separation-des-pouvoirs-intro-partie-1"')) {
+      return bloc.replace('data-bouton="Recevoir le corrigé"', 'data-bouton="Recevoir l’extrait gratuit par mail"');
+    }
+    const deux = bloc.includes('data-titre="Les deux sujets et leurs corrigés en PDF"');
+    const action = deux ? 'Recevoir les deux corrigés gratuits par mail' : 'Recevoir le corrigé gratuit par mail';
+    return bloc.replace('data-bouton="Recevoir le corrigé"', 'data-bouton="' + action + '"');
+  });
+  if (!formulaires.includes('data-offre-partiels')) return formulaires;
+  return formulaires.replace(/(<div class="offre-partiels__panneau"[^>]*data-annee="(l[123])"[^>]*>[\s\S]*?<ol class="offre-partiels__etapes">[\s\S]*?T'entraîner sur des copies corrigées\.<\/strong>)([\s\S]*?)(<\/li>)/g,
+    (_, debut, annee, texte, fin) => {
+      const packs = Object.keys(PRODUITS).filter(id => id.startsWith('pack-partiel-' + annee + '-'));
+      const contenus = packs.map(id => Object.entries(PRODUITS).filter(([cle, p]) =>
+        /^(cas-pratique|dissertation)-/.test(cle) && p.blobs?.length === 1 && PRODUITS[id].blobs.includes(p.blobs[0])));
+      if (!packs.length || !contenus.every(paire => paire.length === 2 && paire.every(([, p]) => p.prix === 1499))) return _;
+      const l1 = annee === 'l1';
+      if (!contenus.every(paire => l1 ? paire.some(([id]) => id === 'dissertation-constit-l1-s1')
+        : paire.every(([id]) => id.startsWith('cas-pratique-')))) return _;
+      const rappel = l1 ? 'Le pack contient déjà le recueil des dix dissertations de droit constitutionnel, vendu 14,99 € séparément.'
+        : 'Le pack contient déjà les deux recueils de cas pratiques des matières choisies, vendus 14,99 € chacun.';
+      return debut + texte + '<p class="recueil-info">' + rappel + '</p>' + fin;
+    });
+}
+
 function preparerPublication(racine = path.resolve(__dirname, '..')) {
   for (const [id, produit] of Object.entries(PRODUITS)) {
     if (produit.blobs.some((reference) => !/^r2:\/\/tjd\/.+\.(pdf|apkg|m4a|mp4)$/.test(reference))) {
@@ -100,7 +128,7 @@ function preparerPublication(racine = path.resolve(__dirname, '..')) {
         ? htmlVersionne.replace(/<\/head>/i, balisesPromotion + '</head>')
         : htmlVersionne;
       const htmlAvecPlans = ajouterPlansProduits(encartPortalisArticle(relatif, htmlAvecPromotion), relatif);
-      fs.writeFileSync(destination, ajouterPastillesCatalogue(htmlAvecPlans));
+      fs.writeFileSync(destination, ajouterPastillesCatalogue(preciserOffres(htmlAvecPlans)));
     } else if (relatif === 'assets/data/saison.json' && scriptPromotion) {
       const saison = JSON.parse(fs.readFileSync(source, 'utf8'));
       if (saison.offre_partiels) {

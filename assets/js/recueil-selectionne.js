@@ -32,8 +32,8 @@
         lien.addEventListener('click', function () { declencheur.click(); });
         choix.appendChild(lien);
       }
-      ajouterLien('Voir un aperçu', source);
-      ajouterLien('Voir le plan', plan);
+      ajouterLien((source.textContent || '').trim() || 'Voir un aperçu', source);
+      if (plan) ajouterLien((plan.textContent || '').trim() || 'Voir les sujets du PDF', plan);
       block.appendChild(choix);
     }
     price.dataset.tjdPrixRecueil = x.prix;

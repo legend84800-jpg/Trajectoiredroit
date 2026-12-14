@@ -356,6 +356,18 @@ window.tjdDialogues = (function () {
       window.tjdDialogues.ouvrir(viewer, viewerClose, retourFocus, undefined, closeViewer);
       afficherPage(position);
     }
+    function ouvrirBrouillon(bouton) {
+      var im = new Image();
+      im.alt = 'Le brouillon et le plan du premier sujet';
+      im.src = bouton.getAttribute('data-brouillon');
+      ouvrirVisionneuse([im], 0, bouton, 'brouillon', offreGalerie);
+      function montrerPlan() {
+        if (typeVisionneuse !== 'brouillon' || viewerImg.src !== im.src) return;
+        viewerScroll.scrollTop = viewerImg.offsetHeight * Number(bouton.getAttribute('data-position'));
+      }
+      if (viewerImg.complete) montrerPlan();
+      else viewerImg.addEventListener('load', montrerPlan, { once: true });
+    }
     function openViewer(im, bouton) {
       var pages = Array.from(imgsBox.querySelectorAll('.apercu-page img'));
       ouvrirVisionneuse(pages, pages.indexOf(im), function () {
@@ -435,7 +447,9 @@ window.tjdDialogues = (function () {
       try { legendes = JSON.parse(btn.getAttribute('data-apercu-legendes') || '[]'); } catch (_) { legendes = []; }
       if (!Array.isArray(legendes)) legendes = [];
       var titre = btn.getAttribute('data-apercu-title') || 'Aperçu';
-      document.getElementById('apercuTitle').textContent = modelePlan ? 'Plan · ' + titre : titre;
+      var liste = btn.getAttribute('data-titre-liste');
+      document.getElementById('apercuTitle').textContent = modelePlan
+        ? (liste ? liste + ' · ' + titre : 'Plan · ' + titre) : titre;
       var sousTitre = document.getElementById('apercuSub');
       sousTitre.textContent = btn.getAttribute('data-apercu-sub')?.trim() || '';
       sousTitre.hidden = !sousTitre.textContent;
@@ -553,7 +567,7 @@ window.tjdDialogues = (function () {
         }
       }
 
-      var bouton = etat?.type === 'apercu' || etat?.type === 'zoom' ? triggers[etat.index] : null;
+      var bouton = ['apercu', 'zoom', 'brouillon'].includes(etat?.type) ? triggers[etat.index] : null;
       if (!bouton) window.tjdDialogues.fermer(modal);
       else if (!modal.classList.contains('open')) open(bouton);
 
@@ -562,6 +576,9 @@ window.tjdDialogues = (function () {
         var image = imgsBox.querySelectorAll('.apercu-page img')[etat.page];
         if (image) openViewer(image, image.parentElement);
         else demanderRetour(viewer, 'zoom');
+      } else if (etat?.type === 'brouillon') {
+        var acces = imgsBox.querySelector('[data-brouillon]');
+        if (acces) ouvrirBrouillon(acces);
       } else if (etat?.type === 'direct') {
         var lien = liensDirects()[etat.index];
         if (lien) ouvrirApercuDirect(lien);
@@ -602,6 +619,12 @@ window.tjdDialogues = (function () {
       try { if (window.gtag) gtag('event', 'apercu_zoom', { image: lien.pathname.split('/').pop() }); } catch (_) {}
     });
     modal.addEventListener('click', function (e) {
+      var acces = e.target.closest('[data-brouillon]');
+      if (acces && !retourEnCours && !viewer.classList.contains('open')) {
+        ajouterHistorique({ type: 'brouillon', index: Array.from(triggers).indexOf(offreGalerie) });
+        ouvrirBrouillon(acces);
+        return;
+      }
       if (e.target === modal || e.target.closest('[data-apercu-close]')) close();
     });
     window.addEventListener('popstate', function () {

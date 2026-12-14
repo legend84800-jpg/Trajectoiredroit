@@ -11,11 +11,23 @@ function echapper(texte) {
   return texte.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
 
+const nombres = { 10: 'dix', 11: 'onze', 12: 'douze', 13: 'treize', 14: 'quatorze', 15: 'quinze', 16: 'seize', 17: 'dix-sept', 21: 'vingt et un', 24: 'vingt-quatre' };
+function nomListe(id, nombre) {
+  const nom = id.startsWith('commentaire-') ? 'commentaires' : id.startsWith('cas-pratique-') ? 'exercices' : 'sujets';
+  return 'les ' + (nombres[nombre] || nombre) + ' ' + nom;
+}
 function rendrePlan(id, groupes) {
+  const plan = plans[id];
+  let index = 0;
   const sections = groupes.map(groupe => {
     const liste = (groupe.majeures ?? groupe.titres).map(([numero, nom]) => {
       const repere = numero ? `<span class="apercu-plan__numero">${echapper(numero)}.</span> ` : '';
-      return `<li>${repere}<span>${echapper(nom)}</span></li>`;
+      if (!plan.nombre) return `<li>${repere}<span>${echapper(nom)}</span></li>`;
+      const page = plan.debuts?.[index++];
+      const numeroPage = page ? `<span class="apercu-plan__page">p. ${page}</span>` : '';
+      const bouton = index === 1 && plan.extraits && plan.planY
+        ? `<button type="button" class="apercu-plan__brouillon" aria-haspopup="dialog" data-brouillon="${echapper(plan.extraits[0])}" data-position="${plan.planY}">Voir le plan du premier sujet</button>` : '';
+      return `<li><span class="apercu-plan__sujet">${echapper(nom)}${bouton}</span>${numeroPage}</li>`;
     }).join('\n');
     const titre = groupe.titre;
     const enTete = titre ? `<h4>${echapper(titre)}</h4>\n` : '';
@@ -58,7 +70,9 @@ function ajouterPlansProduits(html, fichier = '') {
     const prix = bouton.match(/\bdata-apercu-price="([^"]*)"/)?.[0] ?? '';
     const semestre = bouton.match(/\(S([12])(?: · [^<]*)?\)\s*<\/button>$/)?.[1];
     const precision = semestre ? ` (S${semestre})` : '';
-    const pages = extraits.map(({ page }) => page);
+    const recueil = plan.nombre && extraits.length === 3 && extraits.every(({ page }) => page.includes('/' + id + '/'));
+    const dissertation = recueil && plan.extraits;
+    const pages = dissertation || extraits.map(({ page }) => page);
     let extrait = bouton
       .replace(`data-apercu='${source}'`, `data-apercu='${echapper(JSON.stringify(pages))}' aria-haspopup="dialog"`)
       .replace(/\sdata-apercu-sub="[^"]*\b(?:sommaire|plan du cours)\b[^"]*"/gi, '')
@@ -70,6 +84,15 @@ function ajouterPlansProduits(html, fichier = '') {
         return `data-apercu-legendes='${echapper(JSON.stringify(legendesExtraits))}'`;
       });
     }
+    if (recueil) {
+      const objet = id.startsWith('commentaire-') ? 'commentaire 1' : id.startsWith('cas-pratique-') ? 'premier exercice' : 'sujet 1';
+      extrait = extrait.replace(/Voir un aperçu(?=\s*<\/button>)/, 'Voir les trois extraits du ' + objet);
+    }
+    if (dissertation) {
+      const legendes = ['Le brouillon et le plan en deux parties', 'L’introduction rédigée', 'Le début de la première partie'];
+      extrait = extrait.replace(/\sdata-apercu-legendes='[^']*'/, '')
+        .replace('<button ', `<button data-apercu-legendes='${echapper(JSON.stringify(legendes))}' `);
+    }
     let ancre = '';
     if (fichier === 'formations.html' && idCarte && fichesEtCorriges[id] && !plan.nombre && !ancres.has(idCarte)) {
       ancre = ` id="${idCarte}-sommaire"`;
@@ -77,10 +100,14 @@ function ajouterPlansProduits(html, fichier = '') {
       ancres.add(idCarte);
     }
     const libellePlan = bouton.match(/\bdata-apercu-plan-libelle="([^"]+)"/)?.[1];
-    const textePlan = libellePlan ? echapper(libellePlan) : `Voir le plan${precision}`;
-    const lienPlan = `<button type="button" class="apercu-link"${ancre} aria-haspopup="dialog" data-apercu="[]" data-apercu-plan="apercu-plan-${id}" ${titre} ${prix} data-apercu-cta="${id}">${ICONE_PLAN}${textePlan}</button>`;
+    const liste = plan.nombre && nomListe(id, plan.nombre);
+    const textePlan = libellePlan ? echapper(libellePlan) : liste ? `Voir ${liste}${precision}` : `Voir le plan${precision}`;
+    const titreListe = liste ? ` data-titre-liste="L${liste.slice(1)} du PDF"` : '';
+    const titreProduit = id === 'dissertation-intro-droit-l1' && !recueil
+      ? 'data-apercu-title="Dissertations corrigées Introduction au droit L1 S1"' : titre;
+    const lienPlan = `<button type="button" class="apercu-link"${ancre} aria-haspopup="dialog" data-apercu="[]" data-apercu-plan="apercu-plan-${id}"${titreListe} ${titreProduit} ${prix} data-apercu-cta="${id}">${ICONE_PLAN}${textePlan}</button>`;
     presents.add(id);
-    return `<span class="apercu-choix-plan">${extrait}${lienPlan}</span>`;
+    return `<span class="apercu-choix-plan"${liste ? ' data-recueil' : ''}>${extrait}${lienPlan}</span>`;
   });
   const blocs = html.split(new RegExp(`(${CARTE_PRODUIT.source})`, 'g'));
   const sortie = blocs.map((bloc, index) => {

@@ -5030,6 +5030,28 @@ html[data-theme="dark"] .tag-high  { color: #34D399; }
 .apercu-choix-plan { display: flex; align-items: center; justify-content: space-between; column-gap: clamp(10px, 4vw, 18px) }
 .apercu-choix-plan .apercu-link { min-height: 44px; margin-bottom: 0 }
 .apercu-plan { color: var(--body); }
+.apercu-choix-plan[data-recueil] { flex-wrap: wrap; align-items: center }
+.apercu-choix-plan[data-recueil] button { min-width: 0; text-align: left; line-height: 1.4; white-space: normal; padding-block: 7px }
+.apercu-plan__sujet { flex: 1; min-width: 0 }
+.apercu-plan__page { font-weight: 700; color: var(--navy); white-space: nowrap; font-variant-numeric: tabular-nums }
+.apercu-plan__brouillon {
+  display: block; width: fit-content; max-width: 100%; margin: 10px 0 6px; min-height: 44px;
+  padding: 10px 17px; border: 1px solid #315ca6; border-radius: 10px; background: #2554a1;
+  color: #fff; cursor: pointer; font: inherit; line-height: 1.4; font-weight: 700
+}
+.apercu-plan__brouillon:hover { background: #1a2851 }
+.apercu-plan__brouillon:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px }
+.recueil-info, .sujet-cible:target {
+  background: #eef4ff; color: #1a2851; border-left: 4px solid #315ca6;
+  border-radius: 7px; padding: 12px 16px; line-height: 1.55
+}
+.recueil-info { margin: 12px 0 16px }
+.hero__cta .btn[href="#dissertation"] { max-width: 100%; white-space: normal; text-align: center }
+.recueil-info a, .sujet-voisin { color: #2554a1; text-decoration: underline; text-underline-offset: 3px; font-weight: 700 }
+.sujet-cible { scroll-margin-top: 125px }
+.sujet-cible:target { padding-left: 12px !important; font-weight: 700 }
+html[data-theme="dark"] :is(.recueil-info,.sujet-cible:target) { background: #1a2851; color: #eef4ff; border-color: #aec8f5 }
+html[data-theme="dark"] :is(.recueil-info a,.sujet-voisin) { color: #aec8f5 }
 .apercu-plan section + section { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border) }
 .apercu-plan h4 { margin: 0 0 7px; color: var(--navy); font-size: 1rem; line-height: 1.35 }
 .apercu-plan ol { margin: 0; padding: 0; list-style: none }
