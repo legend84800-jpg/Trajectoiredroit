@@ -110,6 +110,7 @@ test('ExoDroit IA ouvre le web après examen des sources privées et débite seu
   });
   const scenarios=[
     {exercice:'sujets',chercher:false,valide:true},
+    ...['max_tokens','vide','json','schema'].map(tri=>({exercice:'sujets',chercher:tri==='max_tokens',valide:true,tri})),
     {exercice:'sujets',chercher:true,valide:false},
     {exercice:'fiche-complete',chercher:false,valide:true,reprise:true,reference:'(Civ. 1re, 6 mai 2010, n°08-14.461).'},
   ];
@@ -145,6 +146,12 @@ test('ExoDroit IA ouvre le web après examen des sources privées et débite seu
       if(p.output_config?.format){
         ordre.push('tri');
         assert.equal(p.tools,undefined);
+        if(scenario.tri)assert.equal(p.max_tokens,ordre.length===2?600:2400);
+        if(scenario.tri&&!(scenario.tri==='max_tokens'&&ordre.length===3))return Response.json({
+          stop_reason:scenario.tri==='max_tokens'?'max_tokens':'end_turn',
+          content:scenario.tri==='vide'?[]:[{type:'text',text:scenario.tri==='json'?'{':'{}'}],
+          usage:{input_tokens:100,output_tokens:600},
+        });
         texte=JSON.stringify({chercher:scenario.chercher});
       }else if(p.model.includes('sonnet')){
         ordre.push('rédaction');
@@ -188,7 +195,7 @@ test('ExoDroit IA ouvre le web après examen des sources privées et débite seu
     const demande=generation.generer({exercice:scenario.exercice,demandeId:ID,documents:[ID],question:'Travaille à partir du cours.'},USER);
     if(scenario.valide){
       assert.equal((await demande).reponse,revision);
-      assert.deepEqual(ordre,['réserver','tri','rédaction','diagnostic','relecture',...(scenario.reprise?['relecture','relecture']:[]),'contrôles','terminer']);
+      assert.deepEqual(ordre,['réserver','tri',...(scenario.tri?['tri']:[]),'rédaction','diagnostic','relecture',...(scenario.reprise?['relecture','relecture']:[]),'contrôles','terminer']);
     }else{
       await assert.rejects(demande,{code:'generation_echouee'});
       assert.deepEqual(ordre,['réserver','tri','rédaction','diagnostic','relecture','contrôles','relecture','contrôles','relecture','contrôles','restituer']);
