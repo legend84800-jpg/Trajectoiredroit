@@ -48,9 +48,10 @@
             return;
           }
           if (r.status === 403 && d.renvoiPossible && corps.email === input.value.trim().toLowerCase()) {
+            status.className = 'tjd-co__statut tjd-co__statut--renvoi';
             status.textContent = d.error;
             var renvoi = el('button', {
-              type: 'button', 'class': 'btn btn--outline', style: 'display:block;margin-top:8px;min-height:44px'
+              type: 'button', 'class': 'tjd-co__bouton tjd-co__renvoi'
             }, 'Renvoyer le corrigé déjà reçu');
             renvoi.addEventListener('click', function () {
               envoyer(Object.assign({}, corps, { renvoyerCorrige: true }));
@@ -69,7 +70,7 @@
         var suite = !d.renvoye && bloc.dataset.tjdSuite && document.getElementById(bloc.dataset.tjdSuite);
         if (suite && suite.content) carte.appendChild(suite.content.cloneNode(true));
         else if (d.suiteCorrige) carte.appendChild(el('a', {
-          href: d.suiteCorrige.url, 'class': 'btn btn--primary'
+          href: d.suiteCorrige.url, 'class': 'tjd-co__bouton', style: 'text-align:center;text-decoration:none'
         }, d.suiteCorrige.texte));
         if (simulation || d.renvoye) return;
         if (window._paq) window._paq.push(['trackEvent','Lead','CorrigeExercice',id]);

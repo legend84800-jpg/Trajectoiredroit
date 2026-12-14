@@ -44,13 +44,14 @@
     '.tjd-po__statut{margin:0;font-size:.88rem;line-height:1.5}',
     '.tjd-po__statut:empty{display:none}',
     '.tjd-po__statut--erreur{color:#B42318}',
-    '.tjd-po__statut button{margin:6px 6px 0 0;padding:6px 10px;font:inherit;font-size:.85rem;border:1px solid var(--navy,#1A2851);border-radius:6px;background:#fff;color:var(--navy,#1A2851);cursor:pointer}',
-    '.tjd-po__statut .tjd-po__renvoi{display:block;margin-top:8px;min-height:44px;max-width:100%}',
+    '.tjd-po__statut button:not(.tjd-po__renvoi){margin:6px 6px 0 0;padding:6px 10px;font:inherit;font-size:.85rem;border:1px solid var(--navy,#1A2851);border-radius:6px;background:#fff;color:var(--navy,#1A2851);cursor:pointer}',
+    '.tjd-po__statut--renvoi{color:var(--body,#475569);font-size:.92rem}',
+    '.tjd-po__statut .tjd-po__renvoi{margin-top:10px;white-space:normal}',
     '.tjd-po__succes strong{display:block;margin-bottom:4px;font-size:1rem;color:var(--emerald,#257952)}',
     '.tjd-po__succes p{margin:0;font-size:.92rem;line-height:1.5;color:var(--body,#475569)}',
     '.tjd-po__succes > a.tjd-po__bouton{margin-top:10px;text-align:center;text-decoration:none;white-space:normal}',
     '.tjd-po__suite{margin-top:10px}',
-    '.tjd-po__suite a{color:var(--blue-600);font-weight:600;text-decoration:underline;text-underline-offset:2px}',
+    '.tjd-po__suite a{display:block;padding:11px 16px;background:var(--navy,#1A2851);color:#fff;border-radius:var(--r-sm,8px);font-weight:700;text-align:center;text-decoration:none}',
     '@container (min-width:520px){.tjd-po__form{grid-template-columns:1fr auto}.tjd-po__form--menu{grid-template-columns:1fr 1fr auto}.tjd-po__rgpd,.tjd-po__statut{grid-column:1 / -1}}'
   ].join('\n');
 
@@ -187,7 +188,8 @@
         statut.className = 'tjd-po__statut tjd-po__statut--erreur';
         statut.textContent = erreur.messageLead || TEXTES.erreur;
         if (erreur.renvoiPossible && corps.email === input.value.trim() && corps[type] === (select ? select.value : id)) {
-          var renvoi = el('button', { type: 'button', 'class': 'tjd-po__renvoi' }, TEXTES.renvoyer);
+          statut.className = 'tjd-po__statut tjd-po__statut--renvoi';
+          var renvoi = el('button', { type: 'button', 'class': 'tjd-po__bouton tjd-po__renvoi' }, TEXTES.renvoyer);
           renvoi.addEventListener('click', function () {
             envoyer(Object.assign({}, corps, { renvoyerCorrige: true }));
           });

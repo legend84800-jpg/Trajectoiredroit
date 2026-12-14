@@ -44,6 +44,7 @@
     "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/exemple-cas-pratique-corrige-droit-penal.pdf"
   },
   "commentaire-arret-clement-bayard-corrige": {
+    "dansCompilation": true,
     "titre": "Commentaire d'arrêt corrigé, Clément-Bayard et l'abus du droit de propriété",
     "produit": "commentaire-arret-biens-l2",
     "page": "commentaire-arret-clement-bayard-corrige.html",
@@ -124,6 +125,7 @@
     "hors_compilation": true
   },
   "loyaute-preuve-intro-l1": {
+    "dansCompilation": true,
     "titre": "La loyauté de la preuve et le droit à la preuve",
     "produit": "cas-pratique-intro-droit-l1",
     "page": "cas-pratiques-corriges.html",

@@ -48,23 +48,23 @@ function urlRecueil(matiere) {
 // vendu le 10/10/2026 (signets « Cas pratique n » et « Partiel n »), droit administratif S1 et S2
 // alignés le 23/11/2026 sur les fiches produit du site (9 et 11 cas pratiques).
 const CORRIGES_OFFERTS = {
-  "cas-pratique-intro-droit-l1": { cas: 11, partiels: 3 },
-  "cas-pratique-personnes-l1": { cas: 10, partiels: 3 },
-  "cas-pratique-famille-l1-s2": { cas: 21, partiels: 3 },
-  "cas-pratique-penal-general-l1": { cas: 10, partiels: 3 },
-  "cas-pratique-da-l2-s1": { cas: 9, partiels: 3 },
-  "cas-pratique-da-l2-s2": { cas: 11, partiels: 3 },
-  "cas-pratique-contrats-l2-s1": { cas: 10, partiels: 3 },
-  "cas-pratique-obligations-l2-s2": { cas: 10, partiels: 3 },
-  "cas-pratique-penal-l2-s1": { cas: 10, partiels: 3 },
-  "cas-pratique-biens-l2": { cas: 10, partiels: 3 },
-  "cas-pratique-commercial-l3-s1": { cas: 10, partiels: 3 },
-  "cas-pratique-commercial-l3-s2": { cas: 10, partiels: 3 },
-  "cas-pratique-contrats-speciaux-l3": { cas: 15, partiels: 6 },
-  "cas-pratique-societes-l3": { cas: 12, partiels: 4 },
-  "cas-pratique-societes-l3-s2": { cas: 12, partiels: 4 },
-  "cas-pratique-travail-l3": { cas: 12, partiels: 3 },
-  "cas-pratique-procedure-penale-l3": { cas: 10, partiels: 3 },
+  "cas-pratique-intro-droit-l1": { cas: 11, partiels: 3, titre: "La loi dans le temps" },
+  "cas-pratique-personnes-l1": { cas: 10, partiels: 3, titre: "La personnalité juridique" },
+  "cas-pratique-famille-l1-s2": { cas: 21, partiels: 3, titre: "Les couples non mariés" },
+  "cas-pratique-penal-general-l1": { cas: 10, partiels: 3, titre: "Le principe de légalité criminelle" },
+  "cas-pratique-da-l2-s1": { cas: 9, partiels: 3, titre: "La compétence de la juridiction administrative" },
+  "cas-pratique-da-l2-s2": { cas: 11, partiels: 3, titre: "Les types de contrats administratifs" },
+  "cas-pratique-contrats-l2-s1": { cas: 10, partiels: 3, titre: "La formation du contrat et les avant-contrats" },
+  "cas-pratique-obligations-l2-s2": { cas: 10, partiels: 3, titre: "La responsabilité du fait personnel" },
+  "cas-pratique-penal-l2-s1": { cas: 10, partiels: 3, titre: "Le cadre légal en droit pénal" },
+  "cas-pratique-biens-l2": { cas: 10, partiels: 3, titre: "Notion de bien et classification" },
+  "cas-pratique-commercial-l3-s1": { cas: 10, partiels: 3, titre: "La qualité de commerçant et les actes de commerce" },
+  "cas-pratique-commercial-l3-s2": { cas: 10, partiels: 3, titre: "La concurrence déloyale et le dénigrement" },
+  "cas-pratique-contrats-speciaux-l3": { cas: 15, partiels: 6, titre: "La vente, formation et obligations du vendeur" },
+  "cas-pratique-societes-l3": { cas: 12, partiels: 4, titre: "La formation de la société" },
+  "cas-pratique-societes-l3-s2": { cas: 12, partiels: 4, titre: "Les sociétés à risque illimité" },
+  "cas-pratique-travail-l3": { cas: 12, partiels: 3, titre: "La naissance du contrat de travail" },
+  "cas-pratique-procedure-penale-l3": { cas: 10, partiels: 3, titre: "La garde à vue" },
 };
 
 // Limite simple par instance : un même visiteur ne déclenche pas plus de
@@ -250,24 +250,26 @@ function corrigeInitial(profil) {
 }
 
 function titreCorrige(attributs, tags) {
-  return EXERCICES[tags[1]]?.titreCourt || attributs.CORRIGE_MATIERE;
+  return EXERCICES[tags[1]]?.titreCourt || CORRIGES_OFFERTS[tags[1]]?.titre || attributs.CORRIGE_MATIERE;
 }
 
 function reponseCorrige(attributs, tags, renvoye = false) {
   const resultat = { ok: true, envoye: true, titreCorrige: titreCorrige(attributs, tags), renvoye };
   if (!attributs.CORRIGE_CAS) return resultat;
   const matiere = attributs.MATIERE;
-  const semestreDeux = matiere === "dissertation-constit-l1-s2";
-  const params = new URLSearchParams({ produit: matiere });
-  if (semestreDeux) params.set("apercu", "sommaire");
+  const semestre = attributs.CORRIGE_RECUEIL.match(/\bS([12])$/)?.[1];
+  const params = new URLSearchParams({ produit: matiere, apercu: "sommaire" });
   resultat.suiteCorrige = {
     url: "/corriges.html?" + params.toString() + "#recueil-selectionne",
-    texte: semestreDeux ? "Voir les sujets du semestre 2" : "Voir la compilation de corrigés",
+    texte: semestre ? "Voir les sujets du semestre " + semestre : "Voir les sujets de la compilation",
   };
   return resultat;
 }
 
 function precisionCompilation(attributs, tags) {
+  if (tags[0] === "corrige-offert" && matiereValide(tags[1])) {
+    return "La compilation contient le corrigé complet de ce cas pratique.";
+  }
   const exercice = EXERCICES[tags[1]];
   if (!exercice?.dansCompilation || exercice.hors_compilation) return "";
   if (attributs.MATIERE === "dissertation-constit-l1-s1" && attributs.CORRIGE_CAS === "10") {
