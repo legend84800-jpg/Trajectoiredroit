@@ -18,10 +18,10 @@
     var button=document.createElement('button');button.type='button';button.className='btn btn--primary btn--lg';button.setAttribute('data-tjd-produit',id);button.textContent=libelleAchat+' · '+euro(relance?prixRelance:remise?x.prixRemise:x.prix);
     block.appendChild(title);block.appendChild(text);
     var source = document.querySelector('.card--product [data-apercu-cta="' + id + '"][data-apercu]:not([data-apercu-plan])');
+    var plan = source && source.parentElement.querySelector('[data-apercu-plan]');
     if (source) {
       var choix = document.createElement('div');
       choix.className = 'apercu-choix-plan';
-      var plan = source.parentElement.querySelector('[data-apercu-plan]');
       function ajouterLien(libelle, declencheur) {
         if (!declencheur) return;
         var lien = document.createElement('button');
@@ -38,6 +38,7 @@
     }
     price.dataset.tjdPrixRecueil = x.prix;
     block.appendChild(price);block.appendChild(button);block.hidden=false;
-    if (source && params.get('apercu') === 'sommaire') source.click();
+    var sommaire = plan || source;
+    if (sommaire && params.get('apercu') === 'sommaire') sommaire.click();
   }).catch(function(){block.hidden=false;block.textContent='Le PDF choisi est momentanément indisponible ici. Tu peux retrouver les corrigés dans les rubriques ci-dessous.';});
 })();

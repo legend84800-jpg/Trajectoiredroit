@@ -69,6 +69,7 @@
     '.tjd-co__piege{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}',
     '.tjd-co__statut{margin:0;font-size:.9rem;line-height:1.5}',
     '.tjd-co__statut--erreur{color:#B42318}',
+    '.tjd-co__statut .tjd-co__renvoi{display:block;margin-top:8px;min-height:44px}',
     '.tjd-co__succes{padding:4px 0}',
     '.tjd-co__succes strong{display:block;margin-bottom:4px;font-size:1.05rem;color:var(--emerald,#257952)}',
     '.tjd-co__succes p{margin:0;font-size:.95rem;line-height:1.5;color:var(--body,#475569)}',
@@ -250,7 +251,7 @@
         statut.className = 'tjd-co__statut tjd-co__statut--erreur';
         statut.textContent = erreur.messageLead || TEXTES.erreur;
         if (erreur.renvoiPossible && corps.email === input.value.trim() && corps.matiere === select.value) {
-          var renvoi = el('button', { type: 'button' }, TEXTES.renvoyer);
+          var renvoi = el('button', { type: 'button', 'class': 'btn btn--outline tjd-co__renvoi' }, TEXTES.renvoyer);
           renvoi.addEventListener('click', function () {
             envoyer(Object.assign({}, corps, { renvoyerCorrige: true }));
           });

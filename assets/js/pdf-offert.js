@@ -45,6 +45,7 @@
     '.tjd-po__statut:empty{display:none}',
     '.tjd-po__statut--erreur{color:#B42318}',
     '.tjd-po__statut button{margin:6px 6px 0 0;padding:6px 10px;font:inherit;font-size:.85rem;border:1px solid var(--navy,#1A2851);border-radius:6px;background:#fff;color:var(--navy,#1A2851);cursor:pointer}',
+    '.tjd-po__statut .tjd-po__renvoi{display:block;margin-top:8px;min-height:44px;max-width:100%}',
     '.tjd-po__succes strong{display:block;margin-bottom:4px;font-size:1rem;color:var(--emerald,#257952)}',
     '.tjd-po__succes p{margin:0;font-size:.92rem;line-height:1.5;color:var(--body,#475569)}',
     '.tjd-po__succes > a.tjd-po__bouton{margin-top:10px;text-align:center;text-decoration:none;white-space:normal}',
@@ -186,7 +187,7 @@
         statut.className = 'tjd-po__statut tjd-po__statut--erreur';
         statut.textContent = erreur.messageLead || TEXTES.erreur;
         if (erreur.renvoiPossible && corps.email === input.value.trim() && corps[type] === (select ? select.value : id)) {
-          var renvoi = el('button', { type: 'button' }, TEXTES.renvoyer);
+          var renvoi = el('button', { type: 'button', 'class': 'tjd-po__renvoi' }, TEXTES.renvoyer);
           renvoi.addEventListener('click', function () {
             envoyer(Object.assign({}, corps, { renvoyerCorrige: true }));
           });

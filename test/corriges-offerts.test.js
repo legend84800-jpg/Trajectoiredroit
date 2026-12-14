@@ -41,3 +41,26 @@ test('l’attribution de l’email subsiste après navigation et atteint les don
   assert.equal(achat.utm_campaign,'corrige-offert');
   assert.equal(achat.utm_content,'recueil-cas-pratique-contrats-l2-s1');
 });
+
+test('un lien de sommaire ouvre le plan publié avant de se rabattre sur l’aperçu', async () => {
+  const id = 'dissertation-constit-l1-s2';
+  const script = fs.readFileSync(path.join(__dirname, '../assets/js/recueil-selectionne.js'), 'utf8');
+  const offre = require('../api/_corriges-exercices').recueils().find(item => item.id === id);
+  for (const planDisponible of [true, false]) {
+    const clics = [];
+    const elements = () => ({ dataset: {}, appendChild() {}, setAttribute() {}, addEventListener() {} });
+    const plan = planDisponible ? { click() { clics.push('plan'); } } : null;
+    const source = {
+      parentElement: { querySelector: () => plan },
+      click() { clics.push('extrait'); },
+    };
+    vm.runInNewContext(script, {
+      URLSearchParams,
+      location: { search: '?produit=' + id + '&apercu=sommaire' },
+      document: { getElementById: elements, querySelector: () => source, createElement: elements },
+      fetch: async () => ({ ok: true, json: async () => ({ recueils: [offre] }) }),
+    });
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(clics, [planDisponible ? 'plan' : 'extrait']);
+  }
+});

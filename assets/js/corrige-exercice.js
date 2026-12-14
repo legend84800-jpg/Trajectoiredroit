@@ -49,7 +49,9 @@
           }
           if (r.status === 403 && d.renvoiPossible && corps.email === input.value.trim().toLowerCase()) {
             status.textContent = d.error;
-            var renvoi = el('button', { type: 'button', 'class': 'btn btn--outline' }, 'Renvoyer le corrigé déjà reçu');
+            var renvoi = el('button', {
+              type: 'button', 'class': 'btn btn--outline', style: 'display:block;margin-top:8px;min-height:44px'
+            }, 'Renvoyer le corrigé déjà reçu');
             renvoi.addEventListener('click', function () {
               envoyer(Object.assign({}, corps, { renvoyerCorrige: true }));
             });
