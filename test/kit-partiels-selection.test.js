@@ -109,7 +109,7 @@ function ouvrirKit(sessionStorage, recherche = "", ancienHTML = false) {
       input.checked = etat;
       traiterChangement({ target: input });
     },
-    modifierChoix() { champs.get("#kit-modifier").clic(); },
+    get consigne() { return champs.get("#commander").textContent; },
     matiereBloquee(code) {
       return listeMatieres.querySelectorAll().find((input) => input.value === code).disabled;
     },
@@ -261,7 +261,7 @@ test("compte chaque semestre comme un choix et transmet le bon kit même quand l
   assert.equal(retour.commander, false);
 });
 
-test("replie les autres matières à trois choix et permet de modifier la sélection au clavier", () => {
+test("garde toutes les matières visibles à trois choix et permet de remplacer une matière", () => {
   const session = stockage();
   const kit = ouvrirKit(session);
   const matieres = ["contrats", "administratif-s1", "administratif-s2"];
@@ -270,13 +270,11 @@ test("replie les autres matières à trois choix et permet de modifier la sélec
   assert.equal(kit.pack, "packs-partiels.html#pack-partiel-l2-s1");
 
   kit.choisirMatiere("administratif-s2");
-  assert.equal(kit.listeRepliee, true);
+  assert.equal(kit.listeRepliee, false);
   assert.equal(kit.champActif, "administratif-s2");
   const selectionSauvegardee = session.getItem(cleSelection);
 
-  kit.modifierChoix();
-  assert.equal(kit.listeRepliee, false);
-  assert.equal(kit.champActif, "contrats");
+  assert.equal(kit.consigne, "Passer au paiement");
   assert.equal(kit.matiereBloquee("penal-unifie-s1"), true);
   assert.deepEqual(kit.matieres, matieres);
   assert.equal(kit.commander, true);
@@ -284,10 +282,11 @@ test("replie les autres matières à trois choix et permet de modifier la sélec
 
   kit.choisirMatiere("administratif-s2", false);
   assert.equal(kit.matiereBloquee("penal-unifie-s1"), false);
+  assert.equal(kit.consigne, "Choisis encore une matière");
   assert.equal(kit.commander, false);
   kit.choisirMatiere("penal-unifie-s1");
-  assert.equal(kit.listeRepliee, true);
-  assert.equal(ouvrirKit(session).listeRepliee, true);
+  assert.equal(kit.listeRepliee, false);
+  assert.equal(ouvrirKit(session).listeRepliee, false);
 });
 
 test("garde la liste complète lorsqu’une ancienne page charge le nouveau script", () => {
@@ -355,20 +354,23 @@ test("ouvre un nouveau Kit sans matière dans l’année du lien de l’encart",
   const session = stockage();
   session.setItem(cleSelection, "{");
   assert.equal(ouvrirKit(session, "?niveau=l3").niveau, "l3");
-  assert.equal(ouvrirKit(session, "?niveau=l4").niveau, "l2");
+  assert.equal(ouvrirKit(session, "?niveau=l4").niveau, "l3");
+  assert.equal(ouvrirKit(stockage(), "?niveau=l4").niveau, "l2");
 });
 
-test("l’année de l’encart laisse intacts les matières, le niveau et le paiement du Kit commencé", () => {
+test("le lien ouvre son année tout en conservant les matières et le paiement des brouillons", () => {
   const session = stockage();
   const brouillon = JSON.stringify({
     niveau: "l2", choixParNiveau: { l1: ["constitutionnel-s1"], l2: ["administratif-s2"], l3: ["travail"] }, paiement: "2",
   });
   session.setItem(cleSelection, brouillon);
   const kit = ouvrirKit(session, "?niveau=l3");
-  assert.equal(kit.niveau, "l2");
-  assert.deepEqual(kit.matieres, ["administratif-s2"]);
+  assert.equal(kit.niveau, "l3");
+  assert.deepEqual(kit.matieres, ["travail"]);
   assert.equal(kit.paiement, "2");
-  assert.equal(session.getItem(cleSelection), brouillon);
+  kit.choisirNiveau("l2");
+  assert.deepEqual(kit.matieres, ["administratif-s2"]);
+  assert.equal(ouvrirKit(session, kit.url.search).niveau, "l2");
   kit.choisirNiveau("l1");
   assert.deepEqual(kit.matieres, ["constitutionnel-s1"]);
   kit.choisirNiveau("l3");

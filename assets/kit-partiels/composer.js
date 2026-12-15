@@ -16,7 +16,7 @@
   const choix = form.querySelector("#matieres");
   const resume = form.querySelector("#selection");
   const compteur = form.querySelector("#compteur");
-  const modifier = form.querySelector("#kit-modifier");
+  const titreResume = form.querySelector(".summary-head");
   const remplacement = form.querySelector("#kit-remplacement");
   const detail = form.querySelector("#detail-paiement");
   const cta = form.querySelector("#commander");
@@ -45,7 +45,6 @@
   let niveau = form.querySelector('input[name="niveau"]:checked').value;
   const choixParNiveau = new Map(Object.keys(catalogue.niveaux).map((niveau) => [niveau, new Set()]));
   let codes = choixParNiveau.get(niveau);
-  let modificationOuverte = false;
   const cleSelection = "tjd_kit_partiels_selection";
 
   function activerNiveau(nouveauNiveau) {
@@ -53,7 +52,6 @@
     if (!radio || !choixParNiveau.has(nouveauNiveau)) return;
     niveau = nouveauNiveau;
     codes = choixParNiveau.get(niveau);
-    modificationOuverte = false;
     radio.checked = true;
   }
 
@@ -83,9 +81,9 @@
     try {
       selection = JSON.parse(window.sessionStorage.getItem(cleSelection));
     } catch (_) {
-      return false;
+      return;
     }
-    if (!selection || !choixParNiveau.has(selection.niveau)) return false;
+    if (!selection || !choixParNiveau.has(selection.niveau)) return;
 
     const brouillons = selection.choixParNiveau;
     if (brouillons && typeof brouillons === "object" && !Array.isArray(brouillons)) {
@@ -95,7 +93,7 @@
     } else if (Array.isArray(selection.codes)) {
       importerCodes(selection.niveau, selection.codes);
     } else {
-      return false;
+      return;
     }
     activerNiveau(selection.niveau);
 
@@ -103,7 +101,6 @@
       const option = form.querySelector(`input[name="paiement"][value="${selection.paiement}"]`);
       if (option) option.checked = true;
     }
-    return true;
   }
 
   function enregistrerSelection() {
@@ -119,6 +116,14 @@
 
   function nomComplet(matiere) {
     return matiere.semestre ? `${matiere.nom} (${matiere.semestre})` : matiere.nom;
+  }
+
+  function etiquetteFormat(matiere) {
+    const format = document.createElement("small");
+    format.className = "format-etiquette";
+    format.dataset.tonFormat = matiere.tonFormat;
+    format.textContent = matiere.formatApplication;
+    return format;
   }
 
   function listeSelection(matieres) {
@@ -139,6 +144,7 @@
         rafraichir();
         [...choix.querySelectorAll("input")].find((input) => input.value === matiere.code)?.focus();
       });
+      nom.append(etiquetteFormat(matiere));
       li.append(nom, retirer);
       ul.append(li);
     }
@@ -151,7 +157,12 @@
 
   function afficherMatieres() {
     choix.replaceChildren();
+    const groupes = new Map();
     for (const matiere of catalogue.niveaux[niveau]) {
+      if (!groupes.has(matiere.discipline)) groupes.set(matiere.discipline, []);
+      groupes.get(matiere.discipline).push(matiere);
+    }
+    for (const matiere of [...groupes.values()].flat()) {
       const label = document.createElement("label");
       label.className = "matter-option";
 
@@ -163,11 +174,7 @@
       const titre = document.createElement("span");
       titre.className = "matter-name";
       titre.textContent = matiere.nom;
-      const format = document.createElement("small");
-      format.className = "format-etiquette";
-      format.dataset.tonFormat = matiere.tonFormat;
-      format.textContent = matiere.formatApplication;
-      titre.append(format);
+      titre.append(etiquetteFormat(matiere));
 
       const semestre = document.createElement("span");
       semestre.className = "semestre";
@@ -182,13 +189,17 @@
     const matieres = matieresChoisies();
     const pret = matieres.length === nombre;
     const deuxFois = paiementChoisi() === "2";
-    if (!pret) modificationOuverte = false;
+    titreResume.textContent = `Ton Kit Partiels de ${niveau.toUpperCase()}`;
+    for (const [annee, selection] of choixParNiveau) {
+      const label = form.querySelector(`label[for="niveau-${annee}"]`);
+      label.textContent = annee !== niveau && selection.size
+        ? `${annee.toUpperCase()} · ${selection.size} choix` : annee.toUpperCase();
+    }
 
     for (const input of choix.querySelectorAll("input")) {
       input.checked = codes.has(input.value);
       input.disabled = !input.checked && pret;
     }
-    choix.dataset.kitCompact = String(Boolean(modifier) && pret && !modificationOuverte);
 
     compteur.textContent = `${matieres.length} sur ${nombre}`;
     if (remplacement) remplacement.hidden = !pret;
@@ -208,19 +219,19 @@
     }
     detail.hidden = !deuxFois;
     cta.disabled = !pret;
-    cta.textContent = pret ? "Passer au paiement" : "Coche trois cases";
+    const consignes = ["Passer au paiement", "Choisis encore une matière", "Choisis encore deux matières", "Coche trois cases"];
+    cta.textContent = consignes[nombre - matieres.length];
   }
-
-  modifier?.addEventListener("click", () => {
-    modificationOuverte = true;
-    rafraichir();
-    [...choix.querySelectorAll("input")].find((input) => input.checked)?.focus();
-  });
 
   form.addEventListener("change", (event) => {
     const champ = event.target;
     if (champ.name === "niveau") {
       activerNiveau(champ.value);
+      const adresse = new URL(window.location.href);
+      if (adresse.searchParams.has("niveau")) {
+        adresse.searchParams.set("niveau", niveau);
+        window.history.replaceState(window.history.state, "", adresse);
+      }
       afficherMatieres();
     } else if (champ.name === "matiere") {
       const codeValide = catalogue.niveaux[niveau].some((matiere) => matiere.code === champ.value);
@@ -262,13 +273,17 @@
     }
     enregistrerSelection();
     url.searchParams.delete("matiere");
+    if (url.searchParams.has("niveau")) url.searchParams.set("niveau", niveau);
     window.history.replaceState(window.history.state, "", url);
   }
 
-  const selectionRestauree = restaurerSelection();
+  restaurerSelection();
   const url = new URL(window.location.href);
   const niveauLien = url.searchParams.get("niveau");
-  if (!selectionRestauree && choixParNiveau.has(niveauLien)) activerNiveau(niveauLien);
+  if (choixParNiveau.has(niveauLien)) {
+    activerNiveau(niveauLien);
+    enregistrerSelection();
+  }
   ajouterDepuisLeGuide(url);
   afficherMatieres();
   rafraichir();
