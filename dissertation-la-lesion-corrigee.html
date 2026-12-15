@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>La lésion, dissertation corrigée en droit des contrats</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="La lésion, dissertation corrigée en droit des contrats L2 : le droit sanctionne-t-il le déséquilibre ? Introduction, plan, partie I rédigée, corrigé gratuit.">
+  <link rel="canonical" href="https://trajectoiredroit.com/dissertation-la-lesion-corrigee.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="La lésion, dissertation corrigée en droit des contrats">
+  <meta property="og:description" content="La lésion, dissertation corrigée en droit des contrats L2 : le droit sanctionne-t-il le déséquilibre ? Introduction, plan, partie I rédigée, corrigé gratuit.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/dissertation-la-lesion-corrigee.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/dissertation-la-lesion-corrigee.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="La lésion, dissertation corrigée en droit des contrats">
+  <meta name="twitter:description" content="La lésion, dissertation corrigée en droit des contrats L2 : le droit sanctionne-t-il le déséquilibre ? Introduction, plan, partie I rédigée, corrigé gratuit.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/dissertation-la-lesion-corrigee.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "La lésion : dissertation corrigée en droit des contrats",
+      "description": "La lésion, dissertation corrigée en droit des contrats L2 : le droit sanctionne-t-il le déséquilibre ? Introduction, plan, partie I rédigée, corrigé gratuit.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Dissertation corrigée de droit des contrats sur la lésion"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/dissertation-la-lesion-corrigee.html"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/dissertation-la-lesion-corrigee.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dissertation corrigée : la lésion",
+          "item": "https://trajectoiredroit.com/dissertation-la-lesion-corrigee.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qu’est-ce que la lésion en droit des contrats ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La lésion est le préjudice que subit une partie à un contrat, parce qu’elle reçoit beaucoup moins que ce qu’elle donne. L’article 1168 du Code civil désigne cette situation par l’expression « défaut d’équivalence des prestations ». Il dispose qu’elle n’est pas une cause de nullité du contrat, sauf quand la loi en dispose autrement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quel plan choisir pour une dissertation sur la lésion ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un plan en deux parties convient à ce sujet, car il suit les deux idées de la problématique. La partie I présente le principe d’indifférence à la lésion et ses raisons, avec l’article 1168 et l’arrêt Baldus. La partie II montre que ce principe a des limites, d’abord avec les cas où la loi sanctionne la lésion, ensuite avec d’autres règles contre le déséquilibre."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un contrat déséquilibré est-il toujours valable ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En principe oui, car l’article 1168 écarte le défaut d’équivalence des prestations comme cause de nullité. Un prix trop bas ne suffit donc pas à annuler le contrat. Il en va de même pour l’erreur sur la valeur et pour le silence d’une partie sur la valeur qu’elle donne à la prestation. La loi prévoit pourtant des exceptions, comme la vente d’un immeuble ou les actes d’un mineur."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=a4ca1e5b">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="exodroit.html" role="menuitem"><span aria-hidden="true">🤖</span> ExoDroit IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 199 € au lieu de 209,83 €, 5 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-5 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 32 ressources, 199 € au lieu de 394,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">394,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 38 ressources, 229 € au lieu de 479,62 €, 52 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-52 %</span></span>
+                    <span class="megamenu__pack-tile-meta">38 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">479,62 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#une-seance" role="menuitem" data-formule-cours="formule-cours-1">
+              <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span>
+              <span><strong>1 séance</strong> <small>104 €</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
+            <a class="dropdown__item" href="ambassadeurs.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-target"/></svg></span><span><strong>Devenir ambassadeur</strong></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="exodroit.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>ExoDroit IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="ambassadeurs.html"><span class="mobile-nav__item-icon" aria-hidden="true">🤝</span><span>Devenir ambassadeur</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">La lésion : dissertation corrigée en droit des contrats</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">La réponse à cette dissertation sur la lésion tient en deux parties. D’abord, le droit français refuse en principe de sanctionner la lésion, autrement dit de permettre à une partie de remettre en cause le contrat parce qu’elle reçoit beaucoup moins que ce qu’elle donne (article 1168), afin de protéger la parole donnée. Ensuite, il atténue ce refus, car la loi prévoit des cas de lésion et d’autres règles corrigent le déséquilibre. Tu trouves ici l’introduction, le plan et la partie I rédigée.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--primary btn--lg" href="#sujet">L’analyse du sujet →</a>
+<a class="btn btn--outline btn--lg" href="#plan">Le plan détaillé</a>
+</div>
+<div data-tjd-pdf-offert="exercice" data-id="dissertation-la-lesion-corrigee" data-titre="Le sujet et son corrigé en PDF" data-texte="Je t’envoie par email « Dissertation corrigée sur la lésion en droit des contrats ». Le PDF contient le sujet et sa correction complète. Tu peux donc traiter l’exercice sur papier, puis comparer ta copie avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-lesion-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual"><img src="assets/covers/fiche-contrats-l2-s1.webp?v=dossier-universitaire-20260915" alt="Couverture de la fiche complète de droit des contrats L2 S1, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async"></div>
+<div>
+<p class="conversion-offer__eyebrow">Droit des contrats L2, semestre 1</p>
+<h2 class="conversion-offer__title" id="offre-lesion-titre">Fiche complète et cas pratiques corrigés</h2>
+<p class="conversion-offer__summary">La fiche complète suit tout le programme du premier semestre. Son chapitre 17, intitulé « Le déséquilibre contractuel et les clauses abusives », explique le rejet de principe de la lésion (article 1168). Les cas pratiques corrigés forment en revanche un second PDF, vendu séparément. Ils corrigent en entier dix cas pratiques, dont trois portent sur les vices du consentement, puis trois sujets types de partiel.</p>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/finition-20261114/fiche-contrats-l2-s1/a94eea5853a4-p002.webp","assets/apercus/finition-20261114/fiche-contrats-l2-s1/a94eea5853a4-p003.webp","assets/apercus/finition-20261114/fiche-contrats-l2-s1/a94eea5853a4-p049.webp"]' data-apercu-title="Droit des contrats / des obligations · L2 S1 · Fiche complète" data-apercu-price="14,99 €" data-apercu-cta="fiche-contrats-l2-s1" data-apercu-sub="Le sommaire, puis des pages extraites de la fiche complète."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Voir un aperçu de la fiche complète</button>
+<div class="conversion-offer__choices">
+<button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="fiche-contrats-l2-s1">Acheter la fiche complète · 14,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="cas-pratique-contrats-l2-s1">Acheter les cas pratiques corrigés · 14,99 €</button>
+</div>
+<p class="conversion-offer__note">Si tu hésites entre les deux PDF, la fiche complète sert à revoir tout le cours, et les cas pratiques corrigés servent à t’entraîner à appliquer les articles à des faits. La <a href="droit-des-contrats-l2.html">page du droit des contrats L2</a> présente tous les supports.</p>
+<div data-tjd-avis data-matiere="contrats-l2"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="sujet">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#sujet-titre">Comment analyser le sujet</a></li>
+<li><a href="#introduction">L’introduction rédigée en sept étapes</a></li>
+<li><a href="#plan">Le plan détaillé</a></li>
+<li><a href="#arrets">Les textes et les décisions à citer, avec leur place</a></li>
+<li><a href="#copie">La première partie de la copie rédigée</a></li>
+<li><a href="#erreurs">Les erreurs qui font perdre des points</a></li>
+<li><a href="#autres">Adapter ce plan à un autre sujet</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/dissertation-la-lesion-corrigee.webp" srcset="assets/blog/dissertation-la-lesion-corrigee-640.webp 640w, assets/blog/dissertation-la-lesion-corrigee.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Sur un bureau en chêne foncé, une balance à fléau en fonte porte deux gros poids sur un plateau, tandis que l’autre plateau reste vide." width="1200" height="675" decoding="async" style="width:100%;height:auto;border-radius:12px"></figure>
+<h2 id="sujet-titre">Comment analyser le sujet « La lésion » ?</h2>
+<p>Le sujet tient en deux mots, « La lésion ». Aucune question ne t’est posée, donc tu dois fabriquer toi-même celle à laquelle ta copie répond. Tu définis d’abord le mot en cherchant pourquoi il fait débat, puis tu formules la problématique, soit la question de droit que le sujet te permet de poser.</p>
+<h3>Les termes du sujet</h3>
+<p>La lésion désigne le préjudice qu’une partie subit parce que le contrat est déséquilibré. Un particulier vend un meuble ancien 300 euros alors qu’un antiquaire l’aurait payé 3 000 euros. Une prestation est ce que chaque partie doit fournir, par exemple livrer le meuble ou payer son prix. Ici, le vendeur reçoit beaucoup moins que la valeur de ce qu’il donne. Dans l’article 1168, le Code civil désigne cette situation par l’expression « défaut d’équivalence des prestations ». Sanctionner la lésion, c’est donner à la partie qui reçoit trop peu le droit de demander en justice l’annulation du contrat ou la révision de son prix. Le principe d’indifférence à la lésion désigne la règle inverse, selon laquelle le droit laisse en principe le contrat valable malgré ce déséquilibre.</p>
+<p>La lésion se constate en principe au jour où le contrat se forme, et elle suppose un contrat commutatif. Dans un contrat commutatif, chaque partie s’engage à procurer à l’autre un avantage que l’on regarde comme l’équivalent de celui qu’elle reçoit (article 1108, alinéa 1). Une vente ordinaire en est un exemple, car le vendeur donne la chose et l’acheteur donne le prix. Le contrat aléatoire fonctionne en revanche autrement, puisque les parties acceptent de faire dépendre leurs avantages d’un événement incertain, que l’on appelle l’aléa (article 1108, alinéa 2). Comme on ne peut pas comparer d’avance deux valeurs qui dépendent du hasard, on dit donc que l’aléa chasse la lésion.</p>
+<h3>La délimitation</h3>
+<p>Quatre notions voisines risquent de te faire sortir du sujet. L’erreur sur la valeur apparaît quand un contractant se trompe sur la valeur de la prestation (article 1136), alors que la lésion existe même s’il a parfaitement compris le prix. La contrepartie dérisoire (article 1169) désigne ce qu’une partie reçoit quand cela ne représente presque rien, par exemple une voiture de course vendue un euro. Le déséquilibre significatif (article 1171) concerne une clause d’un contrat d’adhésion, soit un contrat dont les clauses sont fixées à l’avance par une partie et ne se négocient pas (article 1110). L’imprévision (article 1195) concerne enfin un déséquilibre qui apparaît après la conclusion du contrat, parce que les circonstances changent.</p>
+<p>La copie utilise ces notions seulement quand elles permettent de corriger un déséquilibre. Les cas où la loi sanctionne la lésion servent donc d’exceptions au principe. En revanche, la vente d’immeuble est la seule dont la copie détaille les règles, jusqu’au calcul du seuil. La copie laisse de côté l’expertise par laquelle le vendeur prouve la lésion.</p>
+<h3>La tension du sujet</h3>
+<p>Le droit des contrats défend ici deux idées qui s’opposent. D’un côté, les contrats légalement formés tiennent lieu de loi à ceux qui les ont faits (article 1103), donc un contractant ne peut pas revenir sur sa parole parce qu’il a fait une mauvaise affaire. De l’autre, un contrat qui enrichit une partie au détriment de l’autre paraît injuste. Le sujet te demande de montrer comment le droit positif, soit le droit en vigueur, arbitre entre ces deux idées.</p>
+<h3>Le piège : réciter les cas de lésion sans dire pourquoi le principe existe</h3>
+<p>Une copie qui commence par réciter la vente d’immeuble, le partage d’une succession et les actes du mineur, puis conclut que la lésion est sanctionnée dans certains cas, oublie la règle de principe que l’article 1168 pose. Une copie qui présente la lésion comme un vice du consentement reconnu par le Code civil se trompe aussi, car l’article 1130 ne retient que l’erreur, le dol (une tromperie volontaire) et la violence. La lésion repose sur un simple écart de valeur. Ta copie doit donc partir du principe, expliquer pourquoi le droit français le maintient, puis montrer comment il l’atténue.</p>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="introduction">
+<div class="container container--narrow">
+<div class="prose">
+<h2>L’introduction rédigée en sept étapes</h2>
+<p>Une introduction de dissertation suit sept étapes. Chacune est appliquée ici à ce sujet, avec le texte que tu pourrais rédiger.</p>
+<h3>1. L’accroche</h3>
+<p>« Qui dit contractuel, dit juste. » La doctrine attribue cette formule au philosophe Alfred Fouillée. Elle résume l’idée classique selon laquelle, si deux parties ont consenti à un contrat, celui-ci est juste par cela seul, même quand l’une d’elles reçoit beaucoup moins que ce qu’elle donne. La lésion met cette idée à l’épreuve, car elle pose la question du contrat voulu mais déséquilibré.</p>
+<h3>2. La présentation du sujet et la définition des termes</h3>
+<p>La lésion est le préjudice que subit une partie à un contrat commutatif, parce qu’elle reçoit beaucoup moins que ce qu’elle donne. Le Code civil désigne cette situation, à l’article 1168, par l’expression « défaut d’équivalence des prestations ». Ce texte pose que ce défaut « n’est pas une cause de nullité du contrat, à moins que la loi n’en dispose autrement ». Ainsi, la lésion se mesure sur les seules valeurs échangées, et peu importe la raison pour laquelle la partie a accepté ce prix.</p>
+<h3>3. La délimitation du sujet</h3>
+<p>La copie porte sur la lésion entre contractants en droit français. Les notions voisines, comme l’erreur sur la valeur ou l’imprévision, sont citées seulement quand elles permettent de corriger un déséquilibre. Chaque cas où la loi sanctionne la lésion est présenté avec ses conditions principales, et seule la vente d’immeuble est détaillée jusqu’au calcul du seuil.</p>
+<h3>4. Le contexte</h3>
+<p>Le Code civil de 1804 écrivait déjà que la lésion « ne vicie les conventions que dans certains contrats ou à l’égard de certaines personnes » (ancien article 1118). Parmi ces contrats figurait la vente d’immeuble, que l’article 1674 permet encore de rescinder (d’annuler pour lésion). L’ordonnance du 10 février 2016, qui a réformé le droit des contrats, a remplacé la formule de l’ancien article 1118 par l’article 1168.</p>
+<h3>5. L’intérêt du sujet</h3>
+<p>Le sujet a un intérêt théorique, parce qu’il oppose la liberté contractuelle à la justice dans les échanges. Il a aussi un intérêt pratique, puisque tout vendeur qui découvre après coup que son bien valait bien plus se demande s’il peut défaire la vente. La réponse du droit positif dépend de la situation, car la loi protège seulement certaines personnes ou certaines opérations.</p>
+<h3>6. La problématique</h3>
+<p>Le droit français, qui refuse en principe de sanctionner la lésion, protège-t-il malgré tout le contractant qui s’engage à des conditions déséquilibrées ?</p>
+<h3>7. L’annonce du plan</h3>
+<p>Le droit français pose d’abord un principe d’indifférence à la lésion (I). Il atténue ensuite ce principe, par des cas de lésion que la loi prévoit et par d’autres règles qui corrigent le déséquilibre (II).</p>
+</div>
+</div>
+</section>
+<section class="section" id="plan">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quel plan détaillé pour la dissertation sur la lésion ?</h2>
+<p>Le plan reprend les deux idées de la problématique. Dans la partie I, tu montres que le droit français ne sanctionne pas la lésion en principe, puis tu en donnes les raisons. Dans la partie II, tu montres que ce principe a des limites, d’abord avec les cas où la loi sanctionne la lésion, ensuite avec d’autres règles qui corrigent le déséquilibre sans prononcer la rescision pour lésion.</p>
+<h3>I. Le principe d’indifférence à la lésion</h3>
+<h4>A. La validité du contrat déséquilibré</h4>
+<ul>
+<li>L’article 1168 du Code civil : le défaut d’équivalence des prestations n’est pas une cause de nullité, sauf disposition contraire de la loi.</li>
+<li>Les contrats commutatifs et les contrats aléatoires (article 1108) : l’aléa chasse la lésion.</li>
+<li>L’erreur sur la valeur (article 1136) ou le silence d’une partie sur la valeur qu’elle donne à la prestation (articles 1112-1, alinéa 2, et 1137, alinéa 3) n’annulent pas le contrat.</li>
+<li>L’arrêt Baldus (première chambre civile, 3 mai 2000) : l’acheteur n’a pas à révéler au vendeur la valeur du bien, même s’il la connaît.</li>
+</ul>
+<h4>B. Une indifférence fondée sur la liberté contractuelle</h4>
+<ul>
+<li>La liberté contractuelle et la force obligatoire du contrat (article 1103), résumées par la formule « Qui dit contractuel, dit juste ».</li>
+<li>La sécurité des contrats et la difficulté pour le juge d’évaluer une prestation.</li>
+<li>Le refus d’étendre la lésion hors des cas prévus par la loi : divorce par consentement mutuel (1994), retrait d’associé (1997), cession d’un office notarial (2004).</li>
+</ul>
+<h3>II. Les limites du principe d’indifférence</h3>
+<h4>A. Les cas de lésion prévus par la loi</h4>
+<h4>B. Les autres règles contre le déséquilibre</h4>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="arrets">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quels textes et quelles décisions citer dans la dissertation, et où les placer ?</h2>
+<p>Dans ta copie, tu présentes chaque décision par sa juridiction et sa date, puis tu dis ce qu’elle juge.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Les textes et les décisions à citer sur la lésion, avec leur place dans le plan" style="overflow-x:auto">
+<table style="width:100%;min-width:760px;border-collapse:collapse">
+<thead><tr><th scope="col">Décision ou texte</th><th scope="col">Ce qu’elle juge ou ce qu’il dit</th><th scope="col">Où la placer</th></tr></thead>
+<tbody>
+<tr><th scope="row">Article 1168 du Code civil</th><td>« Dans les contrats synallagmatiques, le défaut d’équivalence des prestations n’est pas une cause de nullité du contrat, à moins que la loi n’en dispose autrement. » Ce texte pose le principe, et sa fin annonce les exceptions.</td><td>I.A, puis II.A</td></tr>
+<tr><th scope="row">Article 1108 du Code civil</th><td>Il oppose le contrat commutatif, où les avantages sont regardés comme équivalents, au contrat aléatoire, où ils dépendent d’un événement incertain. Ainsi, la lésion n’a de sens que dans le premier.</td><td>I.A</td></tr>
+<tr><th scope="row">Articles 1136, 1137 (alinéa 3) et 1112-1 (alinéa 2)</th><td>L’erreur sur la valeur n’annule pas le contrat. Le silence d’une partie sur la valeur qu’elle donne à la prestation n’est pas un dol, et le devoir d’information ne porte pas sur cette estimation.</td><td>I.A</td></tr>
+<tr><th scope="row">Première chambre civile, 3 mai 2000, n° 98-11.381 (arrêt Baldus)</th><td>Une femme vend des photographies 1 000 francs pièce, puis apprend que leur auteur est très célèbre. La Cour de cassation casse (annule) l’arrêt de la cour d’appel qui avait annulé les ventes, car « aucune obligation d’information ne pesait sur l’acheteur ».</td><td>I.A, puis II.B</td></tr>
+<tr><th scope="row">Article 1103 du Code civil</th><td>« Les contrats légalement formés tiennent lieu de loi à ceux qui les ont faits. » Ce texte exprime la liberté contractuelle, que résume la formule « Qui dit contractuel, dit juste ».</td><td>I.B</td></tr>
+<tr><th scope="row">Première chambre civile, 18 octobre 1994, n° 92-21.823</th><td>Une convention de divorce par consentement mutuel, homologuée (approuvée) par le juge, « ne peut être remise en cause hors des cas limitativement prévus par la loi, au nombre desquels ne figure pas la rescision pour lésion ».</td><td>I.B</td></tr>
+<tr><th scope="row">Troisième chambre civile, 15 janvier 1997, n° 94-22.154</th><td>Le retrait d’un associé d’une société civile immobilière « n’était pas susceptible de rescision pour lésion », car il laisse survivre la société après une réduction de capital.</td><td>I.B</td></tr>
+<tr><th scope="row">Première chambre civile, 7 décembre 2004, n° 01-10.271</th><td>La cession d’un office notarial suit « les règles de droit commun de la vente mobilière qui n’admettent pas la révision du prix ».</td><td>I.B</td></tr>
+<tr><th scope="row">Articles 1674 à 1683, 889, 435, 1149 du Code civil et L. 131-5 du Code de la propriété intellectuelle</th><td>La loi prévoit la lésion pour la vente d’immeuble, le partage d’une succession, la personne sous sauvegarde de justice, le mineur et l’auteur qui cède ses droits d’exploitation contre une somme fixe (rémunération forfaitaire).</td><td>II.A</td></tr>
+<tr><th scope="row">Articles 1169, 1139, 1143 et 1171 du Code civil, article L. 442-1 du Code de commerce</th><td>Ces textes sanctionnent la contrepartie dérisoire, l’erreur provoquée par un dol, l’abus de dépendance, l’avantage obtenu sans contrepartie ou hors de proportion avec elle et la clause qui crée un déséquilibre significatif.</td><td>II.B</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="container container--narrow">
+<div class="article-produit-inline" data-emplacement="milieu-fiche">
+<img class="article-produit-inline__thumb" src="assets/covers/fiche-contrats-l2-s1.webp?v=dossier-universitaire-20260915" width="60" height="80" alt="Couverture de la fiche complète de droit des contrats L2 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Fiche complète</p>
+<p class="article-produit-inline__title">Droit des contrats L2 S1</p>
+<p class="article-produit-inline__meta">La fiche complète explique, dans son chapitre 17, les exceptions au rejet de la lésion et les clauses déséquilibrées que cette copie cite.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="fiche-contrats-l2-s1">Acheter la fiche complète · 14,99 €</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="copie">
+<div class="container container--narrow">
+<div class="prose">
+<h2>La première partie de la copie rédigée</h2>
+<h3>I. Le principe d’indifférence à la lésion</h3>
+<p>Le droit français ne sanctionne pas la lésion en principe. Cette règle ressort du texte même du Code civil, qui écarte le défaut d’équivalence des prestations comme cause de nullité (A). Elle repose sur la liberté contractuelle et sur la sécurité des contrats, et le juge la protège en lisant strictement les cas où la loi la contredit (B).</p>
+<h4>A. La validité du contrat déséquilibré</h4>
+<p>L’article 1168 du Code civil pose la règle. Il dispose que « Dans les contrats synallagmatiques, le défaut d’équivalence des prestations n’est pas une cause de nullité du contrat, à moins que la loi n’en dispose autrement ». Ce texte vise les contrats synallagmatiques, où chaque partie s’engage envers l’autre, comme la vente, dans laquelle le vendeur doit livrer la chose et l’acheteur payer le prix. Ainsi, un particulier qui vend un meuble ancien 300 euros alors qu’un antiquaire l’aurait payé 3 000 euros ne peut pas obtenir l’annulation de la vente, car un prix trop bas ne suffit pas à l’annuler.</p>
+<p>La lésion suppose un contrat commutatif. Pour en parler, il faut comparer ce que chaque partie donne et reçoit, ce qui suppose que les parties regardent leurs avantages comme équivalents (article 1108, alinéa 1). Dans un contrat aléatoire, les parties acceptent au contraire de faire dépendre les avantages d’un événement incertain (article 1108, alinéa 2). On ne peut donc pas comparer d’avance les valeurs échangées, et la lésion n’a pas de place. L’adage « l’aléa chasse la lésion » résume cette idée.</p>
+<p>Les auteurs discutent de la nature de la lésion. Selon la conception subjective, la lésion révèle un vice du consentement, car une personne libre et éclairée refuserait de s’engager à des conditions aussi défavorables. Selon la conception objective, la lésion consiste seulement en un déséquilibre entre les valeurs échangées, peu importe la raison pour laquelle la partie a accepté ce prix. Le Code civil a d’ailleurs changé la place de la règle. L’ancien article 1118 figurait parmi les textes sur le consentement, alors que l’article 1168 figure parmi ceux qui portent sur le contenu du contrat. Le droit positif suit donc plutôt la conception objective, puisque l’article 1130 ne range parmi les vices du consentement que l’erreur, le dol et la violence.</p>
+<p>Le Code civil écarte aussi deux autres moyens d’obtenir l’annulation pour un simple déséquilibre, l’erreur et le dol. L’article 1136 dispose que l’erreur sur la valeur, par laquelle un contractant fait seulement de la prestation « une appréciation économique inexacte », n’est pas une cause de nullité. Un acheteur qui découvre qu’il a payé un meuble trop cher ne peut donc pas invoquer l’erreur. Ensuite, l’article 1137, alinéa 3, précise qu’il n’y a pas de dol quand une partie ne révèle pas à son cocontractant son estimation de la valeur de la prestation. L’article 1112-1, alinéa 2, va dans le même sens, puisque le devoir d’information « ne porte pas sur l’estimation de la valeur de la prestation ».</p>
+<p>Pour illustrer cette règle, l’arrêt Baldus de la première chambre civile de la Cour de cassation, rendu le 3 mai 2000, donne un exemple. En 1986, une femme vend aux enchères publiques cinquante photographies, à 1 000 francs chacune. En 1989, elle retrouve l’acheteur et lui vend directement, au même prix de 1 000 francs la photographie, trente-cinq photographies puis cinquante autres. Elle apprend ensuite que leur auteur est un photographe de très grande notoriété. Une information pénale pour escroquerie, ouverte sur sa plainte, se termine par un non-lieu (la décision de ne pas poursuivre). Elle demande alors en justice l’annulation des ventes de 1989 pour dol (une tromperie volontaire). La cour d’appel de Versailles lui donne raison, car l’acheteur savait qu’il contractait « à un prix dérisoire par rapport à la valeur des clichés » et il avait gardé le silence sur cette valeur.</p>
+<p>Dans cette affaire, la Cour de cassation casse cet arrêt, autrement dit elle l’annule. Elle juge qu’« aucune obligation d’information ne pesait sur l’acheteur ». L’acheteur n’avait donc pas à révéler à la vendeuse ce que valaient les photographies, même s’il le savait. Les textes issus de la réforme de 2016 et de la loi du 20 avril 2018 reprennent cette solution dans l’article 1112-1, alinéa 2, et dans l’article 1137, alinéa 3.</p>
+<p>Ainsi, aucun de ces textes ne permet d’annuler un contrat pour le seul motif qu’il est déséquilibré. Hors des cas que la loi prévoit, le déséquilibre ne produit un effet que si un autre fait s’y ajoute, comme le mensonge de l’acheteur.</p>
+<h4>B. Une indifférence fondée sur la liberté contractuelle</h4>
+<p>Deux raisons expliquent que le droit français refuse de sanctionner la lésion. La première tient à la liberté contractuelle. L’article 1103 dispose que « Les contrats légalement formés tiennent lieu de loi à ceux qui les ont faits ». Selon la conception classique, appelée l’autonomie de la volonté, une personne libre ne s’engage que sur ce qu’elle a voulu, et le contrat la lie comme une loi. Le prix qu’elle accepte est donc, pour elle, le juste prix. La formule « Qui dit contractuel, dit juste » résume cette idée. Le juge n’a alors pas à corriger le prix, puisque l’équivalence des prestations dépend de ce que les parties ont voulu.</p>
+<p>La seconde raison tient à la sécurité des contrats. Si tout déséquilibre permettait d’annuler le contrat, aucun contractant ne pourrait compter sur la parole de l’autre, car chacun pourrait revenir sur son engagement en prétendant qu’il a fait une mauvaise affaire. Le juge rencontre en outre une difficulté de mesure. La valeur d’un bien varie avec le marché et avec la personne qui l’achète. Dans l’affaire Baldus, la vendeuse avait fixé elle-même le prix de 1 000 francs la photographie, alors que le marché de l’art en donnait un prix très supérieur. Pour annuler la vente, le juge aurait dû fixer lui-même la valeur de chaque photographie, ce que le Code civil évite en principe en refusant de contrôler l’équivalence des prestations (article 1168).</p>
+<p>Ce refus de sanctionner la lésion apparaît aussi dans la manière dont la Cour de cassation traite les demandes qui invoquent la lésion, ou la révision du prix, hors des cas que la loi prévoit. Elle refuse d’appliquer à des situations voisines les cas de lésion que la loi prévoit pour d’autres situations. Trois décisions le montrent.</p>
+<p>Dans la première, une épouse demande la rescision pour lésion du partage des biens des époux. Ce partage figure dans la convention qui règle les suites de son divorce par consentement mutuel. Le juge a homologué cette convention en prononçant le divorce, ce qui signifie qu’il l’a approuvée. La première chambre civile rejette ensuite le pourvoi de l’épouse le 18 octobre 1994. Elle juge en effet que cette convention, indissociable du prononcé du divorce, « ne peut être remise en cause hors des cas limitativement prévus par la loi, au nombre desquels ne figure pas la rescision pour lésion ».</p>
+<p>Dans la deuxième, une associée se retire d’une société civile immobilière, une société qui possède des immeubles, et reçoit une somme en échange de ses parts. Elle soutient ensuite que son retrait est un partage lésionnaire, car la loi protège celui qui reçoit dans un partage une part trop petite de plus du quart (article 889). La troisième chambre civile juge, le 15 janvier 1997, que le retrait d’associé « n’était pas susceptible de rescision pour lésion ». Elle approuve la cour d’appel d’avoir distingué deux opérations. Les règles du partage s’appliquent à la liquidation de la société, qui a lieu quand la société est dissoute et que son actif est réparti entre les associés. Le retrait laisse au contraire la société survivre, avec une simple réduction de son capital correspondant aux parts annulées.</p>
+<p>Dans la troisième, un notaire achète un office notarial, soit une étude avec sa clientèle. Il estime avoir payé un prix excessif et demande le remboursement d’une partie de ce prix. Il soutient que la cession d’un office forme un contrat à part, dont les règles s’imposent aux parties parce qu’elles intéressent l’ordre public, et qu’elle permet donc de réduire le prix. La première chambre civile répond, le 7 décembre 2004, que les cessions d’offices suivent « les règles de droit commun de la vente mobilière qui n’admettent pas la révision du prix ». Le prix d’un office se traite donc comme celui d’un meuble vendu, et ces règles n’en admettent pas la révision.</p>
+<p>Ces trois décisions vont dans le même sens. Dans chacune, la Cour de cassation refuse d’étendre à une situation voisine une action en lésion, ou en révision du prix, que la loi ne prévoit pas pour elle. Le principe d’indifférence reste donc la règle, et les cas où la loi sanctionne la lésion restent des exceptions. La loi prévoit pourtant elle-même plusieurs cas de lésion, et d’autres règles corrigent le déséquilibre. Le principe a donc des limites.</p>
+</div>
+<!-- 15/12/2026 : partie II retirée, corrigé complet par email et cas pratiques corrigés de la matière -->
+<div data-exercice="dissertation-la-lesion-corrigee" data-titre="Dissertation corrigée sur la lésion en droit des contrats" data-accroche="La partie II rédigée, offerte par email" data-texte="La page donne l’introduction, le plan et la partie I rédigée. Le PDF envoyé par email contient **la partie II rédigée**, qui répond à la problématique. Il est **gratuit**." data-bouton="Recevoir la partie II par email" data-tjd-corrige-offert=""></div>
+<aside class="conversion-offer" aria-label="Cas pratiques corrigés Droit des contrats L2 S1">
+          <div class="conversion-offer__card">
+            <div class="conversion-offer__visual">
+              <img src="assets/covers/exercices-20260923/cas-pratique-contrats-l2-s1.webp" alt="Couverture des cas pratiques corrigés de droit des contrats L2 S1, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async">
+            </div>
+            <div>
+              <p class="conversion-offer__eyebrow">Pour t’entraîner sur dix cas pratiques du semestre</p>
+              <p class="conversion-offer__title">Cas pratiques corrigés Droit des contrats L2 S1</p>
+              <p class="conversion-offer__summary">Les cas pratiques corrigés réunissent dix cas pratiques et trois sujets types de partiel de droit des contrats L2 S1. Les cas pratiques 5, 6 et 7 portent sur les vices du consentement. Le PDF gratuit contient en revanche la dissertation sur la lésion en entier, avec la partie II que cette page ne montre pas.</p>
+              <button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/0981f8c440ae-p001.webp", "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/0981f8c440ae-p002.webp", "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/0981f8c440ae-p003.webp", "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/0981f8c440ae-p005.webp"]' data-apercu-title="Cas pratiques corrigés Droit des contrats L2 S1" data-apercu-price="14,99 €" data-apercu-cta="cas-pratique-contrats-l2-s1" data-apercu-sub="Le sommaire, puis le début du premier cas pratique corrigé, avec son énoncé."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des cas pratiques corrigés</button>
+              <div class="conversion-offer__choices">
+                <button type="button" class="btn btn--primary" data-tjd-produit="cas-pratique-contrats-l2-s1">Acheter les cas pratiques corrigés · 14,99 €</button>
+              </div>
+              <p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+              <p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+            </div>
+          </div>
+        </aside>
+</div>
+</section>
+<section class="section section--alt" id="erreurs">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quelles erreurs font perdre des points sur ce sujet ?</h2>
+<h3>Réciter les cas de lésion sans poser le principe</h3>
+<p>Commence par l’article 1168, puis présente les cas de lésion comme des exceptions que la loi prévoit.</p>
+<h3>Présenter la lésion comme un vice du consentement reconnu par le Code civil</h3>
+<p>Certains auteurs rattachent la lésion au consentement, et ta copie peut présenter cette conception subjective comme une thèse de la doctrine. Le Code civil ne reconnaît pourtant comme vices du consentement que l’erreur, le dol et la violence (article 1130), et la lésion ne dépend que d’un écart de valeur, même si le contractant a parfaitement compris le contrat. Dans ta copie, écris donc que le vendeur qui a bien compris son prix n’a commis aucune erreur, et que la lésion seule ne suffit pas à annuler le contrat, sauf cas prévu par la loi.</p>
+<h3>Citer l’article 1118 comme le texte sur la lésion</h3>
+<p>L’ancien article 1118 du Code civil traitait de la lésion. Depuis l’ordonnance du 10 février 2016, l’article 1118 traite de l’acceptation, c’est-à-dire de la réponse par laquelle une partie dit oui à l’offre de l’autre. Dans une copie d’aujourd’hui, le texte de principe est l’article 1168, et l’ancien article 1118 sert seulement de repère historique.</p>
+<h3>Oublier le contrat aléatoire</h3>
+<p>Dans un contrat aléatoire, comme la vente en viager, les avantages dépendent d’un événement incertain. En effet, l’acheteur verse une rente au vendeur jusqu’au décès de celui-ci, donc personne ne sait d’avance combien il paiera au total. La comparaison des valeurs est impossible au départ, et la lésion ne s’y applique pas. Une copie qui ne le dit pas laisse croire que la lésion s’applique à tous les contrats.</p>
+<h3>Donner l’action en rescision à l’acheteur</h3>
+<p>L’action en rescision pour lésion d’une vente d’immeuble protège le vendeur. L’acheteur d’immeuble qui a payé trop cher doit chercher un autre fondement, selon les faits, comme l’erreur provoquée par un dol ou la violence.</p>
+<h3>Confondre la rescision pour lésion et la nullité pour contrepartie dérisoire</h3>
+<p>Ne confonds pas la rescision pour lésion, que la loi réserve à certains contrats, avec la nullité pour contrepartie illusoire ou dérisoire de l’article 1169. La rescision sanctionne un écart de valeur, par exception. La nullité vise un engagement qui n’a presque rien en face de lui. Ces deux actions diffèrent donc par leurs conditions et par leur régime, puisque l’une relève d’une liste que la loi fixe et l’autre d’une règle générale.</p>
+</div>
+</div>
+</section>
+<section class="section" id="autres">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Comment adapter ce plan à un autre sujet ?</h2>
+<p>Si ton sujet d’examen est voisin, tu peux réutiliser ce plan. Il suffit de reprendre les sous-parties qui répondent à la question posée et de changer la problématique.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Trois sujets voisins et les parties du plan à reprendre" style="overflow-x:auto">
+<table style="width:100%;min-width:560px;border-collapse:collapse">
+<thead><tr><th scope="col">Sujet</th><th scope="col">Problématique possible</th><th scope="col">Parties à reprendre</th></tr></thead>
+<tbody>
+<tr><th scope="row">Liberté contractuelle et justice contractuelle</th><td>Le contrat est-il juste parce qu’il est voulu ?</td><td>Reprendre I.B comme première partie, puis II.B comme seconde partie (dol, violence, clauses déséquilibrées)</td></tr>
+<tr><th scope="row">L’équilibre du contrat</th><td>Le droit exige-t-il que les prestations s’équivalent ?</td><td>Reprendre I.A comme première partie, puis II.A et II.B comme seconde partie</td></tr>
+<tr><th scope="row">Le prix dans le contrat</th><td>Le juge peut-il contrôler le prix que les parties ont fixé ?</td><td>Reprendre I.B (indifférence au prix), puis II.A (cas où la loi contrôle le prix) et II.B (contrepartie dérisoire et limite de l’article 1171)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Pour aller plus loin</h3>
+<ul>
+<li><a href="la-lesion-en-droit-des-contrats.html">La page sur la lésion en droit des contrats</a>, qui donne la liste des cas où la loi sanctionne la lésion.</li>
+<li><a href="les-vices-du-consentement.html">La page sur les vices du consentement</a>, qui explique chaque vice du consentement.</li>
+<li><a href="commentaire-arret-baldus-2000-corrige.html">Le commentaire corrigé de l’arrêt Baldus</a>, dont l’introduction et la partie I sont rédigées.</li>
+</ul>
+<div class="author-box">
+<img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">167 avis 5/5</a>. J'aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, je leur apprends une méthode qu'ils réutilisent ensuite seuls, à chaque copie. Sur TrajectoireDroit, j'ai donc réuni mes fiches complètes et mes majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir mon profil LinkedIn &#8594;</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur la lésion</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">Qu’est-ce que la lésion en droit des contrats ?</summary><div class="accordion__body"><p>La lésion est le préjudice que subit une partie à un contrat, parce qu’elle reçoit beaucoup moins que ce qu’elle donne. L’article 1168 du Code civil désigne cette situation par l’expression « défaut d’équivalence des prestations ». Il dispose qu’elle n’est pas une cause de nullité du contrat, sauf quand la loi en dispose autrement.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Quel plan choisir pour une dissertation sur la lésion ?</summary><div class="accordion__body"><p>Un plan en deux parties convient à ce sujet, car il suit les deux idées de la problématique. La partie I présente le principe d’indifférence à la lésion et ses raisons, avec l’article 1168 et l’arrêt Baldus. La partie II montre que ce principe a des limites, d’abord avec les cas où la loi sanctionne la lésion, ensuite avec d’autres règles contre le déséquilibre.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Un contrat déséquilibré est-il toujours valable ?</summary><div class="accordion__body"><p>En principe oui, car l’article 1168 écarte le défaut d’équivalence des prestations comme cause de nullité. Un prix trop bas ne suffit donc pas à annuler le contrat. Il en va de même pour l’erreur sur la valeur et pour le silence d’une partie sur la valeur qu’elle donne à la prestation. La loi prévoit pourtant des exceptions, comme la vente d’un immeuble ou les actes d’un mineur.</p></div></details>
+</div>
+</div>
+</section>
+<!-- fin-article:pack-ultra -->
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L2 S1 réunit les 32 ressources de ton premier semestre de L2 pour 199 €. La fiche de droit des contrats L2 en fait partie. <a href="pack-ultra.html#pack-ultra-l2-s1">Voir les supports inclus →</a></p></div></section>
+</main>
+
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Droit des contrats L2, dissertation sur la lésion">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Droit des contrats L2, dissertation sur la lésion">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Droit des contrats L2 S1 · 14,99 €</strong>
+      <small>Fiche complète · accès à vie</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="fiche-contrats-l2-s1" aria-label="Acheter la fiche complète · 14,99 €">Acheter · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=652ea61d" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=5341a4d8" defer></script>
+  <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=dcb53170" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+<script src="assets/js/corrige-offert.js?v=59a30d98" defer></script>
+<script src="assets/js/corrige-exercice.js?v=bdcecb5e" defer></script>
+</body>
+</html>
