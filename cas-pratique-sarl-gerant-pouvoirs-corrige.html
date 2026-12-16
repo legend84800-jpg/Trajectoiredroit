@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>Cas pratique SARL corrigé, pouvoirs du gérant (L3, 2026)</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="Cas pratique SARL corrigé en L3. Un gérant signe seul un prêt de 75 000 euros malgré un plafond de 40 000 euros, et la correction dit si la société paie.">
+  <link rel="canonical" href="https://trajectoiredroit.com/cas-pratique-sarl-gerant-pouvoirs-corrige.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cas pratique SARL corrigé, pouvoirs du gérant (L3, 2026)">
+  <meta property="og:description" content="Cas pratique SARL corrigé en L3. Un gérant signe seul un prêt de 75 000 euros malgré un plafond de 40 000 euros, et la correction dit si la société paie.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/cas-pratique-sarl-gerant-pouvoirs-corrige.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/cas-pratique-sarl-gerant-pouvoirs-corrige.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cas pratique SARL corrigé, pouvoirs du gérant (L3, 2026)">
+  <meta name="twitter:description" content="Cas pratique SARL corrigé en L3. Un gérant signe seul un prêt de 75 000 euros malgré un plafond de 40 000 euros, et la correction dit si la société paie.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/cas-pratique-sarl-gerant-pouvoirs-corrige.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Cas pratique SARL corrigé, les pouvoirs du gérant",
+      "description": "Cas pratique SARL corrigé en L3. Un gérant signe seul un prêt de 75 000 euros malgré un plafond de 40 000 euros, et la correction dit si la société paie.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Cas pratique corrigé de droit des sociétés L3 sur les pouvoirs du gérant de SARL et leur limitation par les statuts"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/cas-pratique-sarl-gerant-pouvoirs-corrige.html"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/cas-pratique-sarl-gerant-pouvoirs-corrige.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cas pratique sur les pouvoirs du gérant de SARL, exemple corrigé",
+          "item": "https://trajectoiredroit.com/cas-pratique-sarl-gerant-pouvoirs-corrige.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "La société est-elle engagée par un prêt que son gérant a signé au-delà du plafond fixé par les statuts ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, envers la banque, ce qui veut dire qu’elle doit respecter le prêt. L’alinéa 6 de l’article L. 223-18 du Code de commerce rend inopposables aux tiers les clauses des statuts qui limitent les pouvoirs du gérant. La société doit donc rembourser le prêt, même si les associés n’ont pas donné l’accord que les statuts exigeaient. Le gérant peut en revanche être tenu responsable envers la société."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Une banque qui connaissait la limite des statuts peut-elle réclamer le remboursement ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Dans son arrêt du 2 juin 1992, la chambre commerciale de la Cour de cassation juge que les clauses des statuts qui limitent les pouvoirs du gérant sont inopposables aux tiers, peu important qu’ils en aient ou non connaissance. La connaissance du tiers compte en revanche pour un acte étranger à l’objet social, où la société peut prouver que le tiers savait que l’acte dépassait cet objet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un prêt contraire à l’intérêt social de la SARL peut-il être annulé ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non, pas pour cette seule raison. Dans son arrêt du 7 octobre 2026, la chambre commerciale de la Cour de cassation juge qu’un acte du gérant qui nuit à la société, même de façon manifeste, ne peut pas être annulé envers les tiers sur ce seul fondement. La société peut en revanche rechercher la responsabilité de son gérant pour faute de gestion."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=a4ca1e5b">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="exodroit.html" role="menuitem"><span aria-hidden="true">🤖</span> ExoDroit IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 199 € au lieu de 209,83 €, 5 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-5 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 32 ressources, 199 € au lieu de 394,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">394,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 38 ressources, 229 € au lieu de 479,62 €, 52 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-52 %</span></span>
+                    <span class="megamenu__pack-tile-meta">38 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">479,62 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#une-seance" role="menuitem" data-formule-cours="formule-cours-1">
+              <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span>
+              <span><strong>1 séance</strong> <small>104 €</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
+            <a class="dropdown__item" href="ambassadeurs.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-target"/></svg></span><span><strong>Devenir ambassadeur</strong></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="exodroit.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>ExoDroit IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="ambassadeurs.html"><span class="mobile-nav__item-icon" aria-hidden="true">🤝</span><span>Devenir ambassadeur</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">Cas pratique SARL corrigé, les pouvoirs du gérant</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">Dans une SARL, la société doit respecter le contrat que son gérant signe avec une banque ou un fournisseur, même si les statuts limitent les pouvoirs de ce gérant. On dit alors que la société est engagée envers eux. Le gérant qui dépasse cette limite commet en revanche une faute envers la société. Ce cas pratique SARL corrigé applique ces deux règles à un prêt de 75 000 euros signé seul et corrige entièrement la première question, celle du prêt.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--primary btn--lg" href="#enonce">Lire l’énoncé →</a>
+<a class="btn btn--outline btn--lg" href="#corrige">Le corrigé</a>
+</div>
+<div data-tjd-pdf-offert="exercice" data-id="cas-pratique-sarl-gerant-pouvoirs-corrige" data-titre="Le sujet et son corrigé en PDF" data-texte="Je t&#x27;envoie par email « Cas pratique corrigé sur les pouvoirs du gérant de SARL et le prêt signé seul », avec le sujet et la correction complète. Tu peux ainsi traiter l&#x27;exercice sur papier, puis comparer ta copie avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-cas-sarl-gerant-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/exercices-20260923/cas-pratique-societes-l3.webp" alt="Couverture des cas pratiques corrigés de droit des sociétés L3, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async">
+</div>
+<div>
+<h2 class="conversion-offer__title" id="offre-cas-sarl-gerant-titre">Droit des sociétés L3, douze cas pratiques et quatre partiels corrigés</h2>
+<p class="conversion-offer__summary">Chaque correction suit le même ordre. Elle range d’abord les faits dans leurs catégories juridiques et pose le problème de droit. Elle énonce ensuite la règle de droit, qu’on appelle la majeure, puis l’applique aux faits, ce qui forme la mineure. Elle se termine par la conclusion. Le cas de cette page, celui de la SARL BatiNord, figure dans la compilation avec ses deux questions. Onze autres cas couvrent le programme, de la formation de la société à sa dissolution, et quatre partiels types complètent l’ensemble.</p>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p001.webp","assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p002.webp","assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p003.webp","assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p005.webp"]' data-apercu-title="Cas pratiques corrigés Droit des sociétés L3 S1" data-apercu-price="14,99 €" data-apercu-cta="cas-pratique-societes-l3" data-apercu-sub="Le sommaire, puis le début du premier cas pratique corrigé, avec son énoncé."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des cas pratiques corrigés</button>
+<div class="conversion-offer__choices">
+<button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="cas-pratique-societes-l3">Cas pratiques corrigés · 14,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="fiche-societes-l3-s1">Fiche complète · 14,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="pack-matiere-societes-l3">Pack complet droit des sociétés L3 · 29,98 €</button>
+</div>
+<p class="conversion-offer__note">Paiement sécurisé. Les cas pratiques corrigés servent à s’entraîner à rédiger sur un énoncé. La fiche complète sert en revanche à revoir le cours de <a href="droit-des-societes-l3.html">droit des sociétés L3</a>. Enfin, le pack complet réunit ces deux PDF et y ajoute les flashcards et les fiches d’arrêt.</p>
+<div data-tjd-avis data-matiere="societes-l3"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="methode">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#methode-titre">Comment résoudre ce cas pratique</a></li>
+<li><a href="#enonce">L’énoncé du cas pratique</a></li>
+<li><a href="#corrige">Le corrigé du cas pratique</a></li>
+<li><a href="#erreurs">Les erreurs qui font perdre des points</a></li>
+<li><a href="#adapter">Adapter la méthode à un autre énoncé</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/cas-pratique-sarl-gerant-pouvoirs-corrige.webp" srcset="assets/blog/cas-pratique-sarl-gerant-pouvoirs-corrige-640.webp 640w, assets/blog/cas-pratique-sarl-gerant-pouvoirs-corrige.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Ancienne maison à colombages en cours de rénovation, avec un échafaudage et une mini-pelle devant la façade, sans personne." width="1200" height="675" decoding="async"></figure>
+<h2 id="methode-titre">Comment résoudre un cas pratique sur les pouvoirs du gérant d’une SARL ?</h2>
+<p>Le gérant d’une société à responsabilité limitée (SARL) est la personne qui dirige la société et qui signe ses contrats. Les associés sont les personnes qui détiennent des parts de la société, appelées parts sociales. Les statuts sont le contrat fondateur de la société, et ils peuvent limiter ce que le gérant a le droit de faire seul. Ils peuvent par exemple lui interdire d’emprunter plus d’une certaine somme sans l’accord des associés. Quand l’énoncé montre un gérant qui dépasse cette limite, deux points sont à régler, car le gérant agit envers deux personnes différentes. Il faut d’abord examiner le contrat que le gérant a signé avec une personne extérieure à la société, par exemple une banque. Il faut ensuite examiner la responsabilité du gérant envers la société.</p>
+<p>Pour séparer ces deux points, tu distingues deux relations. La première unit la société à la personne qui signe le contrat avec le gérant. Cette personne est extérieure à la société et s’appelle un tiers. Une banque et un fournisseur sont des tiers. Envers eux, l’alinéa 5 de l’article L. 223-18 du Code de commerce donne au gérant les pouvoirs les plus étendus, c’est-à-dire le pouvoir d’agir en toute circonstance au nom de la société. De plus, l’alinéa 6 rend inopposables aux tiers les clauses des statuts qui limitent ces pouvoirs. Une clause inopposable est une clause que la société ne peut pas utiliser contre le tiers pour refuser d’exécuter le contrat. Pour une telle limite, le tiers n’a donc pas à lire les statuts avant de signer, et il peut compter sur la signature du gérant.</p>
+<p>La seconde relation unit le gérant à ses associés. Entre eux, l’alinéa 4 du même article laisse les statuts fixer les pouvoirs du gérant, puisque les associés rédigent et signent ces statuts. Un gérant qui dépasse la limite des statuts commet donc une faute envers la société, et la société garde son recours contre lui.</p>
+<p>Dans un cas pratique, tu appliques ces règles en quatre vérifications.</p>
+<ol>
+<li><strong>Qui a signé, et en quelle qualité ?</strong> Le gérant d’une SARL est une personne physique (un être humain), nommée par les associés. Mais la qualité d’associé, même avec la moitié des parts sociales, ne donne pas à elle seule le pouvoir de signer pour la société. Tu vérifies donc que l’énoncé désigne le signataire comme gérant et qu’il a signé au nom de la société.</li>
+<li><strong>L’acte entre-t-il dans l’objet social ?</strong> L’objet social est l’activité que les statuts donnent à la société, par exemple la rénovation de maisons. Un acte étranger à cet objet engage quand même la société, sauf si elle prouve que le tiers savait que l’acte dépassait cet objet, ou qu’il ne pouvait pas ignorer ce dépassement.</li>
+<li><strong>D’où vient la limite que le gérant a dépassée ?</strong> Une limite posée par les statuts, comme un plafond d’emprunt, est inopposable aux tiers. En revanche, une décision que la loi attribue expressément aux associés, comme l’approbation des comptes annuels, ne fait pas partie des pouvoirs du gérant, puisque la loi la réserve aux associés. Enfin, le seul fait qu’un acte nuise à la société elle-même (on dit qu’il est contraire à l’intérêt social) ne permet pas à la société de faire annuler le contrat envers le tiers.</li>
+<li><strong>Quelles conséquences entre le gérant et les associés ?</strong> Le gérant répond de ses fautes envers la société, à condition qu’un préjudice en résulte (un dommage subi par la société). Les associés peuvent aussi demander sa révocation, qui lui retire son poste de gérant.</li>
+</ol>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Quatre situations qui mettent en cause les pouvoirs du gérant d’une SARL" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Situation</th><th scope="col">Réponse attendue</th><th scope="col">Texte applicable</th></tr></thead>
+<tbody>
+<tr><th scope="row">Le gérant signe un acte étranger à l’objet social</th><td>La société reste engagée envers le tiers, sauf si elle prouve que le tiers savait que l’acte dépassait l’objet social, ou qu’il ne pouvait pas ignorer ce dépassement. La seule publication des statuts ne suffit pas à le prouver.</td><td>Article L. 223-18, alinéa 5, du Code de commerce</td></tr>
+<tr><th scope="row">Le gérant dépasse une limite que les statuts lui imposent, comme un plafond d’emprunt ou une autorisation préalable des associés</th><td>La société reste engagée envers le tiers. La clause est inopposable, même si le tiers avait lu les statuts.</td><td>Article L. 223-18, alinéa 6, du Code de commerce, et arrêt de la chambre commerciale de la Cour de cassation du 2 juin 1992 (pourvoi n° 90-18.313)</td></tr>
+<tr><th scope="row">Le gérant prend une décision que la loi attribue aux associés, comme l’approbation des comptes annuels</th><td>Le gérant n’a pas le pouvoir de décider seul, car la loi réserve cette décision aux associés. Le tiers ne peut pas invoquer l’alinéa 6, puisque cet alinéa vise seulement les clauses des statuts.</td><td>Article L. 223-18, alinéas 5 et 6, et article L. 223-26 du Code de commerce</td></tr>
+<tr><th scope="row">Le gérant conclut un acte qui nuit à la société elle-même (un acte contraire à l’intérêt social)</th><td>La société ne peut pas faire annuler le contrat envers le tiers pour cette seule raison, même si l’acte lui nuit de façon manifeste.</td><td>Arrêt de la chambre commerciale de la Cour de cassation du 7 octobre 2026 (pourvoi n° 25-16.403)</td></tr>
+</tbody>
+</table>
+</div>
+<p>La page sur la <a href="methode-cas-pratique.html">méthode du cas pratique</a> explique comment passer de la règle de droit à la conclusion, et la page de <a href="droit-des-societes-l3.html">droit des sociétés L3</a> donne le programme de la matière.</p>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="enonce">
+<div class="container container--narrow">
+<div class="prose">
+<h2>L’énoncé du cas pratique</h2>
+<p>Rémi Garnier, 41 ans, ingénieur en bâtiment, a grandi dans une famille de charpentiers alsaciens et passe ses dimanches à restaurer une vieille Peugeot 404. En février 2020, il fonde avec Pauline Roussel, 36 ans, architecte du patrimoine, et Sébastien Orell, 29 ans, conducteur de travaux, la SARL BatiNord, qui rénove des maisons à colombages autour de Strasbourg.</p>
+<p>Rémi détient 50 % des parts sociales, Pauline 30 % et Sébastien 20 %. Les statuts, signés le 3 février 2020, désignent Rémi comme gérant.</p>
+<p>Les statuts prévoient aussi que le gérant ne peut souscrire aucun emprunt supérieur à 40 000 euros sans l’accord préalable des associés représentant au moins les deux tiers du capital. Pauline et Sébastien ont tenu à cette clause pendant les négociations, car ils avaient vu une entreprise voisine fermer sous le poids de ses dettes.</p>
+<p>Au début de l’année 2024, BatiNord obtient la rénovation d’un ancien corps de ferme à Molsheim, son plus gros chantier depuis sa création. Le 14 mars 2024, sans consulter ni informer ses associés, Rémi signe au nom de la société avec la banque CreditEst un prêt de 75 000 euros pour acheter un échafaudage et une mini-pelle.</p>
+<p>Il explique au conseiller bancaire que ce matériel est indispensable au chantier. La banque ne demande pas à voir les statuts et accorde le prêt en une semaine.</p>
+<p>En mai 2024, Pauline prépare un dossier de subvention et parcourt les relevés bancaires de la société avec l’expert-comptable. Elle découvre trois virements du compte de BatiNord vers le compte personnel de Rémi, effectués entre janvier et avril 2024, pour un total de 18 500 euros.</p>
+<p>Les virements portent le libellé « avance chantier ». Les factures retrouvées montrent pourtant que cet argent a payé la réfection de la toiture et de la salle de bains de la maison que Rémi possède à Obernai.</p>
+<p>Interrogé par ses associés, Rémi répond qu’il comptait tout rembourser « dès que le chantier de Molsheim serait payé ». Depuis, l’ambiance au bureau est glaciale. Deux ans plus tard, Rémi n’a toujours rien remboursé, et Sébastien parle de quitter l’entreprise à la fin de l’année.</p>
+<p>Le 15 juin 2026, Pauline et Sébastien vous consultent. Conseillez-les.</p>
+</div>
+</div>
+</section>
+<section class="section" id="corrige">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Le corrigé du cas pratique</h2>
+<p><strong>Le brouillon.</strong> Tu relèves d’abord les dates, car elles montrent dans quel ordre les faits se sont produits. Tu relèves ensuite les parts de chacun. Elles montrent quels associés pouvaient donner l’accord que les statuts exigeaient.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Chronologie de l’énoncé" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Date</th><th scope="col">Ce qui se passe</th><th scope="col">Qui agit</th></tr></thead>
+<tbody>
+<tr><th scope="row">3 février 2020</th><td>Signature des statuts de la SARL BatiNord, qui désignent Rémi comme gérant et limitent à 40 000 euros les emprunts qu’il peut souscrire seul</td><td>Les trois associés</td></tr>
+<tr><th scope="row">Janvier à avril 2024</th><td>Trois virements du compte de BatiNord vers le compte personnel de Rémi, pour un total de 18 500 euros</td><td>Rémi</td></tr>
+<tr><th scope="row">14 mars 2024</th><td>Prêt de 75 000 euros avec la banque CreditEst</td><td>Rémi, seul</td></tr>
+<tr><th scope="row">Mai 2024</th><td>Pauline découvre les virements en parcourant les relevés bancaires avec l’expert-comptable</td><td>Pauline</td></tr>
+<tr><th scope="row">15 juin 2026</th><td>Pauline et Sébastien consultent un juriste</td><td>Pauline et Sébastien</td></tr>
+</tbody>
+</table>
+</div>
+<p>Pour tout emprunt de plus de 40 000 euros, les statuts exigent l’accord des associés qui représentent au moins les deux tiers du capital, soit environ 66,67 %. Chaque associé détient un pourcentage du capital. Rémi détient 50 % des parts sociales, donc 50 % du capital. Pauline en détient 30 % et Sébastien 20 %. Tu calcules ensuite quels associés, réunis, pouvaient donner cet accord.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Qui pouvait autoriser le prêt de 75 000 euros ?" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Associés d’accord</th><th scope="col">Part du capital</th><th scope="col">Deux tiers atteints ?</th></tr></thead>
+<tbody>
+<tr><th scope="row">Rémi seul</th><td>50 %</td><td>Non</td></tr>
+<tr><th scope="row">Rémi et Pauline</th><td>80 %</td><td>Oui</td></tr>
+<tr><th scope="row">Rémi et Sébastien</th><td>70 %</td><td>Oui</td></tr>
+<tr><th scope="row">Pauline et Sébastien</th><td>50 %</td><td>Non</td></tr>
+</tbody>
+</table>
+</div>
+<p>Rémi devait donc obtenir l’accord d’au moins un des deux autres associés, et il n’a consulté personne. Le prêt de mars 2024 oblige la société envers la banque CreditEst, alors que les virements transfèrent l’argent de la société sur le compte de Rémi. Ces deux actes donnent donc deux questions.</p>
+<p>Le corrigé les traite dans cet ordre. D’abord, le prêt que Rémi a signé seul et ses conséquences pour la société (I). Ensuite, les recours de Pauline et de Sébastien après les virements vers le compte personnel de Rémi (II). Cette page corrige entièrement la première question, celle du prêt.</p>
+<h3>I. BatiNord doit-elle rembourser le prêt de 75 000 euros que Rémi a signé seul, et Rémi peut-il être tenu responsable envers la société ?</h3>
+<p><strong>Les faits qualifiés.</strong> Rémi Garnier est le gérant de la SARL BatiNord, puisque les statuts du 3 février 2020 le désignent. Il détient en outre 50 % des parts sociales, contre 30 % pour Pauline et 20 % pour Sébastien. Les statuts lui interdisent toutefois de souscrire un emprunt de plus de 40 000 euros sans l’accord préalable des associés qui représentent au moins les deux tiers du capital.</p>
+<p>Le 14 mars 2024, il signe pourtant seul, au nom de la société, un prêt de 75 000 euros avec la banque CreditEst, sans consulter ni informer ses associés. Ce prêt doit financer un échafaudage et une mini-pelle pour le chantier de Molsheim, le plus gros de BatiNord. La banque n’a pas demandé à voir les statuts.</p>
+<p><strong>Le problème de droit.</strong> Une SARL doit-elle respecter, envers sa banque, un prêt que son gérant a souscrit seul au-delà du plafond fixé par les statuts, et ce gérant peut-il être tenu responsable envers la société ?</p>
+<h4>A. L’engagement de la société envers la banque</h4>
+<p><strong>La majeure.</strong> Une SARL est en principe engagée envers la personne qui signe un contrat avec son gérant. La loi distingue pourtant les rapports entre associés et les rapports avec les tiers, comme une banque, qui est extérieure à la société. Entre associés, l’alinéa 4 de l’article L. 223-18 du Code de commerce laisse les statuts déterminer les pouvoirs du gérant. Envers les tiers, l’alinéa 5 de cet article donne au gérant les pouvoirs les plus étendus pour agir en toute circonstance au nom de la société. Une exception existe toutefois. En effet, le gérant n’a pas le pouvoir de prendre les décisions que la loi attribue expressément aux associés, comme l’approbation des comptes annuels.</p>
+<p>1. D’abord, les actes qui dépassent l’objet social. L’objet social est l’activité que les statuts donnent à la société. Selon l’alinéa 5 de l’article L. 223-18, la société est engagée même par un acte du gérant qui ne relève pas de cet objet. Elle n’est pourtant pas engagée si elle prouve que le tiers savait que l’acte dépassait l’objet social, ou qu’il ne pouvait pas ignorer ce dépassement compte tenu des circonstances. Les statuts sont publiés, donc chacun peut les consulter, mais cette publication ne prouve pas à elle seule que le tiers connaissait ce dépassement.</p>
+<p>2. Ensuite, les limites que les statuts posent aux pouvoirs du gérant. Un plafond d’emprunt ou une autorisation préalable des associés en font partie. Selon l’alinéa 6 de l’article L. 223-18, les clauses statutaires qui limitent les pouvoirs que cet article donne au gérant sont inopposables aux tiers. Inopposable veut dire que la société ne peut pas invoquer la clause contre le tiers pour refuser d’exécuter le contrat. Pour une telle limite, un tiers n’a donc pas à lire les statuts avant de signer.</p>
+<p>La chambre commerciale de la Cour de cassation a appliqué cette règle dans son arrêt du 2 juin 1992, rendu sur le pourvoi n° 90-18.313. Une banque avait accordé à une SARL une ouverture de crédit en compte courant, soit l’autorisation de dépenser plus d’argent que le compte n’en contenait, puis un prêt du même montant. Le gérant avait signé ce prêt sans l’autorisation des associés que les statuts exigeaient. La cour d’appel avait jugé le prêt opposable à la société, qui devait donc le rembourser. La société a alors formé un pourvoi, en demandant à la Cour de cassation de contrôler cette décision. Elle soutenait que le prêt ne pouvait pas lui être opposé et reprochait en outre à la banque de ne pas avoir vérifié les pouvoirs du gérant. La Cour de cassation rejette le pourvoi, autrement dit elle refuse de donner raison à la société. Elle juge que les clauses statutaires qui limitent les pouvoirs des gérants sont inopposables aux tiers, peu important qu’ils en aient ou non connaissance. La société doit donc respecter ce prêt envers la banque. À l’époque, la règle figurait à l’alinéa 6 de l’article 49 de la loi du 24 juillet 1966, que l’article L. 223-18 reprend aujourd’hui.</p>
+<p>3. Enfin, les actes contraires à l’intérêt social. Un acte contraire à l’intérêt social est un acte qui nuit à la société elle-même. Un gérant qui conclut un tel acte peut commettre une faute de gestion envers la société. En revanche, la société ne peut pas faire annuler le contrat envers le tiers pour cette seule raison. Sur ce second point, la chambre commerciale de la Cour de cassation s’est prononcée dans son arrêt du 7 octobre 2026, rendu sur le pourvoi n° 25-16.403. Une SARL demandait à sa banque l’annulation d’un prêt que celle-ci lui avait consenti. Ce prêt devait servir en partie à un prêt que la SARL accordait à une société appartenant à un groupe que sa gérante avait créé et dirigeait. La Cour de cassation rejette le pourvoi de la SARL. Elle juge en effet que « la méconnaissance de l’intérêt social, fût-elle manifeste ou flagrante, ne constitue pas, par elle-même, une cause de nullité des engagements souscrits par le gérant d’une société à responsabilité limitée à l’égard des tiers ».</p>
+<p><strong>La mineure.</strong> D’abord, Rémi est le gérant de BatiNord, puisque les statuts le désignent, et il a signé le prêt au nom de la société. La banque CreditEst est extérieure à BatiNord, donc elle est un tiers. Rémi disposait envers elle des pouvoirs les plus étendus. En effet, le prêt ne figure pas parmi les décisions que la loi attribue expressément aux associés, comme l’approbation des comptes annuels.</p>
+<p>Ensuite, l’acte paraît entrer dans l’objet social. L’énoncé indique que BatiNord rénove des maisons, et le prêt doit financer un échafaudage et une mini-pelle pour le chantier de Molsheim. Cet achat sert l’activité de rénovation. Même si l’acte dépassait l’objet social, la société resterait engagée, car elle devrait prouver que CreditEst savait que l’acte dépassait l’objet social ou ne pouvait pas ignorer ce dépassement. Or Rémi a présenté le matériel comme indispensable au chantier et la banque n’a pas demandé à voir les statuts, si bien que rien dans l’énoncé n’établit cette preuve.</p>
+<p>De plus, le plafond de 40 000 euros est une limite que les statuts posent aux pouvoirs du gérant. Cette limite s’impose à Rémi envers ses associés. Avant d’emprunter plus de 40 000 euros, il doit obtenir l’accord des associés qui représentent les deux tiers du capital. En revanche, cette limite est inopposable à CreditEst. La banque n’a pas demandé à voir les statuts, et la solution serait la même si elle les avait lus, puisque la chambre commerciale a jugé en 1992 que ces clauses sont inopposables aux tiers, peu important qu’ils en aient ou non connaissance. Le défaut d’accord de Pauline et de Sébastien ne dispense donc pas la société de rembourser la banque.</p>
+<p>Enfin, l’énoncé ne montre aucune atteinte à l’intérêt de BatiNord, puisque le prêt doit financer le matériel de son plus gros chantier. Pauline et Sébastien pourraient soutenir que le prêt nuit à la société, mais la chambre commerciale a jugé le 7 octobre 2026 que cet argument ne suffit pas à annuler le prêt envers la banque.</p>
+<p><strong>La conclusion.</strong> BatiNord reste engagée envers CreditEst et doit donc rembourser la totalité du prêt de 75 000 euros, car la limite fixée par les statuts est inopposable à la banque. Pauline et Sébastien peuvent donc agir contre Rémi.</p>
+<h4>B. La responsabilité de Rémi envers la société pour le dépassement de la limite</h4>
+<p><strong>La majeure.</strong> La société reste engagée envers le tiers, mais les associés conservent des recours contre le gérant qui a dépassé ses pouvoirs. En effet, selon l’alinéa 1er de l’article L. 223-22 du Code de commerce, les gérants sont responsables envers la société des infractions aux règles applicables aux SARL, des violations des statuts et des fautes commises dans leur gestion. Cette responsabilité repose sur deux conditions.</p>
+<p>1. D’abord, une faute. L’article L. 223-22 range la violation des statuts parmi les causes de responsabilité, au même titre que la faute de gestion. Un gérant qui ne respecte pas une limite fixée par les statuts commet donc une faute.</p>
+<p>2. Ensuite, un préjudice subi par la société et un lien de causalité entre la faute et ce préjudice. L’alinéa 3 de l’article L. 223-22 permet aux associés d’agir pour obtenir la réparation de l’entier préjudice subi par la société. Les dommages et intérêts sont alors versés à la société elle-même. Le lien de causalité signifie que le gérant répond seulement du préjudice que sa faute a causé, et ce préjudice doit être prouvé, comme dans toute action en responsabilité.</p>
+<p><strong>La mineure.</strong> D’abord, la violation des statuts constitue une faute. Les statuts exigeaient l’accord des associés qui représentent les deux tiers du capital pour tout emprunt de plus de 40 000 euros, et Rémi, qui détient 50 % des parts, n’atteignait pas ce seuil seul. Il lui fallait au moins l’accord de Pauline ou de Sébastien, et il n’a consulté ni l’un ni l’autre. Rémi explique que le matériel était indispensable au chantier. Cette explication ne change rien, car les statuts exigent l’accord des associés quelle que soit l’utilité de l’emprunt pour le chantier.</p>
+<p>Ensuite, le préjudice de BatiNord n’est pas établi à ce stade. La société a reçu 75 000 euros, qu’elle devra rembourser, et cette somme devait financer le matériel de son plus gros chantier. Pauline et Sébastien devront donc prouver un préjudice réel, par exemple des intérêts anormalement élevés ou un matériel inutile, pour obtenir des dommages et intérêts au profit de la société. Tant que cette preuve manque, la faute de Rémi ne donne droit à aucune indemnité.</p>
+<p><strong>La conclusion.</strong> Rémi a commis une faute en violant les statuts, mais il n’est responsable envers BatiNord que si ses associés prouvent un préjudice causé par le prêt.</p>
+<p>Le PDF gratuit envoyé par email contient la <strong>question II rédigée en entier</strong>, avec les recours de Pauline et de Sébastien après les virements. Il suffit de laisser ton adresse dans le formulaire ci-dessous.</p>
+<h3>II. Quels recours Pauline et Sébastien ont-ils après les trois virements de Rémi vers son compte personnel ?</h3>
+<h4>A. L’action en responsabilité contre Rémi</h4>
+<h4>B. La révocation de Rémi</h4>
+<h4>C. La responsabilité pénale de Rémi</h4>
+</div>
+<!-- 30/11/2026 : questions suivantes retirées, corrigé complet par email et compilation de la matière -->
+<div data-exercice="cas-pratique-sarl-gerant-pouvoirs-corrige" data-titre="Cas pratique corrigé sur les pouvoirs du gérant de SARL et le prêt signé seul" data-tjd-corrige-offert=""></div>
+<aside class="conversion-offer" aria-label="Cas pratiques corrigés Droit des sociétés L3 S1">
+  <div class="conversion-offer__card">
+    <div class="conversion-offer__visual">
+      <img src="assets/covers/exercices-20260923/cas-pratique-societes-l3.webp" alt="Couverture du PDF Cas pratiques corrigés Droit des sociétés L3 S1" loading="lazy" width="960" height="540" decoding="async">
+    </div>
+    <div>
+      <p class="conversion-offer__eyebrow">Pour t'entraîner sur toute la matière</p>
+      <p class="conversion-offer__title">Cas pratiques corrigés Droit des sociétés L3 S1</p>
+      <p class="conversion-offer__summary">La compilation contient douze cas pratiques et quatre sujets de partiel corrigés de droit des sociétés L3. Le cas de cette page en fait partie, avec ses deux questions entièrement corrigées.</p>
+      <button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p001.webp", "assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p002.webp", "assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p003.webp", "assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p005.webp"]' data-apercu-title="Cas pratiques corrigés Droit des sociétés L3 S1" data-apercu-price="14,99 €" data-apercu-cta="cas-pratique-societes-l3" data-apercu-sub="Le sommaire, puis le début du premier cas pratique corrigé, avec son énoncé."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des cas pratiques corrigés</button>
+      <div class="conversion-offer__choices">
+        <button type="button" class="btn btn--primary" data-tjd-produit="cas-pratique-societes-l3">Acheter les cas pratiques corrigés · 14,99 €</button>
+      </div>
+      <p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+      <p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+    </div>
+  </div>
+</aside>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="container container--narrow">
+<div class="article-produit-inline" data-emplacement="milieu-majeures">
+<img class="article-produit-inline__thumb" src="assets/majeures/societes-l3s1-couleur.webp" width="60" height="80" alt="Couverture des majeures préparées de droit des sociétés L3 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Majeures préparées</p>
+<p class="article-produit-inline__title">Droit des sociétés L3 S1</p>
+<p class="article-produit-inline__meta">La majeure 25 explique les pouvoirs des dirigeants entre associés et face aux tiers, avec l’arrêt du 2 juin 1992 que ce corrigé applique.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="maj-societes-l3-s1">Acheter les majeures préparées · 14,99 €</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="erreurs">
+<div class="container container--narrow">
+<div class="prose">
+<h2 id="erreurs-titre">Les erreurs qui font perdre des points sur les pouvoirs du gérant</h2>
+<p><strong>Écrire que la société peut refuser le prêt parce que les statuts l’interdisaient.</strong> Si tu écris cette phrase, tu mélanges les deux relations. Les statuts s’appliquent entre le gérant et les associés. Envers la banque, l’alinéa 6 de l’article L. 223-18 les rend inopposables. BatiNord doit donc rembourser CreditEst, et Rémi, le gérant, peut être tenu responsable pour avoir ignoré le plafond.</p>
+<p><strong>Soutenir que le prêt est nul parce qu’il nuit à la société.</strong> Une copie qui écrit que le prêt est contraire à l’intérêt social et donc nul confond la faute du gérant et la validité du contrat. La chambre commerciale a jugé le 7 octobre 2026 qu’un acte du gérant qui nuit à la société, même de façon manifeste, ne peut pas être annulé envers les tiers sur ce seul fondement. Le gérant peut en revanche être tenu responsable de cet acte envers la société, comme de toute faute de gestion.</p>
+<p><strong>Chercher ce que la banque savait.</strong> La connaissance du tiers compte pour un acte étranger à l’objet social, car la société peut alors prouver que le tiers savait que l’acte dépassait cet objet. Pour une limite fixée par les statuts, la chambre commerciale juge en revanche, dans l’arrêt du 2 juin 1992, que peu importe que le tiers ait connu la clause ou non. Une copie qui examine ce que la banque a lu ou n’a pas lu traite donc une condition que la loi ne pose pas pour un plafond d’emprunt.</p>
+<p><strong>Conclure à la responsabilité de Rémi sans parler du préjudice.</strong> L’article L. 223-22 range la violation des statuts parmi les causes de responsabilité du gérant, mais une indemnité suppose un préjudice. BatiNord a reçu 75 000 euros, destinés à financer le matériel d’un chantier. Pauline et Sébastien doivent donc prouver un préjudice réel, par exemple des intérêts anormalement élevés ou un matériel inutile.</p>
+<p><strong>Citer l’article L. 223-18 sans préciser l’alinéa.</strong> L’alinéa 4 renvoie aux statuts pour les rapports entre associés. L’alinéa 5 donne ensuite au gérant les pouvoirs les plus étendus envers les tiers et règle le cas des actes étrangers à l’objet social. Enfin, l’alinéa 6 rend les limites des statuts inopposables aux tiers. Une copie qui cite l’article sans l’alinéa laisse donc le correcteur deviner laquelle de ces trois règles elle applique.</p>
+</div>
+</div>
+</section>
+<section class="section" id="adapter">
+<div class="container container--narrow">
+<div class="prose">
+<h2 id="adapter-titre">Adapter la méthode à un autre énoncé</h2>
+<p>Un seul détail de l’énoncé peut modifier la réponse, comme le montrent les variantes suivantes.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Variantes d’un cas pratique sur les pouvoirs du dirigeant" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Si l’énoncé indique que…</th><th scope="col">Réponse attendue</th><th scope="col">Texte applicable</th></tr></thead>
+<tbody>
+<tr><th scope="row">la banque avait lu les statuts avant de prêter</th><td>La solution reste la même, car l’alinéa 6 vise tous les tiers, qu’ils aient ou non connu la clause.</td><td>Article L. 223-18, alinéa 6, du Code de commerce, et arrêt du 2 juin 1992</td></tr>
+<tr><th scope="row">le prêt est étranger à l’objet social, par exemple pour acheter un voilier de plaisance dans une société de rénovation</th><td>La société reste engagée, sauf si elle prouve que la banque savait que le prêt dépassait l’objet social, ou que la banque ne pouvait pas ignorer ce dépassement. La publication des statuts ne suffit pas à le prouver.</td><td>Article L. 223-18, alinéa 5, du Code de commerce</td></tr>
+<tr><th scope="row">le gérant a pris seul une décision que la loi attribue aux associés, comme l’approbation des comptes annuels</th><td>La limite vient de la loi, et l’alinéa 6 vise seulement les clauses des statuts. Le gérant n’avait pas le pouvoir de décider seul.</td><td>Article L. 223-18, alinéas 5 et 6, et article L. 223-26 du Code de commerce</td></tr>
+<tr><th scope="row">le prêt nuit à la société</th><td>La société ne peut pas faire annuler le contrat envers la banque pour cette seule raison. Le gérant peut en revanche être tenu responsable envers la société pour faute de gestion.</td><td>Arrêt du 7 octobre 2026 (pourvoi n° 25-16.403) et article L. 223-22 du Code de commerce</td></tr>
+<tr><th scope="row">le dirigeant est le directeur général d’une SA</th><td>La règle est la même pour un emprunt. Les limites que les statuts ou le conseil d’administration fixent à ses pouvoirs sont inopposables aux tiers. Une exception existe toutefois pour les cautions, avals et garanties que la SA donne, soit ses engagements à payer la dette d’une autre personne. Dans ce cas, l’article L. 225-35 prévoit une autorisation du conseil d’administration, et le tiers peut donc se voir opposer le dépassement de cette autorisation dans les conditions que fixe un décret.</td><td>Articles L. 225-56, I, et L. 225-35 du Code de commerce</td></tr>
+<tr><th scope="row">le dirigeant est le président d’une SAS (société par actions simplifiée)</th><td>La règle est la même. Les limites que les statuts fixent aux pouvoirs du président sont inopposables aux tiers.</td><td>Article L. 227-6 du Code de commerce</td></tr>
+</tbody>
+</table>
+</div>
+<p>Si ton partiel porte sur un autre thème du programme, tu peux t’entraîner avec le <a href="cas-pratique-societe-en-formation-corrige.html">cas pratique corrigé sur la société en formation</a>, puis avec le <a href="cas-pratique-corrige-droit-des-societes-l3.html">cas pratique corrigé sur l’abus de majorité et l’abus de minorité</a>. La <a href="sujets-droit-des-societes-l3.html">banque de sujets de droit des sociétés L3</a> propose d’autres énoncés.</p>
+<div class="author-box">
+<img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">167 avis 5/5</a>. J’aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, je leur apprends une méthode qu’ils réutilisent ensuite seuls, à chaque copie. Sur TrajectoireDroit, j’ai donc réuni mes fiches complètes et mes majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir mon profil LinkedIn &#8594;</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur le cas pratique de SARL</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">La société est-elle engagée par un prêt que son gérant a signé au-delà du plafond fixé par les statuts ?</summary><div class="accordion__body"><p>Oui, envers la banque, ce qui veut dire qu’elle doit respecter le prêt. L’alinéa 6 de l’article L. 223-18 du Code de commerce rend inopposables aux tiers les clauses des statuts qui limitent les pouvoirs du gérant. La société doit donc rembourser le prêt, même si les associés n’ont pas donné l’accord que les statuts exigeaient. Le gérant peut en revanche être tenu responsable envers la société.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Une banque qui connaissait la limite des statuts peut-elle réclamer le remboursement ?</summary><div class="accordion__body"><p>Oui. Dans son arrêt du 2 juin 1992, la chambre commerciale de la Cour de cassation juge que les clauses des statuts qui limitent les pouvoirs du gérant sont inopposables aux tiers, peu important qu’ils en aient ou non connaissance. La connaissance du tiers compte en revanche pour un acte étranger à l’objet social, où la société peut prouver que le tiers savait que l’acte dépassait cet objet.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Un prêt contraire à l’intérêt social de la SARL peut-il être annulé ?</summary><div class="accordion__body"><p>Non, pas pour cette seule raison. Dans son arrêt du 7 octobre 2026, la chambre commerciale de la Cour de cassation juge qu’un acte du gérant qui nuit à la société, même de façon manifeste, ne peut pas être annulé envers les tiers sur ce seul fondement. La société peut en revanche rechercher la responsabilité de son gérant pour faute de gestion.</p></div></details>
+</div>
+</div>
+</section>
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L3 semestre 1 réunit 38 ressources pour 229 €. <a href="pack-ultra.html#pack-ultra-l3-s1">Voir les supports inclus →</a></p></div></section>
+</main>
+
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Droit des sociétés L3, cas pratique sur les pouvoirs du gérant de SARL">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Droit des sociétés L3, cas pratique sur les pouvoirs du gérant de SARL">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Droit des sociétés L3</strong>
+      <small>Cas pratiques corrigés</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="cas-pratique-societes-l3" aria-label="Acheter les cas pratiques corrigés · 14,99 €">Acheter les cas pratiques corrigés · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=652ea61d" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=5341a4d8" defer></script>
+  <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=dcb53170" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+<script src="assets/js/corrige-offert.js?v=59a30d98" defer></script>
+<script src="assets/js/corrige-exercice.js?v=bdcecb5e" defer></script>
+</body>
+</html>
