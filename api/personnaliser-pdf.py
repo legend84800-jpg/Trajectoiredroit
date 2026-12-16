@@ -17,13 +17,13 @@ from lib.personnalisation_pdf import (
 )
 
 
-PAGE_PANNE_TEMPORAIRE = """<!doctype html>
+PAGE_TELECHARGEMENT = """<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>Téléchargement indisponible | Trajectoire Droit</title>
+  <title>Téléchargement | Trajectoire Droit</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; padding: clamp(1rem, 5vw, 3rem); background: #f2f5fb; color: #1a2851; font: 1rem/1.6 system-ui, sans-serif; }
@@ -39,15 +39,21 @@ PAGE_PANNE_TEMPORAIRE = """<!doctype html>
 <body>
   <main>
     <p class="marque">Trajectoire Droit</p>
-    <h1>Le téléchargement est temporairement indisponible</h1>
-    <p>Il faut réessayer dans un instant pour ouvrir le même PDF.</p>
-    <a class="bouton" href="" rel="noreferrer">Réessayer</a>
-    <p class="aide">Le PDF acheté figure aussi dans Mon compte.</p>
-    <a href="/mon-compte.html" rel="noreferrer">Retrouver mes documents</a>
+    {{CONTENU}}
   </main>
 </body>
 </html>"""
 
+
+PAGE_PANNE_TEMPORAIRE = PAGE_TELECHARGEMENT.replace("{{CONTENU}}", """    <h1>Le téléchargement est temporairement indisponible</h1>
+    <p>Il faut réessayer dans un instant pour ouvrir le même PDF.</p>
+    <a class="bouton" href="" rel="noreferrer">Réessayer</a>
+    <p class="aide">Le PDF acheté figure aussi dans Mon compte.</p>
+    <a href="/mon-compte.html" rel="noreferrer">Retrouver mes documents</a>""")
+PAGE_LIEN_INCOMPLET = PAGE_TELECHARGEMENT.replace("{{CONTENU}}", """
+    <h1>Le lien de téléchargement est incomplet</h1>
+    <p>Pour retrouver un fichier acheté, il faut se connecter à Mon compte avec l’adresse email utilisée lors de l’achat.</p>
+    <a class="bouton" href="/mon-compte.html" rel="noreferrer">Retrouver mes documents</a>""")
 
 def panne_temporaire(erreur: Exception) -> bool:
     if isinstance(erreur, urllib.error.HTTPError):
@@ -91,7 +97,7 @@ class handler(BaseHTTPRequestHandler):
             blob_index = int(valeur("b"))
             expiration = int(valeur("exp"))
         except ValueError:
-            self._texte(400, "Lien invalide ou incomplet.")
+            self._texte(400, PAGE_LIEN_INCOMPLET, "text/html")
             return
 
         secret = os.environ.get("DOWNLOAD_SECRET", "")

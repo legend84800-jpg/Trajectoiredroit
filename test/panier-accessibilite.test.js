@@ -88,7 +88,7 @@ function environnement(avecGestionCommune = false, avecHistorique = false) {
       retour?.focus(optionsRetourDialogue);
     }
   };
-  vm.runInNewContext(source.slice(debut, fin) + '\npanierInjecterMarkup();', { document, window, panierRendreListe() {}, panierCheckout() {} });
+  vm.runInNewContext(source.slice(debut, fin) + '\npanierInjecterMarkup();', { document, window, panierRendreListe() {}, panierCheckout() {}, panierAnnulerRetrait() {} });
   const fab = ids.tjdPanierFab, panneau = ids.tjdPanierBackdrop, fermer = panneau.querySelector('[data-tjd-panier-fermer]');
   return {
     document, ecouteurs, appels, fond, fab, panneau, fermer, cta: ids.tjdPanierCta, continuer: ids.tjdPanierContinuer,

@@ -330,7 +330,7 @@ window.tjdDialogues = (function () {
       viewerNext.setAttribute('aria-disabled', position === pagesViewer.length - 1);
       viewerStatus.textContent = viewerNav.hidden ? '' : 'Page ' + (position + 1) + ' sur ' + pagesViewer.length;
       var etat = etatHistorique();
-      if ((etat?.type === 'zoom' || etat?.type === 'groupe') && etat.page !== position) {
+      if ((etat?.type === 'zoom' || etat?.type === 'groupe' || etat?.type === 'cas') && etat.page !== position) {
         try {
           window.history.replaceState({ ...window.history.state, tjdApercu: { ...etat, page: position } }, '');
         } catch (_) {}
@@ -355,6 +355,15 @@ window.tjdDialogues = (function () {
       reglerZoom(false);
       window.tjdDialogues.ouvrir(viewer, viewerClose, retourFocus, undefined, closeViewer);
       afficherPage(position);
+    }
+    function ouvrirExtraitsCas(bouton, position) {
+      var pages = JSON.parse(offreGalerie.getAttribute('data-extraits-cas')).map(function (src, i) {
+        var image = new Image();
+        image.alt = offreGalerie.getAttribute('data-apercu-title') + ', extrait ' + (i + 1);
+        image.src = src;
+        return image;
+      });
+      ouvrirVisionneuse(pages, position, bouton, 'cas', offreGalerie);
     }
     function ouvrirBrouillon(bouton) {
       var im = new Image();
@@ -458,6 +467,15 @@ window.tjdDialogues = (function () {
       imgsBox.innerHTML = '';
       if (modelePlan) {
         imgsBox.appendChild(modelePlan.cloneNode(true));
+        if (btn.getAttribute('data-extraits-cas')) {
+          var accesCas = document.createElement('button');
+          accesCas.type = 'button';
+          accesCas.className = 'apercu-plan__brouillon';
+          accesCas.setAttribute('aria-haspopup', 'dialog');
+          accesCas.setAttribute('data-lire-cas', '');
+          accesCas.textContent = 'Lire les extraits du cas 1';
+          imgsBox.querySelector('.apercu-plan__sujet').appendChild(accesCas);
+        }
         imgsBox.setAttribute('tabindex', '0');
         imgsBox.setAttribute('role', 'region');
         imgsBox.setAttribute('aria-labelledby', 'apercuTitle');
@@ -567,7 +585,7 @@ window.tjdDialogues = (function () {
         }
       }
 
-      var bouton = ['apercu', 'zoom', 'brouillon'].includes(etat?.type) ? triggers[etat.index] : null;
+      var bouton = ['apercu', 'zoom', 'brouillon', 'cas'].includes(etat?.type) ? triggers[etat.index] : null;
       if (!bouton) window.tjdDialogues.fermer(modal);
       else if (!modal.classList.contains('open')) open(bouton);
 
@@ -576,6 +594,9 @@ window.tjdDialogues = (function () {
         var image = imgsBox.querySelectorAll('.apercu-page img')[etat.page];
         if (image) openViewer(image, image.parentElement);
         else demanderRetour(viewer, 'zoom');
+      } else if (etat?.type === 'cas') {
+        var cas = imgsBox.querySelector('[data-lire-cas]');
+        if (cas) ouvrirExtraitsCas(cas, etat.page);
       } else if (etat?.type === 'brouillon') {
         var acces = imgsBox.querySelector('[data-brouillon]');
         if (acces) ouvrirBrouillon(acces);
@@ -619,6 +640,12 @@ window.tjdDialogues = (function () {
       try { if (window.gtag) gtag('event', 'apercu_zoom', { image: lien.pathname.split('/').pop() }); } catch (_) {}
     });
     modal.addEventListener('click', function (e) {
+      var cas = e.target.closest('[data-lire-cas]');
+      if (cas && !retourEnCours && !viewer.classList.contains('open')) {
+        ajouterHistorique({ type: 'cas', index: Array.from(triggers).indexOf(offreGalerie), page: 0 });
+        ouvrirExtraitsCas(cas, 0);
+        return;
+      }
       var acces = e.target.closest('[data-brouillon]');
       if (acces && !retourEnCours && !viewer.classList.contains('open')) {
         ajouterHistorique({ type: 'brouillon', index: Array.from(triggers).indexOf(offreGalerie) });

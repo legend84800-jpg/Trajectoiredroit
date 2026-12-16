@@ -240,7 +240,9 @@ async function handler(req, res) {
         const ids = produitIdsDe(data);
         const pack = etat === "expire" && query.vue === "confirmation" && !data.metadata?.cadeauEmail
           && ids.length === 1 && /^pack-partiel-l[123]-[a-z0-9-]+$/.test(ids[0]) && require("./_produits")[ids[0]];
-        res.status(200).json({ etat, ...(pack && !pack.venteSuspendue ? { packPartiel: ids[0] } : {}) });
+        const reprise = etat === "a_terminer" && query.vue === "confirmation"
+          && require("./_reprise-paiement").adresseReprise(data, paiement, req.headers?.cookie, stripeKey);
+        res.status(200).json({ etat, ...(reprise ? { reprise } : {}), ...(pack && !pack.venteSuspendue ? { packPartiel: ids[0] } : {}) });
       } else {
         res.status(404).json({ erreur: "Session introuvable ou non payée" });
       }

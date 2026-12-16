@@ -859,10 +859,12 @@
   var inclusionsPanier = null;
   var chargementInclusionsPanier = null;
   var generationPanier = 0;
+  var retraitsPanier = [];
   var indisponiblesPanier = new Set();
 
   if (window.addEventListener) window.addEventListener('storage', function (evenement) {
     if (evenement.key !== CLE_PANIER && evenement.key !== null) return;
+    retraitsPanier = [];
     generationPanier++;
     indisponiblesPanier.clear();
     panierRafraichir();
@@ -913,15 +915,41 @@
       ids.add(article.id);
       return true;
     });
-    if (ajouts.length) panierEcrire(liste.concat(ajouts));
+    if (ajouts.length) {
+      retraitsPanier = [];
+      panierEcrire(liste.concat(ajouts));
+    }
     return ajouts;
   }
 
   function panierRetirer(id) {
-    panierEcrire(panierLire().filter(function (a) { return a.id !== id; }));
+    var liste = panierLire();
+    var index = liste.findIndex(function (article) { return article.id === id; });
+    if (index < 0) return;
+    retraitsPanier.push({ article: liste[index], index: index, indisponible: indisponiblesPanier.has(id) });
+    liste.splice(index, 1);
+    panierEcrire(liste);
+  }
+
+  function panierAnnulerRetrait() {
+    var cta = document.getElementById('tjdPanierCta');
+    if (!retraitsPanier.length || cta.tjdPaiementEnCours) return;
+    var retrait = retraitsPanier.pop();
+    var liste = panierLire();
+    if (!liste.some(function (article) { return article.id === retrait.article.id; })) {
+      liste.splice(retrait.index, 0, panierArticleCatalogue(retrait.article));
+      if (retrait.indisponible) indisponiblesPanier.add(retrait.article.id);
+      panierEcrire(liste);
+    }
+    panierRendreListe();
+    initPanierBoutons();
+    var boutons = document.getElementById('tjdPanierListe').querySelectorAll('[data-tjd-panier-retirer]');
+    var bouton = Array.from(boutons).find(function (b) { return b.getAttribute('data-tjd-panier-retirer') === retrait.article.id; });
+    if (bouton) bouton.focus();
   }
 
   window.tjdPanierVider = function () {
+    retraitsPanier = [];
     generationPanier++;
     indisponiblesPanier.clear();
     try { retirerStockage('localStorage', CLE_PANIER); } catch (_) {}
@@ -1095,14 +1123,15 @@
       'margin:0 0 16px}' +
       '.tjd-panier-liste-cadre{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;margin-bottom:16px}' +
       '.tjd-panier-liste{overflow-y:auto;flex:1;min-height:0}' +
-      '.tjd-panier-item{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;align-items:center;gap:8px;' +
+      '.tjd-panier-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;' +
       'padding:10px 0;border-bottom:1px solid var(--border,#E2E8F0)}' +
       '.tjd-panier-item__nom{min-width:0;overflow-wrap:anywhere;font-size:.92rem;color:var(--ink,#0F172A)}' +
       '.tjd-panier-item__prix{font-weight:700;color:var(--navy,#1A2851);white-space:nowrap}' +
-      '.tjd-panier-item__retirer{background:none;border:none;color:var(--danger,#EF4444);cursor:pointer;' +
-      'font-size:1.1rem;min-height:44px;padding:4px 8px}' +
+      '.tjd-panier-item__retirer,#tjdPanierAnnuler{background:none;border:0;color:inherit;cursor:pointer;text-decoration:underline;' +
+      'font:inherit;font-size:.85rem;min-height:44px;padding:4px 8px}' +
+      '.tjd-panier-retrait{font-size:.85rem;line-height:1.3;overflow-wrap:anywhere;color:var(--ink,#0F172A)}' +
       '.tjd-panier-item__retirer:focus-visible{outline-offset:-2px}' +
-      '@media(max-width:420px){.tjd-panier-panel{padding:20px}.tjd-panier-item{grid-template-columns:minmax(0,1fr) 44px;gap:3px 8px}' +
+      '@media(max-width:420px){.tjd-panier-panel{padding:20px}.tjd-panier-item{grid-template-columns:minmax(0,1fr) auto;gap:3px 8px}' +
       '.tjd-panier-item__nom{grid-area:1/1}.tjd-panier-item__prix{grid-area:2/1}' +
       '.tjd-panier-item__retirer{grid-area:1/2/span 2}}' +
       '.tjd-panier-indisponible{font-size:.85rem;margin:6px 0 10px;color:var(--ink,#0F172A)}' +
@@ -1163,6 +1192,8 @@
         '<button type="button" class="tjd-panier-panel__close" data-tjd-panier-fermer aria-label="Fermer le panier">✕</button>' +
         '<h2 class="tjd-panier-panel__titre" id="tjdPanierTitre">Ton panier</h2>' +
         '<div class="tjd-panier-liste-cadre"><div class="tjd-panier-liste" id="tjdPanierListe"></div></div>' +
+        '<div class="tjd-panier-retrait"><span id="tjdPanierRetrait" role="status"></span>' +
+        '<button type="button" id="tjdPanierAnnuler" hidden>Annuler le retrait</button></div>' +
         '<div class="tjd-panier-total" id="tjdPanierTotal" hidden><span>Total</span><span id="tjdPanierTotalMontant"></span></div>' +
         '<button type="button" class="tjd-panier-cta" id="tjdPanierCta">Passer au paiement</button>' +
         '<button type="button" class="tjd-panier-cta" id="tjdPanierContinuer" aria-describedby="tjdPanierEtatVide" data-tjd-panier-fermer hidden>Continuer mes achats</button>' +
@@ -1292,6 +1323,7 @@
     document.addEventListener('focusin', function (e) {
       if (backdrop.classList.contains('open') && !dialogueCommun && !backdrop.contains(e.target)) (controles()[0] || backdrop).focus();
     });
+    document.getElementById('tjdPanierAnnuler').addEventListener('click', panierAnnulerRetrait);
     document.getElementById('tjdPanierCta').addEventListener('click', panierCheckout);
   }
 
@@ -1395,6 +1427,17 @@
     var continuerBouton = document.getElementById('tjdPanierContinuer');
     var noteEnvoi = document.getElementById('tjdPanierEnvoi');
     if (!conteneur) return;
+    var annuler = document.getElementById('tjdPanierAnnuler');
+    var annonce = document.getElementById('tjdPanierRetrait');
+    var retrait = retraitsPanier[retraitsPanier.length - 1];
+    if (annuler) {
+      annuler.hidden = !retrait;
+      annuler.disabled = !!cta.tjdPaiementEnCours;
+    }
+    if (annonce) {
+      var message = retrait ? 'Support retiré · ' + (retrait.article.nom || retrait.article.id) + '.' : '';
+      if (annonce.textContent !== message) annonce.textContent = message;
+    }
     var nombre = liste.length;
     var vide = nombre === 0;
     var titrePanier = document.getElementById('tjdPanierTitre');
@@ -1421,7 +1464,7 @@
       return '<div><div class="tjd-panier-item" data-tjd-panier-produit="' + id +
         '"><span class="tjd-panier-item__nom">' + nom + '</span>' +
         '<span class="tjd-panier-item__prix" data-tjd-prix-ligne="' + id + '">' + centimesVersEuro(a.prixCentimes) + '</span>' +
-        '<button type="button" class="tjd-panier-item__retirer" data-tjd-panier-retirer="' + id + '" aria-label="Retirer du panier ' + nom + '"' + description + '>✕</button></div>' +
+        '<button type="button" class="tjd-panier-item__retirer" data-tjd-panier-retirer="' + id + '" aria-label="Retirer du panier ' + nom + '"' + description + '>Retirer</button></div>' +
         (indisponible ? '<p class="tjd-panier-indisponible" id="' + refAlerte + '">Cet article est indisponible. Il faut le retirer pour passer au paiement.</p>' : '') +
         '</div>';
     }).join('');
@@ -1461,6 +1504,8 @@
   }
 
   function panierDesactiverRetraits(desactiver) {
+    var annuler = document.getElementById('tjdPanierAnnuler');
+    if (annuler) annuler.disabled = desactiver;
     var conteneur = document.getElementById('tjdPanierListe');
     if (!conteneur || !conteneur.querySelectorAll) return;
     conteneur.querySelectorAll('[data-tjd-panier-retirer]').forEach(function (bouton) {

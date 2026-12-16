@@ -412,7 +412,7 @@ async function handler(req, res) {
   const suivi = noterTentative(corps, attemptId, { cadeauEcarte });
   const achat = cadeauEcarte ? { ...corps, code: "" } : corps;
   try {
-    await creerPaiement(req, res, achat, { stripe, offre, attemptId, promoCadeauEleve });
+    await creerPaiement(req, res, achat, { stripe, stripeKey, offre, attemptId, promoCadeauEleve });
   } finally {
     await suivi;
   }
@@ -424,7 +424,7 @@ function adresseAnnulation(origin, page, retour) {
   return origin + "/" + chemin + repere + (ancre ? "#" + ancre : "");
 }
 
-async function creerPaiement(req, res, corps, { stripe, offre, attemptId, promoCadeauEleve }) {
+async function creerPaiement(req, res, corps, { stripe, stripeKey, offre, attemptId, promoCadeauEleve }) {
   const attemptTimestamp = normaliserAttemptTimestamp(corps.attemptCreatedAt);
 
   const origin = "https://trajectoiredroit.com";
@@ -565,6 +565,7 @@ async function creerPaiement(req, res, corps, { stripe, offre, attemptId, promoC
         code_demande: !!corps.code,
         panier: true,
       });
+      require("./_reprise-paiement").autoriserReprise(res, sessionPanier, stripeKey);
       res.status(200).json({
         url: sessionPanier.url,
         sessionId: sessionPanier.id,
@@ -896,6 +897,7 @@ async function creerPaiement(req, res, corps, { stripe, offre, attemptId, promoC
       code_demande: !!corps.code,
       panier: false,
     });
+    require("./_reprise-paiement").autoriserReprise(res, sessionCheckout, stripeKey);
     res.status(200).json({
       url: sessionCheckout.url,
       sessionId: sessionCheckout.id,

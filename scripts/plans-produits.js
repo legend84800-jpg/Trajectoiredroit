@@ -105,7 +105,12 @@ function ajouterPlansProduits(html, fichier = '') {
     const titreListe = liste ? ` data-titre-liste="L${liste.slice(1)} du PDF"` : '';
     const titreProduit = id === 'dissertation-intro-droit-l1' && !recueil
       ? 'data-apercu-title="Dissertations corrigées Introduction au droit L1 S1"' : titre;
-    const lienPlan = `<button type="button" class="apercu-link"${ancre} aria-haspopup="dialog" data-apercu="[]" data-apercu-plan="apercu-plan-${id}"${titreListe} ${titreProduit} ${prix} data-apercu-cta="${id}">${ICONE_PLAN}${textePlan}</button>`;
+    const premierCas = recueil && id.startsWith('cas-pratique-') && pages.every(src => {
+      const page = Number(src.match(/-p(\d+)\.webp(?:[?#].*)?$/)?.[1]);
+      return page >= plan.debuts[0] && page < plan.debuts[1];
+    });
+    const accesCas = premierCas ? ` data-extraits-cas='${echapper(JSON.stringify(pages))}'` : '';
+    const lienPlan = `<button type="button" class="apercu-link"${ancre} aria-haspopup="dialog" data-apercu="[]" data-apercu-plan="apercu-plan-${id}"${accesCas}${titreListe} ${titreProduit} ${prix} data-apercu-cta="${id}">${ICONE_PLAN}${textePlan}</button>`;
     presents.add(id);
     return `<span class="apercu-choix-plan"${liste ? ' data-recueil' : ''}>${extrait}${lienPlan}</span>`;
   });

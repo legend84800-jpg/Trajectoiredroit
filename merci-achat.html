@@ -608,8 +608,10 @@
         </div>
 
         <div id="purchaseStatusActions" hidden style="margin-top:26px">
+          <a id="purchaseResume" class="btn btn--primary btn--lg" rel="noreferrer" hidden>Reprendre mon paiement</a>
           <button id="purchaseStatusRetry" class="btn btn--primary btn--lg" type="button" hidden>Vérifier mon paiement</button>
           <a id="purchaseStatusLink" class="btn btn--primary btn--lg" href="formations.html" hidden>Revenir aux formations</a>
+          <a id="purchaseExpiredAccount" class="btn btn--outline btn--lg" href="mon-compte.html" hidden>Retrouver mes documents</a>
         </div>
 
       </div>
@@ -693,7 +695,7 @@
       },
       expire: {
         titre: 'Session de paiement expirée',
-        message: 'Le délai pour payer cette commande est écoulé.'
+        message: 'Le délai pour payer cette commande est écoulé. Si tu as déjà payé ces supports, tu peux les retrouver dans Mon compte.'
       },
       annule: {
         titre: 'Paiement annulé',
@@ -895,7 +897,7 @@
       statusActions.hidden = true;
     }
 
-    function afficherPaiementNonConfirme(etat, pack) {
+    function afficherPaiementNonConfirme(etat, pack, reprise) {
       var message = Object.hasOwn(etatsPaiement, etat) ? etatsPaiement[etat] : etatsPaiement.indisponible;
       document.title = message.titre + ' · TrajectoireDroit';
       statusIcon.textContent = message.verifier ? '⌛' : 'ℹ️';
@@ -903,6 +905,11 @@
       statusTitle.textContent = message.titre;
       statusMessage.textContent = message.message;
       confirmedContent.hidden = true;
+      var boutonReprise = document.getElementById('purchaseResume');
+      boutonReprise.hidden = !(etat === 'a_terminer' && reprise);
+      boutonReprise.href = boutonReprise.hidden ? '' : reprise;
+      statusRetry.className = boutonReprise.hidden ? 'btn btn--primary btn--lg' : 'btn btn--outline btn--lg';
+      document.getElementById('purchaseExpiredAccount').hidden = etat !== 'expire';
       statusRetry.hidden = !message.verifier;
       statusLink.href = message.href || 'formations.html';
       statusLink.textContent = message.libelle || 'Revenir aux formations';
@@ -1132,7 +1139,7 @@
           if (d === undefined) return;
           statusRetry.disabled = false;
           if (!d || d.etat || !Number.isFinite(d.montant)) {
-            afficherPaiementNonConfirme(d && d.etat, d && d.packPartiel);
+            afficherPaiementNonConfirme(d && d.etat, d && d.packPartiel, d && d.reprise);
             return;
           }
           donneesSession = d;

@@ -9,7 +9,7 @@ const source = fs.readFileSync(require.resolve('../assets/js/achat.js'), 'utf8')
 const scenario = source.replace(/\}\)\(\);\s*$/, `
   panierRafraichir = function () {};
   window.panier = { ajouter: panierAjouter, lire: panierLire, rendre: panierRendreListe, payer: panierCheckout,
-    choix: panierChoix, synchroniser: panierSyncLien };
+    annulerRetrait: panierAnnulerRetrait, choix: panierChoix, synchroniser: panierSyncLien };
 })();`);
 assert.notEqual(scenario, source);
 const pack = 'pack-matiere-da-l2';
@@ -61,6 +61,8 @@ function navigateur(reponse = () => ({ ok: true, json: async () => donnees })) {
     tjdPanierCta: { disabled: false, getAttribute: () => null, focus() { this.aLeFocus = true; } },
     tjdPanierContinuer: { hidden: true, focus() { this.aLeFocus = true; } },
     tjdPanierEnvoi: { hidden: false },
+    tjdPanierAnnuler: { hidden: true },
+    tjdPanierRetrait: { textContent: '' },
     tjdPanierTotal: { hidden: true },
     tjdPanierTotalMontant: { textContent: '' },
   };
@@ -289,4 +291,27 @@ test('un retrait au clavier rend le focus au bouton actif le plus proche', () =>
   b.document.activeElement.action();
   assert.equal(b.lignes.get(fiche).retrait.aLeFocus, true);
   assert.deepEqual(b.ids(), [fiche]);
+});
+
+
+test('deux annulations depuis le panier vide restaurent les supports, leur ordre, leur total et le focus', () => {
+  const b = navigateur();
+  for (const id of [fiche, autreFiche]) b.ajouter(id);
+  b.panier.rendre();
+  const totalInitial = b.elements.tjdPanierTotalMontant.textContent;
+
+  b.lignes.get(fiche).retrait.action();
+  b.lignes.get(autreFiche).retrait.action();
+  assert.deepEqual(b.ids(), []);
+  assert.equal(b.elements.tjdPanierAnnuler.hidden, false);
+
+  b.panier.annulerRetrait();
+  assert.deepEqual(b.ids(), [autreFiche]);
+  assert.equal(b.lignes.get(autreFiche).retrait.aLeFocus, true);
+  b.panier.annulerRetrait();
+  b.panier.annulerRetrait();
+  assert.deepEqual(b.ids(), [fiche, autreFiche]);
+  assert.equal(b.elements.tjdPanierTotalMontant.textContent, totalInitial);
+  assert.equal(b.elements.tjdPanierAnnuler.hidden, true);
+  assert.equal(b.lignes.get(fiche).retrait.aLeFocus, true);
 });

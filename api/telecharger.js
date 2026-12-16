@@ -8,12 +8,13 @@ const {
   genererJetonPersonnalisation,
 } = require("./_liens-telechargement");
 
-const PAGE_LIEN_EXPIRE = `<!doctype html>
+function pageLien(titre, message) {
+  return `<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lien de téléchargement expiré | Trajectoire Droit</title>
+  <title>${titre} | Trajectoire Droit</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; padding: clamp(1rem, 5vw, 3rem); background: #f2f5fb; color: #1a2851; font: 1rem/1.6 system-ui, sans-serif; }
@@ -29,13 +30,14 @@ const PAGE_LIEN_EXPIRE = `<!doctype html>
 <body>
   <main>
     <p class="marque">Trajectoire Droit</p>
-    <h1>Ce lien de téléchargement a expiré</h1>
+    <h1>${message}</h1>
     <p>Pour retrouver un fichier acheté, il faut se connecter à Mon compte avec l’adresse email utilisée lors de l’achat.</p>
     <a class="bouton" href="/mon-compte.html" rel="noreferrer">Retrouver mes documents</a>
     <p class="aide"><a href="/faq.html#pdf-manquant" rel="noreferrer">Aide pour un problème de téléchargement</a></p>
   </main>
 </body>
 </html>`;
+}
 
 function nomFichierDepuisUrl(url) {
   try {
@@ -53,14 +55,15 @@ module.exports = async (req, res) => {
   res.setHeader("Referrer-Policy", "no-referrer");
 
   if (!id || b === undefined || !exp || !sig) {
-    res.status(400).send("Lien invalide ou incomplet.");
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.status(400).send(pageLien("Lien de téléchargement incomplet", "Le lien de téléchargement est incomplet"));
     return;
   }
 
   const expiry = parseInt(exp, 10);
   if (isNaN(expiry) || Math.floor(Date.now() / 1000) > expiry) {
     res.setHeader("Content-Type", "text/html; charset=utf-8");
-    res.status(410).send(PAGE_LIEN_EXPIRE);
+    res.status(410).send(pageLien("Lien de téléchargement expiré", "Ce lien de téléchargement a expiré"));
     return;
   }
 

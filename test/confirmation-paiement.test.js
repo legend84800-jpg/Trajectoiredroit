@@ -58,7 +58,7 @@ function apiFactice(session, paiement, { cleStripe = "sk_test_factice", promotio
   return {
     lectures,
     intentionsLues,
-    async appeler(method = "GET", id = sessionId, vue) {
+    async appeler(method = "GET", id = sessionId, vue, cookie) {
       const sortie = {
         statusCode: 0,
         headers: {},
@@ -67,7 +67,7 @@ function apiFactice(session, paiement, { cleStripe = "sk_test_factice", promotio
         json(donnees) { this.donnees = JSON.parse(JSON.stringify(donnees)); },
       };
       await contexte.module.exports({
-        method, query: { session_id: id, vue }, body: { session_id: id, action: "emails" },
+        method, headers: { cookie }, query: { session_id: id, vue }, body: { session_id: id, action: "emails" },
       }, sortie);
       return sortie;
     },
@@ -743,4 +743,52 @@ test("Un paiement en attente reste manuel et garde les fichiers cachés", async 
   assert.equal(nav.element("purchaseStatusRetry").hidden, false);
   assert.equal(nav.element("purchaseStatusLink").hidden, true);
   assert.equal(nav.element("purchaseConfirmedContent").hidden, true);
+});
+
+test("le navigateur d’origine peut reprendre une session encore payable", async () => {
+  const { autoriserReprise } = require("../api/_reprise-paiement");
+  const url = "https://checkout.stripe.com/c/pay/" + sessionId + "#session-test";
+  const session = donneesStripe({ status: "open", url });
+  let cookie;
+  autoriserReprise({ setHeader(_, valeur) { cookie = valeur.split(";")[0]; } }, session, "sk_test_factice");
+  const obtenir = async (modifs, temoin) => (await apiFactice({ ...session, ...modifs })
+    .appeler("GET", sessionId, "confirmation", temoin)).donnees;
+  assert.deepEqual(await obtenir({}, cookie), { etat: "a_terminer", reprise: url });
+  for (const temoin of [undefined, cookie + "0", cookie.replace(sessionId, "cs_test_Autre")]) {
+    assert.deepEqual(await obtenir({}, temoin), { etat: "a_terminer" });
+  }
+  for (const modifs of [
+    { status: "expired" }, { payment_status: "paid" }, { url: null },
+    { payment_intent: { status: "processing" } }, { payment_intent: { status: "requires_capture" } },
+    { url: "https://example.test/payer" },
+  ]) assert.equal((await obtenir(modifs, cookie)).reprise, undefined);
+
+  const nav = navigateur([[200, { etat: "a_terminer", reprise: url }], [200, { etat: "en_attente" }]]);
+  await laisserRepondre();
+  assert.equal(nav.element("purchaseResume").hidden, false);
+  assert.equal(nav.element("purchaseResume").href, url);
+  nav.element("purchaseStatusRetry").evenements.click();
+  await laisserRepondre();
+  assert.equal(nav.element("purchaseResume").hidden, true);
+  assert.equal(nav.element("purchaseStatusRetry").hidden, false);
+});
+
+test("une ancienne commande expirée propose Mon compte en plus du catalogue", async () => {
+  const nav = navigateur([[200, { etat: "expire" }]]);
+  await laisserRepondre();
+  assert.equal(nav.element("purchaseExpiredAccount").hidden, false);
+  assert.match(page, /id="purchaseExpiredAccount"[^>]+href="mon-compte.html"[^>]*>Retrouver mes documents/);
+  assert.equal(nav.element("purchaseStatusLink").href, "formations.html");
+});
+
+test("un lien de téléchargement incomplet renvoie au compte avec le statut 400", async () => {
+  for (const query of [{}, { id: fiche }]) {
+    const sortie = { headers: {}, setHeader(k, v) { this.headers[k] = v; },
+      status(code) { this.code = code; return this; }, send(texte) { this.texte = texte; } };
+    await require("../api/telecharger")({ query }, sortie);
+    assert.equal(sortie.code, 400);
+    assert.equal(sortie.headers["Content-Type"], "text/html; charset=utf-8");
+    assert.match(sortie.texte, /Le lien de téléchargement est incomplet/);
+    assert.match(sortie.texte, /href="\/mon-compte.html"/);
+  }
 });

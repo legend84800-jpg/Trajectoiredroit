@@ -102,6 +102,7 @@ test("la création Checkout conserve le garde-fou Stripe et l'idempotence", asyn
 
   assert.equal(res.statusCode, 200);
   assert.equal(res.payload.sessionId, "cs_test_ok");
+  assert.match(res.headers["Set-Cookie"], /^tjd_reprise_cs_test_ok=[0-9a-f]{64}; .*Secure; HttpOnly; SameSite=Lax$/);
   assert.equal(appels.length, 2);
   assert.deepEqual(appels[0], appels[1]);
   const appel = appels[0];
@@ -156,6 +157,7 @@ test("le panier réunit plusieurs produits dans une seule session, dédoublonné
 
   assert.equal(res.statusCode, 200);
   assert.equal(res.payload.sessionId, "cs_test_panier");
+  assert.match(res.headers["Set-Cookie"], /^tjd_reprise_cs_test_panier=[0-9a-f]{64}; .*Secure; HttpOnly; SameSite=Lax$/);
   assert.equal(paramsCrees.line_items.length, 2, "dédoublonné, sans le stage");
   assert.equal(paramsCrees.metadata.produitIds, "fiche-da-l2-s1,maj-penal-l2-s1");
   assert.equal(paramsCrees.metadata.panier, "1");
@@ -586,7 +588,7 @@ test("la page de remerciement attend la confirmation Stripe avant d'annoncer le 
   assert.match(pageMerci, /if \(r\.status === 404\) return \{ etat: 'introuvable' \}/);
   assert.match(pageMerci, /if \(!d \|\| d\.etat \|\| !Number\.isFinite\(d\.montant\)\)/);
   assert.match(pageMerci, /afficherAchatConfirme\(\);/);
-  assert.match(pageMerci, /afficherPaiementNonConfirme\(d && d\.etat, d && d\.packPartiel\);/);
+  assert.match(pageMerci, /afficherPaiementNonConfirme\(d && d\.etat, d && d\.packPartiel, d && d\.reprise\);/);
 });
 
 test("l’email de livraison donne les liens dans les deux formats et le code du titulaire", async t => {
