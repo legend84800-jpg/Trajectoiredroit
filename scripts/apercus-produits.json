@@ -1849,15 +1849,15 @@
       }
     },
     "fiche-biens-l2": {
-      "sha256": "a36e3320d83799f80ae22ac9a95491e2b7fce527e1df6859f7f5f4b6d275ac9e",
-      "pages_pdf": 123,
+      "sha256": "e7675becdb4872514114f7ed6f2e7bc1374c496fcec82c284ee8955518b3ed07",
+      "pages_pdf": 118,
       "famille": "fiches",
       "fichier_pdf": "fiche-biens-l2.pdf",
       "images": [
-        "assets/apercus/finition-20261114/fiche-biens-l2/a36e3320d837-p041.webp",
-        "assets/apercus/finition-20261114/fiche-biens-l2/a36e3320d837-p042.webp",
-        "assets/apercus/finition-20261114/fiche-biens-l2/a36e3320d837-p103.webp",
-        "assets/apercus/finition-20261114/fiche-biens-l2/a36e3320d837-p104.webp"
+        "assets/apercus/2026-12-16/fiche-biens-l2/e7675becdb48-p041.webp",
+        "assets/apercus/2026-12-16/fiche-biens-l2/e7675becdb48-p042.webp",
+        "assets/apercus/2026-12-16/fiche-biens-l2/e7675becdb48-p103.webp",
+        "assets/apercus/2026-12-16/fiche-biens-l2/e7675becdb48-p104.webp"
       ],
       "pages_images": [
         41,
@@ -1879,10 +1879,10 @@
             104
           ],
           "images": [
-            "assets/apercus/finition-20261114/fiche-biens-l2/a36e3320d837-p041.webp",
-            "assets/apercus/finition-20261114/fiche-biens-l2/a36e3320d837-p042.webp",
-            "assets/apercus/finition-20261114/fiche-biens-l2/a36e3320d837-p103.webp",
-            "assets/apercus/finition-20261114/fiche-biens-l2/a36e3320d837-p104.webp"
+            "assets/apercus/2026-12-16/fiche-biens-l2/e7675becdb48-p041.webp",
+            "assets/apercus/2026-12-16/fiche-biens-l2/e7675becdb48-p042.webp",
+            "assets/apercus/2026-12-16/fiche-biens-l2/e7675becdb48-p103.webp",
+            "assets/apercus/2026-12-16/fiche-biens-l2/e7675becdb48-p104.webp"
           ],
           "versions_precedentes": [
             [
@@ -1928,6 +1928,12 @@
               "assets/apercus/typographie-20261113/fiche-biens-l2/e282783ffe3e-p042.webp",
               "assets/apercus/typographie-20261113/fiche-biens-l2/e282783ffe3e-p104.webp",
               "assets/apercus/typographie-20261113/fiche-biens-l2/e282783ffe3e-p105.webp"
+            ],
+            [
+              "assets/apercus/finition-20261114/fiche-biens-l2/a36e3320d837-p041.webp",
+              "assets/apercus/finition-20261114/fiche-biens-l2/a36e3320d837-p042.webp",
+              "assets/apercus/finition-20261114/fiche-biens-l2/a36e3320d837-p103.webp",
+              "assets/apercus/finition-20261114/fiche-biens-l2/a36e3320d837-p104.webp"
             ]
           ]
         }
@@ -1977,6 +1983,38 @@
             506
           ],
           "vignette": true
+        },
+        "assets/apercus/2026-12-16/fiche-biens-l2/e7675becdb48-p041.webp": {
+          "page_pdf": 41,
+          "sha256_image": "13158792d37e2c37bdc54d8955a8224d589846e3a4187497a7818c1b1f3f77d1",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/2026-12-16/fiche-biens-l2/e7675becdb48-p042.webp": {
+          "page_pdf": 42,
+          "sha256_image": "aa4fe3098004ab65df5375df92cf2209f4161041a18e988cdb5fa9be149a729d",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/2026-12-16/fiche-biens-l2/e7675becdb48-p103.webp": {
+          "page_pdf": 103,
+          "sha256_image": "73cee00d6c26ed9c37e03e9c9d54076ee0c4b021e793090ec29de04f9dedf014",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/2026-12-16/fiche-biens-l2/e7675becdb48-p104.webp": {
+          "page_pdf": 104,
+          "sha256_image": "5cc23a3bc5466a5a47172fd2f29d7e16da4161b430bfd8dfa996e91cba11e05c",
+          "dimensions": [
+            1429,
+            2021
+          ]
         }
       }
     },
@@ -5054,17 +5092,17 @@
       }
     },
     "maj-biens-l2": {
-      "sha256": "8744761740f7f918eb6c229d480f28dfaff73e39cd3472593a762fc001955799",
-      "pages_pdf": 61,
+      "sha256": "008d84356191f92207ec9f13aa348284923c853a3333e0c4c630e2330fe5a0c3",
+      "pages_pdf": 65,
       "famille": "majeures",
       "fichier_pdf": "maj-biens-l2.pdf",
       "images": [
-        "assets/apercus/finition-20261114/maj-biens-l2/8744761740f7-p049.webp",
-        "assets/apercus/finition-20261114/maj-biens-l2/8744761740f7-p002.webp",
-        "assets/apercus/finition-20261114/maj-biens-l2/8744761740f7-p032.webp"
+        "assets/apercus/2026-12-16/maj-biens-l2/008d84356191-p004.webp",
+        "assets/apercus/2026-12-16/maj-biens-l2/008d84356191-p002.webp",
+        "assets/apercus/2026-12-16/maj-biens-l2/008d84356191-p032.webp"
       ],
       "pages_images": [
-        49,
+        4,
         2,
         32
       ],
@@ -5076,14 +5114,14 @@
             "assets/apercus/maj-biens-l2-2.webp"
           ],
           "pages": [
-            49,
+            4,
             2,
             32
           ],
           "images": [
-            "assets/apercus/finition-20261114/maj-biens-l2/8744761740f7-p049.webp",
-            "assets/apercus/finition-20261114/maj-biens-l2/8744761740f7-p002.webp",
-            "assets/apercus/finition-20261114/maj-biens-l2/8744761740f7-p032.webp"
+            "assets/apercus/2026-12-16/maj-biens-l2/008d84356191-p004.webp",
+            "assets/apercus/2026-12-16/maj-biens-l2/008d84356191-p002.webp",
+            "assets/apercus/2026-12-16/maj-biens-l2/008d84356191-p032.webp"
           ],
           "versions_precedentes": [
             [
@@ -5127,6 +5165,16 @@
               "assets/apercus/typographie-20261113/maj-biens-l2/2b063f6bf028-p049.webp",
               "assets/apercus/typographie-20261113/maj-biens-l2/2b063f6bf028-p002.webp",
               "assets/apercus/typographie-20261113/maj-biens-l2/2b063f6bf028-p032.webp"
+            ],
+            [
+              "assets/apercus/finition-20261114/maj-biens-l2/8744761740f7-p049.webp",
+              "assets/apercus/finition-20261114/maj-biens-l2/8744761740f7-p002.webp",
+              "assets/apercus/finition-20261114/maj-biens-l2/8744761740f7-p032.webp"
+            ],
+            [
+              "assets/apercus/2026-12-05/maj-biens-l2/718b4da33dbc-p004.webp",
+              "assets/apercus/finition-20261114/maj-biens-l2/8744761740f7-p002.webp",
+              "assets/apercus/finition-20261114/maj-biens-l2/8744761740f7-p032.webp"
             ]
           ]
         }
@@ -5152,6 +5200,30 @@
         "assets/apercus/finition-20261114/maj-biens-l2/8744761740f7-p032.webp": {
           "page_pdf": 32,
           "sha256_image": "b4954977a9d7daa2e93c7166f04f075175086dfe52c8640f2e6425a5bdf0a505",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/2026-12-16/maj-biens-l2/008d84356191-p004.webp": {
+          "page_pdf": 4,
+          "sha256_image": "5e3ba00e2d1af10a3e3972b45d9e74a7723bdb9a9ab7274a3cd4375fae0e6126",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/2026-12-16/maj-biens-l2/008d84356191-p002.webp": {
+          "page_pdf": 2,
+          "sha256_image": "c36fc717dd965ea09aee3415b44ce47659b47a5f99a8bb0510598a648d8be75b",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/2026-12-16/maj-biens-l2/008d84356191-p032.webp": {
+          "page_pdf": 32,
+          "sha256_image": "82b7e51ca9b352bac376e226df49994b6c5fbc0d8c46f6e432cda04f92d916cf",
           "dimensions": [
             1429,
             2021
