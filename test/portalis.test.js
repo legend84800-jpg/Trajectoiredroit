@@ -526,7 +526,7 @@ test('un retour Checkout appartenant à un autre compte ne peut pas être synchr
   const stripe={checkout:{sessions:{retrieve:async()=>({metadata:{portalis:'abonnement',supabase_user_id:USER}})}}};
   await assert.rejects(billing.synchroniserSession(stripe,'cs_live_fixture','autre'),{code:'paiement'});
 });
-test('le commentaire comparé transmet les deux décisions et propose le corrigé complet dans le formulaire',async()=>{
+test('le commentaire simple reste accessible sur un ancien lien',async()=>{
   const nodes=new Map(),posts=[];
   function node(id){
     if(!nodes.has(id))nodes.set(id,{id,value:'',hidden:false,disabled:false,textContent:'',style:{},events:{},children:[],classList:{toggle(){}},
@@ -535,8 +535,7 @@ test('le commentaire comparé transmet les deux décisions et propose le corrig�
   }
   const state={actif:true,formule:'pro',restant:60,recharges:0};
   const commentaire=Object.assign(node('commentaire'),{value:'commentaire',checked:true,parentElement:{textContent:'Commentaire d’arrêt'}});
-  const compare=Object.assign(node('compare'),{value:'commentaire-compare',checked:false,parentElement:{textContent:'Commentaire d’arrêt comparé'}});
-  const document={getElementById:node,querySelectorAll:selector=>selector==='input[name="exercice"]'?[commentaire,compare]:[],createElement:tag=>node('element-'+nodes.size+'-'+tag),createTextNode:text=>({textContent:text})};
+  const document={getElementById:node,querySelectorAll:selector=>selector==='input[name="exercice"]'?[commentaire]:[],createElement:tag=>node('element-'+nodes.size+'-'+tag),createTextNode:text=>({textContent:text})};
   const storage={getItem(){return null;},setItem(){},removeItem(){}};
   const location={search:'?exercice=commentaire-compare',pathname:'/exodroit.html'};
   const sb={auth:{onAuthStateChange(){},getSession:async()=>({data:{session:{user:{id:USER},access_token:'fixture'}}})}};
@@ -548,21 +547,17 @@ test('le commentaire comparé transmet les deux décisions et propose le corrig�
       return {ok:true,json:async()=>data};
     }});
   await new Promise(resolve=>setImmediate(resolve));
-  assert.equal(compare.checked,true);assert.equal(node('commentaireCompareAide').hidden,false);
-  const texte='Premier arrêt. Une première décision et ses motifs.\n\nSecond arrêt. Une autre décision et ses motifs.';
-  node('texte').value=texte;node('question').value='La méthode de mon enseignant figure dans le sujet.';
-  compare.events.change();
-  assert.equal(node('commentaireCompareAide').hidden,false);
-  assert.equal(node('generer').textContent,'Rédiger le commentaire comparé');
-  assert.match(node('texte').placeholder,/arrêts à comparer/);
+  assert.equal(commentaire.checked,true);
+  const texte='Une décision de justice suffisamment détaillée pour le commentaire.';
+  node('texte').value=texte;
+  commentaire.events.change();
+  assert.equal(node('generer').textContent,'Rédiger ma copie');
   await node('exerciceForm').events.submit({preventDefault(){}});
-  assert.equal(posts.length,1);assert.equal(posts[0].exercice,'commentaire-compare');assert.equal(posts[0].texte,texte);
-  assert.equal(posts[0].question,node('question').value);assert.equal(node('resultat').hidden,false);
+  assert.equal(posts.length,1);
+  assert.equal(posts[0].exercice,'commentaire');
+  assert.equal(posts[0].texte,texte);
+  assert.equal(node('resultat').hidden,false);
   assert.match(node('quota').textContent,/59 réponses/);
-  compare.checked=false;commentaire.checked=true;commentaire.events.change();
-  assert.equal(node('commentaireCompareAide').hidden,true);assert.equal(node('generer').textContent,'Rédiger ma copie');
-  assert.equal(node('texte').value,texte);
-  assert.match(lire('exodroit.html'),/name="exercice" type="radio" value="commentaire-compare">Commentaire d’arrêt comparé/);
 });
 test('les fiches suivent le plan I., A., B., C. et reprennent les séries sous chaque parent',()=>{
   const {verifierPlanFiche}=require('../api/_portalis-fiches');
@@ -893,4 +888,17 @@ test('une surcharge passagère ne perd pas la rédaction et une erreur permanent
     assert.equal(appels.filter(n=>n==='portalis_reserver').length,1);
     assert.equal(appels.filter(n=>n==='portalis_echouer').length,statut===529?0:1);
   });
+});
+
+test('le serveur refuse les anciennes demandes de comparaison avant toute réservation',async()=>{
+  const handler=charger('api/generer.js',{
+    './_portalis-store':{...require('../api/_portalis-store'),authentifier:async()=>({id:USER})},
+    './_portalis-generation':{generer:async()=>assert.fail('generation')},
+  });
+  for(const mode of ['rediger','corriger']){
+    const r=res();
+    await handler({method:'POST',body:{action:'generer',mode,exercice:'commentaire-compare',demandeId:ID}},r);
+    assert.equal(r.statusCode,400);
+    assert.equal(r.payload.code,'exercice');
+  }
 });

@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/portalis.css?v=b0dd29d3">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="assets/js/portalis.js?v=22d53278" defer></script>
+  <script src="assets/js/portalis.js?v=e3c26833" defer></script>
   <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
   <link rel="stylesheet" href="assets/exodroit-apercus.css?v=45b1caf0">
 </head>
@@ -142,7 +142,7 @@
       <p id="paiementMessage" class="message" role="status" hidden></p>
       <p class="formules-volume"><strong>70 réponses par mois</strong> dans chaque formule</p>
       <p class="terms">Abonnement mensuel · Résiliation depuis ton espace, avec accès jusqu’à la fin de la période payée.</p>
-      <div class="common"><strong>Les mêmes outils dans chaque formule</strong><span>Commentaire d’arrêt</span><span>Fiche d’arrêt</span><span>Cas pratique</span><span>Dissertation</span><span>Commentaire d’arrêt comparé</span><span>Fiches de révision</span><span>Sujets d’entraînement</span></div>
+      <div class="common"><strong>Les mêmes outils dans chaque formule</strong><span>Commentaire d’arrêt</span><span>Fiche d’arrêt</span><span>Cas pratique</span><span>Dissertation</span><span>Fiches de révision</span><span>Sujets d’entraînement</span></div>
       <p class="common-note">Chaque formule accepte jusqu’à 15 pages et 30 000 caractères par demande, espaces compris. Tous les documents sont comptés ensemble.</p>
       <form id="choix" class="choice" hidden tabindex="-1" aria-labelledby="choixNom">
         <div class="choice-copy">
@@ -178,7 +178,6 @@
               <label class="editor-option"><input name="exercice" type="radio" value="fiche">Fiche d’arrêt</label>
               <label class="editor-option"><input name="exercice" type="radio" value="cas">Cas pratique</label>
               <label class="editor-option"><input name="exercice" type="radio" value="dissertation">Dissertation</label>
-              <label class="editor-option"><input name="exercice" type="radio" value="commentaire-compare">Commentaire d’arrêt comparé</label>
             </fieldset>
             <fieldset id="choixFiche" class="editor-choices" hidden>
               <legend>Le format de la fiche</legend>
@@ -189,19 +188,6 @@
         </details>
         <fieldset id="champs" disabled>
           <p id="creationAide" class="editor-note" hidden></p>
-          <p id="commentaireCompareAide" class="editor-note" hidden>Ajoute les arrêts à comparer pour obtenir un commentaire entièrement rédigé. Tu peux aussi joindre la méthode de ton enseignant pour que le corrigé suive ses consignes. Le corrigé est ensuite relu avant son affichage. Sa préparation peut donc prendre plusieurs minutes.</p>
-          <fieldset id="choixArrets" class="task-modes" hidden>
-            <legend>Comment souhaites-tu fournir les arrêts ?</legend>
-            <label class="task-mode" for="arretsTexte"><input id="arretsTexte" name="saisieArrets" type="radio" value="texte" checked><span><strong>Coller les textes ou ajouter des PDF</strong><span>Tu fournis les décisions à comparer.</span></span></label>
-            <label class="task-mode" for="arretsNoms"><input id="arretsNoms" name="saisieArrets" type="radio" value="noms"><span><strong>Donner les noms des arrêts</strong><span>ExoDroit IA retrouve leurs textes sur les sites officiels.</span></span></label>
-          </fieldset>
-          <div id="nomsArrets" hidden>
-            <div class="documents-grid">
-              <div class="document-pane"><label for="arret1">Premier arrêt</label><textarea id="arret1" rows="2" maxlength="300" placeholder="Poussin" aria-describedby="nomsArretsAide"></textarea></div>
-              <div class="document-pane"><label for="arret2">Second arrêt</label><textarea id="arret2" rows="2" maxlength="300" placeholder="Fragonard" aria-describedby="nomsArretsAide"></textarea></div>
-            </div>
-            <p id="nomsArretsAide" class="editor-note">Tu peux préciser la date ou le numéro de chaque décision. ExoDroit IA recherche les arrêts puis prépare directement le commentaire. Les liens vers les textes retrouvés apparaîtront avec le résultat.</p>
-          </div>
           <div class="editor-composer">
             <div class="documents-grid">
               <div id="sujetZone" class="document-pane">
@@ -231,7 +217,7 @@
       <div id="recharges" class="recharges" hidden><div><h3>Besoin de réponses supplémentaires ?</h3><p>Ajoute une recharge ponctuelle. Son solde reste disponible avec la même formule active.</p></div><div class="recharge-actions"><button type="button" class="button button-outline" data-recharge="20"></button><button type="button" class="button button-outline" data-recharge="60"></button></div></div>
     </section>
     <section class="questions" aria-label="Questions sur ExoDroit IA"><h2>Avant de choisir ta formule</h2>
-      <details><summary>Comment ExoDroit IA prépare-t-il mon corrigé ?</summary><p>ExoDroit IA suit les méthodes de correction de Trajectoire Droit, adaptées à chaque exercice. Pour un cas pratique, il explique la règle applicable puis l’applique aux faits. Le commentaire d’arrêt part du raisonnement du juge pour en analyser les conséquences. Ainsi, le commentaire comparé rapproche plusieurs décisions pour expliquer leurs points communs et leurs différences.</p></details>
+      <details><summary>Comment ExoDroit IA prépare-t-il mon corrigé ?</summary><p>ExoDroit IA suit les méthodes de correction de Trajectoire Droit, adaptées à chaque exercice. Pour un cas pratique, il explique la règle applicable puis l’applique aux faits. Le commentaire d’arrêt part du raisonnement du juge pour en analyser les conséquences.</p></details>
       <details><summary>Qu’est-ce qui change entre les formules ?</summary><p>Le niveau d’intelligence augmente d’une formule à l’autre. Les trois formules donnent accès aux mêmes exercices et acceptent les mêmes volumes de documents.</p></details>
       <details><summary>Quand mes réponses se renouvellent-elles ?</summary><p>Elles se renouvellent au début de chaque nouvelle période mensuelle payée. Les réponses mensuelles inutilisées ne sont pas reportées. Les recharges restent séparées et sont utilisées après les réponses incluses.</p></details>
       <details><summary>Comment passer à Expert ou à Élite ?</summary><p>Choisis ta nouvelle formule après t’être connecté. Le récapitulatif affiche la différence à payer pour la période en cours.</p><p>Tu gardes tes réponses restantes et ta date de renouvellement. Ton abonnement se renouvelle ensuite au prix de la nouvelle formule.</p></details>

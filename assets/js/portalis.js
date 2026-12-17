@@ -4,16 +4,16 @@
   const DUREE_PDF=60*60*1000;
   const MESSAGE_PDF_EXPIRE='Il faut remplacer ou retirer les PDF expirés avant de lancer la réponse.';
   const estCreation=mode=>mode==='creer-fiche'||mode==='creer-sujets';
-  function volumeDemande({mode='rediger',texte='',copie='',question='',documents=[],arrets=[]}){
+  function volumeDemande({mode='rediger',texte='',copie='',question='',documents=[]}){
     const corriger=mode==='corriger',docs=documents.filter(d=>corriger||d.role!=='copie');
     const sujet=texte.trim().length+docs.filter(d=>d.role!=='copie').reduce((n,d)=>n+d.caracteres,0);
     const travail=corriger?copie.trim().length+docs.filter(d=>d.role==='copie').reduce((n,d)=>n+d.caracteres,0):0;
-    const sujetComplet=arrets.length?arrets.length>=2&&arrets.every(n=>n.trim().length>=3):corriger?sujet>=20:estCreation(mode)?sujet>=3:sujet+question.trim().length>=20;
-    return {chars:sujet+travail+question.trim().length+arrets.reduce((n,s)=>n+s.trim().length,0),pages:Math.ceil(texte.trim().length/2000)+(corriger?Math.ceil(copie.trim().length/2000):0)+docs.reduce((n,d)=>n+d.pages,0),complet:sujetComplet&&(!corriger||travail>=20)};
+    const sujetComplet=corriger?sujet>=20:estCreation(mode)?sujet>=3:sujet+question.trim().length>=20;
+    return {chars:sujet+travail+question.trim().length,pages:Math.ceil(texte.trim().length/2000)+(corriger?Math.ceil(copie.trim().length/2000):0)+docs.reduce((n,d)=>n+d.pages,0),complet:sujetComplet&&(!corriger||travail>=20)};
   }
-  function construireDemande({demandeId,mode='rediger',exercice,texte,copie,question,documents=[],arrets=[]}){
+  function construireDemande({demandeId,mode='rediger',exercice,texte,copie,question,documents=[]}){
     return {action:'generer',demandeId,mode:estCreation(mode)?'rediger':mode,exercice,texte,question,documents:documents.filter(d=>d.role!=='copie').map(d=>d.id),
-      ...(mode==='corriger'?{copie,documentsCopie:documents.filter(d=>d.role==='copie').map(d=>d.id)}:{}),...(arrets.length?{arrets}:{} )};
+      ...(mode==='corriger'?{copie,documentsCopie:documents.filter(d=>d.role==='copie').map(d=>d.id)}:{})};
   }
   function lireLien(text,debut){
     let position=debut+1,titre='',adresse='',profondeur=1;
@@ -161,7 +161,6 @@
     if(mode==='creer-fiche')return $('formatComplet').checked?'fiche-complete':'fiche-detaillee';
     return mode==='creer-sujets'?'sujets':exerciceCourant().value;
   };
-  const arretsCourants=()=>exerciceDemande()==='commentaire-compare'&&$('arretsNoms').checked?[$('arret1').value.trim(),$('arret2').value.trim()]:[];
   const controllers=new Set();
   function message(id,text,error=false){const el=$(id);el.textContent=text||'';el.hidden=!text;el.classList.toggle('error',error);}
   async function api(path,body){
@@ -252,7 +251,7 @@
   }
   function volume(){
     const mode=modeCourant(),maintenant=Date.now();
-    const {chars,pages,complet}=volumeDemande({mode,texte:$('texte').value,copie:$('copie').value,question:$('question').value,documents,arrets:arretsCourants()});
+    const {chars,pages,complet}=volumeDemande({mode,texte:$('texte').value,copie:$('copie').value,question:$('question').value,documents});
     const expire=documents.some(doc=>doc.expireLe<=maintenant&&(mode==='corriger'||doc.role!=='copie'));
     const limite=chars>30000?'Ramène ta demande à 30 000 caractères.':
       pages>15?'Réduis le contenu de ta demande à 15 pages.':'';
@@ -333,7 +332,7 @@
     controllers.forEach(c=>c.abort());controllers.clear();
     compteCharge=true;boutonPaiement=null;
     session=next;userId=prochainId;state=null;documents=[];pdfARemplacer=null;retraitsEnCours.clear();answer='';working=false;importing=false;compteurEnAttente=false;
-    $('texte').value='';$('copie').value='';$('question').value='';$('arret1').value='';$('arret2').value='';$('resultat').hidden=true;$('reponse').replaceChildren();renderDocuments();renderState();volume();message('travailMessage','');
+    $('texte').value='';$('copie').value='';$('question').value='';$('resultat').hidden=true;$('reponse').replaceChildren();renderDocuments();renderState();volume();message('travailMessage','');
     if(!session){ouvrirFormuleInitiale();return;}
     try{
       const fresh=await api('/api/generer');if(current!==epoch)return;state=fresh;renderState();volume();
@@ -413,29 +412,27 @@
   };
   function actualiserExercice(){
     const mode=modeCourant(),creation=libellesCreation[mode],exercice=exerciceCourant();
-    const compare=exerciceDemande()==='commentaire-compare',corriger=mode==='corriger';
+    const corriger=mode==='corriger';
     $('choixExercices').hidden=!!creation;
     $('choixFiche').hidden=mode!=='creer-fiche';
     $('creationAide').hidden=!creation;
     $('creationAide').textContent=creation?.aide||'';
-    const noms=compare&&$('arretsNoms').checked;
-    $('choixArrets').hidden=!compare;$('nomsArrets').hidden=!noms;
-    $('copieZone').hidden=!corriger;$('commentaireCompareAide').hidden=!compare||corriger;
+    $('copieZone').hidden=!corriger;
     $('modeSelectionne').textContent=creation?creation.titre:corriger?'Corriger ma copie':'Rédiger une copie';
     $('separateurExercice').hidden=mode==='creer-sujets';
     $('exerciceSelectionne').textContent=mode==='creer-fiche'?($('formatComplet').checked?'Fiche complète':'Fiche détaillée'):
       creation?'':exercice.parentElement.textContent.trim();
-    $('texteLabel').textContent=creation?'Ton cours ou le thème à travailler':noms?'Documents complémentaires (facultatifs)':corriger?'Le sujet et les documents à étudier':'Ton texte ou ton sujet';
+    $('texteLabel').textContent=creation?'Ton cours ou le thème à travailler':corriger?'Le sujet et les documents à étudier':'Ton texte ou ton sujet';
     const ajoutSujet=$('sujetUpload');
     const destination=corriger?$('sujetZone'):$('actionsSaisie');
     if(ajoutSujet.parentElement!==destination){
       if(corriger)destination.append(ajoutSujet);
       else destination.prepend(ajoutSujet);
     }
-    $('texte').rows=noms?4:12;
-    $('texte').placeholder=creation?'Le dol en droit des contrats':noms?'Tu peux ajouter la méthode de ton enseignant ou un document utile à la comparaison.':compare?'Colle les textes des arrêts à comparer. Tu peux aussi les ajouter en PDF.':'Colle ton arrêt, ton cas pratique ou ton sujet de dissertation.';
-    $('question').placeholder=creation?creation.consigne:corriger?'Ajoute les attentes de ton enseignant et le barème s’il est court. Tu peux joindre les documents plus longs avec le sujet.':compare?'Ajoute les consignes de ton enseignant ou les indications propres au sujet.':'Précise les points que tu veux travailler ou ajoute la consigne de ton chargé de TD.';
-    $('generer').textContent=creation?creation.bouton:corriger?'Corriger ma copie':compare?'Rédiger le commentaire comparé':'Rédiger ma copie';
+    $('texte').rows=12;
+    $('texte').placeholder=creation?'Le dol en droit des contrats':'Colle ton arrêt, ton cas pratique ou ton sujet de dissertation.';
+    $('question').placeholder=creation?creation.consigne:corriger?'Ajoute les attentes de ton enseignant et le barème s’il est court. Tu peux joindre les documents plus longs avec le sujet.':'Précise les points que tu veux travailler ou ajoute la consigne de ton chargé de TD.';
+    $('generer').textContent=creation?creation.bouton:corriger?'Corriger ma copie':'Rédiger ma copie';
     volume();
   }
   const modeLien=new URLSearchParams(location.search).get('mode');
@@ -450,9 +447,6 @@
     try{sessionStorage.setItem('tjd-portalis-mode',modeCourant());}catch(_){}
     actualiserExercice();
   }));
-  if(paramsInitiaux.get('exercice')==='commentaire-compare'){
-    exercices.forEach(choix=>{choix.checked=choix.value==='commentaire-compare';});
-  }
   exercices.forEach(choix=>choix.addEventListener('change',actualiserExercice));
   const ecranEtroit=window.matchMedia?.('(max-width: 600px)');
   if(ecranEtroit){
@@ -460,8 +454,6 @@
     ecranEtroit.addEventListener('change',event=>{$('reglages').open=!event.matches;});
   }
   actualiserExercice();
-  document.querySelectorAll('input[name="saisieArrets"]').forEach(input=>input.addEventListener('change',actualiserExercice));
-  $('arret1').addEventListener('input',volume);$('arret2').addEventListener('input',volume);
   $('texte').addEventListener('input',volume);$('copie').addEventListener('input',volume);$('question').addEventListener('input',volume);
   async function importerPDF(input,role,remplacement){
     const fichiers=Array.from(input.files||[]);
@@ -514,11 +506,10 @@
     const current=epoch,id=crypto.randomUUID();working=true;savePending(id);renderState();renderDocuments();
     $('resultat').hidden=true;message('travailMessage',estCreation(modeCourant())?
       'Ta réponse est en préparation. Garde cette page ouverte.':modeCourant()==='corriger'?
-      'ExoDroit IA examine ta copie et prépare les explications de sa correction. Le rapport et la note sont ensuite relus. Garde cette page ouverte pendant la préparation.':exerciceDemande()==='commentaire-compare'?
-      arretsCourants().length?'ExoDroit IA recherche les textes des arrêts, puis rédige et relit ton commentaire comparé. Les liens vers les décisions accompagneront le résultat. Garde cette page ouverte pendant la préparation.':'ExoDroit IA rédige puis relit ton commentaire comparé. La préparation peut donc prendre plusieurs minutes. Garde cette page ouverte.':
+      'ExoDroit IA examine ta copie et prépare les explications de sa correction. Le rapport et la note sont ensuite relus. Garde cette page ouverte pendant la préparation.':
       'ExoDroit IA travaille sur ton exercice. Garde cette page ouverte pendant la préparation de la réponse.');
     try{
-      const result=await api('/api/generer',construireDemande({demandeId:id,mode:modeCourant(),exercice:exerciceDemande(),texte:$('texte').value,copie:$('copie').value,question:$('question').value,documents,arrets:arretsCourants()}));
+      const result=await api('/api/generer',construireDemande({demandeId:id,mode:modeCourant(),exercice:exerciceDemande(),texte:$('texte').value,copie:$('copie').value,question:$('question').value,documents}));
       if(current!==epoch)return;clearPending();if(result.etat)state=result.etat;compteurEnAttente=!result.etat;renderAnswer(result.reponse);message('travailMessage','Ta réponse est prête. Un crédit a été utilisé.');
     }catch(error){
       if(current!==epoch)return;

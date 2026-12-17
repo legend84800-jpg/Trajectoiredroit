@@ -67,6 +67,7 @@ module.exports=async function handler(req,res){
       res.status(200).json(await rpc('portalis_etat',{p_user:user.id}));return;
     }
     if(body.action&&body.action!=='generer') throw new ErreurPortalis('action','Action inconnue.');
+    if(typeof body.exercice!=='string'||body.exercice==='commentaire-compare') throw new ErreurPortalis('exercice','Choisis un exercice.');
     res.status(200).json(await generer(body,user.id));
   }catch(error){
     if(!(error instanceof ErreurPortalis)) console.error('Portalis API',{code:error.name==='SyntaxError'?'json':error.message});

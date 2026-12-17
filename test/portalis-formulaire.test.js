@@ -32,8 +32,8 @@ function navigateur({search='?mode=corriger',connecte=true,abonnement,horlogeSim
       addEventListener(n,fn){this.events[n]=fn;},replaceChildren(){this.children=[];},append(...a){this.children.push(...a);},prepend(...a){this.children.unshift(...a);},click(){this.events.click?.();},focus(){},scrollIntoView(){this.defilement=true;},setAttribute(){}});
     return nodes.get(id);
   }
-  node('modeRediger').checked=true;node('arretsTexte').checked=true;
-  const exercices=[['commentaire','Commentaire d’arrêt'],['fiche','Fiche d’arrêt'],['commentaire-compare','Commentaire d’arrêt comparé']]
+  node('modeRediger').checked=true;
+  const exercices=[['commentaire','Commentaire d’arrêt'],['fiche','Fiche d’arrêt']]
     .map(([value,textContent])=>Object.assign(node('exercice-'+value),{value,checked:value==='commentaire',parentElement:{textContent}}));
   function choisirExercice(value){
     exercices.forEach(choix=>{choix.checked=choix.value===value;});
@@ -43,7 +43,7 @@ function navigateur({search='?mode=corriger',connecte=true,abonnement,horlogeSim
   node('payer').addEventListener('click',()=>node('choix').events.submit({preventDefault(){}}));
   const session={user:{id:'10000000-0000-4000-8000-000000000001'},access_token:'fixture'},state=abonnement||{actif:true,formule:'classique',restant:60,recharges:0};
   const choix=['portalis','classique','pro'].map(code=>{const n=node('choisir-'+code);n.dataset.choisir=code;return n;});
-  const document={getElementById:node,querySelectorAll:s=>s==='input[name="mode"]'?[node('modeRediger'),node('modeCorriger')]:s==='input[name="saisieArrets"]'?[node('arretsTexte'),node('arretsNoms')]:s==='input[name="exercice"]'?exercices:s==='[data-choisir]'?choix:[],createElement:tag=>node('element-'+nodes.size+'-'+tag),createTextNode:text=>({textContent:text})};
+  const document={getElementById:node,querySelectorAll:s=>s==='input[name="mode"]'?[node('modeRediger'),node('modeCorriger')]:s==='input[name="exercice"]'?exercices:s==='[data-choisir]'?choix:[],createElement:tag=>node('element-'+nodes.size+'-'+tag),createTextNode:text=>({textContent:text})};
   const storage={getItem:k=>stockage.get(k)||null,setItem:(k,v)=>stockage.set(k,v),removeItem:k=>stockage.delete(k)};
   const sb={auth:{onAuthStateChange(fn){changementSession=fn;},getSession:async()=>({data:{session:connecte?session:null}})},
     storage:{from:()=>({uploadToSignedUrl:async()=>({})})}};
@@ -67,16 +67,14 @@ function navigateur({search='?mode=corriger',connecte=true,abonnement,horlogeSim
   return {node,posts,destinations,historique,avancer,choisirExercice,echouerProchainImport:()=>{echecImport=true;},deconnecter:()=>changementSession('SIGNED_OUT',null)};
 }
 const attendre=()=>new Promise(r=>setImmediate(r));
-test('deux noms déclenchent le commentaire comparé sans texte collé et restent propres au compte connecté',async()=>{
-  const {node,posts,deconnecter,choisirExercice}=navigateur({search:'?exercice=commentaire-compare'});await attendre();
-  assert.equal(node('choixArrets').hidden,false);assert.equal(node('nomsArrets').hidden,true);
-  node('arretsNoms').checked=true;node('arretsNoms').events.change();assert.equal(node('nomsArrets').hidden,false);
-  node('arret1').value='Poussin';node('arret1').events.input();assert.equal(node('generer').disabled,true);
-  node('arret2').value='Fragonard';node('arret2').events.input();assert.equal(node('generer').disabled,false);
-  choisirExercice('fiche');assert.equal(node('choixArrets').hidden,true);assert.equal(node('generer').disabled,true);
-  choisirExercice('commentaire-compare');assert.equal(node('generer').disabled,false);
-  await node('exerciceForm').events.submit({preventDefault(){}});assert.equal(posts.length,1);assert.equal(posts[0].texte,'');assert.deepEqual(posts[0].arrets,['Poussin','Fragonard']);assert.match(node('quota').textContent,/59 réponses/);
-  deconnecter();await new Promise(r=>setTimeout(r,5));assert.equal(node('arret1').value,'');assert.equal(node('arret2').value,'');
+test('un ancien lien ne réactive pas le commentaire comparé',async()=>{
+  const html=fs.readFileSync(path.join(__dirname,'../exodroit.html'),'utf8');
+  assert.doesNotMatch(html,/commentaire-compare|commentaire (?:d’arrêt )?comparé|saisieArrets|nomsArrets/i);
+  assert.deepEqual([...html.matchAll(/name="exercice" type="radio" value="([^"]+)"/g)].map(m=>m[1]),
+    ['commentaire','fiche','cas','dissertation']);
+  const {node,posts}=navigateur({search:'?exercice=commentaire-compare'});await attendre();
+  assert.equal(node('exerciceSelectionne').textContent,'Commentaire d’arrêt');
+  assert.equal(posts.length,0);
 });
 test('le formulaire corrige une copie avec son sujet, garde les saisies au changement de mode et débite une seule réponse',async()=>{
   const {node,posts,deconnecter}=navigateur();await attendre();

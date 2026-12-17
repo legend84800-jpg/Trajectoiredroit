@@ -52,10 +52,10 @@ test('deux noms courts suffisent et les autres exercices gardent leurs condition
   for(const arrets of [['Poussin'],['Poussin',' poussin '],['Poussin',null]])assert.throws(()=>g.validerCorps({...demande(),arrets}),{code:'arrets'});
   assert.throws(()=>g.validerCorps({...demande(),exercice:'fiche'}),{code:'arrets'});
   await assert.rejects(g.preparer({exercice:'fiche',demandeId:ID,texte:'Poussin'},USER),{code:'texte_court'});
-  assert.equal(interface.volumeDemande({arrets:['Poussin','Fragonard']}).complet,true);
+  assert.equal(interface.volumeDemande({arrets:['Poussin','Fragonard']}).complet,false);
   assert.equal(interface.volumeDemande({arrets:['Poussin','']}).complet,false);
   assert.equal(interface.volumeDemande({mode:'corriger',arrets:['Poussin','Fragonard']}).complet,false);
-  assert.deepEqual(interface.construireDemande(demande()).arrets,['Poussin','Fragonard']);
+  assert.equal(interface.construireDemande(demande()).arrets,undefined);
 });
 test('la recherche et les deux relectures utilisent une réservation et enregistrent tous leurs usages',async()=>{
   const {g,calls,relectures,controles,requetes}=charger();const result=await g.generer(demande(),USER);
