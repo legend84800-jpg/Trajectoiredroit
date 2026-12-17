@@ -178,7 +178,9 @@ async function generer(body,user) {
     const corriger=preparation.mode==='corriger',compare=body.exercice==='commentaire-compare',relecture=compare||corriger,pro=reservation.formule==='pro',budget=budgetSortie(body.exercice,reservation.formule,preparation.mode);
     const examen=preparation.style&&!compare?await examinerSources(appeler,preparation.messages):null;
     const decisionAFaireVerifier=body.exercice.startsWith('fiche-')&&preparation.sourcesSujet.some(texte=>REFERENCE_ARRET.test(texte));
-    const outputConfig = { effort: plan.effort };
+    // Le raisonnement et la copie partagent le plafond de sortie.
+    const redactionLongue = !corriger && ['cas', 'commentaire', 'dissertation'].includes(body.exercice);
+    const outputConfig = { effort: pro && redactionLongue ? 'high' : plan.effort };
     if (pro && corriger) {
       outputConfig.task_budget = { type: 'tokens', total: Math.max(24000, compte.input_tokens + 16000) };
     } else if (!corriger || compare) {
