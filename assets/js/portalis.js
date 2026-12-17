@@ -175,20 +175,7 @@
       return data;
     }finally{clearTimeout(timer);controllers.delete(controller);}
   }
-  const avis=$('maintenanceExodroit');
-  const finMaintenance=Date.parse(avis?.dataset?.fin);
-  const maintenance=()=>Date.now()<finMaintenance;
-  function actualiserAvis(){
-    const minutes=Math.ceil((finMaintenance-Date.now())/60000);
-    avis.hidden=minutes<=0;
-    if(avis.hidden){renderState();volume();return;}
-    const h=Math.floor(minutes/60),m=minutes%60;
-    $('tempsRestant').textContent=h?h+' h'+(m?' '+String(m).padStart(2,'0'):''):m+' min';
-    setTimeout(actualiserAvis,Math.max(1,finMaintenance-Date.now()-(minutes-1)*60000));
-  }
-  if(maintenance())actualiserAvis();
   function renderState(){
-    $('etat').hidden=!!state?.actif&&maintenance();
     const actif=!!state?.actif;
     $('formules')?.toggleAttribute?.('data-tjd-portalis-abonne', actif);
     const connexion=$('connexion');
@@ -269,7 +256,7 @@
     const limite=chars>30000?'Ramène ta demande à 30 000 caractères.':
       pages>15?'Réduis le contenu de ta demande à 15 pages.':'';
     message('limiteDemande',limite,!!limite);
-    $('generer').disabled=maintenance()||chars>30000||pages>15||!complet||expire||working||importing||!state?.actif;
+    $('generer').disabled=chars>30000||pages>15||!complet||expire||working||importing||!state?.actif;
     return {chars,pages,complet,expire};
   }
   function renderDocuments(){
@@ -513,7 +500,7 @@
     if(doc&&!retraitsEnCours.has(doc.id)&&documents.some(d=>d.id===doc.id))return importerPDF($('pdfRemplacement'),doc.role,doc);
   });
   $('exerciceForm').addEventListener('submit',async event=>{
-    event.preventDefault();const v=volume();if(maintenance()||!state?.actif||working||importing)return;
+    event.preventDefault();const v=volume();if(!state?.actif||working||importing)return;
     if(v.expire){renderDocuments();message('travailMessage',MESSAGE_PDF_EXPIRE,true);return;}
     if(!v.complet||v.chars>30000||v.pages>15)return;
     const current=epoch,id=crypto.randomUUID();working=true;savePending(id);renderState();renderDocuments();
