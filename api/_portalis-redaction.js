@@ -150,11 +150,12 @@ const INSTRUCTIONS_ETAPES=[
   'Relis chaque paragraphe avec Rédaction Julien et le dossier. Vérifie chaque étape du skill indépendamment du brouillon et des repères préparatoires. Pour chaque étape, indique brièvement le passage et le point vérifié, ou justifie pourquoi elle ne s’applique pas. Corrige les omissions, les erreurs de fond et toutes les alertes du rapport.',
   'Dans paragraphes, rends seulement les paragraphes à remplacer avec leur indice original et leur texte intégral corrigé. Pour ajouter un passage, inclus-le dans le remplacement du paragraphe voisin avec deux sauts de ligne. Un indice apparaît une seule fois. Les autres paragraphes restent en place. Garde les titres et les citations exactes. Le lecteur reçoit la copie assemblée, sans le contrôle.',
 ].join('\n\n');
-function preparerLecture(reponse,etapes){
+function preparerLecture(reponse,etapes,avecNote=false){
   const blocs=reponse.split(/(\n[ \t]*\n+)/);
   const paragraphes=blocs.flatMap((texte,indice)=>indice%2||!texte.trim()?[]:[{indice,texte}]);
   const cles=etapes.map((_,i)=>'etape'+(i+1));
   const properties={...Object.fromEntries(cles.map(c=>[c,{type:'string'}])),...FORMAT_REPRISE.schema.properties};
+  if(avecNote)properties.textesEvaluation=FORMAT_CORRECTION.schema.properties.textesEvaluation;
   const format={type:'json_schema',schema:{type:'object',properties,required:Object.keys(properties),additionalProperties:false}};
   return {paragraphes,format,assembler(brut){
     try{
@@ -171,7 +172,7 @@ function preparerLecture(reponse,etapes){
   }};
 }
 
-async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,consigne='',etapes,verifierStructure},controle=verifierTexte){
+async function relireEtVerifier(appeler,{reponse,style,dossier,dossierReprise=dossier,annexes='',note,consigne='',etapes,verifierStructure},controle=verifierTexte){
   const usage={input_tokens:0,output_tokens:0};
   let rapport=verifierStructure?.(reponse)||'';
   let textesEvaluation = note?.textes;
@@ -193,9 +194,10 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
   for(let passage=0;passage<7;passage++){
     const reprise = passage && !repriseIntegrale ? preparerReprise(reponse, rapport, texteRedige) : null;
     if (!reprise && ++lecturesIntegrales > 3) break;
-    const lecture=!passage&&!note&&etapes?.length&&reponse.length>=2200?preparerLecture(reponse,etapes):null;
-    const system=lecture?INSTRUCTIONS_ETAPES+'\n\n'+consigne+'\n\n'+style:(reprise ? INSTRUCTIONS_REPRISE : INSTRUCTIONS).join('\n\n')+'\n\n'+consigne+'\n\n'+style;
-    const message = JSON.stringify(lecture ? {dossier,paragraphes:lecture.paragraphes,rapport,annexes} : reprise ? { dossier, paragraphes:reprise.paragraphes, rapport,
+    const lecture=!passage&&etapes?.length&&reponse.length>=2200?preparerLecture(reponse,etapes,!!note):null;
+    const instructions=lecture?INSTRUCTIONS_ETAPES:(reprise?INSTRUCTIONS_REPRISE:INSTRUCTIONS).join('\n\n');
+    const system=[instructions,consigne,style,lecture&&note&&'Relis aussi les justifications de la note. Renvoie tous les textesEvaluation dans le même ordre et en même nombre, sans modifier les points, les citations ni les motifs retenus.'].filter(Boolean).join('\n\n');
+    const message = JSON.stringify(lecture ? {dossier,paragraphes:lecture.paragraphes,rapport,annexes,...(note?{renduEvaluation,textesEvaluation}:{})} : reprise ? { dossier:dossierReprise, paragraphes:reprise.paragraphes, rapport,
       ...(passage>1 ? { tentative:passage, consigne:'Le contrôle a de nouveau signalé un passage. Change la construction de la phrase concernée en gardant son sens.' } : {}),
     } : {
       dossier, reponse, annexes, rapport,
@@ -228,12 +230,13 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
     if (note && !reprise) {
       try {
         const version = JSON.parse(brut);
-        if (!version || typeof version.reponse !== 'string') throw Error('relecture_redaction_incomplete');
+        if (!version || (!lecture && typeof version.reponse !== 'string')) throw Error('relecture_redaction_incomplete');
         renduEvaluation = note.rendre(version.textesEvaluation);
         textesEvaluation = version.textesEvaluation;
-        corrige = retirerEvaluation(version.reponse);
+        corrige = retirerEvaluation(lecture ? corrige : version.reponse);
       } catch (error) {
         if (!(error instanceof SyntaxError) && !['redaction_evaluation_incomplete', 'relecture_redaction_incomplete'].includes(error.message)) throw error;
+        repriseIntegrale = true;
         raison = rapport = 'redaction_evaluation_incomplete';
         continue;
       }

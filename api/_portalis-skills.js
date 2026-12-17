@@ -42,19 +42,21 @@ async function telecharger() {
 }
 
 let chargement,rechercheEleves;
-async function chargerMethode(exercice) {
+async function chargerMethode(exercice,sujet='') {
   chargement??=telecharger().catch(error=>{chargement=undefined;throw error;});
   const {fichiers,exercices,chatgpt,eleves,coursEleves}=await chargement;
   if(coursEleves&&!rechercheEleves)rechercheEleves=creerRecherche(coursEleves);
   const sources=exercices?.[exercice];
   if(!Array.isArray(sources)||!sources.length)throw Error('skills_format');
-  const blocs=sources.map(chemin=>{
+  for(const chemin of sources){
     const fichier=fichiers?.[chemin];
     if(!fichier?.texte||createHash('sha256').update(fichier.texte).digest('hex')!==fichier.sha256)
       throw Error('skills_source');
-    return '<consignes source="'+chemin+'">\n'+fichier.texte+'\n</consignes>';
-  });
-  const style=blocs.filter((_,i)=>sources[i].startsWith('.claude/skills/redaction-julien/')).join('\n\n');
+  }
+  const extraits=require('./_portalis-contexte').selectionner(exercice,fichiers,sources,sujet);
+  const chemins=[...extraits.keys()];
+  const blocs=[...extraits].map(([chemin,passages])=>'<consignes source="'+chemin+'">\n'+passages.join('\n\n')+'\n</consignes>');
+  const style=blocs.filter((_,i)=>chemins[i].startsWith('.claude/skills/redaction-julien/')).join('\n\n');
   if(!style)throw Error('skills_style');
   const projet=chatgpt?.[exercice];
   const compare=exercice==='commentaire-compare';

@@ -1,0 +1,40 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {selectionner}=require('../api/_portalis-contexte');
+const {relireEtVerifier}=require('../api/_portalis-redaction');
+
+test('sélection par exercice et thème, sans tronquer les étapes ni les références obligatoires',()=>{
+  const a='skills/commentateur-arret/SKILL.md',b='skills/redaction-julien/references/expliquer-comme-julien.md';
+  const fichiers={
+    [a]:{texte:"## PHASE 0\nAnalyse\n## PHASE 1\nPlan\n### Responsabilité\nDétail\n## Génération du PDF\nLogo\n## Commentaire comparé\nAutre"},
+    [b]:{texte:'Version intégrale'}
+  };
+  const lire=s=>selectionner('commentaire',fichiers,[a,b],s);
+  assert.deepEqual(lire('').get(a),['## PHASE 0\nAnalyse','## PHASE 1\nPlan']);
+  assert.deepEqual(lire('responsabilité génération comparé').get(a),[...lire('').get(a),'### Responsabilité\nDétail']);
+  assert.deepEqual(lire('').get(b),[fichiers[b].texte]);
+  fichiers[a].texte='## Titre inconnu\nMéthode';
+  assert.deepEqual(lire('').get(a),[fichiers[a].texte]);
+});
+
+test('correction longue, maintien de la note, des citations et des paragraphes inchangés',async()=>{
+  for(const incomplet of [false,true]){
+    const suite='« Citation originale » '.repeat(140);
+    const note={textes:['Motif'],rendre(t){
+      if(t?.length!==1)throw Error('redaction_evaluation_incomplete');
+      return '\n\n14/20 '+t[0];
+    }};
+    let appels=0;
+    const resultat=await relireEtVerifier(async(_,p)=>{
+      appels++;
+      const schema=p.output_config.format.schema;
+      assert.ok(schema.required.includes('textesEvaluation'));
+      if(appels===1)assert.ok(schema.required.includes('etape1')&&!schema.required.includes('reponse'));
+      const r=appels===1?{etape1:'OK',paragraphes:[{indice:0,texte:'Rectifié.'}],textesEvaluation:incomplet?[]:['Précision']}:
+        {reponse:'Rectifié.\n\n'+suite,textesEvaluation:['Précision']};
+      return {stop_reason:'end_turn',usage:{input_tokens:3,output_tokens:2},content:[{type:'text',text:JSON.stringify(r)}]};
+    },{reponse:'Premier.\n\n'+suite,dossier:'',style:'',note,etapes:['Analyse']},async()=>({valide:true}));
+    assert.equal(appels,incomplet?2:1);
+    assert.equal(resultat.reponse.replace(/ +\n/g,'\n'),'Rectifié.\n\n'+suite.trim()+'\n\n14/20 Précision');
+  }
+});
