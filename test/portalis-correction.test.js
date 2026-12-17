@@ -238,3 +238,46 @@ test('la relecture du commentaire comparé garde les distinctions de conviction 
   assert.match(s,/Un visa indique/);assert.match(s,/ne peut pas être de Poussin/);assert.match(s,/un seul critère/);
   assert.doesNotMatch(s,/La copie emploie la troisième personne/);
 });
+
+test('le rapport anti-ia distingue le libellé cité du passage à corriger et retrouve les répétitions',async()=>{
+  const passage='La partie faible peut agir sans passer par le juge. Le contrat est maintenu. La partie conserve sa liberté.';
+  const intro='La liberté contractuelle s’applique ici.';
+  const dossier='Le texte applicable est celui du dossier.';
+  const citation='« '+dossier+' »';
+  const texte=[intro,passage,citation,passage,citation].join('\n\n');
+  const extrait='ie faible peut agir sans passer par le juge. Le contrat est maintenu. La partie conserve sa liberté.';
+  const alerte='    PROBABLE     : « sans passer par le juge » (retirer ou préciser le rôle du juge), « '+extrait+' »';
+  const rapport='anti-ia\n1 fichier(s) à examiner\n\n[reponse.md] 0 certain(s), 2 probable(s), 0 à surveiller\n'+alerte+'\n'+alerte;
+  let essais=0;
+  const r=await relireEtVerifier(async(_,p)=>{
+    const demande=JSON.parse(p.messages[0].content);
+    let sortie=texte;
+    if(++essais>1){
+      assert.deepEqual(demande.paragraphes.map(p=>p.indice),[2,6]);
+      sortie=JSON.stringify({paragraphes:demande.paragraphes.map(p=>({...p,texte:p.texte.replace('sans passer par le juge','sans saisir le juge')}))});
+    }
+    return {stop_reason:'end_turn',content:[{type:'text',text:sortie}],usage:{input_tokens:10,output_tokens:20}};
+  },{reponse:texte,style:'',dossier},async t=>({valide:!t.includes('sans passer'),rapport,etapes:['vale','anti-ia','style-positif']}));
+  assert.equal(essais,2);
+  assert.equal(r.reponse,texte.replaceAll('sans passer par le juge','sans saisir le juge'));
+});
+
+test('le correcteur recherche le passage dans la version sans les citations du dossier',async()=>{
+  const citation='Les parties sont libres de déterminer le contenu du contrat.';
+  const extrait='Le juge applique cette règle. La loi précise les conditions.';
+  const passage='Le juge applique cette règle. « '+citation+' » La loi précise les conditions.';
+  const texte='Une première partie inchangée.\n\n'+passage;
+  let n=0;
+  const controle=async t=>({valide:t.includes('précise aussi'),etapes:['vale','anti-ia','style-positif'],
+    rapport:'anti-ia\n    CERTAIN      : « '+extrait+' »'});
+  const r=await relireEtVerifier(async(_,p)=>{
+    const message=JSON.parse(p.messages[0].content);
+    let sortie=texte;
+    if(++n>1){
+      assert.deepEqual(message.paragraphes,[{indice:2,texte:passage}]);
+      sortie=JSON.stringify({paragraphes:[{indice:2,texte:passage.replace('précise','précise aussi')}]});
+    }
+    return {stop_reason:'end_turn',content:[{type:'text',text:sortie}],usage:{input_tokens:10,output_tokens:20}};
+  },{reponse:texte,style:'',dossier:citation},controle);
+  assert.equal(r.reponse,texte.replace('précise','précise aussi'));
+});

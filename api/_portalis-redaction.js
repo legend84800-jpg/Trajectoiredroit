@@ -35,15 +35,21 @@ const FORMAT_REPRISE = {
 };
 const normaliserExtrait = texte => texte.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
 
-function preparerReprise(reponse, rapport) {
+function preparerReprise(reponse, rapport, texteRedige) {
   const blocs = reponse.split(/(\n[ \t]*\n+)/);
   let document = '';
-  const plages = blocs.map(bloc => {
+  // Chercher dans le texte contrôlé, puis modifier le bloc original avec ses citations.
+  const plages = blocs.map((bloc, indice) => {
+    if (indice%2) return null;
+    const visible = normaliserExtrait(texteRedige(bloc));
+    if (!visible) return null;
+    if (document) document += ' ';
     const debut = document.length;
-    document += normaliserExtrait(bloc) || (bloc ? ' ' : '');
+    document += visible;
     return { debut, fin:document.length };
   });
   const indices = new Set();
+  const visibles = plages.flatMap((plage,indice)=>plage ? [{...plage,indice}] : []);
   for (const section of rapport.trim().split(/\n\n(?=(?:anti-ia|style-positif)\n)/)) {
     const [nom, ...lignes] = section.split('\n');
     let extraits;
@@ -55,21 +61,28 @@ function preparerReprise(reponse, rapport) {
       }
     } else if (nom === 'anti-ia') {
       extraits = lignes.filter(ligne => /^\s+(?:CERTAIN|PROBABLE)\s*:/.test(ligne))
-        .map(ligne => ligne.match(/(?:[:,]) « (.+) »$/u)?.[1]);
+        .map(ligne => ligne.match(/^\s*CERTAIN\s*:\s*« (.+) »$/u)?.[1]
+          ?? ligne.match(/^\s*PROBABLE\s*:.*?, « (.+) »$/u)?.[1]);
     } else {
       return null;
     }
     if (!extraits.length) return null;
-    for (const extrait of extraits) {
+    for (const extrait of new Set(extraits)) {
       if (typeof extrait !== 'string' || extrait.length < 10) return null;
       const fragment = normaliserExtrait(extrait);
-      const debut = document.indexOf(fragment);
-      if (debut < 0 || document.indexOf(fragment, debut+1) >= 0) return null;
-      const fin = debut + fragment.length;
-      for (const [indice, plage] of plages.entries()) {
-        if (indice%2===0 && plage.debut<fin && plage.fin>debut && !blocs[indice].trimStart().startsWith('>'))
-          indices.add(indice);
-      }
+      if (fragment.length < 10) return null;
+      let debut = document.indexOf(fragment);
+      if (debut < 0) return null;
+      let position = 0;
+      do {
+        const fin = debut + fragment.length;
+        while (position < visibles.length && visibles[position].fin <= debut) position++;
+        for (let i=position; i<visibles.length && visibles[i].debut<fin; i++) {
+          const {indice} = visibles[i];
+          if (!blocs[indice].trimStart().startsWith('>')) indices.add(indice);
+        }
+        debut = document.indexOf(fragment, fin);
+      } while (debut >= 0);
     }
   }
   if (!indices.size) return null;
@@ -103,7 +116,9 @@ const INSTRUCTIONS=[
   REFERENCES,
   REPRISE,
 ];
-const INSTRUCTIONS_REPRISE = [CLARTE,REFERENCES,REPRISE];
+const INSTRUCTIONS_REPRISE = [CLARTE,REFERENCES,REPRISE,
+  'Pour chaque alerte anti-ia, repère la tournure signalée dans son contexte. Reformule la phrase qui contient cette tournure. Conserve les citations du dossier, les titres, les références et le sens juridique. Renvoie chaque paragraphe entier avec son indice initial.',
+];
 
 function signer(cle,instant,corps){
   return createHmac('sha256',cle).update('portalis:redaction:v1\n'+instant+'\n'+corps).digest('hex');
@@ -149,10 +164,12 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
   }
   let repriseIntegrale = false, lecturesIntegrales = 0, raison;
   for(let passage=0;passage<7;passage++){
-    const reprise = passage && !repriseIntegrale ? preparerReprise(reponse, rapport) : null;
+    const reprise = passage && !repriseIntegrale ? preparerReprise(reponse, rapport, texteRedige) : null;
     if (!reprise && ++lecturesIntegrales > 3) break;
     const system=(reprise ? INSTRUCTIONS_REPRISE : INSTRUCTIONS).join('\n\n')+'\n\n'+consigne+'\n\n'+style;
-    const message = JSON.stringify(reprise ? { dossier, paragraphes:reprise.paragraphes, rapport } : {
+    const message = JSON.stringify(reprise ? { dossier, paragraphes:reprise.paragraphes, rapport,
+      ...(passage>1 ? { tentative:passage, consigne:'Le contrôle a de nouveau signalé un passage. Change la construction de la phrase concernée en gardant son sens.' } : {}),
+    } : {
       dossier, reponse, annexes, rapport,
       ...(note ? { renduEvaluation, textesEvaluation } : {}),
     });
@@ -210,6 +227,7 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
     rapport=verification.rapport||verification.etapes.join(', ');
     raison=ETAPES.filter(etape=>rapport.startsWith(etape+'\n')||rapport.includes('\n\n'+etape+'\n')).join(',')||'controle';
   }
+  console.warn?.('Portalis reprises épuisées',{raison,lecturesIntegrales});
   throw Object.assign(Error('redaction_a_reprendre'),{raison});
 }
 module.exports={relireEtVerifier,signer};
