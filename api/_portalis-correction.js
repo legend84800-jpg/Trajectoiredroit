@@ -30,7 +30,7 @@ corrections contient des objets avec avant et apres. avant reprend un passage ex
 
 blocages est un tableau de chaînes, vide lorsque la correction peut être livrée. Les tableaux corrections et blocages peuvent donc rester vides lorsque le rapport est déjà juste.
 
-evaluation contient la valeur null lors de la première lecture. Lors du dernier contrôle, cet objet contient origine, extraitBareme, criteres et appreciation. origine prend une des valeurs fourni, propose, mixte ou non_estimable. fourni correspond à un barème complet et mixte à un barème partiel complété par des critères proposés. extraitBareme reprend exactement un passage du sujet ou de la consigne qui donne le barème fourni. Il contient une chaîne vide pour une grille proposée. criteres contient les objets intitule, maximum, justification et retraits. Dans une grille mixte, chaque critère comporte aussi origine, qui prend une des valeurs fourni ou propose. Chaque maximum est un nombre fini strictement positif. retraits contient des objets points et motif. points est un nombre strictement positif et motif décrit le défaut précis qui justifie ce retrait. La somme des retraits reste inférieure ou égale au maximum. Un critère sans défaut établi reçoit un tableau retraits vide et conserve tous ses points. Le serveur soustrait les retraits au maximum pour obtenir les points du critère. appreciation est une chaîne qui explique la portée indicative de cette évaluation à partir du travail original lu. Une grille proposée totalise 20 points. Un barème complet fourni conserve son échelle d’origine pour chaque critère. Une grille mixte comporte aussi hypotheses, qui explique les compléments proposés et l’échelle retenue. Le serveur calcule ensuite l’équivalent sur 20. Si la lecture est trop incomplète pour justifier une estimation, origine contient la valeur non_estimable, criteres est vide et appreciation explique précisément la limite. Réponds seulement par cet objet JSON.`;
+evaluation contient la valeur null lors de la première lecture. Lors du dernier contrôle, cet objet contient origine, extraitBareme, criteres et appreciation. origine prend une des valeurs fourni, propose, mixte ou non_estimable. fourni correspond à un barème complet et mixte à un barème partiel complété par des critères proposés. extraitBareme reprend exactement un passage du sujet ou de la consigne qui donne le barème fourni. Il contient une chaîne vide pour une grille proposée. Pour chaque critère, renseigne intitule, maximum, justification et retraits. Même si le critère obtient tous ses points, écris une justification précise et conserve un intitulé non vide. Une évaluation chiffrée comporte de 1 à 30 critères. Dans une grille mixte, chaque critère comporte aussi origine, qui prend une des valeurs fourni ou propose. Chaque maximum est un nombre fini strictement positif. retraits contient des objets points et motif. points est un nombre strictement positif et motif décrit le défaut précis qui justifie ce retrait. La somme des retraits reste inférieure ou égale au maximum. Un critère sans défaut établi reçoit un tableau retraits vide et conserve tous ses points. Le serveur soustrait les retraits au maximum pour obtenir les points du critère. appreciation est une chaîne qui explique la portée indicative de cette évaluation à partir du travail original lu. Une grille proposée totalise 20 points. Un barème complet fourni conserve son échelle d’origine pour chaque critère. Une grille mixte comporte aussi hypotheses, qui explique les compléments proposés et l’échelle retenue. Le serveur calcule ensuite l’équivalent sur 20. Si la lecture est trop incomplète pour justifier une estimation, origine contient la valeur non_estimable, criteres est vide et appreciation explique précisément la limite. Réponds seulement par cet objet JSON.`;
 
 function consignesRelecture(methodeExercice,finale,exercice){
   return `# Relecture d’une correction de copie
@@ -112,18 +112,24 @@ function verifierCitations(rapport,sources){
   }
 }
 function verifierEvaluation(evaluation,sujet){
-  if(!evaluation||!['fourni','propose','mixte','non_estimable'].includes(evaluation.origine)||typeof evaluation.extraitBareme!=='string'||
-    !Array.isArray(evaluation.criteres)||evaluation.criteres.length>30||
-    typeof evaluation.appreciation!=='string'||!evaluation.appreciation.trim())throw Error('evaluation_invalide');
+  const invalide=raison=>{throw Object.assign(Error('evaluation_invalide'),{raison});};
+  if(!evaluation)invalide();
+  if(!['fourni','propose','mixte','non_estimable'].includes(evaluation.origine))invalide('origine inconnue');
+  if(typeof evaluation.extraitBareme!=='string')invalide('extraitBareme doit être une chaîne');
+  if(typeof evaluation.appreciation!=='string'||!evaluation.appreciation.trim())invalide('appreciation à compléter');
+  if(!Array.isArray(evaluation.criteres)||evaluation.criteres.length>30)invalide('criteres doit être un tableau de 30 éléments au plus');
   if(evaluation.origine==='non_estimable'){
-    if(evaluation.criteres.length)throw Error('evaluation_invalide');
+    if(evaluation.criteres.length)invalide('non_estimable exige un tableau criteres vide');
     return {total:0,maximum:0,note:null};
   }
-  if(!evaluation.criteres.length)throw Error('evaluation_invalide');
+  if(!evaluation.criteres.length)invalide('barème sans critères à compléter');
   let total=0,maximum=0;
-  for(const critere of evaluation.criteres){
-    if(!critere||typeof critere.intitule!=='string'||!critere.intitule.trim()||typeof critere.justification!=='string'||!critere.justification.trim()||
-      !Number.isFinite(critere.maximum)||critere.maximum<=0||critere.maximum>10000||!Array.isArray(critere.retraits))throw Error('evaluation_invalide');
+  for(const [index,critere] of evaluation.criteres.entries()){
+    const champ='criteres['+index+'].';
+    if(typeof critere?.intitule!=='string'||!critere.intitule.trim())invalide(champ+'intitule à compléter');
+    if(typeof critere.justification!=='string'||!critere.justification.trim())invalide(champ+'justification à compléter');
+    if(!Number.isFinite(critere.maximum)||critere.maximum<=0||critere.maximum>10000)invalide(champ+'maximum doit dépasser 0 sans dépasser 10000');
+    if(!Array.isArray(critere.retraits))invalide(champ+'retraits doit être un tableau');
     let pertes=0;
     for(const retrait of critere.retraits){
       if(!retrait||!Number.isFinite(retrait.points)||retrait.points<=0||typeof retrait.motif!=='string'||!retrait.motif.trim())throw Error('retrait_invalide');

@@ -181,12 +181,12 @@ test('une lecture insuffisante ne devient pas une note nulle',()=>{
   const e={origine:'non_estimable',extraitBareme:'',criteres:[],appreciation:'Une page du développement manque dans le document disponible.'};
   assert.equal(correction.verifierEvaluation(e,[]).note,null);assert.match(correction.rendreEvaluation(e,[]),/Estimation indisponible/);assert.doesNotMatch(correction.rendreEvaluation(e,[]),/0\/20/);
 });
-async function cycle({citation=feedback,evaluation=proposition(),premiereEvaluation=evaluation,inputTokens=100}={}){
+async function cycle({citation=feedback,evaluation=proposition(),premiereEvaluation=evaluation,deuxiemeEvaluation=evaluation,inputTokens=100}={}){
   const calls=[],payloads=[];let messages=0;
   const g=charger({rpc:async(n,args)=>{calls.push({n,args});if(n==='portalis_etat')return{actif:true};if(n==='portalis_reserver')return{code:'reservee',formule:'classique'};return true;},fetch:async(url,options)=>{
     const payload=JSON.parse(options.body);payloads.push(payload);
     if(url.endsWith('count_tokens'))return new Response(JSON.stringify({input_tokens:inputTokens}));
-    messages++;const rapport={reperes:[{reference:'Sujet',points:[{statut:'constate',enonce:'Le sujet est fourni.',extrait:sujet}]}],corrections:[],blocages:[],evaluation:messages===3?premiereEvaluation:messages>3?evaluation:null};
+    messages++;const rapport={reperes:[{reference:'Sujet',points:[{statut:'constate',enonce:'Le sujet est fourni.',extrait:sujet}]}],corrections:[],blocages:[],evaluation:messages===3?premiereEvaluation:messages===4?deuxiemeEvaluation:messages>4?evaluation:null};
     return new Response(JSON.stringify({stop_reason:'end_turn',content:[{type:'text',text:messages===1?citation:JSON.stringify(rapport)}],usage:{input_tokens:100,output_tokens:500}}));
   }});
   let result,error;try{result=await g.generer(demande(),USER);}catch(e){error=e;}
@@ -280,4 +280,32 @@ test('le correcteur recherche le passage dans la version sans les citations du d
     return {stop_reason:'end_turn',content:[{type:'text',text:sortie}],usage:{input_tokens:10,output_tokens:20}};
   },{reponse:texte,style:'',dossier:citation},controle);
   assert.equal(r.reponse,texte.replace('précise','précise aussi'));
+});
+
+test('la reprise du barème indique le champ incomplet et reste limitée à trois lectures finales',async()=>{
+  const incomplet=proposition();
+  incomplet.criteres[1].justification=' ';
+  const opts={premiereEvaluation:incomplet,deuxiemeEvaluation:incomplet};
+  const {result,calls,payloads}=await cycle(opts);
+  assert.match(result.reponse,/15\/20/);
+  assert.match(payloads.at(-1).messages[0].content,/criteres\[1\]\.justification/);
+  assert.equal(calls.filter(c=>c.n==='portalis_terminer').length,1);
+  const echec=await cycle({evaluation:incomplet});
+  assert.equal(echec.payloads.filter(p=>p.output_config?.format).length,4);
+  assert.equal(echec.calls.filter(c=>c.n==='portalis_echouer').length,1);
+  assert.equal(echec.calls.filter(c=>c.n==='portalis_terminer').length,0);
+});
+
+test('une dissertation complète exige une introduction et quatre sous-parties rédigées dans l’ordre',async()=>{
+  const g=charger(),base={exercice:'dissertation',texte:sujet,demandeId:ID};
+  const question='Rédige une dissertation juridique complète de niveau licence.';
+  assert.match((await g.preparer({...base,question},USER)).system,/## Introduction/);
+  assert.equal((await g.preparer({...base,question:'Rédige seulement une introduction.'},USER)).dissertationComplete,false);
+  assert.equal((await g.preparer(demande({exercice:'dissertation',question}),USER)).dissertationComplete,false);
+  const texte='## Introduction\nDébut.\n## I. Titre\n### A. Titre\nPremier.\n### B. Titre\nDeuxième.\n## II. Titre\n### A. Titre\nTroisième.\n### B. Titre\nQuatrième.';
+  assert.equal(g.verifierPlanDissertation(texte),'');
+  for(const erreur of ['## Introduction','Début.','Deuxième.','Quatrième.','## II.','### B.']){
+    assert.ok(g.verifierPlanDissertation(texte.replace(erreur,'')));
+  }
+  assert.ok(g.verifierPlanDissertation(texte.replace('### B.','### A.')));
 });

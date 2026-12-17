@@ -69,6 +69,17 @@ function contenuDocument(texte) {
   if (!texte.includes('\f')) return texte;
   return texte.split('\f').map((page,index)=>`<page numero="${index+1}">\n${page}\n</page>`).join('\n');
 }
+const PLAN_DISSERTATION='Écris le titre Markdown ## Introduction puis le texte de l’introduction. Utilise ensuite les titres Markdown ## I. …, ### A. …, ### B. …, ## II. …, ### A. … et ### B. … dans cet ordre. Développe chaque sous-partie.';
+function verifierPlanDissertation(texte){
+  const titres=[...texte.matchAll(/^#{1,6}[ \t]+(Introduction\b|(?:I{1,3}|[AB])(?=[.)\s—–-]))[^\n]*/gm)];
+  if(titres.map(t=>t[1]).join(' ')!=='Introduction I A B II A B')return PLAN_DISSERTATION;
+  for(const i of [0,2,3,5,6]){
+    const corps=texte.slice(titres[i].index+titres[i][0].length,titres[i+1]?.index).split(/^#{1,6}\s/m)[0];
+    if(!/\p{L}/u.test(corps))return PLAN_DISSERTATION;
+  }
+  return '';
+}
+
 function avecCorpus(base,corpus) {
   const contexte=formaterCorpus(corpus);
   const complement=base.eleves?'\n'+base.eleves:'';
@@ -103,7 +114,10 @@ async function preparer(body,user,decisions=[]) {
   const [corpus,methode]=await Promise.all([rechercher(requeteCorpus),chargerMethode(body.exercice)]);
   const extraitEleves=methode.rechercherEleves?.({...requeteCorpus,maxCaracteres:8000});
   const ressource=(nom,source)=>source?'\n<'+nom+'>\n'+JSON.stringify(source).replaceAll('<','\\u003c')+'\n</'+nom+'>':'';
-  return avecCorpus({systemBase:creation?methode.system:methode.system+'\n\n'+`${METHODES[body.exercice]}\n\n${INSTRUCTIONS}`+(mode==='corriger'?'\n\n'+correctionCopie.METHODE+'\n\nLa demande active le mode Corriger ma copie. Le rendu est la correction détaillée du travail fourni. La note et son détail sont établis séparément pendant la relecture finale.':''),messageBase:message+ressource('projet_chatgpt_julien',methode.methodeProjet?undefined:methode.chatgpt),
+  const dissertationComplete=mode==='rediger'&&body.exercice==='dissertation'&&
+    /\bdissertation\s+(?:juridique\s+)?compl[èe]te\b/i.test(question)&&
+    !/\b(?:pas|sans|uniquement|seulement|sauf|exclusivement|incomplète)\b/i.test(question);
+  return avecCorpus({dissertationComplete,systemBase:creation?methode.system:methode.system+'\n\n'+`${METHODES[body.exercice]}\n\n${INSTRUCTIONS}`+(dissertationComplete?'\n\n'+PLAN_DISSERTATION:'')+(mode==='corriger'?'\n\n'+correctionCopie.METHODE+'\n\nLa demande active le mode Corriger ma copie. Le rendu est la correction détaillée du travail fourni. La note et son détail sont établis séparément pendant la relecture finale.':''),messageBase:message+ressource('projet_chatgpt_julien',methode.methodeProjet?undefined:methode.chatgpt),
     methodeProjet:methode.methodeProjet,
     style:methode.style,
     eleves:ressource('methode_dossier_eleves_droit',methode.eleves)+
@@ -251,7 +265,7 @@ async function generer(body,user) {
     etape='redaction_julien';tracer();
     const fiche=FORMATS.includes(body.exercice);
     const consigne=fiche?PLAN_FICHE+'\n\nConserve le plan lorsqu’il est conforme. Rattache les paragraphes au titre qui les développe.':annexes?'Relis la réponse principale. Le serveur ajoute les annexes fournies après la réponse.':'';
-    const verifierStructure = fiche ? verifierPlanFiche : corriger ? texte => {
+    const verifierStructure = fiche ? verifierPlanFiche : preparation.dissertationComplete ? verifierPlanDissertation : corriger ? texte => {
       try {
         correctionCopie.verifierCitations(texte, preparation.sourcesCopie);
         return '';
@@ -261,7 +275,7 @@ async function generer(body,user) {
     } : undefined;
     const controle=await relireEtVerifier(appeler,{
       reponse,style:preparation.style,dossier:preparation.messages[0].content+sourcesVerifiees,annexes,note,
-      consigne:[consigne,preparation.methodeProjet].filter(Boolean).join('\n\n'),
+      consigne:[consigne,preparation.dissertationComplete&&PLAN_DISSERTATION,preparation.methodeProjet].filter(Boolean).join('\n\n'),
       verifierStructure,
     });
     reponse=controle.reponse;
@@ -330,4 +344,4 @@ async function importer(user,id) {
     throw new ErreurPortalis('pdf',explications[raison]||'Ce PDF ne peut pas être lu. Vérifie qu’il est lisible et sans mot de passe.');
   } finally { try {await retirerObjet(doc.chemin);}catch(_){console.error('Portalis suppression PDF à reprendre');} }
 }
-module.exports={generer,importer,preparer,validerCorps,extrairePDF};
+module.exports={verifierPlanDissertation,generer,importer,preparer,validerCorps,extrairePDF};
