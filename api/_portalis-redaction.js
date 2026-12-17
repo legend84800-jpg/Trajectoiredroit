@@ -172,7 +172,7 @@ function preparerLecture(reponse,etapes,avecNote=false){
   }};
 }
 
-async function relireEtVerifier(appeler,{reponse,mesurer=false,style,dossier,dossierReprise=dossier,annexes='',note,consigne='',etapes,verifierStructure},controle=verifierTexte){
+async function relireEtVerifier(appeler,{reponse,sansRelecture=false,mesurer=false,style,dossier,dossierReprise=dossier,annexes='',note,consigne='',etapes,verifierStructure},controle=verifierTexte){
   const usage={input_tokens:0,output_tokens:0};
   const initiale=reponse;
   let rapport=verifierStructure?.(reponse)||'';
@@ -190,6 +190,12 @@ async function relireEtVerifier(appeler,{reponse,mesurer=false,style,dossier,dos
   if (brouillon.length >= 20 && brouillon.length <= 100000) {
     const diagnostic = await controle(brouillon);
     if (!diagnostic.valide) rapport = [rapport, diagnostic.rapport || diagnostic.etapes.join(', ')].filter(Boolean).join('\n\n');
+  }
+  if(sansRelecture && !note && !verifierStructure){
+    const finale=separerListes(reponse+annexes);
+    if(brouillon.length<20||finale.length>100000)throw Error('relecture_redaction_incomplete');
+    if(rapport)console.warn?.('Portalis cas : alerte de style');
+    return {reponse:finale,usage};
   }
   let repriseIntegrale = false, lecturesIntegrales = 0, raison;
   for(let passage=0;passage<7;passage++){

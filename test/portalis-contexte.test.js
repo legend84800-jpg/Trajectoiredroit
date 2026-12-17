@@ -43,3 +43,17 @@ test('mesure de la relecture sans texte, espaces et doublons pris en compte',()=
   const {mesurerRelecture}=require('../api/_portalis-redaction');
   assert.deepEqual(mesurerRelecture('Un cas\n\nSuite\n\nSuite','Un  cas\n\nSuite\n\nAutre\n\nFin'),{avant:3,apres:4,identiques:2});
 });
+
+test('cas direct, contrôle automatique et annexes sans appel IA de relecture',async()=>{
+  for(const valide of [true,false]){
+    let controles=0;
+    const reponse='La vendeuse propose son vélo à Amine.',annexes='\n\nSources';
+    const fin=await relireEtVerifier(()=>assert.fail(),{reponse,annexes,sansRelecture:true},async texte=>{
+      controles++;
+      assert.equal(texte,reponse+annexes);
+      return {valide,etapes:['vale']};
+    });
+    assert.equal(controles,1);
+    assert.deepEqual(fin,{reponse:reponse+annexes,usage:{input_tokens:0,output_tokens:0}});
+  }
+});

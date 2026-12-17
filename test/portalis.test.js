@@ -230,7 +230,7 @@ test('deux rédactions Élite tronquées rendent le crédit une seule fois', asy
 
   await assert.rejects(generation.generer({ exercice: 'cas', demandeId: ID, texte: 'Un sujet de droit des contrats suffisamment long.' }, USER),
     { code: 'generation_echouee' });
-  assert.deepEqual(redactions, [{ effort: 'high', max_tokens: 48000 }, { effort: 'medium', max_tokens: 20000 }]);
+  assert.deepEqual(redactions, [{ effort: 'medium', max_tokens: 48000 }, { effort: 'medium', max_tokens: 20000 }]);
   assert.equal(appels.filter(nom => nom === 'portalis_reserver').length, 1);
   assert.equal(appels.filter(nom => nom === 'portalis_echouer').length, 1);
   assert.ok(!appels.includes('portalis_terminer'));
@@ -309,7 +309,7 @@ test('les quinze combinaisons utilisent les budgets et les efforts de la formule
     if (!compare) assert.equal(payloads.length, 2);
     assert.equal(payloads[1].stream,true);
     assert.equal(payloads[1].model,'claude-sonnet-5-5');
-    const effortAttendu = formule === 'pro' && ['cas','commentaire','dissertation'].includes(exercice) ? 'high' : effort;
+    const effortAttendu = exercice === 'cas' ? 'medium' : formule === 'pro' && ['commentaire','dissertation'].includes(exercice) ? 'high' : effort;
     assert.equal(payloads[1].output_config.effort,effortAttendu);assert.equal(payloads[1].max_tokens,compare?budget-24000:formule==='pro'?48000:budget-4000);
     if(compare){
       assert.equal(payloads.length,6);assert.equal(payloads[3].max_tokens,Math.min(20000,budget-jetonsRedaction-10000));

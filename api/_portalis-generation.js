@@ -239,7 +239,8 @@ async function generer(body,user) {
     const decisionAFaireVerifier=body.exercice.startsWith('fiche-')&&preparation.sourcesSujet.some(texte=>REFERENCE_ARRET.test(texte));
     // Le raisonnement et la copie partagent le plafond de sortie.
     const redactionLongue = !corriger && ['cas', 'commentaire', 'dissertation'].includes(body.exercice);
-    const outputConfig = { effort: pro && redactionLongue ? 'high' : plan.effort };
+    const casDirect = !corriger && body.exercice === 'cas';
+    const outputConfig = { effort: casDirect ? 'medium' : pro && redactionLongue ? 'high' : plan.effort };
     if (pro && corriger) {
       outputConfig.task_budget = { type: 'tokens', total: Math.max(24000, compte.input_tokens + 16000) };
     } else if (!corriger || compare) {
@@ -314,7 +315,7 @@ async function generer(body,user) {
       ? texte=>methodeEtapes.verifierArret(texte,{exercice:body.exercice,sujet:preparation.sourcesSujet.slice(0,-1).join('\n'),question:body.question||'',accroches:preparation.accroches})
       : verifierExercice;
     const controle=await relireEtVerifier(appeler,{
-      mesurer:!corriger&&body.exercice==='cas',
+      sansRelecture:casDirect,
       reponse,style:preparation.style,dossier:preparation.piecesControle+sourcesVerifiees+reperes,dossierReprise:preparation.pieces+sourcesVerifiees,annexes,note,
       consigne:[preparation.consigneEtapes,consigne,preparation.dissertationComplete&&PLAN_DISSERTATION,preparation.methodeProjet].filter(Boolean).join('\n\n'),
       etapes:!compare?preparation.etapes:undefined,verifierStructure,
