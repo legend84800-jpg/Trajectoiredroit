@@ -57,3 +57,13 @@ test('cas direct, contrôle automatique et annexes sans appel IA de relecture',a
     assert.deepEqual(fin,{reponse:reponse+annexes,usage:{input_tokens:0,output_tokens:0}});
   }
 });
+
+test('livraison directe avec note, sources et contrôle du plan sans seconde génération',async()=>{
+  const reponse='Analyse complète du raisonnement de la copie.';
+  const note={textes:['motif'],rendre:()=> '\n\n15/20'};
+  const options={reponse,note,annexes:'\n\nSources',sansRelecture:true,verifierStructure:()=>''};
+  const controle=async()=>({valide:true});
+  const fin=await relireEtVerifier(()=>assert.fail(),options,controle);
+  assert.equal(fin.reponse,reponse+'\n\n15/20\n\nSources');
+  await assert.rejects(relireEtVerifier(()=>assert.fail(),{...options,verifierStructure:()=>'plan incomplet'},controle),/structure_invalide/);
+});

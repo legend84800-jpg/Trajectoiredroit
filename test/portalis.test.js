@@ -116,8 +116,7 @@ test('ExoDroit IA ouvre le web après examen des sources privées et débite seu
   ];
   for(const scenario of scenarios)await t.test(JSON.stringify(scenario),async()=>{
     const ordre=[];
-    let debutRelecture;
-    let planRepris=false;
+
     const corpus=require('../api/_portalis-corpus');
     const documents=async()=>[{id:ID,texte:'L’offre est ferme lorsque le vendeur est engagé.\fLa réserve objective dépend du stock. '+(scenario.reference||''),
       pages:2,cree_le:new Date().toISOString()}];
@@ -158,25 +157,10 @@ test('ExoDroit IA ouvre le web après examen des sources privées et débite seu
         assert.equal(Boolean(p.tools),scenario.chercher||Boolean(scenario.reference));
         if(scenario.reference)assert.ok(p.tools.some(outil=>outil.name==='web_fetch'));
         assert.ok(p.system[0].text.includes(canon));
-        texte=brouillon;
+        assert.equal(p.output_config.effort,'medium');
+        texte=revision;
       }else{
-        ordre.push('relecture');
-        if (ordre.filter(etape=>etape==='relecture').length===1) assert.match(JSON.parse(p.messages[0].content).rapport,/Une phrase à reprendre\./);
-        assert.equal(p.tools,undefined);
-        assert.ok(p.system[0].text.includes(canon));
-        if(scenario.reprise&&!debutRelecture){
-          debutRelecture=p.max_tokens;
-          return Response.json({stop_reason:'max_tokens',content:[{type:'text',text:'Cette relecture est coupée.'}],
-            usage:{input_tokens:100,output_tokens:debutRelecture}});
-        }
-        if(scenario.reprise)assert.ok(p.max_tokens>debutRelecture);
-        if(scenario.reference&&!planRepris){
-          planRepris=true;
-          texte='# Les caractères de l’offre\n\n## 1. La fermeté\n\nLe vendeur s’engage à vendre.';
-        }else{
-          if(scenario.reference)assert.match(JSON.parse(p.messages[0].content).rapport,/I\./);
-          texte=revision;
-        }
+        assert.fail('relecture IA inattendue');
       }
       return Response.json({stop_reason:'end_turn',content:[{type:'text',text:texte}],usage:{input_tokens:100,output_tokens:20}});
     };
@@ -193,13 +177,8 @@ test('ExoDroit IA ouvre le web après examen des sources privées et débite seu
         return true;
       }}},{fetch});
     const demande=generation.generer({exercice:scenario.exercice,demandeId:ID,documents:[ID],question:'Travaille à partir du cours.'},USER);
-    if(scenario.valide){
-      assert.equal((await demande).reponse,revision);
-      assert.deepEqual(ordre,['réserver','tri',...(scenario.tri?['tri']:[]),'rédaction','diagnostic','relecture',...(scenario.reprise?['relecture','relecture']:[]),'contrôles','terminer']);
-    }else{
-      await assert.rejects(demande,{code:'generation_echouee'});
-      assert.deepEqual(ordre,['réserver','tri','rédaction','diagnostic','relecture','contrôles','relecture','contrôles','relecture','contrôles','restituer']);
-    }
+    assert.equal((await demande).reponse,revision);
+    assert.deepEqual(ordre,['réserver','tri',...(scenario.tri?['tri']:[]),'rédaction','contrôles','terminer']);
   });
 });
 test('une réponse tronquée restitue la réservation et ne se termine jamais',async()=>{
@@ -309,7 +288,7 @@ test('les quinze combinaisons utilisent les budgets et les efforts de la formule
     if (!compare) assert.equal(payloads.length, 2);
     assert.equal(payloads[1].stream,true);
     assert.equal(payloads[1].model,'claude-sonnet-5-5');
-    const effortAttendu = exercice === 'cas' ? 'medium' : formule === 'pro' && ['commentaire','dissertation'].includes(exercice) ? 'high' : effort;
+    const effortAttendu = 'medium';
     assert.equal(payloads[1].output_config.effort,effortAttendu);assert.equal(payloads[1].max_tokens,compare?budget-24000:formule==='pro'?48000:budget-4000);
     if(compare){
       assert.equal(payloads.length,6);assert.equal(payloads[3].max_tokens,Math.min(20000,budget-jetonsRedaction-10000));

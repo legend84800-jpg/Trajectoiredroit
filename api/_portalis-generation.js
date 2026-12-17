@@ -129,7 +129,7 @@ async function preparer(body,user,decisions=[]) {
     !/\b(?:pas|sans|uniquement|seulement|sauf|exclusivement|incomplète)\b/i.test(question);
   const pieces=message+ressource('fiches_citations',accroches.length?accroches:undefined);
   const cours=ressource('cours_dossier_eleves_droit',extraitEleves?.passages.length?extraitEleves:undefined);
-  return avecCorpus({pieces,cours,etapes,consigneEtapes,accroches,dissertationComplete,systemBase:(creation?methode.system:methode.system+'\n\n'+`${METHODES[body.exercice]}\n\n${INSTRUCTIONS}`+(dissertationComplete?'\n\n'+PLAN_DISSERTATION:'')+(mode==='corriger'?'\n\n'+correctionCopie.METHODE+'\n\nLa demande active le mode Corriger ma copie. Le rendu est la correction détaillée du travail fourni. La note et son détail sont établis séparément pendant la relecture finale.':''))+'\n\n'+consigneEtapes,messageBase:pieces+ressource('projet_chatgpt_julien',methode.methodeProjet?undefined:methode.chatgpt),
+  return avecCorpus({pieces,cours,etapes,consigneEtapes,accroches,dissertationComplete,systemBase:(creation?methode.system:methode.system+'\n\n'+`${METHODES[body.exercice]}\n\n${INSTRUCTIONS}`+(dissertationComplete?'\n\n'+PLAN_DISSERTATION:'')+(mode==='corriger'?'\n\n'+correctionCopie.DIRECT:''))+'\n\n'+consigneEtapes,messageBase:pieces+ressource('projet_chatgpt_julien',methode.methodeProjet?undefined:methode.chatgpt),
     methodeProjet:methode.methodeProjet,
     style:methode.style,
     eleves:ressource('methode_dossier_eleves_droit',methode.eleves)+cours,
@@ -228,7 +228,7 @@ async function generer(body,user) {
       etape='redaction';tracer();
     }
     const plan=FORMULES[reservation.formule];
-    const corriger=preparation.mode==='corriger',compare=body.exercice==='commentaire-compare',relecture=compare||corriger,pro=reservation.formule==='pro',budget=budgetSortie(body.exercice,reservation.formule,preparation.mode);
+    const corriger=preparation.mode==='corriger',compare=body.exercice==='commentaire-compare',relecture=compare,pro=reservation.formule==='pro',budget=budgetSortie(body.exercice,reservation.formule,preparation.mode);
     // Les méthodes privées servent à rédiger. Le tri et le style ont déjà leurs
     // consignes et ne nécessitent que les pièces, la copie et les sources.
     etape='examen_sources';
@@ -238,9 +238,8 @@ async function generer(body,user) {
     const messages=reperes?[{role:'user',content:preparation.messages[0].content+reperes}]:preparation.messages;
     const decisionAFaireVerifier=body.exercice.startsWith('fiche-')&&preparation.sourcesSujet.some(texte=>REFERENCE_ARRET.test(texte));
     // Le raisonnement et la copie partagent le plafond de sortie.
-    const redactionLongue = !corriger && ['cas', 'commentaire', 'dissertation'].includes(body.exercice);
-    const casDirect = !corriger && body.exercice === 'cas';
-    const outputConfig = { effort: casDirect ? 'medium' : pro && redactionLongue ? 'high' : plan.effort };
+    const outputConfig = { effort: plan.effort };
+    if(corriger)outputConfig.format=correctionCopie.SCHEMA_DIRECT;
     if (pro && corriger) {
       outputConfig.task_budget = { type: 'tokens', total: Math.max(24000, compte.input_tokens + 16000) };
     } else if (!corriger || compare) {
@@ -269,17 +268,25 @@ async function generer(body,user) {
       reserveReprise,
       signalerReprise: () => { etape='reprise_redaction'; tracer(); },
       observerArret: mesures => console.warn?.('Portalis plafond atteint', {demandeId:body.demandeId,...mesures}),
-      ...(relecture ? { allowedDomains: DOMAINES_JURIDIQUES } : {}),
+      ...(corriger || relecture ? { allowedDomains: DOMAINES_JURIDIQUES } : {}),
     });
     for(const cle of ['input_tokens','output_tokens'])resultat.usage[cle]+=usageRecherche[cle]+(examen?.usage[cle]||0);
     let reponse=resultat.reponse;
     if (resultat.stop_reason!=='end_turn'||reponse.length<20) throw new Error('reponse_incomplete');
-    if(corriger)reponse=correctionCopie.retirerEvaluation(reponse);
+    let evaluation;
+    if(corriger){
+      const rapport=JSON.parse(reponse);
+      if(typeof rapport?.reponse!=='string')throw Error('reponse_incomplete');
+      reponse=correctionCopie.retirerEvaluation(rapport.reponse);
+      if(reponse.trim().length<20)throw Error('reponse_incomplete');
+      evaluation=rapport.evaluation;
+      correctionCopie.verifierEvaluation(evaluation,preparation.sourcesSujet);
+      correctionCopie.verifierCitations(reponse,preparation.sourcesCopie);
+    }
     const references=(resultat.sources||[]).map((s,i)=>`<reference_consultee numero="${i+1}">\n${s.url}\n${s.titre}\n${s.texte}\n</reference_consultee>`).join('\n\n');
     const sourcesVerifiees=references?'\n\n<references_consultees>\n'+references+'\n</references_consultees>':'';
     const dossierRelecture=preparation.pieces+sourcesVerifiees+reperes;
-    let evaluation;
-    if(relecture){
+    if(compare){
       for(const finale of [false,true]){
         etape=finale?'controle_final':'relecture';tracer();garde.verifier();
         if(!await rpc('portalis_prolonger_relecture',{p_user:user,p_id:body.demandeId}))throw Error('reservation_expiree');
@@ -315,7 +322,7 @@ async function generer(body,user) {
       ? texte=>methodeEtapes.verifierArret(texte,{exercice:body.exercice,sujet:preparation.sourcesSujet.slice(0,-1).join('\n'),question:body.question||'',accroches:preparation.accroches})
       : verifierExercice;
     const controle=await relireEtVerifier(appeler,{
-      sansRelecture:casDirect,
+      sansRelecture:!compare,
       reponse,style:preparation.style,dossier:preparation.piecesControle+sourcesVerifiees+reperes,dossierReprise:preparation.pieces+sourcesVerifiees,annexes,note,
       consigne:[preparation.consigneEtapes,consigne,preparation.dissertationComplete&&PLAN_DISSERTATION,preparation.methodeProjet].filter(Boolean).join('\n\n'),
       etapes:!compare?preparation.etapes:undefined,verifierStructure,

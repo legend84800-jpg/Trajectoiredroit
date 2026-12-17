@@ -181,39 +181,35 @@ test('une lecture insuffisante ne devient pas une note nulle',()=>{
   const e={origine:'non_estimable',extraitBareme:'',criteres:[],appreciation:'Une page du développement manque dans le document disponible.'};
   assert.equal(correction.verifierEvaluation(e,[]).note,null);assert.match(correction.rendreEvaluation(e,[]),/Estimation indisponible/);assert.doesNotMatch(correction.rendreEvaluation(e,[]),/0\/20/);
 });
-async function cycle({citation=feedback,evaluation=proposition(),premiereEvaluation=evaluation,deuxiemeEvaluation=evaluation,inputTokens=100}={}){
+async function cycle({citation=feedback,evaluation=proposition(),inputTokens=100}={}){
   const calls=[],payloads=[];let messages=0;
   const g=charger({rpc:async(n,args)=>{calls.push({n,args});if(n==='portalis_etat')return{actif:true};if(n==='portalis_reserver')return{code:'reservee',formule:'classique'};return true;},fetch:async(url,options)=>{
     const payload=JSON.parse(options.body);payloads.push(payload);
     if(url.endsWith('count_tokens'))return new Response(JSON.stringify({input_tokens:inputTokens}));
-    messages++;const rapport={reperes:[{reference:'Sujet',points:[{statut:'constate',enonce:'Le sujet est fourni.',extrait:sujet}]}],corrections:[],blocages:[],evaluation:messages===3?premiereEvaluation:messages===4?deuxiemeEvaluation:messages>4?evaluation:null};
-    return new Response(JSON.stringify({stop_reason:'end_turn',content:[{type:'text',text:messages===1?citation:JSON.stringify(rapport)}],usage:{input_tokens:100,output_tokens:500}}));
+    messages++;assert.equal(messages,1);
+    assert.equal(payload.model,'claude-sonnet-5-5');
+    assert.equal(payload.output_config.effort,'medium');
+    assert.deepEqual(payload.output_config.format.schema.required,['reponse','evaluation']);
+    const rapport={reponse:citation,evaluation};
+    return new Response(JSON.stringify({stop_reason:'end_turn',content:[{type:'text',text:JSON.stringify(rapport)}],usage:{input_tokens:100,output_tokens:500}}));
   }});
   let result,error;try{result=await g.generer(demande(),USER);}catch(e){error=e;}
   return {result,error,calls,payloads};
 }
-test('la correction utilise une réservation, deux relectures et une note calculée',async()=>{
+test('la correction utilise une réservation, une seule rédaction et une note calculée',async()=>{
   const {result,error,calls,payloads}=await cycle();assert.equal(error,undefined);assert.match(result.reponse,/15\/20/);
   for(const n of ['portalis_reserver','portalis_terminer'])assert.equal(calls.filter(c=>c.n===n).length,1);
-  assert.equal(calls.filter(c=>c.n==='portalis_prolonger_relecture').length,2);assert.equal(calls.filter(c=>c.n==='portalis_echouer').length,0);
-  assert.equal(calls.find(c=>c.n==='portalis_terminer').args.p_sortie,1500);
-  assert.equal(payloads.filter(p=>p.stream).length,3);
-  assert.equal(payloads.filter(p=>p.output_config?.format?.type==='json_schema').length,2);
+  assert.equal(calls.filter(c=>c.n==='portalis_prolonger_relecture').length,0);assert.equal(calls.filter(c=>c.n==='portalis_echouer').length,0);
+  assert.equal(calls.find(c=>c.n==='portalis_terminer').args.p_sortie,500);
+  assert.equal(payloads.filter(p=>p.stream).length,1);
+  assert.equal(payloads.filter(p=>p.output_config?.format?.type==='json_schema').length,1);
   assert.equal(config.budgetSortie('fiche','classique'),48000);assert.equal(config.budgetSortie('fiche','classique','corriger'),48000);
 });
-test('une évaluation absente est reprise avant le débit de la réponse', async () => {
-  const { result, error, calls, payloads } = await cycle({ premiereEvaluation: null });
-  assert.equal(error, undefined);
-  assert.match(result.reponse, /15\/20/);
-  assert.equal(calls.filter(c => c.n === 'portalis_reserver').length, 1);
-  assert.equal(calls.filter(c => c.n === 'portalis_terminer').length, 1);
-  assert.equal(calls.filter(c => c.n === 'portalis_echouer').length, 0);
-
-  const relectures = payloads.filter(p => p.output_config?.format);
-  assert.equal(relectures.length, 3);
-  assert.equal(relectures[0].output_config.format.schema.properties.evaluation.type, 'null');
-  assert.equal(relectures[1].output_config.format.schema.properties.evaluation.type, 'object');
-  assert.match(relectures[2].messages[0].content, /"code":"evaluation_invalide","evaluation":null/);
+test('une évaluation absente restitue le crédit sans relancer le modèle',async()=>{
+  const {error,calls,payloads}=await cycle({evaluation:null});
+  assert.equal(error.code,'generation_echouee');
+  assert.equal(calls.filter(c=>c.n==='portalis_echouer').length,1);
+  assert.equal(payloads.filter(p=>p.stream).length,1);
 });
 test('seule la note calculée est affichée et les citations de la copie restent intactes',async()=>{
   const texte=feedback+'\n\n## Ancienne analyse\n\nUne remarque utile.\n\n## Estimation de la copie\n\nAncienne note 10/20.\n\n### Détail ancien\n\nUne justification devenue fausse.\n\n## Reprises\n\nLe prochain devoir.\n\n> ## Note écrite dans la copie\n> Ancienne appréciation de l’enseignant.';
@@ -282,16 +278,11 @@ test('le correcteur recherche le passage dans la version sans les citations du d
   assert.equal(r.reponse,texte.replace('précise','précise aussi'));
 });
 
-test('la reprise du barème indique le champ incomplet et reste limitée à trois lectures finales',async()=>{
+test('un barème incomplet bloque la livraison sans relecture',async()=>{
   const incomplet=proposition();
   incomplet.criteres[1].justification=' ';
-  const opts={premiereEvaluation:incomplet,deuxiemeEvaluation:incomplet};
-  const {result,calls,payloads}=await cycle(opts);
-  assert.match(result.reponse,/15\/20/);
-  assert.match(payloads.at(-1).messages[0].content,/criteres\[1\]\.justification/);
-  assert.equal(calls.filter(c=>c.n==='portalis_terminer').length,1);
   const echec=await cycle({evaluation:incomplet});
-  assert.equal(echec.payloads.filter(p=>p.output_config?.format).length,4);
+  assert.equal(echec.payloads.filter(p=>p.output_config?.format).length,1);
   assert.equal(echec.calls.filter(c=>c.n==='portalis_echouer').length,1);
   assert.equal(echec.calls.filter(c=>c.n==='portalis_terminer').length,0);
 });

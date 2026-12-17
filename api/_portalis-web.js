@@ -140,7 +140,15 @@ async function genererAvecRecherche(anthropic,payload,{timeoutMs=DELAI_TOTAL,mai
       if(texte.length<20)throw incomplet('texte_absent');
       const {texte:corps,liens}=separerSources(contenus);
       let reponse=corps;
-      if(erreurs.size)reponse+='\n\nLa recherche Internet a rencontré une erreur. Les éléments qui en dépendent restent à vérifier.';
+      if(erreurs.size){
+        const avertissement='\n\nLa recherche Internet a rencontré une erreur. Les éléments qui en dépendent restent à vérifier.';
+        if(payload.output_config?.format?.schema?.properties?.reponse){
+          const rapport=JSON.parse(reponse);
+          if(typeof rapport?.reponse!=='string')throw incomplet('texte_absent');
+          rapport.reponse+=avertissement;
+          reponse=JSON.stringify(rapport);
+        }else reponse+=avertissement;
+      }
       if(!annexer)reponse+=bibliographie(liens);
       return {reponse,liens,usage,stop_reason:'end_turn',sources:sourcesLues(contenus),recherches:{effectuees:usage.server_tool_use.web_search_requests,
         tentatives:appels.size,reussies,erreurs:[...erreurs]}};
