@@ -66,6 +66,6 @@ async function retrouverDecisions(appeler,noms,{timeoutMs=120000,maintenant=Date
   throw introuvables();
 }
 function formaterSources(decisions){
-  return '\n\n## Arrêts retrouvés\n\n'+decisions.map(d=>'['+d.reference.replace(/[\\`*_{}\[\]()!]/g,'\\$&')+']('+d.url.replace(/[()<>"\\]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase())+')').join('\n\n');
+  return '\n\n## Arrêts retrouvés\n\n'+decisions.map(d=>'['+require('./_portalis-web').sansNumero(d.reference).replace(/[\\`*_{}\[\]()!]/g,'\\$&')+']('+d.url.replace(/[()<>"\\]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase())+')').join('\n\n');
 }
 module.exports={DOMAINES,CONSIGNES,urlOfficielle,texteDecision,selectionner,retrouverDecisions,formaterSources};

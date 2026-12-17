@@ -276,7 +276,7 @@ test('une recherche en pause reprend sous la même réservation et enregistre le
   assert.equal(payloads[2].tools[0].max_uses,4);
   const termine=calls.find(c=>c.name==='portalis_terminer').args;
   assert.equal(termine.p_entree,300);assert.equal(termine.p_sortie,130);
-  assert.match(result.reponse,/\[Légifrance\]\(https:\/\/www\.legifrance\.gouv\.fr\/\)/);
+  assert.match(result.reponse,/\[Source 1\]\(https:\/\/www\.legifrance\.gouv\.fr\/\)/);
   assert.equal(termine.p_reponse,result.reponse);
 });
 test('une recherche qui reste en pause restitue un seul crédit et conserve aucune réponse partielle',async()=>{
@@ -900,5 +900,30 @@ test('le serveur refuse les anciennes demandes de comparaison avant toute réser
     await handler({method:'POST',body:{action:'generer',mode,exercice:'commentaire-compare',demandeId:ID}},r);
     assert.equal(r.statusCode,400);
     assert.equal(r.payload.code,'exercice');
+  }
+});
+
+test('une surcharge en cours de flux est reprise une fois, un solde vide ne déclenche aucun nouvel appel',async()=>{
+  for(const [type,message,attendu] of [['overloaded_error','',2],['billing_error','',1],['overloaded_error','credit balance too low',1],['invalid_request_error','',1]]){
+    let essais=0;
+    const appels=[];
+    const g=charger('api/_portalis-generation.js',{
+      './_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async n=>{
+        appels.push(n);
+        if(n==='portalis_etat')return {actif:true};
+        if(n==='portalis_reserver')return {code:'reservee',formule:'portalis'};
+        return true;
+      }},
+    },{fetch:async url=>{
+      if(url.endsWith('count_tokens'))return Response.json({input_tokens:100});
+      if(++essais===1)return new Response('data: '+JSON.stringify({type:'error',error:{type,message}})+'\n\n',{headers:{'Content-Type':'text/event-stream'}});
+      return Response.json({stop_reason:'end_turn',content:[{type:'text',text:'Le raisonnement est complet.'}],usage:{input_tokens:100,output_tokens:200}});
+    }});
+    const demande=g.generer({demandeId:ID,exercice:'cas',texte:'Un sujet de droit des contrats assez long.'},USER);
+    if(attendu===2)assert.equal((await demande).reponse,'Le raisonnement est complet.');
+    else await assert.rejects(demande,{code:'generation_echouee'});
+    assert.equal(essais,attendu);
+    assert.equal(appels.filter(n=>n==='portalis_reserver').length,1);
+    assert.equal(appels.filter(n=>n==='portalis_echouer').length,attendu===2?0:1);
   }
 });

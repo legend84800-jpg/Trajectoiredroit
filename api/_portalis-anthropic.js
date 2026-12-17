@@ -7,7 +7,12 @@ async function lireReponse(response){
     const data=bloc.split('\n').filter(ligne=>ligne.startsWith('data:')).map(ligne=>ligne.slice(5).trimStart()).join('\n');
     if(!data)return;
     const e=JSON.parse(data);
-    if(e.type==='error')throw Error('modele_flux');
+    if(e.type==='error'){
+      const type=e.error?.type;
+      const raison=/credit balance|insufficient credits/i.test(e.error?.message||'')?'credits_epuises':
+        ['billing_error','overloaded_error','api_error','rate_limit_error','invalid_request_error','authentication_error','permission_error'].includes(type)?type:'inconnue';
+      throw Object.assign(Error('modele_flux'),{raison});
+    }
     if(e.type==='message_start'){message={...e.message,content:[]};return;}
     if(e.type==='ping'||!message)return;
     if(e.type==='content_block_start')message.content[e.index]={...e.content_block};

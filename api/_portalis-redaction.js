@@ -144,7 +144,34 @@ async function verifierTexte(texte){
   return donnees;
 }
 
-async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,consigne='',verifierStructure},controle=verifierTexte){
+// Première lecture complète, restitution des seuls paragraphes modifiés.
+const INSTRUCTIONS_ETAPES=[
+  CLARTE,REFERENCES,
+  'Relis chaque paragraphe avec Rédaction Julien et le dossier. Vérifie chaque étape du skill indépendamment du brouillon et des repères préparatoires. Pour chaque étape, indique brièvement le passage et le point vérifié, ou justifie pourquoi elle ne s’applique pas. Corrige les omissions, les erreurs de fond et toutes les alertes du rapport.',
+  'Dans paragraphes, rends seulement les paragraphes à remplacer avec leur indice original et leur texte intégral corrigé. Pour ajouter un passage, inclus-le dans le remplacement du paragraphe voisin avec deux sauts de ligne. Un indice apparaît une seule fois. Les autres paragraphes restent en place. Garde les titres et les citations exactes. Le lecteur reçoit la copie assemblée, sans le contrôle.',
+].join('\n\n');
+function preparerLecture(reponse,etapes){
+  const blocs=reponse.split(/(\n[ \t]*\n+)/);
+  const paragraphes=blocs.flatMap((texte,indice)=>indice%2||!texte.trim()?[]:[{indice,texte}]);
+  const cles=etapes.map((_,i)=>'etape'+(i+1));
+  const properties={...Object.fromEntries(cles.map(c=>[c,{type:'string'}])),...FORMAT_REPRISE.schema.properties};
+  const format={type:'json_schema',schema:{type:'object',properties,required:Object.keys(properties),additionalProperties:false}};
+  return {paragraphes,format,assembler(brut){
+    try{
+      const rapport=JSON.parse(brut);
+      if(cles.some(c=>typeof rapport[c]!=='string'||!rapport[c].trim())||!Array.isArray(rapport.paragraphes))return '';
+      const disponibles=new Set(paragraphes.map(p=>p.indice)),sortie=blocs.slice();
+      for(const {indice,texte} of rapport.paragraphes){
+        if(!disponibles.delete(indice)||typeof texte!=='string'||!texte.trim())return '';
+        sortie[indice]=texte.trim();
+      }
+      const copie=sortie.join('');
+      return copie.length>=reponse.length*0.8?copie:'';
+    }catch{return '';}
+  }};
+}
+
+async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,consigne='',etapes,verifierStructure},controle=verifierTexte){
   const usage={input_tokens:0,output_tokens:0};
   let rapport=verifierStructure?.(reponse)||'';
   let textesEvaluation = note?.textes;
@@ -166,8 +193,9 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
   for(let passage=0;passage<7;passage++){
     const reprise = passage && !repriseIntegrale ? preparerReprise(reponse, rapport, texteRedige) : null;
     if (!reprise && ++lecturesIntegrales > 3) break;
-    const system=(reprise ? INSTRUCTIONS_REPRISE : INSTRUCTIONS).join('\n\n')+'\n\n'+consigne+'\n\n'+style;
-    const message = JSON.stringify(reprise ? { dossier, paragraphes:reprise.paragraphes, rapport,
+    const lecture=!passage&&!note&&etapes?.length&&reponse.length>=2200?preparerLecture(reponse,etapes):null;
+    const system=lecture?INSTRUCTIONS_ETAPES+'\n\n'+consigne+'\n\n'+style:(reprise ? INSTRUCTIONS_REPRISE : INSTRUCTIONS).join('\n\n')+'\n\n'+consigne+'\n\n'+style;
+    const message = JSON.stringify(lecture ? {dossier,paragraphes:lecture.paragraphes,rapport,annexes} : reprise ? { dossier, paragraphes:reprise.paragraphes, rapport,
       ...(passage>1 ? { tentative:passage, consigne:'Le contrôle a de nouveau signalé un passage. Change la construction de la phrase concernée en gardant son sens.' } : {}),
     } : {
       dossier, reponse, annexes, rapport,
@@ -175,7 +203,7 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
     });
     const longueur = reprise ? reprise.paragraphes.reduce((n,p)=>n+p.texte.length,0) : reponse.length + renduEvaluation.length;
     const budgetRelecture = Math.max(16000, Math.ceil(longueur / 2) + 10000);
-    const format = reprise ? FORMAT_REPRISE : note ? FORMAT_CORRECTION : null;
+    const format = lecture ? lecture.format : reprise ? FORMAT_REPRISE : note ? FORMAT_CORRECTION : null;
     const resultat=await appeler('',{
       model:MODELE_RELECTURE,stream:true,thinking:{type:'adaptive'},
       output_config: { effort: reprise ? 'medium' : 'low', ...(format ? { format } : {}) },
@@ -192,7 +220,7 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
     const brut = resultat.content?.filter(bloc=>bloc.type==='text').map(bloc=>bloc.text).join('\n\n').trim();
     if (resultat.stop_reason !== 'end_turn' || !brut)
       throw Object.assign(Error('relecture_redaction_incomplete'), { raison: resultat.stop_reason || 'contenu' });
-    let corrige = reprise ? appliquerReprise(reprise, brut) : brut;
+    let corrige = lecture ? lecture.assembler(brut) : reprise ? appliquerReprise(reprise, brut) : brut;
     if (!corrige) {
       repriseIntegrale = true;
       continue;
@@ -230,4 +258,4 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,annexes='',note,c
   console.warn?.('Portalis reprises épuisées',{raison,lecturesIntegrales});
   throw Object.assign(Error('redaction_a_reprendre'),{raison});
 }
-module.exports={relireEtVerifier,signer};
+module.exports={preparerLecture,relireEtVerifier,signer};

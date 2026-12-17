@@ -18,19 +18,46 @@ function titreSource(valeur,url) {
   const titre=typeof valeur==='string'?valeur.replace(/[\u0000-\u001f\u007f]/g,' ').trim():'';
   return (titre||new URL(url).hostname).replace(/[\\`*_{}\[\]()!]/g,'\\$&');
 }
-function serialiserTexte(contenu) {
+function sansNumero(texte){
+  return texte.replace(/[ \t]*,?[ \t]*(?:pourvois?\s+)?(?:n[°º]s?\s*)?\d{2}[-‑–]\d{2}\.?\d{3}(?:\s*(?:,|et)\s*(?:n[°º]s?\s*)?\d{2}[-‑–]\d{2}\.?\d{3})*/gi,'');
+}
+function cleSource(url){
+  const u=new URL(url);
+  if(/(^|\.)legifrance\.gouv\.fr$/.test(u.hostname)&&/\/(?:JURITEXT|LEGIARTI|JORFTEXT)\d+/.test(u.pathname))
+    return u.pathname.match(/(?:JURITEXT|LEGIARTI|JORFTEXT)\d+/)[0];
+  return u.href;
+}
+function bibliographie(liens,decisions=[]){
+  const vus=new Set(decisions.map(d=>cleSource(d.url)));
+  const lignes=[];
+  for(const {titre,url} of liens){
+    const cle=cleSource(url);
+    if(vus.has(cle))continue;
+    vus.add(cle);
+    const nom=sansNumero(typeof titre==='string'?titre:'').replace(/^France,\s*|(?:\s*[-–|]\s*)?L[ée]gifrance\s*$/gi,'').trim();
+    const libelle=nom||(/(^|\.)legifrance\.gouv\.fr$/.test(new URL(url).hostname)?'Source '+(lignes.length+1):'');
+    lignes.push('- ['+titreSource(libelle,url)+']('+url+')');
+  }
+  return lignes.length?'\n\n## Sources\n\n'+lignes.join('\n'):'';
+}
+function separerSources(contenu) {
+  const liens=[];
   const lectures=(Array.isArray(contenu)?contenu:[]).filter(b=>b?.type==='web_fetch_tool_result'&&b.content?.type==='web_fetch_result').map(b=>b.content);
-  return (Array.isArray(contenu)?contenu:[]).filter(bloc=>bloc?.type==='text'&&typeof bloc.text==='string').map(bloc=>{
-    const liens=[],vus=new Set();
+  const texte=(Array.isArray(contenu)?contenu:[]).filter(bloc=>bloc?.type==='text'&&typeof bloc.text==='string').map(bloc=>{
+
     for(const citation of Array.isArray(bloc.citations)?bloc.citations:[]) {
       const lecture=['char_location','page_location','content_block_location'].includes(citation?.type)?lectures[citation.document_index]:null;
       if(citation?.type!=='web_search_result_location'&&!lecture)continue;
       const url=urlSource(lecture?.url||citation.url);
-      if(!url||vus.has(url))continue;
-      vus.add(url);liens.push(`[${titreSource(lecture?.content?.title||citation.title,url)}](${url})`);
+      if(url)liens.push({url,titre:lecture?.content?.title||citation.title});
     }
-    return liens.length?bloc.text.replace(/\s*$/u,blancs=>' '+liens.join(', ')+blancs):bloc.text;
+    return bloc.text;
   }).reduce((texte,bloc)=>texte+(!texte||!bloc||/\s$/u.test(texte)||/^[\s\p{P}]/u.test(bloc)?'':'\n\n')+bloc,'').trim();
+  return {texte,liens};
+}
+function serialiserTexte(contenu){
+  const {texte,liens}=separerSources(contenu);
+  return texte+bibliographie(liens);
 }
 function compteur(valeur) {
   if(valeur===undefined)return 0;
@@ -50,7 +77,7 @@ function sourcesLues(contenus){
   }
   return sources;
 }
-async function genererAvecRecherche(anthropic,payload,{timeoutMs=DELAI_TOTAL,maintenant=Date.now,allowedDomains,budgetTotal=payload?.max_tokens,lireSources=false,autoriser=true,reserveReprise=0,signalerReprise=()=>{},observerArret=()=>{}}={}) {
+async function genererAvecRecherche(anthropic,payload,{timeoutMs=DELAI_TOTAL,maintenant=Date.now,allowedDomains,budgetTotal=payload?.max_tokens,lireSources=false,autoriser=true,reserveReprise=0,signalerReprise=()=>{},observerArret=()=>{},annexer=false}={}) {
   if(typeof anthropic!=='function'||!payload||!Array.isArray(payload.messages)||
     !Number.isSafeInteger(payload.max_tokens)||payload.max_tokens<1||
     !Number.isFinite(timeoutMs)||timeoutMs<=0||!Number.isSafeInteger(budgetTotal)||budgetTotal<payload.max_tokens||
@@ -111,9 +138,11 @@ async function genererAvecRecherche(anthropic,payload,{timeoutMs=DELAI_TOTAL,mai
     if(resultat.stop_reason==='end_turn') {
       const texte=contenus.filter(bloc=>bloc?.type==='text'&&typeof bloc.text==='string').map(bloc=>bloc.text).join('\n\n').trim();
       if(texte.length<20)throw incomplet('texte_absent');
-      let reponse=serialiserTexte(contenus);
+      const {texte:corps,liens}=separerSources(contenus);
+      let reponse=corps;
       if(erreurs.size)reponse+='\n\nLa recherche Internet a rencontré une erreur. Les éléments qui en dépendent restent à vérifier.';
-      return {reponse,usage,stop_reason:'end_turn',sources:sourcesLues(contenus),recherches:{effectuees:usage.server_tool_use.web_search_requests,
+      if(!annexer)reponse+=bibliographie(liens);
+      return {reponse,liens,usage,stop_reason:'end_turn',sources:sourcesLues(contenus),recherches:{effectuees:usage.server_tool_use.web_search_requests,
         tentatives:appels.size,reussies,erreurs:[...erreurs]}};
     }
     if(resultat.stop_reason!=='pause_turn'||reprise===MAX_REPRISES)throw incomplet(resultat.stop_reason==='pause_turn'?'reprises_epuisees':resultat.stop_reason||'arret_absent');
@@ -122,4 +151,4 @@ async function genererAvecRecherche(anthropic,payload,{timeoutMs=DELAI_TOTAL,mai
   }
   throw new Error('reponse_incomplete');
 }
-module.exports={OUTIL_WEB,OUTIL_LECTURE,DOMAINES_JURIDIQUES,MAX_REPRISES,DELAI_TOTAL,genererAvecRecherche,serialiserTexte,sourcesLues};
+module.exports={bibliographie,sansNumero,OUTIL_WEB,OUTIL_LECTURE,DOMAINES_JURIDIQUES,MAX_REPRISES,DELAI_TOTAL,genererAvecRecherche,serialiserTexte,sourcesLues};

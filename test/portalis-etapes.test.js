@@ -1,0 +1,50 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {indexer,verifierArret,etapes}=require('../api/_portalis-etapes');
+const {preparerLecture,relireEtVerifier}=require('../api/_portalis-redaction');
+const {serialiserTexte,bibliographie}=require('../api/_portalis-web');
+
+test('les citations proviennent du thème, avec attribution, sans choix par défaut',()=>{
+  const chercher=indexer([['Les pourparlers','Extrait','Auteur','Ouvrage','fiche',7],['Les servitudes','Autre','Autre','Livre','biens',2]]);
+  assert.deepEqual(chercher('rupture des pourparlers').map(c=>[c.auteur,c.page]),[['Auteur',7]]);
+  assert.deepEqual(chercher('La Cour de cassation'),[]);
+});
+test('les références identiques sur deux fragments ne coupent plus la phrase',()=>{
+  const url='https://www.legifrance.gouv.fr/juri/id/JURITEXT000007049778';
+  const citation={type:'web_search_result_location',title:'France, Cour de cassation, Chambre commerciale, 26 novembre 2003, 00-10243 - Légifrance',url};
+  const texte=serialiserTexte([{type:'text',text:'La Cour',citations:[citation]},{type:'text',text:' rejette les pourvois.',citations:[{...citation,url:url+'?page=1'}]}]);
+  assert.equal(texte,'La Cour rejette les pourvois.\n\n## Sources\n\n- [Cour de cassation, Chambre commerciale, 26 novembre 2003]('+url+')');
+  assert.equal(bibliographie([{titre:'doublon',url}],[{url}]),'');
+});
+test('le contrôle retrouve les étapes manquantes et respecte les demandes partielles',()=>{
+  const opts={exercice:'commentaire',question:'',sujet:'Il fait grief. REJETTE les pourvois'};
+  const texte='En l’espèce, les vendeurs ont négocié.\nIls soutiennent le contraire.\nEst-ce possible ? La Cour rejette les deux pourvois.\n'+['I','A','B','II','A','B'].map(n=>'## '+n+'. Titre\nDéveloppement.').join('\n');
+  assert.equal(verifierArret(texte,opts),'');
+  for(const omission of ['En l’espèce','soutiennent','?','rejette les deux pourvois','## A.','## II.']){
+    assert.ok(verifierArret(texte.replace(omission,''),opts),omission);
+  }
+  assert.equal(verifierArret('Une introduction.',{...opts,question:'Rédige uniquement l’introduction.'}),'');
+});
+test('la lecture ne perd aucun paragraphe et exige toutes les étapes',()=>{
+  const l=preparerLecture('Premier.\n\nSecond.',['une','deux']);
+  const r={etape1:'a',etape2:'b',paragraphes:[{indice:2,texte:'Modifié.'}]};
+  assert.equal(l.assembler(JSON.stringify(r)),'Premier.\n\nModifié.');
+  for(const defaut of [{etape1:''},{etape2:undefined},{paragraphes:[...r.paragraphes,...r.paragraphes]},{paragraphes:[{indice:1,texte:'abc'}]}])
+    assert.equal(l.assembler(JSON.stringify({...r,...defaut})),'');
+});
+test('la relecture par étapes contrôle le résultat assemblé et reprend intégralement un rapport incomplet',async()=>{
+  const reponse='Premier.\n\n'+'Second. '.repeat(330);
+  for(const invalide of [true,false]){
+    const controles=[];let appels=0;
+    const fin=reponse.replace('Premier.','Rectifié.');
+    const resultat=await relireEtVerifier(async(_,payload)=>{
+      appels++;
+      if(appels===1)assert.ok(payload.output_config.format.schema.required.includes('etape4'));
+      const texte=appels>1?fin:JSON.stringify({etape1:'a',etape2:'b',etape3:'c',etape4:invalide?'':'d',paragraphes:[{indice:0,texte:'Rectifié.'}]});
+      return {stop_reason:'end_turn',usage:{input_tokens:10,output_tokens:5},content:[{type:'text',text:texte}]};
+    },{reponse,dossier:'',style:'',etapes:etapes('cas',false)},async t=>{controles.push(t);return {valide:true};});
+    assert.equal(appels,invalide?2:1);
+    assert.equal(resultat.reponse.trim(),fin.trim());
+    assert.deepEqual(controles,[reponse.trim(),fin.trim()]);
+  }
+});

@@ -72,7 +72,7 @@ test('une pause conserve chaque bloc signé et chiffré puis cumule les usages e
   assert.strictEqual(appels[1].p.messages.at(-1).content,contenu);
   assert.deepEqual(appels[1].p.messages[0],payload.messages[0]);
   assert.deepEqual(sortie.usage,{input_tokens:210,output_tokens:300,cache_read_input_tokens:50,server_tool_use:{web_search_requests:2}});
-  assert.match(sortie.reponse,/La règle a été recherchée\./);assert.match(sortie.reponse,/\[Légifrance\]\(https:/);
+  assert.match(sortie.reponse,/La règle a été recherchée\./);assert.match(sortie.reponse,/\[Source 1\]\(https:/);
   assert.doesNotMatch(sortie.reponse,/SIGNATURE|DONNEE-PRIVEE|CONTENU-CHIFFRE|INDEX-PRIVE|EXTRAIT-A-NE-PAS-COPIER/);
 });
 test('deux reprises au maximum gardent tout l’historique sans ajouter de message utilisateur',async()=>{
@@ -160,10 +160,10 @@ test('les réponses tronquées, sans texte ou en attente d’un outil client son
   await assert.rejects(genererAvecRecherche(async()=>fin([{type:'text',text:'Bref.'}]),payload),/reponse_incomplete/);
   await assert.rejects(genererAvecRecherche(async()=>fin([{type:'text',text:'',citations:[citation()]}]),payload),/reponse_incomplete/);
 });
-test('les citations sont ajoutées au passage et dédupliquées sans recopier leur extrait',()=>{
+test('les citations sont ajoutées en fin de réponse et dédupliquées sans recopier leur extrait',()=>{
   const source=citation();
   const sortie=serialiserTexte([{type:'text',text:texte,citations:[source,{...source},citation('https://www.courdecassation.fr/decision','Cour de cassation')]}]);
-  assert.equal((sortie.match(/\[Légifrance\]/g)||[]).length,1);assert.match(sortie,/Cour de cassation/);
+  assert.equal((sortie.match(/\[Source 1\]/g)||[]).length,1);assert.match(sortie,/Cour de cassation/);
   assert.doesNotMatch(sortie,/INDEX-PRIVE|EXTRAIT-A-NE-PAS-COPIER/);
 });
 test('les fragments de citation conservent la ponctuation et les paragraphes du texte original',()=>{
@@ -171,10 +171,10 @@ test('les fragments de citation conservent la ponctuation et les paragraphes du 
     {type:'text',text:'Texte sourcé',citations:[citation('https://example.org/source','Source')]},
     {type:'text',text:'. Explication.\n\nSuite.'}
   ]);
-  assert.equal(sortie,'Texte sourcé [Source](https://example.org/source). Explication.\n\nSuite.');
+  assert.equal(sortie,'Texte sourcé. Explication.\n\nSuite.\n\n## Sources\n\n- [Source](https://example.org/source)');
   assert.doesNotMatch(sortie,/\n\n\./);
 });
-test('les citations précèdent les blancs finaux et les fragments gardent leurs séparateurs',()=>{
+test('les citations suivent les paragraphes et les fragments gardent leurs séparateurs',()=>{
   const sortie=serialiserTexte([
     {type:'text',text:'  Un texte sourcé \n\n',citations:[citation('https://example.org/source','Source')]},
     {type:'text',text:'Une phrase '},
@@ -182,7 +182,7 @@ test('les citations précèdent les blancs finaux et les fragments gardent leurs
     {type:'text',text:' avec son espace'},
     {type:'text',text:', puis sa ponctuation.  '}
   ]);
-  assert.equal(sortie,'Un texte sourcé [Source](https://example.org/source) \n\nUne phrase qui continue avec son espace, puis sa ponctuation.');
+  assert.equal(sortie,'Un texte sourcé \n\nUne phrase qui continue avec son espace, puis sa ponctuation.\n\n## Sources\n\n- [Source](https://example.org/source)');
 });
 test('deux parties autonomes sans séparateur fourni gardent un changement de paragraphe',()=>{
   assert.equal(serialiserTexte([{type:'text',text:'Première partie.'},{type:'text',text:'Deuxième partie.'}]),'Première partie.\n\nDeuxième partie.');
