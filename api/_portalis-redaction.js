@@ -172,8 +172,9 @@ function preparerLecture(reponse,etapes,avecNote=false){
   }};
 }
 
-async function relireEtVerifier(appeler,{reponse,style,dossier,dossierReprise=dossier,annexes='',note,consigne='',etapes,verifierStructure},controle=verifierTexte){
+async function relireEtVerifier(appeler,{reponse,mesurer=false,style,dossier,dossierReprise=dossier,annexes='',note,consigne='',etapes,verifierStructure},controle=verifierTexte){
   const usage={input_tokens:0,output_tokens:0};
+  const initiale=reponse;
   let rapport=verifierStructure?.(reponse)||'';
   let textesEvaluation = note?.textes;
   let renduEvaluation = note ? note.rendre(textesEvaluation) : '';
@@ -253,7 +254,7 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,dossierReprise=do
     if (!reprise) repriseIntegrale = false;
     const finale = separerListes(corrige + renduEvaluation + annexes);
     const verification=await controle(texteRedige(finale));
-    if(verification.valide)return {reponse:finale,usage};
+    if(verification.valide)return {reponse:finale,usage,...(mesurer?{comparaison:mesurerRelecture(initiale,corrige)}:{})};
     reponse=separerListes(corrige);
     rapport=verification.rapport||verification.etapes.join(', ');
     raison=ETAPES.filter(etape=>rapport.startsWith(etape+'\n')||rapport.includes('\n\n'+etape+'\n')).join(',')||'controle';
@@ -261,4 +262,17 @@ async function relireEtVerifier(appeler,{reponse,style,dossier,dossierReprise=do
   console.warn?.('Portalis reprises épuisées',{raison,lecturesIntegrales});
   throw Object.assign(Error('redaction_a_reprendre'),{raison});
 }
-module.exports={preparerLecture,relireEtVerifier,signer};
+function mesurerRelecture(avant,apres){
+  const blocs=texte=>texte.split(/\n\s*\n/).map(p=>p.replace(/\s+/g,' ').trim()).filter(Boolean);
+  const originaux=blocs(avant),finaux=blocs(apres),comptes=new Map();
+  for(const p of originaux)comptes.set(p,(comptes.get(p)||0)+1);
+  let identiques=0;
+  for(const p of finaux){
+    if(comptes.get(p)>0){
+      identiques++;
+      comptes.set(p,comptes.get(p)-1);
+    }
+  }
+  return {avant:originaux.length,apres:finaux.length,identiques};
+}
+module.exports={mesurerRelecture,preparerLecture,relireEtVerifier,signer};

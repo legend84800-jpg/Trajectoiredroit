@@ -38,3 +38,8 @@ test('correction longue, maintien de la note, des citations et des paragraphes i
     assert.equal(resultat.reponse.replace(/ +\n/g,'\n'),'Rectifié.\n\n'+suite.trim()+'\n\n14/20 Précision');
   }
 });
+
+test('mesure de la relecture sans texte, espaces et doublons pris en compte',()=>{
+  const {mesurerRelecture}=require('../api/_portalis-redaction');
+  assert.deepEqual(mesurerRelecture('Un cas\n\nSuite\n\nSuite','Un  cas\n\nSuite\n\nAutre\n\nFin'),{avant:3,apres:4,identiques:2});
+});

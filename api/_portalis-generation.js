@@ -314,6 +314,7 @@ async function generer(body,user) {
       ? texte=>methodeEtapes.verifierArret(texte,{exercice:body.exercice,sujet:preparation.sourcesSujet.slice(0,-1).join('\n'),question:body.question||'',accroches:preparation.accroches})
       : verifierExercice;
     const controle=await relireEtVerifier(appeler,{
+      mesurer:!corriger&&body.exercice==='cas',
       reponse,style:preparation.style,dossier:preparation.piecesControle+sourcesVerifiees+reperes,dossierReprise:preparation.pieces+sourcesVerifiees,annexes,note,
       consigne:[preparation.consigneEtapes,consigne,preparation.dissertationComplete&&PLAN_DISSERTATION,preparation.methodeProjet].filter(Boolean).join('\n\n'),
       etapes:!compare?preparation.etapes:undefined,verifierStructure,
@@ -325,6 +326,7 @@ async function generer(body,user) {
     const termine=await rpc('portalis_terminer',{p_user:user,p_id:body.demandeId,p_reponse:reponse,
       p_entree:resultat.usage.input_tokens,p_sortie:resultat.usage.output_tokens});
     if (!termine) throw new Error('reservation_expiree');
+    if(controle.comparaison)console.log?.('Portalis relecture cas',{...controle.comparaison,formule:reservation.formule});
     let etat=null;
     try {etat=await rpc('portalis_etat',{p_user:user});} catch(_) {console.error('Portalis compteur à actualiser');}
     return {reponse,etat};

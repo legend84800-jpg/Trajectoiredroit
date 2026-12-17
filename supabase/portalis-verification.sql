@@ -10,10 +10,10 @@ begin
   s:=portalis_reserver(u,d,'hash');
   if s->>'code'<>'reservee' then raise exception 'réservation'; end if;
   if portalis_reserver(u,'20000000-0000-4000-8000-000000000002','hash')->>'code'<>'en_cours' then raise exception 'concurrence'; end if;
-  if (portalis_etat(u)->>'restant')::integer<>69 then raise exception 'compteur'; end if;
+  if (portalis_etat(u)->>'restant')::integer<>59 then raise exception 'compteur'; end if;
   if not portalis_echouer(u,d) then raise exception 'remboursement'; end if;
   if portalis_echouer(u,d) then raise exception 'double remboursement'; end if;
-  if (portalis_etat(u)->>'restant')::integer<>70 then raise exception 'solde remboursé'; end if;
+  if (portalis_etat(u)->>'restant')::integer<>60 then raise exception 'solde remboursé'; end if;
   perform portalis_crediter_periode(u,'sub_fixture','in_fixture','portalis',now()-interval '1 day',now()+interval '29 days');
   if (select count(*) from portalis_periodes where user_id=u)<>1 then raise exception 'facture dupliquée'; end if;
   d:='20000000-0000-4000-8000-000000000003';
@@ -22,9 +22,9 @@ begin
   if portalis_reserver(u,d,'hash')->>'code'<>'deja_terminee' then raise exception 'rejeu'; end if;
   if portalis_echouer(u,d) then raise exception 'remboursement après réussite'; end if;
   if portalis_reserver(u,d,'autre')->>'code'<>'demande_invalide' then raise exception 'empreinte'; end if;
-  update portalis_periodes set utilise=60 where user_id=u;
-  if (portalis_etat(u)->>'restant')::integer<>10 then raise exception 'hausse du quota en cours de période'; end if;
-  update portalis_periodes set utilise=69 where user_id=u;
+  update portalis_periodes set quota=70,utilise=60 where user_id=u;
+  if (portalis_etat(u)->>'restant')::integer<>10 then raise exception 'ancienne période payée'; end if;
+  update portalis_periodes set quota=60,utilise=59 where user_id=u;
   d:='20000000-0000-4000-8000-000000000006';
   if portalis_reserver(u,d,'hash')->>'code'<>'reservee' then raise exception 'dernière réponse incluse'; end if;
   if not portalis_terminer(u,d,'Une réponse complète et suffisamment longue pour le test.',100,100)
@@ -41,7 +41,7 @@ begin
   update portalis_periodes set debut=now()-interval '31 days',fin=now()-interval '1 day' where user_id=u;
   perform portalis_crediter_periode(u,'sub_fixture','in_fixture_2','portalis',now()-interval '1 day',now()+interval '29 days');
   s:=portalis_etat(u);
-  if (s->>'restant')::integer<>70 or (s->>'recharges')::integer<>20 then raise exception 'renouvellement'; end if;
+  if (s->>'restant')::integer<>60 or (s->>'recharges')::integer<>20 then raise exception 'renouvellement'; end if;
   perform portalis_synchroniser(u,'cus_fixture','sub_fixture','portalis','actif',now()-interval '1 day',now()+interval '29 days',true,1);
   if not (portalis_etat(u)->>'actif')::boolean then raise exception 'résiliation immédiate'; end if;
   perform portalis_synchroniser(u,'cus_fixture','sub_ancien','portalis','annule',now()-interval '32 days',now()-interval '2 days',false,0);

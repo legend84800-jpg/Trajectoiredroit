@@ -173,7 +173,8 @@ test('un visiteur peut découvrir les deux modes avant connexion sans lancer de 
   await node('exerciceForm').events.submit({preventDefault(){}});assert.equal(posts.length,0);
 });
 test('un abonné voit les 10 euros de différence avant de payer et retrouve ses 53 réponses en Élite',async()=>{
-  const {node,posts}=navigateur({search:'',abonnement:{actif:true,formule:'portalis',restant:53,recharges:0,renouvellement:'2026-12-07T08:41:45Z'}});await attendre();
+  const {node,posts}=navigateur({search:'',abonnement:{actif:true,formule:'portalis',restant:53,utilise:17,recharges:0,renouvellement:'2026-12-07T08:41:45Z'}});await attendre();
+  assert.match(node('quota').textContent,/53 réponses sur 70/);
   assert.equal(node('choisir-portalis').disabled,true);assert.equal(node('choisir-pro').textContent,'Passer à Élite');
   node('choisir-pro').events.click();
   assert.match(node('choixDetail').textContent,/10,00.*période en cours/);assert.match(node('choixDetail').textContent,/18,00.*par mois/);

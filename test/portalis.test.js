@@ -186,7 +186,7 @@ test('ExoDroit IA ouvre le web après examen des sources privées et débite seu
       './_portalis-corpus':{...corpus,rechercher:async()=>({version:'corpus-test',passages:[{id:'premier',sourceId:'cours',titreSource:'Cours de Julien',
         type:'cours',matiere:'contrats',pageDebut:10,pageFin:10,texte:'Contenu pédagogique.'}]})},
       './_portalis-store':{...require('../api/_portalis-store'),documents,rpc:async(name,args)=>{
-        if(name==='portalis_etat')return {actif:true,restant:70};
+        if(name==='portalis_etat')return {actif:true,restant:60};
         if(name==='portalis_reserver'){ordre.push('réserver');return {code:'reservee',formule:'portalis'};}
         if(name==='portalis_terminer'){ordre.push('terminer');assert.equal(args.p_reponse,revision);}
         if(name==='portalis_echouer')ordre.push('restituer');
@@ -467,7 +467,7 @@ test('les limites portent sur le texte brut et conservent les frontières des pa
   assert.ok(result.messages[0].content.length>30000);assert.match(result.messages[0].content,/<page numero="3">\n\n<\/page>/);
   doc.texte+='x';await assert.rejects(generation.preparer(body,USER),{code:'caracteres'});
   const config=require('../api/_portalis-config');
-  assert.equal(config.LIMITES.reponses,70);assert.equal(config.LIMITES.pages,15);assert.equal(config.LIMITES.caracteres,30000);assert.equal(config.LIMITES.jetonsEntree,20000);
+  assert.equal(config.LIMITES.reponses,60);assert.equal(config.LIMITES.pages,15);assert.equal(config.LIMITES.caracteres,30000);assert.equal(config.LIMITES.jetonsEntree,20000);
   assert.deepEqual(Object.values(config.FORMULES).map(p=>p.prix),[800,1200,1800]);
   assert.equal(JSON.parse(lire('vercel.json')).functions['api/generer.js'].maxDuration,800);
 });
