@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>Cas pratique SAS corrigé, exclusion d’un associé (L3, 2026)</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="Cas pratique SAS corrigé en L3. Un associé démissionne de son poste de salarié. Les statuts permettent de l’exclure et de racheter ses actions pour 20 euros.">
+  <link rel="canonical" href="https://trajectoiredroit.com/cas-pratique-sas-exclusion-associe-corrige.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cas pratique SAS corrigé, exclusion d’un associé (L3, 2026)">
+  <meta property="og:description" content="Cas pratique SAS corrigé en L3. Un associé démissionne de son poste de salarié. Les statuts permettent de l’exclure et de racheter ses actions pour 20 euros.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/cas-pratique-sas-exclusion-associe-corrige.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/cas-pratique-sas-exclusion-associe-corrige.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cas pratique SAS corrigé, exclusion d’un associé (L3, 2026)">
+  <meta name="twitter:description" content="Cas pratique SAS corrigé en L3. Un associé démissionne de son poste de salarié. Les statuts permettent de l’exclure et de racheter ses actions pour 20 euros.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/cas-pratique-sas-exclusion-associe-corrige.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Cas pratique SAS corrigé, l’exclusion d’un associé",
+      "description": "Cas pratique SAS corrigé en L3. Un associé démissionne de son poste de salarié. Les statuts permettent de l’exclure et de racheter ses actions pour 20 euros.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Cas pratique corrigé de droit des sociétés L3 sur l’exclusion d’un associé de SAS, son droit de vote et le prix de rachat de ses actions"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/cas-pratique-sas-exclusion-associe-corrige.html"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/cas-pratique-sas-exclusion-associe-corrige.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cas pratique sur l’exclusion d’un associé de SAS, exemple corrigé",
+          "item": "https://trajectoiredroit.com/cas-pratique-sas-exclusion-associe-corrige.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Peut-on exclure un associé d’une SAS sans clause dans les statuts ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non, car l’article L. 227-16 du Code de commerce permet seulement aux statuts de prévoir qu’un associé peut être tenu de céder ses actions. Sans cette clause, la société ne peut donc pas forcer un associé à partir, même avec une large majorité."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "L’associé d’une SAS qu’on veut exclure peut-il voter sur son exclusion ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. D’après l’article 1844 du Code civil, tout associé a le droit de participer aux décisions collectives. L’arrêt de la chambre commerciale du 23 octobre 2007 juge que les statuts ne peuvent pas priver l’associé visé de son droit de voter sur son exclusion, et celui du 29 mai 2024 précise que la stipulation qui le fait est réputée non écrite."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Les actions d’un associé exclu peuvent-elles être rachetées à leur valeur nominale ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, si les statuts fixent ce prix, car l’article L. 227-18 du Code de commerce leur laisse le soin de préciser comment ce prix est fixé. La première chambre civile de la Cour de cassation a approuvé, le 22 septembre 2021, une règle de prix à la valeur nominale pour des avocats associés d’une SELAS, une SAS d’avocats, exclus après leur départ. L’associé exclu peut contester ce prix devant le juge."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=a4ca1e5b">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="exodroit.html" role="menuitem"><span aria-hidden="true">🤖</span> ExoDroit IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 199 € au lieu de 209,83 €, 5 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-5 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 32 ressources, 199 € au lieu de 394,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">394,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 38 ressources, 229 € au lieu de 479,62 €, 52 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-52 %</span></span>
+                    <span class="megamenu__pack-tile-meta">38 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">479,62 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#une-seance" role="menuitem" data-formule-cours="formule-cours-1">
+              <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span>
+              <span><strong>1 séance</strong> <small>104 €</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
+            <a class="dropdown__item" href="ambassadeurs.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-target"/></svg></span><span><strong>Devenir ambassadeur</strong></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="exodroit.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>ExoDroit IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="ambassadeurs.html"><span class="mobile-nav__item-icon" aria-hidden="true">🤝</span><span>Devenir ambassadeur</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">Cas pratique SAS corrigé, l’exclusion d’un associé</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">Dans une société par actions simplifiée (SAS), la société peut contraindre un associé à céder ses actions seulement si les statuts le prévoient. L’associé visé garde toutefois son droit de voter, et les statuts peuvent aussi fixer le prix de rachat de ses actions. Ce cas pratique SAS corrigé applique ces règles à un associé exclu après sa démission de son poste de salarié. Il corrige ensuite la première question, et le PDF gratuit corrige la seconde.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--primary btn--lg" href="#enonce">Lire l’énoncé →</a>
+<a class="btn btn--outline btn--lg" href="#corrige">Le corrigé</a>
+</div>
+<div data-tjd-pdf-offert="exercice" data-id="cas-pratique-sas-exclusion-associe-corrige" data-titre="Le sujet et son corrigé en PDF" data-texte="Je t&#x27;envoie par email « Cas pratique corrigé sur l’exclusion d’un associé de SAS et le rachat de ses actions », avec le sujet et la correction complète. Tu peux ainsi traiter l&#x27;exercice sur papier, puis comparer ta copie avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-cas-sas-exclusion-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/exercices-20260923/cas-pratique-societes-l3.webp" alt="Couverture des cas pratiques corrigés de droit des sociétés L3, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async">
+</div>
+<div>
+<h2 class="conversion-offer__title" id="offre-cas-sas-exclusion-titre">Droit des sociétés L3, douze cas pratiques et quatre partiels corrigés</h2>
+<p class="conversion-offer__summary">Chaque correction suit le même ordre. Elle commence par ranger les faits dans leurs catégories juridiques et par poser le problème de droit. Vient ensuite la règle de droit, qu’on appelle la majeure. L’application de cette règle aux faits forme alors la mineure, et la correction se termine par la conclusion. Le cas de cette page, celui de la SAS NovaTech, figure ainsi dans la compilation avec ses deux questions. Onze autres cas couvrent le programme, de la formation de la société à sa dissolution, et quatre partiels types s’y ajoutent.</p>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p001.webp","assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p002.webp","assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p003.webp","assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p005.webp"]' data-apercu-title="Cas pratiques corrigés Droit des sociétés L3 S1" data-apercu-price="14,99 €" data-apercu-cta="cas-pratique-societes-l3" data-apercu-sub="Le sommaire, puis le début du premier cas pratique corrigé, avec son énoncé."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des cas pratiques corrigés</button>
+<div class="conversion-offer__choices">
+<button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="cas-pratique-societes-l3">Cas pratiques corrigés · 14,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="fiche-societes-l3-s1">Fiche complète · 14,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="pack-matiere-societes-l3">Pack complet droit des sociétés L3 · 29,98 €</button>
+</div>
+<p class="conversion-offer__note">Paiement sécurisé. Les cas pratiques corrigés servent à s’entraîner à rédiger sur un énoncé. La fiche complète sert en revanche à revoir le cours de <a href="droit-des-societes-l3.html">droit des sociétés L3</a>. Enfin, le pack complet réunit ces deux PDF et y ajoute les flashcards et les fiches d’arrêt.</p>
+<div data-tjd-avis data-matiere="societes-l3"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="methode">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#methode-titre">Comment résoudre ce cas pratique</a></li>
+<li><a href="#enonce">L’énoncé du cas pratique</a></li>
+<li><a href="#corrige">Le corrigé du cas pratique</a></li>
+<li><a href="#erreurs">Les erreurs qui font perdre des points</a></li>
+<li><a href="#adapter">Adapter la méthode à un autre énoncé</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/cas-pratique-sas-exclusion-associe-corrige.webp" srcset="assets/blog/cas-pratique-sas-exclusion-associe-corrige-640.webp 640w, assets/blog/cas-pratique-sas-exclusion-associe-corrige.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Bureau d’une jeune entreprise informatique avec un ordinateur portable fermé, deux écrans éteints, un badge d’accès bleu nuit, un carnet et un gobelet de café, sans personne." width="1200" height="675" decoding="async"></figure>
+<h2 id="methode-titre">Comment résoudre un cas pratique sur l’exclusion d’un associé de SAS ?</h2>
+<p>Une société par actions simplifiée, ou SAS, est une société dont les associés détiennent des actions. Ses statuts, qui sont son contrat fondateur, laissent aux associés une grande liberté. Ils peuvent donc contenir une clause d’exclusion, qui permet à la société de forcer un associé à céder ses actions, par exemple aux autres associés.</p>
+<p>Quand l’énoncé montre des associés qui veulent exclure l’un des leurs, deux questions se posent. L’exclusion est-elle régulière ? Ensuite, à quel prix ses actions sont-elles rachetées ? Tu les traites dans cet ordre, car le prix de rachat n’a de sens que si l’exclusion est valable.</p>
+<p>Sans clause dans les statuts, la société ne peut pas exclure un associé, même si une large majorité d’associés le demande. L’article L. 227-16 du Code de commerce permet toutefois aux statuts de prévoir qu’un associé peut être tenu de céder ses actions. Dès que cette clause existe, l’exclusion devient donc possible, mais la loi et le juge lui imposent des limites, que tu vérifies une à une.</p>
+<ol>
+<li><strong>Les statuts contiennent-ils une clause d’exclusion ?</strong> Elle doit avoir été adoptée par une décision collective des associés, dans les conditions que les statuts fixent.</li>
+<li><strong>Le motif et la procédure sont-ils ceux des statuts ?</strong> Les statuts fixent le motif de l’exclusion, l’organe qui la décide et la majorité requise. Le juge vérifie ensuite la réalité et la gravité du motif.</li>
+<li><strong>L’associé visé a-t-il pu voter sur son exclusion ?</strong> Les statuts ne peuvent pas lui retirer ce droit de vote. En effet, un passage de la clause d’exclusion qui le prive de sa voix, qu’on appelle une stipulation, est réputé non écrit. Le juge le traite alors comme s’il ne figurait pas dans les statuts.</li>
+<li><strong>La décision est-elle abusive ?</strong> Elle l’est quand elle est contraire à l’intérêt social, autrement dit à l’intérêt de la société elle-même, et prise dans l’unique but de favoriser la majorité aux dépens de la minorité.</li>
+<li><strong>Qui fixe le prix de rachat des actions ?</strong> Les statuts peuvent d’abord le fixer, même à la valeur nominale. La valeur nominale est le montant inscrit pour chaque action dans les statuts à la création de la société, alors que la valeur réelle est ce que l’action représente aujourd’hui en argent. Un expert, désigné pour évaluer les actions, intervient ensuite, en cas de contestation, seulement quand les statuts ne fixent pas le prix.</li>
+</ol>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Cinq situations qui mettent en cause l’exclusion d’un associé de SAS" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Situation</th><th scope="col">Réponse attendue</th><th scope="col">Texte applicable</th></tr></thead>
+<tbody>
+<tr><th scope="row">Les statuts ne contiennent aucune clause d’exclusion</th><td>La société ne peut pas exclure l’associé, même si une large majorité d’associés le demande. L’arrêt de 1994 concerne une société anonyme, mais l’article L. 227-16 ne prévoit l’obligation de céder que par une clause des statuts, d’où la même solution pour la SAS.</td><td>Article L. 227-16 du Code de commerce, et arrêt de la chambre commerciale de la Cour de cassation du 13 décembre 1994</td></tr>
+<tr><th scope="row">Les statuts retirent à l’associé visé le droit de voter sur son exclusion</th><td>La stipulation qui le prive de sa voix est réputée non écrite, donc l’associé visé vote comme les autres.</td><td>Article 1844 du Code civil, et arrêts de la chambre commerciale du 23 octobre 2007 et du 29 mai 2024</td></tr>
+<tr><th scope="row">La majorité exclut l’associé contre l’intérêt social, pour reprendre ses actions à bas prix</th><td>La décision peut être jugée abusive et annulée par le juge.</td><td>Arrêts de la chambre commerciale du 4 octobre 2011 et de la première chambre civile du 3 février 2021</td></tr>
+<tr><th scope="row">Les statuts fixent le prix de rachat à la valeur nominale des actions</th><td>Le prix des statuts s’applique et aucun expert n’intervient. Une clause léonine, qui exclut l’associé de tout profit ou met toutes les pertes à sa charge, est réputée non écrite, mais, dans l’arrêt du 22 septembre 2021, la cour d’appel avait écarté ce caractère pour un prix fixé à la valeur nominale, et la Cour de cassation a approuvé cette analyse.</td><td>Article L. 227-18 du Code de commerce, articles 1843-4 et 1844-1 du Code civil, et arrêt de la première chambre civile du 22 septembre 2021</td></tr>
+</tbody>
+</table>
+</div>
+<p>La méthode générale du cas pratique, de la règle de droit à la conclusion, se trouve dans la page sur la <a href="methode-cas-pratique.html">méthode du cas pratique</a>, et le programme de la matière dans la page de <a href="droit-des-societes-l3.html">droit des sociétés L3</a>.</p>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="enonce">
+<div class="container container--narrow">
+<div class="prose">
+<h2>L’énoncé du cas pratique</h2>
+<p>Mathieu Caron, 38 ans, ingénieur en cybersécurité, a travaillé dix ans pour une grande banque bordelaise avant de se lancer à son compte. Le samedi matin, il entraîne l’équipe de handball de son fils.</p>
+<p>Le 14 janvier 2022, il fonde à Bordeaux la SAS NovaTech, qui protège les réseaux informatiques des cliniques et des laboratoires d’analyses, avec deux cofondateurs.</p>
+<p>Inès Ferreira, 35 ans, son ancienne collègue, prend la direction commerciale. Kevin Lassalle, 31 ans, développeur et grimpeur passionné, signe le même mois un contrat de travail de développeur senior.</p>
+<p>Mathieu détient 45 % du capital, Inès 35 % et Kevin 20 %, chaque action ayant une valeur nominale d’un euro. Les statuts, adoptés à l’unanimité, désignent Mathieu comme président.</p>
+<p>L’article 18 des statuts stipule : « Tout associé qui viendrait à quitter ses fonctions salariées au sein de NovaTech SAS, pour quelque cause que ce soit, pourra être exclu de la société par décision collective des associés statuant à la majorité des deux tiers du capital. »</p>
+<p>Le même article prévoit que les actions de l’associé exclu sont rachetées par les autres associés, à proportion de leur participation, pour leur valeur nominale. L’article 12 réserve par ailleurs à une décision collective des associés, prise à la majorité des deux tiers, tout engagement financier supérieur à 100 000 euros.</p>
+<p>Le 3 septembre 2025, Kevin démissionne pour rejoindre une jeune entreprise concurrente installée à Mérignac, qui lui offre un salaire bien plus élevé. Il garde ses 20 actions et annonce qu’il veut rester associé.</p>
+<p>Le 15 septembre 2025, Mathieu réunit les associés. Mathieu et Inès votent l’exclusion de Kevin, qui, présent, vote contre.</p>
+<p>Une évaluation réalisée quelques mois plus tôt pour une levée de fonds estime pourtant ses actions à environ 180 000 euros, alors que le prix de rachat prévu par les statuts s’élève à 20 euros.</p>
+<p>Le 10 octobre 2025, Mathieu signe seul, en sa qualité de président, un contrat d’hébergement de données de 350 000 euros avec la société TechCloud, sans consulter Inès ni Kevin.</p>
+<p>Inès l’apprend en lisant le compte rendu d’une réunion d’équipe et se dit « mise devant le fait accompli ».</p>
+<p>Fin avril 2026, aucun transfert des actions de Kevin n’a encore eu lieu, et il n’a reçu aucun paiement.</p>
+<p>Il refuse de signer quoi que ce soit avant d’avoir pris conseil.</p>
+<p>Kevin vous consulte le 4 mai 2026. Conseillez-le.</p>
+</div>
+</div>
+</section>
+<section class="section" id="corrige">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Le corrigé du cas pratique</h2>
+<p><strong>Le brouillon.</strong> Tu relèves d’abord les dates, car elles montrent dans quel ordre les faits se sont produits. Ensuite, tu notes la part de capital de chaque associé, qui montre quels associés pouvaient réunir la majorité nécessaire pour décider l’exclusion de Kevin.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Chronologie de l’énoncé" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Date</th><th scope="col">Ce qui se passe</th><th scope="col">Qui est concerné</th></tr></thead>
+<tbody>
+<tr><th scope="row">14 janvier 2022</th><td>Création de la SAS NovaTech. Les statuts, adoptés à l’unanimité, désignent Mathieu comme président</td><td>Mathieu, Inès et Kevin</td></tr>
+<tr><th scope="row">3 septembre 2025</th><td>Démission de Kevin de son poste de développeur salarié, pour rejoindre une entreprise concurrente</td><td>Kevin</td></tr>
+<tr><th scope="row">15 septembre 2025</th><td>Vote d’exclusion de Kevin sur le fondement de l’article 18 des statuts</td><td>Mathieu et Inès votent pour, Kevin vote contre</td></tr>
+<tr><th scope="row">10 octobre 2025</th><td>Contrat d’hébergement de données de 350 000 euros avec la société TechCloud</td><td>Mathieu, seul</td></tr>
+</tbody>
+</table>
+</div>
+<p>L’article 18 des statuts exige, pour exclure un associé, une décision collective prise à la majorité des deux tiers du capital, soit environ 66,67 %. Mathieu détient 45 % du capital, Inès 35 % et Kevin 20 %. Tu calcules ensuite quels associés, réunis, atteignent cette majorité.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Qui pouvait faire adopter l’exclusion de Kevin ?" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Associés qui votent pour</th><th scope="col">Part du capital</th><th scope="col">Deux tiers atteints ?</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mathieu seul</th><td>45 %</td><td>Non</td></tr>
+<tr><th scope="row">Inès seule</th><td>35 %</td><td>Non</td></tr>
+<tr><th scope="row">Mathieu et Inès</th><td>80 %</td><td>Oui</td></tr>
+</tbody>
+</table>
+</div>
+<p>Mathieu et Inès ont donc la majorité nécessaire, même si Kevin vote contre.</p>
+<p>Ces faits soulèvent donc deux questions. La première porte sur l’exclusion de Kevin et le rachat de ses actions (I). Ensuite, la seconde porte sur le contrat que Mathieu a signé seul au nom de la société et sur ses conséquences (II). Cette page corrige ainsi la question I, et le PDF gratuit corrige la question II.</p>
+<h3>I. Kevin a-t-il été régulièrement exclu de NovaTech, et ses actions peuvent-elles être rachetées pour 20 euros ?</h3>
+<p><strong>Les faits qualifiés.</strong> Kevin Lassalle détient 20 % du capital de la SAS NovaTech, créée en janvier 2022 avec Mathieu Caron (45 %) et Inès Ferreira (35 %). Les statuts ont été adoptés à l’unanimité. En outre, leur article 18 prévoit que l’associé qui quitte ses fonctions salariées au sein de NovaTech, pour quelque cause que ce soit, peut être exclu par une décision collective prise à la majorité des deux tiers du capital. Les autres associés rachètent alors ses actions, à proportion de leur participation, pour leur valeur nominale d’un euro par action.</p>
+<p>Le 3 septembre 2025, Kevin démissionne de son poste de développeur pour rejoindre une entreprise concurrente. Il garde pourtant ses 20 actions et annonce qu’il veut rester associé. Le 15 septembre 2025, Mathieu et Inès votent alors l’exclusion de Kevin, qui, présent, vote contre. Une évaluation réalisée pour une levée de fonds estime ses actions à environ 180 000 euros, alors que leur rachat à la valeur nominale donne 20 euros. Enfin, à la fin d’avril 2026, aucun transfert d’actions n’a eu lieu et Kevin n’a reçu aucun paiement.</p>
+<p><strong>Le problème de droit.</strong> L’associé d’une SAS qui démissionne de son poste de salarié peut-il être exclu sur le fondement d’une clause des statuts, et ses actions peuvent-elles être rachetées par les autres associés à leur valeur nominale ?</p>
+<h4>A. La régularité de l’exclusion de Kevin</h4>
+<p><strong>La majeure.</strong> Dans une SAS, la société ne peut exclure un associé que si les statuts l’ont prévu. L’article L. 227-16 du Code de commerce permet en effet aux statuts de prévoir, dans les conditions qu’ils déterminent, qu’un associé peut être tenu de céder ses actions. Sans cette clause, l’exclusion est donc impossible.</p>
+<p>La chambre commerciale de la Cour de cassation a jugé dans le même sens dans son arrêt du 13 décembre 1994, dit arrêt Midi libre. Une société anonyme voulait ordonner la cession des actions de deux sociétés actionnaires, qu’elle soupçonnait d’être passées sous le contrôle d’un autre groupe. Ses statuts ne prévoyaient pourtant pas l’exclusion d’un actionnaire, et la Cour de cassation approuve donc la cour d’appel d’avoir refusé cette cession (pourvois n° 93-11.569 et 93-12.349, c’est-à-dire recours devant la Cour de cassation).</p>
+<p>Pour qu’une exclusion soit régulière, quatre conditions doivent être réunies.</p>
+<p>1. D’abord, une clause d’exclusion dans les statuts. La clause doit avoir été adoptée par une décision collective des associés, prise dans les conditions et les formes que les statuts prévoient, selon l’alinéa 2 de l’article L. 227-19 du Code de commerce. En effet, depuis la loi du 19 juillet 2019, l’unanimité des associés n’est plus exigée pour adopter ou modifier la clause d’exclusion de l’article L. 227-16.</p>
+<p>2. Ensuite, un motif réel prévu par les statuts et une procédure respectée. L’article L. 227-16 renvoie aux conditions que les statuts déterminent. Les statuts fixent donc le motif de l’exclusion. Ils désignent aussi l’organe qui prononce l’exclusion et la majorité requise.</p>
+<p>Par ailleurs, le Conseil constitutionnel rappelle dans sa décision n° 2022-1029 QPC du 9 décembre 2022 que l’exclusion doit reposer sur un motif stipulé par les statuts, conforme à l’intérêt social et à l’ordre public. Il rappelle aussi que l’associé exclu peut saisir le juge, qui vérifie alors la réalité et la gravité du motif retenu.</p>
+<p>3. De plus, un vote auquel l’associé visé participe. Les statuts ne peuvent pas retirer à l’associé visé son droit de voter sur son exclusion. En effet, selon l’alinéa 1 de l’article 1844 du Code civil, tout associé a le droit de participer aux décisions collectives. La chambre commerciale de la Cour de cassation l’a jugé dans son arrêt du 23 octobre 2007, dit arrêt Arts et entreprises (pourvoi n° 06-16.537). Dans cette affaire, les statuts d’une SAS prévoyaient que l’associé dont l’exclusion était proposée ne voterait pas, et la société avait exclu de cette façon un associé qui détenait près des deux tiers du capital. La Cour de cassation casse, c’est-à-dire annule, l’arrêt de la cour d’appel qui avait validé cette clause. Elle juge en effet que l’article L. 227-16 n’autorise pas les statuts à priver cet associé de son droit de participer à la décision et de voter sur la proposition.</p>
+<p>Dans son arrêt du 29 mai 2024 (pourvoi n° 22-13.158), la Cour de cassation dit ensuite ce qu’il advient d’une telle stipulation. Elle juge que toute stipulation d’une clause d’exclusion qui a pour objet ou pour effet de priver l’associé visé de son droit de voter est réputée non écrite.</p>
+<p>4. Enfin, une décision qui n’est pas abusive. Une décision d’exclusion est abusive lorsqu’elle est prise contrairement à l’intérêt social et dans l’unique but de favoriser les membres de la majorité au détriment de la minorité. La chambre commerciale de la Cour de cassation emploie cette définition dans son arrêt du 4 octobre 2011 (pourvoi n° 10-23.398). Toutefois, même quand la procédure a été respectée, une décision d’exclusion abusive peut être annulée. La première chambre civile de la Cour de cassation l’a jugé dans son arrêt du 3 février 2021 (pourvoi n° 16-19.691).</p>
+<p>Un avocat associé d’une société d’exercice libéral par actions simplifiée (SELAS), soit une SAS dont les associés exercent une profession libérale, avait annoncé son départ puis démissionné alors qu’il était en arrêt maladie. L’assemblée des associés, convoquée pour prendre acte de cette démission, avait ensuite prononcé son exclusion pour incapacité d’exercice. La cour d’appel avait jugé cette exclusion abusive, car elle visait à résister à ses prétentions financières. Elle avait pourtant refusé d’annuler la délibération et n’avait admis que des dommages et intérêts, à condition que l’avocat prouve un préjudice. La Cour de cassation casse sur ce point. Elle juge en effet que la décision prise abusivement d’exclure un associé affecte par elle-même la régularité de la délibération et en justifie l’annulation.</p>
+
+<p>L’associé exclu peut demander au juge d’annuler la décision d’exclusion, mais seulement dans un délai limité. Ce délai et les conditions de l’annulation dépendent de la date de la décision. L’ordonnance n° 2025-229 du 12 mars 2025, qui réforme les nullités en droit des sociétés, s’applique en effet à compter du 1er octobre 2025, selon son article 70. Cet article fixe seulement cette date d’application, sauf pour son article 67, et ne dit rien du sort des décisions antérieures. Selon l’article 2 du Code civil, la loi ne s’applique que pour l’avenir. Une décision adoptée avant le 1er octobre 2025 reste donc soumise au régime antérieur. Dans ce régime, l’action en annulation se prescrit en principe par trois ans, selon l’ancien article L. 235-9 du Code de commerce que la chambre commerciale applique dans son arrêt du 1er avril 2026 (pourvoi n° 24-20.707).</p>
+<p>En revanche, pour une décision adoptée depuis le 1er octobre 2025, l’article 1844-14 du Code civil ramène la prescription à deux ans, et l’article 1844-12-1 ajoute trois conditions à toute annulation. Le demandeur doit justifier d’un grief, autrement dit d’une atteinte à l’intérêt que protège la règle violée. L’irrégularité doit ensuite avoir influencé le sens de la décision. Enfin, les conséquences de la nullité pour l’intérêt social ne doivent pas être excessives au jour où le juge la prononce.</p>
+<p>En l’absence de règle transitoire, l’alinéa 2 de l’article 2222 du Code civil conduit toutefois à appliquer aussi le délai de deux ans aux prescriptions déjà en cours le 1er octobre 2025, donc à l’action contre une décision antérieure. Selon ce texte, le nouveau délai plus court commence à courir à cette date, sans que la durée totale dépasse celle de l’ancien régime. L’action contre une décision antérieure prend donc fin à la première de ces deux dates, soit trois ans après le vote ou deux ans après le 1er octobre 2025.</p>
+<p><strong>La mineure.</strong> D’abord, les statuts de NovaTech contiennent une clause d’exclusion, car leur article 18 permet d’exclure l’associé qui quitte ses fonctions salariées. Kevin l’a acceptée, puisque les statuts ont été adoptés à l’unanimité à la création de la société en janvier 2022.</p>
+<p>Ensuite, le motif et la procédure prévus par les statuts sont respectés. Kevin a démissionné de son poste de développeur le 3 septembre 2025, et la clause vise justement la perte de la qualité de salarié, « pour quelque cause que ce soit ». Le motif est donc réel. Kevin peut discuter la gravité du motif, puisque le juge la vérifie. Or il part travailler chez un concurrent, et la clause, qu’il a acceptée à la création de la société, prévoit ce cas. Le motif paraît donc réel et grave. L’exclusion a été votée par une décision collective des associés, et Mathieu et Inès détiennent ensemble 80 % du capital, ce qui dépasse les deux tiers exigés.</p>
+<p>De plus, Kevin a pu voter sur sa propre exclusion. Il était présent à l’assemblée du 15 septembre 2025 et il a voté contre. La décision respecte donc le droit de vote que l’arrêt Arts et entreprises et l’arrêt de 2024 protègent.</p>
+<p>Enfin, l’abus de majorité sera difficile à établir, même si le prix de rachat profite à Mathieu et à Inès. Cet avantage est réel, mais il découle d’une clause que Kevin a acceptée à la création de la société et qui s’applique à tout associé qui cesse d’être salarié. Kevin doit en outre prouver que la décision est contraire à l’intérêt social, c’est-à-dire à l’intérêt de NovaTech. Or l’énoncé ne montre aucune atteinte à cet intérêt. Sans l’exclusion, Kevin, qui part travailler pour un concurrent, resterait associé de NovaTech. Il ne l’emporterait probablement que s’il prouvait que l’exclusion visait uniquement à récupérer ses actions à bas prix, par exemple parce que ses associés l’auraient poussé à démissionner.</p>
+<p>La décision date du 15 septembre 2025, donc d’avant le 1er octobre 2025. Les conditions de son annulation relèvent de l’ancien régime des nullités, auquel l’article 1844-12-1 du Code civil ne s’applique pas. Le délai de trois ans courrait jusqu’en septembre 2028, mais le délai de deux ans de l’article 1844-14 court à partir du 1er octobre 2025 et expire le 1er octobre 2027. Kevin doit donc agir avant le 1er octobre 2027 s’il veut contester l’exclusion.</p>
+<p><strong>La conclusion.</strong> L’exclusion de Kevin paraît régulière. En effet, la clause vise son départ. Kevin a pu voter sur sa propre exclusion, et l’énoncé ne montre aucun abus de la majorité. Kevin peut toutefois en demander l’annulation avant le 1er octobre 2027.</p>
+<h4>B. Le prix de rachat des actions de Kevin</h4>
+<p><strong>La majeure.</strong> Quand la clause s’applique, l’associé exclu doit céder ses actions, et le prix de rachat est la somme qu’il reçoit. D’après l’article L. 227-18 du Code de commerce, les statuts peuvent préciser comment ce prix est fixé lorsque la société met en œuvre une clause d’exclusion. S’ils ne le précisent pas, le prix est fixé par accord entre les parties. À défaut d’accord, un expert le détermine dans les conditions de l’article 1843-4 du Code civil. L’alinéa 2 du I de cet article oblige d’ailleurs l’expert à appliquer les règles de valorisation que les statuts prévoient quand elles existent. Les statuts peuvent donc choisir eux-mêmes le prix de rachat. L’associé exclu peut cependant contester ce prix devant le juge, comme le rappelle le Conseil constitutionnel dans sa décision du 9 décembre 2022. Trois points permettent de savoir si cette contestation peut aboutir.</p>
+<p>1. D’abord, les statuts peuvent fixer le prix, même à la valeur nominale. Dans son arrêt du 22 septembre 2021 (pourvois n° 20-15.817 et n° 20-16.276), la première chambre civile de la Cour de cassation approuve une cour d’appel. Cette cour d’appel avait jugé que rien n’interdisait à une SELAS de fixer la valeur des actions de ses associés à leur valeur nominale plutôt qu’à leur valeur réelle.</p>
+<p>Dans cette affaire, plusieurs avocats associés avaient quitté la SELAS pour rejoindre un autre cabinet, et la règle de prix figurait dans le règlement intérieur, un texte interne à la SELAS, dont la cour d’appel avait relevé qu’il avait la même force que les statuts. La cour d’appel avait appliqué cette règle même aux associés exclus parce qu’ils étaient partis sans avoir démissionné. Cette décision concerne une SELAS. Son application à NovaTech, qui est une SAS ordinaire, repose donc sur un raisonnement par analogie, appuyé sur l’article L. 227-18 du Code de commerce, qui laisse aux statuts le soin de préciser comment le prix est fixé.</p>
+
+<p>2. Ensuite, le prix ne doit pas rendre la clause léonine. Selon l’alinéa 2 de l’article 1844-1 du Code civil, la stipulation qui exclut un associé totalement du profit ou qui met à sa charge la totalité des pertes est réputée non écrite. Dans l’arrêt du 22 septembre 2021, la cour d’appel avait jugé léonine une clause du règlement intérieur qui privait l’associé sortant de sa rémunération variable. Elle avait en revanche écarté ce caractère pour les dispositions qui fixaient le prix des actions à leur valeur nominale. La Cour de cassation approuve cette analyse. Les avocats reprochaient à la cour d’appel de ne pas avoir recherché si ces clauses, prises ensemble, étaient léonines, et la Cour répond que la cour d’appel n’était pas tenue de procéder à une recherche que ses appréciations rendaient inopérante. Dans cet arrêt, un prix fixé à la valeur nominale n’a donc pas suffi, à lui seul, à rendre la clause léonine.</p>
+<p>3. Enfin, l’expert n’intervient que si le prix n’est pas fixé. En effet, d’après l’article L. 227-18 du Code de commerce et le II de l’article 1843-4 du Code civil, il intervient, en cas de contestation, seulement quand les statuts ne fixent pas le prix et ne permettent pas non plus de le calculer. La chambre commerciale de la Cour de cassation a ainsi appliqué ce mécanisme, sous l’ancienne rédaction de l’article 1843-4, dans son arrêt du 16 septembre 2014 (pourvoi n° 13-17.807). Un associé d’une SAS avait été exclu et les parties n’étaient pas d’accord sur la valeur de ses actions. Les statuts ne précisaient pas la date à laquelle cette valeur devait être déterminée. L’expert avait donné deux valeurs à la demande des parties, 101 892 euros au jour de l’exclusion et 39 600 euros à la date la plus proche de la cession à venir des actions. La cour d’appel avait retenu la seconde, et la Cour de cassation approuve ce choix.</p>
+<p><strong>La mineure.</strong> D’abord, le prix fixé par les statuts s’applique à Kevin, puisque l’article 18 des statuts de NovaTech fixe lui-même le prix de rachat à la valeur nominale d’un euro par action. Kevin doit ainsi céder ses 20 actions pour 20 euros au total, alors qu’elles sont estimées à environ 180 000 euros. L’écart atteint presque 180 000 euros, mais la loi laisse aux statuts le soin de fixer le prix, et la Cour de cassation a approuvé, par son arrêt du 22 septembre 2021, une règle de prix à la valeur nominale pour des associés exclus d’une SELAS.</p>
+<p>Ensuite, ce prix ne rend pas, à lui seul, léonine la clause de l’article 18. Les 20 euros correspondent seulement au prix de sortie des actions de Kevin. Tant qu’il est associé, Kevin garde sa part des bénéfices de NovaTech, et il ne supporte pas la totalité des pertes. Une autre clause des statuts qui le priverait de tout dividende, autrement dit de toute part des bénéfices versée aux associés, pourrait être léonine en elle-même, comme la clause sur la rémunération variable dans l’arrêt du 22 septembre 2021. Mais aucun fait de l’énoncé ne montre une telle clause.</p>
+<p>Enfin, Kevin peut contester le prix devant le juge, mais il ne peut pas demander la désignation d’un expert. Les statuts déterminent le prix et son montant est connu d’avance. La situation diffère de celle de l’arrêt du 16 septembre 2014, où les statuts ne précisaient pas la date d’évaluation des actions. Tant que la clause de prix reste applicable, Kevin ne peut donc pas faire réévaluer ses actions par un expert.</p>
+<p><strong>La conclusion.</strong> Le prix de rachat de 20 euros s’applique à Kevin, car les statuts peuvent retenir la valeur nominale et ce prix ne rend pas, à lui seul, la clause léonine. Kevin peut contester ce prix devant le juge, mais l’énoncé ne donne aucun fait qui permette d’écarter la clause, par exemple en la jugeant léonine.</p>
+<p>Le PDF gratuit envoyé par email contient la <strong>question II rédigée en entier</strong>, avec le contrat que Mathieu a signé seul et les recours d’Inès et de Kevin contre lui. Il suffit de laisser ton adresse dans le formulaire ci-dessous.</p>
+<h3>II. Le contrat que Mathieu a signé seul engage-t-il NovaTech envers TechCloud, et quels recours Inès et Kevin ont-ils contre lui ?</h3>
+<h4>A. L’engagement de la société envers TechCloud</h4>
+<h4>B. Les recours des associés contre le président</h4>
+</div>
+<!-- 30/11/2026 : questions suivantes retirées, corrigé complet par email et compilation de la matière -->
+<div data-exercice="cas-pratique-sas-exclusion-associe-corrige" data-titre="Cas pratique corrigé sur l’exclusion d’un associé de SAS et le rachat de ses actions" data-tjd-corrige-offert=""></div>
+<aside class="conversion-offer" aria-label="Cas pratiques corrigés Droit des sociétés L3 S1">
+  <div class="conversion-offer__card">
+    <div class="conversion-offer__visual">
+      <img src="assets/covers/exercices-20260923/cas-pratique-societes-l3.webp" alt="Couverture du PDF Cas pratiques corrigés Droit des sociétés L3 S1" loading="lazy" width="960" height="540" decoding="async">
+    </div>
+    <div>
+      <p class="conversion-offer__eyebrow">Pour t'entraîner sur toute la matière</p>
+      <p class="conversion-offer__title">Cas pratiques corrigés Droit des sociétés L3 S1</p>
+      <p class="conversion-offer__summary">La compilation contient douze cas pratiques et quatre sujets de partiel corrigés de droit des sociétés L3. Le cas de cette page en fait partie, avec ses deux questions entièrement corrigées.</p>
+      <button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p001.webp", "assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p002.webp", "assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p003.webp", "assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p005.webp"]' data-apercu-title="Cas pratiques corrigés Droit des sociétés L3 S1" data-apercu-price="14,99 €" data-apercu-cta="cas-pratique-societes-l3" data-apercu-sub="Le sommaire, puis le début du premier cas pratique corrigé, avec son énoncé."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des cas pratiques corrigés</button>
+      <div class="conversion-offer__choices">
+        <button type="button" class="btn btn--primary" data-tjd-produit="cas-pratique-societes-l3">Acheter les cas pratiques corrigés · 14,99 €</button>
+      </div>
+      <p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+      <p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+    </div>
+  </div>
+</aside>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="container container--narrow">
+<div class="article-produit-inline" data-emplacement="milieu-majeures">
+<img class="article-produit-inline__thumb" src="assets/majeures/societes-l3s1-couleur.webp" width="60" height="80" alt="Couverture des majeures préparées de droit des sociétés L3 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Majeures préparées</p>
+<p class="article-produit-inline__title">Droit des sociétés L3 S1</p>
+<p class="article-produit-inline__meta">La majeure 35 ter, « L’exclusion d’un associé et le rachat de ses actions en SAS », donne la règle de droit déjà rédigée, avec les arrêts de 2007 et de 2024 que ce corrigé applique.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="maj-societes-l3-s1">Acheter les majeures préparées · 14,99 €</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="erreurs">
+<div class="container container--narrow">
+<div class="prose">
+<h2 id="erreurs-titre">Les erreurs qui font perdre des points sur l’exclusion d’un associé de SAS</h2>
+<p><strong>Conclure à l’exclusion parce que les autres associés sont presque tous d’accord.</strong> Si tu justifies l’exclusion de Kevin par les seuls 80 % du capital de Mathieu et d’Inès, tu oublies la première vérification. En effet, l’article L. 227-16 du Code de commerce suppose une clause dans les statuts. Sans elle, la société ne peut donc pas exclure l’associé, comme l’arrêt Midi libre de 1994 le montre à propos d’une société anonyme.</p>
+<p><strong>Écrire que Kevin ne peut pas voter sur son exclusion.</strong> Cette phrase est fausse. En effet, l’arrêt du 23 octobre 2007 juge que les statuts ne peuvent pas priver l’associé visé de son droit de voter sur son exclusion, et l’arrêt du 29 mai 2024 précise que la stipulation qui le fait est réputée non écrite. De plus, Kevin a voté contre, et sa voix a été comptée.</p>
+<p><strong>Confondre l’avantage de la majorité et l’abus de majorité.</strong> Le prix de rachat à 20 euros profite à Mathieu et à Inès, mais une décision n’est abusive que si elle est aussi contraire à l’intérêt social et prise dans l’unique but de favoriser la majorité. Une copie qui s’arrête à l’avantage de Mathieu et d’Inès conclut donc trop vite à l’abus.</p>
+<p><strong>Écrire que le prix de 20 euros est léonin du seul fait de l’écart avec 180 000 euros.</strong> L’alinéa 2 de l’article 1844-1 du Code civil vise la stipulation qui exclut un associé totalement du profit ou qui met à sa charge la totalité des pertes. Dans l’arrêt du 22 septembre 2021, la cour d’appel avait écarté ce caractère pour un prix fixé à la valeur nominale, et la Cour de cassation a approuvé cette analyse.</p>
+<p><strong>Appliquer le nouveau régime des nullités à une décision du 15 septembre 2025.</strong> L’ordonnance du 12 mars 2025 s’applique en effet à compter du 1er octobre 2025. Une copie qui exige les trois conditions de l’article 1844-12-1 du Code civil pour annuler cette décision applique donc sans doute un texte qui ne s’applique pas encore à cette décision. Elle doit en revanche tenir compte du délai de deux ans de l’article 1844-14, qui commence le 1er octobre 2025 et qui raccourcit le délai de trois ans de l’ancien régime.</p>
+</div>
+</div>
+</section>
+<section class="section" id="adapter">
+<div class="container container--narrow">
+<div class="prose">
+<h2 id="adapter-titre">Adapter la méthode à un autre énoncé</h2>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Variantes d’un cas pratique sur l’exclusion d’un associé de SAS" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Si l’énoncé indique que…</th><th scope="col">Réponse attendue</th><th scope="col">Texte applicable</th></tr></thead>
+<tbody>
+<tr><th scope="row">les deux associés majoritaires ont poussé Kevin à démissionner pour racheter ses actions à 20 euros</th><td>La décision peut être jugée abusive et annulée si elle est contraire à l’intérêt social et prise dans l’unique but de favoriser la majorité.</td><td>Arrêts du 4 octobre 2011 et du 3 février 2021</td></tr>
+<tr><th scope="row">l’associé exclu est une société dont le contrôle a changé</th><td>Les statuts peuvent prévoir son exclusion par une clause de l’article L. 227-17. Pour cette clause, l’article L. 227-19, alinéa 1, exige l’unanimité des associés, alors que l’alinéa 2 laisse les statuts fixer les conditions de la clause d’exclusion de l’article L. 227-16.</td><td>Articles L. 227-17 et L. 227-19, alinéas 1 et 2, du Code de commerce</td></tr>
+</tbody>
+</table>
+</div>
+<p>Si ton partiel porte sur un autre thème du programme, tu peux t’entraîner sur le <a href="cas-pratique-sarl-gerant-pouvoirs-corrige.html">cas pratique corrigé sur les pouvoirs du gérant de SARL</a> ou sur celui de la <a href="cas-pratique-societe-en-formation-corrige.html">société en formation</a>. Pour approfondir l’abus de majorité, que cette page applique à une exclusion, tu peux lire le <a href="cas-pratique-corrige-droit-des-societes-l3.html">cas pratique corrigé sur l’abus de majorité et l’abus de minorité</a>. La <a href="sujets-droit-des-societes-l3.html">banque de sujets de droit des sociétés L3</a> propose d’autres énoncés.</p>
+<div class="author-box">
+<img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">167 avis 5/5</a>. J’aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, je leur apprends une méthode qu’ils réutilisent ensuite seuls, à chaque copie. Sur TrajectoireDroit, j’ai donc réuni mes fiches complètes et mes majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir mon profil LinkedIn &#8594;</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur le cas pratique de SAS</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">Peut-on exclure un associé d’une SAS sans clause dans les statuts ?</summary><div class="accordion__body"><p>Non, car l’article L. 227-16 du Code de commerce permet seulement aux statuts de prévoir qu’un associé peut être tenu de céder ses actions. Sans cette clause, la société ne peut donc pas forcer un associé à partir, même avec une large majorité.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">L’associé d’une SAS qu’on veut exclure peut-il voter sur son exclusion ?</summary><div class="accordion__body"><p>Oui. D’après l’article 1844 du Code civil, tout associé a le droit de participer aux décisions collectives. L’arrêt de la chambre commerciale du 23 octobre 2007 juge que les statuts ne peuvent pas priver l’associé visé de son droit de voter sur son exclusion, et celui du 29 mai 2024 précise que la stipulation qui le fait est réputée non écrite.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Les actions d’un associé exclu peuvent-elles être rachetées à leur valeur nominale ?</summary><div class="accordion__body"><p>Oui, si les statuts fixent ce prix, car l’article L. 227-18 du Code de commerce leur laisse le soin de préciser comment ce prix est fixé. La première chambre civile de la Cour de cassation a approuvé, le 22 septembre 2021, une règle de prix à la valeur nominale pour des avocats associés d’une SELAS, une SAS d’avocats, exclus après leur départ. L’associé exclu peut contester ce prix devant le juge.</p></div></details>
+</div>
+</div>
+</section>
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L3 semestre 1 réunit 38 ressources pour 229 €. <a href="pack-ultra.html#pack-ultra-l3-s1">Voir les supports inclus →</a></p></div></section>
+</main>
+
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Droit des sociétés L3, cas pratique sur l’exclusion d’un associé de SAS">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Droit des sociétés L3, cas pratique sur l’exclusion d’un associé de SAS">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Droit des sociétés L3</strong>
+      <small>Cas pratiques corrigés</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="cas-pratique-societes-l3" aria-label="Acheter les cas pratiques corrigés · 14,99 €">Acheter les cas pratiques corrigés · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=652ea61d" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=5341a4d8" defer></script>
+  <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=dcb53170" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+<script src="assets/js/corrige-offert.js?v=59a30d98" defer></script>
+<script src="assets/js/corrige-exercice.js?v=bdcecb5e" defer></script>
+</body>
+</html>
