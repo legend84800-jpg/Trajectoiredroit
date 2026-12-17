@@ -210,7 +210,7 @@ test('une réponse tronquée restitue la réservation et ne se termine jamais',a
   await assert.rejects(generation.generer({exercice:'cas',demandeId:ID,texte:'Un sujet suffisamment long pour être traité.'},USER),{code:'generation_echouee'});
   assert.ok(calls.includes('portalis_echouer'));assert.ok(!calls.includes('portalis_terminer'));
 });
-test('une rédaction Élite tronquée rend le crédit sans redémarrer la rédaction', async () => {
+test('deux rédactions Élite tronquées rendent le crédit une seule fois', async () => {
   const appels = [], redactions = [];
   const generation = charger('api/_portalis-generation.js', {
     './_portalis-store': { ...require('../api/_portalis-store'), documents: async () => [], rpc: async nom => {
@@ -224,13 +224,13 @@ test('une rédaction Élite tronquée rend le crédit sans redémarrer la rédac
     const { output_config, max_tokens } = JSON.parse(options.body);
     redactions.push({ effort: output_config.effort, max_tokens });
     return Response.json({
-      stop_reason: 'max_tokens', content: [], usage: { input_tokens: 100, output_tokens: 64000 },
+      stop_reason: 'max_tokens', content: [], usage: { input_tokens: 100, output_tokens: max_tokens },
     });
   } });
 
   await assert.rejects(generation.generer({ exercice: 'cas', demandeId: ID, texte: 'Un sujet de droit des contrats suffisamment long.' }, USER),
     { code: 'generation_echouee' });
-  assert.deepEqual(redactions, [{ effort: 'high', max_tokens: 64000 }]);
+  assert.deepEqual(redactions, [{ effort: 'high', max_tokens: 48000 }, { effort: 'medium', max_tokens: 20000 }]);
   assert.equal(appels.filter(nom => nom === 'portalis_reserver').length, 1);
   assert.equal(appels.filter(nom => nom === 'portalis_echouer').length, 1);
   assert.ok(!appels.includes('portalis_terminer'));
@@ -310,7 +310,7 @@ test('les quinze combinaisons utilisent les budgets et les efforts de la formule
     assert.equal(payloads[1].stream,true);
     assert.equal(payloads[1].model,'claude-sonnet-5-5');
     const effortAttendu = formule === 'pro' && ['cas','commentaire','dissertation'].includes(exercice) ? 'high' : effort;
-    assert.equal(payloads[1].output_config.effort,effortAttendu);assert.equal(payloads[1].max_tokens,compare?budget-24000:budget-4000);
+    assert.equal(payloads[1].output_config.effort,effortAttendu);assert.equal(payloads[1].max_tokens,compare?budget-24000:formule==='pro'?48000:budget-4000);
     if(compare){
       assert.equal(payloads.length,6);assert.equal(payloads[3].max_tokens,Math.min(20000,budget-jetonsRedaction-10000));
       assert.equal(payloads[5].max_tokens,20000);assert.match(payloads[5].system,/Dernier contrôle de cohérence/);
@@ -832,4 +832,65 @@ test('les recharges utilisent leur prix serveur et restent liées à la formule 
     active='autre';const refuse=res();await checkout({headers:{}},refuse,{type:'portalis_recharge',formule,nombre});
     assert.equal(refuse.statusCode,403);assert.equal(refuse.payload.code,'abonnement_requis');
   }
+});
+
+test('la reprise Élite écarte le brouillon, conserve les sources et passe la relecture avant le débit',async()=>{
+  const appels=[], modeles=[], controles=[];
+  const generation=charger('api/_portalis-generation.js',{
+    './_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async(nom,args)=>{
+      appels.push({nom,args});
+      if(nom==='portalis_etat')return {actif:true};
+      if(nom==='portalis_reserver')return {code:'reservee',formule:'pro'};
+      return true;
+    }},
+    './_portalis-redaction':{relireEtVerifier:async(_,{reponse})=>{
+      controles.push(reponse);
+      return {reponse:reponse+' Relu.',usage:{input_tokens:10,output_tokens:5}};
+    }},
+  },{fetch:async(url,options)=>{
+    if(url.endsWith('count_tokens'))return Response.json({input_tokens:100});
+    modeles.push(JSON.parse(options.body));
+    const premier=modeles.length===1;
+    return Response.json({stop_reason:premier?'max_tokens':'end_turn',
+      content:[{type:'text',text:premier?'Brouillon interrompu':'La réponse complète au sujet.'}],
+      usage:{input_tokens:100,output_tokens:premier?48000:15000,server_tool_use:{web_search_requests:premier?2:1}}});
+  }});
+  const r=await generation.generer({demandeId:ID,exercice:'commentaire',texte:'Un sujet de commentaire suffisamment long.'},USER);
+  assert.equal(r.reponse,'La réponse complète au sujet. Relu.');
+  assert.deepEqual(controles,['La réponse complète au sujet.']);
+  assert.equal(modeles.length,2);
+  assert.deepEqual(modeles[1].messages,modeles[0].messages);
+  assert.equal(modeles[1].system,modeles[0].system);
+  assert.equal(modeles[1].tools[0].max_uses,3);
+  assert.equal(modeles[1].output_config.effort,'medium');
+  assert.equal(modeles[1].max_tokens,20000);
+  assert.equal(appels.filter(a=>a.nom==='portalis_reserver').length,1);
+  assert.equal(appels.filter(a=>a.nom==='portalis_terminer').length,1);
+  assert.equal(appels.find(a=>a.nom==='portalis_terminer').args.p_sortie,63005);
+  assert.ok(!appels.some(a=>a.nom==='portalis_echouer'));
+});
+
+test('une surcharge passagère ne perd pas la rédaction et une erreur permanente arrête les appels',async t=>{
+  for(const statut of [529,400,503])await t.test(String(statut),async()=>{
+    let essais=0;
+    const appels=[];
+    const generation=charger('api/_portalis-generation.js',{
+      './_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async nom=>{
+        appels.push(nom);
+        if(nom==='portalis_etat')return {actif:true};
+        if(nom==='portalis_reserver')return {code:'reservee',formule:'pro'};
+        return true;
+      }},
+    },{fetch:async url=>{
+      if(url.endsWith('count_tokens'))return Response.json({input_tokens:100});
+      if(++essais===1||statut===503)return new Response(null,{status:statut});
+      return Response.json({stop_reason:'end_turn',content:[{type:'text',text:'Le raisonnement est complet.'}],usage:{input_tokens:100,output_tokens:200}});
+    }});
+    const demande=generation.generer({demandeId:ID,exercice:'cas',texte:'Un sujet de droit des contrats assez long.'},USER);
+    if(statut===529)assert.equal((await demande).reponse,'Le raisonnement est complet.');
+    else await assert.rejects(demande,{code:'generation_echouee'});
+    assert.equal(essais,statut===400?1:2);
+    assert.equal(appels.filter(n=>n==='portalis_reserver').length,1);
+    assert.equal(appels.filter(n=>n==='portalis_echouer').length,statut===529?0:1);
+  });
 });

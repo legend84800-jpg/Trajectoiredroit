@@ -221,3 +221,29 @@ test('une limite de sortie atteinte conserve une cause précise dans le diagnost
   await assert.rejects(genererAvecRecherche(async()=>({...fin(),stop_reason:'max_tokens'}),payload),
     erreur=>erreur.message==='reponse_incomplete'&&erreur.raison==='max_tokens');
 });
+
+test('aucune reprise tardive, après un refus ou après épuisement des recherches',async()=>{
+  for(const [stop_reason,temps,recherches] of [['max_tokens',550000,0],['refusal',0,0],['max_tokens',0,5]]){
+    let t=0,n=0;
+    await assert.rejects(genererAvecRecherche(async()=>{
+      n++;t=temps;
+      return {stop_reason,content:[],usage:{output_tokens:1000,server_tool_use:{web_search_requests:recherches}}};
+    },payload,{maintenant:()=>t,reserveReprise:20000,budgetTotal:21000}),/reponse_incomplete/);
+    assert.equal(n,1);
+  }
+});
+
+test('une reprise après pause conserve le délai et le volume des deux essais',async()=>{
+  let temps=0;
+  const essais=[];
+  const r=await genererAvecRecherche(async(_,p,restant)=>{
+    essais.push([p.max_tokens,p.messages.length,restant]);
+    temps+=10000;
+    if(essais.length===1)return {...fin(),stop_reason:'pause_turn'};
+    if(essais.length===2)return {...fin(),stop_reason:'max_tokens'};
+    return fin();
+  },payload,{maintenant:()=>temps,budgetTotal:21000,reserveReprise:20000});
+  assert.deepEqual(essais,[[1000,1,720000],[850,2,710000],[1000,1,700000]]);
+  assert.equal(r.usage.output_tokens,450);
+  assert.equal(r.reponse,texte);
+});

@@ -116,12 +116,21 @@ async function anthropic(endpoint,payload,timeout,signal) {
   if (!key) throw new Error('configuration_modele');
   const signalAppel=signal?AbortSignal.any([AbortSignal.timeout(timeout),signal]):AbortSignal.timeout(timeout);
   try {
-    const response=await fetch(`https://api.anthropic.com/v1/messages${endpoint}`,{
+    const envoyer=()=>fetch(`https://api.anthropic.com/v1/messages${endpoint}`,{
       method:'POST',signal:signalAppel,
       headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01',
         ...(payload.output_config?.task_budget?{'anthropic-beta':'task-budgets-2026-03-13'}:{})},
       body:JSON.stringify(payload)
     });
+    const debutAppel=Date.now();
+    let response=await envoyer();
+    if ([502,503,529].includes(response.status) && !response.headers?.get?.('retry-after') &&
+        timeout-(Date.now()-debutAppel)>5000) {
+      await response.body?.cancel();
+      await require('node:timers/promises').setTimeout(500+Math.floor(Math.random()*500),undefined,{signal:signalAppel});
+      console.warn?.('Portalis reprise HTTP',{statut:response.status});
+      response=await envoyer();
+    }
     if (!response.ok) throw new Error(`modele_${response.status}`);
     return await lireReponse(response);
   } catch(error) {if(signalAppel.aborted)throw signalAppel.reason;throw error;}
@@ -187,7 +196,8 @@ async function generer(body,user) {
       outputConfig.task_budget = { type: 'tokens', total: 24000 };
     }
     const plafondRedaction = relecture ? budget - 20000 - usageRecherche.output_tokens : budget;
-    const plafondAppel = !corriger || compare ? plafondRedaction - 4000 : plafondRedaction;
+    const reserveReprise = pro && !relecture ? 20000 : 0;
+    const plafondAppel = plafondRedaction - (reserveReprise || (!corriger || compare ? 4000 : 0));
     const delaiRedaction = compare ? 480000 : relecture ? 400000 : DELAI_TOTAL;
     const resultat = await genererAvecRecherche(appeler, {
       model: MODELE,
@@ -204,6 +214,9 @@ async function generer(body,user) {
       lireSources: compare || decisionAFaireVerifier,
       autoriser: compare || decisionAFaireVerifier || (examen?.chercher ?? true),
       budgetTotal: plafondRedaction,
+      reserveReprise,
+      signalerReprise: () => { etape='reprise_redaction'; tracer(); },
+      observerArret: mesures => console.warn?.('Portalis plafond atteint', {demandeId:body.demandeId,...mesures}),
       ...(relecture ? { allowedDomains: DOMAINES_JURIDIQUES } : {}),
     });
     for(const cle of ['input_tokens','output_tokens'])resultat.usage[cle]+=usageRecherche[cle]+(examen?.usage[cle]||0);
