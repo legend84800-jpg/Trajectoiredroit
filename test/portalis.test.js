@@ -95,7 +95,7 @@ test('les limites incluent documents et consigne, les pages du PDF viennent du s
   assert.throws(()=>generation.validerCorps({exercice:'cas',demandeId:ID,documents:[ID,ID]}),{code:'documents'});
   await assert.rejects(generation.preparer({exercice:'fiche',demandeId:ID,texte:'',documents:[]},USER),{code:'document_expire'});
 });
-test('ExoDroit IA ouvre le web après examen des sources privées et débite seulement la réponse contrôlée',async t=>{
+test('ExoDroit IA examine les sources privées pendant la rédaction et débite seulement la réponse contrôlée',async t=>{
   const {createHash}=require('node:crypto');
   const {gzipSync}=require('node:zlib');
   const sha=texte=>createHash('sha256').update(texte).digest('hex');
@@ -109,10 +109,9 @@ test('ExoDroit IA ouvre le web après examen des sources privées et débite seu
     './_portalis-store':{service:async()=>Response.json([{archive:archive.toString('base64')}])},
   });
   const scenarios=[
-    {exercice:'sujets',chercher:false,valide:true},
-    ...['max_tokens','vide','json','schema'].map(tri=>({exercice:'sujets',chercher:tri==='max_tokens',valide:true,tri})),
-    {exercice:'sujets',chercher:true,valide:false},
-    {exercice:'fiche-complete',chercher:false,valide:true,reprise:true,reference:'(Civ. 1re, 6 mai 2010, n°08-14.461).'},
+    {exercice:'sujets',valide:true},
+    {exercice:'sujets',valide:false},
+    {exercice:'fiche-complete',valide:true,reference:'(Civ. 1re, 6 mai 2010, n°08-14.461).'},
   ];
   for(const scenario of scenarios)await t.test(JSON.stringify(scenario),async()=>{
     const ordre=[];
@@ -142,19 +141,10 @@ test('ExoDroit IA ouvre le web après examen des sources privées et débite seu
           etapes:['vale','anti-ia','style-positif'],rapport:'Une phrase à reprendre.'});
       }
       let texte;
-      if(p.output_config?.format){
-        ordre.push('tri');
-        assert.equal(p.tools,undefined);
-        if(scenario.tri)assert.equal(p.max_tokens,ordre.length===2?600:2400);
-        if(scenario.tri&&!(scenario.tri==='max_tokens'&&ordre.length===3))return Response.json({
-          stop_reason:scenario.tri==='max_tokens'?'max_tokens':'end_turn',
-          content:scenario.tri==='vide'?[]:[{type:'text',text:scenario.tri==='json'?'{':'{}'}],
-          usage:{input_tokens:100,output_tokens:600},
-        });
-        texte=JSON.stringify({chercher:scenario.chercher});
-      }else if(p.model.includes('sonnet')){
+      assert.equal(p.output_config?.format,undefined);
+      if(p.model.includes('sonnet')){
         ordre.push('rédaction');
-        assert.equal(Boolean(p.tools),scenario.chercher||Boolean(scenario.reference));
+        assert.equal(Boolean(p.tools),true);
         if(scenario.reference)assert.ok(p.tools.some(outil=>outil.name==='web_fetch'));
         assert.ok(p.system[0].text.includes(canon));
         assert.equal(p.output_config.effort,'medium');
@@ -178,7 +168,7 @@ test('ExoDroit IA ouvre le web après examen des sources privées et débite seu
       }}},{fetch});
     const demande=generation.generer({exercice:scenario.exercice,demandeId:ID,documents:[ID],question:'Travaille à partir du cours.'},USER);
     assert.equal((await demande).reponse,revision);
-    assert.deepEqual(ordre,['réserver','tri',...(scenario.tri?['tri']:[]),'rédaction','contrôles','terminer']);
+    assert.deepEqual(ordre,['réserver','rédaction','contrôles','terminer']);
   });
 });
 test('une réponse tronquée restitue la réservation et ne se termine jamais',async()=>{
@@ -904,4 +894,42 @@ test('une surcharge en cours de flux est reprise une fois, un solde vide ne déc
     assert.equal(appels.filter(n=>n==='portalis_reserver').length,1);
     assert.equal(appels.filter(n=>n==='portalis_echouer').length,attendu===2?0:1);
   }
+});
+
+test('plan seul sur arrêt fourni, six champs ordonnés et une seule génération',async()=>{
+  const demandes=[],options=[];
+  const generation=charger('api/_portalis-generation.js',{
+    './_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async n=>{
+      if(n==='portalis_etat')return {actif:true};
+      if(n==='portalis_reserver')return {code:'reservee',formule:'portalis'};
+      return true;
+    }},
+    './_portalis-skills':{chargerMethode:async(ex,sujet,opt)=>{
+      options.push(opt.planCible);
+      return {style:'style',system:'Méthode',chatgpt:{texte:'annexe privée'}};
+    }},
+    './_portalis-etapes':{...require('../api/_portalis-etapes'),accroches:async()=>[]},
+  },{fetch:async(url,opts)=>{
+    if(url.endsWith('count_tokens'))return Response.json({input_tokens:100});
+    const p=JSON.parse(opts.body);
+    demandes.push(p);
+    const plan={I:'Le principe',IA:'Le rappel',IB:'Son application',II:'La limite',IIA:'La réserve',IIB:'La censure'};
+    return Response.json({stop_reason:'end_turn',content:[{type:'text',text:JSON.stringify(plan)}],usage:{input_tokens:100,output_tokens:75}});
+  }});
+  const body={demandeId:ID,exercice:'commentaire',question:'Donne uniquement le plan.',texte:'Réponse de la Cour. La règle reste applicable. Par ces motifs, rejette le pourvoi.'};
+  const resultat=await generation.generer(body,USER);
+  assert.equal(demandes.length,1);
+  const [p]=demandes;
+  assert.equal(p.tools,undefined);
+  assert.equal(p.system[0].cache_control,undefined);
+  assert.match(p.system[0].text,/Rédaction Julien/);
+  assert.doesNotMatch(p.messages[0].content,/annexe privée/);
+  assert.deepEqual(p.output_config.format.schema.required,['I','IA','IB','II','IIA','IIB']);
+  assert.equal(resultat.reponse.split('\n\n').length,6);
+  assert.match(resultat.reponse,/### B\. La censure$/);
+  for(const modif of [{question:'Commentaire complet'},{question:'Juste le plan détaillé'},{texte:'Un arrêt dont la décision manque.'},{mode:'corriger',copie:'La règle reste applicable dans cette affaire.'}]){
+    const prep=await generation.preparer({...body,...modif},USER);
+    assert.match(prep.messages[0].content,/annexe privée/);
+  }
+  assert.deepEqual(options,[true,false,false,false,false]);
 });

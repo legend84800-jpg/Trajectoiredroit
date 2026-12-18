@@ -74,3 +74,13 @@ test('chaque règle numérotée de rédaction accompagne la méthode',()=>{
   const sortie=selectionner('cas',{[k]:{texte}},[k]).get(k).join('\n');
   assert.match(sortie,/Règle\./);assert.match(sortie,/Variation/);assert.doesNotMatch(sortie,/Exemple/);
 });
+
+test('le plan conserve le décorticage, les titres et la rédaction sans le développement',()=>{
+  const a='.claude/skills/commentateur-arret/SKILL.md',b='.claude/skills/redaction-julien/SKILL.md';
+  const fichiers={[a]:{texte:"### PHASE 0 — Lecture\nAnalyse\n### PHASE 1 — Construction\nTitres\n#### L'introduction (6 étapes)\nIntroduction\n#### Le corps du commentaire\nDéveloppement"},[b]:{texte:'### 9. Distinguer le certain\n\nRègle de style'}};
+  const plan=selectionner('commentaire',fichiers,[a,b],'',{planCible:true});
+  assert.match(plan.get(a).join(' '),/Analyse[\s\S]+Titres/);
+  assert.doesNotMatch(plan.get(a).join(' '),/Introduction|Développement/);
+  assert.match(plan.get(b).join(' '),/Règle de style/);
+  assert.match(selectionner('commentaire',fichiers,[a,b]).get(a).join(' '),/Développement/);
+});

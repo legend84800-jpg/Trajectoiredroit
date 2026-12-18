@@ -12,7 +12,7 @@ const style=/^(?:PAS DE REMPLISSAGE|Auto-vérification avant chaque réponse|Exp
 const horsSupport=/^(?:Génération du PDF|PHASE 4|Bibliothèques Python|Palette officielle|Helpers de mise|Structure du PDF|Mise en page|Envoi automatique|Publication |Charte graphique|Header et footer|Modèle des supports|Commentaire comparé|Images d.aperçu|Compilation$)/i;
 const termes=s=>new Set(s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().match(/[a-z]{5,}/g)||[]);
 const communs=termes('effets droit sujet arrêt cour cassation chambre civile commerciale société partie parties article contrat selon attendu demande juridique décision juge question contre procédure jugement appel pourvoi moyen motifs entre après avant commentaire exercice faits droit chaque clause texte copie rédaction dissertation pratique exemple cours fiche règle solution détails');
-function selectionner(exercice,fichiers,sources,sujet=''){
+function selectionner(exercice,fichiers,sources,sujet='',{planCible=false}={}){
   const resultat=new Map(),complements=[],mots=termes(sujet);
   for(const chemin of sources){
     const texte=fichiers[chemin].texte;
@@ -26,7 +26,9 @@ function selectionner(exercice,fichiers,sources,sujet=''){
         complements.push({chemin,titre:chemin.split('/').pop(),texte:texte.split(/^## Paroles sources intégrales\s*$/m)[0],reference:true});
       continue;
     }
-    const selection=redaction?style:sections[exercice];
+    const selection=redaction?style:planCible&&exercice==='commentaire'
+      ? /^(?:PHASE 0(?:bis)?\b|PHASE 1\b|Plan, redites|Lecture de la solution|3\. Plan générique)/i
+      : sections[exercice];
     const blocs=texte.split(/(?=^#{2,4} )/m);
     const principaux=[];
     for(const bloc of blocs){
@@ -42,6 +44,7 @@ function selectionner(exercice,fichiers,sources,sujet=''){
     // Si une refonte du skill renomme ses titres, conserver la méthode au lieu de la perdre.
     resultat.set(chemin,principaux.length?principaux:[texte]);
   }
+  if(planCible)return resultat;
   let restant=9000;
   const pertinence=c=>[...termes(c.titre)].filter(m=>!communs.has(m)&&mots.has(m)).length;
   for(const c of complements.map(c=>({...c,score:pertinence(c)})).filter(c=>c.score).sort((a,b)=>b.score-a.score||Number(!!b.reference)-Number(!!a.reference))){
