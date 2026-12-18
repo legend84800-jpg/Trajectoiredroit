@@ -157,7 +157,7 @@ test('ExoDroit IA ouvre le web après examen des sources privées et débite seu
         assert.equal(Boolean(p.tools),scenario.chercher||Boolean(scenario.reference));
         if(scenario.reference)assert.ok(p.tools.some(outil=>outil.name==='web_fetch'));
         assert.ok(p.system[0].text.includes(canon));
-        assert.equal(p.output_config.effort,'medium');
+        assert.equal(p.output_config.effort,'low');
         texte=revision;
       }else{
         assert.fail('relecture IA inattendue');
@@ -209,7 +209,7 @@ test('deux rédactions Élite tronquées rendent le crédit une seule fois', asy
 
   await assert.rejects(generation.generer({ exercice: 'cas', demandeId: ID, texte: 'Un sujet de droit des contrats suffisamment long.' }, USER),
     { code: 'generation_echouee' });
-  assert.deepEqual(redactions, [{ effort: 'medium', max_tokens: 48000 }, { effort: 'medium', max_tokens: 20000 }]);
+  assert.deepEqual(redactions, [{ effort: 'high', max_tokens: 48000 }, { effort: 'high', max_tokens: 20000 }]);
   assert.equal(appels.filter(nom => nom === 'portalis_reserver').length, 1);
   assert.equal(appels.filter(nom => nom === 'portalis_echouer').length, 1);
   assert.ok(!appels.includes('portalis_terminer'));
@@ -272,7 +272,7 @@ test('une recherche qui reste en pause restitue un seul crédit et conserve aucu
 test('les quinze combinaisons utilisent les budgets et les efforts de la formule réservée',async t=>{
   const {budgetSortie}=require('../api/_portalis-config');
   const systemes=new Map();
-  for(const exercice of ['fiche','commentaire','commentaire-compare','cas','dissertation'])for(const [formule,effort,index] of [['portalis','medium',0],['classique','high',1],['pro','xhigh',2]])await t.test(`${exercice} ${formule}`,async()=>{
+  for(const exercice of ['fiche','commentaire','commentaire-compare','cas','dissertation'])for(const [formule,effort,index] of [['portalis','low',0],['classique','medium',1],['pro','high',2]])await t.test(`${exercice} ${formule}`,async()=>{
     const calls=[],payloads=[],timeouts=[],headers=[];
     const compare=exercice==='commentaire-compare';
     const jetonsRedaction = compare ? [32000,36000,45000][index] : [22000,28000,41000][index];
@@ -288,8 +288,7 @@ test('les quinze combinaisons utilisent les budgets et les efforts de la formule
     if (!compare) assert.equal(payloads.length, 2);
     assert.equal(payloads[1].stream,true);
     assert.equal(payloads[1].model,'claude-sonnet-5-5');
-    const effortAttendu = 'medium';
-    assert.equal(payloads[1].output_config.effort,effortAttendu);assert.equal(payloads[1].max_tokens,compare?budget-24000:formule==='pro'?48000:budget-4000);
+    assert.equal(payloads[1].output_config.effort,effort);assert.equal(payloads[1].max_tokens,compare?budget-24000:formule==='pro'?48000:budget-4000);
     if(compare){
       assert.equal(payloads.length,6);assert.equal(payloads[3].max_tokens,Math.min(20000,budget-jetonsRedaction-10000));
       assert.equal(payloads[5].max_tokens,20000);assert.match(payloads[5].system,/Dernier contrôle de cohérence/);
@@ -836,7 +835,7 @@ test('la reprise Élite écarte le brouillon, conserve les sources et passe la r
   assert.deepEqual(modeles[1].messages,modeles[0].messages);
   assert.equal(modeles[1].system,modeles[0].system);
   assert.equal(modeles[1].tools[0].max_uses,3);
-  assert.equal(modeles[1].output_config.effort,'medium');
+  assert.equal(modeles[1].output_config.effort,'high');
   assert.equal(modeles[1].max_tokens,20000);
   assert.equal(appels.filter(a=>a.nom==='portalis_reserver').length,1);
   assert.equal(appels.filter(a=>a.nom==='portalis_terminer').length,1);

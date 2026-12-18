@@ -96,7 +96,7 @@ async function genererAvecRecherche(anthropic,payload,{timeoutMs=DELAI_TOTAL,mai
     if(jetons<=0||recherches<=0)throw incomplet(jetons<=0?'budget_epuise':'recherches_epuisees');
     const domaine=allowedDomains?.length?{allowed_domains:allowedDomains.slice()}:{};
     const outils=[{...OUTIL_WEB,max_uses:recherches,...domaine},...(lireSources?[{...OUTIL_LECTURE,...domaine}]:[])];
-    const config=secours ? {output_config:{...payload.output_config,effort:'medium',
+    const config=secours ? {output_config:{...payload.output_config,
       task_budget:{type:'tokens',total:reserveReprise}}} : {};
     const resultat=await anthropic('',{...payload,...config,messages,max_tokens:jetons,...(autoriser?{tools:outils}:{})},restant);
     if(maintenant()-debut>=limite)throw delaiDepasse();
