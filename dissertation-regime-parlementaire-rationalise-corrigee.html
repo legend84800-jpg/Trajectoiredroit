@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>Régime parlementaire rationalisé, dissertation corrigée</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="Le régime parlementaire rationalisé fait-il du Parlement un pouvoir rationné ? Dissertation corrigée de droit constitutionnel L1, avec le plan et la partie I.">
+  <link rel="canonical" href="https://trajectoiredroit.com/dissertation-regime-parlementaire-rationalise-corrigee.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Régime parlementaire rationalisé, dissertation corrigée">
+  <meta property="og:description" content="Le régime parlementaire rationalisé fait-il du Parlement un pouvoir rationné ? Dissertation corrigée de droit constitutionnel L1, avec le plan et la partie I.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/dissertation-regime-parlementaire-rationalise-corrigee.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/dissertation-regime-parlementaire-rationalise-corrigee.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Régime parlementaire rationalisé, dissertation corrigée">
+  <meta name="twitter:description" content="Le régime parlementaire rationalisé fait-il du Parlement un pouvoir rationné ? Dissertation corrigée de droit constitutionnel L1, avec le plan et la partie I.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/dissertation-regime-parlementaire-rationalise-corrigee.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Le régime parlementaire rationalisé, dissertation corrigée",
+      "description": "Le régime parlementaire rationalisé fait-il du Parlement un pouvoir rationné ? Dissertation corrigée de droit constitutionnel L1, avec le plan et la partie I.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Dissertation corrigée de droit constitutionnel L1 sur le régime parlementaire rationalisé"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/dissertation-regime-parlementaire-rationalise-corrigee.html"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/dissertation-regime-parlementaire-rationalise-corrigee.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Le régime parlementaire rationalisé",
+          "item": "https://trajectoiredroit.com/dissertation-regime-parlementaire-rationalise-corrigee.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qu’est-ce qu’un régime parlementaire rationalisé, ou parlementarisme rationalisé ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un régime parlementaire est rationalisé quand la Constitution écrit elle-même les règles qui encadrent les rapports entre le Gouvernement et le Parlement, afin d’éviter l’instabilité des gouvernements. La Constitution du 4 octobre 1958 en est le modèle français. Elle encadre la motion de censure et permet au Gouvernement de faire adopter un texte sans vote."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle différence entre les alinéas 1, 2 et 3 de l’article 49 de la Constitution ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L’alinéa 1 permet au Premier ministre d’engager la responsabilité du Gouvernement sur son programme ou sur une déclaration de politique générale. L’alinéa 2 organise la motion de censure, que les députés déposent pour renverser le Gouvernement. L’alinéa 3 permet au Premier ministre d’engager la responsabilité du Gouvernement sur un texte, qui est alors considéré comme adopté sauf si une motion de censure déposée dans les vingt-quatre heures est adoptée."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "L’Assemblée nationale peut-elle renverser le Gouvernement sous la Ve République ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, par une motion de censure, mais la Constitution en fixe les conditions. Un dixième au moins des députés doit la signer, le vote ne peut avoir lieu qu’au bout de quarante-huit heures et la motion n’est adoptée qu’à la majorité des membres composant l’Assemblée nationale, et seules les voix favorables comptent."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=a4ca1e5b">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="exodroit.html" role="menuitem"><span aria-hidden="true">🤖</span> ExoDroit IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 199 € au lieu de 209,83 €, 5 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-5 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 32 ressources, 199 € au lieu de 394,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">394,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 38 ressources, 229 € au lieu de 479,62 €, 52 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-52 %</span></span>
+                    <span class="megamenu__pack-tile-meta">38 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">479,62 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#une-seance" role="menuitem" data-formule-cours="formule-cours-1">
+              <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span>
+              <span><strong>1 séance</strong> <small>104 €</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
+            <a class="dropdown__item" href="ambassadeurs.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-target"/></svg></span><span><strong>Devenir ambassadeur</strong></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="exodroit.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>ExoDroit IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="ambassadeurs.html"><span class="mobile-nav__item-icon" aria-hidden="true">🤝</span><span>Devenir ambassadeur</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">Le régime parlementaire rationalisé, dissertation corrigée</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">La dissertation « Le régime parlementaire rationalisé fait-il du Parlement un pouvoir rationné ? » se traite en deux parties. La première montre que la Constitution de 1958 limite les moyens du Parlement parce que les IIIe et IVe Républiques ont connu des gouvernements instables. La seconde cherche si ce rationnement vient du texte de la Constitution ou de la majorité qui soutient le Gouvernement. Tu trouves ici l’analyse du sujet, puis le début de la copie avec son plan.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--primary btn--lg" href="#sujet">L’analyse du sujet →</a>
+<a class="btn btn--outline btn--lg" href="#plan">Le plan détaillé</a>
+</div>
+<div data-tjd-pdf-offert="exercice" data-id="dissertation-regime-parlementaire-rationalise-corrigee" data-titre="Le sujet et son corrigé en PDF" data-texte="Je t’envoie par email « Dissertation corrigée sur le régime parlementaire rationalisé ». Le PDF contient le sujet et sa correction complète. Tu peux donc traiter l’exercice sur papier, puis comparer ta copie avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-revision-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/exercices-20260923/dissertation-constit-l1-s1.webp" alt="Couverture du PDF de dix dissertations corrigées de droit constitutionnel L1 S1, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async">
+</div>
+<div>
+<h2 class="conversion-offer__title" id="offre-revision-titre">Droit constitutionnel L1 S1, dix dissertations corrigées</h2>
+<p class="conversion-offer__summary">Le PDF réunit dix sujets de dissertation du premier semestre, corrigés en entier. Chaque sujet commence par l’analyse du sujet, la problématique et le plan au brouillon, puis vient la copie modèle rédigée, avec son introduction et ses deux parties. La dissertation « Le régime parlementaire rationalisé fait-il du Parlement un pouvoir rationné ? » en est le huitième sujet, et la copie de cette page en reprend le début.</p>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/dissertation-constit-l1-s1/2d3beabb1c32-p001.webp","assets/apercus/recueils-20261115/dissertation-constit-l1-s1/2d3beabb1c32-p002.webp","assets/apercus/recueils-20261115/dissertation-constit-l1-s1/2d3beabb1c32-p003.webp","assets/apercus/recueils-20261115/dissertation-constit-l1-s1/2d3beabb1c32-p004.webp"]' data-apercu-title="Dissertations corrigées Droit constitutionnel L1 S1" data-apercu-price="14,99 €" data-apercu-cta="dissertation-constit-l1-s1" data-apercu-plan-libelle="Voir la liste des dix dissertations" data-apercu-legendes='["Sommaire","Brouillon du premier sujet","Début de la copie rédigée","Suite de la copie rédigée"]'><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir l’aperçu sur la séparation des pouvoirs</button>
+<div class="conversion-offer__choices">
+<div class="conversion-offer__option"><button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="dissertation-constit-l1-s1">Dissertations corrigées · 14,99 €</button><p class="conversion-offer__objectif">Pour viser plus de 15/20 en dissertation</p></div>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="fiche-constit-l1-s1">Fiche complète · 14,99 €</button><p class="conversion-offer__objectif">Pour connaître le cours de droit constitutionnel parfaitement</p></div>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="pack-l1-revision">Les 8 fiches de L1 · 87 €</button><p class="conversion-offer__objectif">Pour viser le top 15 de ta promotion</p></div>
+</div>
+<p class="conversion-offer__note">Paiement sécurisé. Pour revoir le cours avant de rédiger, ajoute la fiche complète, dont le chapitre 18 traite les régimes présidentiel et parlementaire et le chapitre 24 la IIIe et la IVe République. La <a href="droit-constitutionnel-l1.html">page du droit constitutionnel L1</a> présente tous les supports.</p>
+<div data-tjd-avis data-matiere="constit-l1"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="sujet">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#sujet-titre">Que demande le sujet ?</a></li>
+<li><a href="#introduction">L’introduction rédigée en sept étapes</a></li>
+<li><a href="#plan">Le plan détaillé</a></li>
+<li><a href="#arrets">Les textes et les décisions à citer, avec leur place</a></li>
+<li><a href="#copie">La première partie de la copie rédigée</a></li>
+<li><a href="#erreurs">Les erreurs qui font perdre des points</a></li>
+<li><a href="#autres">Adapter ce plan à un autre sujet</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/dissertation-regime-parlementaire-rationalise-corrigee.webp" srcset="assets/blog/dissertation-regime-parlementaire-rationalise-corrigee-640.webp 640w, assets/blog/dissertation-regime-parlementaire-rationalise-corrigee.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Une salle de commission vide, avec une longue table en chêne sombre, des microphones de table, des carafes d’eau et des dossiers gris devant des fauteuils en cuir bleu nuit." width="1200" height="675" decoding="async" style="width:100%;height:auto;border-radius:12px"></figure>
+<h2 id="sujet-titre">Comment analyser le sujet « Le régime parlementaire rationalisé fait-il du Parlement un pouvoir rationné ? »</h2>
+<p>Le sujet appelle un oui nuancé. Des règles écrites limitent les moyens du Parlement, mais cette limite dépend surtout de la majorité qui soutient le Gouvernement. Le sujet rapproche deux mots qui se ressemblent, « rationalisé » et « rationné ». Avant d’écrire, tu définis chaque mot, puis tu cherches pourquoi le sujet les rapproche.</p>
+<h3>Les termes du sujet</h3>
+<p>Un régime parlementaire est un régime dans lequel le Gouvernement est responsable devant le Parlement. Le Parlement peut donc obliger le Gouvernement à démissionner. En contrepartie, le pouvoir exécutif dispose en général d’une arme contre le Parlement, la dissolution, qui met fin au mandat des députés avant la date prévue et renvoie les électeurs aux urnes.</p>
+<p>Un régime parlementaire est rationalisé (on parle aussi de parlementarisme rationalisé) quand la Constitution écrit elle-même les règles qui encadrent les rapports entre le Gouvernement et le Parlement. Dans un régime comme celui du Royaume-Uni, ces règles viennent en revanche surtout de la coutume. Les juristes attribuent l’expression à Boris Mirkine-Guetzévitch, qui l’emploie en 1928 à propos des constitutions écrites en Europe après la Première Guerre mondiale. La Constitution du 4 octobre 1958 est ainsi le modèle français de ce régime.</p>
+<p>Le mot « rationné » vient d’un autre vocabulaire, celui des produits que l’on distribue en quantité limitée, comme la nourriture ou l’essence quand elles manquent. Un Parlement rationné disposerait de moyens d’action très limités. Le sujet demande donc si les règles écrites en 1958 privent le Parlement des moyens dont il a besoin pour voter la loi et contrôler le Gouvernement.</p>
+<h3>La délimitation</h3>
+<p>Le sujet porte sur la Ve République, mais il demande aussi de regarder l’histoire qui explique ses règles, à savoir l’instabilité des IIIe et IVe Républiques. Il laisse de côté le régime présidentiel, où le Parlement ne peut pas renverser le Gouvernement, et le droit électoral, c’est-à-dire les règles d’élection des députés, sauf pour expliquer le comportement de la majorité à l’Assemblée nationale.</p>
+<h3>L’opposition qui structure le sujet</h3>
+<p>Deux idées s’opposent. D’un côté, la rationalisation répond à l’instabilité des gouvernements. En effet, sous la IVe République, la pratique contournait les règles écrites de 1946, si bien que les gouvernements tombaient trop souvent pour mener la même politique pendant plusieurs années. De l’autre, des règles écrites pour protéger le Gouvernement retirent des moyens au Parlement. Ainsi, le Gouvernement peut faire adopter un texte sans vote et demander un vote unique sur tout un texte. Il peut aussi opposer l’irrecevabilité aux propositions qui portent sur une matière que la Constitution ne réserve pas à la loi.</p>
+<h3>Le piège du plan en deux listes</h3>
+<p>Un plan « I. Les techniques de rationalisation, II. Leurs effets sur le Parlement » aligne les mécanismes, puis constate leurs effets. Il ne répond pas à la question, qui demande si le Parlement est rationné et par quoi. Le plan de cette copie suit donc l’ordre de la démonstration. La partie I montre pourquoi la rationalisation était nécessaire et comment elle limite le Parlement. La partie II cherche l’origine du rationnement.</p>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="introduction">
+<div class="container container--narrow">
+<div class="prose">
+<h2>L’introduction rédigée en sept étapes</h2>
+<h3>1. L’accroche</h3>
+<p>« Le Gouvernement a voulu rénover le régime parlementaire. Je serai même tenté de dire qu’il veut l’établir, car pour de nombreuses raisons, la République n’a jamais réussi à l’instaurer. » Michel Debré, ministre de la Justice (garde des Sceaux), présente ainsi le projet de Constitution devant le Conseil d’État, le 27 août 1958. Il vise les Républiques précédentes, où le Parlement existait mais où le Gouvernement ne parvenait pas à durer.</p>
+<h3>2. La présentation du sujet et la définition des termes</h3>
+<p>Le régime parlementaire rationalisé est un régime dans lequel la Constitution encadre par des règles écrites les relations entre le Parlement et le Gouvernement, afin d’éviter l’instabilité des gouvernements. La Constitution du 4 octobre 1958 en est ainsi le modèle en France. Les mots « rationalisé » et « rationné » se ressemblent, mais ils n’ont pas le même sens. En effet, un régime rationalisé est organisé par des règles écrites, alors qu’un Parlement rationné serait privé de ses moyens d’action.</p>
+<h3>3. La délimitation du sujet</h3>
+<p>L’analyse porte sur la Ve République et sur l’histoire qui explique ses règles. Elle laisse de côté le régime présidentiel et le droit électoral, sauf pour expliquer le comportement de la majorité à l’Assemblée nationale.</p>
+<h3>4. Le contexte</h3>
+<p>Sous la IVe République, de 1946 à 1958, l’Assemblée nationale renversait les gouvernements à un rythme qui empêchait souvent de mener la même politique pendant plusieurs années. La Constitution de 1958 a donc donné au Gouvernement des moyens de résister au Parlement. Pourtant, depuis la dissolution de 2024, une Assemblée sans majorité absolue, c’est-à-dire sans camp qui détienne plus de la moitié des sièges, a fait tomber deux gouvernements, ceux de Michel Barnier et de François Bayrou. Les articles qui rationalisent le parlementarisme restent en vigueur, alors que le comportement du Parlement a changé.</p>
+<h3>5. L’intérêt du sujet</h3>
+<p>Deux exigences s’opposent. En effet, un gouvernement qui peut être renversé à tout moment ne gouverne pas. De même, un Parlement dont les moyens d’action dépendent du Gouvernement ne peut plus surveiller ce que le Gouvernement fait. Le sujet demande donc de savoir si la rationalisation a trouvé le bon équilibre entre ces deux exigences, et d’où vient le déséquilibre éventuel.</p>
+<h3>6. La problématique</h3>
+<p>« Dans quelle mesure les règles qui rationalisent le régime parlementaire, écrites en 1958 pour corriger l’instabilité des gouvernements, rationnent-elles le Parlement ? »</p>
+<h3>7. L’annonce du plan</h3>
+<p>La rationalisation répond d’abord à une instabilité réelle et elle limite les moyens du Parlement (I). Le rationnement du Parlement dépend pourtant davantage de la majorité qui soutient le Gouvernement que du texte de la Constitution, et il recule quand cette majorité disparaît (II).</p>
+</div>
+</div>
+</section>
+<section class="section" id="plan">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quel plan détaillé pour la dissertation sur le régime parlementaire rationalisé ?</h2>
+<p>Dans la partie I, tu établis que la rationalisation était nécessaire et qu’elle limite le Parlement. Dans la partie II, tu cherches ce qui rationne le Parlement, le texte de la Constitution ou le fait majoritaire, c’est-à-dire la majorité stable et disciplinée qui soutient le Gouvernement à l’Assemblée nationale.</p>
+<h3>I. Une rationalisation nécessaire contre l’instabilité gouvernementale</h3>
+<h4>A. La toute-puissance du Parlement avant 1958</h4>
+<ul>
+<li>Sous la IIIe République, la dissolution cesse d’être utilisée après 1877 et le Sénat peut lui aussi faire tomber le Gouvernement.</li>
+<li>La Constitution de 1946 exige la majorité absolue des députés pour investir le président du Conseil, lui refuser la confiance et voter la censure, mais la pratique contourne ces règles.</li>
+<li>Michel Debré tire la leçon de ces échecs devant le Conseil d’État, le 27 août 1958.</li>
+</ul>
+<h4>B. L’encadrement constitutionnel des droits du Parlement en 1958</h4>
+<ul>
+<li>L’article 49 rend la motion de censure difficile à adopter et réserve la question de confiance au Premier ministre. À l’alinéa 3, il permet aussi d’adopter un texte sans vote.</li>
+<li>Les articles 44, 45, 34, 37, 38, 40 et 41 donnent au Gouvernement la maîtrise de la discussion des lois et protègent le domaine réglementaire. Le Conseil constitutionnel se prononce sur le vote bloqué le 15 janvier 1960.</li>
+<li>Le Conseil constitutionnel contrôle les règlements des assemblées, dès sa décision du 24 juin 1959.</li>
+</ul>
+<h3>II. Un rationnement qui dépend du fait majoritaire plus que du texte</h3>
+<h4>A. Un rationnement par le fait majoritaire malgré la révision de 2008</h4>
+<h4>B. Le retour du pouvoir de censure en l’absence de majorité absolue</h4>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="arrets">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quels textes et quelles décisions citer dans la dissertation, et où les placer ?</h2>
+<p>Dans ta copie, tu présentes chaque texte par son numéro et chaque décision par sa juridiction et sa date, puis tu dis ce que le texte prévoit ou ce que la décision juge. Le tableau donne les références de ce sujet et la sous-partie où chacune se place.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Les textes et les décisions à citer sur le régime parlementaire rationalisé, avec leur place dans le plan" style="overflow-x:auto">
+<table style="width:100%;min-width:760px;border-collapse:collapse">
+<thead><tr><th scope="col">Décision ou texte</th><th scope="col">Ce qu’elle juge ou ce qu’il dit</th><th scope="col">Où la placer</th></tr></thead>
+<tbody>
+<tr><th scope="row">Michel Debré, discours devant le Conseil d’État, 27 août 1958</th><td>Le garde des Sceaux présente le projet de Constitution. Il dit que « la stabilité gouvernementale ne peut résulter d’abord de la loi électorale » et qu’elle doit résulter « au moins en partie de la réglementation constitutionnelle ». Il ajoute que « La question de confiance est l’arme du Gouvernement, et de lui seul. »</td><td>Introduction, I.A et I.B</td></tr>
+<tr><th scope="row">Constitution du 27 octobre 1946, articles 45, 49, 50 et 51</th><td>L’investiture du président du Conseil, le refus de confiance et la motion de censure exigent la majorité absolue des députés. Deux crises ministérielles en dix-huit mois, dans les conditions des articles 49 et 50, permettent de dissoudre l’Assemblée nationale.</td><td>I.A</td></tr>
+<tr><th scope="row">Constitution du 4 octobre 1958, article 49, alinéas 1 à 3</th><td>L’alinéa 1 permet au Premier ministre d’engager la responsabilité du Gouvernement sur son programme ou sur une déclaration de politique générale. L’alinéa 2 fixe les conditions de la motion de censure. L’alinéa 3 permet de faire adopter un texte sans vote, sauf si une motion de censure, déposée dans les vingt-quatre heures, est adoptée.</td><td>I.B, puis II.A et II.B</td></tr>
+<tr><th scope="row">Constitution de 1958, articles 44 (alinéa 3) et 45 (alinéa 4)</th><td>Quand le Gouvernement demande un vote bloqué, l’assemblée se prononce par un seul vote sur tout ou partie du texte, en ne retenant que les amendements qu’il a proposés ou acceptés. Le Gouvernement peut aussi demander à l’Assemblée nationale de statuer définitivement quand la commission mixte paritaire n’aboutit pas ou que son texte n’est pas adopté.</td><td>I.B</td></tr>
+<tr><th scope="row">Conseil constitutionnel, 15 janvier 1960, n° 59-5 DC (règlement de l’Assemblée nationale)</th><td>Le Conseil juge que le vote bloqué permet au Gouvernement d’obtenir, sans mettre en jeu sa responsabilité politique, un résultat analogue à celui que seule la question de confiance permettait d’atteindre sous la Constitution de 1946 et selon la coutume parlementaire. Il déclare contraires à la Constitution les alinéas 1 et 2 de l’article 96 du règlement de l’Assemblée nationale, et précise que le vote bloqué ne peut pas faire obstacle à la discussion de chacune des dispositions du texte.</td><td>I.B</td></tr>
+<tr><th scope="row">Constitution de 1958, articles 34, 37, 38, 40 et 41</th><td>L’article 34 énumère les matières de la loi, et l’article 37 laisse donc le reste au pouvoir réglementaire. L’article 38 permet en outre les ordonnances. L’article 40 interdit aux parlementaires de proposer ce qui diminuerait les ressources publiques ou créerait ou aggraverait une charge publique, et l’article 41 permet enfin d’opposer l’irrecevabilité à ce qui sort du domaine de la loi.</td><td>I.B</td></tr>
+<tr><th scope="row">Conseil constitutionnel, 24 juin 1959, n° 59-2 DC (règlement de l’Assemblée nationale)</th><td>Le Conseil juge contraires à la Constitution les règles sur les propositions de résolution, des textes sans valeur de loi par lesquels une assemblée exprime une position, ces textes tendraient à orienter ou à contrôler l’action du Gouvernement, et celle qui limitait à cinq minutes le temps de parole du Gouvernement.</td><td>I.B</td></tr>
+<tr><th scope="row">Conseil constitutionnel, 14 avril 2023, n° 2023-849 DC (loi de financement rectificative de la sécurité sociale pour 2023)</th><td>Le Conseil juge que l’exercice par le Premier ministre de la prérogative de l’article 49, alinéa 3, « n’est soumis à aucune autre condition que celles posées par ces dispositions ».</td><td>II.B</td></tr>
+<tr><th scope="row">Loi constitutionnelle du 23 juillet 2008</th><td>Elle limite l’usage de l’article 49, alinéa 3, partage l’ordre du jour entre le Gouvernement et les assemblées et porte à huit le nombre maximum de commissions permanentes.</td><td>I.B, puis II.A</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="container container--narrow">
+<div class="article-produit-inline" data-emplacement="milieu-fiche">
+<img class="article-produit-inline__thumb" src="assets/covers/fiche-constit-l1-s1.webp?v=77809e9c" width="60" height="80" alt="Couverture de la fiche complète de droit constitutionnel L1 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Fiche complète</p>
+<p class="article-produit-inline__title">Droit constitutionnel L1 S1</p>
+<p class="article-produit-inline__meta">Une fiche complète présente tout le programme du semestre, chapitre par chapitre. Son chapitre 18 explique la différence entre régime présidentiel et régime parlementaire, puis le parlementarisme rationalisé et ses sept mécanismes. Son chapitre 24 présente la IIIe et la IVe République, jusqu’à l’instabilité qui conduit à 1958.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="fiche-constit-l1-s1">Acheter la fiche complète · 14,99 €</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="copie">
+<div class="container container--narrow">
+<div class="prose">
+<h2>La première partie de la copie rédigée</h2>
+<h3>I. Une rationalisation nécessaire contre l’instabilité gouvernementale</h3>
+<p>Sous la IIIe et la IVe République, les gouvernements tombaient trop souvent pour mener la même politique pendant plusieurs années. La Constitution de 1958 a répondu à cette instabilité par des règles écrites qui limitent les moyens du Parlement. L’échec des régimes précédents explique d’abord ces règles (A). La Constitution de 1958 les organise ensuite (B).</p>
+<h4>A. La toute-puissance du Parlement avant 1958</h4>
+<p>Un Parlement qui peut renverser le Gouvernement sans jamais risquer d’être dissous n’a aucune raison d’être prudent avec les ministres. La IIIe République a installé ce déséquilibre à partir de 1879. La loi constitutionnelle du 25 février 1875 permettait au Président de la République de dissoudre la Chambre des députés, avec l’avis conforme du Sénat, autrement dit avec son accord. Le maréchal de Mac-Mahon, monarchiste, utilise cette arme en 1877. Le 16 mai, il pousse à la démission le président du Conseil Jules Simon, qui dirigeait le Gouvernement et avait pourtant la confiance de la Chambre. Il dissout ensuite la Chambre le 25 juin. Les électeurs élisent alors une majorité républicaine, et Mac-Mahon démissionne en janvier 1879.</p>
+<p>Ensuite, son successeur, Jules Grévy, s’engage à ne plus affronter les assemblées. Dans son message du 6 février 1879, il écrit : « Soumis avec sincérité à la grande loi du régime parlementaire, je n’entrerai jamais en lutte contre la volonté nationale, exprimée par ses organes constitutionnels. » Aucun Président ne dissout plus la Chambre sous la IIIe République. Les députés peuvent donc renverser un gouvernement sans craindre de retourner devant les électeurs.</p>
+<p>En outre, le Sénat pouvait lui aussi faire tomber le Gouvernement, car les ministres dépendaient de la confiance des deux assemblées. En juin 1937, le Sénat limite les pouvoirs financiers que Léon Blum demande, et Blum démissionne le 21 juin, sans avoir posé la question de confiance (la demande d’approbation qu’un gouvernement adresse lui-même à une assemblée). Le Gouvernement devait ainsi garder la confiance de deux assemblées sans pouvoir en menacer aucune.</p>
+<p>Face à ces échecs, les auteurs de la Constitution de 1946 ont voulu rendre les chutes de gouvernement plus difficiles. La Constitution du 27 octobre 1946 distingue deux moyens de mettre en cause le Gouvernement. Avec la question de confiance, le Gouvernement demande l’approbation de l’Assemblée nationale. Avec la motion de censure, les députés déposent un texte pour le désavouer. Dans les deux cas, la Constitution de 1946 exige la majorité absolue des députés pour refuser la confiance (article 49) ou pour adopter la censure (article 50). La majorité absolue, c’est plus de la moitié de tous les députés, absents compris. De plus, elle est exigée pour investir le président du Conseil (article 45), c’est-à-dire lui donner sa confiance au début de son mandat. Ce président dirige le Gouvernement. Son article 51 permet enfin de dissoudre l’Assemblée nationale quand deux crises ministérielles, soit deux chutes de gouvernement, surviennent en dix-huit mois dans les conditions des articles 49 et 50. Cette dissolution est impossible pendant les dix-huit premiers mois de la législature, c’est-à-dire du mandat des députés.</p>
+<p>Pourtant, la pratique a contourné ces règles. Un président du Conseil battu à la majorité simple, sans que la majorité absolue des députés soit atteinte, pouvait démissionner de lui-même. Cette démission ne comptait pas comme une crise ministérielle au sens de l’article 51, car cet article vise seulement les crises survenues dans les conditions des articles 49 et 50. La dissolution n’a ainsi été utilisée qu’une fois, en décembre 1955. L’investiture restait aussi difficile, puisque la majorité absolue des députés était exigée. La révision du 7 décembre 1954 a ensuite remplacé cette règle par la majorité simple.</p>
+<p>Enfin, en 1958, Michel Debré tire la leçon de ces échecs devant le Conseil d’État. Il explique que « la stabilité gouvernementale ne peut résulter d’abord de la loi électorale », et qu’il faut donc qu’elle « résulte au moins en partie de la réglementation constitutionnelle ». Pour lui, la stabilité du Gouvernement ne doit pas venir d’abord du mode de scrutin, et la Constitution doit y contribuer elle-même. Avant 1958, la toute-puissance du Parlement rendait en effet les gouvernements instables.</p>
+<h4>B. L’encadrement constitutionnel des droits du Parlement en 1958</h4>
+<p>La Constitution de 1958 laisse à l’Assemblée nationale le pouvoir de renverser le Gouvernement, mais elle en fixe les conditions. Le Sénat ne peut plus le faire. Debré l’annonce dans le même discours : « La question de confiance est l’arme du Gouvernement, et de lui seul. Les députés ne peuvent user que de la motion de censure, et celle-ci est entourée de conditions qui ne sont discutées que par ceux qui ne veulent pas se souvenir. » L’article 49 organise cette mise en cause en trois alinéas. Dans le premier, seul le Premier ministre, après délibération du Conseil des ministres, peut engager la responsabilité du Gouvernement sur son programme ou sur une déclaration de politique générale, c’est-à-dire demander à l’Assemblée nationale de lui accorder sa confiance. Il choisit donc le moment où il la demande.</p>
+<p>Ensuite, le deuxième alinéa organise la motion de censure. Elle n’est recevable que si un dixième au moins des députés la signent, et le vote ne peut avoir lieu que quarante-huit heures après son dépôt. De plus, seules les voix favorables à la motion comptent, et la motion n’est adoptée que si elle réunit la majorité des membres composant l’Assemblée nationale, soit, comme en 1946, une majorité calculée sur l’ensemble des membres de l’Assemblée nationale. Quand les 577 sièges sont occupés, il faut 289 voix. Le seuil baisse d’une voix pour deux sièges vacants. Un député absent ou qui s’abstient n’ajoute aucune voix à la censure, comme s’il votait contre la motion. Enfin, quand l’Assemblée nationale adopte une motion de censure ou désapprouve le programme ou une déclaration de politique générale du Gouvernement, le Premier ministre doit remettre au Président de la République la démission du Gouvernement (article 50 de la Constitution de 1958).</p>
+<p>La révision du 4 août 1995 a limité le nombre de motions que chaque député peut signer. Un député peut en signer trois au maximum au cours d’une même session ordinaire, la période où le Parlement siège normalement, d’octobre à juin, et une seule au cours d’une même session extraordinaire. Cette limite ne s’applique pas aux motions déposées après un engagement de responsabilité sur un texte (alinéa 3).</p>
+<p>Puis le troisième alinéa donne au Premier ministre le moyen d’action le plus puissant. Il peut engager la responsabilité du Gouvernement sur le vote d’un texte, et ce texte est alors considéré comme adopté, sauf si une motion de censure déposée dans les vingt-quatre heures est adoptée. Un texte peut ainsi devenir une loi sans qu’une majorité de députés l’ait approuvé, et les députés ne peuvent l’empêcher qu’en renversant le Gouvernement. La révision du 23 juillet 2008 a toutefois limité ce moyen d’action aux projets de loi de finances, qui fixent le budget de l’État, aux projets de loi de financement de la sécurité sociale, et à un autre texte par session.</p>
+<p>De plus, le Gouvernement reçoit d’autres moyens de conduire la discussion des textes. Un amendement est une modification proposée à un texte en discussion. L’article 44, alinéa 3, permet au Gouvernement de demander un vote bloqué, c’est-à-dire que l’assemblée se prononce par un seul vote sur tout ou partie du texte, en ne retenant que les amendements qu’il a proposés ou acceptés. Le Conseil constitutionnel juge, dans sa décision du 15 janvier 1960, que cette procédure permet au Gouvernement d’obtenir, sans mettre en jeu sa responsabilité politique, un résultat analogue à celui que seule la question de confiance permettait d’atteindre sous la Constitution de 1946 et selon la coutume parlementaire. Le Conseil précise toutefois que le vote bloqué ne peut pas empêcher la discussion de chacune des dispositions du texte. L’article 45, alinéa 4, permet ensuite au Gouvernement de demander à l’Assemblée nationale de statuer définitivement, après une nouvelle lecture dans chaque assemblée, quand la commission mixte paritaire n’aboutit pas ou que son texte n’est pas adopté. Cette commission réunit autant de députés que de sénateurs.</p>
+<p>En outre, le domaine de la loi est lui aussi limité. L’article 34 énumère les matières que la loi règle, et l’article 37 confie toutes les autres au pouvoir réglementaire, c’est-à-dire au Gouvernement. Le Gouvernement peut donc opposer l’irrecevabilité de l’article 41 à une proposition de loi ou à un amendement qui sort du domaine de la loi. Debré présente pourtant le partage entre la loi et le pouvoir réglementaire comme « une répartition nécessaire des tâches » entre le ministère (le Gouvernement) et les assemblées. L’article 40 interdit de son côté aux parlementaires de proposer ce qui diminuerait les ressources publiques ou créerait ou aggraverait une charge publique, ce qui restreint leur droit d’amendement. L’article 38 permet enfin au Gouvernement de demander au Parlement l’autorisation de prendre lui-même, par ordonnances, des mesures qui relèvent normalement de la loi.</p>
+<p>Enfin, la Constitution limitait à six dans chaque assemblée le nombre des commissions permanentes, ces groupes de députés ou de sénateurs qui étudient les textes avant la séance. Debré juge les commissions utiles « à condition qu’elles ne soient pas trop spécialisées », car « elles se substituent alors à l’administration ». La révision de 2008 a porté ce nombre maximum à huit (article 43).</p>
+<p>De plus, le règlement de chaque assemblée, c’est-à-dire l’ensemble des règles qu’elle adopte pour organiser ses débats, doit être soumis au Conseil constitutionnel avant son application (article 61, alinéa 1). Le Conseil a exercé ce contrôle dans sa décision du 24 juin 1959. Il a jugé contraires à la Constitution les règles de l’Assemblée nationale sur les propositions de résolution, des textes sans valeur de loi par lesquels une assemblée exprime une position, dans la mesure où ces textes tendraient à orienter ou à contrôler l’action du Gouvernement. Selon lui, l’article 20 confie au Gouvernement la détermination et la conduite de la politique de la Nation, et la Constitution ne prévoit la mise en cause de la responsabilité du Gouvernement que selon les articles 49 et 50. Il a aussi écarté la règle qui limitait à cinq minutes le temps de parole du Gouvernement, car, selon lui, l’article 31 prévoit que les membres du Gouvernement sont entendus quand ils le demandent, sans que la durée de leur intervention puisse être limitée. Une assemblée ne peut donc pas reprendre par son règlement les pouvoirs que la Constitution lui retire.</p>
+<p>Ainsi, ces mécanismes visent à protéger le Gouvernement contre les chutes trop fréquentes, et ils réduisent les moyens du Parlement sans les supprimer. Le Parlement garde en effet la motion de censure. Ce rationnement vient-il de la Constitution de 1958, ou de la majorité qui soutient le Gouvernement et vote ses lois (II) ?</p>
+</div>
+<!-- 18/12/2026 : partie II retirée, corrigé complet par email et dissertations corrigées de la matière -->
+<div data-exercice="dissertation-regime-parlementaire-rationalise-corrigee" data-titre="Dissertation corrigée sur le régime parlementaire rationalisé" data-accroche="La partie II rédigée, offerte par email" data-texte="La page donne l’introduction, le plan et la partie I rédigée. Le PDF envoyé par email contient **la partie II rédigée**, qui répond à la problématique. Il est **gratuit**." data-bouton="Recevoir la partie II par email" data-tjd-corrige-offert=""></div>
+<aside class="conversion-offer" aria-label="Dissertations corrigées Droit constitutionnel L1 S1">
+  <div class="conversion-offer__card">
+    <div class="conversion-offer__visual">
+      <img src="assets/covers/exercices-20260923/dissertation-constit-l1-s1.webp" alt="Couverture du PDF Dissertations corrigées Droit constitutionnel L1 S1" loading="lazy" width="960" height="540" decoding="async">
+    </div>
+    <div>
+      <p class="conversion-offer__eyebrow">Pour t’entraîner sur dix sujets du semestre</p>
+      <p class="conversion-offer__title">Dissertations corrigées Droit constitutionnel L1 S1</p>
+      <p class="conversion-offer__summary">Le PDF réunit dix sujets de dissertation du premier semestre. La dissertation sur le régime parlementaire rationalisé y figure en entier, avec la partie II que cette page ne montre pas.</p>
+      <button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/dissertation-constit-l1-s1/2d3beabb1c32-p001.webp","assets/apercus/recueils-20261115/dissertation-constit-l1-s1/2d3beabb1c32-p002.webp","assets/apercus/recueils-20261115/dissertation-constit-l1-s1/2d3beabb1c32-p003.webp","assets/apercus/recueils-20261115/dissertation-constit-l1-s1/2d3beabb1c32-p004.webp"]' data-apercu-title="Dissertations corrigées Droit constitutionnel L1 S1" data-apercu-price="14,99 €" data-apercu-cta="dissertation-constit-l1-s1" data-apercu-plan-libelle="Voir la liste des dix dissertations" data-apercu-legendes='["Sommaire","Brouillon du premier sujet","Début de la copie rédigée","Suite de la copie rédigée"]'><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir l’aperçu sur la séparation des pouvoirs</button>
+      <div class="conversion-offer__choices">
+        <button type="button" class="btn btn--primary" data-tjd-produit="dissertation-constit-l1-s1">Acheter les dissertations corrigées · 14,99 €</button>
+      </div>
+      <p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+      <p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+    </div>
+  </div>
+</aside>
+</div>
+</section>
+<section class="section section--alt" id="erreurs">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quelles erreurs font perdre des points sur ce sujet ?</h2>
+<h3>L’erreur de confondre les alinéas 1, 2 et 3 de l’article 49</h3>
+<p>Quand tu cites l’article 49, tu précises l’alinéa, car chacun des trois premiers alinéas a sa procédure et sa conséquence.</p>
+<h3>L’erreur d’oublier que la motion de censure reste possible après l’article 49, alinéa 3</h3>
+<p>Avec l’article 49, alinéa 3, les députés ne votent pas sur le texte, mais ils peuvent déposer une motion de censure dans les vingt-quatre heures. Si elle est adoptée, le Gouvernement tombe et le texte n’est pas adopté. Le Gouvernement qui utilise ce mécanisme prend donc le risque d’être renversé.</p>
+<h3>L’erreur de croire que l’article 49, alinéa 3, s’emploie sur n’importe quel texte</h3>
+<p>Depuis la révision du 23 juillet 2008, le Premier ministre peut l’utiliser pour les projets de loi de finances et de financement de la sécurité sociale, et pour un seul autre texte par session. Une copie qui écrit « sur n’importe quel texte » applique donc la règle d’origine, qui n’est plus en vigueur.</p>
+<h3>L’erreur d’attribuer la dissolution au Gouvernement</h3>
+<p>L’article 12 donne le pouvoir de dissoudre l’Assemblée nationale au Président de la République, après consultation du Premier ministre et des présidents des assemblées. Le Gouvernement n’en dispose pas.</p>
+<h3>L’erreur de présenter la rationalisation comme une invention de 1958</h3>
+<p>La Constitution de 1946 avait déjà essayé de rationaliser le régime parlementaire, par la majorité absolue et la dissolution des articles 49 à 51. La pratique de la IVe République a contourné ces règles, et cet échec explique les règles plus strictes de 1958.</p>
+</div>
+</div>
+</section>
+<section class="section" id="autres">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Comment adapter ce plan à un autre sujet ?</h2>
+<p>Si ton sujet d’examen est voisin, tu peux réutiliser ce plan. Il suffit de reprendre les sous-parties qui répondent à la nouvelle problématique.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Trois sujets voisins et les parties du plan à reprendre" style="overflow-x:auto">
+<table style="width:100%;min-width:560px;border-collapse:collapse">
+<thead><tr><th scope="col">Sujet</th><th scope="col">Problématique possible</th><th scope="col">Parties à reprendre</th></tr></thead>
+<tbody>
+<tr><th scope="row">La responsabilité du Gouvernement devant le Parlement sous la Ve République</th><td>Les règles de l’article 49 permettent-elles au Parlement de mettre en cause le Gouvernement ?</td><td>I.B, puis II.A et II.B</td></tr>
+<tr><th scope="row">Pourquoi la IVe République était-elle instable ?</th><td>Les règles de 1946 ou la pratique des partis expliquent-elles la chute des gouvernements ?</td><td>I.A</td></tr>
+<tr><th scope="row">Le Parlement sous la Ve République</th><td>La Ve République a-t-elle affaibli le Parlement ?</td><td>I.B, puis II.A et II.B</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Pour aller plus loin</h3>
+<ul>
+<li><a href="la-separation-des-pouvoirs.html">La séparation des pouvoirs</a>, la page de cours qui présente les régimes présidentiel et parlementaire.</li>
+<li><a href="les-pouvoirs-du-president-de-la-republique.html">Les pouvoirs du Président de la République</a>, pour la dissolution de l’article 12 et le rôle du Président face au Gouvernement.</li>
+<li><a href="dissertation-separation-des-pouvoirs-corrige.html">La dissertation corrigée sur la séparation des pouvoirs</a> traite un autre sujet du même programme et donne son plan et sa copie.</li>
+</ul>
+<div class="author-box">
+<img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">167 avis 5/5</a>. J'aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, je leur apprends une méthode qu'ils réutilisent ensuite seuls, à chaque copie. Sur TrajectoireDroit, j'ai donc réuni mes fiches complètes et mes majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir mon profil LinkedIn &#8594;</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur le régime parlementaire rationalisé</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">Qu’est-ce qu’un régime parlementaire rationalisé, ou parlementarisme rationalisé ?</summary><div class="accordion__body"><p>Un régime parlementaire est rationalisé quand la Constitution écrit elle-même les règles qui encadrent les rapports entre le Gouvernement et le Parlement, afin d’éviter l’instabilité des gouvernements. La Constitution du 4 octobre 1958 en est le modèle français. Elle encadre la motion de censure et permet au Gouvernement de faire adopter un texte sans vote.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Quelle différence entre les alinéas 1, 2 et 3 de l’article 49 de la Constitution ?</summary><div class="accordion__body"><p>L’alinéa 1 permet au Premier ministre d’engager la responsabilité du Gouvernement sur son programme ou sur une déclaration de politique générale. L’alinéa 2 organise la motion de censure, que les députés déposent pour renverser le Gouvernement. L’alinéa 3 permet au Premier ministre d’engager la responsabilité du Gouvernement sur un texte, qui est alors considéré comme adopté sauf si une motion de censure déposée dans les vingt-quatre heures est adoptée.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">L’Assemblée nationale peut-elle renverser le Gouvernement sous la Ve République ?</summary><div class="accordion__body"><p>Oui, par une motion de censure, mais la Constitution en fixe les conditions. Un dixième au moins des députés doit la signer, le vote ne peut avoir lieu qu’au bout de quarante-huit heures et la motion n’est adoptée qu’à la majorité des membres composant l’Assemblée nationale, et seules les voix favorables comptent.</p></div></details>
+</div>
+</div>
+</section>
+<!-- fin-article:pack-ultra -->
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L1 S1 réunit les 31 ressources de ton premier semestre de L1 pour 199 €. La fiche de droit constitutionnel L1 S1 en fait partie. <a href="pack-ultra.html#pack-ultra-l1-s1">Voir le contenu du pack →</a></p></div></section>
+</main>
+
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Droit constitutionnel L1, dissertation sur le régime parlementaire rationalisé">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Droit constitutionnel L1, dissertation sur le régime parlementaire rationalisé">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Droit constitutionnel L1 S1</strong>
+      <small>Dix dissertations corrigées</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="dissertation-constit-l1-s1" aria-label="Acheter les dissertations corrigées · 14,99 €">Acheter · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=652ea61d" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=5341a4d8" defer></script>
+  <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=dcb53170" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+<script src="assets/js/corrige-offert.js?v=59a30d98" defer></script>
+<script src="assets/js/corrige-exercice.js?v=bdcecb5e" defer></script>
+</body>
+</html>
