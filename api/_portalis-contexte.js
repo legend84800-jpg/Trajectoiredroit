@@ -1,4 +1,4 @@
-// Les méthodes compilées et leurs exemples restent intégralement dans la rédaction.
+// Conserver les règles de fond et sélectionner les exemples selon le travail demandé.
 // Ces extraits complémentaires sont lus dans l'archive privée, après contrôle SHA-256.
 const sections={
   fiche:/^Fiche d'arrêt, structure spécifique/i,
@@ -12,7 +12,25 @@ const style=/^(?:PAS DE REMPLISSAGE|Auto-vérification avant chaque réponse|Exp
 const horsSupport=/^(?:Génération du PDF|PHASE 4|Bibliothèques Python|Palette officielle|Helpers de mise|Structure du PDF|Mise en page|Envoi automatique|Publication |Charte graphique|Header et footer|Modèle des supports|Commentaire comparé|Images d.aperçu|Compilation$)/i;
 const termes=s=>new Set(s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().match(/[a-z]{5,}/g)||[]);
 const communs=termes('effets droit sujet arrêt cour cassation chambre civile commerciale société partie parties article contrat selon attendu demande juridique décision juge question contre procédure jugement appel pourvoi moyen motifs entre après avant commentaire exercice faits droit chaque clause texte copie rédaction dissertation pratique exemple cours fiche règle solution détails');
-function selectionner(exercice,fichiers,sources,sujet='',{planCible=false}={}){
+function profil(exercice,mode,question,texte){
+  const correction=mode==='corriger';
+  const demande=question.toLowerCase();
+  const introduction=!correction&&['commentaire','dissertation'].includes(exercice)&&
+    /^(?:(?:rédige|fais|donne|propose)(?:-moi)?\s+)?(?:(?:seulement|juste|uniquement)\s+)?(?:l[’']|une )?intro(?:duction)?(?:\s+(?:seule|seulement|uniquement))?[.! ]*$/i.test(demande);
+  const dossierSeul=/(?:uniquement|exclusivement|seulement)\s+(?:à partir (?:de |du )|sur |avec |selon )?(?:mon |le |les |mes |ce |ces )?(?:cours|documents?|dossier|texte|pdf)\b/i.test(demande)&&!/\bpas\b/i.test(demande);
+  const large=texte.length>5000||/(?:\n\s*(?:II[.)]|2[.)]|cas n°)|\?[^?]+\?)/i.test(texte)||/(?:plusieurs|tous les|intégral|exhaustif|programme|ensemble du|compar|chapitres|questions)/i.test(demande);
+  const taille=large?20000:({fiche:6500,commentaire:10500,dissertation:14000,cas:14000,'fiche-detaillee':12000,'fiche-complete':16000,sujets:7500}[exercice]||20000);
+  const prive=exercice==='commentaire'&&/cour de cassation|chambre (?:civile|commerciale|sociale|criminelle)/i.test(texte)&&
+    !/conseil d[’']état|tribunal des conflits|administrati|droit public/i.test(texte+' '+question);
+  return {introduction,dossierSeul,correction,prive,taille,eleves:large?8000:Math.ceil(taille/3)};
+}
+
+function methodeCompilee(texte,correction){
+  if(correction)return texte;
+  return texte.replace(/<example>\s*<entree>\s*Une copie de commentaire porte sur un arrêt commercial[^]*?<\/example>/,'');
+}
+
+function selectionner(exercice,fichiers,sources,sujet='',{planCible=false,introduction=false,prive=false}={}){
   const resultat=new Map(),complements=[],mots=termes(sujet);
   for(const chemin of sources){
     const texte=fichiers[chemin].texte;
@@ -28,12 +46,16 @@ function selectionner(exercice,fichiers,sources,sujet='',{planCible=false}={}){
     }
     const selection=redaction?style:planCible&&exercice==='commentaire'
       ? /^(?:PHASE 0(?:bis)?\b|PHASE 1\b|Plan, redites|Lecture de la solution|3\. Plan générique)/i
+      : planCible&&exercice==='dissertation'
+      ? /^(?:Invariant central|PHASE 0(?:bis)?\b|PHASE 1\b|Plan, redites|Test pédagogique)/i
       : sections[exercice];
     const blocs=texte.split(/(?=^#{2,4} )/m);
     const principaux=[];
     for(const bloc of blocs){
       const titre=bloc.match(/^#{2,4} (.+)/)?.[1].trim();
       if(!titre||horsSupport.test(titre))continue;
+      if(prive&&!redaction&&/^Introduction en DA/i.test(titre))continue;
+      if(introduction&&!redaction&&/^(?:Le corps|Le triptyque|La structure interne obligatoire|Le seuil de densité)/i.test(titre))continue;
       if(redaction&&/^### \d+(?: bis| ter)?\./.test(bloc)){
         // Inclure les règles numérotées, sans charger les longs catalogues d’exemples.
         const paragraphes=bloc.trim().split(/\n\s*\n/);
@@ -55,4 +77,4 @@ function selectionner(exercice,fichiers,sources,sujet='',{planCible=false}={}){
   }
   return resultat;
 }
-module.exports={selectionner};
+module.exports={selectionner,profil,methodeCompilee};

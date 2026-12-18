@@ -933,3 +933,41 @@ test('plan seul sur arrêt fourni, six champs ordonnés et une seule génératio
   }
   assert.deepEqual(options,[true,false,false,false,false]);
 });
+
+test('les demandes partielles conservent le sujet et changent seulement les ressources nécessaires',async()=>{
+  const options=[];
+  const gen=charger('api/_portalis-generation.js',{
+    './_portalis-skills':{chargerMethode:async(ex,sujet,opt)=>{
+      options.push(opt);
+      return {style:'style',system:'Méthode',chatgpt:{texte:'Projet'},eleves:{texte:'TD'}};
+    }},
+    './_portalis-etapes':{...require('../api/_portalis-etapes'),accroches:async()=>[{texte:'Citation'}]},
+  });
+  const texte='Cour de cassation. Un texte intégral à conserver dans chaque demande.';
+  const preparer=(exercice,question)=>gen.preparer({demandeId:ID,exercice,texte,question},USER);
+  const plan=await preparer('dissertation','Donne uniquement le plan.');
+  assert.equal(plan.planCible,true);
+  assert.match(plan.system,/six titres/);
+  assert.doesNotMatch(plan.messages[0].content,/fiches_citations/);
+  for(const demande of ['Plan détaillé','Juste le plan avec une problématique','Pas uniquement le plan','Dissertation complète']){
+    const p=await preparer('dissertation',demande);
+    assert.equal(p.planCible,false);
+    assert.match(p.messages[0].content,/fiches_citations/);
+  }
+  const intro=await preparer('commentaire','Introduction');
+  assert.equal(options.at(-1).introduction,true);
+  assert.equal(options.at(-1).prive,true);
+  assert.match(intro.messages[0].content,/fiches_citations/);
+  const complet=await preparer("commentaire","Commentaire complet");
+  assert.doesNotMatch(complet.system,/Livre uniquement l’introduction/);
+  const correction=await gen.preparer({demandeId:ID,exercice:"dissertation",mode:"corriger",texte,question:"Juste le plan",copie:"Ma copie contient un raisonnement à vérifier."},USER);
+  assert.equal(correction.planCible,false);
+  assert.match(correction.system,/critères de correction/);
+  for(const ex of ['fiche','cas','fiche-complete','fiche-detaillee','sujets']){
+    const p=await preparer(ex,'Travaille uniquement à partir de mon cours.');
+    assert.equal(p.autonome,true);
+    assert.ok(p.messages[0].content.includes(texte));
+    assert.doesNotMatch(p.messages[0].content,/projet_chatgpt|corpus_pedagogique|methode_dossier_eleves/);
+    assert.match(p.system,/Rédaction Julien/);
+  }
+});

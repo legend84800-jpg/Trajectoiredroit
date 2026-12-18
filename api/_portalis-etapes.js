@@ -61,9 +61,15 @@ const plans={
 };
 const cours=['Recense les notions du cours et organise les titres numérotés.','Pour chaque règle, vérifie la définition, les conditions, les exceptions, les effets et un exemple.','Compare les notions traitées au programme et complète les omissions.'];
 function planSeul(exercice,corriger,question=''){
-  return !corriger&&exercice==='commentaire'&&/\b(?:(?:uniquement|seulement|juste)\s+(?:le|un)\s+plan|plan\s+(?:seul|uniquement|seulement))\b/i.test(question)&&!/(?:détaill|développ|expliqu|avec |introduction|problématique|argument|justifi)/i.test(question);
+  return !corriger&&['commentaire','dissertation'].includes(exercice)&&
+    !/(?:\bpas\b|\bni\b|chapeaux?|transitions?|exemples?|citations?|sous[- ]partie\s+[AB]\b|en trois parties|en 3 parties)/i.test(question)&&/\b(?:(?:uniquement|seulement|juste)\s+(?:le|un)\s+plan|plan\s+(?:seul|uniquement|seulement))\b/i.test(question)&&!/(?:détaill|développ|expliqu|avec |introduction|problématique|argument|justifi|bibliographie|actualis|recherche|internet|source|doctrine|plan en (?:une|trois|quatre|[134])|et (?:un|le|la|les|des|du)\b)/i.test(question);
 }
 function etapes(exercice,corriger,question=''){
+  if(planSeul(exercice,corriger,question)&&exercice==='dissertation')return [
+    'Délimite les termes et la tension du sujet. Construis une réponse que les deux parties démontrent ensemble.',
+    'Donne à chaque sous-partie une idée distincte qui démontre son titre de partie. Vérifie que chaque titre répond au sujet.',
+    'Livre seulement les six titres nominaux, dans l’ordre I, A, B, II, A, B. Laisse les explications dans la préparation.',
+  ];
   if(planSeul(exercice,corriger,question)){
     return [
       'Distingue les arguments des parties, les motifs des juges du fond et la réponse de la juridiction qui statue.',
@@ -75,7 +81,10 @@ function etapes(exercice,corriger,question=''){
     ];
   }
   const liste=plans[exercice]||cours;
-  return corriger?['Compare le sujet et la copie étape par étape selon ces critères. Conserve la forme d’une correction.',...liste,'Vérifie les citations de la copie, les erreurs, les omissions et les justifications du barème.']:liste;
+  if(exercice==='fiche-detaillee')return [...liste,'Décompose les conditions, les exceptions et leurs effets. Explique chaque distinction par un exemple du cours quand il existe.'];
+  if(exercice==='fiche-complete')return [...liste,'Conserve la hiérarchie et chaque notion utile du cours. Regroupe les répétitions et distingue les régimes voisins.'];
+  if(exercice==='sujets')return [...liste,'Vérifie le nombre exact demandé, la numérotation continue et la présence de toutes les données nécessaires pour résoudre chaque sujet sans dévoiler sa solution.'];
+  return corriger?['Compare le sujet et la copie étape par étape selon ces critères. Traite les étapes suivantes comme des critères de correction. Pour chaque défaut, cite le passage réel ou situe la lacune, justifie le diagnostic puis propose la reprise. Respecte le barème du sujet et conserve les passages justes.',...liste,'Vérifie les citations de la copie, les erreurs, les omissions et les justifications du barème.']:liste;
 }
 const presentation='Consigne prioritaire pour ExoDroit. Omettre les numéros de pourvoi, les noms de plateformes et les liens dans le devoir. Le serveur regroupe les liens à la fin. Conserve les articles, dates et auteurs utiles. Numérote les titres lorsque la méthode le prévoit. Conserve les citations littérales de la copie.';
 function consigne(etapes){
@@ -112,7 +121,7 @@ function verifierArret(texte,{exercice,sujet,question,accroches=[]}){
 const numeros=['I','A','B','II','A','B'];
 const champsPlan=['I','IA','IB','II','IIA','IIB'];
 const formatPlan={type:'json_schema',schema:{type:'object',additionalProperties:false,
-  properties:Object.fromEntries(champsPlan.map(k=>[k,{type:'string',description:'Intitulé seul, sans numéro ni balisage. Nom d’action, adjectif puis objet précis.'}])),required:champsPlan}};
+  properties:Object.fromEntries(champsPlan.map(k=>[k,{type:'string',description:'Intitulé seul, sans numéro ni balisage. Respecte la méthode de titre de l’exercice.'}])),required:champsPlan}};
 function rendrePlan(brut){
   const plan=JSON.parse(brut);
   const titres=champsPlan.map((k,i)=>{

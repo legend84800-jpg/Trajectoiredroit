@@ -84,3 +84,17 @@ test('le plan conserve le décorticage, les titres et la rédaction sans le dév
   assert.match(plan.get(b).join(' '),/Règle de style/);
   assert.match(selectionner('commentaire',fichiers,[a,b]).get(a).join(' '),/Développement/);
 });
+
+test('la correction conserve son exemple, la rédaction garde les exemples de fond',()=>{
+  const {methodeCompilee,profil}=require('../api/_portalis-contexte');
+  for(const [nom,texte] of Object.entries(require('../api/_portalis-methodes'))){
+    if(nom.includes('compare'))continue;
+    assert.equal(methodeCompilee(texte,true),texte);
+    assert.doesNotMatch(methodeCompilee(texte,false),/Une copie de commentaire porte sur un arrêt commercial/);
+    assert.match(methodeCompilee(texte,false),/<enseignement>/);
+    assert.equal(profil(nom,'rediger','','a'.repeat(5100)).taille,20000);
+    assert.equal(profil(nom,'corriger','Introduction','').introduction,false);
+  }
+  assert.ok(profil('cas','rediger','','Un contrat ? Un dommage ?').taille===20000);
+  assert.equal(profil('commentaire','rediger','','Cour de cassation et Conseil d’État').prive,false);
+});
