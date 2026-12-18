@@ -118,7 +118,7 @@ async function preparer(body,user,decisions=[]) {
   const copieFormatee=sourcesCopie.map((t,i)=>`<document repere="C${i+1}">\n${correctionCopie.formaterCopie(t,'C'+(i+1))}\n</document>`).join('\n\n');
   const message=`<date_preparation_utc>${new Date().toISOString()}</date_preparation_utc>\n<dossier>\n${mode==='corriger'?'<sujet>\n'+dossier+'\n</sujet>\n<copie_etudiant>\n'+copieFormatee+'\n</copie_etudiant>':dossier}\n</dossier>\n<question>\n${question}\n</question>`;
   const requeteCorpus={exercice:body.exercice,texte:[texte,...arrets,...docs.map(d=>d.texte),...decisions.map(d=>d.texte)].join('\n\n'),question};
-  const etapes=methodeEtapes.etapes(body.exercice,mode==='corriger');
+  const etapes=methodeEtapes.etapes(body.exercice,mode==='corriger',question);
   const [corpus,methode,accroches]=await Promise.all([rechercher(requeteCorpus),chargerMethode(body.exercice,requeteCorpus.texte+' '+question),
     mode==='rediger'&&['commentaire','dissertation'].includes(body.exercice)?methodeEtapes.accroches(requeteCorpus.texte+' '+question):[]]);
   const consigneEtapes=methodeEtapes.consigne(etapes);
@@ -306,7 +306,9 @@ async function generer(body,user) {
       }
     }
     const note = corriger ? correctionCopie.preparerRelectureEvaluation(evaluation, preparation.sourcesSujet) : undefined;
-    const annexes = (decisions.length ? formaterSources(decisions) : '')+bibliographie(resultat.liens||[],decisions);
+    const titresSeuls=methodeEtapes.planSeul(body.exercice,corriger,body.question);
+    if(titresSeuls)reponse=methodeEtapes.extrairePlan(reponse);
+    const annexes = titresSeuls?'':(decisions.length ? formaterSources(decisions) : '')+bibliographie(resultat.liens||[],decisions);
     etape='redaction_julien';tracer();
     const fiche=FORMATS.includes(body.exercice);
     const consigne=fiche?PLAN_FICHE+'\n\nConserve le plan lorsqu’il est conforme. Rattache les paragraphes au titre qui les développe.':annexes?'Relis la réponse principale. Le serveur ajoute les annexes fournies après la réponse.':'';

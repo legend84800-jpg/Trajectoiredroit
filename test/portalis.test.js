@@ -157,7 +157,7 @@ test('ExoDroit IA ouvre le web après examen des sources privées et débite seu
         assert.equal(Boolean(p.tools),scenario.chercher||Boolean(scenario.reference));
         if(scenario.reference)assert.ok(p.tools.some(outil=>outil.name==='web_fetch'));
         assert.ok(p.system[0].text.includes(canon));
-        assert.equal(p.output_config.effort,'low');
+        assert.equal(p.output_config.effort,'medium');
         texte=revision;
       }else{
         assert.fail('relecture IA inattendue');
@@ -272,7 +272,7 @@ test('une recherche qui reste en pause restitue un seul crédit et conserve aucu
 test('les quinze combinaisons utilisent les budgets et les efforts de la formule réservée',async t=>{
   const {budgetSortie}=require('../api/_portalis-config');
   const systemes=new Map();
-  for(const exercice of ['fiche','commentaire','commentaire-compare','cas','dissertation'])for(const [formule,effort,index] of [['portalis','low',0],['classique','medium',1],['pro','high',2]])await t.test(`${exercice} ${formule}`,async()=>{
+  for(const exercice of ['fiche','commentaire','commentaire-compare','cas','dissertation'])for(const [formule,effort,index] of [['portalis','medium',0],['classique','medium',1],['pro','high',2]])await t.test(`${exercice} ${formule}`,async()=>{
     const calls=[],payloads=[],timeouts=[],headers=[];
     const compare=exercice==='commentaire-compare';
     const jetonsRedaction = compare ? [32000,36000,45000][index] : [22000,28000,41000][index];

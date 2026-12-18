@@ -67,3 +67,10 @@ test('livraison directe avec note, sources et contrôle du plan sans seconde gé
   assert.equal(fin.reponse,reponse+'\n\n15/20\n\nSources');
   await assert.rejects(relireEtVerifier(()=>assert.fail(),{...options,verifierStructure:()=>'plan incomplet'},controle),/structure_invalide/);
 });
+
+test('chaque règle numérotée de rédaction accompagne la méthode',()=>{
+  const k='.claude/skills/redaction-julien/SKILL.md';
+  const texte='## Auto-vérification avant chaque réponse\nContrôle\n### 2 bis. Précision\n\nRègle.\n\n'+'Exemple. '.repeat(300)+'\n### 21. Ouverture\n\nVariation.';
+  const sortie=selectionner('cas',{[k]:{texte}},[k]).get(k).join('\n');
+  assert.match(sortie,/Règle\./);assert.match(sortie,/Variation/);assert.doesNotMatch(sortie,/Exemple/);
+});

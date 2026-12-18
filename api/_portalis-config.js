@@ -1,7 +1,7 @@
 const LIMITES = Object.freeze({ reponses: 60, caracteres: 30000, pages: 15, octetsPDF: 20 * 1024 * 1024, jetonsEntree: 20000, jetonsEntreeCanonique: 420000, jetonsEntreeCorrection: 40000, jetonsEntreeRelecture: 40000, jetonsEntreeRelectureProjet: 80000 });
 // Tarifs mensuels choisis par Julien, exprimés en centimes.
 const FORMULES = Object.freeze({
-  portalis: Object.freeze({ nom: "ExoDroit IA Classique", effort: "low", prix: 800, recharges: {20:300,60:800} }),
+  portalis: Object.freeze({ nom: "ExoDroit IA Classique", effort: "medium", prix: 800, recharges: {20:300,60:800} }),
   classique: Object.freeze({ nom: "ExoDroit IA Expert", effort: "medium", prix: 1200, recharges: {20:400,60:1100} }),
   pro: Object.freeze({ nom: "ExoDroit IA Élite", effort: "high", prix: 1800, recharges: {20:600,60:1600} }),
 });

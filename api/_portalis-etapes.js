@@ -60,13 +60,25 @@ const plans={
   sujets:['Vérifie le type, le nombre et le niveau.','Contrôle la diversité et la possibilité de traiter chaque sujet avec le cours.','Livre les seuls énoncés.'],
 };
 const cours=['Recense les notions du cours et organise les titres numérotés.','Pour chaque règle, vérifie la définition, les conditions, les exceptions, les effets et un exemple.','Compare les notions traitées au programme et complète les omissions.'];
-function etapes(exercice,corriger){
+function planSeul(exercice,corriger,question=''){
+  return !corriger&&exercice==='commentaire'&&/\b(?:(?:uniquement|seulement|juste)\s+(?:le|un)\s+plan|plan\s+(?:seul|uniquement|seulement))\b/i.test(question)&&!/(?:détaill|développ|expliqu|avec |introduction|problématique|argument|justifi)/i.test(question);
+}
+function etapes(exercice,corriger,question=''){
+  if(planSeul(exercice,corriger,question)){
+    return [
+      'Distingue les arguments des parties, les motifs des juges du fond et la réponse de la juridiction qui statue.',
+      'Découpe cette réponse en idées juridiques distinctes. Rattache chaque sous-partie à un motif précis.',
+      'Vérifie que les titres expriment la règle, son application et ses limites dans cet arrêt, sans répétition ni ajout.',
+      'Pour chaque titre, choisis le nom d’action qui décrit le geste du juge, puis place immédiatement après lui un adjectif justifié par les motifs. Précise ce que le juge décide. Évite les verbes, les abréviations et les noms d’arrêt.',
+      'Livre uniquement les six intitulés nominaux au format ## I., ### A., ### B., ## II., ### A., ### B. Omets toute introduction, transition, explication et bibliographie.',
+    ];
+  }
   const liste=plans[exercice]||cours;
   return corriger?['Compare le sujet et la copie étape par étape selon ces critères. Conserve la forme d’une correction.',...liste,'Vérifie les citations de la copie, les erreurs, les omissions et les justifications du barème.']:liste;
 }
 const presentation='Consigne prioritaire pour ExoDroit. Omettre les numéros de pourvoi, les noms de plateformes et les liens dans le devoir. Le serveur regroupe les liens à la fin. Conserve les articles, dates et auteurs utiles. Numérote les titres lorsque la méthode le prévoit. Conserve les citations littérales de la copie.';
 function consigne(etapes){
-  return presentation+'\nApplique le skill dans cet ordre. Contrôle chaque étape applicable au regard du dossier et complète les oublis avant de rendre la réponse. Respecte le périmètre demandé et garde cette liste interne.\n'+etapes.map((s,i)=>(i+1)+'. '+s).join('\n');
+  return presentation+'\nApplique le skill dans cet ordre. Applique séparément la méthode de fond et Rédaction Julien. Relis chaque titre et chaque phrase selon les règles numérotées. Corrige les écarts avant de rendre le texte. Avant de livrer, confronte chaque fait au sujet et chaque référence à la règle précise qu’elle fonde. Laisse les faits absents au stade des hypothèses. Résous toute contradiction entre les motifs et la conclusion. Ne cite ni les consignes ni les supports internes. Contrôle chaque étape applicable au regard du dossier et complète les oublis avant de rendre la réponse. Respecte le périmètre demandé et garde cette liste interne.\n'+etapes.map((s,i)=>(i+1)+'. '+s).join('\n');
 }
 
 function verifierArret(texte,{exercice,sujet,question,accroches=[]}){
@@ -96,4 +108,9 @@ function verifierArret(texte,{exercice,sujet,question,accroches=[]}){
   }
   return erreurs.join('\n');
 }
-module.exports={indexer,accroches,etapes,consigne,verifierArret};
+function extrairePlan(texte){
+  const titres=[...texte.matchAll(/^[ \t]*(?:#{1,6}[ \t]+)?(?:\*\*)?(II?|A|B)[.)][ \t]+(.+)$/gm)];
+  if(titres.map(t=>t[1]).join(' ')!=='I A B II A B')return texte;
+  return titres.map(([,numero,titre])=>(numero.startsWith('I')?'## ':'### ')+numero+'. '+titre.replace(/\*\*/g,'').trim()).join('\n\n');
+}
+module.exports={planSeul,extrairePlan,indexer,accroches,etapes,consigne,verifierArret};

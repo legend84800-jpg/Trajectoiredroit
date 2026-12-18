@@ -48,3 +48,17 @@ test('la relecture par étapes contrôle le résultat assemblé et reprend inté
     assert.deepEqual(controles,[reponse.trim(),fin.trim()]);
   }
 });
+
+test('plan seul du commentaire, sans modifier une correction ni un plan détaillé',()=>{
+  const complet=etapes('commentaire',false);
+  assert.match(etapes('commentaire',false,'Donne uniquement le plan.').at(-1),/six intitulés/);
+  assert.deepEqual(etapes('commentaire',false,'Juste le plan détaillé'),complet);
+  assert.deepEqual(etapes('commentaire',true,'Juste le plan'),etapes('commentaire',true));
+});
+
+test('isoler les six titres dans leur ordre sans couper un plan incomplet',()=>{
+  const {extrairePlan}=require('../api/_portalis-etapes');
+  const texte='Préambule\nI. Un\nA. Deux\nB. Trois\nII. Quatre\nA. Cinq\nB. Six\nConclusion';
+  assert.equal(extrairePlan(texte),'## I. Un\n\n### A. Deux\n\n### B. Trois\n\n## II. Quatre\n\n### A. Cinq\n\n### B. Six');
+  assert.equal(extrairePlan('I. Seul'),'I. Seul');
+});

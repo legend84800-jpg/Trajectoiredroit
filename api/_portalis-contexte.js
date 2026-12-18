@@ -11,7 +11,7 @@ const sections={
 const style=/^(?:PAS DE REMPLISSAGE|Auto-vérification avant chaque réponse|Expliciter ce que la phrase|Références juridiques et démonstr|Exemples directs et vocabulaire)/i;
 const horsSupport=/^(?:Génération du PDF|PHASE 4|Bibliothèques Python|Palette officielle|Helpers de mise|Structure du PDF|Mise en page|Envoi automatique|Publication |Charte graphique|Header et footer|Modèle des supports|Commentaire comparé|Images d.aperçu|Compilation$)/i;
 const termes=s=>new Set(s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().match(/[a-z]{5,}/g)||[]);
-const communs=termes('droit sujet arrêt cour cassation chambre civile commerciale société partie parties article contrat selon attendu demande juridique décision juge question contre procédure jugement appel pourvoi moyen motifs entre après avant commentaire exercice faits droit chaque clause texte copie rédaction dissertation pratique exemple cours fiche règle solution détails');
+const communs=termes('effets droit sujet arrêt cour cassation chambre civile commerciale société partie parties article contrat selon attendu demande juridique décision juge question contre procédure jugement appel pourvoi moyen motifs entre après avant commentaire exercice faits droit chaque clause texte copie rédaction dissertation pratique exemple cours fiche règle solution détails');
 function selectionner(exercice,fichiers,sources,sujet=''){
   const resultat=new Map(),complements=[],mots=termes(sujet);
   for(const chemin of sources){
@@ -23,7 +23,7 @@ function selectionner(exercice,fichiers,sources,sujet=''){
     }
     if(!chemin.endsWith('/SKILL.md')){
       if(!redaction&&chemin.includes('/references/')&&!chemin.includes('commentaire-compare'))
-        complements.push({chemin,titre:chemin.split('/').pop(),texte});
+        complements.push({chemin,titre:chemin.split('/').pop(),texte:texte.split(/^## Paroles sources intégrales\s*$/m)[0],reference:true});
       continue;
     }
     const selection=redaction?style:sections[exercice];
@@ -32,7 +32,11 @@ function selectionner(exercice,fichiers,sources,sujet=''){
     for(const bloc of blocs){
       const titre=bloc.match(/^#{2,4} (.+)/)?.[1].trim();
       if(!titre||horsSupport.test(titre))continue;
-      if(selection?.test(titre))principaux.push(bloc.trim());
+      if(redaction&&/^### \d+(?: bis| ter)?\./.test(bloc)){
+        // Inclure les règles numérotées, sans charger les longs catalogues d’exemples.
+        const paragraphes=bloc.trim().split(/\n\s*\n/);
+        principaux.push(bloc.length<=1100?bloc.trim():paragraphes.slice(0,2).join('\n\n'));
+      }else if(selection?.test(titre))principaux.push(bloc.trim());
       else if(!redaction)complements.push({chemin,titre,texte:bloc});
     }
     // Si une refonte du skill renomme ses titres, conserver la méthode au lieu de la perdre.
@@ -40,7 +44,7 @@ function selectionner(exercice,fichiers,sources,sujet=''){
   }
   let restant=9000;
   const pertinence=c=>[...termes(c.titre)].filter(m=>!communs.has(m)&&mots.has(m)).length;
-  for(const c of complements.map(c=>({...c,score:pertinence(c)})).filter(c=>c.score).sort((a,b)=>b.score-a.score)){
+  for(const c of complements.map(c=>({...c,score:pertinence(c)})).filter(c=>c.score).sort((a,b)=>b.score-a.score||Number(!!b.reference)-Number(!!a.reference))){
     if(c.texte.length>restant)continue;
     if(!resultat.has(c.chemin))resultat.set(c.chemin,[]);
     resultat.get(c.chemin).push(c.texte.trim());
