@@ -979,6 +979,7 @@ window.tjdDialogues = (function () {
 
       var banner = el('div', offrePartiels ? 'urgency-banner urgency-banner--partiels' : 'urgency-banner');
       banner.id = 'urgencyBanner';
+      if (b.theme === 'noel') banner.classList.add('urgency-banner--noel');
       if (offrePartiels && nomPage === 'formations' && document.getElementById('a-l-unite')) {
         banner.classList.add('urgency-banner--sur-catalogue');
         lien = '#a-l-unite';

@@ -2001,6 +2001,35 @@ html[data-theme="dark"] .mobile-nav__quick-btn:active { background: rgba(255,255
   .urgency-banner__dot { animation: none }
 }
 
+/* Noël, bandeau de présentation du cadeau pour les parents. */
+html .urgency-banner.urgency-banner--noel {
+  background: linear-gradient(110deg, #123f38, #20564b 58%, #103c37);
+  border-bottom-color: #cfb679;
+}
+.urgency-banner--noel .urgency-banner__dot { display: none; }
+.urgency-banner--noel .urgency-banner__label-strong {
+  color: #fff5dc;
+  font-family: Spectral, Georgia, serif;
+  font-size: 1.12rem;
+}
+.urgency-banner--noel .urgency-banner__chip {
+  padding: 0;
+  color: #fff8e9;
+  background: transparent;
+  border: 0;
+}
+.urgency-banner--noel .urgency-banner__cta {
+  padding: 4px 12px;
+  border-radius: 5px;
+  color: #173d31;
+  background: #fae5ac;
+  text-decoration: none;
+}
+.urgency-banner--noel .urgency-banner__link:hover .urgency-banner__cta,
+.urgency-banner--noel .urgency-banner__link:focus-visible .urgency-banner__cta {
+  background: #fff2ce;
+}
+
 /* Offre partiels, déclinaison verte du bandeau saisonnier. */
 html .urgency-banner.urgency-banner--partiels {
   --temps-restant: 100%;

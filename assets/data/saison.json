@@ -1,18 +1,18 @@
 {
   "_mode_emploi": "Fichier unique de la bascule saisonnière, lu par assets/js/main.js (section 4). Mis à jour chaque lundi par la routine bascule-saisonniere-tjd. Si ce fichier manque, est mal formé ou si periode.fin est passée, le site garde son affichage par défaut. Tout texte ici est lu par des étudiants et passe par le skill redaction-julien. Compte à rebours seulement vers une date réelle (compte_a_rebours_fin au format ISO), sinon null. Le bandeau s'affiche seulement sur les pages de bandeau.afficher_sur (accueil et pages methode-*, décision du 01/10/2026 pour laisser les pages de vente à la fiche), un « * » final vaut préfixe. Format avancé (main.js depuis le 23/10/2026) : une liste « periodes » à la racine, chaque élément portant ses propres periode, bandeau, accueil et bouton_collant ; la page affiche le premier élément dont debut et fin contiennent le jour, ce qui fait basculer à minuit sans attendre la routine. Sans liste, l'ancien format à une seule période reste lu, debut compris. Les clics du bandeau et du bouton collant partent dans Matomo, catégorie « saison », actions « clic-bandeau » et « clic-bouton-collant », libellé = periode.id.",
   "periode": {
-    "id": "2026-s1-partiels-decembre",
-    "nom": "Première vague de partiels, fiches complètes et Pack Ultra S1",
-    "debut": "2026-11-16",
-    "fin": "2026-12-13"
+    "id": "2026-noel-pack-ultra",
+    "nom": "Le Pack Ultra offert pour Noël",
+    "debut": "2026-12-14",
+    "fin": "2026-12-24"
   },
   "bandeau": {
     "actif": true,
-    "etiquette_forte": "Les fiches complètes de droit",
-    "etiquette": ", toute la matière du semestre dans un seul PDF pour tes partiels",
-    "puce": null,
-    "bouton": "Voir les fiches",
-    "lien": "formations.html",
+    "etiquette_forte": "🎁 Ton Pack Ultra pour Noël ?",
+    "etiquette": null,
+    "puce": "Des fiches et des corrigés pour ton semestre.",
+    "bouton": "Montrer le pack à mes parents",
+    "lien": "parents.html",
     "compte_a_rebours_fin": null,
     "compte_a_rebours_libelle": null,
     "masquer_sur": [
@@ -23,18 +23,11 @@
     "afficher_sur": [
       "accueil",
       "methode-*"
-    ]
+    ],
+    "theme": "noel"
   },
   "accueil": null,
-  "bouton_collant": {
-    "pages": [
-      "accueil"
-    ],
-    "titre": "Le Pack Ultra du semestre 1",
-    "sous_titre": "Payable en 3 fois sans frais",
-    "libelle": "Voir le pack →",
-    "lien": "pack-ultra.html"
-  },
+  "bouton_collant": null,
   "periodes": [
     {
       "periode": {
@@ -72,6 +65,36 @@
         "libelle": "Voir le pack →",
         "lien": "pack-ultra.html"
       }
+    },
+    {
+      "periode": {
+        "id": "2026-noel-pack-ultra",
+        "nom": "Le Pack Ultra offert pour Noël",
+        "debut": "2026-12-14",
+        "fin": "2026-12-24"
+      },
+      "bandeau": {
+        "actif": true,
+        "etiquette_forte": "🎁 Ton Pack Ultra pour Noël ?",
+        "etiquette": null,
+        "puce": "Des fiches et des corrigés pour ton semestre.",
+        "bouton": "Montrer le pack à mes parents",
+        "lien": "parents.html",
+        "compte_a_rebours_fin": null,
+        "compte_a_rebours_libelle": null,
+        "masquer_sur": [
+          "formations",
+          "pack-ultra",
+          "parents"
+        ],
+        "afficher_sur": [
+          "accueil",
+          "methode-*"
+        ],
+        "theme": "noel"
+      },
+      "accueil": null,
+      "bouton_collant": null
     }
   ]
 }

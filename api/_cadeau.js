@@ -85,14 +85,14 @@ function nomEnPhrase(nom) {
 function descriptionProduitCadeau(produit, cadeau, nombreEcheances) {
   // Même décompte que le tableau de parents.html (31 documents pour L1 S1).
   const nombre = Array.isArray(produit.inclus) ? produit.inclus.length : (produit.blobs || []).length;
-  const moment = nombreEcheances ? "dès le premier paiement" : "dès le paiement validé";
-  return `Cadeau pour ${cadeau.email}, qui reçoit les ${nombre} ressources du pack par email ${moment} et les garde à vie avec leurs mises à jour.`;
+  const moment = nombreEcheances ? "Dès le premier paiement" : "Dès que le paiement est validé";
+  return `${moment}, un email est envoyé à ${cadeau.email}. Il contient le lien vers Mon compte. Votre enfant y retrouve les ${nombre} ressources du pack et les garde à vie avec leurs mises à jour.`;
 }
 
 function messagePaiementCadeau(cadeau, produit, nombreEcheances, montantEcheance) {
   const avecMessage = cadeau.message ? ", avec votre message" : "";
   if (!nombreEcheances) {
-    return `Dès que le paiement est validé, le pack part par email chez ${cadeau.email}${avecMessage}. `
+    return `Votre enfant reçoit le lien vers Mon compte à l’adresse ${cadeau.email}${avecMessage}. `
       + "Vous recevez de votre côté une confirmation d'achat.";
   }
   const total = montantEcheance * nombreEcheances;
@@ -100,7 +100,7 @@ function messagePaiementCadeau(cadeau, produit, nombreEcheances, montantEcheance
     ? ` et ${euros(montantEcheance)} dans un mois`
     : `, puis ${euros(montantEcheance)} chacun des deux mois suivants`;
   return `Vous payez ${euros(montantEcheance)} aujourd'hui${suite}, soit ${euros(total)} au total. `
-    + `Les prélèvements s'arrêtent ensuite automatiquement. Le pack, lui, part en entier chez ${cadeau.email} dès le premier paiement${avecMessage}.`;
+    + `Les prélèvements s'arrêtent ensuite automatiquement. Dès le premier paiement, votre enfant reçoit le lien vers Mon compte à l’adresse ${cadeau.email}${avecMessage}.`;
 }
 
 // Applique le cadeau aux paramètres Checkout finaux (paiement unique ou abonnement borné).
@@ -250,8 +250,8 @@ function construireEmailParent({ cadeau, produits, metadata, montantCentimes, co
 
   const sujet = `Votre cadeau est bien parti chez ${cadeau.prenom || cadeau.email}`;
   const titre = "Votre cadeau est bien parti";
-  const annonce = `Merci pour votre achat. Vous avez offert ${nomsPack} à ${destinataire}, `
-    + `et je viens de lui envoyer le pack par email${cadeau.message ? ", accompagné de votre message" : ""}.`;
+  const annonce = `Merci pour votre achat. Vous avez offert ${nomsPack} à ${destinataire}. `
+    + `Je viens de lui envoyer le lien vers Mon compte par email${cadeau.message ? ", accompagné de votre message" : ""}.`;
   let paiement = "";
   if (nombreEcheances && montantEcheance) {
     const suite = nombreEcheances === 2
@@ -268,13 +268,23 @@ function construireEmailParent({ cadeau, produits, metadata, montantCentimes, co
   const indesirables = "Si l'email du cadeau n'apparaît pas dans sa boîte de réception, il se trouve sans doute dans ses courriers indésirables.";
   const contact = "Pour toute question, vous pouvez me joindre sur WhatsApp au +33 6 05 41 85 21.";
 
-  const paragraphes = ["Bonjour,", annonce, paiement, reduction, acces, indesirables, contact].filter(Boolean);
-  const html = gabarit(titre, paragraphes
-    .map((p) => `<p style="${STYLE_P}">${p === annonce
-      ? echapperHtml(p).replace(echapperHtml(nomsPack), `<strong>${echapperHtml(nomsPack)}</strong>`)
-      : echapperHtml(p)}</p>`)
-    .join("\n          "));
-  const texte = `${paragraphes.join("\n\n")}\n\nJulien, TrajectoireDroit`;
+  const paragraphes = [
+    ["Bonjour,"],
+    [annonce, nomsPack, "le lien vers Mon compte"],
+    [paiement, nombreEcheances && montantEcheance ? euros(montantEcheance * nombreEcheances) : euros(montantCentimes)],
+    [reduction],
+    [acces, cadeau.email],
+    [indesirables, "courriers indésirables"],
+    [contact],
+  ].filter(([paragraphe]) => paragraphe);
+  const html = gabarit(titre, paragraphes.map(([paragraphe, ...passages]) => {
+    let contenu = echapperHtml(paragraphe);
+    for (const passage of passages) {
+      contenu = contenu.replace(echapperHtml(passage), (texte) => `<strong>${texte}</strong>`);
+    }
+    return `<p style="${STYLE_P}">${contenu}</p>`;
+  }).join("\n          "));
+  const texte = `${paragraphes.map(([paragraphe]) => paragraphe).join("\n\n")}\n\nJulien, TrajectoireDroit`;
   return { sujet, html, texte };
 }
 

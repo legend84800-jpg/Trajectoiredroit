@@ -163,7 +163,7 @@ test("la session Stripe d'un cadeau porte l'étudiant en metadata et parle au pa
   assert.equal(params.custom_fields, undefined, "le cadeau garde les champs natifs du paiement");
   assert.match(params.custom_text.submit.message, /lea\.martin@example\.com/);
   assert.match(params.custom_text.submit.message, /Vous recevez/);
-  assert.match(params.line_items[0].price_data.product_data.description, /^Cadeau pour lea\.martin@example\.com/);
+  assert.match(params.line_items[0].price_data.product_data.description, /lea\.martin@example\.com\. Il contient le lien vers Mon compte\. Votre enfant y retrouve les 31 ressources/);
   assert.equal(params.cancel_url, "https://trajectoiredroit.com/parents.html#offrir");
   assert.match(options.idempotencyKey, /-cadeau$/);
 });
@@ -184,7 +184,7 @@ test("un cadeau payé en 3 fois reste un abonnement borné et garde le cadeau", 
   assert.equal(params.subscription_data.metadata.echeances, "3");
   assert.match(params.custom_text.submit.message, /76,33 € aujourd'hui/);
   assert.match(params.custom_text.submit.message, /228,99 € au total/);
-  assert.match(params.custom_text.submit.message, /etudiant@example\.com dès le premier paiement\./);
+  assert.match(params.custom_text.submit.message, /Dès le premier paiement, votre enfant reçoit le lien vers Mon compte à l’adresse etudiant@example\.com\./);
   assert.ok(!/tu reçois/i.test(params.custom_text.submit.message));
 });
 
@@ -329,6 +329,7 @@ test("la confirmation au parent vouvoie, détaille les échéances et ne contien
     codePromo: null,
   });
   assert.equal(email.sujet, "Votre cadeau est bien parti chez Léa");
+  assert.match(email.html, /<strong>le lien vers Mon compte<\/strong>/);
   assert.match(email.texte, /payer en 3 fois/);
   assert.match(email.texte, /79,66 €/);
   assert.match(email.texte, /238,98 € au total/);
