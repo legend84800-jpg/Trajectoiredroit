@@ -640,6 +640,22 @@ window.tjdDialogues = (function () {
       try { if (window.gtag) gtag('event', 'apercu_zoom', { image: lien.pathname.split('/').pop() }); } catch (_) {}
     });
     modal.addEventListener('click', function (e) {
+      var lienCorrige = e.target.closest('a[data-debut-corrige]');
+      if (lienCorrige && lienCorrige.pathname === window.location.pathname &&
+          !e.button && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+        var introduction = document.getElementById('introduction');
+        if (introduction) {
+          e.preventDefault();
+          var etatPage = { ...window.history.state };
+          delete etatPage.tjdApercu;
+          window.history.replaceState(etatPage, '', '#introduction');
+          window.tjdDialogues.fermer(modal);
+          introduction.setAttribute('tabindex', '-1');
+          introduction.focus({ preventScroll: true });
+          introduction.scrollIntoView();
+          return;
+        }
+      }
       var cas = e.target.closest('[data-lire-cas]');
       if (cas && !retourEnCours && !viewer.classList.contains('open')) {
         ajouterHistorique({ type: 'cas', index: Array.from(triggers).indexOf(offreGalerie), page: 0 });

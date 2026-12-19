@@ -20,14 +20,15 @@ function rendrePlan(id, groupes) {
   const plan = plans[id];
   let index = 0;
   const sections = groupes.map(groupe => {
-    const liste = (groupe.majeures ?? groupe.titres).map(([numero, nom]) => {
+    const liste = (groupe.majeures ?? groupe.titres).map(([numero, nom, corrige]) => {
       const repere = numero ? `<span class="apercu-plan__numero">${echapper(numero)}.</span> ` : '';
       if (!plan.nombre) return `<li>${repere}<span>${echapper(nom)}</span></li>`;
       const page = plan.debuts?.[index++];
       const numeroPage = page ? `<span class="apercu-plan__page">p. ${page}</span>` : '';
       const bouton = index === 1 && plan.extraits && plan.planY
         ? `<button type="button" class="apercu-plan__brouillon" aria-haspopup="dialog" data-brouillon="${echapper(plan.extraits[0])}" data-position="${plan.planY}">Voir le plan du premier sujet</button>` : '';
-      return `<li><span class="apercu-plan__sujet">${echapper(nom)}${bouton}</span>${numeroPage}</li>`;
+      const lien = corrige ? `<br><a data-debut-corrige href="/${echapper(corrige.page)}#introduction">${echapper(corrige.libelle)}</a>` : '';
+      return `<li><span class="apercu-plan__sujet">${echapper(nom)}${bouton}${lien}</span>${numeroPage}</li>`;
     }).join('\n');
     const titre = groupe.titre;
     const enTete = titre ? `<h4>${echapper(titre)}</h4>\n` : '';

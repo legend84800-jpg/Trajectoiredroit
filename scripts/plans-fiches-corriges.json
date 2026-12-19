@@ -2423,7 +2423,11 @@
           ],
           [
             "",
-            "« Y a-t-il des limites à la révision des constitutions ? »"
+            "« Y a-t-il des limites à la révision des constitutions ? »",
+            {
+              "page": "dissertation-limites-revision-constitution-corrigee.html",
+              "libelle": "Lire le début du corrigé sur la révision"
+            }
           ],
           [
             "",
@@ -2447,7 +2451,11 @@
           ],
           [
             "",
-            "« Le régime parlementaire rationalisé fait-il du Parlement un pouvoir rationné ? »"
+            "« Le régime parlementaire rationalisé fait-il du Parlement un pouvoir rationné ? »",
+            {
+              "page": "dissertation-regime-parlementaire-rationalise-corrigee.html",
+              "libelle": "Lire le début du corrigé sur le régime parlementaire"
+            }
           ],
           [
             "",
@@ -2571,7 +2579,11 @@
           ],
           [
             "",
-            "« Les lois fondamentales du royaume »"
+            "« Les lois fondamentales du royaume »",
+            {
+              "page": "dissertation-lois-fondamentales-du-royaume-corrigee.html",
+              "libelle": "Lire le début du corrigé sur les lois fondamentales du royaume"
+            }
           ],
           [
             "",
@@ -2587,7 +2599,11 @@
           ],
           [
             "",
-            "« L’héritage politique et juridique de Rome dans la tradition juridique française »"
+            "« L’héritage politique et juridique de Rome dans la tradition juridique française »",
+            {
+              "page": "dissertation-heritage-droit-romain-corrigee.html",
+              "libelle": "Lire le début du corrigé sur l’héritage du droit romain"
+            }
           ],
           [
             "",
@@ -2719,11 +2735,19 @@
           ],
           [
             "",
-            "« La loi est-elle encore l’expression de la volonté générale ? »"
+            "« La loi est-elle encore l’expression de la volonté générale ? »",
+            {
+              "page": "dissertation-sur-la-loi-volonte-generale-corrigee.html",
+              "libelle": "Lire le début du corrigé sur la volonté générale"
+            }
           ],
           [
             "",
-            "« La jurisprudence est-elle une source de droit ? »"
+            "« La jurisprudence est-elle une source de droit ? »",
+            {
+              "page": "exemple-dissertation-juridique-corrigee.html",
+              "libelle": "Lire le début du corrigé sur la jurisprudence"
+            }
           ],
           [
             "",
