@@ -123,7 +123,13 @@ def verifier_signature(
     # La route qui signe les liens contrôle déjà l'indice dans le catalogue.
     if blob_index < 0:
         raise ValueError("Fichier invalide")
-    if session_id and (not session_id.startswith("cs_") or len(session_id) > 255):
+    replay_manuel = (
+        session_id.startswith("manuel-")
+        and produit_id == "stage-methode-replay-sept2026"
+        and blob_index in (0, 1, 2)
+        and source_url == f"{SOURCE_PRIVEE_PREFIX}{produit_id}-seance-{blob_index + 1}.mp4"
+    )
+    if session_id and (len(session_id) > 255 or not (session_id.startswith("cs_") or replay_manuel)):
         raise ValueError("Commande invalide")
     if len(source_url) > 500 or len(nom_produit) > 160 or len(nom_fichier) > 180:
         raise ValueError("Paramètres trop longs")

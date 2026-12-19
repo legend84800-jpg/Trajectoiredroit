@@ -404,3 +404,19 @@ class PersonnalisationPdfTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReplaysStage(unittest.TestCase):
+    def test_acces_manuel(self):
+        produit = "stage-methode-replay-sept2026"
+        for i in range(3):
+            src = f"r2://tjd/{produit}-seance-{i + 1}.mp4"
+            args = ("manuel-test", src, produit, src.split("/")[-1])
+            sig = generer_signature_personnalisation(produit, i, 100, *args, "test")
+            verifier_signature(produit, i, 100, sig, "test", *args, maintenant=50)
+            with self.assertRaises(PermissionError):
+                verifier_signature(produit, i, 100, "0" * 64, "test", *args, maintenant=50)
+            with self.assertRaises(PermissionError):
+                verifier_signature(produit, i, 100, sig, "test", *args, maintenant=101)
+            with self.assertRaises(ValueError):
+                verifier_signature("autre", i, 100, sig, "test", *args, maintenant=50)
