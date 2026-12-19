@@ -993,8 +993,8 @@ test('le plafond baisse pour le lot uniquement et le serveur conserve toutes les
   assert.equal(appels.length,2);
   assert.equal(appels[0].max_tokens,24000);
   assert.equal(appels[1].max_tokens,38000);
-  assert.match(appels[0].system,/750 mots chacun/);
-  assert.doesNotMatch(appels[1].system,/4500 mots/);
+  assert.match(appels[0].system,/380 mots chacun/);
+  assert.doesNotMatch(appels[1].system,/2280 mots/);
   for(const p of appels){
     assert.match(p.system,/exemples_tjd/);
     assert.match(p.system,/Vérifie que la conclusion/);

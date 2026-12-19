@@ -13,14 +13,14 @@ test('une longue source et une demande ordinaire ne réduisent pas la réponse',
     assert.ok(grille(ex,'corriger').some(x=>x.includes('barème')));
   }
   assert.equal(dimensionner('sujets','rediger','','Propose 10 sujets de dissertation'),null);
-  assert.equal(dimensionner('cas','rediger','','Résous deux cas pratiques.'),null);
+  assert.equal(dimensionner('cas','rediger','','Résous un cas pratique.'),null);
 });
 test('une production trop volumineuse garde de la place pour chaque sujet',()=>{
   const lot=Array.from({length:6},(_,i)=>'Sujet '+(i+1)+' : une question.').join('\n');
   assert.equal(dimensionner('cas','rediger',lot,'Traite tous les sujets.').nb,6);
   assert.equal(dimensionner('cas','rediger',lot,'Traite uniquement le premier.'),null);
   assert.equal(dimensionner('cas','rediger',lot,'Réponds au sujet 3'),null);
-  assert.equal(dimensionner('cas','rediger','','Résous les six cas pratiques.').parSujet,750);
+  assert.equal(dimensionner('cas','rediger','','Résous les six cas pratiques.').parSujet,380);
   assert.equal(dimensionner('sujets','rediger','','Crée 100 sujets.').nb,100);
   assert.ok(dimensionner('dissertation','rediger','','Rédige une réponse de 30 pages.'));
   assert.equal(dimensionner('dissertation','corriger',lot,'Corrige ces copies.').nb,6);
@@ -46,4 +46,17 @@ test('nettoyage local sans toucher aux citations de la copie',()=>{
 test('un plan ne peut pas répéter deux fois un exemple privé entier',()=>{
   const texte='Un exemple de méthode. '.repeat(9);
   assert.throws(()=>verifier(texte,{exercice:'commentaire',exemples:[{texte}]}),/exemple_reproduit/);
+});
+
+test('seuil de huit pages de réponse, cible de six pages',()=>{
+  for(const ex of ['cas','commentaire','fiche','dissertation','sujets','fiche-detaillee','fiche-complete']){
+    const taille=q=>dimensionner(ex,'rediger','',q);
+    for(const q of ['Rédige 7 pages','7 pages','Résume ces 8 pages','Analyse le PDF de 8 pages','Rédige 3039 mots','Rédige une réponse à partir du document de 8 pages','Résume ce cours de 30 pages','Rédige le commentaire d’arrêt complet.']){
+      assert.equal(taille(q),null,q);
+    }
+    for(const q of ['8 pages','huit pages','Résume ce document en 8 pages','20 pages','Rédige 3040 mots','Rédige une réponse de huit pages','Fais une fiche de 8 pages','Résume ce cours de 30 pages en 8 pages']){
+      assert.equal(taille(q)?.mots,2280,q);
+    }
+  }
+  assert.equal(dimensionner('cas','rediger','','Résous deux cas pratiques.').parSujet,1140);
 });
