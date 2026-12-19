@@ -27,7 +27,7 @@ function rendrePlan(id, groupes) {
       const numeroPage = page ? `<span class="apercu-plan__page">p. ${page}</span>` : '';
       const bouton = index === 1 && plan.extraits && plan.planY
         ? `<button type="button" class="apercu-plan__brouillon" aria-haspopup="dialog" data-brouillon="${echapper(plan.extraits[0])}" data-position="${plan.planY}">Voir le plan du premier sujet</button>` : '';
-      const lien = corrige ? `<br><a data-debut-corrige href="/${echapper(corrige.page)}#introduction">${echapper(corrige.libelle)}</a>` : '';
+      const lien = corrige ? `<a data-debut-corrige href="/${echapper(corrige.page)}#introduction">${echapper(corrige.libelle)}</a>` : '';
       return `<li><span class="apercu-plan__sujet">${echapper(nom)}${bouton}${lien}</span>${numeroPage}</li>`;
     }).join('\n');
     const titre = groupe.titre;

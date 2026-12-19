@@ -5062,6 +5062,10 @@ html[data-theme="dark"] .tag-high  { color: #34D399; }
 .apercu-choix-plan[data-recueil] { flex-wrap: wrap; align-items: center }
 .apercu-choix-plan[data-recueil] button { min-width: 0; text-align: left; line-height: 1.4; white-space: normal; padding-block: 7px }
 .apercu-plan__sujet { flex: 1; min-width: 0 }
+.apercu-plan__sujet a[data-debut-corrige] {
+  display: block; width: fit-content; min-height: 44px; padding-block: 9px;
+  color: var(--navy); text-decoration: underline; text-underline-offset: .15em
+}
 .apercu-plan__page { font-weight: 700; color: var(--navy); white-space: nowrap; font-variant-numeric: tabular-nums }
 .apercu-plan__brouillon {
   display: block; width: fit-content; max-width: 100%; margin: 10px 0 6px; min-height: 44px;
