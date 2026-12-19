@@ -971,3 +971,33 @@ test('les demandes partielles conservent le sujet et changent seulement les ress
     assert.match(p.system,/Rédaction Julien/);
   }
 });
+
+test('le plafond baisse pour le lot uniquement et le serveur conserve toutes les pièces',async()=>{
+  const appels=[];
+  const gen=charger('api/_portalis-generation.js',{
+    './_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async n=>{
+      if(n==='portalis_etat')return {actif:true};
+      if(n==='portalis_reserver')return {code:'reservee',formule:'portalis'};
+      return true;
+    }},
+    './_portalis-exemples':{exemples:async()=>[{texte:'Exemple réservé à la préparation de la méthode.'}]},
+  },{fetch:async(url,opts)=>{
+    if(url.endsWith('count_tokens'))return Response.json({input_tokens:2500});
+    appels.push(JSON.parse(opts.body));
+    return Response.json({stop_reason:'end_turn',content:[{type:'text',text:'En droit, la règle exige une preuve. En l’espèce, elle manque. La demande échoue donc.'}],usage:{input_tokens:100,output_tokens:70}});
+  }});
+  const texte='Le sujet fourni doit être conservé dans chaque appel.';
+  for(const question of ['Résous ces six cas pratiques.','Résous ce cas pratique.']){
+    await gen.generer({demandeId:ID,exercice:'cas',texte,question},USER);
+  }
+  assert.equal(appels.length,2);
+  assert.equal(appels[0].max_tokens,24000);
+  assert.equal(appels[1].max_tokens,38000);
+  assert.match(appels[0].system,/750 mots chacun/);
+  assert.doesNotMatch(appels[1].system,/4500 mots/);
+  for(const p of appels){
+    assert.match(p.system,/exemples_tjd/);
+    assert.match(p.system,/Vérifie que la conclusion/);
+    assert.ok(p.messages[0].content.includes(texte));
+  }
+});
