@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>Les lois fondamentales du royaume, dissertation corrigée</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="Dissertation corrigée d’histoire du droit L1 sur les lois fondamentales du royaume. Tu lis l’analyse du sujet, puis l’introduction et la partie I rédigées.">
+  <link rel="canonical" href="https://trajectoiredroit.com/dissertation-lois-fondamentales-du-royaume-corrigee.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Les lois fondamentales du royaume, dissertation corrigée">
+  <meta property="og:description" content="Dissertation corrigée d’histoire du droit L1 sur les lois fondamentales du royaume. Tu lis l’analyse du sujet, puis l’introduction et la partie I rédigées.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/dissertation-lois-fondamentales-du-royaume-corrigee.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/dissertation-lois-fondamentales-du-royaume-corrigee.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Les lois fondamentales du royaume, dissertation corrigée">
+  <meta name="twitter:description" content="Dissertation corrigée d’histoire du droit L1 sur les lois fondamentales du royaume. Tu lis l’analyse du sujet, puis l’introduction et la partie I rédigées.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/dissertation-lois-fondamentales-du-royaume-corrigee.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Les lois fondamentales du royaume, dissertation corrigée",
+      "description": "Dissertation corrigée d’histoire du droit L1 sur les lois fondamentales du royaume. Tu lis l’analyse du sujet, puis l’introduction et la partie I rédigées.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Dissertation corrigée d’histoire du droit L1 sur les lois fondamentales du royaume"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/dissertation-lois-fondamentales-du-royaume-corrigee.html"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/dissertation-lois-fondamentales-du-royaume-corrigee.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Les lois fondamentales du royaume",
+          "item": "https://trajectoiredroit.com/dissertation-lois-fondamentales-du-royaume-corrigee.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qu’est-ce qu’une loi fondamentale du royaume de France ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Une loi fondamentale du royaume est une règle de coutume (une règle que la répétition rend obligatoire sans qu’un texte l’ait créée) qui fixe la transmission de la couronne et ce que le roi peut en faire sous l’Ancien Régime. Le roi ne peut ni la créer ni la supprimer, et elle s’impose à lui."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelles sont les lois fondamentales du royaume de France ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les juristes s’accordent surtout sur deux groupes de règles. Le premier fixe comment la couronne passe d’un roi à son successeur, par hérédité, au fils aîné et avec l’exclusion des femmes, et il interdit au roi de céder la couronne. Le second protège le domaine, soit les terres et les revenus de la couronne, car l’édit de Moulins de 1566 interdit en principe de les vendre ou de les donner. Selon les juristes, la liste s’étend toutefois à la catholicité du roi (l’obligation d’être catholique), que l’arrêt Lemaistre de 1593 évoque en demandant d’exécuter les arrêts « pour la déclaration d’un roi catholique et français », et à d’autres règles sur le fonctionnement du royaume."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Les lois fondamentales du royaume forment-elles une constitution ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Elles ressemblent à une constitution, parce qu’elles organisent la transmission du pouvoir suprême et s’imposent au roi. Elles s’en distinguent toutefois, car aucun texte unique ne les écrit et aucune procédure ne les révise."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=a4ca1e5b">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="exodroit.html" role="menuitem"><span aria-hidden="true">🤖</span> ExoDroit IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 199 € au lieu de 209,83 €, 5 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-5 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 32 ressources, 199 € au lieu de 394,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">394,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 38 ressources, 229 € au lieu de 479,62 €, 52 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-52 %</span></span>
+                    <span class="megamenu__pack-tile-meta">38 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">479,62 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#une-seance" role="menuitem" data-formule-cours="formule-cours-1">
+              <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span>
+              <span><strong>1 séance</strong> <small>104 €</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
+            <a class="dropdown__item" href="ambassadeurs.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-target"/></svg></span><span><strong>Devenir ambassadeur</strong></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="exodroit.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>ExoDroit IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="ambassadeurs.html"><span class="mobile-nav__item-icon" aria-hidden="true">🤝</span><span>Devenir ambassadeur</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">Les lois fondamentales du royaume, dissertation corrigée</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">La dissertation « Les lois fondamentales du royaume » se traite en deux parties. La première montre que ces règles de coutume, nées de crises politiques, s’imposent au roi, car il les trouve établies quand il devient roi. La seconde montre pourtant qu’elles protègent la couronne sans donner aux habitants du royaume le moindre droit contre le roi. Tu lis l’analyse du sujet, l’introduction et la partie I de la copie, avec les textes à citer et les erreurs d’examen.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--primary btn--lg" href="#sujet">L’analyse du sujet →</a>
+<a class="btn btn--outline btn--lg" href="#plan">Le plan détaillé</a>
+</div>
+<div data-tjd-pdf-offert="exercice" data-id="dissertation-lois-fondamentales-du-royaume-corrigee" data-titre="Le sujet et son corrigé en PDF" data-texte="Je t’envoie par email « Dissertation corrigée sur les lois fondamentales du royaume ». Le PDF contient le sujet et sa correction complète. Tu peux donc traiter l’exercice sur papier, puis comparer ta copie avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-revision-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/exercices-20260923/dissertation-hist-droit-l1.webp" alt="Couverture du PDF de dix dissertations corrigées d’histoire du droit L1 S1, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async">
+</div>
+<div>
+<h2 class="conversion-offer__title" id="offre-revision-titre">Histoire du droit L1 S1, dix dissertations corrigées</h2>
+<p class="conversion-offer__summary">Le PDF réunit dix sujets de dissertation du premier semestre, corrigés en entier. Chaque sujet commence par l’analyse du sujet, la problématique et le plan au brouillon, puis vient la copie modèle rédigée, avec son introduction et ses deux parties. La dissertation « Les lois fondamentales du royaume » en est le troisième sujet, et la copie de cette page en reprend le début.</p>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/dissertation-hist-droit-l1/eb836d56beaa-p001.webp","assets/apercus/recueils-20261115/dissertation-hist-droit-l1/eb836d56beaa-p002.webp","assets/apercus/recueils-20261115/dissertation-hist-droit-l1/eb836d56beaa-p003.webp","assets/apercus/recueils-20261115/dissertation-hist-droit-l1/eb836d56beaa-p004.webp"]' data-apercu-title="Dissertations corrigées Histoire du droit L1 S1" data-apercu-price="14,99 €" data-apercu-cta="dissertation-hist-droit-l1" data-apercu-sub="Le sommaire, puis le brouillon du premier sujet et le début de sa copie modèle."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des dissertations corrigées</button>
+<div class="conversion-offer__choices">
+<div class="conversion-offer__option"><button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="dissertation-hist-droit-l1">Dissertations corrigées · 14,99 €</button><p class="conversion-offer__objectif">Pour viser plus de 15/20 en dissertation</p></div>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="fiche-hist-droit-l1">Fiche complète · 14,99 €</button><p class="conversion-offer__objectif">Pour connaître le cours d’histoire du droit parfaitement</p></div>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="pack-l1-revision">Les 8 fiches de L1 · 87 €</button><p class="conversion-offer__objectif">Pour viser le top 15 de ta promotion</p></div>
+</div>
+<p class="conversion-offer__note">Paiement sécurisé. Pour revoir le cours avant de rédiger, ajoute la fiche complète présentée plus bas dans la page.</p>
+<div data-tjd-avis data-matiere="hist-droit-l1"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="sujet">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#sujet-titre">Que demande le sujet ?</a></li>
+<li><a href="#introduction">L’introduction rédigée en sept étapes</a></li>
+<li><a href="#plan">Le plan détaillé</a></li>
+<li><a href="#arrets">Les textes et les décisions à citer, avec leur place</a></li>
+<li><a href="#copie">La première partie de la copie rédigée</a></li>
+<li><a href="#erreurs">Les erreurs qui font perdre des points</a></li>
+<li><a href="#autres">Adapter ce plan à un autre sujet</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/dissertation-lois-fondamentales-du-royaume-corrigee.webp" srcset="assets/blog/dissertation-lois-fondamentales-du-royaume-corrigee-640.webp 640w, assets/blog/dissertation-lois-fondamentales-du-royaume-corrigee.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Une table de lecture en bois sombre dans une salle d’archives, avec un grand registre ouvert aux pages manuscrites, une liasse de documents nouée d’un ruban bleu nuit, une loupe et des rayonnages de livres reliés en cuir au fond." width="1200" height="675" decoding="async" style="width:100%;height:auto;border-radius:12px"></figure>
+<h2 id="sujet-titre">Comment analyser le sujet « Les lois fondamentales du royaume »</h2>
+<p>Le sujet se réduit au nom d’une notion. Tu construis donc toi-même la question à laquelle ta copie répond. Cette question demande jusqu’où ces règles limitent le roi. Les lois fondamentales limitent réellement le pouvoir du roi, mais seulement à propos de la couronne. Avant d’écrire, tu définis chaque mot, puis tu cherches l’opposition entre deux idées que le sujet contient.</p>
+<h3>Les termes du sujet</h3>
+<p>Le mot « loi » trompe ici, parce qu’une loi est d’habitude un texte écrit et qu’aucun code ne contient ces règles. Une loi fondamentale est une règle de coutume, c’est-à-dire une règle que la répétition rend obligatoire sans qu’un texte l’ait créée.</p>
+<p>Le mot « fondamentale » désigne les règles dont dépend toute la monarchie, parce qu’elles concernent la couronne. La couronne est l’institution royale qui dure d’un roi à l’autre, alors que le roi est une personne qui meurt. Ces règles décident d’abord qui peut devenir roi, puis comment la couronne passe d’un roi à son successeur. Elles décident aussi si le roi peut vendre le domaine de la couronne (les terres et les revenus qui lui sont attachés). Cette règle, l’inaliénabilité, interdit en principe au roi de vendre ou de donner ce domaine.</p>
+<p>Le mot « royaume » désigne l’État que le roi de France dirige sous l’Ancien Régime, de la fin du Moyen Âge à la Révolution. Les lois fondamentales protègent la couronne de cet État, y compris contre le roi lui-même.</p>
+<h3>La délimitation</h3>
+<p>Le sujet couvre l’Ancien Régime, depuis les crises de succession du XIVe siècle jusqu’à la Révolution française. Il laisse de côté les ordonnances, qui forment la législation ordinaire du roi, et l’étude détaillée de l’administration royale.</p>
+<h3>L’opposition qui structure le sujet</h3>
+<p>Deux idées s’opposent. D’un côté, le roi de France est un souverain absolu, ce qui veut dire qu’aucune loi décidée par une autorité humaine ne peut le contraindre. De l’autre, les lois fondamentales s’imposent à lui sans qu’il puisse les changer. Le roi ne peut donc pas choisir son successeur par testament, ni vendre librement une province du domaine de la couronne. Pourtant, ces règles ne protègent que la couronne. Un habitant du royaume arrêté sans jugement ne peut pas les invoquer contre le roi. La question du sujet est donc de savoir jusqu’où va la limite, et qui en profite.</p>
+<h3>Le piège du plan en deux listes</h3>
+<p>Un plan « I. Les règles de succession, II. Les règles sur le domaine » semble complet, car il couvre toutes les règles l’une après l’autre. Il décrit pourtant le contenu des lois fondamentales sans dire si elles limitent le roi. Le plan de cette copie suit donc l’ordre de la démonstration.</p>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="introduction">
+<div class="container container--narrow">
+<div class="prose">
+<h2>L’introduction rédigée en sept étapes</h2>
+<h3>1. L’accroche</h3>
+<p>La capitale est alors tenue par la Ligue catholique, qui refuse Henri de Navarre, le futur Henri IV, parce qu’il est protestant, et qui envisage de donner la couronne à une princesse étrangère. Le 28 juin 1593, par l’arrêt Lemaistre, le Parlement de Paris déclare nuls « tous traités faits et à faire » pour établir sur le trône « prince ou princesse étrangers ». Il les juge contraires à « la loi salique et autres lois fondamentales de l’état », des règles de coutume.</p>
+<h3>2. La présentation du sujet et la définition des termes</h3>
+<p>Les lois fondamentales du royaume sont les règles de coutume qui fixent la transmission de la couronne de France et ce que le roi peut en faire. Le roi ne peut ni les créer ni les supprimer, et elles s’imposent à lui. Il peut en revanche faire et défaire ses ordonnances. Il doit respecter l’ordre de succession et ne peut pas se déclarer propriétaire de la couronne. Les juristes parlent par commodité de constitution coutumière. La comparaison avec une constitution moderne reste toutefois discutable, car aucun texte unique n’écrit ces règles et aucune procédure ne les révise.</p>
+<h3>3. La délimitation du sujet</h3>
+<p>L’analyse porte sur l’Ancien Régime, depuis la formation de ces règles au XIVe siècle jusqu’à la Révolution française. Elle laisse de côté les ordonnances, qui forment la législation ordinaire du roi, et l’étude détaillée de l’administration royale.</p>
+<h3>4. Le contexte</h3>
+<p>Les rois capétiens règnent depuis 987. À partir du XIIIe siècle, leur pouvoir se renforce et le roi se dit souverain, ce qui veut dire qu’il ne reconnaît aucune autorité au-dessus de la sienne dans son royaume. Cette monarchie reste toutefois fragile à chaque changement de règne. Les crises de succession de 1316 et de 1328, puis la guerre de Cent Ans, obligent les juristes à dire qui peut devenir roi et ce que le roi peut faire de sa couronne.</p>
+<h3>5. L’intérêt du sujet</h3>
+<p>Le sujet aide à comprendre l’absolutisme. Les juristes décrivent la monarchie française comme absolue à partir du XVIe siècle, et le roi ne reconnaît aucune loi humaine au-dessus de lui. Il ne peut pas désigner son successeur comme il le souhaite. Jean Bodin, qui définit en 1576 la souveraineté comme une puissance absolue, écrit pourtant que le prince ne peut pas écarter les lois qui concernent l’état du royaume, comme la loi salique, un ancien texte des Francs que les juristes invoquent pour exclure les femmes de la couronne. Le roi absolu reste donc soumis à des règles, ce qui le distingue du despote, qui ne reconnaît aucune règle. Il reste à savoir jusqu’où ces règles limitent le roi.</p>
+<h3>6. La problématique</h3>
+<p>« Dans quelle mesure les lois fondamentales du royaume constituent-elles une véritable limite au pouvoir du roi sous l’Ancien Régime ? »</p>
+<h3>7. L’annonce du plan</h3>
+<p>Les lois fondamentales sont d’abord des règles de coutume qui s’imposent au roi lui-même (I). Leur protection s’arrête toutefois à la couronne, car les habitants du royaume, les sujets du roi, n’en tirent aucun droit contre le roi (II).</p>
+</div>
+</div>
+</section>
+<section class="section" id="plan">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quel plan détaillé pour la dissertation sur les lois fondamentales du royaume ?</h2>
+<p>Dans la partie I, tu établis que les lois fondamentales sont des règles de coutume qui s’imposent au roi. Dans la partie II, tu montres ensuite que cette limite sert la couronne, car les habitants du royaume n’en tirent aucun droit. La dévolution de la couronne est la manière dont elle passe d’un roi à son successeur. Le principe d’indisponibilité interdit au roi de disposer de la couronne comme un propriétaire dispose de son bien..</p>
+<h3>I. Les lois fondamentales, des règles de coutume supérieures à la volonté du roi</h3>
+<h4>A. La coutume comme origine des lois fondamentales</h4>
+<ul>
+<li>Les successions royales de 1316 à 1328 écartent les femmes de la couronne, sans qu’aucun texte ne le prévoie.</li>
+<li>La loi salique, mentionnée par Richard Lescot vers 1358, justifie cette exclusion après coup.</li>
+<li>Le roi trouve ces règles déjà établies quand il devient roi, et il doit les respecter.</li>
+</ul>
+<h4>B. La dévolution de la couronne sous le principe d’indisponibilité</h4>
+<ul>
+<li>Jean de Terrevermeille soutient en 1419 que la volonté personnelle du roi ne suffit pas à supprimer le droit de son successeur.</li>
+<li>L’arrêt Lemaistre du 28 juin 1593 déclare nuls les traités qui établiraient un prince étranger sur le trône.</li>
+<li>L’édit de Marly de 1714, que le Parlement enregistre (inscrit sur son registre) du vivant de Louis XIV, appelle ses fils nés hors mariage à la couronne si les princes nés dans le mariage viennent à manquer, puis l’édit de juillet 1717 le révoque, en reconnaissant que le roi n’est pas libre de disposer de la couronne.</li>
+</ul>
+<h3>II. La protection de la couronne sans garantie pour les sujets</h3>
+<h4>A. L’inaliénabilité du domaine de la couronne, une garantie de la continuité de l’État</h4>
+<h4>B. Une constitution coutumière qui ne protège pas les libertés</h4>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="arrets">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quels textes et quelles décisions citer dans la dissertation, et où les placer ?</h2>
+<p>Dans ta copie, tu présentes chaque texte par son nom et sa date, puis tu dis ce qu’il prévoit ou ce qu’il juge. Le tableau donne les références de ce sujet et la sous-partie où chacune se place.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Les textes et les décisions à citer sur les lois fondamentales du royaume, avec leur place dans le plan" style="overflow-x:auto">
+<table style="width:100%;min-width:760px;border-collapse:collapse">
+<thead><tr><th scope="col">Décision ou texte</th><th scope="col">Ce qu’elle juge ou ce qu’il dit</th><th scope="col">Où la placer</th></tr></thead>
+<tbody>
+<tr><th scope="row">Successions royales de 1316 à 1328</th><td>En 1316, 1322 et 1328, la couronne passe à un parent du roi défunt par les hommes plutôt qu’aux filles des rois défunts ou à un neveu né d’une princesse. Ces précédents posent donc la règle de masculinité.</td><td>I.A</td></tr>
+<tr><th scope="row">Richard Lescot, généalogie de vers 1358</th><td>L’auteur mentionne la loi salique plus de quarante ans après les précédents de 1316. Un passage du texte franc écarte les femmes de l’héritage de la terre salique, et les juristes s’en servent ensuite pour justifier leur exclusion de la couronne.</td><td>I.A</td></tr>
+<tr><th scope="row">Jean de Terrevermeille, écrits de 1419</th><td>Le juriste défend les droits du dauphin, fils du roi, au moment où Paris est tenue par les Bourguignons. Il soutient que le droit du successeur vient des règles propres au royaume, et que la volonté personnelle du roi ne suffit pas à le supprimer.</td><td>I.B</td></tr>
+<tr><th scope="row">Traité de Troyes, 21 mai 1420</th><td>Charles VI reconnaît Henri V d’Angleterre comme son héritier et écarte son fils, le dauphin Charles. Les arguments de Terrevermeille, écrits en 1419, permettent de contester ce traité.</td><td>I.B</td></tr>
+<tr><th scope="row">Parlement de Paris, arrêt Lemaistre, 28 juin 1593</th><td>Les chambres du Parlement réunies ordonnent que « les lois fondamentales de ce royaume soient gardées » et déclarent nuls « tous traités faits et à faire ci-après pour l’établissement de prince ou princesse étrangers », comme faits « au préjudice de la loi salique et autres lois fondamentales de l’état ».</td><td>Introduction et I.B</td></tr>
+<tr><th scope="row">Édit de Marly de juillet 1714, séance du Parlement du 2 septembre 1715, édit de juillet 1717</th><td>En 1714, Louis XIV appelle ses fils légitimés (nés hors mariage et reconnus par lui) à la couronne si les princes légitimes (nés dans le mariage) viennent à manquer, et le Parlement enregistre l’édit le 2 août. Le 2 septembre 1715, le Parlement déclare le duc d’Orléans régent (chargé de gouverner pendant la minorité de Louis XV). L’édit de juillet 1717 révoque celui de 1714 et reconnaît que le roi est « encore moins libre de disposer de notre couronne » que d’aliéner (vendre ou donner) le domaine.</td><td>I.B</td></tr>
+<tr><th scope="row">Édit de Moulins, février 1566</th><td>Le domaine de la couronne ne peut être aliéné que dans deux cas. Le premier est l’apanage des puînés mâles, la part du domaine donnée aux princes cadets de la maison de France, avec retour à la couronne à leur décès sans héritier mâle. Le second est l’aliénation à deniers comptants (contre de l’argent versé aussitôt) pour la nécessité de la guerre, mais avec faculté de rachat perpétuel, qui permet à la couronne de reprendre le bien en remboursant le prix. Les parlements et les chambres des comptes ne doivent donc tenir aucun compte des lettres d’aliénation qui sortent de ces deux cas.</td><td>II.A</td></tr>
+<tr><th scope="row">Décret du 1er décembre 1790, article 8</th><td>Les domaines nationaux « sont et demeurent inaliénables » sans le consentement de la nation. Ils peuvent être vendus en vertu d’un décret formel du corps législatif, sanctionné par le roi.</td><td>II.A</td></tr>
+<tr><th scope="row">André Lemaire (1907) et François Olivier-Martin (1948)</th><td>Lemaire retient une liste très large, qui inclut les États généraux, l’enregistrement et les libertés provinciales. Olivier-Martin relève un accord sur la dévolution de la couronne et l’inaliénabilité du domaine, et des désaccords sur le reste.</td><td>II.B</td></tr>
+<tr><th scope="row">Parlement de Paris, déclaration du 3 mai 1788</th><td>La cour énumère sept lois fondamentales. Elle range parmi elles le droit de la maison régnante au trône et plusieurs garanties individuelles, dont le droit de n’être arrêté que pour être remis aux juges compétents.</td><td>II.B</td></tr>
+<tr><th scope="row">Déclaration des droits de l’homme et du citoyen du 26 août 1789, article 16</th><td>« Toute société dans laquelle la garantie des droits n’est pas assurée, ni la séparation des pouvoirs déterminée, n’a point de Constitution. »</td><td>II.B</td></tr>
+<tr><th scope="row">Constitution du 3 septembre 1791, titre III, chapitre II, section première, article 1</th><td>« La Royauté est indivisible, et déléguée héréditairement à la race régnante de mâle en mâle, par ordre de primogéniture, à l’exclusion perpétuelle des femmes et de leur descendance. »</td><td>II.B</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="container container--narrow">
+<div class="article-produit-inline" data-emplacement="milieu-fiche">
+<img class="article-produit-inline__thumb" src="assets/covers/fiche-hist-droit-l1.webp?v=4654204c" width="60" height="80" alt="Couverture de la fiche complète d’histoire du droit L1 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Fiche complète</p>
+<p class="article-produit-inline__title">Histoire du droit L1 S1</p>
+<p class="article-produit-inline__meta">Une fiche complète présente tout le programme du semestre, chapitre par chapitre. Son chapitre 13 explique chaque loi fondamentale, de la masculinité à la catholicité du roi, avec les textes et les dates. Son chapitre 15 présente la justice royale et les Parlements, et son chapitre 20 les contre-pouvoirs jusqu’en 1789.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="fiche-hist-droit-l1">Acheter la fiche complète · 14,99 €</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="copie">
+<div class="container container--narrow">
+<div class="prose">
+<h2>La première partie de la copie rédigée</h2>
+<h3>I. Les lois fondamentales, des règles de coutume supérieures à la volonté du roi</h3>
+<p>Le roi de France fait les ordonnances et lève les impôts, mais il ne choisit pas qui sera roi après lui. Les règles qui désignent le roi viennent de la coutume, et le roi ne peut pas les changer. L’origine coutumière de ces règles montre d’abord qu’elles échappent à sa volonté (A). Le principe d’indisponibilité de la couronne les protège ensuite contre les choix du roi lui-même (B).</p>
+<h4>A. La coutume comme origine des lois fondamentales</h4>
+<p>Les règles qui désignent le roi naissent souvent de crises de succession, car les grands du royaume et les juristes doivent dire qui peut régner. La solution adoptée devient un précédent. Quand ce précédent se répète, tout le monde le tient pour obligatoire, et une coutume est née. La règle qui exclut les femmes de la couronne, la règle de masculinité, en donne ainsi l’exemple.</p>
+<p>En 1316, Louis X meurt en laissant une fille, Jeanne, et une veuve enceinte. L’enfant à naître est un garçon, Jean Ier, mais il ne vit que quelques jours. Le frère de Louis X, Philippe, prend alors la couronne et devient Philippe V. Aucun texte ne réservait la couronne aux hommes, et pourtant la fille de Louis X est écartée. En 1322, Philippe V meurt à son tour sans fils, et son frère Charles IV lui succède au détriment des filles de Philippe V. Ces deux décisions successives donnent un précédent aux juristes.</p>
+<p>En 1328, Charles IV meurt sans fils. Deux hommes réclament alors la couronne. Philippe de Valois est le cousin du roi défunt, et il descend de Philippe III par les hommes. Le roi d’Angleterre Édouard III est le neveu de Charles IV, car sa mère Isabelle est la sœur du roi défunt. Philippe de Valois obtient la couronne. Ses partisans soutiennent qu’Isabelle ne peut pas transmettre à son fils un droit qu’elle n’a pas elle-même. La règle de masculinité s’appuie donc sur trois décisions politiques successives, de 1316 à 1328.</p>
+<p>Les juristes cherchent ensuite un fondement plus ancien à cette exclusion des femmes. Vers 1358, Richard Lescot mentionne la loi salique dans une généalogie des rois de France. Ce très ancien texte des Francs réunit des règles entre particuliers, et l’un de ses passages écarte les femmes de l’héritage de la terre salique, la terre de la famille. La règle de masculinité existait donc avant l’argument de la loi salique. Cet argument entre cependant dans l’usage, car l’arrêt Lemaistre cite en 1593 « la loi salique et autres lois fondamentales de l’état ».</p>
+<p>Ces exemples expliquent pourquoi le roi ne peut pas changer ces règles. Quand un roi monte sur le trône, il les trouve déjà établies par des précédents qui ne viennent pas de lui. Un roi ne pourrait donc pas décider seul de faire régner une femme ou d’écarter son héritier masculin. La coutume place ainsi les lois fondamentales au-dessus de la volonté du roi, puisqu’elle existe avant lui.</p>
+<h4>B. La dévolution de la couronne sous le principe d’indisponibilité</h4>
+<p>La dévolution de la couronne désigne la façon dont elle passe d’un roi à son successeur. Elle passe par hérédité, au fils aîné du roi (c’est la primogéniture), et à défaut au parent le plus proche par les hommes, de mâle en mâle. Le principe d’indisponibilité veut dire que le roi ne peut pas disposer de la couronne comme un propriétaire dispose de son bien. Il protège ainsi cet ordre contre la volonté du roi. En effet, le roi n’a que l’exercice de la couronne, ce qui veut dire qu’il gouverne le royaume sans posséder la couronne. Il ne peut ni la donner ni la vendre, car elle ne lui appartient pas. Il ne choisit pas non plus son successeur.</p>
+<p>D’abord, le juriste Jean de Terrevermeille donne en 1419 une justification juridique à ce principe. Paris est alors tenue par les Bourguignons, et le dauphin Charles, fils du roi Charles VI, a dû fuir. Terrevermeille soutient que le droit du successeur à la couronne vient des règles propres au royaume, et que la volonté personnelle du roi ne suffit pas à le supprimer. Le traité de Troyes du 21 mai 1420 en fournit un exemple. Charles VI y reconnaît le roi d’Angleterre Henri V comme son héritier et écarte son propre fils. Selon eux, Charles VI n’avait pas le pouvoir de supprimer par sa seule volonté le droit de son fils, et le traité ne pouvait donc pas écarter le dauphin.</p>
+<p>Ensuite, l’arrêt Lemaistre de 1593 défend l’indisponibilité de la couronne contre un projet de la Ligue catholique. Henri III est mort sans enfant en 1589, et l’héritier le plus proche de mâle en mâle est Henri de Navarre, un protestant que la Ligue catholique refuse de reconnaître. Les États de la Ligue examinent alors la candidature de l’infante d’Espagne Isabelle, fille du roi Philippe II. Le Parlement de Paris déclare pourtant nuls les traités qui établiraient sur le trône un prince ou une princesse étrangers, et il ordonne aussi l’exécution de ses arrêts « pour la déclaration d’un roi catholique et français ». L’arrêt interdit ainsi à la Ligue de choisir un prince étranger, sans désigner aucun roi par son nom. Beaucoup de juristes y voient aussi la reconnaissance de la catholicité du roi (l’obligation d’être catholique) comme loi fondamentale, mais les auteurs ne s’accordent pas tous sur ce point.</p>
+<p>Enfin, sous Louis XIV, le roi lui-même modifie l’ordre de succession, pour un temps. Par l’édit de Marly de juillet 1714, il appelle à la couronne ses fils légitimés, le duc du Maine et le comte de Toulouse, deux enfants nés hors mariage que le roi a reconnus. Ils ne régneraient cependant que si tous les princes légitimes (nés dans le mariage) de la maison de Bourbon venaient à manquer. Le Parlement de Paris enregistre cet édit le 2 août 1714, du vivant du roi, ce qui lui donne force obligatoire.</p>
+<p>Après la mort de Louis XIV, le Parlement déclare le 2 septembre 1715 le duc d’Orléans régent, c’est-à-dire chargé de gouverner pendant la minorité de Louis XV. Le duc invoque dans son discours « les lois du royaume » pour réclamer la régence. Au Parlement, les gens du roi (les magistrats qui parlent au nom du roi) relèvent que le testament de Louis XIV ne lui donnait que le titre de chef du conseil de régence. Cette décision règle toutefois seulement la régence, car les fils légitimés gardent leur droit éventuel à la couronne.</p>
+<p>L’édit de juillet 1717, pris au nom du jeune Louis XV sous la Régence, révoque celui de 1714. Le roi y reconnaît qu’il est « encore moins libre de disposer de notre couronne » que d’aliéner le domaine, parce qu’elle « n’est à nous que pour le bien et le salut de l’Etat ». Le texte ajoute que, si la famille royale venait à s’éteindre, « l’État seul auroit droit d’en disposer ». Le roi reconnaît ainsi lui-même, en 1717, que la dévolution de la couronne échappe à sa volonté.</p>
+<p>Du vivant de Louis XIV, rien n’empêche l’édit de 1714, que le Parlement enregistre. En revanche, la règle d’indisponibilité produit son effet après la mort du roi, quand l’édit de juillet 1717 révoque l’édit de 1714 sous un autre roi. Le roi ne peut donc pas modifier durablement la dévolution de la couronne. Les lois fondamentales sont supérieures à sa volonté. Il reste à savoir si elles protègent la couronne seule ou aussi les habitants du royaume (II).</p>
+</div>
+<!-- 19/12/2026 : partie II retirée, corrigé complet par email et dissertations corrigées de la matière -->
+<div data-exercice="dissertation-lois-fondamentales-du-royaume-corrigee" data-titre="Dissertation corrigée sur les lois fondamentales du royaume" data-accroche="La partie II rédigée, offerte par email" data-texte="La page donne l’introduction, le plan et la partie I rédigée. Le PDF envoyé par email contient **la partie II et la conclusion rédigées**, qui répondent à la problématique. Il est **gratuit**." data-bouton="Recevoir la partie II par email" data-tjd-corrige-offert=""></div>
+<aside class="conversion-offer" aria-label="Dissertations corrigées Histoire du droit L1 S1">
+  <div class="conversion-offer__card">
+    <div class="conversion-offer__visual">
+      <img src="assets/covers/exercices-20260923/dissertation-hist-droit-l1.webp" alt="Couverture du PDF Dissertations corrigées Histoire du droit L1 S1" loading="lazy" width="960" height="540" decoding="async">
+    </div>
+    <div>
+      <p class="conversion-offer__eyebrow">Pour t’entraîner sur dix sujets du semestre</p>
+      <p class="conversion-offer__title">Dissertations corrigées Histoire du droit L1 S1</p>
+      <p class="conversion-offer__summary">Le PDF réunit dix sujets de dissertation du premier semestre. La dissertation sur les lois fondamentales du royaume y figure en entier, avec la partie II que cette page ne montre pas.</p>
+      <button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/dissertation-hist-droit-l1/eb836d56beaa-p001.webp","assets/apercus/recueils-20261115/dissertation-hist-droit-l1/eb836d56beaa-p002.webp","assets/apercus/recueils-20261115/dissertation-hist-droit-l1/eb836d56beaa-p003.webp","assets/apercus/recueils-20261115/dissertation-hist-droit-l1/eb836d56beaa-p004.webp"]' data-apercu-title="Dissertations corrigées Histoire du droit L1 S1" data-apercu-price="14,99 €" data-apercu-cta="dissertation-hist-droit-l1" data-apercu-sub="Le sommaire, puis le brouillon du premier sujet et le début de sa copie modèle."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des dissertations corrigées</button>
+      <div class="conversion-offer__choices">
+        <button type="button" class="btn btn--primary" data-tjd-produit="dissertation-hist-droit-l1">Acheter les dissertations corrigées · 14,99 €</button>
+      </div>
+      <p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+      <p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+    </div>
+  </div>
+</aside>
+</div>
+</section>
+<section class="section section--alt" id="erreurs">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quelles erreurs font perdre des points sur ce sujet ?</h2>
+<h3>L’erreur de présenter les lois fondamentales comme une constitution moderne</h3>
+<p>Une constitution moderne est un texte écrit, qu’une procédure fixée à l’avance permet de réviser. Elle organise le pouvoir et protège les droits des citoyens. Les lois fondamentales sont au contraire des règles de coutume qui concernent seulement la couronne. Dans ta copie, l’expression « constitution coutumière » nuance donc la comparaison.</p>
+<h3>L’erreur d’expliquer l’exclusion des femmes par la loi salique</h3>
+<p>La règle qui exclut les femmes de la couronne naît des successions royales de 1316 à 1328, pour des raisons politiques. Les juristes invoquent la loi salique seulement après coup, pour justifier cette règle.</p>
+<h3>L’erreur de confondre le roi et la couronne</h3>
+<p>Les lois fondamentales protègent la couronne, y compris contre le roi. Une copie qui écrit que le roi possède la couronne comme un bien ignore le principe d’indisponibilité, qui ne lui en laisse que l’exercice.</p>
+<h3>L’erreur de confondre absolutisme et despotisme</h3>
+<p>Un roi absolu ne reconnaît aucune autorité humaine au-dessus de lui. Il reste pourtant tenu par les lois fondamentales. Un despote ne reconnaît aucune de ces limites. Tu peux donc écrire que les lois fondamentales distinguent la monarchie absolue du despotisme.</p>
+<h3>L’erreur de croire que la liste des lois fondamentales est fermée</h3>
+<p>Aucun texte reconnu par le roi ne fixe cette liste. Les juristes ne la dressent donc pas tous de la même façon. Tu cites d’abord les règles de dévolution de la couronne et l’inaliénabilité du domaine, sur lesquelles les juristes s’accordent surtout, puis tu précises qu’ils divergent sur le reste.</p>
+<h3>L’erreur de dater de 1715 la fin des droits des fils légitimés de Louis XIV</h3>
+<p>Le 2 septembre 1715, le Parlement de Paris règle la régence pendant la minorité de Louis XV et déclare le duc d’Orléans régent. Les fils légitimés de Louis XIV gardent à cette date le droit d’hériter de la couronne si tous les princes légitimes de la maison de Bourbon venaient à manquer. L’édit de juillet 1717 révoque ensuite l’édit de 1714. Tu cites donc 1717 pour l’indisponibilité de la couronne et 1715 pour la régence.</p>
+<h3>L’erreur de dater la fin des lois fondamentales de 1789</h3>
+<p>La Constitution du 3 septembre 1791, la première constitution écrite de la France, garde la transmission héréditaire de la royauté, de mâle en mâle et par ordre de primogéniture. Les règles de succession survivent donc à 1789.</p>
+</div>
+</div>
+</section>
+<section class="section" id="autres">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Comment adapter ce plan à un autre sujet ?</h2>
+<p>Si ton sujet d’examen est voisin, tu peux réutiliser ce plan. Il suffit de reprendre les sous-parties qui répondent à la nouvelle problématique.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Trois sujets voisins et les parties du plan à reprendre" style="overflow-x:auto">
+<table style="width:100%;min-width:560px;border-collapse:collapse">
+<thead><tr><th scope="col">Sujet</th><th scope="col">Problématique possible</th><th scope="col">Parties à reprendre</th></tr></thead>
+<tbody>
+<tr><th scope="row">La théorie de l’absolutisme royal</th><td>Le roi absolu est-il un roi sans limites ?</td><td>I.A et I.B, puis II.B</td></tr>
+<tr><th scope="row">Les Parlements sous l’Ancien Régime</th><td>Les Parlements limitent-ils réellement le pouvoir du roi ?</td><td>I.B, puis II.B</td></tr>
+<tr><th scope="row">La dévolution de la couronne</th><td>Comment la couronne de France se transmet-elle sous l’Ancien Régime ?</td><td>I.B</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Pour aller plus loin</h3>
+<ul>
+<li><a href="histoire-du-droit-l1.html">La page de l’histoire du droit L1</a>, qui présente le programme du semestre et les supports pour le réviser.</li>
+<li><a href="sujets-histoire-du-droit-l1.html">Les sujets d’histoire du droit L1</a>, pour t’entraîner sur d’autres sujets d’examen avec leur correction.</li>
+<li><a href="dissertation-heritage-droit-romain-corrigee.html">La dissertation corrigée sur l’héritage du droit romain</a> traite un autre sujet du même programme et donne son plan et sa copie.</li>
+<li><a href="commentaire-texte-histoire-du-droit-philippe-le-bel-corrige.html">Le commentaire de texte corrigé sur Philippe le Bel</a>, pour comprendre comment le roi capétien se dit souverain avant que les lois fondamentales ne le limitent.</li>
+</ul>
+<div class="author-box">
+<img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">167 avis 5/5</a>. J'aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, je leur apprends une méthode qu'ils réutilisent ensuite seuls, à chaque copie. Sur TrajectoireDroit, j'ai donc réuni mes fiches complètes et mes majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir mon profil LinkedIn &#8594;</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur les lois fondamentales du royaume</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">Qu’est-ce qu’une loi fondamentale du royaume de France ?</summary><div class="accordion__body"><p>Une loi fondamentale du royaume est une règle de coutume (une règle que la répétition rend obligatoire sans qu’un texte l’ait créée) qui fixe la transmission de la couronne et ce que le roi peut en faire sous l’Ancien Régime. Le roi ne peut ni la créer ni la supprimer, et elle s’impose à lui.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Quelles sont les lois fondamentales du royaume de France ?</summary><div class="accordion__body"><p>Les juristes s’accordent surtout sur deux groupes de règles. Le premier fixe comment la couronne passe d’un roi à son successeur, par hérédité, au fils aîné et avec l’exclusion des femmes, et il interdit au roi de céder la couronne. Le second protège le domaine, soit les terres et les revenus de la couronne, car l’édit de Moulins de 1566 interdit en principe de les vendre ou de les donner. Selon les juristes, la liste s’étend toutefois à la catholicité du roi (l’obligation d’être catholique), que l’arrêt Lemaistre de 1593 évoque en demandant d’exécuter les arrêts « pour la déclaration d’un roi catholique et français », et à d’autres règles sur le fonctionnement du royaume.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Les lois fondamentales du royaume forment-elles une constitution ?</summary><div class="accordion__body"><p>Elles ressemblent à une constitution, parce qu’elles organisent la transmission du pouvoir suprême et s’imposent au roi. Elles s’en distinguent toutefois, car aucun texte unique ne les écrit et aucune procédure ne les révise.</p></div></details>
+</div>
+</div>
+</section>
+<!-- fin-article:pack-ultra -->
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L1 S1 réunit les 31 ressources de ton premier semestre de L1 pour 199 €. La fiche d’histoire du droit L1 en fait partie. <a href="pack-ultra.html#pack-ultra-l1-s1">Voir le contenu du pack →</a></p></div></section>
+</main>
+
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Histoire du droit L1, dissertation sur les lois fondamentales du royaume">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Histoire du droit L1, dissertation sur les lois fondamentales du royaume">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Histoire du droit L1 · 14,99 €</strong>
+      <small>Dix dissertations corrigées · accès à vie</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="dissertation-hist-droit-l1" aria-label="Acheter les dissertations corrigées · 14,99 €">Acheter · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=652ea61d" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=5341a4d8" defer></script>
+  <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=dcb53170" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+<script src="assets/js/corrige-offert.js?v=59a30d98" defer></script>
+<script src="assets/js/corrige-exercice.js?v=bdcecb5e" defer></script>
+</body>
+</html>

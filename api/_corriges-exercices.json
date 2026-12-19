@@ -463,5 +463,12 @@
     "page": "dissertation-regime-parlementaire-rationalise-corrigee.html",
     "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-regime-parlementaire-rationalise-corrigee.pdf",
     "hors_compilation": true
+  },
+  "dissertation-lois-fondamentales-du-royaume-corrigee": {
+    "titre": "Dissertation corrigée sur les lois fondamentales du royaume",
+    "produit": "dissertation-hist-droit-l1",
+    "page": "dissertation-lois-fondamentales-du-royaume-corrigee.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-lois-fondamentales-du-royaume-corrigee.pdf",
+    "hors_compilation": true
   }
 }
