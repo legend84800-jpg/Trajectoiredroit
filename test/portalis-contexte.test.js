@@ -98,3 +98,42 @@ test('la correction conserve son exemple, la rédaction garde les exemples de fo
   assert.ok(profil('cas','rediger','','Un contrat ? Un dommage ?').taille===20000);
   assert.equal(profil('commentaire','rediger','','Cour de cassation et Conseil d’État').prive,false);
 });
+
+test('le cache réutilise les règles communes et exclut les données variables',()=>{
+  const {systemeEnCache}=require('../api/_portalis-contexte');
+  const prefixeCommun='style commun '.repeat(780);
+  const prefixeSkill=prefixeCommun+'règle du commentaire '.repeat(600);
+  const prefixeExercice=prefixeSkill+'consigne commune '.repeat(700);
+  const preparer=(texte)=>systemeEnCache({style:prefixeCommun,prefixeCommun,prefixeSkill,prefixeExercice,
+    system:prefixeExercice+texte});
+  const a=preparer('cas de Paul'),b=preparer('cas de Jeanne');
+  assert.deepEqual(a.slice(0,3),b.slice(0,3));
+  assert.deepEqual(a.filter(x=>x.cache_control).map(x=>x.cache_control.type),Array(3).fill('ephemeral'));
+  assert.equal(a[3].cache_control,undefined);
+  assert.equal(a.map(x=>x.text).join(''),prefixeExercice+'cas de Paul');
+  assert.equal(systemeEnCache({system:'court',style:'test',prefixeCommun:'court'})[0].cache_control,undefined);
+});
+
+test('le thème change sans déplacer le début du skill ni perdre les compléments',()=>{
+  const k='skills/commentateur-arret/SKILL.md';
+  const fichiers={[k]:{texte:'## PHASE 0\nAnalyse\n### Responsabilité\nDétail\n### Filiation\nAutre'}};
+  const lire=sujet=>{
+    const variables=new Map();
+    const base=selectionner('commentaire',fichiers,[k],sujet,{variables});
+    assert.deepEqual([...base.get(k),...variables.get(k)],selectionner('commentaire',fichiers,[k],sujet).get(k));
+    return base;
+  };
+  assert.deepEqual(lire('Responsabilité'),lire('Filiation'));
+});
+
+test('les exemples TJD remplacent les illustrations sans supprimer les enseignements',()=>{
+  const {methodeCompilee}=require('../api/_portalis-contexte');
+  for(const nom of ['fiche','commentaire','cas','dissertation']){
+    const m=require('../api/_portalis-methodes')[nom];
+    const complet=methodeCompilee(m,false),court=methodeCompilee(m,false,true);
+    assert.ok(court.length<complet.length);
+    const lecons=s=>s.match(/<enseignement>[\s\S]*?<\/enseignement>/g);
+    assert.deepEqual(lecons(court),lecons(complet));
+    assert.equal(methodeCompilee(m,true,true),m);
+  }
+});

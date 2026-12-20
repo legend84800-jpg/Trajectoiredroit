@@ -1006,7 +1006,9 @@ test('commentaire, la structure déclenche une alerte sans bloquer la livraison'
   let appels=0;
   const traces=[],actions=[];
   const titres=['I','A','B','II','A','B'].map(n=>'**'+n+'. Titre**\nDéveloppement.').join('\n\n');
+  const commun='Règles communes. '.repeat(600),stable=commun+'Méthode. '.repeat(1200);
   const gen=charger('api/_portalis-generation.js',{
+    './_portalis-skills':{chargerMethode:async()=>({commun,stable,style:commun,system:stable,complements:'Variable privée'})},
     './_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async n=>{
       actions.push(n);
       if(n==='portalis_etat')return {actif:true};
@@ -1016,8 +1018,13 @@ test('commentaire, la structure déclenche une alerte sans bloquer la livraison'
     './_portalis-etapes':{...require('../api/_portalis-etapes'),accroches:async()=>[]},
     './_portalis-exemples':{exemples:async()=>[]},
     './_portalis-redaction':{relireEtVerifier:(appel,opt)=>require('../api/_portalis-redaction').relireEtVerifier(appel,opt,async()=>({valide:true}))},
-  },{console:{log(){},warn:(nom,data)=>traces.push([nom,data]),error(){}},fetch:async url=>{
+  },{console:{log(){},warn:(nom,data)=>traces.push([nom,data]),error(){}},fetch:async (url,opts)=>{
     if(url.endsWith('count_tokens'))return Response.json({input_tokens:100});
+    const {system}=JSON.parse(opts.body);
+    assert.equal(system.filter(b=>b.cache_control).length,3);
+    assert.ok(system.at(-1).text.includes('Variable privée'));
+    assert.equal(system.at(-1).cache_control,undefined);
+    assert.ok(system.slice(0,-1).every(b=>!b.text.includes('Variable privée')));
     appels++;
     if(appels===3)return Response.json({stop_reason:'end_turn',content:[{type:'text',text:''}],usage:{input_tokens:100,output_tokens:0}});
     const text='Faits : En l’espèce, le salarié conteste la rupture.\n'+(appels===1?'Est-elle valable ?\n':'')+'La Cour répond par la négative.\n\n'+titres;

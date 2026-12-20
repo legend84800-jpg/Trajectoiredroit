@@ -25,12 +25,30 @@ function profil(exercice,mode,question,texte){
   return {introduction,dossierSeul,correction,prive,taille,eleves:large?8000:Math.ceil(taille/3)};
 }
 
-function methodeCompilee(texte,correction){
+function methodeCompilee(texte,correction,avecModeles=false){
   if(correction)return texte;
-  return texte.replace(/<example>\s*<entree>\s*Une copie de commentaire porte sur un arrêt commercial[^]*?<\/example>/,'');
+  const methode=texte.replace(/<example>\s*<entree>\s*Une copie de commentaire porte sur un arrêt commercial[^]*?<\/example>/,'');
+  // Les extraits TJD remplacent les illustrations fictives, jamais leur enseignement.
+  if(!avecModeles)return methode;
+  return methode.replace(/<example>[\s\S]*?<\/example>/g,bloc=>
+    bloc.match(/<enseignement>[\s\S]*?<\/enseignement>/)?.[0]||bloc);
 }
 
-function selectionner(exercice,fichiers,sources,sujet='',{planCible=false,introduction=false,prive=false}={}){
+function systemeEnCache(preparation){
+  const {system,style,prefixeCommun,prefixeSkill,prefixeExercice}=preparation;
+  if(!style)return system;
+  const blocs=[];
+  let debut=0;
+  for(const prefixe of [prefixeCommun,prefixeSkill,prefixeExercice]){
+    if(!prefixe||prefixe.length-debut<8000||!system.startsWith(prefixe))continue;
+    blocs.push({type:'text',text:system.slice(debut,prefixe.length),cache_control:{type:'ephemeral'}});
+    debut=prefixe.length;
+  }
+  if(debut<system.length)blocs.push({type:'text',text:system.slice(debut)});
+  return blocs;
+}
+
+function selectionner(exercice,fichiers,sources,sujet='',{planCible=false,introduction=false,prive=false,variables}={}){
   const resultat=new Map(),complements=[],mots=termes(sujet);
   for(const chemin of sources){
     const texte=fichiers[chemin].texte;
@@ -71,10 +89,11 @@ function selectionner(exercice,fichiers,sources,sujet='',{planCible=false,introd
   const pertinence=c=>[...termes(c.titre)].filter(m=>!communs.has(m)&&mots.has(m)).length;
   for(const c of complements.map(c=>({...c,score:pertinence(c)})).filter(c=>c.score).sort((a,b)=>b.score-a.score||Number(!!b.reference)-Number(!!a.reference))){
     if(c.texte.length>restant)continue;
-    if(!resultat.has(c.chemin))resultat.set(c.chemin,[]);
-    resultat.get(c.chemin).push(c.texte.trim());
+    const cible=variables||resultat;
+    if(!cible.has(c.chemin))cible.set(c.chemin,[]);
+    cible.get(c.chemin).push(c.texte.trim());
     restant-=c.texte.length;
   }
   return resultat;
 }
-module.exports={selectionner,profil,methodeCompilee};
+module.exports={systemeEnCache,selectionner,profil,methodeCompilee};

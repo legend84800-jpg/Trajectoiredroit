@@ -53,10 +53,21 @@ async function chargerMethode(exercice,sujet='',options={}) {
     if(!fichier?.texte||createHash('sha256').update(fichier.texte).digest('hex')!==fichier.sha256)
       throw Error('skills_source');
   }
-  const extraits=require('./_portalis-contexte').selectionner(exercice,fichiers,sources,sujet,options);
-  const chemins=[...extraits.keys()];
-  const blocs=[...extraits].map(([chemin,passages])=>'<consignes source="'+chemin+'">\n'+passages.join('\n\n')+'\n</consignes>');
-  const style=blocs.filter((_,i)=>chemins[i].startsWith('.claude/skills/redaction-julien/')).join('\n\n');
+  const variables=new Map();
+  const extraits=require('./_portalis-contexte').selectionner(exercice,fichiers,sources,sujet,{...options,variables});
+  const vus=new Set();
+  const assembler=selection=>[...selection].map(([chemin,passages])=>{
+    const uniques=passages.filter(t=>{
+      if(vus.has(t))return false;
+      vus.add(t);
+      return true;
+    });
+    return uniques.length?'<consignes source="'+chemin+'">\n'+uniques.join('\n\n')+'\n</consignes>':'';
+  }).filter(Boolean).join('\n\n');
+  const redaction=([chemin])=>chemin.startsWith('.claude/skills/redaction-julien/');
+  const style=assembler([...extraits].filter(redaction));
+  const fond=assembler([...extraits].filter(e=>!redaction(e)));
+  const complements=assembler(variables);
   if(!style)throw Error('skills_style');
   const projet=chatgpt?.[exercice];
   const compare=exercice==='commentaire-compare';
@@ -64,7 +75,9 @@ async function chargerMethode(exercice,sujet='',options={}) {
   const methodeProjet=compare
     ? METHODE_PROJET+'\n\n<consignes source="chatgpt-commentaire-compare">\n'+projet.texte+'\n</consignes>'
     : '';
-  return {system:[CONTEXTE,methodeProjet||METHODE_SKILL,SORTIE,...blocs,TACHES[exercice],FORMATS.includes(exercice)?PLAN_FICHE:''].filter(Boolean).join('\n\n'),
+  const commun=[CONTEXTE,methodeProjet||METHODE_SKILL,SORTIE,style].join('\n\n');
+  const stable=[commun,fond,TACHES[exercice],FORMATS.includes(exercice)?PLAN_FICHE:''].filter(Boolean).join('\n\n');
+  return {system:[stable,complements].filter(Boolean).join('\n\n'),commun,stable,complements,
     style,chatgpt:projet,methodeProjet,eleves:eleves?.[exercice],rechercherEleves:rechercheEleves};
 }
 async function consignesCreation(exercice) {
