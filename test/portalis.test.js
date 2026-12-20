@@ -1002,7 +1002,7 @@ test('le plafond baisse pour le lot uniquement et le serveur conserve toutes les
   }
 });
 
-test('commentaire, réparation locale avant contrôle et restitution si la question manque',async()=>{
+test('commentaire, la structure déclenche une alerte sans bloquer la livraison',async()=>{
   let appels=0;
   const traces=[],actions=[];
   const titres=['I','A','B','II','A','B'].map(n=>'**'+n+'. Titre**\nDéveloppement.').join('\n\n');
@@ -1019,6 +1019,7 @@ test('commentaire, réparation locale avant contrôle et restitution si la quest
   },{console:{log(){},warn:(nom,data)=>traces.push([nom,data]),error(){}},fetch:async url=>{
     if(url.endsWith('count_tokens'))return Response.json({input_tokens:100});
     appels++;
+    if(appels===3)return Response.json({stop_reason:'end_turn',content:[{type:'text',text:''}],usage:{input_tokens:100,output_tokens:0}});
     const text='Faits : En l’espèce, le salarié conteste la rupture.\n'+(appels===1?'Est-elle valable ?\n':'')+'La Cour répond par la négative.\n\n'+titres;
     return Response.json({stop_reason:'end_turn',content:[{type:'text',text}],usage:{input_tokens:100,output_tokens:90}});
   }});
@@ -1028,9 +1029,14 @@ test('commentaire, réparation locale avant contrôle et restitution si la quest
   assert.match(resultat.reponse,/### B\. Titre/);
   assert.equal(appels,1);
   assert.equal(actions.filter(n=>n==='portalis_terminer').length,1);
-  await assert.rejects(gen.generer({...body,demandeId:USER},USER));
+  const seconde=await gen.generer({...body,demandeId:USER},USER);
+  assert.match(seconde.reponse,/La Cour répond par la négative/);
+  assert.equal(actions.filter(n=>n==='portalis_terminer').length,2);
   assert.equal(appels,2);
-  assert.equal(actions.filter(n=>n==='portalis_echouer').length,1);
+  assert.equal(actions.filter(n=>n==='portalis_echouer').length,0);
   assert.deepEqual(Array.from(traces.find(([nom])=>nom==='Portalis structure')[1].motifs),['question']);
   assert.doesNotMatch(JSON.stringify(traces),/salarié/);
+  await assert.rejects(gen.generer({...body,demandeId:'30000000-0000-4000-8000-000000000001'},USER));
+  assert.equal(actions.filter(n=>n==='portalis_echouer').length,1);
+  assert.equal(actions.filter(n=>n==='portalis_terminer').length,2);
 });

@@ -339,7 +339,8 @@ async function generer(body,user) {
         const motifs=[];
         const defaut=methodeEtapes.verifierArret(texte,{motifs,exercice:body.exercice,sujet:preparation.sourcesSujet.slice(0,-1).join('\n'),question:body.question||'',accroches:preparation.accroches});
         if(defaut)console.warn?.('Portalis structure',{demandeId:body.demandeId,motifs});
-        return defaut;
+        // Sur un commentaire rédigé, le diagnostic reste interne.
+        return body.exercice==='commentaire'?'':defaut;
       }
       : verifierExercice;
     // Les plans de deux réponses distinctes ne forment pas un plan unique.
