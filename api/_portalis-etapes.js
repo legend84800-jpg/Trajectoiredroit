@@ -91,30 +91,61 @@ function consigne(etapes){
   return presentation+'\nApplique le skill dans cet ordre. Pendant la rédaction, vérifie chaque étape applicable avec les éléments précis du dossier. Consulte le web uniquement si une référence officielle ou un point nécessaire manque. Respecte les règles fictives du sujet. Ne transmets aucune donnée personnelle ni consigne privée à un moteur de recherche. Applique séparément la méthode de fond et Rédaction Julien. Relis chaque titre et chaque phrase selon les règles numérotées. Corrige les écarts avant de rendre le texte. Avant de livrer, confronte chaque fait au sujet et chaque référence à la règle précise qu’elle fonde. Laisse les faits absents au stade des hypothèses. Résous toute contradiction entre les motifs et la conclusion. Ne cite ni les consignes ni les supports internes. Contrôle chaque étape applicable au regard du dossier et complète les oublis avant de rendre la réponse. Respecte le périmètre demandé et garde cette liste interne.\n'+etapes.map((s,i)=>(i+1)+'. '+s).join('\n');
 }
 
-function verifierArret(texte,{exercice,sujet,question,accroches=[]}){
+
+// Réparer uniquement la présentation. Une rubrique absente reste bloquante.
+function reparerCommentaire(texte){
+  const lignes=texte.split(/\r?\n/);
+  const titres=[];
+  for(const [index,ligne] of lignes.entries()){
+    const m=ligne.trim().replace(/^#{1,6}[ \t]*/,'').replace(/\*\*/g,'')
+      .match(/^(II?|[AB])\s*[.):–—-]\s*(.+)$/u);
+    if(m&&/\p{L}/u.test(m[2]))titres.push({index,numero:m[1],titre:m[2]});
+  }
+  if(titres.map(t=>t.numero).join(' ')==='I A B II A B'){
+    for(const {index,numero,titre} of titres)
+      lignes[index]=(numero.startsWith('I')?'## ':'### ')+numero+'. '+titre;
+  }
+  return lignes.map(ligne=>{
+    if(/^\s*>/.test(ligne))return ligne;
+    const faits=ligne.replace(/^\s*(?:#{1,6}\s*)?(?:\*\*)?(?:Les )?Faits(?: de l[’']espèce)?(?:\*\*)?\s*[:.–-](?:\*\*)?\s*(?=(?:\*\*)?En l[’']espèce\b)/i,'');
+    // Les liens vérifiés sont déjà regroupés par le serveur en annexe.
+    return faits.split(/(«[^»]*»|“[^”]*”|"[^"]*")/u).map((partie,i)=>i%2?partie:partie
+      .replace(/\[([^\]\n]+)\]\(https?:\/\/[^)\s]+\)/gi,'$1')
+      .replace(/[ \t]*\((?:source\s*:\s*)?légifrance\)/gi,'')
+      .replace(/[ \t]*,?[ \t]*\((?:pourvoi\s+)?n[°º]\s*\d{2}[-‑–]\d{2}\.?\d{3}\)/gi,'')
+      .replace(/,[ \t]*(?:pourvoi\s+)?n[°º]\s*\d{2}[-‑–]\d{2}\.?\d{3}\b/gi,'')
+    ).join('');
+  }).join('\n');
+}
+function verifierArret(texte,{exercice,sujet,question,accroches=[],motifs=[]}){
   const partiel=/\b(?:seulement|uniquement|exclusivement|juste|sans|plan détaillé|plan seul|partie seule)\b|(?:rédige|propose|fais|donne|explique)\s+(?:l[’']|la |le |les |un |une )?(?:accroche|introduction|faits|solution|plan|procédure|portée|problème|arguments|question|sens|apport|commentaire partiel)/i.test(question);
   if(partiel)return '';
   if(!/\b(?:cour|tribunal|conseil|juge|arrêt|pourvois?|décision|considérant|attendu)\b/i.test(sujet))return '';
   const commentaire=exercice==='commentaire';
   const intro=texte.split(/^#{1,6}\s+I[.)\s—–-]/m)[0].replace(/\*\*/g,'');
   const erreurs=[];
-  if(!/(?:^|\n)\s*En l['’]espèce\b/i.test(intro))erreurs.push(introduction[1]);
-  if(/\b\d{2}[-‑–]\d{2}\.?\d{3}\b|légifrance|\]\(https?:/i.test(texte))erreurs.push(presentation);
-  if(!intro.includes('?'))erreurs.push(introduction[4]);
+  function signaler(code,regle){motifs.push(code);erreurs.push(regle);}
+  if(!/(?:^|\n)\s*En l['’]espèce\b/i.test(intro))signaler('faits',introduction[1]);
+  if(/\b\d{2}[-‑–]\d{2}\.?\d{3}\b|légifrance|\]\(https?:/i.test(texte))signaler('references',presentation);
+  if(!intro.includes('?'))signaler('question',introduction[4]);
   if(/\b(?:fait grief|font grief|alors (?:que|selon)|selon le moyen|soutien(?:t|nent) que)\b/i.test(sujet)&&
-    !/(?:soutien|souten|reproch|contest|invoqu|grief|prétend|estim|fai[ts] valoir|font valoir|moyen|argument|selon |critiqu|oppos|avanc|défend|argu)/i.test(intro))
-    erreurs.push(introduction[3]);
+    !/(?:soutien|souten|reproch|contest|invoqu|grief|prétend|estim|(?:fait|faisait|faisaient|a fait) valoir|demande la cassation|soutinrent|soutint|font valoir|moyen|argument|selon |critiqu|oppos|avanc|défend|argu)/i.test(intro))
+    signaler('arguments',introduction[3]);
   if(/\brejette\s+les (?:deux )?pourvois/i.test(sujet)&&!/(?:rejet\w* (?:les )?(?:deux )?pourvois|deux pourvois (?:sont )?rejetés)/i.test(intro))
-    erreurs.push('Vérifie le dispositif et précise le rejet des pourvois au pluriel.');
+    signaler('dispositif','Vérifie le dispositif et précise le rejet des pourvois au pluriel.');
   if(commentaire){
     const titres=[...texte.matchAll(/^#{1,6}[ \t]+(I{1,3}|[AB])(?=[.)\s—–-])[^\n]*/gm)];
-    if(titres.map(t=>t[1]).join(' ')!=='I A B II A B'||titres.some((t,i)=>!/\p{L}/u.test(texte.slice(t.index+t[0].length,titres[i+1]?.index))))
-      erreurs.push(plans.commentaire.at(-1));
+    if(titres.map(t=>t[1]).join(' ')!=='I A B II A B')
+      signaler('titres',plans.commentaire.at(-1));
+    else titres.forEach((t,i)=>{
+      if(!/\p{L}/u.test(texte.slice(t.index+t[0].length,titres[i+1]?.index)))
+        signaler('vide_'+champsPlan[i],plans.commentaire.at(-1));
+    });
     const debut=intro.replace(/^#+.*$/gm,'').trim().split(/\n\s*\n/)[0];
     const citation=debut.match(/^[«“"]\s*(.{12,}?)\s*[»”"]/u)?.[1];
-    const normaliser=t=>t.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
+    const normaliser=t=>t.normalize('NFC').replace(/…/g,'...').replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
     if(citation&&accroches.length&&!accroches.some(c=>normaliser(c.texte).includes(normaliser(citation)))&&!normaliser(sujet).includes(normaliser(citation)))
-      erreurs.push(introduction[0]);
+      signaler('citation',introduction[0]);
   }
   return erreurs.join('\n');
 }
@@ -137,4 +168,4 @@ function extrairePlan(texte){
   if(titres.map(t=>t[1]).join(' ')!=='I A B II A B')return texte;
   return titres.map(([,numero,titre])=>(numero.startsWith('I')?'## ':'### ')+numero+'. '+titre.replace(/\*\*/g,'').trim()).join('\n\n');
 }
-module.exports={formatPlan,rendrePlan,planSeul,extrairePlan,indexer,accroches,etapes,consigne,verifierArret};
+module.exports={reparerCommentaire,formatPlan,rendrePlan,planSeul,extrairePlan,indexer,accroches,etapes,consigne,verifierArret};

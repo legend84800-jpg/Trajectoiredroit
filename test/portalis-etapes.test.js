@@ -62,3 +62,24 @@ test('isoler les six titres dans leur ordre sans couper un plan incomplet',()=>{
   assert.equal(extrairePlan(texte),'## I. Un\n\n### A. Deux\n\n### B. Trois\n\n## II. Quatre\n\n### A. Cinq\n\n### B. Six');
   assert.equal(extrairePlan('I. Seul'),'I. Seul');
 });
+
+test('le commentaire retrouve ses six titres sans réécrire les motifs',()=>{
+  const {reparerCommentaire}=require('../api/_portalis-etapes');
+  const opts={exercice:'commentaire',question:'',sujet:'Cour de cassation. Il fait grief.'};
+  const intro='**Faits :** En l’espèce, [le salarié](https://example.org) conteste la rupture.\nLa rupture est-elle valable ?\nLa Cour répond par la négative (n° 22-19.584).';
+  const titres=['I','A','B','II','A','B'].map(n=>'**'+n+') Titre**\nDéveloppement.');
+  const brut=[intro,...titres].join('\n\n');
+  assert.ok(verifierArret(brut,opts));
+  const rendu=reparerCommentaire(brut);
+  assert.match(rendu,/^En l’espèce, le salarié/);
+  assert.match(rendu,/## II\. Titre/);
+  assert.equal(reparerCommentaire(rendu),rendu);
+  assert.equal(verifierArret(rendu,opts),'');
+  const citation='« La Cour statue (n° 22-19.584). »';
+  assert.equal(reparerCommentaire(citation),citation);
+  for(const [manque,code] of [['conteste','arguments'],['?','question'],['En l’espèce','faits'],['## II.','titres'],['Développement.','vide_I']]){
+    const motifs=[];
+    assert.ok(verifierArret(rendu.replace(manque,''),{...opts,motifs}));
+    assert.deepEqual(motifs,[code]);
+  }
+});

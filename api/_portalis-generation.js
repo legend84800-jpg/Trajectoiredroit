@@ -119,6 +119,8 @@ async function preparer(body,user,decisions=[]) {
       ?methodeEtapes.accroches(requeteCorpus.texte+' '+question):[]
   ]);
   etapes.push(...controleLocal.grille(body.exercice,mode));
+  if(body.exercice==='commentaire'&&!cible.correction&&!titresSeuls&&!cible.introduction)
+    etapes.push('Pour chaque commentaire complet, contrôle le rendu final avant envoi. Ouvre les faits par En l’espèce, distingue chaque moyen des motifs des juges et termine chaque question de droit par ?. Après chaque titre I et II, rédige le chapeau avant le A. Après chaque A et B, rédige le développement. Garde une ligne distincte par titre, sans gras. Une citation en ouverture doit reproduire exactement le dossier ou une des fiches fournies. Laisse au serveur les liens et retire les numéros de pourvoi.');
   if(volume)etapes.push(consigneVolume(volume));
   const consigneEtapes=methodeEtapes.consigne(etapes);
   let extraitEleves=autonome?null:methode.rechercherEleves?.({...requeteCorpus,maxCaracteres:cible.eleves});
@@ -312,6 +314,11 @@ async function generer(body,user) {
     const note = corriger ? correctionCopie.preparerRelectureEvaluation(evaluation, preparation.sourcesSujet) : undefined;
     const titresSeuls=methodeEtapes.planSeul(body.exercice,corriger,body.question);
     if(titresSeuls)reponse=methodeEtapes.extrairePlan(reponse);
+    if(!corriger&&body.exercice==='commentaire'&&!titresSeuls){
+      const normalisee=methodeEtapes.reparerCommentaire(reponse);
+      if(normalisee!==reponse)console.log?.('Portalis présentation normalisée',{demandeId:body.demandeId});
+      reponse=normalisee;
+    }
     const inspection=controleLocal.verifier(reponse,{exercice:body.exercice,corriger,question:body.question,plan:titresSeuls,exemples:preparation.modeles,volume:preparation.volume});
     reponse=inspection.texte;
     console.log?.('Portalis contrôles',{demandeId:body.demandeId,etapes:preparation.etapes.length,exemples:preparation.modeles.length,alertes:inspection.alertes});
@@ -328,7 +335,12 @@ async function generer(body,user) {
       }
     } : undefined;
     const verifierUnitaire = !corriger&&!preparation.introductionSeule&&['fiche','commentaire'].includes(body.exercice)
-      ? texte=>methodeEtapes.verifierArret(texte,{exercice:body.exercice,sujet:preparation.sourcesSujet.slice(0,-1).join('\n'),question:body.question||'',accroches:preparation.accroches})
+      ? texte=>{
+        const motifs=[];
+        const defaut=methodeEtapes.verifierArret(texte,{motifs,exercice:body.exercice,sujet:preparation.sourcesSujet.slice(0,-1).join('\n'),question:body.question||'',accroches:preparation.accroches});
+        if(defaut)console.warn?.('Portalis structure',{demandeId:body.demandeId,motifs});
+        return defaut;
+      }
       : verifierExercice;
     // Les plans de deux réponses distinctes ne forment pas un plan unique.
     const lot=preparation.volume?.nb>1&&!corriger;

@@ -1001,3 +1001,36 @@ test('le plafond baisse pour le lot uniquement et le serveur conserve toutes les
     assert.ok(p.messages[0].content.includes(texte));
   }
 });
+
+test('commentaire, réparation locale avant contrôle et restitution si la question manque',async()=>{
+  let appels=0;
+  const traces=[],actions=[];
+  const titres=['I','A','B','II','A','B'].map(n=>'**'+n+'. Titre**\nDéveloppement.').join('\n\n');
+  const gen=charger('api/_portalis-generation.js',{
+    './_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async n=>{
+      actions.push(n);
+      if(n==='portalis_etat')return {actif:true};
+      if(n==='portalis_reserver')return {code:'reservee',formule:'portalis'};
+      return true;
+    }},
+    './_portalis-etapes':{...require('../api/_portalis-etapes'),accroches:async()=>[]},
+    './_portalis-exemples':{exemples:async()=>[]},
+    './_portalis-redaction':{relireEtVerifier:(appel,opt)=>require('../api/_portalis-redaction').relireEtVerifier(appel,opt,async()=>({valide:true}))},
+  },{console:{log(){},warn:(nom,data)=>traces.push([nom,data]),error(){}},fetch:async url=>{
+    if(url.endsWith('count_tokens'))return Response.json({input_tokens:100});
+    appels++;
+    const text='Faits : En l’espèce, le salarié conteste la rupture.\n'+(appels===1?'Est-elle valable ?\n':'')+'La Cour répond par la négative.\n\n'+titres;
+    return Response.json({stop_reason:'end_turn',content:[{type:'text',text}],usage:{input_tokens:100,output_tokens:90}});
+  }});
+  const body={demandeId:ID,exercice:'commentaire',texte:'La Cour de cassation statue sur la rupture du contrat. Il fait grief.'};
+  const resultat=await gen.generer(body,USER);
+  assert.match(resultat.reponse,/^En l’espèce/);
+  assert.match(resultat.reponse,/### B\. Titre/);
+  assert.equal(appels,1);
+  assert.equal(actions.filter(n=>n==='portalis_terminer').length,1);
+  await assert.rejects(gen.generer({...body,demandeId:USER},USER));
+  assert.equal(appels,2);
+  assert.equal(actions.filter(n=>n==='portalis_echouer').length,1);
+  assert.deepEqual(Array.from(traces.find(([nom])=>nom==='Portalis structure')[1].motifs),['question']);
+  assert.doesNotMatch(JSON.stringify(traces),/salarié/);
+});
