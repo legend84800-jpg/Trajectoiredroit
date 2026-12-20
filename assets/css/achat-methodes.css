@@ -1,0 +1,22 @@
+@media (max-width: 600px) {
+  .sticky-cta-bar__choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sticky-cta-bar__choices:has(> .btn ~ .btn ~ .btn) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sticky-cta-bar__choices .btn {
+    grid-row: 1;
+    height: 100%;
+    min-width: 0;
+    white-space: normal;
+    padding: 6px;
+  }
+
+  .sticky-cta-bar__choices .tjd-panier-lien {
+    grid-row: 2;
+  }
+}
