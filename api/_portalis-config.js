@@ -1,4 +1,4 @@
-const LIMITES = Object.freeze({ reponses: 60, documents: 4, caracteres: 40000, pages: 10, jetonsEleve: 50000, octetsPDF: 10 * 1024 * 1024, jetonsEntree: 20000, jetonsEntreeCanonique: 420000, jetonsEntreeCorrection: 40000, jetonsEntreeRelecture: 40000, jetonsEntreeRelectureProjet: 80000 });
+const LIMITES = Object.freeze({ reponses: 60, documents: 4, caracteres: 40000, pages: 10, jetonsEleve: 50000, octetsPDF: 10 * 1024 * 1024, jetonsEntree: 20000, jetonsEntreeTotal: 300000, jetonsEntreeCorrection: 40000, jetonsEntreeRelecture: 40000, jetonsEntreeRelectureProjet: 80000 });
 // Tarifs mensuels choisis par Julien, exprimés en centimes.
 const FORMULES = Object.freeze({
   portalis: Object.freeze({ nom: "ExoDroit IA Classique", effort: "medium", prix: 800, recharges: {20:300,60:800} }),
@@ -22,7 +22,7 @@ function budgetSortie(exercice,formule,mode='rediger') {
   return (mode === 'corriger' ? PLAFONDS_CORRECTION : PLAFONDS_REDACTION)[formule];
 }
 function configurationPublique() {
-  return {abonnementsOuverts:ABONNEMENTS_OUVERTS,limites:{documents:LIMITES.documents,reponses:LIMITES.reponses,caracteres:LIMITES.caracteres,pages:LIMITES.pages,octetsPDF:LIMITES.octetsPDF},
+  return {abonnementsOuverts:ABONNEMENTS_OUVERTS,limites:{jetonsEleve:LIMITES.jetonsEleve,jetonsEntreeTotal:LIMITES.jetonsEntreeTotal,documents:LIMITES.documents,reponses:LIMITES.reponses,caracteres:LIMITES.caracteres,pages:LIMITES.pages,octetsPDF:LIMITES.octetsPDF},
     formules:Object.fromEntries(Object.entries(FORMULES).map(([code,p])=>[code,{nom:p.nom,prix:p.prix,recharges:p.recharges}]))};
 }
 module.exports = { ABONNEMENTS_OUVERTS, LIMITES, FORMULES, MODELE, MODELE_RELECTURE, UUID, EXERCICES_CREATION, formuleValide, budgetSortie, configurationPublique };

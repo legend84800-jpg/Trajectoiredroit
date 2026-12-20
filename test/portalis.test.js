@@ -296,7 +296,7 @@ test('les quinze combinaisons utilisent les budgets et les efforts de la formule
     if(systemes.has(exercice))assert.equal(payloads[1].system,systemes.get(exercice));else systemes.set(exercice,payloads[1].system);
     assert.doesNotMatch(payloads[1].system,/900\s*mots/i);assert.equal(timeouts[0],15000);assert.ok(timeouts[1]>0&&timeouts[1]<=720000);
     if (compare) assert.ok(timeouts[1]>400000&&timeouts[1]<=480000);
-    assert.equal(payloads[0].tools,undefined);assert.equal(payloads[1].tools[0].name,'web_search');
+    assert.deepEqual(payloads[0].tools,payloads[1].tools);assert.equal(payloads[1].tools[0].name,'web_search');
     assert.deepEqual(payloads[1].output_config.task_budget, { type: 'tokens', total: 24000 });
     for (const [i, header] of headers.entries()) {
       const utiliseBudgetIndicatif = i === 1 || (compare && [3, 5].includes(i));
@@ -448,7 +448,7 @@ test('la borne de 20 000 jetons et les comptes non entiers sont vérifiés avant
     }}},{fetch:async url=>{urls.push(url);return{ok:true,json:async()=>url.endsWith('count_tokens')?{input_tokens:inputTokens}:{stop_reason:'end_turn',content:[{type:'text',text:'Une réponse complète et utile pour cet exercice.'}],usage:{input_tokens:inputTokens,output_tokens:300}}};}});
     const promise=generation.generer({exercice:'cas',demandeId:ID,texte:'Un sujet suffisamment long pour être traité.'},USER);
     if(inputTokens===20000){await promise;assert.ok(calls.includes('portalis_reserver'));assert.equal(urls.length,2);}
-    else{await assert.rejects(promise,{code:'volume'});assert.deepEqual(calls,['portalis_etat']);assert.equal(urls.length,1);}
+    else{await assert.rejects(promise,{code:inputTokens===20001?'volume':'mesure_indisponible'});assert.deepEqual(calls,['portalis_etat']);assert.equal(urls.length,1);}
   });
 });
 test('un compteur indisponible après réussite ne rembourse pas une réponse déjà enregistrée',async()=>{
@@ -1057,5 +1057,47 @@ test('la limite de jetons de l’élève précède la réservation',async()=>{
     if(!p.system)assert.equal(p.messages[0].content,texte);
     return Response.json({input_tokens:p.system?192000:50001});
   }});
-  await assert.rejects(g.generer({exercice:'sujets',demandeId:ID,texte},USER),{code:'volume'});
+  await assert.rejects(g.generer({exercice:'sujets',demandeId:ID,texte},USER),{code:'volume',message:/50 000 tokens/});
+});
+
+test('le plafond cumulé comprend les lectures et écritures du cache et les reprises',async t=>{
+  for(const cas of ['exact','avant','reprise','apres','contexte','http','flux'])await t.test(cas,async()=>{
+    const appels=[],mesures=[],envois=[];
+    const g=charger('api/_portalis-generation.js',{
+      './_portalis-skills':{chargerMethode:async()=>({system:'Méthode',style:'style'})},
+      './_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async(n,args)=>{
+        appels.push({n,args});
+        if(n==='portalis_etat')return {actif:true};
+        if(n==='portalis_reserver')return {code:'reservee',formule:'portalis'};
+        return true;
+      }}
+    },{fetch:async(url,options)=>{
+      const p=JSON.parse(options.body);
+      if(url.endsWith('count_tokens')){
+        mesures.push(p);
+        const n=!p.system?50000:p.messages.length>1?(cas==='reprise'?100001:100000):cas==='avant'?300001:200000;
+        return Response.json({input_tokens:n});
+      }
+      envois.push(p);
+      if(cas==='http')return Response.json({error:{message:'prompt is too long'}},{status:400});
+      if(cas==='flux')return new Response('data: {"type":"error","error":{"type":"overloaded_error"}}\n\n',{headers:{'Content-Type':'text/event-stream'}});
+      if(cas==='contexte')return Response.json({stop_reason:'model_context_window_exceeded'});
+      if(envois.length===1)return Response.json({stop_reason:'pause_turn',content:[{type:'text',text:'Recherche en cours.'}],
+        usage:{input_tokens:10000,cache_read_input_tokens:170000,cache_creation_input_tokens:20000,output_tokens:20}});
+      return Response.json({stop_reason:'end_turn',content:[{type:'text',text:'Une réponse complète au sujet proposé.'}],
+        usage:{input_tokens:cas==='apres'?100001:100000,output_tokens:20}});
+    }});
+    const demande=g.generer({exercice:'cas',demandeId:ID,texte:'Le sujet comporte assez de texte pour cette demande.'},USER);
+    if(cas==='exact'){
+      await demande;
+      assert.equal(appels.find(a=>a.n==='portalis_terminer').args.p_entree,300000);
+      assert.equal(mesures.length,3);
+    }else{
+      await assert.rejects(demande,{code:'volume',status:422,message:/crédit/});
+      assert.equal(appels.filter(a=>a.n==='portalis_echouer').length,cas==='avant'?0:1);
+      assert.equal(appels.filter(a=>a.n==='portalis_reserver').length,cas==='avant'?0:1);
+      assert.ok(!appels.some(a=>a.n==='portalis_terminer'));
+      assert.equal(envois.length,cas==='avant'?0:cas==='apres'?2:1);
+    }
+  });
 });

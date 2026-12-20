@@ -12,7 +12,7 @@ const {relireEtVerifier}=require('./_portalis-redaction');
 const {FORMATS,PLAN_FICHE,verifierPlanFiche}=require('./_portalis-fiches');
 const {rechercher,formaterCorpus,limiterSelection}=require('./_portalis-corpus');
 const methodeEtapes=require('./_portalis-etapes');
-const {bibliographie,genererAvecRecherche,DOMAINES_JURIDIQUES,DELAI_TOTAL=720000}=require('./_portalis-web');
+const {outilsRecherche,bibliographie,genererAvecRecherche,DOMAINES_JURIDIQUES,DELAI_TOTAL=720000}=require('./_portalis-web');
 const {maintenirReservation}=require('./_portalis-reservation');
 const {relire}=require('./_portalis-relecture');
 const {lireReponse}=require('./_portalis-anthropic');
@@ -151,7 +151,17 @@ async function preparer(body,user,decisions=[]) {
     mode,creation,arrets,sourcesCopie,sourcesSujet:[...sourcesSujet,question],
     empreinteBase:[methode.chatgpt,createHash('sha256').update(methode.system).digest('hex'),...(mode==='corriger'?[mode,body.exercice,texte,copie,question,docs.map(d=>[d.id,d.texte]),docsCopie.map(d=>[d.id,d.texte])]:[body.exercice,texte,question,docs.map(d=>[d.id,d.texte])]),...(arrets.length?[arrets]:[])]},corpus);
 }
-async function anthropic(endpoint,payload,timeout,signal) {
+function tropLong(eleve=false){
+  return new ErreurPortalis('volume',eleve
+    ? 'Le texte de ta demande dépasse 50 000 tokens, PDF compris. Retire un PDF ou raccourcis le texte que tu as collé. Tu conserves ton crédit.'
+    : 'Ta demande est trop longue pour qu’ExoDroit IA la traite en une fois. Envoie une seule question et garde uniquement les passages utiles. Tu conserves ton crédit.',422);
+}
+function verifierEntree(n,total=0){
+  if(!Number.isSafeInteger(n)||n<0)throw new ErreurPortalis('mesure_indisponible','ExoDroit IA n’a pas pu mesurer la longueur de ta demande. Réessaie dans un instant.',503);
+  if(n>LIMITES.jetonsEntreeTotal-total)throw new ErreurPortalis('volume','Avec les documents qu’ExoDroit IA consulte à chaque étape, ta demande dépasse la limite de 300 000 tokens. Pose une seule question et joins uniquement les passages utiles. Tu conserves ton crédit.',422);
+  return total+n;
+}
+async function anthropic(endpoint,payload,timeout,signal,avantReprise) {
   const key=process.env.ANTHROPIC_API_KEY;
   if (!key) throw new Error('configuration_modele');
   const signalAppel=signal?AbortSignal.any([AbortSignal.timeout(timeout),signal]):AbortSignal.timeout(timeout);
@@ -172,15 +182,25 @@ async function anthropic(endpoint,payload,timeout,signal) {
       console.warn?.('Portalis reprise HTTP',{statut:response.status});
       response=await envoyer();
     }
-    if (!response.ok) throw new Error(`modele_${response.status}`);
+    async function verifierStatut(response){
+      if(response.ok)return;
+      if(response.status===413)throw tropLong();
+      if(response.status===400&&response.json){
+        const detail=await Promise.resolve(response.json()).catch(()=>null);
+        if(/prompt is too long|input is too long|exceeds? (?:the )?(?:maximum )?context|too many input tokens/i.test(detail?.error?.message||''))throw tropLong();
+      }
+      throw new Error(`modele_${response.status}`);
+    }
+    await verifierStatut(response);
     try{return await lireReponse(response);}
     catch(error){
       if(repriseHTTP||error.message!=='modele_flux'||error.raison!=='overloaded_error'||
         timeout-(Date.now()-debutAppel)<30000)throw error;
       await require('node:timers/promises').setTimeout(800+Math.floor(Math.random()*800),undefined,{signal:signalAppel});
+      avantReprise?.();
       console.warn?.('Portalis reprise surcharge flux');
       const reprise=await envoyer();
-      if(!reprise.ok)throw Error('modele_'+reprise.status);
+      await verifierStatut(reprise);
       return await lireReponse(reprise);
     }
   } catch(error) {if(signalAppel.aborted)throw signalAppel.reason;throw error;}
@@ -190,8 +210,14 @@ async function generer(body,user) {
   const [initiale,state]=await Promise.all([preparer(body,user),rpc('portalis_etat',{p_user:user})]);
   let preparation=initiale;
   if (!state.actif) throw new ErreurPortalis('abonnement_requis','Choisis une formule pour utiliser ExoDroit IA.',403);
-  const compter=preparation=>anthropic('/count_tokens',{model:MODELE,system:preparation.system,messages:preparation.messages},15000);
-  const limiteEntree=preparation.style?LIMITES.jetonsEntreeCanonique:
+  const recherche=p=>({
+    lireSources:body.exercice==='commentaire-compare'||(body.exercice.startsWith('fiche-')&&p.sourcesSujet.some(t=>REFERENCE_ARRET.test(t))),
+    autoriser:!p.autonome&&!p.planCible,
+    ...((p.mode==='corriger'||body.exercice==='commentaire-compare')?{allowedDomains:DOMAINES_JURIDIQUES}:{})
+  });
+  const compter=p=>anthropic('/count_tokens',{model:MODELE,system:p.system,messages:p.messages,
+    ...(recherche(p).autoriser?{tools:outilsRecherche(recherche(p))}:{})},15000);
+  const limiteEntree=preparation.style?LIMITES.jetonsEntreeTotal:
     preparation.mode==='corriger'?LIMITES.jetonsEntreeCorrection:LIMITES.jetonsEntree;
   let compte=await compter(preparation);
   if(Number.isInteger(compte.input_tokens)&&compte.input_tokens>limiteEntree&&preparation.corpus.passages.length) {
@@ -201,34 +227,64 @@ async function generer(body,user) {
       preparation=avecCorpus(preparation,{version:preparation.corpus.version,passages:[]});compte=await compter(preparation);
     }
   }
-  if (!Number.isInteger(compte.input_tokens)||compte.input_tokens<0||compte.input_tokens>limiteEntree)
-    throw new ErreurPortalis('volume','Cet exercice est trop dense. Retire une partie du texte.');
-  // Le dossier de l'élève est déjà inclus dans le premier comptage.
+  verifierEntree(compte.input_tokens);
   if(compte.input_tokens>LIMITES.jetonsEleve){
     const dossier=await anthropic('/count_tokens',{model:MODELE,messages:[{role:'user',content:preparation.apports}]},15000);
-    if(!Number.isInteger(dossier.input_tokens)||dossier.input_tokens<0||dossier.input_tokens>LIMITES.jetonsEleve)
-      throw new ErreurPortalis('volume','Cet exercice est trop dense. Retire une partie du texte.');
+    verifierEntree(dossier.input_tokens);
+    if(dossier.input_tokens>LIMITES.jetonsEleve)throw tropLong(true);
   }
+  if(compte.input_tokens>limiteEntree)throw tropLong();
   const reservation=await rpc('portalis_reserver',{p_user:user,p_id:body.demandeId,p_empreinte:preparation.empreinte});
   if (reservation.code==='deja_terminee') return {reponse:reservation.reponse,etat:await rpc('portalis_etat',{p_user:user})};
   const messages={en_cours:'Une réponse est déjà en cours. Attends sa fin.',quota_epuise:'Tes réponses sont utilisées. Tu peux ajouter une recharge.',pause_temporaire:'Plusieurs demandes ont échoué. Réessaie dans une heure.',demande_expiree:'Cette demande a expiré. Relance-la avec un nouvel identifiant.',abonnement_requis:'Ton abonnement doit être actif.',demande_invalide:'Cet identifiant de demande est déjà utilisé.'};
   if (reservation.code!=='reservee') throw new ErreurPortalis(reservation.code,messages[reservation.code]||'La demande ne peut pas être traitée.',409);
   const garde=maintenirReservation(()=>rpc('portalis_prolonger_relecture',{p_user:user,p_id:body.demandeId}),{
     signaler:()=>console.error('Portalis réservation à prolonger',{demandeId:body.demandeId})});
-  let etape='redaction';
+  let etape='redaction',totalEntree=0,premiereRedaction=true;
+  const mesures=new WeakMap();
   const appeler=async(endpoint,payload,timeout)=>{
     garde.verifier();
     const restant=DELAI_TOTAL-(Date.now()-debut);
     if(restant<=0){const error=new Error('delai_total');error.name='TimeoutError';throw error;}
-    const resultat=await anthropic(endpoint,payload,Math.max(1,Math.floor(Math.min(timeout,restant))),garde.signal);
-    if(!endpoint&&resultat?.usage){
-      const u=resultat.usage;
-      const nombre=n=>Number.isSafeInteger(n)&&n>=0?n:0;
-      console.log?.('Portalis consommation',{demandeId:body.demandeId,etape,modele:payload.model,
+    const fin=Date.now()+Math.min(timeout,restant);
+    const executer=(route,contenu,duree,reprise)=>{
+      const delai=Math.floor(Math.min(duree,fin-Date.now()));
+      if(delai<1)throw Object.assign(Error('delai_total'),{name:'TimeoutError'});
+      return anthropic(route,contenu,delai,garde.signal,reprise);
+    };
+    if(endpoint==='/count_tokens'){
+      const mesure=await executer(endpoint,payload,timeout);
+      mesures.set(payload.messages,mesure.input_tokens);
+      return mesure;
+    }
+    let estimation;
+    if(etape==='redaction'&&premiereRedaction){
+      estimation=compte.input_tokens;
+      premiereRedaction=false;
+    }else if(mesures.has(payload.messages)){
+      estimation=mesures.get(payload.messages);
+    }else{
+      const {model,system,messages,tools}=payload;
+      estimation=(await executer('/count_tokens',{model,system,messages,tools},Math.min(timeout,15000))).input_tokens;
+    }
+    verifierEntree(estimation,totalEntree);
+    garde.verifier();
+    const resultat=await executer(endpoint,payload,timeout,()=>{
+      // Si le flux a été interrompu, conserver le coût estimé de la tentative.
+      totalEntree=verifierEntree(estimation,totalEntree);
+      verifierEntree(estimation,totalEntree);
+    });
+    if(resultat?.stop_reason==='model_context_window_exceeded')throw tropLong();
+    const u=resultat?.usage;
+    totalEntree=verifierEntree(u?.input_tokens,totalEntree);
+    for(const cle of ['cache_creation_input_tokens','cache_read_input_tokens']){
+      if(u[cle]!==undefined)totalEntree=verifierEntree(u[cle],totalEntree);
+    }
+    const nombre=n=>Number.isSafeInteger(n)&&n>=0?n:0;
+    console.log?.('Portalis consommation',{demandeId:body.demandeId,etape,modele:payload.model,
         entree:nombre(u.input_tokens),sortie:nombre(u.output_tokens),
         ecritureCache:nombre(u.cache_creation_input_tokens),lectureCache:nombre(u.cache_read_input_tokens),
         recherches:nombre(u.server_tool_use?.web_search_requests),lectures:nombre(u.server_tool_use?.web_fetch_requests)});
-    }
     return resultat;
   };
   const tracer=()=>console.log?.('Portalis étape',{demandeId:body.demandeId,exercice:body.exercice,mode:preparation.mode,formule:reservation.formule,etape,dureeMs:Date.now()-debut});
@@ -251,7 +307,6 @@ async function generer(body,user) {
     const plan=FORMULES[reservation.formule];
     const corriger=preparation.mode==='corriger',compare=body.exercice==='commentaire-compare',relecture=compare,pro=reservation.formule==='pro',budget=budgetSortie(body.exercice,reservation.formule,preparation.mode);
     const messages=preparation.messages;
-    const decisionAFaireVerifier=body.exercice.startsWith('fiche-')&&preparation.sourcesSujet.some(texte=>REFERENCE_ARRET.test(texte));
     // Le raisonnement et la copie partagent le plafond de sortie.
     const outputConfig = { effort: plan.effort };
     if(preparation.planCible)outputConfig.format=methodeEtapes.formatPlan;
@@ -277,13 +332,11 @@ async function generer(body,user) {
     }, {
       timeoutMs: Math.max(1, Math.min(delaiRedaction, DELAI_TOTAL - (Date.now() - debut))),
       annexer:true,
-      lireSources: compare || decisionAFaireVerifier,
-      autoriser: !preparation.autonome&&!preparation.planCible,
+      ...recherche(preparation),
       budgetTotal: plafondRedaction,
       reserveReprise,
       signalerReprise: () => { etape='reprise_redaction'; tracer(); },
       observerArret: mesures => console.warn?.('Portalis plafond atteint', {demandeId:body.demandeId,...mesures}),
-      ...(corriger || relecture ? { allowedDomains: DOMAINES_JURIDIQUES } : {}),
     });
     for(const cle of ['input_tokens','output_tokens'])resultat.usage[cle]+=usageRecherche[cle];
     let reponse=preparation.planCible?methodeEtapes.rendrePlan(resultat.reponse):resultat.reponse;
@@ -369,9 +422,11 @@ async function generer(body,user) {
     reponse=controle.reponse;
     for(const cle of ['input_tokens','output_tokens'])resultat.usage[cle]+=controle.usage[cle];
     if(corriger)correctionCopie.verifierCitations(reponse,preparation.sourcesCopie);
+    // Certaines étapes renvoient leur propre bilan. Ne jamais additionner deux fois un même appel.
+    totalEntree=verifierEntree(Math.max(totalEntree,resultat.usage.input_tokens));
     garde.verifier();await garde.arreter();etape='enregistrement';tracer();
     const termine=await rpc('portalis_terminer',{p_user:user,p_id:body.demandeId,p_reponse:reponse,
-      p_entree:resultat.usage.input_tokens,p_sortie:resultat.usage.output_tokens});
+      p_entree:totalEntree,p_sortie:resultat.usage.output_tokens});
     if (!termine) throw new Error('reservation_expiree');
     if(controle.comparaison)console.log?.('Portalis relecture cas',{...controle.comparaison,formule:reservation.formule});
     let etat=null;

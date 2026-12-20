@@ -77,6 +77,10 @@ function sourcesLues(contenus){
   }
   return sources;
 }
+function outilsRecherche({allowedDomains,lireSources,recherches=OUTIL_WEB.max_uses}){
+    const domaine=allowedDomains?.length?{allowed_domains:allowedDomains.slice()}:{};
+    return [{...OUTIL_WEB,max_uses:recherches,...domaine},...(lireSources?[{...OUTIL_LECTURE,...domaine}]:[])];
+}
 async function genererAvecRecherche(anthropic,payload,{timeoutMs=DELAI_TOTAL,maintenant=Date.now,allowedDomains,budgetTotal=payload?.max_tokens,lireSources=false,autoriser=true,reserveReprise=0,signalerReprise=()=>{},observerArret=()=>{},annexer=false}={}) {
   if(typeof anthropic!=='function'||!payload||!Array.isArray(payload.messages)||
     !Number.isSafeInteger(payload.max_tokens)||payload.max_tokens<1||
@@ -94,8 +98,7 @@ async function genererAvecRecherche(anthropic,payload,{timeoutMs=DELAI_TOTAL,mai
     const jetons=Math.min(payload.max_tokens,plafond-usage.output_tokens);
     const recherches=OUTIL_WEB.max_uses-Math.max(usage.server_tool_use.web_search_requests,termines.size);
     if(jetons<=0||recherches<=0)throw incomplet(jetons<=0?'budget_epuise':'recherches_epuisees');
-    const domaine=allowedDomains?.length?{allowed_domains:allowedDomains.slice()}:{};
-    const outils=[{...OUTIL_WEB,max_uses:recherches,...domaine},...(lireSources?[{...OUTIL_LECTURE,...domaine}]:[])];
+    const outils=outilsRecherche({allowedDomains,lireSources,recherches});
     const config=secours ? {output_config:{...payload.output_config,
       task_budget:{type:'tokens',total:reserveReprise}}} : {};
     const resultat=await anthropic('',{...payload,...config,messages,max_tokens:jetons,...(autoriser?{tools:outils}:{})},restant);
@@ -159,4 +162,4 @@ async function genererAvecRecherche(anthropic,payload,{timeoutMs=DELAI_TOTAL,mai
   }
   throw new Error('reponse_incomplete');
 }
-module.exports={bibliographie,sansNumero,OUTIL_WEB,OUTIL_LECTURE,DOMAINES_JURIDIQUES,MAX_REPRISES,DELAI_TOTAL,genererAvecRecherche,serialiserTexte,sourcesLues};
+module.exports={outilsRecherche,bibliographie,sansNumero,OUTIL_WEB,OUTIL_LECTURE,DOMAINES_JURIDIQUES,MAX_REPRISES,DELAI_TOTAL,genererAvecRecherche,serialiserTexte,sourcesLues};

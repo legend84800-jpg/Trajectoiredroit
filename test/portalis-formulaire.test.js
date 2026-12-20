@@ -11,7 +11,7 @@ test('le volume et le contenu envoyé suivent les rôles actifs sans perdre les 
   assert.equal(volumeDemande({mode:'corriger',texte:'',copie:'x'.repeat(30),question:'Un sujet dans le mauvais champ'}).complet,false);
   assert.equal(delaiRequete({action:'generer',mode:'corriger',exercice:'fiche'}),775000);
 });
-function navigateur({search='?mode=corriger',connecte=true,abonnement,horlogeSimulee=false}={}){
+function navigateur({refus=false,search='?mode=corriger',connecte=true,abonnement,horlogeSimulee=false}={}){
   const nodes=new Map(),posts=[],destinations=[],historique=[],stockage=new Map(),minuteries=new Map();
   let changementSession,instant=0,numeroPDF=0,echecImport=false;
   class DateSimulee extends Date{static now(){return instant;}}
@@ -52,6 +52,7 @@ function navigateur({search='?mode=corriger',connecte=true,abonnement,horlogeSim
     Date:horlogeSimulee?DateSimulee:Date,setTimeout:horlogeSimulee?planifier:setTimeout,clearTimeout:horlogeSimulee?id=>minuteries.delete(id):clearTimeout,
     crypto:{randomUUID:()=> '20000000-0000-4000-8000-000000000001'},window:{supabase:{createClient:()=>sb},location},fetch:async(url,options)=>{
     const body=options.body&&JSON.parse(options.body);if(body)posts.push(body);
+    if(refus&&body?.action==='generer')return {ok:false,json:async()=>({code:'volume',erreur:'Demande trop longue.'})};
     if(body?.action==='upload'){const id=`pdf-${++numeroPDF}`;return {ok:true,json:async()=>({id,chemin:id,token:'fixture'})};}
     if(body?.action==='importer'){
       if(echecImport){echecImport=false;return {ok:false,json:async()=>({code:'pdf',erreur:'Lecture du fichier impossible.'})};}
@@ -249,4 +250,23 @@ test('les compteurs cumulent les deux champs et bloquent le cinquième PDF avant
   await node('pdf').events.change();
   assert.match(node('travailMessage').textContent,/4 PDF/);
   assert.equal(posts.length,avant);
+});
+test('une demande trop longue reste modifiable et le bouton attend une modification',async()=>{
+  const {node,posts}=navigateur({refus:true,horlogeSimulee:true});
+  await attendre();
+  const texte='Un sujet assez long pour être traité.';
+  node('texte').value=texte;
+  node('copie').value='Une copie assez longue pour être corrigée.';
+  const soumettre=()=>node('exerciceForm').events.submit({preventDefault(){}});
+  await soumettre();
+  assert.equal(node('limiteDemande').textContent,'Demande trop longue.');
+  assert.equal(node('limiteDemande').hidden,false);
+  assert.equal(node('texte').value,texte);
+  assert.equal(node('generer').disabled,true);
+  await soumettre();
+  assert.equal(posts.filter(p=>p.action==='generer').length,1);
+  node('texte').value=texte.slice(0,-5);
+  node('texte').events.input();
+  assert.equal(node('generer').disabled,false);
+  assert.equal(node('limiteDemande').hidden,true);
 });

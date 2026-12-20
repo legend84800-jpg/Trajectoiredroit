@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/portalis.css?v=b0dd29d3">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="assets/js/portalis.js?v=limites4010" defer></script>
+  <script src="assets/js/portalis.js?v=volume300k" defer></script>
   <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
   <link rel="stylesheet" href="assets/exodroit-apercus.css?v=45b1caf0">
 </head>
@@ -203,7 +203,7 @@
               </div>
             </div>
             <p id="compteurs" class="editor-note">0 / 4 PDF · 0 / 10 pages · 0 / 40 000 caractères</p>
-            <p id="limiteDemande" class="message" role="status" hidden></p>
+            <p id="limiteDemande" class="message" role="alert" tabindex="-1" hidden></p>
             <div id="actionsSaisie" class="editor-dock">
               <div id="sujetUpload" class="editor-tools upload-row"><label class="upload" for="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span id="pdfLabel">Ajouter des PDF</span><input type="file" id="pdf" accept="application/pdf,.pdf" multiple></label></div>
               <details class="instructions"><summary>Ta consigne <span class="optional">facultatif</span></summary><textarea id="question" rows="2" maxlength="2000" aria-label="Ta consigne" placeholder="Précise les points que tu veux travailler ou ajoute la consigne de ton chargé de TD."></textarea></details>
