@@ -137,3 +137,33 @@ test('les exemples TJD remplacent les illustrations sans supprimer les enseignem
     assert.equal(methodeCompilee(m,true,true),m);
   }
 });
+
+test('la méthode administrative reste disponible au moindre doute sur la décision',()=>{
+  const {profil,methodeCompilee}=require('../api/_portalis-contexte');
+  const source=require('../api/_portalis-methodes').commentaire;
+  const extrait="Selon l'arrêt attaqué, il fait grief à l'arrêt de la cour d'appel. PAR CES MOTIFS, CASSE ET ANNULE";
+  const prive=(texte,question='')=>profil('commentaire','rediger',question,texte).prive;
+  assert.equal(prive(extrait),true);
+  assert.equal(prive('Cour de cassation, chambre sociale'),true);
+  for(const autre of ['Conseil d’État','droit administratif','CE, 2022','tribunal des conflits','comparaison']){
+    assert.equal(prive(extrait,autre),false);
+    assert.equal(prive(autre+' '+extrait),false);
+  }
+  assert.equal(prive('CASSE ET ANNULE'),false);
+  assert.equal(profil('commentaire','corriger','',extrait).prive,false);
+  const normal=methodeCompilee(source,false,true);
+  const filtre=methodeCompilee(source,false,true,true);
+  assert.match(normal,/## Introduction en droit administratif/);
+  assert.doesNotMatch(filtre,/## Introduction en droit administratif/);
+  assert.ok(filtre.startsWith(normal.split('## Introduction en droit administratif')[0]));
+  assert.equal(filtre.slice(filtre.indexOf('Une limite du dossier apparaît')),normal.slice(normal.indexOf('Une limite du dossier apparaît')));
+  const modifie=source.replace('les quatre étapes de la méthode administrative','les règles de la méthode administrative');
+  assert.equal(methodeCompilee(modifie,false,true,true),methodeCompilee(modifie,false,true));
+});
+test('les commandes PDF connues disparaissent mais toute modification est conservée',()=>{
+  const k='skills/createur-de-cours/SKILL.md';
+  const ligne='**Critère de fin.** Compiler avec `python3 generate_fiche_XX.py`, puis envoyer le PDF via SendUserFile.';
+  const rendu=s=>selectionner('fiche-detaillee',{[k]:{texte:'## Workflow\n\nUne règle.\n\n'+s+'\n\nSon exemple.'}},[k]).get(k).join('');
+  assert.equal(rendu(ligne),'## Workflow\n\nUne règle.\n\nSon exemple.');
+  assert.ok(rendu(ligne+' Une règle nouvelle.').includes('Une règle nouvelle.'));
+});

@@ -1,3 +1,4 @@
+const empreinte=texte=>require('node:crypto').createHash('sha256').update(texte.trim()).digest('hex');
 // Conserver les règles de fond et sélectionner les exemples selon le travail demandé.
 // Ces extraits complémentaires sont lus dans l'archive privée, après contrôle SHA-256.
 const sections={
@@ -20,14 +21,29 @@ function profil(exercice,mode,question,texte){
   const dossierSeul=/(?:uniquement|exclusivement|seulement)\s+(?:à partir (?:de |du )|sur |avec |selon )?(?:mon |le |les |mes |ce |ces )?(?:cours|documents?|dossier|texte|pdf)\b/i.test(demande)&&!/\bpas\b/i.test(demande);
   const large=texte.length>5000||/(?:\n\s*(?:II[.)]|2[.)]|cas n°)|\?[^?]+\?)/i.test(texte)||/(?:plusieurs|tous les|intégral|exhaustif|programme|ensemble du|compar|chapitres|questions)/i.test(demande);
   const taille=large?20000:({fiche:6500,commentaire:10500,dissertation:14000,cas:14000,'fiche-detaillee':12000,'fiche-complete':16000,sujets:7500}[exercice]||20000);
-  const prive=exercice==='commentaire'&&/cour de cassation|chambre (?:civile|commerciale|sociale|criminelle)/i.test(texte)&&
-    !/conseil d[’']état|tribunal des conflits|administrati|droit public/i.test(texte+' '+question);
+  const juridiction=/cour de cassation|chambre (?:civile|commerciale|sociale|criminelle)/i.test(texte);
+  // Une citation isolée ou un simple renvoi à un article ne suffit pas.
+  const extrait=/selon l[’']arrêt attaqué/i.test(texte)&&/fait grief à l[’']arrêt/i.test(texte)&&
+    /par ces motifs[\s\S]{0,350}casse et annule/i.test(texte)&&/cour d[’']appel/i.test(texte);
+  const dossier=texte+' '+question;
+  const conflit=/\b(?:CAA|CE|TA|DA|CJUE|CEDH)\b/.test(dossier)||
+    /conseil d[’' ](?:é|e)tat|tribunal des conflits|administrati|droit public|conseil constitutionnel|comparaison|comparé|plusieurs arrêts/i.test(dossier);
+  const prive=exercice==='commentaire'&&!correction&&!conflit&&(juridiction||extrait);
   return {introduction,dossierSeul,correction,prive,taille,eleves:large?8000:Math.ceil(taille/3)};
 }
 
-function methodeCompilee(texte,correction,avecModeles=false){
+function methodeCompilee(texte,correction,avecModeles=false,prive=false){
   if(correction)return texte;
-  const methode=texte.replace(/<example>\s*<entree>\s*Une copie de commentaire porte sur un arrêt commercial[^]*?<\/example>/,'');
+  let methode=texte.replace(/<example>\s*<entree>\s*Une copie de commentaire porte sur un arrêt commercial[^]*?<\/example>/,'');
+  // Conserver les règles communes à la fin de la rubrique administrative.
+  if(prive){
+    const debut=methode.indexOf('## Introduction en droit administratif\n');
+    const fin=methode.indexOf('Une limite du dossier apparaît',debut);
+    const suivant=methode.indexOf('\n## ',debut+1);
+    if(debut>=0&&fin>debut&&fin<suivant&&
+      empreinte(methode.slice(debut,fin))==='386d8e657f3ef7c9d3851ff1cf3f9d0c9adf989165735fed321633888a119cd2')
+      methode=methode.slice(0,debut)+methode.slice(fin);
+  }
   // Les extraits TJD remplacent les illustrations fictives, jamais leur enseignement.
   if(!avecModeles)return methode;
   return methode.replace(/<example>[\s\S]*?<\/example>/g,bloc=>
@@ -46,6 +62,17 @@ function systemeEnCache(preparation){
   }
   if(debut<system.length)blocs.push({type:'text',text:system.slice(debut)});
   return blocs;
+}
+
+// Si le contenu évolue, garder le paragraphe jusqu'à la prochaine vérification.
+const fabricationPDF=new Set([
+  '5da507d9d396945343945dd352a155c67222a22829376ab1c85abf376347454c', // Greffe des partiels
+  '2daeb3fac66eaa88066ca90e2c05c41cd7b77f595aef18798679b38c73e9ddbe', // Verrouillage local
+  'b06eec8df5fb472ec441b37fad3e224950c652f78af546746e191f8af0704bac', // Marqueur de coma_engine
+  '8ec7792d0a57f3056429688289f1148c11d4648ee10ea61e985a95216e4a8309', // Génération et envoi PDF
+]);
+function pourLeWeb(bloc){
+  return bloc.split('\n\n').filter(p=>!p.startsWith('**')||!fabricationPDF.has(empreinte(p))).join('\n\n');
 }
 
 function selectionner(exercice,fichiers,sources,sujet='',{planCible=false,introduction=false,prive=false,variables}={}){
@@ -69,7 +96,8 @@ function selectionner(exercice,fichiers,sources,sujet='',{planCible=false,introd
       : sections[exercice];
     const blocs=texte.split(/(?=^#{2,4} )/m);
     const principaux=[];
-    for(const bloc of blocs){
+    for(const brut of blocs){
+      const bloc=redaction?brut:pourLeWeb(brut);
       const titre=bloc.match(/^#{2,4} (.+)/)?.[1].trim();
       if(!titre||horsSupport.test(titre))continue;
       if(prive&&!redaction&&/^Introduction en DA/i.test(titre))continue;
