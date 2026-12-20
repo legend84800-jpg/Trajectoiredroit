@@ -208,7 +208,7 @@ async function lireBodyBrut(req) {
 }
 
 function construireLiensEmail(produitId, produit, secret, origin, sessionId) {
-  return construireLiensTelechargement(
+  const liens = construireLiensTelechargement(
     produitId,
     produit,
     secret,
@@ -216,6 +216,20 @@ function construireLiensEmail(produitId, produit, secret, origin, sessionId) {
     48 * 3600,
     { sessionId }
   );
+  if (!produitId.startsWith("pack-kit-partiels-l2--")) return liens;
+
+  const choix = produitId.split("--").slice(1);
+  const libelles = [
+    ["responsabilite", "Droit des obligations L2 S2", "Responsabilité civile L2 S2"],
+    ["penal-unifie-s1", "Droit pénal L2 S1", "Droit pénal général L2 S1"],
+    ["penal-unifie-s2", "Droit pénal L2 S2", "Droit pénal général L2 S2"],
+  ];
+  for (const [code, nomCatalogue, nomChoisi] of libelles) {
+    if (choix.includes(code)) {
+      for (const lien of liens) lien.nom = lien.nom.replace(nomCatalogue, nomChoisi);
+    }
+  }
+  return liens;
 }
 
 function uuidRelance(sessionId, etape) {
@@ -490,8 +504,9 @@ async function envoyerEmail(email, produits, liens, brevoKey, codeAmbassadeur, c
     const instructions = "Clique sur les liens pour les télécharger.";
     const mediaHtml = contientMedia ? ` Tu peux aussi lancer les podcasts et les vidéos dans ${compteHtml}.` : "";
     const mediaTexte = contientMedia ? ` Tu peux aussi lancer les podcasts et les vidéos dans Mon Compte (${compte}).` : "";
-    ajouter(`${instructions} <strong>Ils restent valables 48 heures.</strong>${mediaHtml}`,
-      `${instructions} Ils restent valables 48 heures.${mediaTexte}`);
+    const retrouverFichiers = espace => `Après 48 heures, ouvre ${espace} avec l’adresse de ta commande pour retrouver tes fichiers.`;
+    ajouter(`${instructions} <strong>Ils restent valables 48 heures.</strong> ${retrouverFichiers(lien(compte, "Mon compte"))}${mediaHtml}`,
+      `${instructions} Ils restent valables 48 heures. ${retrouverFichiers(`Mon compte (${compte})`)}${mediaTexte}`);
   }
 
   const boutons = liens.map(l => ({ url: l.url, libelle: `Télécharger ${l.nom}` }));
@@ -507,9 +522,7 @@ async function envoyerEmail(email, produits, liens, brevoKey, codeAmbassadeur, c
     ajouter(`${accès(compteHtml)} <strong>L’accès est à vie.</strong>`,
       `${accès(`Mon Compte (${compte})`)} L’accès est à vie.`);
   } else {
-    const accès = espace => `Passé ce délai de 48 heures, tu n’as pas besoin de m’écrire pour les récupérer. Il suffit de te connecter à ton espace ${espace} sur le site avec cette même adresse email.`;
-    ajouter(accès(compteHtml), accès(`Mon Compte (${compte})`));
-    const suite = "Ainsi, tu retrouveras tous tes achats et tu pourras régénérer un lien de téléchargement à tout moment.";
+    const suite = "Dans Mon compte, tu peux régénérer un lien de téléchargement à tout moment.";
     ajouter(`${suite} <strong>L’accès est à vie.</strong>`, `${suite} L’accès est à vie.`);
   }
   if (!seulementMedia) {
@@ -1175,6 +1188,7 @@ module.exports.partage = {
   reinscrireAcheteurBrevo,
 };
 module.exports._test = {
+  construireLiensEmail,
   annulerRelancesParEmail,
   accordEmails,
   traiterAchatPaye,

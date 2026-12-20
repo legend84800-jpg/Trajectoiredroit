@@ -213,3 +213,40 @@ test("le rejeu borne une échéance créée avant une erreur de mise à jour", a
   assert.equal(schedule.end_behavior, "cancel");
   assert.deepEqual(schedule.phases[0].duration, { interval: "month", interval_count: 2 });
 });
+
+test("les boutons du mail reprennent les matières du kit en conservant chaque lien et son format", (t) => {
+  fixerHorlogePaiement(t);
+  const { construireLiensEmail } = require("../api/stripe-webhook")._test;
+  const { construireLiensTelechargement } = require("../api/_liens-telechargement");
+  const commande = "pack-kit-partiels-l2--administratif-s2--contrats--responsabilite";
+  const options = ["test-local", "https://example.invalid"];
+  const session = "commande-fictive";
+  for (const [id, produit] of Object.entries(PRODUITS)) {
+    const attendus = construireLiensTelechargement(id, produit, ...options, 48 * 3600, { sessionId: session });
+    const obtenus = construireLiensEmail(id, produit, ...options, session);
+    const choix = id.startsWith("pack-kit-partiels-l2--") ? id.split("--").slice(1) : [];
+    const corriges = [];
+    attendus.forEach((lien, index) => {
+      let nom = lien.nom;
+      if (choix.includes("responsabilite")) nom = nom.replace("Droit des obligations L2 S2", "Responsabilité civile L2 S2");
+      for (const semestre of ["S1", "S2"]) {
+        if (choix.includes("penal-unifie-" + semestre.toLowerCase())) {
+          nom = nom.replace("Droit pénal L2 " + semestre, "Droit pénal général L2 " + semestre);
+        }
+      }
+      assert.deepEqual(obtenus[index], { ...lien, nom }, id);
+      if (nom !== lien.nom) corriges.push(nom);
+    });
+    assert.equal(obtenus.length, attendus.length, id);
+    if (id === commande) {
+      assert.equal(obtenus.length, 24);
+      assert.deepEqual(corriges, [
+        "Majeures préparées Responsabilité civile L2 S2",
+        "Majeures préparées Responsabilité civile L2 S2 · le plan",
+        "Flashcards + QCM Responsabilité civile L2 S2 · les flashcards",
+        "Flashcards + QCM Responsabilité civile L2 S2 · le QCM",
+        "Flashcards + QCM Responsabilité civile L2 S2 · le deck Anki",
+      ]);
+    }
+  }
+});

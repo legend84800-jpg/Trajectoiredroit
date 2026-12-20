@@ -609,7 +609,10 @@ test("l’email de livraison donne les liens dans les deux formats et le code du
     assert.ok(rendu.includes("https://www.tiktok.com/@trajectoiredroit"));
     assert.ok(rendu.includes("https://trajectoiredroit.com/mon-compte.html"));
     assert.ok(rendu.includes("https://trajectoiredroit.com/?code=PARRAINJULIEN84"));
-    assert.match(rendu, /Ils restent valables 48 heures/);
+    const dateLimite = rendu.indexOf("Ils restent valables 48 heures.");
+    const compte = rendu.indexOf("https://trajectoiredroit.com/mon-compte.html", dateLimite);
+    const premierFichier = rendu.indexOf("https://trajectoiredroit.com/api/download");
+    assert.ok(dateLimite >= 0 && dateLimite < compte && compte < premierFichier);
     assert.match(rendu, /environ toutes les deux semaines/);
     assert.match(rendu, /15 % de réduction/);
     assert.match(rendu, /bon d’achat de 10 €/);
