@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/portalis.css?v=b0dd29d3">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="assets/js/portalis.js?v=4b8c2efb" defer></script>
+  <script src="assets/js/portalis.js?v=limites4010" defer></script>
   <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
   <link rel="stylesheet" href="assets/exodroit-apercus.css?v=45b1caf0">
 </head>
@@ -143,7 +143,7 @@
       <p class="formules-volume"><strong>60 réponses par mois</strong> dans chaque formule</p>
       <p class="terms">Abonnement mensuel · Résiliation depuis ton espace, avec accès jusqu’à la fin de la période payée.</p>
       <div class="common"><strong>Les mêmes outils dans chaque formule</strong><span>Commentaire d’arrêt</span><span>Fiche d’arrêt</span><span>Cas pratique</span><span>Dissertation</span><span>Fiches de révision</span><span>Sujets d’entraînement</span></div>
-      <p class="common-note">Chaque formule accepte jusqu’à 15 pages et 30 000 caractères par demande, espaces compris. Tous les documents sont comptés ensemble.</p>
+      <p class="common-note">Tu peux joindre jusqu’à 4 PDF de 10 Mo chacun. Ta demande peut contenir au total 10 pages et 40 000 caractères, espaces compris.</p>
       <form id="choix" class="choice" hidden tabindex="-1" aria-labelledby="choixNom">
         <div class="choice-copy">
           <h3 id="choixNom"></h3>
@@ -192,16 +192,17 @@
             <div class="documents-grid">
               <div id="sujetZone" class="document-pane">
                 <label for="texte" id="texteLabel">Ton texte ou ton sujet</label>
-                <textarea id="texte" rows="12" maxlength="30000" placeholder="Colle ton arrêt, ton cas pratique ou ton sujet de dissertation."></textarea>
+                <textarea id="texte" rows="12" placeholder="Colle ton arrêt, ton cas pratique ou ton sujet de dissertation."></textarea>
                 <ul id="documents" class="documents" aria-label="Documents ajoutés"></ul>
               </div>
               <div id="copieZone" class="document-pane" hidden>
                 <label for="copie">Ta copie à corriger</label>
-                <textarea id="copie" rows="12" maxlength="30000" placeholder="Colle ici la copie que tu as rédigée."></textarea>
+                <textarea id="copie" rows="12" placeholder="Colle ici la copie que tu as rédigée."></textarea>
                 <ul id="documentsCopie" class="documents" aria-label="Documents de ta copie"></ul>
                 <div class="editor-tools upload-row"><label class="upload" for="pdfCopie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Ajouter les PDF de ma copie<input type="file" id="pdfCopie" accept="application/pdf,.pdf" multiple></label></div>
               </div>
             </div>
+            <p id="compteurs" class="editor-note">0 / 4 PDF · 0 / 10 pages · 0 / 40 000 caractères</p>
             <p id="limiteDemande" class="message" role="status" hidden></p>
             <div id="actionsSaisie" class="editor-dock">
               <div id="sujetUpload" class="editor-tools upload-row"><label class="upload" for="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span id="pdfLabel">Ajouter des PDF</span><input type="file" id="pdf" accept="application/pdf,.pdf" multiple></label></div>
@@ -222,7 +223,7 @@
       <details><summary>Quand mes réponses se renouvellent-elles ?</summary><p>Elles se renouvellent au début de chaque nouvelle période mensuelle payée. Les réponses mensuelles inutilisées ne sont pas reportées. Les recharges restent séparées et sont utilisées après les réponses incluses.</p></details>
       <details><summary>Comment passer à Expert ou à Élite ?</summary><p>Choisis ta nouvelle formule après t’être connecté. Le récapitulatif affiche la différence à payer pour la période en cours.</p><p>Tu gardes tes réponses restantes et ta date de renouvellement. Ton abonnement se renouvelle ensuite au prix de la nouvelle formule.</p></details>
       <details><summary>Que se passe-t-il si une réponse échoue ?</summary><p>Le crédit réservé est restitué si la réponse ne se termine pas. Si ta connexion coupe après la génération, ton espace peut récupérer la réponse pendant 24 heures.</p></details>
-      <details><summary>Puis-je importer plusieurs documents ?</summary><p>Oui, dans la limite de 15 pages et 30 000 caractères pour l’ensemble de la demande. Chaque PDF doit peser 20 Mo au maximum et s’ouvrir sans mot de passe. ExoDroit IA accepte aussi les PDF scannés, car il reconnaît les mots sur les images.</p><p>Le texte importé expire après une heure. Pour joindre à nouveau ce PDF, il faut cliquer sur « Remplacer le PDF » à côté du fichier, puis sélectionner le fichier.</p></details>
+      <details><summary>Puis-je importer plusieurs documents ?</summary><p>Oui. Tu peux joindre jusqu’à 4 PDF de 10 Mo chacun. Ta demande peut contenir au total 10 pages et 40 000 caractères, espaces compris.</p><p>ExoDroit IA additionne les pages de tes PDF et celles du texte que tu colles. Pour le texte du sujet et de ta copie, chaque tranche de 4 000 caractères entamée compte pour une page. Ta consigne compte uniquement dans les 40 000 caractères.</p><p>Par exemple, ton PDF fait 8 pages et contient 32 000 caractères. Si tu laisses la consigne vide, tu peux encore coller 8 000 caractères, soit 2 pages.</p><p>Chaque PDF doit s’ouvrir sans mot de passe. ExoDroit IA accepte aussi les PDF scannés, car il reconnaît les mots sur les images.</p><p>Le texte importé expire après une heure. Pour joindre à nouveau ce PDF, il faut cliquer sur « Remplacer le PDF » à côté du fichier, puis sélectionner le fichier.</p></details>
       <details><summary>Comment résilier ?</summary><p>Le bouton « Gérer mon abonnement » ouvre ton espace de facturation. Tu peux y résilier le renouvellement et conserver l’accès jusqu’à la fin de la période déjà payée.</p></details>
     </section>
   </main>

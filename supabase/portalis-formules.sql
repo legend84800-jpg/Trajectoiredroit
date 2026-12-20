@@ -44,8 +44,8 @@ create table public.portalis_documents (
   id uuid primary key,
   user_id uuid not null references auth.users(id) on delete cascade,
   chemin text not null,
-  pages integer check (pages between 1 and 15),
-  texte text check (char_length(texte) <= 30000),
+  pages integer check (pages between 1 and 10),
+  texte text check (char_length(texte) <= 40000),
   cree_le timestamptz not null default now()
 );
 create index portalis_documents_user_idx on public.portalis_documents(user_id, cree_le);
@@ -184,7 +184,7 @@ grant execute on function public.portalis_synchroniser(uuid,text,text,text,text,
   to service_role;
 
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
-values('portalis-documents','portalis-documents',false,20971520,array['application/pdf'])
+values('portalis-documents','portalis-documents',false,10485760,array['application/pdf'])
 on conflict(id) do nothing;
 
 -- Les textes importés expirent en une heure, les réponses en vingt-quatre heures.

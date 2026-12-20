@@ -31,7 +31,7 @@ test('les rôles PDF et leurs pages sont attribués selon la demande puis inclus
   assert.match(p.messageBase,/<sujet>[\s\S]*Sujet fourni/);assert.match(p.messageBase,/<copie_etudiant>[\s\S]*numero="2"[\s\S]*C1-p2-1/);
   assert.equal(p.sourcesCopie.length,1);assert.equal(p.sourcesCopie[0],docs[0].texte);
   docs[0].pages=15;await assert.rejects(g.preparer(demande({texte:'',copie:'',documents:[ID],documentsCopie:[PDF]}),USER),{code:'pages'});
-  docs[0].pages=2;docs[0].texte='x'.repeat(29999);await assert.rejects(g.preparer(demande({documentsCopie:[PDF]}),USER),{code:'caracteres'});
+  docs[0].pages=2;docs[0].texte='x'.repeat(39999);await assert.rejects(g.preparer(demande({documentsCopie:[PDF]}),USER),{code:'caracteres'});
 });
 test('des documents absents ou partagés entre les deux rôles sont refusés',async()=>{
   const g=charger();assert.throws(()=>g.validerCorps(demande({documents:[ID],documentsCopie:[ID]})),{code:'documents'});
@@ -39,7 +39,7 @@ test('des documents absents ou partagés entre les deux rôles sont refusés',as
   assert.throws(()=>g.validerCorps(demande({copie:{texte:copie}})),{code:'copie'});
   assert.throws(()=>g.validerCorps(demande({mode:'rediger'})),{code:'mode'});
   await assert.rejects(g.preparer(demande({documentsCopie:[PDF]}),USER),{code:'document_expire'});
-  assert.throws(()=>g.validerCorps(demande({copie:'x'.repeat(30000)})),{code:'caracteres'});
+  assert.throws(()=>g.validerCorps(demande({copie:'x'.repeat(40000)})),{code:'caracteres'});
 });
 test('la modification de la copie ou de son rôle change la demande réservée',async()=>{
   const g=charger();const a=await g.preparer(demande(),USER),b=await g.preparer(demande({copie:copie+' Une précision.'}),USER);

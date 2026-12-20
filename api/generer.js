@@ -1,5 +1,5 @@
 const {randomUUID}=require('node:crypto');
-const {UUID,configurationPublique}=require('./_portalis-config');
+const {LIMITES,UUID,configurationPublique}=require('./_portalis-config');
 const {ErreurPortalis,authentifier,service,rpc,documents,retirerObjet}=require('./_portalis-store');
 const {generer,importer}=require('./_portalis-generation');
 module.exports=async function handler(req,res){
@@ -34,8 +34,8 @@ module.exports=async function handler(req,res){
     }
     const body=typeof req.body==='string'?JSON.parse(req.body):req.body||{};
     if(body.action==='upload'){
-      if(!body.nom||typeof body.nom!=='string'||!body.nom.toLowerCase().endsWith('.pdf')||!Number.isInteger(body.taille)||body.taille<1||body.taille>20971520)
-        throw new ErreurPortalis('pdf','Choisis un PDF de 20 Mo maximum.');
+      if(!body.nom||typeof body.nom!=='string'||!body.nom.toLowerCase().endsWith('.pdf')||!Number.isInteger(body.taille)||body.taille<1||body.taille>LIMITES.octetsPDF)
+        throw new ErreurPortalis('pdf','Choisis un PDF de 10 Mo maximum.');
       const id=randomUUID(),chemin=`${user.id}/${id}.pdf`;
       const autorise=await rpc('portalis_preparer_document',{p_user:user.id,p_id:id,p_chemin:chemin});
       if(!autorise) throw new ErreurPortalis('import','L’import nécessite un abonnement actif et reste limité à 15 fichiers par heure.',403);

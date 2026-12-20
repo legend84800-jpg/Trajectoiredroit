@@ -40,10 +40,10 @@ function validerCorps(body) {
   if (question.length>2000) throw new ErreurPortalis('consigne','La consigne dépasse 2 000 caractères. Colle les textes longs dans le champ du sujet.');
   const ids=body.documents||[];
   const idsCopie=body.documentsCopie||[];
-  if (!Array.isArray(ids)||!Array.isArray(idsCopie)||ids.length+idsCopie.length>15||[...ids,...idsCopie].some(id=>typeof id!=='string'||!UUID.test(id))||new Set([...ids,...idsCopie]).size!==ids.length+idsCopie.length)
+  if (!Array.isArray(ids)||!Array.isArray(idsCopie)||ids.length+idsCopie.length>LIMITES.documents||[...ids,...idsCopie].some(id=>typeof id!=='string'||!UUID.test(id))||new Set([...ids,...idsCopie]).size!==ids.length+idsCopie.length)
     throw new ErreurPortalis('documents','La liste de documents est invalide.');
   if(mode==='rediger'&&(copie||idsCopie.length))throw new ErreurPortalis('mode','Choisis Corriger ma copie pour envoyer un travail déjà rédigé.');
-  if (texte.length+copie.length+question.length+arrets.join('').length>LIMITES.caracteres) throw new ErreurPortalis('caracteres','La demande dépasse 30 000 caractères, espaces compris.');
+  if (texte.length+copie.length+question.length+arrets.join('').length>LIMITES.caracteres) throw new ErreurPortalis('caracteres','La demande dépasse 40 000 caractères, espaces compris.');
   return {texte,copie,question,ids,idsCopie,mode,creation,arrets:arrets.map(n=>n.trim())};
 }
 function contenuDocument(texte) {
@@ -76,9 +76,9 @@ async function preparer(body,user,decisions=[]) {
   const docs=ids.map(id=>fetched.find(d=>d.id===id));
   const docsCopie=idsCopie.map(id=>fetched.find(d=>d.id===id));
   const caracteres=texte.length+copie.length+question.length+arrets.join('').length+fetched.reduce((n,d)=>n+d.texte.length,0)+decisions.reduce((n,d)=>n+d.texte.length,0);
-  const pages=Math.ceil(texte.length/2000)+Math.ceil(copie.length/2000)+fetched.reduce((n,d)=>n+d.pages,0)+decisions.reduce((n,d)=>n+Math.ceil(d.texte.length/2000),0);
-  if (caracteres>LIMITES.caracteres) throw new ErreurPortalis('caracteres','L’ensemble dépasse 30 000 caractères, espaces compris.');
-  if (pages>LIMITES.pages) throw new ErreurPortalis('pages','L’ensemble dépasse 15 pages.');
+  const pages=Math.ceil((texte.length+copie.length)/4000)+fetched.reduce((n,d)=>n+d.pages,0)+decisions.reduce((n,d)=>n+Math.ceil(d.texte.length/4000),0);
+  if (caracteres>LIMITES.caracteres) throw new ErreurPortalis('caracteres','L’ensemble dépasse 40 000 caractères, espaces compris.');
+  if (pages>LIMITES.pages) throw new ErreurPortalis('pages','L’ensemble dépasse 10 pages.');
   if(creation&&texte.length+docs.reduce((n,d)=>n+d.texte.trim().length,0)<3)
     throw new ErreurPortalis('cours_requis','Indique le thème à travailler ou ajoute ton cours.');
   if (!creation&&caracteres<20&&!arrets.length) throw new ErreurPortalis('texte_court','Ajoute ton sujet ou un texte d’au moins 20 caractères.');
@@ -144,7 +144,7 @@ async function preparer(body,user,decisions=[]) {
   const systemBase=[fixe,methode.complements,exemplesPrives,consigneEtapes].filter(Boolean).join('\n\n');
   const projet=methode.chatgpt?.exemple&&!cible.correction?{titre:methode.chatgpt.titre,texte:methode.chatgpt.texte}:methode.chatgpt;
   const messageBase=autonome||planCible?pieces:pieces+ressource('projet_chatgpt_julien',methode.methodeProjet?undefined:projet);
-  return avecCorpus({volume,modeles,planCible,autonome,introductionSeule:cible.introduction,pieces,cours,etapes,consigneEtapes,accroches,dissertationComplete,systemBase,messageBase,prefixeCommun,prefixeSkill,prefixeExercice,
+  return avecCorpus({apports:[texte,copie,question,...arrets,...fetched.map(d=>d.texte)].filter(Boolean).join("\n"),volume,modeles,planCible,autonome,introductionSeule:cible.introduction,pieces,cours,etapes,consigneEtapes,accroches,dissertationComplete,systemBase,messageBase,prefixeCommun,prefixeSkill,prefixeExercice,
     methodeProjet:methode.methodeProjet,
     style:methode.style,
     eleves:autonome?'':(planCible?'':ressource('methode_dossier_eleves_droit',methode.eleves))+cours,
@@ -203,6 +203,12 @@ async function generer(body,user) {
   }
   if (!Number.isInteger(compte.input_tokens)||compte.input_tokens<0||compte.input_tokens>limiteEntree)
     throw new ErreurPortalis('volume','Cet exercice est trop dense. Retire une partie du texte.');
+  // Le dossier de l'élève est déjà inclus dans le premier comptage.
+  if(compte.input_tokens>LIMITES.jetonsEleve){
+    const dossier=await anthropic('/count_tokens',{model:MODELE,messages:[{role:'user',content:preparation.apports}]},15000);
+    if(!Number.isInteger(dossier.input_tokens)||dossier.input_tokens<0||dossier.input_tokens>LIMITES.jetonsEleve)
+      throw new ErreurPortalis('volume','Cet exercice est trop dense. Retire une partie du texte.');
+  }
   const reservation=await rpc('portalis_reserver',{p_user:user,p_id:body.demandeId,p_empreinte:preparation.empreinte});
   if (reservation.code==='deja_terminee') return {reponse:reservation.reponse,etat:await rpc('portalis_etat',{p_user:user})};
   const messages={en_cours:'Une réponse est déjà en cours. Attends sa fin.',quota_epuise:'Tes réponses sont utilisées. Tu peux ajouter une recharge.',pause_temporaire:'Plusieurs demandes ont échoué. Réessaie dans une heure.',demande_expiree:'Cette demande a expiré. Relance-la avec un nouvel identifiant.',abonnement_requis:'Ton abonnement doit être actif.',demande_invalide:'Cet identifiant de demande est déjà utilisé.'};
@@ -416,10 +422,10 @@ async function importer(user,id) {
     return {id,pages:result.pages,caracteres:result.texte.length};
   } catch(error) {
     const explications={
-      pages:'Ce PDF dépasse 15 pages.',
-      caracteres:'Ce PDF dépasse 30 000 caractères.',
+      pages:'Ce PDF dépasse 10 pages.',
+      caracteres:'Ce PDF dépasse 40 000 caractères.',
       sans_texte:'Le texte de ce PDF est illisible pour ExoDroit IA. Tu peux ajouter un scan plus net ou coller le texte dans le formulaire.',
-      taille:'Le PDF dépasse 20 Mo.',
+      taille:'Le PDF dépasse 10 Mo.',
       delai:'La lecture du PDF a pris trop de temps. Joins seulement les pages à étudier et réessaie.'
     };
     const raison=Object.hasOwn(explications,error.message)?error.message:error.message==='format'?'format':'lecture';

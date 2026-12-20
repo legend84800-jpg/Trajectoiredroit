@@ -9,7 +9,7 @@
     const sujet=texte.trim().length+docs.filter(d=>d.role!=='copie').reduce((n,d)=>n+d.caracteres,0);
     const travail=corriger?copie.trim().length+docs.filter(d=>d.role==='copie').reduce((n,d)=>n+d.caracteres,0):0;
     const sujetComplet=corriger?sujet>=20:estCreation(mode)?sujet>=3:sujet+question.trim().length>=20;
-    return {chars:sujet+travail+question.trim().length,pages:Math.ceil(texte.trim().length/2000)+(corriger?Math.ceil(copie.trim().length/2000):0)+docs.reduce((n,d)=>n+d.pages,0),complet:sujetComplet&&(!corriger||travail>=20)};
+    return {chars:sujet+travail+question.trim().length,pages:Math.ceil((texte.trim().length+(corriger?copie.trim().length:0))/4000)+docs.reduce((n,d)=>n+d.pages,0),complet:sujetComplet&&(!corriger||travail>=20)};
   }
   function construireDemande({demandeId,mode='rediger',exercice,texte,copie,question,documents=[]}){
     return {action:'generer',demandeId,mode:estCreation(mode)?'rediger':mode,exercice,texte,question,documents:documents.filter(d=>d.role!=='copie').map(d=>d.id),
@@ -253,11 +253,13 @@
     const mode=modeCourant(),maintenant=Date.now();
     const {chars,pages,complet}=volumeDemande({mode,texte:$('texte').value,copie:$('copie').value,question:$('question').value,documents});
     const expire=documents.some(doc=>doc.expireLe<=maintenant&&(mode==='corriger'||doc.role!=='copie'));
-    const limite=chars>30000?'Ramène ta demande à 30 000 caractères.':
-      pages>15?'Réduis le contenu de ta demande à 15 pages.':'';
+    const nb=documents.filter(d=>mode==='corriger'||d.role!=='copie').length;
+    $('compteurs').textContent=nb+' / 4 PDF · '+pages+' / 10 pages · '+chars.toLocaleString('fr-FR')+' / 40 000 caractères';
+    const limite=nb>4?'Garde au maximum 4 PDF pour cette demande.':chars>40000?'Ramène ta demande à 40 000 caractères.':
+      pages>10?'Réduis le contenu de ta demande à 10 pages.':'';
     message('limiteDemande',limite,!!limite);
-    $('generer').disabled=chars>30000||pages>15||!complet||expire||working||importing||!state?.actif;
-    return {chars,pages,complet,expire};
+    $('generer').disabled=!!limite||!complet||expire||working||importing||!state?.actif;
+    return {chars,pages,complet,expire,limite};
   }
   function renderDocuments(){
     clearTimeout(alerteExpiration);
@@ -461,13 +463,18 @@
     input.value='';
     const current=epoch;
     const selection=remplacement?fichiers.slice(0,1):fichiers;
+    const valide=file=>file.size<=10485760&&file.name.toLowerCase().endsWith('.pdf');
+    if(!remplacement&&documents.filter(d=>modeCourant()==='corriger'||d.role!=='copie').length+selection.filter(valide).length>4){
+      message('travailMessage','Garde au maximum 4 PDF pour cette demande.',true);
+      return;
+    }
     const echecs=[];
     importing=true;renderState();renderDocuments();
     message('travailMessage',selection.length===1?'Import et lecture du PDF…':'Import et lecture des PDF…');
     try{
       for(const file of selection){
-        if(file.size>20971520||!file.name.toLowerCase().endsWith('.pdf')){
-          echecs.push(`« ${file.name} » doit être un PDF de 20 Mo au maximum.`);
+        if(!valide(file)){
+          echecs.push(`« ${file.name} » doit être un PDF de 10 Mo au maximum.`);
           continue;
         }
         const expireLe=Date.now()+DUREE_PDF;
@@ -482,6 +489,7 @@
           const importe={...doc,nom:file.name,role,expireLe};
           if(remplacement)documents=documents.map(d=>d.id===remplacement.id?importe:d);
           else documents.push(importe);
+          volume();
         }catch(error){
           if(current!==epoch)return;
           echecs.push(`« ${file.name} » · ${error.message}`);
@@ -502,7 +510,7 @@
   $('exerciceForm').addEventListener('submit',async event=>{
     event.preventDefault();const v=volume();if(!state?.actif||working||importing)return;
     if(v.expire){renderDocuments();message('travailMessage',MESSAGE_PDF_EXPIRE,true);return;}
-    if(!v.complet||v.chars>30000||v.pages>15)return;
+    if(!v.complet||v.limite)return;
     const current=epoch,id=crypto.randomUUID();working=true;savePending(id);renderState();renderDocuments();
     $('resultat').hidden=true;message('travailMessage',estCreation(modeCourant())?
       'Ta réponse est en préparation. Garde cette page ouverte.':modeCourant()==='corriger'?

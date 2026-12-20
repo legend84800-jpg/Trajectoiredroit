@@ -3,9 +3,9 @@ const {volumeDemande,construireDemande,delaiRequete}=require('../assets/js/porta
 test('le volume et le contenu envoyé suivent les rôles actifs sans perdre les documents de la copie',()=>{
   const documents=[{id:'sujet',role:'sujet',caracteres:100,pages:1},{id:'copie',role:'copie',caracteres:200,pages:2}];
   const entree={mode:'corriger',texte:'a'.repeat(2001),copie:'b'.repeat(4001),question:'Une consigne',documents};
-  assert.deepEqual(volumeDemande(entree),{chars:6314,pages:8,complet:true});
+  assert.deepEqual(volumeDemande(entree),{chars:6314,pages:5,complet:true});
   const r=construireDemande({...entree,exercice:'cas',demandeId:'test'});assert.deepEqual(r.documents,['sujet']);assert.deepEqual(r.documentsCopie,['copie']);assert.equal(r.copie,entree.copie);
-  const rediger={...entree,mode:'rediger'};assert.deepEqual(volumeDemande(rediger),{chars:2113,pages:3,complet:true});
+  const rediger={...entree,mode:'rediger'};assert.deepEqual(volumeDemande(rediger),{chars:2113,pages:2,complet:true});
   assert.equal(construireDemande(rediger).copie,undefined);assert.equal(construireDemande(rediger).documentsCopie,undefined);assert.equal(documents.length,2);
   assert.equal(volumeDemande({mode:'corriger',texte:'x'.repeat(30),copie:''}).complet,false);
   assert.equal(volumeDemande({mode:'corriger',texte:'',copie:'x'.repeat(30),question:'Un sujet dans le mauvais champ'}).complet,false);
@@ -232,4 +232,21 @@ test('un abonné peut rattacher un paiement sans retrouver son lien Stripe',asyn
   await node('retrouverAbonnement').events.click();
   assert.deepEqual(posts,[{action:'retrouver_abonnement'}]);
   assert.equal(node('retrouverAbonnement').hidden,true);
+});
+test('les compteurs cumulent les deux champs et bloquent le cinquième PDF avant le transfert',async()=>{
+  const {node,posts}=navigateur({horlogeSimulee:true});
+  await attendre();
+  node('texte').value='a'.repeat(20000);
+  node('copie').value='b'.repeat(20000);
+  node('question').value='';
+  node('texte').events.input();
+  assert.match(node('compteurs').textContent,/10 \/ 10 pages · 40\s000/);
+  node('copie').value+='b';
+  node('copie').events.input();
+  assert.equal(node('generer').disabled,true);
+  const avant=posts.length;
+  node('pdf').files=Array.from({length:5},()=>({name:'test.pdf',size:100}));
+  await node('pdf').events.change();
+  assert.match(node('travailMessage').textContent,/4 PDF/);
+  assert.equal(posts.length,avant);
 });

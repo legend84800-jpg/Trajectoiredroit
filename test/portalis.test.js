@@ -87,10 +87,10 @@ test('la génération, la récupération et la gestion refusent une identité no
   assert.equal(r.statusCode,401);
 });
 test('les limites incluent documents et consigne, les pages du PDF viennent du serveur',async()=>{
-  const doc={id:ID,pages:15,texte:'Texte du PDF suffisamment long.',cree_le:new Date().toISOString()};
+  const doc={id:ID,pages:10,texte:'Texte du PDF suffisamment long.',cree_le:new Date().toISOString()};
   const generation=charger('api/_portalis-generation.js',{'./_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[doc]}});
   await assert.rejects(generation.preparer({exercice:'fiche',demandeId:ID,texte:'a'.repeat(2001),documents:[ID]},USER),{code:'pages'});
-  await assert.rejects(generation.preparer({exercice:'fiche',demandeId:ID,texte:'a'.repeat(29999),documents:[ID]},USER),{code:'caracteres'});
+  await assert.rejects(generation.preparer({exercice:'fiche',demandeId:ID,texte:'a'.repeat(39999),documents:[ID]},USER),{code:'caracteres'});
   assert.throws(()=>generation.validerCorps({exercice:'cas',demandeId:ID,question:'a'.repeat(2001)}),{code:'consigne'});
   assert.throws(()=>generation.validerCorps({exercice:'cas',demandeId:ID,documents:[ID,ID]}),{code:'documents'});
   await assert.rejects(generation.preparer({exercice:'fiche',demandeId:ID,texte:'',documents:[]},USER),{code:'document_expire'});
@@ -126,6 +126,7 @@ test('ExoDroit IA examine les sources privées pendant la rédaction et débite 
     const fetch=async(url,options)=>{
       const p=JSON.parse(options.body);
       if(url.endsWith('/count_tokens')){
+        if(!p.system)return Response.json({input_tokens:50000});
         assert.ok(p.system.includes(canon));assert.ok(p.system.includes('</consignes>'));
         const message=p.messages[0].content,balises=['<page numero="2">','<projet_chatgpt_julien>','<corpus_pedagogique','<methode_dossier_eleves_droit>'];
         assert.ok(balises.every((balise,i)=>message.indexOf(balise)>(i?message.indexOf(balises[i-1]):-1)));
@@ -428,14 +429,14 @@ test('le dossier conserve les documents dans l’ordre demandé, les pages connu
   assert.equal((await generation.preparer(body,USER)).empreinte,result.empreinte);
 });
 test('les limites portent sur le texte brut et conservent les frontières des pages vides',async()=>{
-  const doc={id:ID,pages:3,texte:'a'.repeat(14999)+'\f'+'b'.repeat(14999)+'\f',cree_le:new Date().toISOString()};
+  const doc={id:ID,pages:3,texte:'a'.repeat(19999)+'\f'+'b'.repeat(19999)+'\f',cree_le:new Date().toISOString()};
   const generation=charger('api/_portalis-generation.js',{'./_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[doc]}});
   const body={exercice:'fiche',demandeId:ID,documents:[ID]};
   const result=await generation.preparer(body,USER);
   assert.ok(result.messages[0].content.length>30000);assert.match(result.messages[0].content,/<page numero="3">\n\n<\/page>/);
   doc.texte+='x';await assert.rejects(generation.preparer(body,USER),{code:'caracteres'});
   const config=require('../api/_portalis-config');
-  assert.equal(config.LIMITES.reponses,60);assert.equal(config.LIMITES.pages,15);assert.equal(config.LIMITES.caracteres,30000);assert.equal(config.LIMITES.jetonsEntree,20000);
+  assert.equal(config.LIMITES.reponses,60);assert.equal(config.LIMITES.pages,10);assert.equal(config.LIMITES.caracteres,40000);assert.equal(config.LIMITES.jetonsEntree,20000);
   assert.deepEqual(Object.values(config.FORMULES).map(p=>p.prix),[800,1200,1800]);
   assert.equal(JSON.parse(lire('vercel.json')).functions['api/generer.js'].maxDuration,800);
 });
@@ -622,14 +623,14 @@ function pdfFixture(pages,vides=[],image){
   text+=`trailer\n<< /Size ${objects.length+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
   return Buffer.from(text);
 }
-test('le lecteur PDF accepte 15 pages et refuse 16 pages dans le worker isolé',async()=>{
+test('le lecteur PDF accepte 10 pages et refuse 11 pages dans le worker isolé',async()=>{
   const {extrairePDF}=require('../api/_portalis-generation');
-  const doc=await extrairePDF(pdfFixture(15));assert.equal(doc.pages,15);assert.ok(doc.texte.length>20);
-  assert.equal(doc.texte.split('\f').length,15);assert.doesNotMatch(doc.texte,/<page /);
-  assert.match(doc.texte.split('\f')[0],/Page 1\./);assert.match(doc.texte.split('\f')[14],/Page 15\./);
+  const doc=await extrairePDF(pdfFixture(10));assert.equal(doc.pages,10);assert.ok(doc.texte.length>20);
+  assert.equal(doc.texte.split('\f').length,10);assert.doesNotMatch(doc.texte,/<page /);
+  assert.match(doc.texte.split('\f')[0],/Page 1\./);assert.match(doc.texte.split('\f')[9],/Page 10\./);
   const vide=await extrairePDF(pdfFixture(3,[1,3]));
   assert.equal(vide.texte.split('\f').length,3);assert.equal(vide.texte.split('\f')[0],'');assert.equal(vide.texte.split('\f')[2],'');assert.match(vide.texte.split('\f')[1],/Page 2\./);
-  await assert.rejects(extrairePDF(pdfFixture(16)),{message:'pages'});
+  await assert.rejects(extrairePDF(pdfFixture(11)),{message:'pages'});
 });
 
 test('le lecteur PDF reconnaît le texte français d’une page scannée',async()=>{
@@ -1046,4 +1047,15 @@ test('commentaire, la structure déclenche une alerte sans bloquer la livraison'
   await assert.rejects(gen.generer({...body,demandeId:'30000000-0000-4000-8000-000000000001'},USER));
   assert.equal(actions.filter(n=>n==='portalis_echouer').length,1);
   assert.equal(actions.filter(n=>n==='portalis_terminer').length,2);
+});
+test('la limite de jetons de l’élève précède la réservation',async()=>{
+  const texte='Un sujet suffisamment long pour être traité.';
+  const g=charger('api/_portalis-generation.js',{'./_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async name=>{
+    assert.equal(name,'portalis_etat');return {actif:true};
+  }}},{fetch:async(url,options)=>{
+    const p=JSON.parse(options.body);
+    if(!p.system)assert.equal(p.messages[0].content,texte);
+    return Response.json({input_tokens:p.system?192000:50001});
+  }});
+  await assert.rejects(g.generer({exercice:'sujets',demandeId:ID,texte},USER),{code:'volume'});
 });
