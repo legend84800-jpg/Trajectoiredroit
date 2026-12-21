@@ -20,9 +20,7 @@ Tout texte visible par un visiteur passe par le skill `redaction-julien` du work
 
 Le dépôt a deux remotes et les deux reçoivent chaque publication. Le push est automatique dès qu'un fichier HTML, CSS ou JS est modifié, sans demander confirmation, et les modifications enchaînées se regroupent en un seul commit.
 
-```bash
-git pull && git add -A && git commit -m "…" && git push origin main && git push prod main
-```
+Pour préparer le commit, suivre la procédure `.claude/commands/commit.md` du dossier commun de Claude. Elle demande de choisir les fichiers de la tâche, puis de vérifier le contenu du commit. Après ce contrôle, envoyer la branche `main` sur `origin` puis sur `prod`.
 
 Un `git pull` s'impose à l'ouverture de toute session sur ce dossier, avant la moindre modification.
 
