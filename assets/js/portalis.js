@@ -261,6 +261,14 @@
     const limite=refusVolume?.message||(nb>4?'Garde au maximum 4 PDF pour cette demande.':chars>40000?'Ramène ta demande à 40 000 caractères.':
       pages>10?'Réduis le contenu de ta demande à 10 pages.':'');
     message('limiteDemande',limite,!!limite);
+    if(refusVolume&&limite.includes('. ')){
+      const fin=limite.indexOf('. ')+1;
+      const titre=document.createElement('strong');
+      titre.textContent=limite.slice(0,fin);
+      const alerte=$('limiteDemande');
+      alerte.replaceChildren();
+      alerte.append(titre,document.createElement('br'),document.createTextNode(limite.slice(fin+1)));
+    }
     $('generer').disabled=!!limite||!complet||expire||working||importing||!state?.actif;
     return {chars,pages,complet,expire,limite};
   }

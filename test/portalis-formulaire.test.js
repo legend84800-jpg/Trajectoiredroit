@@ -52,7 +52,7 @@ function navigateur({refus=false,search='?mode=corriger',connecte=true,abonnemen
     Date:horlogeSimulee?DateSimulee:Date,setTimeout:horlogeSimulee?planifier:setTimeout,clearTimeout:horlogeSimulee?id=>minuteries.delete(id):clearTimeout,
     crypto:{randomUUID:()=> '20000000-0000-4000-8000-000000000001'},window:{supabase:{createClient:()=>sb},location},fetch:async(url,options)=>{
     const body=options.body&&JSON.parse(options.body);if(body)posts.push(body);
-    if(refus&&body?.action==='generer')return {ok:false,json:async()=>({code:'volume',erreur:'Demande trop longue.'})};
+    if(refus&&body?.action==='generer')return {ok:false,json:async()=>({code:'volume',erreur:'Ta demande est trop longue. Raccourcis-la et réessaie. Aucun crédit utilisé.'})};
     if(body?.action==='upload'){const id=`pdf-${++numeroPDF}`;return {ok:true,json:async()=>({id,chemin:id,token:'fixture'})};}
     if(body?.action==='importer'){
       if(echecImport){echecImport=false;return {ok:false,json:async()=>({code:'pdf',erreur:'Lecture du fichier impossible.'})};}
@@ -259,7 +259,11 @@ test('une demande trop longue reste modifiable et le bouton attend une modificat
   node('copie').value='Une copie assez longue pour être corrigée.';
   const soumettre=()=>node('exerciceForm').events.submit({preventDefault(){}});
   await soumettre();
-  assert.equal(node('limiteDemande').textContent,'Demande trop longue.');
+  const [titre,saut,suite]=node('limiteDemande').children;
+  assert.match(titre.id,/-strong$/);
+  assert.equal(titre.textContent,'Ta demande est trop longue.');
+  assert.match(saut.id,/-br$/);
+  assert.equal(suite.textContent,'Raccourcis-la et réessaie. Aucun crédit utilisé.');
   assert.equal(node('limiteDemande').hidden,false);
   assert.equal(node('texte').value,texte);
   assert.equal(node('generer').disabled,true);

@@ -1057,7 +1057,7 @@ test('la limite de jetons de l’élève précède la réservation',async()=>{
     if(!p.system)assert.equal(p.messages[0].content,texte);
     return Response.json({input_tokens:p.system?192000:50001});
   }});
-  await assert.rejects(g.generer({exercice:'sujets',demandeId:ID,texte},USER),{code:'volume',message:/50 000 tokens/});
+  await assert.rejects(g.generer({exercice:'sujets',demandeId:ID,texte},USER),{code:'volume',message:'Ta demande est trop longue. Raccourcis-la et réessaie. Aucun crédit utilisé.'});
 });
 
 test('le plafond cumulé comprend les lectures et écritures du cache et les reprises',async t=>{
@@ -1093,7 +1093,7 @@ test('le plafond cumulé comprend les lectures et écritures du cache et les rep
       assert.equal(appels.find(a=>a.n==='portalis_terminer').args.p_entree,300000);
       assert.equal(mesures.length,3);
     }else{
-      await assert.rejects(demande,{code:'volume',status:422,message:/crédit/});
+      await assert.rejects(demande,{code:'volume',status:422,message:'Ta demande est trop longue. Raccourcis-la et réessaie. Aucun crédit utilisé.'});
       assert.equal(appels.filter(a=>a.n==='portalis_echouer').length,cas==='avant'?0:1);
       assert.equal(appels.filter(a=>a.n==='portalis_reserver').length,cas==='avant'?0:1);
       assert.ok(!appels.some(a=>a.n==='portalis_terminer'));

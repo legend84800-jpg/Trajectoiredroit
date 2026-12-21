@@ -151,14 +151,12 @@ async function preparer(body,user,decisions=[]) {
     mode,creation,arrets,sourcesCopie,sourcesSujet:[...sourcesSujet,question],
     empreinteBase:[methode.chatgpt,createHash('sha256').update(methode.system).digest('hex'),...(mode==='corriger'?[mode,body.exercice,texte,copie,question,docs.map(d=>[d.id,d.texte]),docsCopie.map(d=>[d.id,d.texte])]:[body.exercice,texte,question,docs.map(d=>[d.id,d.texte])]),...(arrets.length?[arrets]:[])]},corpus);
 }
-function tropLong(eleve=false){
-  return new ErreurPortalis('volume',eleve
-    ? 'Le texte de ta demande dépasse 50 000 tokens, PDF compris. Retire un PDF ou raccourcis le texte que tu as collé. Tu conserves ton crédit.'
-    : 'Ta demande est trop longue pour qu’ExoDroit IA la traite en une fois. Envoie une seule question et garde uniquement les passages utiles. Tu conserves ton crédit.',422);
+function tropLong(){
+  return new ErreurPortalis('volume','Ta demande est trop longue. Raccourcis-la et réessaie. Aucun crédit utilisé.',422);
 }
 function verifierEntree(n,total=0){
   if(!Number.isSafeInteger(n)||n<0)throw new ErreurPortalis('mesure_indisponible','ExoDroit IA n’a pas pu mesurer la longueur de ta demande. Réessaie dans un instant.',503);
-  if(n>LIMITES.jetonsEntreeTotal-total)throw new ErreurPortalis('volume','Avec les documents qu’ExoDroit IA consulte à chaque étape, ta demande dépasse la limite de 300 000 tokens. Pose une seule question et joins uniquement les passages utiles. Tu conserves ton crédit.',422);
+  if(n>LIMITES.jetonsEntreeTotal-total)throw tropLong();
   return total+n;
 }
 async function anthropic(endpoint,payload,timeout,signal,avantReprise) {
@@ -231,7 +229,7 @@ async function generer(body,user) {
   if(compte.input_tokens>LIMITES.jetonsEleve){
     const dossier=await anthropic('/count_tokens',{model:MODELE,messages:[{role:'user',content:preparation.apports}]},15000);
     verifierEntree(dossier.input_tokens);
-    if(dossier.input_tokens>LIMITES.jetonsEleve)throw tropLong(true);
+    if(dossier.input_tokens>LIMITES.jetonsEleve)throw tropLong();
   }
   if(compte.input_tokens>limiteEntree)throw tropLong();
   const reservation=await rpc('portalis_reserver',{p_user:user,p_id:body.demandeId,p_empreinte:preparation.empreinte});
