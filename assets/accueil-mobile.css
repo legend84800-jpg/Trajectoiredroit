@@ -1,0 +1,231 @@
+@media (min-width: 601px) { .guides-matieres small { display: contents; font-size: inherit; } }
+/* Le corps de la page doit conserver la hauteur du contenu pendant la lecture. */
+html:has(#lecture-dol[open]) { overflow: hidden; }
+body:has(#lecture-dol[open]) { height: auto; overflow: visible; }
+#lecture-dol {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--white);
+}
+#lecture-dol[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; }
+#lecture-dol::backdrop { background: var(--white); }
+#lecture-dol .lecture-barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(9px, env(safe-area-inset-top)) 18px 9px;
+  gap: 16px;
+  font-size: .94rem;
+  color: var(--navy);
+  background: var(--bg-alt, #f7f9fc);
+  border-bottom: 1px solid var(--border);
+}
+#lecture-dol .lecture-nav {
+  justify-content: center;
+  gap: 22px;
+  padding-block: 9px max(9px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  border-bottom: 0;
+}
+#lecture-dol button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: inherit;
+  font: 26px/1 Arial, sans-serif;
+}
+#lecture-dol button:disabled { opacity: .42; cursor: default; }
+#lecture-dol .lecture-texte {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 26px clamp(16px, 5.4vw, 30px);
+  font: 1.125rem/1.55 Georgia, serif;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  outline-offset: -3px;
+}
+#lecture-dol .lecture-texte > img { width: 100%; height: auto; }
+#lecture-dol h2 {
+  font: bold 1.44rem Georgia, serif;
+  color: #a11e2c;
+  padding-bottom: 10px;
+  margin: 0 0 16px;
+  border-bottom: 2px solid #c59a42;
+}
+#lecture-dol p { font: inherit; color: inherit; margin: 0 0 17px; }
+#lecture-dol b { color: #193552; }
+#lecture-dol .loi { color: #32794c; }
+#lecture-dol .exemple { color: #884919; }
+html[data-theme="dark"] #lecture-dol .lecture-barre { background: #18223b; color: #eef3ff; }
+html[data-theme="dark"] #lecture-dol b { color: #b7d9ff; }
+html[data-theme="dark"] #lecture-dol h2 { color: #ffa5a5; }
+html[data-theme="dark"] #lecture-dol .loi { color: #99e6b9; }
+html[data-theme="dark"] #lecture-dol .exemple { color: #efc48d; }
+
+@media (max-width: 600px) {
+  #apercu-produit-pages [role="button"] { cursor: zoom-in; position: relative; }
+  #apercu-produit-pages [role="button"]::after {
+    content: "⤢";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #d3dae4;
+    border-radius: 50%;
+    color: #1a2851;
+    background: white;
+    font: 24px/1 Arial, sans-serif;
+    box-shadow: 0 3px 12px #172a4d1a;
+  }
+  #apercu-produit-pages [role="button"]:focus-visible { outline-offset: -4px; }
+
+  /* Vidéo */
+  #video-des-formats { display: block; }
+  #video-des-formats .fiche-preview { width: 100%; }
+  #video-des-formats :is(.fiche-preview__badge, .edu-badge) {
+    position: static;
+    display: flex;
+    width: fit-content;
+    margin: 10px auto;
+    line-height: 1.25;
+    font-size: .88rem;
+    transform: none;
+    animation: none;
+  }
+  #video-des-formats .fiche-preview__caption-sub {
+    display: block;
+    font-size: .94rem;
+    line-height: 1.5;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Comparatif */
+  #comparatif .text-center { margin-bottom: 17px !important; }
+  #comparatif .compare-table--besoins tr { padding: 16px; }
+  #comparatif .compare-table--besoins th:first-child { font-size: 1.13rem; line-height: 1.3; padding-bottom: 6px; }
+  #comparatif .compare-table--besoins td { font-size: 1rem; line-height: 1.5; }
+  #comparatif .compare-table--besoins td:last-child { margin-top: 12px; padding-top: 11px; }
+  #comparatif .compare-needs__price { font-size: .92rem; line-height: 1.35; }
+  #comparatif .compare-needs__supports a { min-height: 44px; display: inline-flex; align-items: center; }
+  #comparatif .compare-table--besoins td:last-child a {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    min-height: 44px;
+    line-height: 1.3;
+  }
+
+  /* Guides par matière */
+  .guides-matieres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guides-matieres a.btn {
+    padding: 8px 6px;
+    font-size: 15px;
+    line-height: 1.25;
+    min-height: 56px;
+    text-wrap: balance;
+    border-radius: 11px;
+  }
+  .guides-matieres a.btn:has(small) {
+    text-align: left;
+    justify-content: flex-start;
+    gap: 7px;
+    padding: 7px;
+    font-size: 14px;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  .guides-matieres small {
+    order: -1;
+    flex: none;
+    font: 700 13px/1 var(--font-body);
+    border-radius: 7px;
+    padding: 7px;
+    background: #e2ecfc;
+    color: #203f79;
+  }
+  .guides-matieres .niveau-L2 { background: #dbf3eb; color: #145d46; }
+  .guides-matieres .niveau-L3 { background: #ece6ff; color: #513795; }
+
+  /* Réserver la place du chat dans la barre quand les deux sont visibles. */
+  body:has(.tjd-fab--visible.tjd-fab--raised):not(:has(.cookie-banner--visible)) #stickyCta {
+    padding-right: 66px;
+  }
+  body:has(#stickyCta:not(.tjd-sticky-suspended)):not(:has(.cookie-banner--visible)) .tjd-fab.tjd-fab--visible.tjd-fab--raised {
+    bottom: max(10px, env(safe-area-inset-bottom)) !important;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    background: #f0f4fa;
+    color: #1b3053;
+    border: 1px solid #d9e0ed;
+    box-shadow: none;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+  #stickyCta .btn { background: var(--white); color: var(--ink); border: 1px solid var(--border); box-shadow: none; }
+  #formules article:first-child .btn { background: #1a2851; color: white; border-color: #1a2851; }
+  html[data-theme="dark"] #formules article:first-child .btn { background: #dbeaff; color: #172749; }
+
+  /* Portrait et témoignages */
+  .accueil-prof { gap: 20px !important; }
+  .accueil-prof > div:first-child img {
+    display: block;
+    max-width: 176px;
+    margin: auto;
+    border-radius: 50% !important;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 30%;
+    height: auto;
+  }
+  .accueil-prof :is(.eyebrow, h2) {
+    display: block;
+    text-align: center;
+    margin-inline: auto;
+    width: fit-content;
+    text-wrap: balance;
+  }
+  .accueil-prof p { line-height: 1.5; font-size: 16px; }
+  .grid-3:has(.card--testi) { gap: 15px; }
+  .card--testi { padding: 16px 18px; gap: 10px; }
+  .card--testi blockquote { font-size: 17px; line-height: 1.45; margin: 0; }
+  .card--testi .testi__author { margin: 0; }
+  .card--testi .badge { font-size: 13px; max-width: 100%; white-space: normal; }
+
+  /* Questions fréquentes */
+  .accordion--dark { display: grid; gap: 10px; }
+  .accordion--dark details { background: #18223b; border: 1px solid #324059; border-radius: 13px; overflow: hidden; margin: 0; }
+  .accordion--dark details[open] { background: #f8fafc; color: #19284c; }
+  .accordion--dark details summary { padding: 17px 16px; gap: 12px; min-height: 56px; }
+  .accordion--dark details summary h3 { font: 600 17px/1.36 var(--font-body); color: white; text-wrap: balance; }
+  .accordion--dark details summary::after { flex: 0 0 32px; height: 32px; width: 32px; }
+  .accordion--dark details[open] summary { border: 0; padding-bottom: 8px; }
+  .accordion--dark details[open] summary::after { background: #1a2851; color: white; }
+  .accordion--dark details[open] :is(summary h3, .accordion__body, .accordion__body a) { color: #18294d; }
+  .accordion--dark details[open] .accordion__body { padding: 0 16px 18px; line-height: 1.52; font-size: 16px; }
+}
+
+@media (max-width: 359px) {
+  .guides-matieres a.btn:has(small) { flex-direction: column; justify-content: center; text-align: center; }
+  #stickyCta .btn { padding-inline: 8px; font-size: .82rem; }
+}
