@@ -74,6 +74,51 @@
     dialog.addEventListener('close', () => captures[current].focus({ preventScroll: true }));
   }
 
+  // Au début de la page, laisser les trois choix et le lien de zoom accessibles.
+  const phone = window.matchMedia('(max-width: 600px)');
+  function placeChat() {
+    const style = document.documentElement.style;
+    if (!phone.matches || window.scrollY > 0) {
+      style.removeProperty('--home-chat-offset');
+      return;
+    }
+    const rightEdge = window.innerWidth - 54;
+    const rows = [];
+    for (const element of document.querySelectorAll(
+      '.hero__intro a, .chatgpt-ranking__title, [data-ranking-test]:not([hidden]), .chatgpt-ranking__choices, .chatgpt-ranking__zoom'
+    )) {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      const rects = element.matches('a, .chatgpt-ranking__choices') ? element.getClientRects() : range.getClientRects();
+      for (const rect of rects) {
+        if (rect.right > rightEdge) rows.push(rect);
+      }
+    }
+    let offset = 7;
+    for (const row of rows.sort((a, b) => b.bottom - a.bottom)) {
+      const bottom = window.innerHeight - offset;
+      if (row.bottom > bottom - 48 && row.top < bottom + 4) {
+        offset = window.innerHeight - row.top + 4;
+      }
+    }
+    style.setProperty('--home-chat-offset', Math.ceil(offset) + 'px');
+  }
+
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(placeChat);
+    observer.observe(ranking);
+    observer.observe(document.querySelector('.hero__intro'));
+    const banner = document.getElementById('urgencyReserve');
+    if (banner) observer.observe(banner);
+  }
+  window.addEventListener('resize', placeChat);
+  let atTop = window.scrollY === 0;
+  window.addEventListener('scroll', () => {
+    if (atTop === (window.scrollY === 0)) return;
+    atTop = !atTop;
+    placeChat();
+  }, { passive: true });
+
   select(0);
   group.hidden = false;
 })();

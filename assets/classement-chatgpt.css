@@ -295,3 +295,178 @@ html[data-theme="dark"] .chatgpt-ranking__choice[aria-pressed="true"] .chatgpt-r
     margin-inline-start: 0;
   }
 }
+
+/* Accueil, en-tête et introduction sur téléphone. */
+@media (max-width: 600px) {
+  :root {
+    --header-h: 60px;
+    --home-inset: clamp(14px, 4.4vw, 22px);
+  }
+
+  .site-header .site-header__inner {
+    gap: 6px;
+    width: calc(100% - 2 * var(--home-inset));
+  }
+
+  .site-header .logo,
+  .site-header .logo__img {
+    width: min(40vw, 158px);
+    height: auto;
+  }
+
+  .site-header .site-header__cta { gap: 8px; }
+
+  .site-header .site-header__cta .btn--primary {
+    min-height: 44px;
+    padding: 7px 10px;
+    font-size: .84rem;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .site-header .burger,
+  .urgency-banner__close {
+    width: 44px;
+    height: 44px;
+    flex: none;
+  }
+
+  .hero { padding-top: 16px; }
+  .hero__grid--with-ranking { row-gap: 11px; }
+  .hero__intro, .hero__grid--with-ranking > .chatgpt-ranking {
+    width: min(100%, 100vw - 2 * var(--home-inset));
+    justify-self: center;
+  }
+
+  .hero .eyebrow--gold {
+    width: 100%;
+    justify-content: center;
+    gap: 4px;
+    padding: 9px 6px;
+    border-radius: 13px;
+    font: 600 clamp(.805rem, 3.42vw, .99rem)/1.43 var(--font-body);
+    text-align: center;
+    text-transform: none;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+
+  .hero .eyebrow--gold svg { flex: none; width: 16px; height: 16px; }
+  .hero__credentials { min-width: 0; }
+  .hero__credentials span { white-space: nowrap; }
+
+  .hero__intro h1.h1 {
+    margin: 16px 0 18px !important;
+    font-size: clamp(1.84rem, 8.7vw, 2.55rem) !important;
+    line-height: 1.065;
+    letter-spacing: -.04em;
+    text-align: center;
+  }
+
+  .hero__intro .highlight-anim {
+    display: block;
+    width: fit-content;
+    margin: auto;
+  }
+
+  .hero__intro .hero__cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .hero__intro .hero__cta .btn {
+    width: 100%;
+    min-height: 50px;
+    padding: 10px 8px;
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+
+  .hero__intro .hero__cta .btn--primary {
+    min-height: 54px;
+    font-size: 1.075rem;
+  }
+
+  .hero__intro .hero__cta-secondary {
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 0;
+    margin: 0;
+    text-align: center;
+    font-size: clamp(.895rem, 4vw, 1rem);
+    line-height: 1.35;
+  }
+
+  .chatgpt-ranking { gap: 10px; padding: 12px; }
+  .chatgpt-ranking__caption { padding: 1px 1px 0; }
+  .chatgpt-ranking__title {
+    padding-inline-start: 23px;
+    font-size: 1.25rem;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .chatgpt-ranking__attribution {
+    font-size: .91rem;
+    font-weight: 500;
+    text-wrap: pretty;
+  }
+
+  .chatgpt-ranking__test { margin-inline-start: 23px; }
+  .chatgpt-ranking__test a { font-size: .965rem; }
+
+  .chatgpt-ranking__choice {
+    min-height: 50px;
+    font-size: .875rem;
+    line-height: 1.15;
+  }
+
+  .chatgpt-ranking__choice > span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  /* Seule la vignette est réduite. La fenêtre de lecture garde l’image entière. */
+  .chatgpt-ranking__capture:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .chatgpt-ranking__capture img {
+    width: auto;
+    max-width: 39%;
+    max-height: 184px;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+
+  .chatgpt-ranking__zoom {
+    flex: 1;
+    gap: 5px;
+    padding: 4px;
+    font-size: .98rem;
+    line-height: 1.24;
+    text-wrap: balance;
+    text-decoration: none;
+  }
+
+  body .tjd-fab:not(.tjd-fab--raised) {
+    width: 44px;
+    height: 44px;
+    right: 6px;
+    bottom: var(--home-chat-offset, 7px);
+  }
+}
+
+@media (max-width: 360px) {
+  .site-header .logo, .site-header .logo__img { width: 37vw; }
+  .site-header .site-header__cta { gap: 5px; }
+  .site-header .site-header__cta .btn--primary { padding: 6px 7px; font-size: .8rem; }
+  .hero__intro .hero__cta .btn--outline { font-size: .97rem; }
+  .chatgpt-ranking__test { margin-inline-start: 0; }
+}
