@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>Cas pratique convention réglementée corrigé (L3, 2026)</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="Cas pratique convention réglementée corrigé en L3. Un gérant de SARL loue son entrepôt à la société sans prévenir les associés. Quelles sanctions risque-t-il ?">
+  <link rel="canonical" href="https://trajectoiredroit.com/cas-pratique-convention-reglementee-corrige.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cas pratique convention réglementée corrigé (L3, 2026)">
+  <meta property="og:description" content="Cas pratique convention réglementée corrigé en L3. Un gérant de SARL loue son entrepôt à la société sans prévenir les associés. Quelles sanctions risque-t-il ?">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/cas-pratique-convention-reglementee-corrige.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/cas-pratique-convention-reglementee-corrige.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cas pratique convention réglementée corrigé (L3, 2026)">
+  <meta name="twitter:description" content="Cas pratique convention réglementée corrigé en L3. Un gérant de SARL loue son entrepôt à la société sans prévenir les associés. Quelles sanctions risque-t-il ?">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/cas-pratique-convention-reglementee-corrige.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Cas pratique convention réglementée corrigé, le bail d’un gérant de SARL",
+      "description": "Cas pratique convention réglementée corrigé en L3. Un gérant de SARL loue son entrepôt à la société sans prévenir les associés. Quelles sanctions risque-t-il ?",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Cas pratique corrigé de droit des sociétés L3 sur les conventions réglementées, la procédure de contrôle et les sanctions du gérant"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/cas-pratique-convention-reglementee-corrige.html"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/cas-pratique-convention-reglementee-corrige.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cas pratique sur les conventions réglementées, exemple corrigé",
+          "item": "https://trajectoiredroit.com/cas-pratique-convention-reglementee-corrige.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Un gérant de SARL peut-il louer un bien à sa société sans l’accord des associés ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il peut signer le bail, mais ce bail est en principe une convention réglementée, que l’article L. 223-19 du Code de commerce soumet au contrôle des associés. Le gérant signe d’abord, puis l’assemblée vote sur un rapport, sans lui. Une exception existe pour le gérant qui n’est pas associé, quand la société n’a pas de commissaire aux comptes. L’assemblée approuve alors la convention avant sa conclusion. Le contrôle ne s’applique pas si l’opération est courante et conclue à des conditions normales."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Que se passe-t-il quand les associés refusent d’approuver une convention réglementée dans une SARL ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La convention continue de produire ses effets, d’après l’alinéa 4 de l’article L. 223-19. Le gérant, et, s’il y a lieu, l’associé qui a contracté, supportent en revanche les conséquences du contrat qui nuisent à la société. Un associé peut aussi agir contre le gérant au nom de la société, par l’action sociale, dans un délai de trois ans."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle différence y a-t-il entre une convention réglementée dans une SARL et dans une SA ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dans une SARL, le commissaire aux comptes ou le gérant présente en principe un rapport après la signature, et l’assemblée vote. Dans une SA, la loi ajoute une autorisation préalable du conseil d’administration avant la signature, que le PDF gratuit de cette page détaille. L’intéressé ne vote dans aucun des deux cas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Une convention réglementée est-elle nulle quand le gérant n’a pas respecté la procédure ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Elle ne l’est pas dans une SARL, car l’alinéa 4 de l’article L. 223-19 prévoit qu’une convention non approuvée produit néanmoins ses effets. La nullité vise les contrats interdits par l’article L. 223-21. Dans une SA, la sanction du défaut d’autorisation est différente, et le PDF gratuit de cette page la détaille."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=a4ca1e5b">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="exodroit.html" role="menuitem"><span aria-hidden="true">🤖</span> ExoDroit IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 199 € au lieu de 209,83 €, 5 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-5 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 32 ressources, 199 € au lieu de 394,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">394,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 38 ressources, 229 € au lieu de 479,62 €, 52 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-52 %</span></span>
+                    <span class="megamenu__pack-tile-meta">38 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">479,62 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#une-seance" role="menuitem" data-formule-cours="formule-cours-1">
+              <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span>
+              <span><strong>1 séance</strong> <small>104 €</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>167 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
+            <a class="dropdown__item" href="ambassadeurs.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-target"/></svg></span><span><strong>Devenir ambassadeur</strong></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="exodroit.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>ExoDroit IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="ambassadeurs.html"><span class="mobile-nav__item-icon" aria-hidden="true">🤝</span><span>Devenir ambassadeur</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">Cas pratique convention réglementée corrigé, le bail d’un gérant de SARL</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">Un gérant de SARL qui loue un bien à sa société conclut en principe une convention réglementée, soumise au contrôle des associés. Il avise le commissaire aux comptes, s’il en existe un, puis les associés votent sur le rapport qui présente le contrat, sans le gérant, car il est intéressé au contrat. Ce cas pratique corrigé applique ce contrôle à un bail d’entrepôt au loyer presque double du prix du marché. Le PDF gratuit corrige la question sur la SA.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--primary btn--lg" href="#enonce">Lire l’énoncé →</a>
+<a class="btn btn--outline btn--lg" href="#corrige">Le corrigé</a>
+</div>
+<div data-tjd-pdf-offert="exercice" data-id="cas-pratique-convention-reglementee-corrige" data-titre="Le sujet et son corrigé en PDF" data-texte="Je t&#x27;envoie par email « Cas pratique corrigé sur les conventions réglementées d’une SARL et d’une SA », avec le sujet et la correction complète. Tu peux ainsi traiter l&#x27;exercice sur papier, puis comparer ta copie avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-cas-convention-reglementee-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/exercices-20260923/cas-pratique-societes-l3.webp" alt="Couverture des cas pratiques corrigés de droit des sociétés L3, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async">
+</div>
+<div>
+<h2 class="conversion-offer__title" id="offre-cas-convention-reglementee-titre">Droit des sociétés L3, douze cas pratiques et quatre partiels corrigés</h2>
+<p class="conversion-offer__summary">Le cas de cette page, celui du gérant Thierry Lagarde et de la SARL DigitalPro, figure dans la compilation avec ses deux questions. Onze autres cas couvrent le programme, de la formation de la société à sa dissolution, et quatre sujets de partiel s’y ajoutent. Chaque correction commence par ranger les faits dans leurs catégories juridiques et par poser le problème de droit, puis elle énonce la règle de droit, qu’on appelle la majeure. Elle applique ensuite cette règle aux faits, ce qui forme la mineure, et se termine par la conclusion. Cet ordre reste le même d’un cas à l’autre, donc tu peux le reproduire sur chaque énoncé de partiel que tu rencontres.</p>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p001.webp","assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p002.webp","assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p003.webp","assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p005.webp"]' data-apercu-title="Cas pratiques corrigés Droit des sociétés L3 S1" data-apercu-price="14,99 €" data-apercu-cta="cas-pratique-societes-l3" data-apercu-sub="Le sommaire, puis le début du premier cas pratique corrigé, avec son énoncé."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des cas pratiques corrigés</button>
+<div class="conversion-offer__choices">
+<button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="cas-pratique-societes-l3">Cas pratiques corrigés · 14,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="fiche-societes-l3-s1">Fiche complète · 14,99 €</button>
+<button type="button" class="btn btn--outline" data-tjd-produit="pack-matiere-societes-l3">Pack complet droit des sociétés L3 · 29,98 €</button>
+</div>
+<p class="conversion-offer__note">Paiement sécurisé. Les cas pratiques corrigés servent à s’entraîner à rédiger sur un énoncé. La fiche complète sert en revanche à revoir le cours de <a href="droit-des-societes-l3.html">droit des sociétés L3</a>. Enfin, le pack complet réunit ces deux PDF et y ajoute les flashcards et les fiches d’arrêt.</p>
+<div data-tjd-avis data-matiere="societes-l3"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="methode">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#methode-titre">Comment résoudre ce cas pratique</a></li>
+<li><a href="#enonce">L’énoncé du cas pratique</a></li>
+<li><a href="#corrige">Le corrigé du cas pratique</a></li>
+<li><a href="#erreurs">Les erreurs qui font perdre des points</a></li>
+<li><a href="#adapter">Adapter la méthode à un autre énoncé</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/cas-pratique-convention-reglementee-corrige.webp" srcset="assets/blog/cas-pratique-convention-reglementee-corrige-640.webp 640w, assets/blog/cas-pratique-convention-reglementee-corrige.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Contrat relié et trousseau de clés posés sur un bureau, dans un entrepôt de cartons, sans personne." width="1200" height="675" decoding="async"></figure>
+<h2 id="methode-titre">Comment résoudre un cas pratique sur une convention réglementée ?</h2>
+<p>Une <strong>convention</strong> est un contrat que la société conclut avec une autre personne, par exemple un bail ou un contrat de prestation. Elle devient <strong>réglementée</strong> quand cette personne est aussi un dirigeant ou un associé de la société, dans les limites que la loi fixe pour chaque forme de société. Le dirigeant signe alors pour la société et pour lui-même. Il pourrait donc fixer un prix qui l’avantage au détriment de la société et de ses autres associés. La loi soumet pour cette raison ces contrats à un contrôle spécial, que l’article L. 223-19 du Code de commerce organise pour la SARL.</p>
+<p>Le <strong>gérant</strong> dirige la SARL, et les <strong>associés</strong> détiennent ses parts. Le <strong>commissaire aux comptes</strong> est un professionnel indépendant, chargé de contrôler les comptes de la société.</p>
+<p>Un énoncé peut aussi mêler une SARL et une SA, comme celui de cette page. Le régime des conventions change alors avec chaque société, car la SA ajoute une autorisation du conseil d’administration avant la signature du contrat. Pour chaque contrat, tu poses trois questions successives, dans cet ordre.</p>
+<ol>
+<li><strong>Le contrat est-il une convention réglementée ?</strong> L’article L. 223-19 s’applique à un contrat conclu entre la société et son gérant ou l’un de ses associés. L’article L. 223-20 écarte les opérations courantes conclues à des conditions normales, et l’article L. 223-21 interdit certains contrats, comme le prêt d’argent consenti au gérant.</li>
+<li><strong>La procédure de contrôle a-t-elle été respectée ?</strong> Le gérant avise (informe) le commissaire aux comptes du contrat, puis un rapport sur ce contrat est présenté aux associés. L’assemblée vote ensuite sur ce rapport, et le gérant ou l’associé concerné ne participe pas au vote.</li>
+<li><strong>Quelles sanctions les associés peuvent-ils demander ?</strong> Le contrat reste en principe valable, mais le gérant supporte les conséquences du contrat qui nuisent à la société. Les associés peuvent aussi agir en justice contre lui ou demander sa révocation.</li>
+</ol>
+<p>Pour répondre à chaque question, tu reformules d’abord l’article applicable en conditions numérotées, puis tu vérifies chaque condition dans les faits, une par une.</p>
+<p>La page sur la <a href="methode-cas-pratique.html">méthode du cas pratique</a> détaille la méthode générale, de la règle de droit à la conclusion. Celle sur <a href="les-conventions-reglementees-en-droit-des-societes.html">les conventions réglementées</a> explique la règle en détail, et la page de <a href="droit-des-societes-l3.html">droit des sociétés L3</a> donne le programme de la matière.</p>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="enonce">
+<div class="container container--narrow">
+<div class="prose">
+<h2>L’énoncé du cas pratique</h2>
+<p>Thierry Lagarde, 51 ans, dirige depuis huit ans la SARL DigitalPro, qui accompagne les PME dans leur transformation numérique. Ancien ingénieur informatique, il a hérité de son père un entrepôt de 600 m² dans le troisième arrondissement de Lyon, qu’il a fait rénover en 2023. Le week-end, il entraîne l’équipe de handball de son fils.</p>
+<p>Depuis le 1er mars 2024, Thierry loue cet entrepôt à la SARL DigitalPro pour un loyer mensuel de 4 800 euros. Il a signé le bail lui-même, d’un côté comme propriétaire et de l’autre comme gérant de la société. Aucun associé n’en a été informé avant la signature, et le commissaire aux comptes (CAC) de la SARL, M. Bellamy, nommé trois ans plus tôt, n’en a jamais été avisé.</p>
+<p>Lors de l’assemblée générale annuelle du 12 juin 2025, les deux associés minoritaires, Nathalie Surin, 44 ans, graphiste, et Franck Dory, 37 ans, développeur, découvrent ce loyer en consultant les comptes de l’exercice. D’après les annonces qu’ils regardent le soir même, un entrepôt comparable dans ce quartier se loue environ 2 500 euros par mois. Quand ils demandent des explications, Thierry répond que la société avait besoin de locaux rapidement.</p>
+<p>Par ailleurs, la SA Mediaplus, qui édite une chaîne d’information en continu, a pour directeur général Yves Kergaël, 58 ans, un ancien journaliste reconverti dans le management, qui passe ses étés à naviguer au large de la Bretagne. Depuis le 5 septembre 2025, Yves est aussi le gérant et l’associé majoritaire, à hauteur de 65 % des parts, d’une société de conseil en communication, Kergaël Consulting SARL.</p>
+<p>Le conseil d’administration de Mediaplus se réunit le 8 octobre 2025 et approuve, à l’unanimité des administrateurs présents, un contrat de prestations de conseil avec Kergaël Consulting pour un montant annuel de 180 000 euros. Yves s’abstient de voter. Le contrat est signé une semaine plus tard, le 15 octobre 2025.</p>
+<p>L’assemblée générale ordinaire qui statuera sur les comptes de 2025 est prévue pour le 26 mars 2026. En janvier 2026, des actionnaires minoritaires de Mediaplus apprennent l’existence du contrat au cours d’une conversation avec un salarié de la chaîne et demandent à en savoir plus.</p>
+<p>Le 2 février 2026, Nathalie et Franck, ainsi que les actionnaires minoritaires de Mediaplus, vous consultent. Conseillez-les.</p>
+</div>
+</div>
+</section>
+<section class="section" id="corrige">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Le corrigé du cas pratique</h2>
+<p><strong>Le brouillon.</strong> Tu relèves d’abord les dates, car la loi laisse un mois pour aviser le commissaire aux comptes et le montant à réclamer dépend de la durée du bail. Tu notes ensuite ce que chacun de tes clients peut réclamer.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Chronologie de l’énoncé" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Date</th><th scope="col">Ce qui se passe</th><th scope="col">Qui est concerné</th></tr></thead>
+<tbody>
+<tr><th scope="row">1er mars 2024</th><td>Début du bail de l’entrepôt, avec un loyer de 4 800 euros par mois, signé par Thierry des deux côtés</td><td>Thierry et la SARL DigitalPro</td></tr>
+<tr><th scope="row">Début avril 2024 au plus tard</th><td>Fin du délai d’un mois pour aviser le commissaire aux comptes, que Thierry n’a jamais avisé</td><td>Thierry</td></tr>
+<tr><th scope="row">12 juin 2025</th><td>Assemblée annuelle, où les deux associés minoritaires découvrent le loyer dans les comptes</td><td>Nathalie Surin et Franck Dory</td></tr>
+<tr><th scope="row">5 septembre 2025</th><td>Yves devient gérant et associé à 65 % de Kergaël Consulting</td><td>Yves Kergaël</td></tr>
+<tr><th scope="row">8 octobre 2025</th><td>Le conseil d’administration de Mediaplus approuve le contrat de conseil, Yves s’abstient de voter</td><td>SA Mediaplus</td></tr>
+<tr><th scope="row">15 octobre 2025</th><td>Signature du contrat de conseil de 180 000 euros par an</td><td>SA Mediaplus et Kergaël Consulting</td></tr>
+<tr><th scope="row">26 mars 2026</th><td>Assemblée qui statuera sur les comptes de 2025</td><td>Actionnaires de Mediaplus</td></tr>
+</tbody>
+</table>
+</div>
+<p>Tu calcules aussi les sommes en jeu. Le loyer de 4 800 euros dépasse de 2 300 euros le loyer d’environ 2 500 euros que demandent les annonces. Cette différence s’appelle le surloyer. Du 1er mars 2024 au 12 juin 2025, quinze mois complets se sont écoulés, soit dix mois en 2024 puis cinq mois en 2025. Le surloyer atteint donc environ 34 500 euros (quinze fois 2 300 euros).</p>
+<p>Ces faits soulèvent deux questions. La première porte sur le bail que Thierry a conclu avec la SARL DigitalPro et sur les sanctions qu’il encourt (I). La seconde porte sur le contrat de conseil que la SA Mediaplus a conclu avec la société de son directeur général et sur les recours des actionnaires minoritaires (II).</p>
+<h3>I. Thierry pouvait-il louer son entrepôt à la SARL DigitalPro sans soumettre le bail aux associés, et que risque-t-il ?</h3>
+<p><strong>Les faits qualifiés.</strong> Thierry Lagarde dirige depuis huit ans la SARL DigitalPro, qui accompagne les PME dans leur transformation numérique. Depuis le 1er mars 2024, il lui loue son entrepôt de 600 m² à Lyon pour 4 800 euros par mois. Il a signé le bail lui-même, comme propriétaire d’un côté et comme gérant de la société de l’autre, mais aucun associé n’en a été informé avant la signature. En outre, le commissaire aux comptes de la société, M. Bellamy, nommé avant la signature du bail, n’en a jamais été avisé.</p>
+<p>Le 12 juin 2025, Nathalie Surin et Franck Dory, les deux associés minoritaires, découvrent le loyer dans les comptes de l’exercice. Les annonces qu’ils consultent le soir même montrent qu’un entrepôt comparable du quartier se loue environ 2 500 euros par mois. Thierry leur répond que la société avait besoin de locaux rapidement.</p>
+<p><strong>Le problème de droit.</strong> Le gérant d’une SARL peut-il louer un de ses biens à la société sans soumettre ce bail aux associés, et quelles sanctions encourt-il lorsque le loyer dépasse le prix du marché ?</p>
+<h4>A. Le bail est-il une convention réglementée ?</h4>
+<p><strong>La majeure.</strong> L’article L. 223-19 du Code de commerce soumet à un contrôle spécial les conventions conclues entre une SARL et l’un de ses gérants ou associés, que l’on appelle les conventions réglementées. Ce contrôle protège la société et ses autres associés, car le gérant qui signe des deux côtés peut fixer un prix à son avantage. Trois conditions permettent toutefois de reconnaître une convention réglementée.</p>
+<p>1. <strong>D’abord, une convention entre la société et l’un de ses gérants ou associés.</strong> Selon l’alinéa 1 de l’article L. 223-19, cette convention peut être conclue directement avec le gérant ou l’associé, ou par personne interposée. Une personne interposée est une personne qui signe à la place du gérant, alors que le contrat profite au gérant. L’alinéa 5 étend le contrôle aux contrats passés avec une autre société, lorsque l’un de ses associés indéfiniment responsables, de ses gérants, de ses administrateurs, de ses directeurs généraux, de ses membres du directoire ou de ses membres du conseil de surveillance est en même temps gérant ou associé de la SARL. Un associé indéfiniment responsable est un associé qui répond des dettes de sa société sur tous ses biens personnels.</p>
+<p>La décision des associés qui fixe la rémunération du gérant n’est pas une convention. La chambre commerciale de la Cour de cassation l’a ainsi jugé dans un arrêt du 4 mai 2010. La Cour a publié cet arrêt au bulletin, sa publication officielle des arrêts importants. Le gérant associé peut donc voter sur cette décision, mais il ne vote pas sur une convention réglementée qui le concerne.</p>
+<p>2. <strong>Ensuite, une convention qui n’est pas libre.</strong> On appelle libre une convention qui est une opération courante conclue à des conditions normales, et l’article L. 223-20 la dispense de contrôle. Une opération est courante quand elle relève de l’activité habituelle de la société. Elle est conclue à des conditions normales quand son prix et ses modalités sont ceux que la société pratique habituellement avec des tiers. Il suffit donc qu’une seule de ces deux conditions manque pour que le contrat reste soumis au contrôle.</p>
+<p>3. <strong>Enfin, une convention qui ne figure pas parmi les conventions interdites.</strong> L’article L. 223-21 interdit aux gérants et aux associés personnes physiques d’emprunter à la société, y compris par un découvert en compte courant (une avance d’argent que la société leur consent sur leur compte d’associé). Il leur interdit aussi de lui faire cautionner leurs dettes envers des tiers, autrement dit de lui faire garantir le paiement de ces dettes si elles ne sont pas payées. L’interdiction s’étend à leur conjoint, ainsi qu’à leurs ascendants et descendants. Le contrat conclu malgré cette interdiction est nul.</p>
+<p><strong>La mineure.</strong> D’abord, le bail lie directement la société à son gérant. Thierry dirige la SARL DigitalPro et lui loue son propre entrepôt. Contrairement à la rémunération du gérant, aucune décision de l’assemblée n’a fixé ce bail, que Thierry a signé lui-même pour les deux parties. Le besoin de locaux qu’il invoque est sans effet, car le contrôle vise toute convention entre la société et son gérant, y compris quand elle répond à un besoin de la société. Comme la SARL DigitalPro compte plusieurs associés, seules les opérations courantes conclues à des conditions normales y échappent.</p>
+<p>Ensuite, le bail ne fait pas partie des conventions libres. Le loyer de 4 800 euros par mois représente presque le double des 2 500 euros que demandent les annonces pour un entrepôt comparable. Comme l’énoncé ne donne aucun autre repère, ce prix du marché sert à apprécier les conditions normales. S’il se confirme, le bail n’est donc pas conclu à des conditions normales, et il reste soumis au contrôle. La location d’un entrepôt de 600 m² ne semble pas non plus relever de l’activité habituelle d’une société qui accompagne les PME dans leur transformation numérique. Il n’est pourtant pas nécessaire de trancher, car il suffit qu’une des deux conditions manque, et le bail ne remplit pas celle des conditions normales si le prix du marché se confirme.</p>
+<p>Enfin, l’article L. 223-21 ne vise pas ce bail. Thierry n’emprunte pas d’argent à la société et ne lui demande aucune garantie pour ses dettes.</p>
+<p><strong>La conclusion.</strong> Si le prix du marché se confirme, le bail est une convention réglementée, car il lie la société à son gérant à des conditions qui ne sont pas normales, et l’article L. 223-21 ne l’interdit pas.</p>
+<h4>B. La procédure de contrôle a-t-elle été respectée ?</h4>
+<p><strong>La majeure.</strong> Quand une convention est réglementée, la loi organise un contrôle en trois étapes.</p>
+<p>1. <strong>D’abord, un avis au commissaire aux comptes, puis un rapport.</strong> D’après l’article R. 223-16, le gérant avise (informe) le commissaire aux comptes de la convention dans le mois qui suit sa conclusion. Selon l’alinéa 1 de l’article L. 223-19, le commissaire aux comptes présente ensuite à l’assemblée des associés un rapport sur la convention. Quand la société n’a pas de commissaire aux comptes, le gérant présente lui-même ce rapport. Selon l’article R. 223-17, ce rapport indique le nom des intéressés, la nature et l’objet de la convention, ainsi que ses modalités essentielles, comme le prix et les délais de paiement.</p>
+<p>2. <strong>Ensuite, un vote de l’assemblée sans l’intéressé.</strong> L’assemblée statue sur ce rapport, et le gérant ou l’associé intéressé ne prend pas part au vote. Le quorum est le nombre minimum de parts présentes pour que l’assemblée puisse délibérer. Les parts de l’intéressé ne comptent ni pour le quorum ni pour la majorité. La modification d’une convention suit la même règle que sa conclusion, car elle change les conditions du contrat. Un bail conclu en Polynésie française liait une SARL à une société civile dans laquelle la gérante de la SARL était associée. Dans un arrêt du 28 mai 2025, non publié au bulletin, la chambre commerciale de la Cour de cassation a ainsi jugé que la révision du loyer devait être approuvée par les associés, comme le bail lui-même. Elle a appliqué l’article L. 223-19 dans la version propre à ce territoire.</p>
+<p>3. <strong>Enfin, un contrôle en principe après la signature.</strong> Le gérant peut signer la convention avant tout vote, puis l’assemblée l’examine. Une exception existe quand la société n’a pas de commissaire aux comptes et que le gérant n’est pas associé. L’assemblée approuve alors la convention avant sa conclusion, selon l’alinéa 2 de l’article L. 223-19.</p>
+<p>Selon l’alinéa 4 de l’article L. 223-19, une convention que l’assemblée n’approuve pas produit néanmoins ses effets, et il en va de même quand l’assemblée ne s’est jamais prononcée sur elle.</p>
+<p><strong>La mineure.</strong> D’abord, aucun rapport sur le bail n’a pu être présenté, car Thierry n’en a informé ni les associés ni le commissaire aux comptes. Or la SARL DigitalPro a un commissaire aux comptes, nommé avant la signature du bail. Thierry devait donc l’aviser du bail dans le mois qui suivait sa conclusion, soit début avril 2024 au plus tard, puisque le bail court depuis le 1er mars 2024.</p>
+<p>Ensuite, l’énoncé ne fait état d’aucun vote de l’assemblée du 12 juin 2025 sur le bail. Nathalie et Franck ont découvert le loyer en consultant les comptes de l’exercice (l’année comptable écoulée). Une assemblée qui approuve des comptes sans entendre de rapport ne statue pas pour autant sur une convention, car la loi prévoit un vote sur le rapport lui-même. Si le bail est soumis aux associés, Thierry ne pourra pas voter, et une révision du loyer qui modifierait le bail devrait aussi leur être soumise.</p>
+<p>Enfin, Thierry pouvait signer le bail avant tout vote. L’exception de l’approbation préalable ne s’applique pas, puisque la société a un commissaire aux comptes. Il n’a en revanche ni avisé le commissaire aux comptes ni soumis le bail au vote de l’assemblée, comme la loi l’exigeait après la signature.</p>
+<p><strong>La conclusion.</strong> Si le bail est une convention réglementée, la procédure de contrôle n’a pas été respectée, car Thierry n’a informé ni le commissaire aux comptes ni les associés, et l’énoncé ne mentionne aucun vote de l’assemblée sur le bail.</p>
+<h4>C. Quelles sanctions les associés peuvent-ils demander ?</h4>
+<p><strong>La majeure.</strong> L’alinéa 4 de l’article L. 223-19 prévoit que « les conventions non approuvées produisent néanmoins leurs effets ». La société doit donc continuer d’exécuter la convention. Les associés disposent pourtant de quatre moyens d’action contre le gérant, que les articles L. 223-19, L. 223-22, L. 223-25 et L. 241-3 organisent.</p>
+<p>1. <strong>D’abord, un gérant qui supporte les conséquences du contrat.</strong> L’alinéa 4 de l’article L. 223-19 met à la charge du gérant les conséquences du contrat qui nuisent à la société. Autrement dit, le gérant paie ce que le contrat fait perdre à la société. Cette règle s’ajoute à la responsabilité que les gérants encourent déjà. L’alinéa 1 de l’article L. 223-22 les rend responsables, car ils répondent de leurs fautes de gestion et des infractions aux règles applicables aux SARL. Dans un arrêt du 18 décembre 2024, publié au bulletin, la chambre commerciale de la Cour de cassation a jugé que les deux règles se cumulent, que l’assemblée ait approuvé la convention ou non. D’ailleurs, aucune décision de l’assemblée ne peut éteindre une action en responsabilité contre le gérant pour une faute commise dans l’accomplissement de son mandat, comme le prévoit l’alinéa 5 de l’article L. 223-22.</p>
+<p>Le non-respect de la procédure peut aussi engager la responsabilité du gérant. Ainsi, dans un arrêt du 17 septembre 2025, non publié au bulletin, la chambre commerciale a statué sur l’affaire d’une société dirigée par un directoire que contrôle un conseil de surveillance. Cette société avait institué un compte épargne-temps (des jours de congé mis de côté pour être payés plus tard) par un accord que le conseil de surveillance n’avait pas autorisé, alors que le président du directoire y était intéressé. La cour d’appel avait retenu que l’absence d’autorisation ne suffisait pas à caractériser une faute, parce que rien ne montrait une dissimulation de la part du président du directoire.</p>
+<p>La Cour de cassation a cassé en partie l’arrêt de la cour d’appel, car le non-respect de la procédure des conventions réglementées constitue en soi une faute au sens de l’article L. 225-251, qui rend les dirigeants responsables envers la société. La cour d’appel avait ajouté une condition à la loi, puisqu’elle exigeait une dissimulation pour retenir la faute. L’article L. 223-22 est rédigé en termes presque identiques pour la SARL, donc les associés peuvent soutenir le même raisonnement contre un gérant qui ne suit pas l’article L. 223-19.</p>
+<p>2. <strong>Ensuite, l’action sociale d’un associé.</strong> Selon l’alinéa 3 de l’article L. 223-22, chaque associé peut agir contre le gérant pour obtenir la réparation de tout le préjudice subi par la société. Cette action s’appelle l’action sociale, et l’associé l’exerce ut singuli, autrement dit individuellement, au profit de la société. Les dommages et intérêts reviennent alors à la société. D’après l’article L. 223-23, l’action se prescrit par trois ans, ou par dix ans lorsque le fait est qualifié crime, ce qui n’est pas le cas ici. Passé le délai de trois ans, l’associé ne peut plus agir. Le délai court à compter du fait dommageable ou, si ce fait a été dissimulé, de sa révélation.</p>
+<p>3. <strong>En outre, la révocation du gérant.</strong> D’après le premier alinéa de l’article L. 223-25, les associés peuvent révoquer le gérant dans les conditions de l’article L. 223-29, à moins que les statuts prévoient une majorité plus forte. Selon l’article L. 223-29, la décision exige d’abord des associés qui représentent plus de la moitié des parts sociales. Si cette majorité n’est pas obtenue, les associés sont consultés une seconde fois, et la majorité des votes émis suffit alors, sauf stipulation contraire des statuts. Le second alinéa permet aussi à tout associé de demander au tribunal la révocation du gérant pour cause légitime, soit pour un motif sérieux.</p>
+<p>4. <strong>Enfin, le délit d’abus de biens sociaux.</strong> Un gérant commet ce délit quand il utilise les biens ou le crédit de la société à des fins personnelles, de mauvaise foi, autrement dit en sachant que cet usage est contraire à l’intérêt de la société. Il encourt cinq ans d’emprisonnement et 375 000 euros d’amende, selon le 4° de l’article L. 241-3.</p>
+<p><strong>La mineure.</strong> D’abord, Thierry doit supporter les conséquences du bail qui nuisent à la société. Le défaut d’approbation laisse le bail en vigueur, donc la SARL DigitalPro doit continuer de payer le loyer tant que le bail dure. Ici, ces conséquences correspondent au surloyer, la part du loyer qui dépasse le prix du marché, soit environ 2 300 euros par mois (4 800 moins 2 500). Ce surloyer représente environ 34 500 euros pour les quinze mois complets écoulés entre le 1er mars 2024 et le 12 juin 2025. Il augmente ensuite d’environ 2 300 euros par mois tant que le bail dure. Au 2 février 2026, date de la consultation, vingt-trois mois complets se sont écoulés depuis le 1er mars 2024. Le surloyer atteint donc environ 52 900 euros (23 fois 2 300 euros), toujours sous réserve de la preuve du prix du marché.</p>
+<p>De plus, Thierry a signé à son profit un bail presque deux fois plus cher que le prix du marché, sans en informer personne. Si ce prix est établi, ce bail va contre l’intérêt de la société, car elle paie chaque mois 2 300 euros de trop. Cette signature constitue alors une faute de gestion. Le non-respect de la procédure peut aussi constituer une faute, par analogie avec l’arrêt du 17 septembre 2025, et ces deux fautes engageraient la responsabilité de Thierry selon l’article L. 223-22. Le préjudice de la société est le surloyer, donc Nathalie et Franck devront prouver le prix du marché, qu’ils ne connaissent que par des annonces. Une estimation du loyer par un professionnel de l’immobilier renforcerait cette preuve.</p>
+<p>Ensuite, Nathalie et Franck peuvent agir sans attendre la société, car chaque associé peut exercer l’action sociale ut singuli. La société, que Thierry dirige, n’agira probablement pas contre son propre gérant. Les deux associés ont encore le temps d’agir. Le bail est exécuté depuis mars 2024 et l’énoncé ne donne pas sa date de signature, donc, si le fait dommageable est le premier loyer payé, le délai de trois ans de l’article L. 223-23 ne s’achève pas avant mars 2027. Il se prolonge jusqu’en juin 2028 si la dissimulation du bail est démontrée, car il se compte alors à partir de la révélation du bail, en juin 2025.</p>
+<p>En outre, la voie judiciaire est probablement la plus sûre pour Nathalie et Franck s’ils veulent révoquer Thierry. L’énoncé les présente comme minoritaires, donc ils ne réunissent sans doute pas à eux seuls plus de la moitié des parts sociales que l’article L. 223-29 exige lors de la première consultation. À la seconde, la majorité des votes émis suffit sauf stipulation contraire des statuts, mais l’énoncé ne donne pas la répartition des parts, donc l’issue d’un vote reste incertaine. Ils peuvent en revanche demander au tribunal la révocation de Thierry pour cause légitime, quelle que soit leur part du capital, en invoquant un bail à prix excessif caché aux associés.</p>
+<p>Enfin, une plainte pour abus de biens sociaux reste possible, mais ce délit suppose que Thierry ait agi de mauvaise foi, en sachant que le loyer était contraire à l’intérêt de la société. Le silence qu’il a gardé sur le bail peut servir d’indice de cette mauvaise foi.</p>
+<p><strong>La conclusion de la question I.</strong> <strong>Le bail reste valable, mais Thierry doit indemniser la SARL DigitalPro du surloyer, si le prix du marché est prouvé.</strong> Si le bail est une convention réglementée, la procédure de l’article L. 223-19 n’a pas été respectée, car Thierry n’a informé ni le commissaire aux comptes ni les associés. Le loyer de 4 800 euros dépasse de 2 300 euros par mois le prix du marché supposé de 2 500 euros. Ce surloyer atteint environ 34 500 euros au 12 juin 2025 et environ 52 900 euros au 2 février 2026. Nathalie et Franck peuvent agir au nom de la société ou demander au tribunal la révocation de Thierry.</p>
+<p>Le PDF gratuit envoyé par email contient la <strong>question II rédigée en entier</strong>. Il vérifie d’abord si le contrat de conseil de la SA Mediaplus est une convention réglementée, puis si la procédure d’autorisation du conseil d’administration a été respectée. Il indique enfin les recours des actionnaires minoritaires. Il suffit donc de laisser ton adresse dans le formulaire ci-dessous.</p>
+<h3>II. Le contrat de conseil de 180 000 euros que la SA Mediaplus a conclu avec la société de son directeur général respecte-t-il la loi, et que peuvent faire les actionnaires minoritaires ?</h3>
+<h4>A. Le contrat de conseil est-il une convention réglementée ?</h4>
+<h4>B. La procédure d’autorisation a-t-elle été respectée ?</h4>
+<h4>C. Quels recours les actionnaires minoritaires peuvent-ils exercer ?</h4>
+</div>
+<!-- 30/11/2026 : questions suivantes retirées, corrigé complet par email et compilation de la matière -->
+<div data-exercice="cas-pratique-convention-reglementee-corrige" data-titre="Cas pratique corrigé sur les conventions réglementées d’une SARL et d’une SA" data-tjd-corrige-offert=""></div>
+<aside class="conversion-offer" aria-label="Cas pratiques corrigés Droit des sociétés L3 S1">
+  <div class="conversion-offer__card">
+    <div class="conversion-offer__visual">
+      <img src="assets/covers/exercices-20260923/cas-pratique-societes-l3.webp" alt="Couverture du PDF Cas pratiques corrigés Droit des sociétés L3 S1" loading="lazy" width="960" height="540" decoding="async">
+    </div>
+    <div>
+      <p class="conversion-offer__eyebrow">Pour t’entraîner sur toute la matière</p>
+      <p class="conversion-offer__title">Cas pratiques corrigés Droit des sociétés L3 S1</p>
+      <p class="conversion-offer__summary">Le cas de cette page figure dans la compilation, avec ses deux questions entièrement corrigées.</p>
+      <button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p001.webp", "assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p002.webp", "assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p003.webp", "assets/apercus/recueils-20261115/cas-pratique-societes-l3/036e6103f310-p005.webp"]' data-apercu-title="Cas pratiques corrigés Droit des sociétés L3 S1" data-apercu-price="14,99 €" data-apercu-cta="cas-pratique-societes-l3" data-apercu-sub="Le sommaire, puis le début du premier cas pratique corrigé, avec son énoncé."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des cas pratiques corrigés</button>
+      <div class="conversion-offer__choices">
+        <button type="button" class="btn btn--primary" data-tjd-produit="cas-pratique-societes-l3">Acheter les cas pratiques corrigés · 14,99 €</button>
+      </div>
+      <p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+      <p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+    </div>
+  </div>
+</aside>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="container container--narrow">
+<div class="article-produit-inline" data-emplacement="milieu-majeures">
+<img class="article-produit-inline__thumb" src="assets/majeures/societes-l3s1-couleur.webp" width="60" height="80" alt="Couverture des majeures préparées de droit des sociétés L3 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Majeures préparées</p>
+<p class="article-produit-inline__title">Droit des sociétés L3 S1</p>
+<p class="article-produit-inline__meta">La majeure 41, « Les conventions réglementées », donne la règle déjà rédigée pour la SA, la SARL et la SAS, avec deux des arrêts que ce corrigé applique, ceux du 4 mai 2010 et du 28 mai 2025.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="maj-societes-l3-s1">Acheter les majeures préparées · 14,99 €</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="erreurs">
+<div class="container container--narrow">
+<div class="prose">
+<h2 id="erreurs-titre">Les erreurs qui font perdre des points sur les conventions réglementées</h2>
+<p><strong>Annuler le bail parce que la procédure n’a pas été respectée.</strong> Si tu écris que le bail est nul, tu te trompes de sanction. L’alinéa 4 de l’article L. 223-19 prévoit qu’une convention non approuvée produit néanmoins ses effets. La nullité vise les contrats que l’article L. 223-21 interdit, comme le prêt d’argent consenti au gérant. Thierry loue un entrepôt et n’emprunte rien à la société, donc le bail ne fait pas partie des contrats que l’article L. 223-21 interdit et il continue de produire ses effets. Les sanctions visent Thierry lui-même.</p>
+<p><strong>Appliquer l’arrêt du 4 mai 2010 au bail de Thierry.</strong> Dans cet arrêt, le gérant associé pouvait voter sur sa rémunération, car la décision des associés qui la fixe n’est pas une convention. Le bail de Thierry est au contraire un contrat qu’il a signé des deux côtés. Ce bail relève de l’article L. 223-19 dès lors que les conditions de la partie A sont réunies. Selon cet article, Thierry ne peut pas voter sur le bail, et ses parts ne comptent ni pour le quorum ni pour la majorité.</p>
+<p><strong>Réclamer à Thierry les 4 800 euros de loyer chaque mois.</strong> Si la société a bien utilisé l’entrepôt pendant tout ce temps, elle devait de toute façon payer un loyer normal. Son préjudice correspond donc au surloyer, la différence entre 4 800 euros et le prix du marché de 2 500 euros, soit 2 300 euros par mois. Tu dois aussi préciser que ce prix reste à prouver, car l’énoncé ne donne que le prix des annonces.</p>
+<p><strong>Croire que l’assemblée du 12 juin 2025 a approuvé le bail.</strong> L’assemblée annuelle examine les comptes de l’exercice, où le loyer apparaît. Cet examen ne remplace pas le vote sur le rapport qui présente la convention, car l’alinéa 1 de l’article L. 223-19 prévoit ce vote. L’énoncé ne mentionne aucun rapport sur le bail, donc rien n’indique que l’assemblée ait statué sur lui, et Nathalie et Franck peuvent encore agir.</p>
+</div>
+</div>
+</section>
+<section class="section" id="adapter">
+<div class="container container--narrow">
+<div class="prose">
+<h2 id="adapter-titre">Adapter la méthode à un autre énoncé</h2>
+<p>Un énoncé de partiel change souvent un détail du contrat ou de la société. Le tableau montre comment ce détail modifie la réponse.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Variantes d’un cas pratique sur une convention réglementée" style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse">
+<thead><tr><th scope="col">Si l’énoncé indique que…</th><th scope="col">Réponse attendue</th><th scope="col">Texte applicable</th></tr></thead>
+<tbody>
+<tr><th scope="row">Thierry n’est pas associé de la SARL DigitalPro, et la société n’a pas de commissaire aux comptes</th><td>L’assemblée devait approuver le bail avant sa conclusion. Thierry a donc signé trop tôt, et la procédure n’est pas respectée.</td><td>Article L. 223-19, alinéa 2, du Code de commerce</td></tr>
+<tr><th scope="row">le loyer est de 2 500 euros par mois, comme sur le marché, et la société a besoin d’un entrepôt pour son activité</th><td>Le bail est alors une opération courante conclue à des conditions normales. Le contrôle ne s’applique pas, et Thierry n’a aucune formalité à accomplir au titre de l’article L. 223-19.</td><td>Article L. 223-20 du Code de commerce</td></tr>
+<tr><th scope="row">Thierry demande à la société de lui prêter 50 000 euros pour acheter une voiture</th><td>Le prêt est interdit et nul, car un gérant ne peut pas emprunter de l’argent à sa société.</td><td>Article L. 223-21 du Code de commerce</td></tr>
+<tr><th scope="row">la société est une SAS au lieu d’une SARL</th><td>L’article L. 223-19 ne s’applique plus, car la SAS suit sa propre procédure, que prévoit l’article L. 227-10 du Code de commerce.</td><td>Article L. 227-10 du Code de commerce</td></tr>
+</tbody>
+</table>
+</div>
+<p>Si ton partiel porte sur un autre thème du programme, tu peux par exemple t’entraîner avec le <a href="cas-pratique-sas-exclusion-associe-corrige.html">cas pratique corrigé sur l’exclusion d’un associé de SAS</a>, ou avec le <a href="cas-pratique-sarl-gerant-pouvoirs-corrige.html">cas pratique corrigé sur les pouvoirs du gérant de SARL</a>.</p>
+<div class="author-box">
+<img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">167 avis 5/5</a>. J’aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, je leur apprends une méthode qu’ils réutilisent ensuite seuls, à chaque copie. Sur TrajectoireDroit, j’ai donc réuni mes fiches complètes et mes majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir mon profil LinkedIn &#8594;</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur les conventions réglementées</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">Un gérant de SARL peut-il louer un bien à sa société sans l’accord des associés ?</summary><div class="accordion__body"><p>Il peut signer le bail, mais ce bail est en principe une convention réglementée, que l’article L. 223-19 du Code de commerce soumet au contrôle des associés. Le gérant signe d’abord, puis l’assemblée vote sur un rapport, sans lui. Une exception existe pour le gérant qui n’est pas associé, quand la société n’a pas de commissaire aux comptes. L’assemblée approuve alors la convention avant sa conclusion. Le contrôle ne s’applique pas si l’opération est courante et conclue à des conditions normales.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Que se passe-t-il quand les associés refusent d’approuver une convention réglementée dans une SARL ?</summary><div class="accordion__body"><p>La convention continue de produire ses effets, d’après l’alinéa 4 de l’article L. 223-19. Le gérant, et, s’il y a lieu, l’associé qui a contracté, supportent en revanche les conséquences du contrat qui nuisent à la société. Un associé peut aussi agir contre le gérant au nom de la société, par l’action sociale, dans un délai de trois ans.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Quelle différence y a-t-il entre une convention réglementée dans une SARL et dans une SA ?</summary><div class="accordion__body"><p>Dans une SARL, le commissaire aux comptes ou le gérant présente en principe un rapport après la signature, et l’assemblée vote. Dans une SA, la loi ajoute une autorisation préalable du conseil d’administration avant la signature, que le PDF gratuit de cette page détaille. L’intéressé ne vote dans aucun des deux cas.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Une convention réglementée est-elle nulle quand le gérant n’a pas respecté la procédure ?</summary><div class="accordion__body"><p>Elle ne l’est pas dans une SARL, car l’alinéa 4 de l’article L. 223-19 prévoit qu’une convention non approuvée produit néanmoins ses effets. La nullité vise les contrats interdits par l’article L. 223-21. Dans une SA, la sanction du défaut d’autorisation est différente, et le PDF gratuit de cette page la détaille.</p></div></details>
+</div>
+</div>
+</section>
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L3 semestre 1 réunit 38 ressources pour 229 €. <a href="pack-ultra.html#pack-ultra-l3-s1">Voir les supports inclus →</a></p></div></section>
+</main>
+
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Droit des sociétés L3, cas pratique sur les conventions réglementées d’une SARL et d’une SA">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Droit des sociétés L3, cas pratique sur les conventions réglementées d’une SARL et d’une SA">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Droit des sociétés L3</strong>
+      <small>Cas pratiques corrigés</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="cas-pratique-societes-l3" aria-label="Acheter les cas pratiques corrigés · 14,99 €">Acheter les cas pratiques corrigés · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=652ea61d" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=5341a4d8" defer></script>
+  <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=dcb53170" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+<script src="assets/js/corrige-offert.js?v=59a30d98" defer></script>
+<script src="assets/js/corrige-exercice.js?v=bdcecb5e" defer></script>
+</body>
+</html>

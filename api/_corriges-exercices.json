@@ -484,5 +484,12 @@
     "page": "dissertation-sanction-de-la-regle-de-droit-corrigee.html",
     "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-sanction-de-la-regle-de-droit-corrigee.pdf",
     "hors_compilation": true
+  },
+  "cas-pratique-convention-reglementee-corrige": {
+    "titre": "Cas pratique corrigé sur les conventions réglementées d’une SARL et d’une SA",
+    "produit": "cas-pratique-societes-l3",
+    "page": "cas-pratique-convention-reglementee-corrige.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/cas-pratique-convention-reglementee-corrige.pdf",
+    "hors_compilation": true
   }
 }
