@@ -234,7 +234,7 @@ test("chaque carte vend un fichier qui porte son année", () => {
   const path = require("node:path");
   for (const page of ["formations", "corriges", "revisions", "flashcards-qcm", "majeures-preparees", "fiche-arrets"]) {
     const html = fs.readFileSync(path.join(__dirname, "..", page + ".html"), "utf8");
-    assert.doesNotMatch(html, /PDF portent? la mention « L/, page);
+    assert.doesNotMatch(html, /PDF porte(?:nt)? la mention « L/, page);
     for (const [carte] of html.matchAll(/<article\b[\s\S]*?<\/article>/g)) {
       const annee = PRODUITS[carte.match(/data-tjd-produit="([^"]+)"/)?.[1]]?.annee;
       if (!annee) continue;
