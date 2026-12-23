@@ -24,7 +24,7 @@ for (const [id, attendu] of Object.entries(attentes)) test(id + ' conserve ses f
 test('la licence contient les fiches des trois packs sans fichier en double', () => {
   const union = new Set(['pack-l1-revision', 'pack-l2-revision', 'pack-l3'].flatMap(id => produits[id].blobs));
   assert.deepEqual(new Set(produits['pack-complet-revision'].blobs), union);
-  assert.equal(produits['pack-complet-revision'].prix, 18500);
+  assert.equal(produits['pack-complet-revision'].prix, 17900);
   assert.equal(produits['pack-complet-revision'].blobs.length, 65);
   assert.equal(produits['pack-l2-revision'].blobs.length, 22);
   assert.equal(produits['pack-l2-revision'].prix, 7900);

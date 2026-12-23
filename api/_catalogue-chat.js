@@ -47,7 +47,7 @@ function genererProduitsEtServices() {
   const podcasts = idsDe("podcasts-videos");
 
   return `PRODUITS ET SERVICES (tous les PDF sont couverts par la garantie satisfait ou remboursé 7 jours, un simple email suffit) :
-formations.html — les fiches complètes PDF (${prixTexte(ficheComplete)} la matière, ${ficheComplete.length} matières), les packs par année (L1, L2, L3) et le pack licence complète à 185 €
+formations.html — les fiches complètes PDF (${prixTexte(ficheComplete)} la matière, ${ficheComplete.length} matières), les packs par année (L1, L2, L3) et le pack licence complète à 179 €
 majeures-preparees.html — majeures préparées PDF (la règle de droit condition par condition, pour les cas pratiques, ${prixTexte(majeure)}, ${majeure.length} matières), plus les packs annuels par année
 revisions.html — fiches d'arrêt par matière (${prixTexte(ficheArret)}, ${ficheArret.length} matières) et fiches de citations par matière (${prixTexte(citations)}, ${citations.length} matières), plus les packs annuels
 flashcards-qcm.html — flashcards + QCM par matière avec deck Anki inclus (${prixTexte(flashcards)}, ${flashcards.length} matières)

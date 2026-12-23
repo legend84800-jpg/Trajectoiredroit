@@ -743,7 +743,7 @@ const PRODUITS = {
   },
   "pack-complet": {
     nom: "Pack Fiches L1+L2+L3 (24 fiches)",
-    prix: 18500,
+    prix: 17900,
     blobs: [
       "r2://tjd/fiche-intro-droit-l1.pdf",
       "r2://tjd/fiche-intro-droit-l1-plan.pdf",

@@ -20,7 +20,7 @@ const BLOC_PACKS = `            <div class="megamenu__packs">
                 <a href="formations.html#pack-l1" role="menuitem" class="megamenu__pack-tile"><span class="megamenu__pack-tile-title">Pack Licence 1</span><span class="megamenu__pack-tile-price">87 €</span></a>
                 <a href="formations.html#pack-l2" role="menuitem" class="megamenu__pack-tile"><span class="megamenu__pack-tile-title">Pack Licence 2</span><span class="megamenu__pack-tile-price">79 €</span></a>
                 <a href="formations.html#pack-l3" role="menuitem" class="megamenu__pack-tile"><span class="megamenu__pack-tile-title">Pack Licence 3</span><span class="megamenu__pack-tile-price">65 €</span></a>
-                <a href="formations.html#pack-complet" role="menuitem" class="megamenu__pack-tile megamenu__pack-tile--featured"><span class="megamenu__pack-tile-title">Pack Licence complète</span><span class="megamenu__pack-tile-price">185 €</span></a>
+                <a href="formations.html#pack-complet" role="menuitem" class="megamenu__pack-tile megamenu__pack-tile--featured"><span class="megamenu__pack-tile-title">Pack Licence complète</span><span class="megamenu__pack-tile-price">179 €</span></a>
               </div>
             </div>
 `;
