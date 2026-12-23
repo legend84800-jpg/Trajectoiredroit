@@ -323,6 +323,32 @@ class PersonnalisationPdfTest(unittest.TestCase):
         self.assertEqual(destination[0].idnum,
                          lecteur.pages[2].indirect_reference.idnum)
 
+    def test_couverture_en_couleur_avant_la_licence(self):
+        session = session_payee()
+        identite = identite_depuis_session(session, "secret-de-test")
+        source = io.BytesIO()
+        with pikepdf.open(io.BytesIO(source_pdf_protegee(interactif=True))) as pdf:
+            pdf.pages[0].obj["/TJDCouverture"] = pikepdf.String("2026-12-23")
+            pdf.save(source)
+        contenu = personnaliser_pdf(
+            source.getvalue(), identite, "secret-de-test", session["id"]
+        )
+        clair = io.BytesIO()
+        with pikepdf.open(io.BytesIO(contenu), password="") as pdf:
+            pdf.save(clair)
+        lecteur = PdfReader(clair)
+        self.assertEqual(len(lecteur.pages), 3)
+        self.assertIn("/TJDCouverture", lecteur.pages[0])
+        self.assertIn("Copie individuelle", lecteur.pages[1].extract_text())
+        self.assertEqual(lecteur.get_destination_page_number(lecteur.outline[0]), 2)
+        lien = lecteur.pages[0]["/Annots"][0].get_object()
+        destination = lien.get("/Dest") or lien["/A"]["/D"]
+        self.assertEqual(destination[0].idnum,
+                         lecteur.pages[2].indirect_reference.idnum)
+        for numero, page in enumerate(lecteur.pages, start=1):
+            self.assertEqual(page["/TJDFingerprint"], identite.fingerprint)
+            self.assertIn(f"PAGE:{numero}", page.extract_text())
+
     def test_chaque_telechargement_signe_la_meme_copie_dans_le_stockage_prive(self):
         produit_id = "fiche-da-l2-s1"
         session = session_payee()

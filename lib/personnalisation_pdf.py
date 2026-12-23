@@ -42,10 +42,11 @@ DUREE_LECTURE_R2_SECONDES = 6 * 60 * 60
 
 NAVY = HexColor("#0E2A47")
 BORDEAUX = HexColor("#A52E3B")
-GOLD = HexColor("#C49A4A")
+FILET = HexColor("#A9B8C9")
+CLAIR = HexColor("#C9D6E6")
 INK = HexColor("#222222")
 GREY = HexColor("#6E7781")
-PALE = HexColor("#F4F1EA")
+PALE = HexColor("#EEF2F7")
 MICRO = HexColor("#D5D9DD")
 
 SITE_URL = "https://trajectoiredroit.com"
@@ -633,14 +634,14 @@ def _dessiner_reseaux(c: canvas.Canvas, x: float, y: float, largeur: float = 180
     c.restoreState()
 
 
-def _page_licence(identite: IdentiteLicence, nom_produit: str) -> bytes:
+def _page_licence(identite: IdentiteLicence, nom_produit: str, numero: int = 1) -> bytes:
     tampon = io.BytesIO()
     c = canvas.Canvas(tampon, pagesize=A4)
     largeur, hauteur = A4
 
     c.setFillColor(NAVY)
     c.rect(0, hauteur - 245, largeur, 245, stroke=0, fill=1)
-    c.setFillColor(GOLD)
+    c.setFillColor(BORDEAUX)
     c.rect(0, hauteur - 248, largeur, 3, stroke=0, fill=1)
     c.setFillColor(white)
     c.setFont("Helvetica-Bold", 10)
@@ -659,7 +660,7 @@ def _page_licence(identite: IdentiteLicence, nom_produit: str) -> bytes:
     c.setFillColor(white)
     c.setFont("Times-Roman", 14)
     c.drawString(54, y - 19, "Copie individuelle protégée")
-    c.setFillColor(GOLD)
+    c.setFillColor(CLAIR)
     c.setFont("Helvetica-Bold", 9)
     c.drawString(54, y - 41, "ÉDITION 2026")
 
@@ -690,7 +691,7 @@ def _page_licence(identite: IdentiteLicence, nom_produit: str) -> bytes:
 
     y = hauteur - 286
     y = _paragraphe(c, "PUBLICATION NUMÉRIQUE COMMERCIALE", 54, y, largeur - 108, style_titre)
-    c.setStrokeColor(GOLD)
+    c.setStrokeColor(FILET)
     c.setLineWidth(0.8)
     c.line(54, y - 7, largeur - 54, y - 7)
 
@@ -734,7 +735,7 @@ def _page_licence(identite: IdentiteLicence, nom_produit: str) -> bytes:
     )
 
     _dessiner_reseaux(c, largeur - 234, 151)
-    c.setStrokeColor(GOLD)
+    c.setStrokeColor(FILET)
     c.line(92, 121, largeur - 92, 121)
     _paragraphe(
         c,
@@ -754,7 +755,7 @@ def _page_licence(identite: IdentiteLicence, nom_produit: str) -> bytes:
         y=20.0,
         pied_de_page=True,
     )
-    _dessiner_texte_structurel(c, identite, 1)
+    _dessiner_texte_structurel(c, identite, numero)
     c.showPage()
     c.save()
     return tampon.getvalue()
@@ -836,15 +837,22 @@ def personnaliser_pdf(
     reader = PdfReader(io.BytesIO(source_claire))
     writer = PdfWriter()
 
-    page_licence = PdfReader(io.BytesIO(_page_licence(identite, nom_produit))).pages[0]
+    # La couverture en couleur ouvre le document, et la licence vient juste après
+    # (décision de Julien du 23/12/2026). Sans cette couverture, la licence reste en tête.
+    position = 1 if len(reader.pages) and "/TJDCouverture" in reader.pages[0] else 0
+    page_licence = PdfReader(
+        io.BytesIO(_page_licence(identite, nom_produit, position + 1))
+    ).pages[0]
     page_licence[NameObject("/TJDLicense")] = TextStringObject(identite.licence)
     page_licence[NameObject("/TJDFingerprint")] = TextStringObject(identite.fingerprint)
-    writer.add_page(page_licence)
-    # L'ajout du document entier conserve les signets et décale leurs cibles
-    # après la page de licence. add_page() perdait ces signets à la livraison.
+    # L'ajout du document entier conserve les signets et leurs cibles.
+    # add_page() perdait ces signets à la livraison.
     writer.append(reader, import_outline=True)
+    writer.insert_page(page_licence, position)
 
-    for index, page_finale in enumerate(writer.pages[1:], start=2):
+    for index, page_finale in enumerate(writer.pages, start=1):
+        if index == position + 1:
+            continue
         largeur = float(page_finale.mediabox.width)
         hauteur = float(page_finale.mediabox.height)
         overlay = PdfReader(
