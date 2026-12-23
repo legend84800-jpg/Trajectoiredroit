@@ -607,7 +607,7 @@ const PRODUITS = {
       "r2://tjd/fiche-arret-famille-plan.pdf",
       "r2://tjd/fiche-arret-relations-internationales-l1.pdf",
       "r2://tjd/fiche-arret-relations-internationales-l1-plan.pdf"] },
-  "pack-majeures-l3": { nom: "Pack annuel Majeures préparées L3", prix: 9000, blobs: ["r2://tjd/maj-commercial-l3-s1.pdf",
+  "pack-majeures-l3": { nom: "Pack annuel Majeures préparées L3", prix: 9500, blobs: ["r2://tjd/maj-commercial-l3-s1.pdf",
       "r2://tjd/maj-commercial-l3-s1-plan.pdf",
       "r2://tjd/maj-contrats-speciaux-l3.pdf",
       "r2://tjd/maj-contrats-speciaux-l3-plan.pdf",
@@ -714,7 +714,7 @@ const PRODUITS = {
   },
   "pack-l3": {
     nom: "Pack Fiches L3 (7 fiches)",
-    prix: 5800,
+    prix: 6500,
     blobs: [
       "r2://tjd/fiche-commercial-l3-s1.pdf",
       "r2://tjd/fiche-commercial-l3-s1-plan.pdf",
@@ -739,7 +739,7 @@ const PRODUITS = {
   },
   "pack-complet": {
     nom: "Pack Fiches L1+L2+L3 (24 fiches)",
-    prix: 17900,
+    prix: 18500,
     blobs: [
       "r2://tjd/fiche-intro-droit-l1.pdf",
       "r2://tjd/fiche-intro-droit-l1-plan.pdf",

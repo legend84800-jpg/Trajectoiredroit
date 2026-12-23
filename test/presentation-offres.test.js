@@ -139,7 +139,7 @@ test("les présentations générées restent à jour avec le catalogue de livrai
   assert.equal(licence.nombre, 23);
   assert.equal(licence.totalPdf, 65);
   assert.equal(licence.totalUnite, 34477);
-  assert.equal(licence.economie, 48);
+  assert.equal(licence.economie, 46);
   assert.match(licence.description, /cartes mentales de 19 fiches/);
   const l2 = presentationPack("pack-l2");
   assert.equal(l2.nombre, 8);

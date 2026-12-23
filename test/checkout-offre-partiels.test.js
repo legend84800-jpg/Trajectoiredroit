@@ -180,7 +180,7 @@ test("une session promo ouverte à la dernière minute laisse le temps de payer 
 
 
 test("prix ronds de la campagne en achat direct, panier et échéances", async (t) => {
-  const offre = { ...OFFRE, prix_ronds_centimes: { 5800: 4900, 19900: 16900 } };
+  const offre = { ...OFFRE, prix_ronds_centimes: { 6500: 4900, 19900: 16900 } };
   await avecCheckoutFactice(t, Date.parse(offre.debut), async (ouvrir) => {
     const forfaits = [
       [{ produitId: "pack-l3" }, [4900]],
@@ -214,7 +214,7 @@ test("prix ronds de la campagne en achat direct, panier et échéances", async (
     }
   }, offre);
   await avecCheckoutFactice(t, Date.parse(offre.fin), async (ouvrir) => {
-    for (const [produitId, prix] of [["pack-l3", 5800], [PACK_ULTRA, 19900]]) {
+    for (const [produitId, prix] of [["pack-l3", 6500], [PACK_ULTRA, 19900]]) {
       const { params } = await ouvrir({ produitId });
       assert.equal(params.line_items[0].price_data.unit_amount, prix);
       assert.equal(params.metadata.offrePartiels, undefined);
