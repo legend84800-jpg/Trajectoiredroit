@@ -620,21 +620,21 @@
       }
     },
     "fiche-constit-l1-s2": {
-      "sha256": "d93dec353d7c6e01ded74aaa6b9508a407994e2d0e4d068578b291b64ae7763b",
-      "pages_pdf": 118,
+      "sha256": "ffda66d0a5e5d3aa1ad7bdea04df154aa53e0b7bc5b82ed02392501c18787b79",
+      "pages_pdf": 113,
       "famille": "fiches",
       "fichier_pdf": "fiche-constit-l1-s2.pdf",
       "images": [
-        "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p086.webp",
-        "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p085.webp",
-        "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p028.webp",
-        "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p091.webp"
+        "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p028.webp",
+        "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp",
+        "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp",
+        "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p074.webp"
       ],
       "pages_images": [
-        86,
-        85,
         28,
-        91
+        89,
+        48,
+        74
       ],
       "variantes": [
         {
@@ -644,16 +644,16 @@
             "assets/apercus/constit-l1-s2-2.webp"
           ],
           "pages": [
-            86,
-            85,
             28,
-            91
+            89,
+            48,
+            74
           ],
           "images": [
-            "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p086.webp",
-            "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p085.webp",
-            "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p028.webp",
-            "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p091.webp"
+            "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p028.webp",
+            "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp",
+            "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp",
+            "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p074.webp"
           ],
           "versions_precedentes": [
             [
@@ -689,50 +689,56 @@
               "assets/apercus/typographie-20261113/fiche-constit-l1-s2/f851216be90a-p086.webp",
               "assets/apercus/typographie-20261113/fiche-constit-l1-s2/f851216be90a-p028.webp",
               "assets/apercus/typographie-20261113/fiche-constit-l1-s2/f851216be90a-p092.webp"
+            ],
+            [
+              "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p086.webp",
+              "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p085.webp",
+              "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p028.webp",
+              "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p091.webp"
             ]
           ]
         }
       ],
       "vignette": {
-        "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-vignette-p086.webp",
-        "page_pdf": 86
+        "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp",
+        "page_pdf": 28
       },
       "preuves_images": {
-        "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p086.webp": {
-          "page_pdf": 86,
-          "sha256_image": "ca7e49e64fb9556a62ff140556641bb03fcd029fd3955d0f983d80218750fe3a",
-          "dimensions": [
-            1429,
-            2021
-          ]
-        },
-        "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p085.webp": {
-          "page_pdf": 85,
-          "sha256_image": "e0d2d1d2e084e5c77e35c6b86c16fe1c275d3a15c8bff84e62d113d1d5fa54b0",
-          "dimensions": [
-            1429,
-            2021
-          ]
-        },
-        "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p028.webp": {
+        "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p028.webp": {
           "page_pdf": 28,
-          "sha256_image": "1878b891e4fcf93fa3a81a8360fcf166a99c27928107a35fb914f88a04226839",
+          "sha256_image": "e580b4751ef0a6d596d45522df94985cb26663d21aa6f350b788e1a2ce61c23d",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p091.webp": {
-          "page_pdf": 91,
-          "sha256_image": "135389975882103d75d14c7e82fd5c4093c2344ad7ff4cea2546d6ec0d0cd28e",
+        "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp": {
+          "page_pdf": 89,
+          "sha256_image": "efdf15b8f807e8df0502332937eb228670cdac54b325124b60c1dfafe04f4dfc",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-vignette-p086.webp": {
-          "page_pdf": 86,
-          "sha256_image": "e16b2e14e84f8730a6c7bfb0e9b741f24206f3f66f38bf481ea2a4ea57d00c7d",
+        "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp": {
+          "page_pdf": 48,
+          "sha256_image": "7e2c808f56b975eb591e30b0d02773839c88b637f203427022573ef475e69444",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p074.webp": {
+          "page_pdf": 74,
+          "sha256_image": "98e8adced3f8153ac84c5894a88764f19800588b1bda7f34c7910da00f356705",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp": {
+          "page_pdf": 28,
+          "sha256_image": "6da5f899401574055e0f04614a00dfeb673756a3d80e73da856d92c8e9cff8e4",
           "dimensions": [
             358,
             506
@@ -1312,7 +1318,7 @@
       "preuves_images": {
         "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p018.webp": {
           "page_pdf": 17,
-          "sha256_image": "0ca25e2b22bd75ddf5eacc4189b6792e3241b5314d471151f043616724eceae3",
+          "sha256_image": "db43df3740605e1dadd148b34a836cca2222a1c63260dc3d82dd0b37f173498e",
           "dimensions": [
             1429,
             2021
@@ -1320,7 +1326,7 @@
         },
         "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp": {
           "page_pdf": 128,
-          "sha256_image": "acda04ee30ed72c2758b2ed9c19b4992ecfe7a9caa3a7a953172afaff836855b",
+          "sha256_image": "4b65799a84828eec1432816ba8c4b8cb84e84da7e23625fa4206df0d90219f28",
           "dimensions": [
             1429,
             2021
@@ -1328,7 +1334,7 @@
         },
         "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp": {
           "page_pdf": 129,
-          "sha256_image": "466b25491663606afc75dfaf03abe1e8d72166348339381d874068981125145a",
+          "sha256_image": "cd1edb30fb9303b101afd3d439c8b975a9362c945bf47f25754e29599fcf8955",
           "dimensions": [
             1429,
             2021
@@ -1336,7 +1342,7 @@
         },
         "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp": {
           "page_pdf": 17,
-          "sha256_image": "780e11c8648bbf07ae170982a47da658fc114b79a481bacc4a7782e5c225969b",
+          "sha256_image": "1d6ff7d8f2c73d1670095a7ebbd8bfd3abe017cb18b0fe9691c44eae2479ec0e",
           "dimensions": [
             358,
             506
@@ -1580,19 +1586,19 @@
       }
     },
     "fiche-penal-general-l1": {
-      "sha256": "298d3726cc46a6462ebc7a3ad400fb00136cf4dc3c4b52a5aa417df86313439a",
-      "pages_pdf": 108,
+      "sha256": "5f0ca97698a36b2edf25e7feb1772fc02dfc3aeced716b070988ff587c42ce29",
+      "pages_pdf": 109,
       "famille": "fiches",
       "fichier_pdf": "fiche-penal-general-l1.pdf",
       "images": [
-        "assets/apercus/penal-general-l2-unique/298d3726cc46-p002.webp",
-        "assets/apercus/penal-general-l2-unique/298d3726cc46-p051.webp",
-        "assets/apercus/penal-general-l2-unique/298d3726cc46-p096.webp"
+        "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p002.webp",
+        "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p049.webp",
+        "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p059.webp"
       ],
       "pages_images": [
         2,
-        51,
-        96
+        49,
+        59
       ],
       "variantes": [
         {
@@ -1603,13 +1609,13 @@
           ],
           "pages": [
             2,
-            51,
-            96
+            49,
+            59
           ],
           "images": [
-            "assets/apercus/penal-general-l2-unique/298d3726cc46-p002.webp",
-            "assets/apercus/penal-general-l2-unique/298d3726cc46-p051.webp",
-            "assets/apercus/penal-general-l2-unique/298d3726cc46-p096.webp"
+            "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p002.webp",
+            "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p049.webp",
+            "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p059.webp"
           ],
           "versions_precedentes": [
             [
@@ -1669,66 +1675,47 @@
               "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-p063.webp",
               "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-p064.webp",
               "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-p012.webp"
+            ],
+            [
+              "assets/apercus/penal-general-l2-unique/298d3726cc46-p002.webp",
+              "assets/apercus/penal-general-l2-unique/298d3726cc46-p051.webp",
+              "assets/apercus/penal-general-l2-unique/298d3726cc46-p096.webp"
             ]
           ]
         }
       ],
       "vignette": {
-        "image": "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-vignette-p013.webp",
-        "page_pdf": 13
+        "image": "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-vignette-p049.webp",
+        "page_pdf": 49
       },
       "preuves_images": {
-        "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-p013.webp": {
-          "page_pdf": 13,
-          "sha256_image": "9dc3a30c792a322a12b18a64730c9dbdd6e99580c7535beded130100f72d07a4",
+        "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p002.webp": {
+          "page_pdf": 2,
+          "sha256_image": "2dacb8679faaf79993cd2dbb8beacc5abf3ba6dc92b32c19afd8ee80dd365482",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-p014.webp": {
-          "page_pdf": 14,
-          "sha256_image": "945ea78985d44b985847066064770b405c8288daebc71c966f685eaf19037ebe",
+        "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p049.webp": {
+          "page_pdf": 49,
+          "sha256_image": "d863a633b72c647784fe0fe58fcf285dcf3b1159cbd13f0ef73a5c1216528572",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-p062.webp": {
-          "page_pdf": 62,
-          "sha256_image": "563e55b27b05eb854950082c7efbc53a57248899b020200aca870fce474e9da8",
+        "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p059.webp": {
+          "page_pdf": 59,
+          "sha256_image": "779bc698aaeb205297bb9e95ecbd1b9f69f2f29312ed0f17077bc475675dae60",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-p063.webp": {
-          "page_pdf": 63,
-          "sha256_image": "2a1ef3dcfafd125790355f4351c80fca0d11bae5e34b419cc37a3d086ea5322b",
-          "dimensions": [
-            1429,
-            2021
-          ]
-        },
-        "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-p064.webp": {
-          "page_pdf": 64,
-          "sha256_image": "2799d17a63c85433172de6d68592fad681f1a3664971a4f319e8619fce3035dc",
-          "dimensions": [
-            1429,
-            2021
-          ]
-        },
-        "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-p012.webp": {
-          "page_pdf": 12,
-          "sha256_image": "971801786989c8462aa3b95ec175f0b6efae91a88e7381310780ea39073780df",
-          "dimensions": [
-            1429,
-            2021
-          ]
-        },
-        "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-vignette-p013.webp": {
-          "page_pdf": 13,
-          "sha256_image": "fe9a2c891b3282203e392623c359ae12aba6ef858057c7f5450a82f6b9499cb9",
+        "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-vignette-p049.webp": {
+          "page_pdf": 49,
+          "sha256_image": "1016c25071d360007286ff3799b28f0bf61d43d5cedbc0fba98a97649ac56a4a",
           "dimensions": [
             358,
             506
@@ -10647,18 +10634,18 @@
     },
     "assets/apercus/constit-l1-s2-zoom.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 87,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-vignette-p086.webp"
+      "page": 28,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
     },
     "assets/apercus/constit-l1-s2-1.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 85,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p085.webp"
+      "page": 89,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp"
     },
     "assets/apercus/constit-l1-s2-2.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 28,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p028.webp"
+      "page": 48,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp"
     },
     "assets/apercus/intro-droit-l1-zoom.webp": {
       "produit": "fiche-intro-droit-l1",
@@ -10760,9 +10747,21 @@
       "page": 64,
       "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p064.webp"
     },
-    "assets/apercus/penal-general-l1-zoom.webp": "assets/apercus/penal-general-l2-unique/298d3726cc46-p051.webp",
-    "assets/apercus/penal-general-l1-1.webp": "assets/apercus/penal-general-l2-unique/298d3726cc46-p051.webp",
-    "assets/apercus/penal-general-l1-2.webp": "assets/apercus/penal-general-l2-unique/298d3726cc46-p051.webp",
+    "assets/apercus/penal-general-l1-zoom.webp": {
+      "produit": "fiche-penal-general-l1",
+      "page": 49,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p049.webp"
+    },
+    "assets/apercus/penal-general-l1-1.webp": {
+      "produit": "fiche-penal-general-l1",
+      "page": 49,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p049.webp"
+    },
+    "assets/apercus/penal-general-l1-2.webp": {
+      "produit": "fiche-penal-general-l1",
+      "page": 49,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p049.webp"
+    },
     "assets/apercus/penal-l2-s1-zoom.webp": {
       "produit": "fiche-penal-l2-s1",
       "page": 58,
@@ -11493,8 +11492,8 @@
     },
     "assets/apercus/vignettes/constit-l1-s2.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 87,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-vignette-p086.webp"
+      "page": 28,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
     },
     "assets/apercus/vignettes/obligations-l2-s2.webp": {
       "produit": "fiche-obligations-l2-s2",
@@ -11523,8 +11522,8 @@
     },
     "assets/apercus/vignettes/penal-general-l1.webp": {
       "produit": "fiche-penal-general-l1",
-      "page": 13,
-      "image": "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-vignette-p013.webp"
+      "page": 49,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-vignette-p049.webp"
     },
     "assets/apercus/vignettes/penal-l2-s1.webp": {
       "produit": "fiche-penal-l2-s1",
@@ -12332,8 +12331,8 @@
     },
     "assets/apercus/lisibilite-20261107/fiche-penal-general-l1/c9dd1e348ee5-p014.webp": {
       "produit": "fiche-penal-general-l1",
-      "page": 13,
-      "image": "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-vignette-p013.webp"
+      "page": 49,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-vignette-p049.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-penal-general-l1/c9dd1e348ee5-p063.webp": {
       "produit": "fiche-penal-general-l1",
@@ -12347,8 +12346,8 @@
     },
     "assets/apercus/lisibilite-20261107/fiche-penal-general-l1/c9dd1e348ee5-p014-vignette.webp": {
       "produit": "fiche-penal-general-l1",
-      "page": 13,
-      "image": "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-vignette-p013.webp"
+      "page": 49,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-vignette-p049.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-personnes-l1/440a01f2eaff-p045.webp": {
       "produit": "fiche-personnes-l1",
@@ -12567,23 +12566,23 @@
     },
     "assets/apercus/lisibilite-20261107/fiche-constit-l1-s2/946d6d8cc416-p087.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 87,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-vignette-p086.webp"
+      "page": 28,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-constit-l1-s2/946d6d8cc416-p086.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 85,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p085.webp"
+      "page": 89,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-constit-l1-s2/946d6d8cc416-p028.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 28,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p028.webp"
+      "page": 48,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-constit-l1-s2/946d6d8cc416-p087-vignette.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 87,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-vignette-p086.webp"
+      "page": 28,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
     },
     "assets/apercus/lisibilite-20261107/cours-fiche-constit-l1-s2/cf622028e9a1-p110.webp": {
       "produit": "cours-fiche-constit-l1-s2",
@@ -13342,28 +13341,28 @@
     },
     "assets/apercus/lisibilite-20261107/fiche-constit-l1-s2/45026d9b2d00-p028.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 28,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p028.webp"
+      "page": 48,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-constit-l1-s2/45026d9b2d00-p086.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 85,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p085.webp"
+      "page": 89,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-constit-l1-s2/45026d9b2d00-p087-vignette.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 87,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-vignette-p086.webp"
+      "page": 28,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-constit-l1-s2/45026d9b2d00-p087.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 87,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-vignette-p086.webp"
+      "page": 28,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-constit-l1-s2/45026d9b2d00-p092.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 91,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p091.webp"
+      "page": 74,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p074.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-constit-l1-s1/e830a2ad9ef4-p009.webp": {
       "produit": "fiche-constit-l1-s1",
@@ -13597,13 +13596,13 @@
     },
     "assets/apercus/lisibilite-20261107/fiche-penal-general-l1/7774018c7553-p013-vignette.webp": {
       "produit": "fiche-penal-general-l1",
-      "page": 13,
-      "image": "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-vignette-p013.webp"
+      "page": 49,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-vignette-p049.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-penal-general-l1/7774018c7553-p013.webp": {
       "produit": "fiche-penal-general-l1",
-      "page": 13,
-      "image": "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-vignette-p013.webp"
+      "page": 49,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-vignette-p049.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-penal-general-l1/7774018c7553-p014.webp": {
       "produit": "fiche-penal-general-l1",
@@ -15122,13 +15121,13 @@
     },
     "assets/apercus/abreviations-20261110/fiche-penal-general-l1/49bc04656ee0-p013-vignette.webp": {
       "produit": "fiche-penal-general-l1",
-      "page": 13,
-      "image": "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-vignette-p013.webp"
+      "page": 49,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-vignette-p049.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-penal-general-l1/49bc04656ee0-p013.webp": {
       "produit": "fiche-penal-general-l1",
-      "page": 13,
-      "image": "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-vignette-p013.webp"
+      "page": 49,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-vignette-p049.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-penal-general-l1/49bc04656ee0-p014.webp": {
       "produit": "fiche-penal-general-l1",
@@ -15862,28 +15861,28 @@
     },
     "assets/apercus/abreviations-20261110/fiche-constit-l1-s2/1c8f79d8ee8a-p087.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 87,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-vignette-p086.webp"
+      "page": 28,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-constit-l1-s2/1c8f79d8ee8a-p086.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 85,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p085.webp"
+      "page": 89,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-constit-l1-s2/1c8f79d8ee8a-p028.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 28,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p028.webp"
+      "page": 48,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-constit-l1-s2/1c8f79d8ee8a-p092.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 91,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p091.webp"
+      "page": 74,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p074.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-constit-l1-s2/1c8f79d8ee8a-p087-vignette.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 87,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-vignette-p086.webp"
+      "page": 28,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-contrats-l2-s1/6b17232af2a0-p002.webp": {
       "produit": "fiche-contrats-l2-s1",
@@ -16087,8 +16086,8 @@
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-penal-general-l1/856990513587-p013.webp": {
       "produit": "fiche-penal-general-l1",
-      "page": 13,
-      "image": "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-vignette-p013.webp"
+      "page": 49,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-vignette-p049.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-penal-general-l1/856990513587-p014.webp": {
       "produit": "fiche-penal-general-l1",
@@ -16117,8 +16116,8 @@
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-penal-general-l1/856990513587-p013-vignette.webp": {
       "produit": "fiche-penal-general-l1",
-      "page": 13,
-      "image": "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-vignette-p013.webp"
+      "page": 49,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-vignette-p049.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-penal-l2-s1/1a7c1b771cde-p058.webp": {
       "produit": "fiche-penal-l2-s1",
@@ -16640,13 +16639,41 @@
       "page": 14,
       "image": "assets/apercus/typographie-20261113/maj-travail-l3-s1/9e21eb657587-p014.webp"
     },
-    "assets/apercus/affichage-20261111/fiche-travail-l3-s1/14f4f433816a-p027.webp": "assets/apercus/affichage-20261111-complet/fiche-travail-l3-s1/da66f9ce8ea7-p027.webp",
-    "assets/apercus/affichage-20261111/maj-contrats-speciaux-l3/d5c7ea5687da-p036.webp": "assets/apercus/affichage-20261111-complet/maj-contrats-speciaux-l3/1c5074f3aec0-p036.webp",
-    "assets/apercus/affichage-20261111/maj-dip-l3-s2/febf6f4751b5-p037.webp": "assets/apercus/affichage-20261111-complet/maj-dip-l3-s2/e0431d147bf1-p037.webp",
-    "assets/apercus/affichage-20261111/maj-procedure-civile-l3-s1/be9ba5047852-p053.webp": "assets/apercus/affichage-20261111-complet/maj-procedure-civile-l3-s1/8a737f968812-p053.webp",
-    "assets/apercus/affichage-20261111/maj-procedure-penale-l3/93083fdcd269-p017.webp": "assets/apercus/affichage-20261111-complet/maj-procedure-penale-l3/0e9e9aaf9b2c-p017.webp",
-    "assets/apercus/lisibilite-20261107/cours-complet-philosophie-du-droit-l2-s1/d1ffc731c49d-p049.webp": "assets/apercus/blancs-20261111/cours-complet-philosophie-du-droit-l2-s1/ec2a8beacd37-p048.webp",
-    "assets/apercus/affichage-20261111/fiche-constit-l1-s1/b8024550c1ee-p092.webp": "assets/apercus/blancs-20261111/fiche-constit-l1-s1/8b684cf85545-p091.webp",
+    "assets/apercus/affichage-20261111/fiche-travail-l3-s1/14f4f433816a-p027.webp": {
+      "produit": "fiche-travail-l3-s1",
+      "page": 27,
+      "image": "assets/apercus/affichage-20261111-complet/fiche-travail-l3-s1/da66f9ce8ea7-p027.webp"
+    },
+    "assets/apercus/affichage-20261111/maj-contrats-speciaux-l3/d5c7ea5687da-p036.webp": {
+      "produit": "maj-contrats-speciaux-l3",
+      "page": 36,
+      "image": "assets/apercus/affichage-20261111-complet/maj-contrats-speciaux-l3/1c5074f3aec0-p036.webp"
+    },
+    "assets/apercus/affichage-20261111/maj-dip-l3-s2/febf6f4751b5-p037.webp": {
+      "produit": "maj-dip-l3-s2",
+      "page": 37,
+      "image": "assets/apercus/affichage-20261111-complet/maj-dip-l3-s2/e0431d147bf1-p037.webp"
+    },
+    "assets/apercus/affichage-20261111/maj-procedure-civile-l3-s1/be9ba5047852-p053.webp": {
+      "produit": "maj-procedure-civile-l3-s1",
+      "page": 53,
+      "image": "assets/apercus/affichage-20261111-complet/maj-procedure-civile-l3-s1/8a737f968812-p053.webp"
+    },
+    "assets/apercus/affichage-20261111/maj-procedure-penale-l3/93083fdcd269-p017.webp": {
+      "produit": "maj-procedure-penale-l3",
+      "page": 17,
+      "image": "assets/apercus/affichage-20261111-complet/maj-procedure-penale-l3/0e9e9aaf9b2c-p017.webp"
+    },
+    "assets/apercus/lisibilite-20261107/cours-complet-philosophie-du-droit-l2-s1/d1ffc731c49d-p049.webp": {
+      "produit": "cours-complet-philosophie-du-droit-l2-s1",
+      "page": 48,
+      "image": "assets/apercus/blancs-20261111/cours-complet-philosophie-du-droit-l2-s1/ec2a8beacd37-p048.webp"
+    },
+    "assets/apercus/affichage-20261111/fiche-constit-l1-s1/b8024550c1ee-p092.webp": {
+      "produit": "fiche-constit-l1-s1",
+      "page": 91,
+      "image": "assets/apercus/blancs-20261111/fiche-constit-l1-s1/8b684cf85545-p091.webp"
+    },
     "assets/apercus/affichage-20261111/fiche-contrats-speciaux-l3/096f40249edb-p101.webp": {
       "produit": "fiche-contrats-speciaux-l3",
       "page": 103,
@@ -16749,28 +16776,28 @@
     },
     "assets/apercus/affichage-20261111/fiche-constit-l1-s2/ef33a7dc3b9b-p087.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 87,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-vignette-p086.webp"
+      "page": 28,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
     },
     "assets/apercus/affichage-20261111/fiche-constit-l1-s2/ef33a7dc3b9b-p086.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 85,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p085.webp"
+      "page": 89,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp"
     },
     "assets/apercus/affichage-20261111/fiche-constit-l1-s2/ef33a7dc3b9b-p028.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 28,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p028.webp"
+      "page": 48,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp"
     },
     "assets/apercus/affichage-20261111/fiche-constit-l1-s2/ef33a7dc3b9b-p092.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 91,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p091.webp"
+      "page": 74,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p074.webp"
     },
     "assets/apercus/affichage-20261111/fiche-constit-l1-s2/ef33a7dc3b9b-miniature-p087.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 87,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-vignette-p086.webp"
+      "page": 28,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
     },
     "assets/apercus/affichage-20261111/fiche-societes-l3-s2/51415931a9af-p160.webp": {
       "produit": "fiche-societes-l3-s2",
@@ -17024,8 +17051,8 @@
     },
     "assets/apercus/affichage-20261111/fiche-penal-general-l1/00fae925488b-p013.webp": {
       "produit": "fiche-penal-general-l1",
-      "page": 13,
-      "image": "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-vignette-p013.webp"
+      "page": 49,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-vignette-p049.webp"
     },
     "assets/apercus/affichage-20261111/fiche-penal-general-l1/00fae925488b-p014.webp": {
       "produit": "fiche-penal-general-l1",
@@ -17054,8 +17081,8 @@
     },
     "assets/apercus/affichage-20261111/fiche-penal-general-l1/00fae925488b-miniature-p013.webp": {
       "produit": "fiche-penal-general-l1",
-      "page": 13,
-      "image": "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-vignette-p013.webp"
+      "page": 49,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-vignette-p049.webp"
     },
     "assets/apercus/affichage-20261111/fiche-biens-l2/80c84128cfba-p041.webp": {
       "produit": "fiche-biens-l2",
@@ -18534,28 +18561,28 @@
     },
     "assets/apercus/typographie-20261113/fiche-constit-l1-s2/f851216be90a-p087.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 86,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-vignette-p086.webp"
+      "page": 28,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
     },
     "assets/apercus/typographie-20261113/fiche-constit-l1-s2/f851216be90a-p086.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 85,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p085.webp"
+      "page": 89,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp"
     },
     "assets/apercus/typographie-20261113/fiche-constit-l1-s2/f851216be90a-p028.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 28,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p028.webp"
+      "page": 48,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp"
     },
     "assets/apercus/typographie-20261113/fiche-constit-l1-s2/f851216be90a-p092.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 91,
-      "image": "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p091.webp"
+      "page": 74,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p074.webp"
     },
     "assets/apercus/typographie-20261113/fiche-penal-general-l1/1b9cab1398c1-p013.webp": {
       "produit": "fiche-penal-general-l1",
-      "page": 13,
-      "image": "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-vignette-p013.webp"
+      "page": 49,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-vignette-p049.webp"
     },
     "assets/apercus/typographie-20261113/fiche-penal-general-l1/1b9cab1398c1-p014.webp": {
       "produit": "fiche-penal-general-l1",
@@ -18721,6 +18748,51 @@
       "produit": "cours-fiche-finances-publiques-l2-s1",
       "page": 25,
       "image": "assets/apercus/refonte-20261206/cours-fiche-finances-publiques-l2-s1/e1d3d40c1e15-p096.webp"
+    },
+    "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p086.webp": {
+      "produit": "fiche-constit-l1-s2",
+      "page": 28,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p028.webp"
+    },
+    "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p085.webp": {
+      "produit": "fiche-constit-l1-s2",
+      "page": 89,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp"
+    },
+    "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p028.webp": {
+      "produit": "fiche-constit-l1-s2",
+      "page": 48,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp"
+    },
+    "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p091.webp": {
+      "produit": "fiche-constit-l1-s2",
+      "page": 74,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p074.webp"
+    },
+    "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-vignette-p086.webp": {
+      "produit": "fiche-constit-l1-s2",
+      "page": 28,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
+    },
+    "assets/apercus/penal-general-l2-unique/298d3726cc46-p002.webp": {
+      "produit": "fiche-penal-general-l1",
+      "page": 2,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p002.webp"
+    },
+    "assets/apercus/penal-general-l2-unique/298d3726cc46-p051.webp": {
+      "produit": "fiche-penal-general-l1",
+      "page": 49,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p049.webp"
+    },
+    "assets/apercus/penal-general-l2-unique/298d3726cc46-p096.webp": {
+      "produit": "fiche-penal-general-l1",
+      "page": 59,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p059.webp"
+    },
+    "assets/apercus/finition-20261114/fiche-penal-general-l1/2a457c6f1449-vignette-p013.webp": {
+      "produit": "fiche-penal-general-l1",
+      "page": 49,
+      "image": "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-vignette-p049.webp"
     }
   },
   "decomptes": {
@@ -18897,7 +18969,7 @@
         "produits": [
           "fiche-constit-l1-s2"
         ],
-        "pages": 118
+        "pages": 113
       },
       "206": {
         "produits": [
@@ -18929,7 +19001,7 @@
         "produits": [
           "fiche-constit-l1-s2"
         ],
-        "pages": 118
+        "pages": 113
       },
       "206": {
         "produits": [
@@ -18955,7 +19027,7 @@
         "produits": [
           "fiche-constit-l1-s2"
         ],
-        "pages": 118
+        "pages": 113
       }
     },
     "arret-rubin-de-servens-1962-explique.html": {
@@ -18963,7 +19035,7 @@
         "produits": [
           "fiche-constit-l1-s2"
         ],
-        "pages": 118
+        "pages": 113
       }
     },
     "droit-administratif-l2.html": {
@@ -19337,7 +19409,7 @@
         "produits": [
           "fiche-penal-general-l1"
         ],
-        "pages": 108
+        "pages": 109
       }
     },
     "fiche-revision-droit-penal-general-l2.html": {
@@ -19345,7 +19417,7 @@
         "produits": [
           "fiche-penal-general-l1"
         ],
-        "pages": 108
+        "pages": 109
       }
     },
     "droit-penal-l2.html": {

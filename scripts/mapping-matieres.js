@@ -109,7 +109,7 @@ const MATIERES = {
   "droit-penal-general-l2": {
     nom: "Droit pénal général L2",
     semestres: [
-      { label: null, id: "fiche-penal-general-l1", prix: "14,99 €", apercus: ["assets/apercus/penal-general-l2-unique/298d3726cc46-p002.webp", "assets/apercus/penal-general-l2-unique/298d3726cc46-p051.webp", "assets/apercus/penal-general-l2-unique/298d3726cc46-p096.webp"] },
+      { label: null, id: "fiche-penal-general-l1", prix: "14,99 €", apercus: ["assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p002.webp", "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p049.webp", "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p059.webp"] },
     ],
     majeures: [],
     packMatiere: { id: "pack-matiere-penal-general-l1", prix: "29,98 €" },
@@ -117,7 +117,7 @@ const MATIERES = {
   "droit-penal-l2": {
     nom: "Droit pénal L2",
     semestres: [
-      { label: null, id: "fiche-penal-general-l1", prix: "14,99 €", apercus: ["assets/apercus/penal-general-l2-unique/298d3726cc46-p002.webp", "assets/apercus/penal-general-l2-unique/298d3726cc46-p051.webp", "assets/apercus/penal-general-l2-unique/298d3726cc46-p096.webp"] },
+      { label: null, id: "fiche-penal-general-l1", prix: "14,99 €", apercus: ["assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p002.webp", "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p049.webp", "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p059.webp"] },
     ],
     // Le S2 manquait alors que le produit maj-penal-l2-s2 existe déjà en
     // vente, corrigé le 12/09/2026 (audit qualité, proposition 7.7).
