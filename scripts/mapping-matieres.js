@@ -83,7 +83,10 @@ const MATIERES = {
     // n'est produite pour le droit spécial (S2), corrigé le 12/09/2026 (audit
     // qualité, proposition 7.7) : le bloc était vide alors que le produit
     // existait déjà en vente, invisible sur cette page à trafic SEO.
-    majeures: [{ label: "Semestre 1 · le droit commun", id: "maj-societes-l3-s1", prix: "14,99 €" }],
+    majeures: [
+      { label: "Semestre 1 · le droit commun", id: "maj-societes-l3-s1", prix: "14,99 €" },
+      { label: "Semestre 2 · le droit spécial", id: "maj-societes-l3-s2", prix: "14,99 €" },
+    ],
     // Les deux semestres portent un libellé enrichi, parce que le programme les
     // sépare nettement, le droit commun d'abord et le droit spécial ensuite, et
     // qu'un acheteur doit savoir lequel correspond à son semestre.
@@ -92,7 +95,8 @@ const MATIERES = {
   "droit-du-travail-l3": {
     nom: "Droit du travail L3",
     semestres: [
-      { label: null, id: "fiche-travail-l3-s1", prix: "14,99 €", apercus: ["assets/apercus/travail-l3-s1-zoom.webp", "assets/apercus/travail-l3-s1-1.webp", "assets/apercus/travail-l3-s1-2.webp"] },
+      { label: "Semestre 1 · les relations individuelles", id: "fiche-travail-l3-s1", prix: "14,99 €", apercus: ["assets/apercus/travail-l3-s1-zoom.webp", "assets/apercus/travail-l3-s1-1.webp", "assets/apercus/travail-l3-s1-2.webp"] },
+      { label: "Semestre 2 · les relations collectives", id: "fiche-travail-l3-s2", prix: "14,99 €", apercus: ["assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/db0f0d384f1e-p002.webp", "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/db0f0d384f1e-p003.webp", "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/db0f0d384f1e-p140.webp", "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/db0f0d384f1e-p060.webp"] },
     ],
     // Bloc vide corrigé le 12/09/2026 (audit qualité, proposition 7.7) : le
     // produit existait déjà en vente, invisible sur cette page à trafic SEO.

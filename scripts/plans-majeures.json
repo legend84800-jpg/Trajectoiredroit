@@ -3778,5 +3778,316 @@
         ]
       }
     ]
+  },
+  "maj-societes-l3-s2": {
+    "sommaires": [
+      "604ce8ec9526-p002.webp",
+      "604ce8ec9526-p003.webp",
+      "604ce8ec9526-p004.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "Les sociétés à risque illimité",
+        "majeures": [
+          [
+            "1",
+            "Choisir une forme de société selon le risque, l’argent et le contrôle"
+          ],
+          [
+            "2",
+            "Entrer dans une SNC au moment de sa création"
+          ],
+          [
+            "3",
+            "Les effets de la qualité de commerçant sur l’associé de SNC"
+          ],
+          [
+            "4",
+            "Révoquer le gérant d’une SNC"
+          ],
+          [
+            "5",
+            "L’acte du gérant et l’engagement de la SNC"
+          ],
+          [
+            "6",
+            "La garantie donnée par une société à risque illimité pour la dette d’autrui"
+          ],
+          [
+            "7",
+            "Poursuivre un associé pour la dette de la SNC"
+          ],
+          [
+            "8",
+            "L’ancien et le nouvel associé face aux dettes de la SNC après une cession de parts"
+          ],
+          [
+            "9",
+            "Le recours de l’associé de SNC qui a payé et la part de l’associé insolvable"
+          ],
+          [
+            "10",
+            "Vendre des parts de SNC"
+          ],
+          [
+            "11",
+            "Le décès d’un associé de SNC"
+          ],
+          [
+            "12",
+            "Le commandité et le commanditaire face aux dettes et à la vente des parts"
+          ],
+          [
+            "13",
+            "La nomination et la révocation du gérant d’une société civile"
+          ],
+          [
+            "14",
+            "L’acte du gérant de SCI contraire à l’objet social ou aux statuts"
+          ],
+          [
+            "15",
+            "Poursuivre l’associé d’une société civile pour une dette de la société"
+          ],
+          [
+            "16",
+            "Se retirer d’une société civile et se faire rembourser"
+          ],
+          [
+            "17",
+            "Céder ses parts de société civile à une personne extérieure"
+          ],
+          [
+            "18",
+            "La responsabilité du gérant d’une société en participation ou créée de fait"
+          ]
+        ]
+      },
+      {
+        "titre": "La SARL et l’EURL",
+        "majeures": [
+          [
+            "19",
+            "Les apports à la SARL et leur évaluation"
+          ],
+          [
+            "20",
+            "La convocation et la majorité en SARL"
+          ],
+          [
+            "21",
+            "L’expertise de gestion en SARL"
+          ],
+          [
+            "22",
+            "Céder des parts de SARL à un tiers"
+          ],
+          [
+            "23",
+            "Le refus d’agrément et le rachat"
+          ],
+          [
+            "24",
+            "L’héritier et le conjoint face à l’agrément"
+          ],
+          [
+            "25",
+            "Révoquer le gérant de SARL"
+          ],
+          [
+            "26",
+            "La rémunération du gérant de SARL"
+          ],
+          [
+            "27",
+            "L’engagement de la SARL par son gérant et la garantie pour autrui"
+          ],
+          [
+            "28",
+            "Qualifier une convention en SARL"
+          ],
+          [
+            "29",
+            "L’action de l’associé au nom de la SARL"
+          ],
+          [
+            "30",
+            "La responsabilité du gérant envers les tiers"
+          ],
+          [
+            "31",
+            "Augmenter le capital d’une SARL malgré un associé"
+          ],
+          [
+            "32",
+            "Les capitaux propres inférieurs à la moitié du capital"
+          ],
+          [
+            "33",
+            "L’associé unique d’EURL et son patrimoine"
+          ]
+        ]
+      },
+      {
+        "titre": "Le financement des sociétés par actions",
+        "majeures": [
+          [
+            "34",
+            "Le transfert de propriété des actions et la vente à deux acheteurs"
+          ],
+          [
+            "35",
+            "Payer le solde d’une action qui n’est pas entièrement libérée"
+          ],
+          [
+            "36",
+            "Créer des actions de préférence"
+          ],
+          [
+            "37",
+            "Le droit de vote double et le droit de vote multiple"
+          ],
+          [
+            "38",
+            "Agir en justice au nom des obligataires"
+          ],
+          [
+            "39",
+            "Émettre des titres qui donnent accès au capital"
+          ]
+        ]
+      },
+      {
+        "titre": "La société anonyme",
+        "majeures": [
+          [
+            "40",
+            "Constituer une SA"
+          ],
+          [
+            "41",
+            "La nullité d’une décision sociale depuis le 1er octobre 2025"
+          ],
+          [
+            "42",
+            "Qui a droit au dividende, notamment en cas de cession"
+          ],
+          [
+            "43",
+            "Vendre ses actions de SA malgré une clause d’agrément"
+          ],
+          [
+            "44",
+            "Respecter ou quitter un pacte d’actionnaires"
+          ],
+          [
+            "45",
+            "Annuler la cession de droits sociaux pour dol ou pour erreur"
+          ],
+          [
+            "46",
+            "Faire payer le vendeur grâce à une garantie de passif"
+          ],
+          [
+            "47",
+            "Empêcher le vendeur d’une société de lui faire concurrence"
+          ],
+          [
+            "48",
+            "La régularité d’une assemblée de SA"
+          ],
+          [
+            "49",
+            "Le statut de l’administrateur"
+          ],
+          [
+            "50",
+            "La garantie donnée par une SA pour la dette d’un tiers"
+          ],
+          [
+            "51",
+            "L’action de l’actionnaire au nom de la SA"
+          ],
+          [
+            "52",
+            "La responsabilité individuelle dans une décision collective"
+          ],
+          [
+            "53",
+            "La révocation du président et du directeur général"
+          ],
+          [
+            "54",
+            "Les pouvoirs et la révocation du directoire"
+          ],
+          [
+            "55",
+            "La convention réglementée en SA"
+          ],
+          [
+            "56",
+            "L’expertise de gestion et la mesure d’instruction en SA"
+          ],
+          [
+            "57",
+            "La responsabilité de la société mère pour les dettes de sa filiale"
+          ],
+          [
+            "58",
+            "La suppression du droit préférentiel et la contestation de l’augmentation de capital"
+          ],
+          [
+            "59",
+            "La contestation d’un coup d’accordéon"
+          ]
+        ]
+      },
+      {
+        "titre": "Les autres sociétés par actions",
+        "majeures": [
+          [
+            "60",
+            "Les pouvoirs et la révocation du dirigeant de SAS"
+          ],
+          [
+            "61",
+            "La validité d’une décision collective et l’exclusion d’un associé de SAS"
+          ],
+          [
+            "62",
+            "Les clauses qui limitent la vente des actions de SAS"
+          ],
+          [
+            "63",
+            "La convention entre la SAS et son dirigeant ou un associé important"
+          ]
+        ]
+      },
+      {
+        "titre": "Les restructurations",
+        "majeures": [
+          [
+            "64",
+            "L’opposition du créancier à la fusion"
+          ],
+          [
+            "65",
+            "La fusion et la transformation transfrontalières"
+          ],
+          [
+            "66",
+            "Les contrats et les garanties après une fusion"
+          ],
+          [
+            "67",
+            "La responsabilité pénale de la société absorbante"
+          ],
+          [
+            "68",
+            "La scission et l’apport partiel d’actif"
+          ]
+        ]
+      }
+    ]
   }
 }

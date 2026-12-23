@@ -105,6 +105,13 @@ test("chaque matière du quiz renvoie à des supports disponibles", () => {
       continue;
     }
 
+    // Le droit du travail S2 est vendu depuis le 23/12/2026 avec sa seule fiche complète.
+    if (!matiere.guide) {
+      assert.equal(matiere.fiche, "fiche-travail-l3-s2");
+      assert.equal(matiere.arretsDansFiche, true);
+      continue;
+    }
+
     const [page, ancre] = matiere.guide.split("#");
     assert.equal(ancre, "teste-toi");
     const guide = fs.readFileSync(path.join(racine, page), "utf8");
@@ -201,11 +208,25 @@ test("le quiz distingue les fiches de droit des sociétés des deux semestres", 
   assert.ok(s1.complement.includes('href="flashcards-qcm.html#flashcards-qcm-societes-l3-s1"'));
 });
 
-test("le quiz propose les cas pratiques corrigés du S2 pour réviser ou s’entraîner", () => {
-  for (const objectif of [
-    "Réviser vite en testant ce que je retiens",
-    "Avoir plus de 15/20 en cas pratique et en commentaire",
-  ]) {
+test("le quiz ouvre les majeures de droit des sociétés du S2 pour les cas pratiques", () => {
+  const resultat = quiz().repondre("L3", societesS2, "Avoir plus de 15/20 en cas pratique et en commentaire");
+  const majeures = fs.readFileSync(path.join(racine, "majeures-preparees.html"), "utf8");
+  assert.equal(majeures.split('id="maj-societes-l3-s2"').length, 2);
+  assert.equal(resultat.titre, "Les majeures préparées");
+  assert.ok(resultat.cta.includes('href="majeures-preparees.html?niveau=l3#maj-societes-l3-s2"'));
+  assert.match(resultat.cta, /Voir les majeures préparées du S2/);
+});
+
+test("le quiz propose la fiche de droit du travail du S2", () => {
+  const travailS2 = "Droit du travail (S2)";
+  const comprendre = quiz().repondre("L3", travailS2, "Comprendre et apprendre tout le cours");
+  assert.match(comprendre.cta, /data-tjd-produit="fiche-travail-l3-s2"/);
+  const arrets = quiz().repondre("L3", travailS2, "Connaître les arrêts par cœur");
+  assert.match(arrets.cta, /href="formations\.html#fiche-travail-l3-s2"/);
+});
+
+test("le quiz propose les cas pratiques corrigés du S2 pour réviser", () => {
+  for (const objectif of ["Réviser vite en testant ce que je retiens"]) {
     const resultat = quiz().repondre("L3", societesS2, objectif);
     assert.equal(resultat.titre, "Les cas pratiques corrigés du S2");
     assert.equal(resultat.conseil, "Les 12 cas pratiques et les 4 sujets de partiel sont tous corrigés. Traite d’abord un énoncé. Ensuite, compare ton raisonnement avec le corrigé.");
