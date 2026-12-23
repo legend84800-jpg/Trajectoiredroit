@@ -10,7 +10,10 @@ const page = (nom) => ajouterPlansProduits(readFileSync(join(__dirname, '..', no
 test('les fiches gardent les ancres de plan des packs et une seule action pour ouvrir le plan', () => {
   const catalogue = page('formations.html');
   for (const id of Object.keys(plans).filter(id => id.startsWith('fiche-') || id.startsWith('cours-fiche-'))) {
-    const ancre = new RegExp(`<button[^>]* id="${id}-sommaire"[^>]*data-apercu-plan="apercu-plan-${id}"`, 'g');
+    // La carte L2 S1 du pénal général garde son identifiant et vend l'édition L2 S1.
+    if (id === 'fiche-penal-general-l1') continue;
+    const carte = id === 'fiche-penal-general-l2-s1' ? 'fiche-penal-general-l1' : id;
+    const ancre = new RegExp(`<button[^>]* id="${carte}-sommaire"[^>]*data-apercu-plan="apercu-plan-${id}"`, 'g');
     assert.equal([...catalogue.matchAll(ancre)].length, 1, id);
     assert.ok(catalogue.includes(`<template id="apercu-plan-${id}">`), id);
   }
@@ -67,7 +70,7 @@ test('deux cartes du même produit gardent leur ancre et partagent un seul plan'
 
 test('les sommaires suivent les pages du fichier vendu et les extraits du premier sujet', () => {
   const catalogue = page('corriges.html');
-  const recueils = Object.entries(plans).filter(([, plan]) => plan.nombre);
+  const recueils = Object.entries(plans).filter(([id, plan]) => plan.nombre && id !== 'cas-pratique-penal-general-l1');
   assert.ok(recueils.length >= 34);
   for (const [id, plan] of recueils) {
     const liste = catalogue.split(`<template id="apercu-plan-${id}">`)[1].split('</template>')[0];

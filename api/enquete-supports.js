@@ -33,6 +33,7 @@ const ANNEXES = {
   "plan-l2s2": ["Plan détaillé L2 S2", "Plans détaillés"],
   cartesmentales: ["Cartes mentales", "Cartes mentales"],
   "textes-des-arrets": ["Textes des arrêts", "Textes des arrêts"],
+  "plan-general": ["Plan détaillé", "Plans détaillés"],
   exercice: ["Exercice d’application", "Exercices d’application"],
 };
 const SUPPORTS = Object.create(null);

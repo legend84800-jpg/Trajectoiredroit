@@ -118,9 +118,8 @@ test('les fiches complètes actives mènent toutes à une carte au bon niveau da
   const prefixe = '/formations.html#';
   const fiches = index.filter((entree) => entree.u.startsWith(prefixe));
   const attendues = Object.entries(PRODUITS).filter(([, produit]) => produit.nom.startsWith('Fiche complète ') && !produit.venteSuspendue);
-  const alias = ['fiche-penal-general-l2-s2', 'fiche-penal-general-l3-s1', 'fiche-commercial-l2-s1'];
   assert.equal(rechercher(index, 'fiche droit pénal général L1 S2')[0]?.u, prefixe + 'fiche-penal-general-l1-s2');
-  assert.deepEqual(fiches.map((fiche) => fiche.u.slice(prefixe.length)).sort(), [...attendues.map(([id]) => id), ...alias].sort());
+  assert.deepEqual(fiches.map((fiche) => fiche.u.slice(prefixe.length)).sort(), attendues.map(([id]) => id).filter((id) => id !== 'fiche-penal-general-l2-s1').sort());
   assert.ok(fiches.some((fiche) => fiche.u.endsWith('#cours-fiche-philo-droit-l2-s1')));
   for (const requete of ['fiche responsabilité civile L2S2', 'fiches complètes responsabilité civile L2-S2', 'fiche de révision obligations Licence 2 semestre 2']) {
     assert.equal(rechercher(index, requete)[0].u, prefixe + 'fiche-obligations-l2-s2', requete);
@@ -176,14 +175,15 @@ test('les majeures de droit administratif ouvrent la carte du semestre demandé'
   assert.equal(rechercher(index, 'majeures droit des personnes S2').length, 0);
 });
 
-test('les deux niveaux de droit des biens ouvrent deux cartes pour un seul produit', () => {
+test('les deux niveaux de droit des biens ouvrent deux cartes, chacune avec son édition', () => {
   for (const [niveau, repere] of [['l2', 'L2'], ['l3', 'L3 S1']]) {
     const offres = Array.from(rechercher(index, 'majeures droit des biens ' + repere));
     assert.deepEqual(offres.map(({ t, u }) => [t, u]), [
       ['Droit des biens · ' + repere, '/majeures-preparees.html?niveau=' + niveau + '#maj-biens-' + niveau],
     ]);
   }
-  assert.equal(PRODUITS['maj-biens-l3'], undefined);
+  assert.equal(PRODUITS['maj-biens-l3'].editionDe, 'maj-biens-l2');
+  assert.equal(PRODUITS['maj-biens-l3'].prix, PRODUITS['maj-biens-l2'].prix);
   assert.equal(PRODUITS['maj-biens-l2'].prix, 1499);
 });
 
@@ -277,7 +277,7 @@ test('la recherche retrouve les fiches d’arrêt de la matière et du semestre 
 test('les fiches d’arrêt vendues à l’unité ouvrent chacune leur carte publique', () => {
   const fichesArret = index.filter((page) => page.c === 'Fiches d’arrêt');
   const produitsActifs = Object.keys(PRODUITS).filter((produit) => produit.startsWith('fiche-arret-') && !PRODUITS[produit].venteSuspendue);
-  const destinations = [...produitsActifs, 'fiche-arret-penal-l2-s2', 'fiche-arret-penal-l3-s1'].map((id) => '/revisions.html#' + id);
+  const destinations = produitsActifs.filter((id) => id !== 'fiche-arret-penal-l2-s1').map((id) => '/revisions.html#' + id);
   assert.deepEqual(fichesArret.map((page) => page.u).sort(), destinations.sort());
 });
 

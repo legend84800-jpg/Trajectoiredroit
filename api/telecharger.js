@@ -42,7 +42,7 @@ function pageLien(titre, message) {
 function nomFichierDepuisUrl(url) {
   try {
     return decodeURIComponent(new URL(url).pathname.split("/").pop() || "document.pdf")
-      .replace(/penal-general-l1(?=[.-])/, "penal-general-l2")
+      .replace(/penal-general-l1(?!-s2)(?=[.-])/, "penal-general-l2")
       .replace(/^fiche-arret-penal-plan-l1s2\.pdf$/, "fiche-arret-penal-plan-general-l2.pdf");
   } catch {
     return "document.pdf";

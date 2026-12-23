@@ -79,6 +79,7 @@ function construireLiensTelechargement(
     anki: "le deck Anki",
     cartesmentales: "la carte mentale",
     plan: "le plan",
+    "plan-general": "le plan de droit pénal général",
     exercice: "l’exercice",
     "seance-1": "le replay séance 1",
     "seance-2": "le replay séance 2",

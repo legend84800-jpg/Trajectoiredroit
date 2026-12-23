@@ -1036,17 +1036,28 @@ for (const [id, nom] of [
   pack.venteSuspendue = true;
 }
 
-// Le droit pénal général est enseigné en L1 ou en L2 selon les facultés. L'édition L1 S2
-// a le même contenu que l'édition L2 et porte l'année de l'étudiant (23/12/2026).
-// catalogue_lib.py refait ses fichiers à chaque publication de l'édition L2.
-for (const [id, nom] of [
-  ["fiche-penal-general-l1", "Fiche complète Droit pénal général L1 S2"],
-  ["flashcards-qcm-penal-general-l1", "Flashcards + QCM Droit pénal général L1 S2"],
-  ["cas-pratique-penal-general-l1", "Cas pratiques corrigés Droit pénal général L1 S2"],
-]) {
-  PRODUITS[id + "-s2"] = {
-    ...PRODUITS[id], nom, nomPaiement: undefined, editionDe: id,
-    blobs: PRODUITS[id].blobs.map((fichier) => fichier.replace(id, id + "-s2")),
+// Certains supports se vendent sur plusieurs années, car les facultés ne placent pas la matière
+// au même semestre. Chaque édition a le même contenu que le produit d'origine et porte l'année
+// de sa carte (23/12/2026). editions_penal_general.py refait ses fichiers à chaque publication.
+const PENAL_GENERAL = [["l1-s2", "L1 S2"], ["l2-s1", "L2 S1"], ["l2-s2", "L2 S2"], ["l3-s1", "L3 S1"]];
+const editions = (base, nom, liste) => liste.map(([fin, annee]) => [base, fin, nom, annee]);
+for (const [origine, id, nom, annee] of [
+  ...editions("fiche-penal-general-l1", "Fiche complète Droit pénal général", PENAL_GENERAL),
+  ...editions("flashcards-qcm-penal-general-l1", "Flashcards + QCM Droit pénal général", PENAL_GENERAL),
+  ...editions("cas-pratique-penal-general-l1", "Cas pratiques corrigés Droit pénal général", PENAL_GENERAL),
+  ...editions("fiche-arret-penal", "Fiches d'arrêt Droit pénal", PENAL_GENERAL.slice(1)),
+].map(([base, fin, nom, annee]) => [base, base.replace(/-l1$/, "") + "-" + fin, nom, annee]).concat([
+  ["maj-penal-l2-s1", "maj-penal-l3-s1-infraction", "Majeures préparées Droit pénal général L3 S1 · L’infraction et la responsabilité pénale", "L3 S1"],
+  ["maj-penal-l2-s2", "maj-penal-l3-s1-peines", "Majeures préparées Droit pénal général L3 S1 · L’infraction, la responsabilité pénale et les peines", "L3 S1"],
+  ["maj-biens-l2", "maj-biens-l3", "Majeures préparées Droit des biens", "L3 S1"],
+  ["fiche-commercial-l3-s1", "fiche-commercial-l2-s1", "Fiche complète Droit commercial", "L2"],
+  ["cas-pratique-commercial-l3-s1", "cas-pratique-commercial-l2-s1", "Cas pratiques corrigés Droit commercial", "L2"],
+  ["maj-commercial-l3-s1", "maj-commercial-l2-s1", "Majeures préparées Droit commercial", "L2"],
+])) {
+  PRODUITS[id] = {
+    ...PRODUITS[origine], nom: nom.includes(annee) ? nom : `${nom} ${annee}`, nomPaiement: undefined, editionDe: origine, annee,
+    blobs: PRODUITS[origine].blobs.map((fichier) => fichier.replace(origine, id)
+      .replace("-plan-l1s2", "-plan-general").replace("-plan-l2s1", "-plan")),
   };
 }
 

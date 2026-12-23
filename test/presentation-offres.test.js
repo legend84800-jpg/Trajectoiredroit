@@ -37,11 +37,11 @@ test("les titres d’aperçu correspondent au produit et au niveau de la carte",
       const ancre = dansCarte ? html.slice(debutCarte, html.indexOf(">", debutCarte)).match(/\sid="([^"]+)"/)?.[1] : null;
       const guideCommercial = fichier.match(/^droit-commercial-l([23])\.html$/);
       let repere = reperes[ancre];
-      if (guideCommercial && ["fiche-commercial-l3-s1", "maj-commercial-l3-s1"].includes(id)) {
+      if (guideCommercial && ["fiche-commercial-l3-s1", "maj-commercial-l3-s1", "fiche-commercial-l2-s1", "maj-commercial-l2-s1"].includes(id)) {
         repere = guideCommercial[1] === "2" ? "L2 S1 ou S2" : "L3 S1";
       }
       const libelleProduit = libelleApercu(id);
-      const titre = repere && id === "maj-biens-l2"
+      const titre = repere && id.startsWith("maj-biens-l")
         ? `Droit des biens · ${repere} · Majeures préparées`
         : repere && libelleProduit
           ? libelleProduit.replace(/ · [^·]+ · /, ` · ${repere} · `)

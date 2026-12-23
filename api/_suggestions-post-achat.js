@@ -125,9 +125,13 @@ function analyserProduit(id, produit) {
   };
 }
 
-// Les éditions L1 et L2 du pénal général ont le même contenu. Un étudiant qui possède
-// l'une ne se voit jamais proposer l'autre, et le catalogue analysé n'en compte qu'une.
+// Les éditions d'un même support (L1 S2, L2 S1, L3 S1...) ont le même contenu. Un étudiant qui
+// possède l'une ne se voit jamais proposer l'autre, et le catalogue analysé n'en compte qu'une.
 const editionPrincipale = (id) => PRODUITS[id]?.editionDe || id;
+const EDITIONS = new Map();
+for (const [id, { editionDe }] of Object.entries(PRODUITS)) {
+  if (editionDe) EDITIONS.set(editionDe, [...(EDITIONS.get(editionDe) || []), id]);
+}
 
 const CATALOGUE_ANALYSE = Object.entries(PRODUITS)
   .filter(([, p]) => !p.editionDe)
@@ -193,13 +197,14 @@ function memeSemestre(a, b) {
 // Retourne jusqu'à `max` produits complémentaires, avec la raison de chaque
 // proposition : "meme-matiere", "autre-matiere", "semestre-suivant" ou "pack".
 function suggererComplements(produitIdsAchetes, max = 4, historique = [], niveau = null) {
-  // Un étudiant qui a acheté l'édition L1 du pénal général reçoit des propositions de L1.
-  const acheteEditionL1 = (produitIdsAchetes || []).some((id) => PRODUITS[id]?.editionDe);
-  const editionL1 = (id) => (acheteEditionL1 && PRODUITS[id + "-s2"]?.editionDe === id ? id + "-s2" : null);
-  const niveauDe = (p) => (editionL1(p.id) ? "l1" : p.niveau);
+  // Un étudiant qui a acheté une édition reçoit des propositions de la même année.
+  const annees = new Set((produitIdsAchetes || []).map((id) => PRODUITS[id]?.annee).filter(Boolean));
+  const editionPour = (id) => (EDITIONS.get(id) || []).find((e) => annees.has(PRODUITS[e].annee)) || null;
+  const niveauEdition = (p) => { const e = editionPour(p.id); return e && PRODUITS[e].annee.slice(0, 2).toLowerCase(); };
+  const niveauDe = (p) => niveauEdition(p) || p.niveau;
   const ids = (produitIdsAchetes || []).map(editionPrincipale).filter((id) => PAR_ID.has(id));
   if (!ids.length) return [];
-  const dansLeNiveau = (p) => !niveau || (editionL1(p.id) ? "l1" : niveauProduit(p)) === niveau;
+  const dansLeNiveau = (p) => !niveau || (niveauEdition(p) || niveauProduit(p)) === niveau;
 
   // Tout ce que l'étudiant a déjà, y compris les produits contenus dans un pack acheté.
   const blobsPossedes = new Set(ids.flatMap((id) => PAR_ID.get(id).blobs));
@@ -301,7 +306,7 @@ function suggererComplements(produitIdsAchetes, max = 4, historique = [], niveau
       const texte = raison === "meme-matiere" ? explication(suivant) : "";
       const detail = { ...detailComplement(suivant.id), raison };
       if (texte) detail.explication = texte;
-      const edition = editionL1(suivant.id);
+      const edition = editionPour(suivant.id);
       if (edition) {
         detail.id = edition;
         detail.nom = PRODUITS[edition].nom;

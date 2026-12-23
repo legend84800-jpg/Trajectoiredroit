@@ -377,7 +377,7 @@ test("chaque fichier vendu passe par la route de stockage privé", async () => {
   };
   for (const nomStockage of Object.values(produits).flatMap(({ blobs }) => blobs)) {
     const nom = decodeURIComponent(new URL(nomStockage).pathname.split("/").pop());
-    if (nom.includes("penal-general-l1")) nomsTelecharges[nom] = nom.replace("penal-general-l1", "penal-general-l2");
+    if (/penal-general-l1(?!-s2)/.test(nom)) nomsTelecharges[nom] = nom.replace("penal-general-l1", "penal-general-l2");
   }
 
   try {

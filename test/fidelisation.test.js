@@ -1,6 +1,7 @@
 // Fidélisation du 14/10/2026 : suggestions calées sur les rachats réels et code
 // de 15 % donné à chaque acheteur.
 const test = require("node:test");
+const PRODUITS = require("../api/_produits");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -213,13 +214,32 @@ test("une clé d'idempotence déjà employée retombe sur le code existant", asy
   assert.equal(r.code, code);
 });
 
-test("les éditions L1 et L2 du pénal général ne sont jamais proposées à la même personne", () => {
-  for (const base of ["fiche-penal-general-l1", "cas-pratique-penal-general-l1", "flashcards-qcm-penal-general-l1"]) {
-    const l1 = suggererComplements([base + "-s2"], 6).map((s) => s.id);
-    const l2 = suggererComplements([base], 6).map((s) => s.id);
-    assert.ok(!l1.includes(base) && !l1.includes(base + "-s2"), base);
-    assert.ok(!l2.some((id) => id.endsWith("penal-general-l1-s2")), base);
-    assert.ok(l1.some((id) => id.endsWith("penal-general-l1-s2")), base);
-    assert.ok(!l1.some((id) => /^(fiche|cas-pratique|flashcards-qcm)-penal-general-l1$/.test(id)), base);
+test("un étudiant reçoit des propositions de son année et jamais une autre édition du même support", () => {
+  const editions = Object.entries(PRODUITS).filter(([, p]) => p.editionDe);
+  assert.ok(editions.length >= 21);
+  for (const [id, { editionDe, annee, nom, blobs }] of editions) {
+    assert.ok(nom.includes(annee), id);
+    assert.ok(blobs.every((b) => !PRODUITS[editionDe].blobs.includes(b)), id);
+    for (const propose of suggererComplements([id], 6).map((s) => s.id)) {
+      assert.notEqual(PRODUITS[propose].editionDe || propose, editionDe, `${id} et ${propose}`);
+      if (PRODUITS[propose].annee) assert.equal(PRODUITS[propose].annee, annee, `${id} et ${propose}`);
+      else assert.ok(!editions.some(([, p]) => p.editionDe === propose && p.annee === annee), `${id} et ${propose}`);
+    }
+  }
+  assert.ok(suggererComplements(["fiche-penal-general-l3-s1"], 6).some((s) => s.id.endsWith("-l3-s1")));
+});
+
+test("chaque carte vend un fichier qui porte son année", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  for (const page of ["formations", "corriges", "revisions", "flashcards-qcm", "majeures-preparees", "fiche-arrets"]) {
+    const html = fs.readFileSync(path.join(__dirname, "..", page + ".html"), "utf8");
+    assert.doesNotMatch(html, /PDF portent? la mention « L/, page);
+    for (const [carte] of html.matchAll(/<article\b[\s\S]*?<\/article>/g)) {
+      const annee = PRODUITS[carte.match(/data-tjd-produit="([^"]+)"/)?.[1]]?.annee;
+      if (!annee) continue;
+      const texte = carte.replace(/<[^>]+>/g, " ").replace(/[\s·]+/g, " ");
+      assert.ok(texte.includes(annee) || carte.includes(`· ${annee} ·`), `${page}, ${annee}`);
+    }
   }
 });
