@@ -1230,19 +1230,19 @@
       }
     },
     "fiche-famille-l1-s2": {
-      "sha256": "eff70fa1c3bd91f6a706524c7b7c3281323cb5b3e406f3412e7bca26cf7f1a25",
-      "pages_pdf": 135,
+      "sha256": "1e0f6dbeadab74d7dc7f36aff4429d35c128eea4a3c5139791fb858d21e06dc1",
+      "pages_pdf": 131,
       "famille": "fiches",
       "fichier_pdf": "fiche-famille-l1-s2.pdf",
       "images": [
-        "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p017.webp",
-        "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p128.webp",
-        "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p129.webp"
+        "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p018.webp",
+        "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp",
+        "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp"
       ],
       "pages_images": [
-        17,
-        128,
-        129
+        18,
+        97,
+        60
       ],
       "variantes": [
         {
@@ -1252,14 +1252,14 @@
             "assets/apercus/famille-l1-s2-2.webp"
           ],
           "pages": [
-            17,
-            128,
-            129
+            18,
+            97,
+            60
           ],
           "images": [
-            "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p017.webp",
-            "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p128.webp",
-            "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p129.webp"
+            "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p018.webp",
+            "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp",
+            "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp"
           ],
           "versions_precedentes": [
             [
@@ -1306,11 +1306,11 @@
         }
       ],
       "vignette": {
-        "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-vignette-p017.webp",
+        "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp",
         "page_pdf": 17
       },
       "preuves_images": {
-        "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p017.webp": {
+        "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p018.webp": {
           "page_pdf": 17,
           "sha256_image": "0ca25e2b22bd75ddf5eacc4189b6792e3241b5314d471151f043616724eceae3",
           "dimensions": [
@@ -1318,7 +1318,7 @@
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p128.webp": {
+        "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp": {
           "page_pdf": 128,
           "sha256_image": "acda04ee30ed72c2758b2ed9c19b4992ecfe7a9caa3a7a953172afaff836855b",
           "dimensions": [
@@ -1326,7 +1326,7 @@
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p129.webp": {
+        "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp": {
           "page_pdf": 129,
           "sha256_image": "466b25491663606afc75dfaf03abe1e8d72166348339381d874068981125145a",
           "dimensions": [
@@ -1334,7 +1334,7 @@
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-vignette-p017.webp": {
+        "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp": {
           "page_pdf": 17,
           "sha256_image": "780e11c8648bbf07ae170982a47da658fc114b79a481bacc4a7782e5c225969b",
           "dimensions": [
@@ -10630,18 +10630,18 @@
     },
     "assets/apercus/famille-l1-s2-zoom.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 17,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-vignette-p017.webp"
+      "page": 18,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
     },
     "assets/apercus/famille-l1-s2-1.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 17,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-vignette-p017.webp"
+      "page": 18,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
     },
     "assets/apercus/famille-l1-s2-2.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 128,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p128.webp"
+      "page": 97,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp"
     },
     "assets/apercus/contrats-l2-s1-zoom.webp": {
       "produit": "fiche-contrats-l2-s1",
@@ -11459,8 +11459,8 @@
     },
     "assets/apercus/vignettes/famille-l1-s2.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 17,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-vignette-p017.webp"
+      "page": 18,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
     },
     "assets/apercus/vignettes/procedure-penale-l3.webp": {
       "produit": "fiche-procedure-penale-l3",
@@ -11479,8 +11479,8 @@
     },
     "assets/apercus/famille-l1-s2-1.jpg": {
       "produit": "fiche-famille-l1-s2",
-      "page": 17,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-vignette-p017.webp"
+      "page": 18,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
     },
     "assets/apercus/contrats-l2-s1-1.jpg": {
       "produit": "fiche-contrats-l2-s1",
@@ -12883,23 +12883,23 @@
     },
     "assets/apercus/lisibilite-20261107/fiche-famille-l1-s2/50c23114dea4-p017.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 17,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-vignette-p017.webp"
+      "page": 18,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-famille-l1-s2/50c23114dea4-p131.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 128,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p128.webp"
+      "page": 97,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-famille-l1-s2/50c23114dea4-p132.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 129,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p129.webp"
+      "page": 60,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-famille-l1-s2/50c23114dea4-p017-vignette.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 17,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-vignette-p017.webp"
+      "page": 18,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-obligations-l2-s2/dd04ba3e6a43-p046.webp": {
       "produit": "fiche-obligations-l2-s2",
@@ -13328,23 +13328,23 @@
     },
     "assets/apercus/lisibilite-20261107/fiche-famille-l1-s2/122d3c5f29b7-p017-vignette.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 17,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-vignette-p017.webp"
+      "page": 18,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-famille-l1-s2/122d3c5f29b7-p017.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 17,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-vignette-p017.webp"
+      "page": 18,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-famille-l1-s2/122d3c5f29b7-p129.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 128,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p128.webp"
+      "page": 97,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-famille-l1-s2/122d3c5f29b7-p130.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 129,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p129.webp"
+      "page": 60,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-personnes-l1/e2214c3efeb8-p046-vignette.webp": {
       "produit": "fiche-personnes-l1",
@@ -14728,23 +14728,23 @@
     },
     "assets/apercus/abreviations-20261110/fiche-famille-l1-s2/93b0130aa4e6-p017-vignette.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 17,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-vignette-p017.webp"
+      "page": 18,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-famille-l1-s2/93b0130aa4e6-p017.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 17,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-vignette-p017.webp"
+      "page": 18,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-famille-l1-s2/93b0130aa4e6-p129.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 128,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p128.webp"
+      "page": 97,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-famille-l1-s2/93b0130aa4e6-p130.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 129,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p129.webp"
+      "page": 60,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-obligations-l2-s2/39ab5780a42a-p012-vignette.webp": {
       "produit": "fiche-obligations-l2-s2",
@@ -15418,23 +15418,23 @@
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-famille-l1-s2/6b53a09ecfe2-p017-vignette.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 17,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-vignette-p017.webp"
+      "page": 18,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-famille-l1-s2/6b53a09ecfe2-p017.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 17,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-vignette-p017.webp"
+      "page": 18,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-famille-l1-s2/6b53a09ecfe2-p129.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 128,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p128.webp"
+      "page": 97,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-famille-l1-s2/6b53a09ecfe2-p130.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 129,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p129.webp"
+      "page": 60,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-biens-l2/9657610f7664-p041-vignette.webp": {
       "produit": "fiche-biens-l2",
@@ -15893,23 +15893,23 @@
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-famille-l1-s2/b9b6a3b5c01a-p017.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 17,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-vignette-p017.webp"
+      "page": 18,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-famille-l1-s2/b9b6a3b5c01a-p129.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 128,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p128.webp"
+      "page": 97,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-famille-l1-s2/b9b6a3b5c01a-p130.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 129,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p129.webp"
+      "page": 60,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-famille-l1-s2/b9b6a3b5c01a-p017-vignette.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 17,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-vignette-p017.webp"
+      "page": 18,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-hist-droit-l1/e4fa7c73865f-p029.webp": {
       "produit": "fiche-hist-droit-l1",
@@ -16855,23 +16855,23 @@
     },
     "assets/apercus/affichage-20261111/fiche-famille-l1-s2/4538141c38f1-p017.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 17,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-vignette-p017.webp"
+      "page": 18,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
     },
     "assets/apercus/affichage-20261111/fiche-famille-l1-s2/4538141c38f1-p129.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 128,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p128.webp"
+      "page": 97,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp"
     },
     "assets/apercus/affichage-20261111/fiche-famille-l1-s2/4538141c38f1-p130.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 129,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p129.webp"
+      "page": 60,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp"
     },
     "assets/apercus/affichage-20261111/fiche-famille-l1-s2/4538141c38f1-miniature-p017.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 17,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-vignette-p017.webp"
+      "page": 18,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
     },
     "assets/apercus/affichage-20261111/fiche-obligations-l2-s2/a9fa7ceb200f-p012.webp": {
       "produit": "fiche-obligations-l2-s2",
@@ -18240,18 +18240,18 @@
     },
     "assets/apercus/typographie-20261113/fiche-famille-l1-s2/7cfa85988d8d-p017.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 17,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-vignette-p017.webp"
+      "page": 18,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
     },
     "assets/apercus/typographie-20261113/fiche-famille-l1-s2/7cfa85988d8d-p129.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 128,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p128.webp"
+      "page": 97,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp"
     },
     "assets/apercus/typographie-20261113/fiche-famille-l1-s2/7cfa85988d8d-p130.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 129,
-      "image": "assets/apercus/finition-20261114/fiche-famille-l1-s2/eff70fa1c3bd-p129.webp"
+      "page": 60,
+      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp"
     },
     "assets/apercus/typographie-20261113/fiche-biens-l2/e282783ffe3e-p041.webp": {
       "produit": "fiche-biens-l2",
@@ -19320,7 +19320,7 @@
         "produits": [
           "fiche-famille-l1-s2"
         ],
-        "pages": 135
+        "pages": 131
       },
       "200": {
         "produits": [
@@ -19346,7 +19346,7 @@
         "produits": [
           "fiche-famille-l1-s2"
         ],
-        "pages": 135
+        "pages": 131
       },
       "200": {
         "produits": [
@@ -19372,7 +19372,7 @@
         "produits": [
           "fiche-famille-l1-s2"
         ],
-        "pages": 135
+        "pages": 131
       },
       "200": {
         "produits": [
