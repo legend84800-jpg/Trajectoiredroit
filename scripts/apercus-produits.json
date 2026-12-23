@@ -8030,15 +8030,15 @@
       }
     },
     "cas-pratique-contrats-l2-s1": {
-      "sha256": "0981f8c440aeca2b09bfe20e48158d62126cd1ef57c0e12c510ef31668fc75f5",
+      "sha256": "4034d55f91414ad285f2912296f429b9dbc71542acb9e5b87f30866552b1feb7",
       "pages_pdf": 120,
       "famille": "recueils",
       "fichier_pdf": "cas-pratique-contrats-l2-s1.pdf",
       "images": [
-        "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/0981f8c440ae-p001.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/0981f8c440ae-p002.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/0981f8c440ae-p003.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/0981f8c440ae-p005.webp"
+        "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/4034d55f9141-p001.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/4034d55f9141-p002.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/4034d55f9141-p003.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/4034d55f9141-p005.webp"
       ],
       "pages_images": [
         1,
@@ -8049,10 +8049,10 @@
       "variantes": [
         {
           "avant": [
-            "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/0981f8c440ae-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/0981f8c440ae-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/0981f8c440ae-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/0981f8c440ae-p005.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/4034d55f9141-p001.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/4034d55f9141-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/4034d55f9141-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/4034d55f9141-p005.webp"
           ],
           "pages": [
             1,
@@ -8061,41 +8061,41 @@
             5
           ],
           "images": [
-            "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/0981f8c440ae-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/0981f8c440ae-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/0981f8c440ae-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/0981f8c440ae-p005.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/4034d55f9141-p001.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/4034d55f9141-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/4034d55f9141-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/4034d55f9141-p005.webp"
           ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/0981f8c440ae-p001.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/4034d55f9141-p001.webp": {
           "page_pdf": 1,
-          "sha256_image": "e4ee91d871b1e20ac0d661dfcd23a933f622b8efbacc988748ef42720f5a35e5",
+          "sha256_image": "2bf4c01964e371af694c516e597972b657740be0a5f03a13e8fa32ac2d44f412",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/0981f8c440ae-p002.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/4034d55f9141-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "a669084687f63d2a5ff7bd9f03bdec69ad99698ceae94460270dc491a1d877f7",
+          "sha256_image": "37556c8f8c7e1cf5ed2a083db1f0e766fba6e2d9b07a658501d12d508fc9226c",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/0981f8c440ae-p003.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/4034d55f9141-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "0ed58a88e380342e1f7695382376806b84e4475c247dd2a355346e0474f329ac",
+          "sha256_image": "ebbfe58024a326699989bd7291582bf262a2667c2224f1593395da2e9e6c9c91",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/0981f8c440ae-p005.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-contrats-l2-s1/4034d55f9141-p005.webp": {
           "page_pdf": 5,
-          "sha256_image": "e44000fb8a095c5fe1e36ae64b56168081cfbf2deac33aad3a94fa69ccd693bf",
+          "sha256_image": "cadc86da302dcc39ddbd5403af0552a4cc356252e1ae7b5a750716e95097c436",
           "dimensions": [
             1429,
             2021
