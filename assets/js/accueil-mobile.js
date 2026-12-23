@@ -89,7 +89,20 @@
     text.focus({ preventScroll: true });
   }
 
+  // Garder le même ordre pour la lecture, le clavier et le toucher.
+  const controls = track.parentElement.querySelector('.product-carousel__controls');
+  if ('IntersectionObserver' in window) {
+    const visibility = new IntersectionObserver(([entry]) => {
+      track.classList.toggle('lecture-visible', entry.isIntersecting);
+    });
+    visibility.observe(track);
+  }
+
   function adapt() {
+    if (controls) {
+      if (mobile.matches) track.before(controls);
+      else track.after(controls);
+    }
     if (!mobile.matches && reader.open) reader.close();
     slides.forEach(slide => {
       if (mobile.matches) {

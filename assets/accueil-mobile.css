@@ -229,3 +229,31 @@ html[data-theme="dark"] #lecture-dol .exemple { color: #efc48d; }
   .guides-matieres a.btn:has(small) { flex-direction: column; justify-content: center; text-align: center; }
   #stickyCta .btn { padding-inline: 8px; font-size: .82rem; }
 }
+
+/* Commandes au-dessus des trois pages sur téléphone. */
+@media (max-width: 600px) {
+  #apercu-produit { padding-top: 16px; }
+  #apercu-produit > .container:first-child { margin-bottom: 13px !important; }
+  #apercu-produit .eyebrow { margin-top: 12px !important; }
+  #apercu-produit .product-carousel { display: flex; flex-direction: column; }
+  #apercu-produit .product-carousel__viewport { min-width: 0; }
+  #apercu-produit .product-carousel__controls {
+    order: -1;
+    margin: 0 0 10px;
+    gap: 24px;
+  }
+  #apercu-produit .product-carousel__dots { display: none; }
+  #apercu-produit .product-carousel__arrow {
+    background: #1a2a50;
+    color: white;
+    width: 46px;
+    height: 46px;
+  }
+  #apercu-produit .product-carousel__arrow[aria-disabled="true"] {
+    color: #73809a;
+    background: #edf1f7;
+  }
+  body:has(#apercu-produit-pages.lecture-visible) :is(#stickyCta, .tjd-fab) {
+    display: none;
+  }
+}
