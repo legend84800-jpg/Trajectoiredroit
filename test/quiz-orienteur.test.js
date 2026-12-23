@@ -149,7 +149,6 @@ for (const [nom, ancre, fc] of [
 
 const cas = [
   ["L1", "Histoire des institutions (S2)", "histoire-des-institutions-l1.html#teste-toi"],
-  ["L3", "Procédure pénale", "procedure-penale-l3.html#teste-toi"],
 ];
 for (const [niveau, matiere, guide] of cas) {
   test(matiere + " permet de réviser gratuitement sans proposer de flashcards indisponibles", () => {
