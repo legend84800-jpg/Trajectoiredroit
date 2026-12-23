@@ -292,3 +292,152 @@ html[data-theme="dark"] #lecture-dol .exemple { color: #efc48d; }
     display: none;
   }
 }
+
+.hero__intro .extrait-livre { display: none; }
+
+@media (max-width: 600px) {
+  /* En-tête et formats */
+  .site-header .site-header__cta { gap: 6px; flex: none; }
+  .site-header .site-header__cta .search-trigger {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    order: 1;
+  }
+  .site-header .burger { order: 2; }
+  .site-header .logo { width: min(34vw, 136px); }
+  .site-header .logo__img { width: 100%; height: auto; }
+  #mobileNav.open { padding: 15px clamp(10px, 4vw, 18px) max(20px, env(safe-area-inset-bottom)); }
+  body:has(.cookie-banner--visible) #mobileNav.open { padding-bottom: calc(135px + env(safe-area-inset-bottom)); }
+  body:has(#mobileNav.open, .search-overlay.open) .tjd-fab { display: none !important; }
+  #mobileNav .mobile-nav__quick { margin-bottom: 9px; }
+  #mobileNav .mobile-nav__subnav:has(.mobile-nav__format) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 0 0 14px;
+  }
+  #mobileNav :is(.mobile-nav__format--featured, .mobile-nav__compare) {
+    grid-column: 1 / -1;
+    justify-content: center;
+    min-height: 44px;
+    margin: 0;
+    font-size: .94rem;
+  }
+  #mobileNav .mobile-nav__format:not(.mobile-nav__format--featured) {
+    color: #12264c;
+    background: var(--teinte);
+    box-shadow: inset 3px 0 var(--trait);
+    border-radius: 10px;
+    min-height: 55px;
+    gap: 7px;
+    padding: 8px 6px 8px 10px;
+    font: 750 1rem/1.17 var(--font-body);
+    letter-spacing: -.018em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  #mobileNav .mobile-nav__format-icon { flex-basis: 20px; font-size: 18px; }
+  #mobileNav .mobile-nav__format:nth-child(4n+3) { --teinte: #eaf2ff; --trait: #4272b9; }
+  #mobileNav .mobile-nav__format:nth-child(4n) { --teinte: #fff4e2; --trait: #cf9241; }
+  #mobileNav .mobile-nav__format:nth-child(4n+1) { --teinte: #f3edfc; --trait: #8962b3; }
+  #mobileNav .mobile-nav__format:nth-child(4n+2) { --teinte: #e5f6f1; --trait: #32957c; }
+  html[data-theme="dark"] #mobileNav .mobile-nav__format:not(.mobile-nav__format--featured) {
+    background: color-mix(in srgb, var(--trait) 18%, #111f38);
+    color: #f6f9ff;
+  }
+  #mobileNav .mobile-nav__format:active { filter: brightness(.94); }
+
+  /* Lien vers les trois pages */
+  .hero__intro a.hero__cta-secondary[href="#apercu-produit"] {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 49px;
+    padding-inline: 7px;
+    color: #193263;
+    background: #edf3fb;
+    border-radius: 12px;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .hero__intro .extrait-triangle { display: none; }
+  .hero__intro .extrait-livre { display: block; flex: none; }
+  html[data-theme="dark"] .hero__intro a.hero__cta-secondary[href="#apercu-produit"] {
+    background: #21385b;
+    color: #eef4ff;
+  }
+
+  /* Avis et classement. Les couleurs restent celles du site. */
+  .hero__proofs .superprof-proof { padding: 12px 15px; margin-top: 12px; }
+  .hero__proofs .superprof-proof__head { gap: 4px 9px; }
+  .hero__proofs .superprof-proof__stars { font-size: 14px; letter-spacing: 0; }
+  .hero__proofs .superprof-proof__count { font: 700 1.06rem/1.3 var(--font-body); }
+  .hero__proofs .superprof-proof__text { line-height: 1.42; font-size: .94rem; }
+  .hero__proofs .superprof-proof__cta {
+    display: block;
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px solid var(--border);
+    font-size: .94rem;
+    line-height: 1.4;
+  }
+
+  /* Offres visibles dans la barre du bas */
+  #stickyCta .offre-mobile { display: none; }
+  #stickyCta.offre-active > :is(.sticky-cta-bar__text, .btn):not(.offre-mobile) { display: none; }
+  #stickyCta.offre-active .offre-mobile { display: flex; }
+  #stickyCta.offre-active .offre-mobile strong { font-size: .88rem; }
+  #stickyCta.offre-active .offre-mobile small { font: 650 .92rem/1.25 var(--font-body); color: #156758; }
+  html[data-theme="dark"] #stickyCta.offre-active .offre-mobile small { color: #99e6b9; }
+  #stickyCta.offre-active a.offre-mobile {
+    display: flex;
+    padding: 8px 10px;
+    background: #192950;
+    color: #fff;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.22;
+    text-wrap: balance;
+    max-width: 54%;
+  }
+  #stickyCta.offre-deja-visible { visibility: hidden; pointer-events: none; }
+
+  /* ExoDroit IA */
+  .portalis-home .ph-panel {
+    grid-template-areas: "intro" "offers";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    position: relative;
+  }
+  .portalis-home .ph-visual {
+    position: absolute;
+    grid-area: auto;
+    top: 4px;
+    right: 0;
+    width: 74px;
+    height: 100px;
+    background: radial-gradient(ellipse at center, #38527b, #121d35 72%);
+  }
+  .portalis-home .ph-robot { width: auto; height: 100%; }
+  .portalis-home .ph-intro { padding: 20px 16px 0; }
+  .portalis-home .ph-intro h2 { font-size: 1.375rem; line-height: 1.1; margin-right: 60px; }
+  .portalis-home .ph-usages { gap: 8px; margin-top: 19px; font-size: .94rem; }
+  .portalis-home .ph-offers { padding: 10px 16px 16px; }
+  .portalis-home .ph-plan { padding: 9px; gap: 6px; }
+  .portalis-home .ph-plan-link { background: #ffffff17; border-radius: 7px; padding: 7px 8px; line-height: 1.25; }
+}
+
+@media (max-width: 359px) {
+  #mobileNav .mobile-nav__format:not(.mobile-nav__format--featured) {
+    font-size: .94rem;
+    padding-inline: 7px 4px;
+    gap: 4px;
+  }
+  #mobileNav .mobile-nav__format-icon { flex-basis: 17px; font-size: 16px; }
+  .site-header .site-header__cta { gap: 4px; }
+  .site-header .site-header__cta .btn--primary { padding-inline: 6px; }
+  .portalis-home .ph-intro, .portalis-home .ph-offers { padding-inline: 11px; }
+}

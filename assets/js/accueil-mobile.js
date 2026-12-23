@@ -1,6 +1,86 @@
-/* Lecture des trois pages déjà présentées dans le carrousel de l'accueil. */
+/* Accueil sur téléphone */
 (() => {
   const mobile = matchMedia('(max-width: 600px)');
+  // Ouvrir les formats uniquement dans le menu de l'accueil sur téléphone.
+  const menu = document.getElementById('mobileNav');
+  const burger = document.getElementById('burgerBtn');
+  const formats = menu?.querySelector('.mobile-nav__format')?.closest('details');
+  if (formats && burger) {
+    const openFormats = () => {
+      if (menu.classList.contains('open')) formats.open = mobile.matches;
+    };
+    new MutationObserver(openFormats).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
+    mobile.addEventListener('change', openFormats);
+    document.querySelector('.site-header__cta')?.addEventListener('click', event => {
+      if (event.target.closest('.search-trigger') && menu.classList.contains('open')) burger.click();
+    }, true);
+  }
+
+  // Garder intacte la barre de saison et reprendre le lien de l'offre consultée.
+  const bar = document.getElementById('stickyCta');
+  const offers = [...document.querySelectorAll('#formules article')].map(card => ({
+    card,
+    title: card.querySelector('.pricing__name'),
+    price: card.querySelector('.pricing__price'),
+    link: card.querySelector('a.btn')
+  })).filter(offer => offer.title && offer.price && offer.link).reverse();
+  if (bar && offers.length) {
+    const summary = document.createElement('div');
+    summary.className = 'sticky-cta-bar__text offre-mobile';
+    const title = document.createElement('strong');
+    const price = document.createElement('small');
+    summary.append(title, price);
+    const link = document.createElement('a');
+    link.className = 'btn btn--primary offre-mobile';
+    let currentOffer;
+    let frame;
+    function refreshOffer() {
+      frame = null;
+      const height = window.innerHeight;
+      // Si deux cartes se croisent, privilégier celle dont le titre vient d'apparaître.
+      const offer = mobile.matches && offers.find(({card, title}) =>
+        title.getBoundingClientRect().top < height - 135 && card.getBoundingClientRect().bottom > 0
+      );
+      const bottom = offer && offer.link.getBoundingClientRect().bottom;
+      const duplicate = !!offer && bottom <= height - 4;
+      bar.classList.toggle('offre-deja-visible', duplicate);
+      if (offer === currentOffer) return;
+      currentOffer = offer;
+      bar.classList.toggle('offre-active', !!offer);
+      if (!offer) {
+        summary.remove();
+        link.remove();
+        return;
+      }
+      title.textContent = offer.title.textContent;
+      const discount = offer.price.querySelector('.tjd-prix-remise > strong');
+      price.textContent = discount
+        ? [offer.price.querySelector('small')?.textContent, discount.textContent].filter(Boolean).join(' ')
+        : offer.price.textContent.trim();
+      link.textContent = offer.link.textContent;
+      link.href = offer.link.href;
+      bar.append(summary, link);
+    }
+    function schedule() {
+      if (frame == null) frame = requestAnimationFrame(refreshOffer);
+    }
+    function watchOffers() {
+      if (mobile.matches) window.addEventListener('scroll', schedule, { passive: true });
+      else window.removeEventListener('scroll', schedule);
+      schedule();
+    }
+    const prices = new MutationObserver(() => { currentOffer = undefined; schedule(); });
+    for (const {price} of offers) prices.observe(price, { childList: true, subtree: true, characterData: true });
+    if ('ResizeObserver' in window) {
+      const layout = new ResizeObserver(schedule);
+      layout.observe(document.querySelector('main'));
+    }
+    window.addEventListener('resize', schedule);
+    window.addEventListener('pageshow', schedule);
+    mobile.addEventListener('change', watchOffers);
+    watchOffers();
+  }
+
   const filter = document.querySelector('.filtre-annee');
   if (filter) {
     const buttons = [...filter.querySelectorAll('button')];
