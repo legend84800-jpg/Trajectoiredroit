@@ -1032,6 +1032,20 @@ for (const [id, nom] of [
   pack.venteSuspendue = true;
 }
 
+// Le droit pénal général est enseigné en L1 ou en L2 selon les facultés. L'édition L1 S2
+// a le même contenu que l'édition L2 et porte l'année de l'étudiant (23/12/2026).
+// catalogue_lib.py refait ses fichiers à chaque publication de l'édition L2.
+for (const [id, nom] of [
+  ["fiche-penal-general-l1", "Fiche complète Droit pénal général L1 S2"],
+  ["flashcards-qcm-penal-general-l1", "Flashcards + QCM Droit pénal général L1 S2"],
+  ["cas-pratique-penal-general-l1", "Cas pratiques corrigés Droit pénal général L1 S2"],
+]) {
+  PRODUITS[id + "-s2"] = {
+    ...PRODUITS[id], nom, nomPaiement: undefined, editionDe: id,
+    blobs: PRODUITS[id].blobs.map((fichier) => fichier.replace(id, id + "-s2")),
+  };
+}
+
 Object.assign(PRODUITS, require("./_audio-video").construireProduits(PRODUITS));
 Object.assign(PRODUITS, require("./_packs-citations").construireProduits(PRODUITS));
 // Les cours complets et leurs packs annuels restent lisibles par la livraison historique.

@@ -32,7 +32,7 @@ function synchroniserPrixQcm(html) {
   return html.replace(/<article\b([^>]*\sid="(flashcards-qcm-[a-z0-9-]+)"[^>]*)>([\s\S]*?)<\/article>/g, (_, attributs, id, contenu) => {
     const produit = PRODUITS[id];
     const balise = attributs.replace(/\sdata-qcm-prix-centimes="[^"]*"/g, "");
-    if (!contenu.includes(`data-tjd-produit="${id}"`) || !produit || produit.venteSuspendue || !Number.isSafeInteger(produit.prix) || produit.prix <= 0) {
+    if (!contenu.includes(`data-tjd-produit="${id}"`) || !produit || produit.venteSuspendue || produit.editionDe || !Number.isSafeInteger(produit.prix) || produit.prix <= 0) {
       return `<article${balise}>${contenu}</article>`;
     }
     return `<article${balise} data-qcm-prix-centimes="${produit.prix}">${contenu}</article>`;

@@ -1,5 +1,9 @@
 const majeures = require('./plans-majeures.json');
 const fichesEtCorriges = require('./plans-fiches-corriges.json');
+// L'édition L1 du pénal général a le même plan que l'édition L2.
+for (const [id, { editionDe }] of Object.entries(require('../api/_produits'))) {
+  if (editionDe && fichesEtCorriges[editionDe]) fichesEtCorriges[id] = fichesEtCorriges[editionDe];
+}
 const plans = { ...majeures, ...fichesEtCorriges };
 const MAX_PAGES_APERCU = 6;
 const ICONE_PLAN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>';

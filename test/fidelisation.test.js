@@ -212,3 +212,14 @@ test("une clé d'idempotence déjà employée retombe sur le code existant", asy
   const r = await remise.creerRemisePostAchat("cs_live_course", stripe);
   assert.equal(r.code, code);
 });
+
+test("les éditions L1 et L2 du pénal général ne sont jamais proposées à la même personne", () => {
+  for (const base of ["fiche-penal-general-l1", "cas-pratique-penal-general-l1", "flashcards-qcm-penal-general-l1"]) {
+    const l1 = suggererComplements([base + "-s2"], 6).map((s) => s.id);
+    const l2 = suggererComplements([base], 6).map((s) => s.id);
+    assert.ok(!l1.includes(base) && !l1.includes(base + "-s2"), base);
+    assert.ok(!l2.some((id) => id.endsWith("penal-general-l1-s2")), base);
+    assert.ok(l1.some((id) => id.endsWith("penal-general-l1-s2")), base);
+    assert.ok(!l1.some((id) => /^(fiche|cas-pratique|flashcards-qcm)-penal-general-l1$/.test(id)), base);
+  }
+});

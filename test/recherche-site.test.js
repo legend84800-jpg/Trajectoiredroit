@@ -118,7 +118,7 @@ test('les fiches complètes actives mènent toutes à une carte au bon niveau da
   const prefixe = '/formations.html#';
   const fiches = index.filter((entree) => entree.u.startsWith(prefixe));
   const attendues = Object.entries(PRODUITS).filter(([, produit]) => produit.nom.startsWith('Fiche complète ') && !produit.venteSuspendue);
-  const alias = ['fiche-penal-general-l1-s2', 'fiche-penal-general-l2-s2', 'fiche-penal-general-l3-s1', 'fiche-commercial-l2-s1'];
+  const alias = ['fiche-penal-general-l2-s2', 'fiche-penal-general-l3-s1', 'fiche-commercial-l2-s1'];
   assert.equal(rechercher(index, 'fiche droit pénal général L1 S2')[0]?.u, prefixe + 'fiche-penal-general-l1-s2');
   assert.deepEqual(fiches.map((fiche) => fiche.u.slice(prefixe.length)).sort(), [...attendues.map(([id]) => id), ...alias].sort());
   assert.ok(fiches.some((fiche) => fiche.u.endsWith('#cours-fiche-philo-droit-l2-s1')));

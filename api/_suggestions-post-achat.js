@@ -125,7 +125,13 @@ function analyserProduit(id, produit) {
   };
 }
 
-const CATALOGUE_ANALYSE = Object.entries(PRODUITS).map(([id, p]) => analyserProduit(id, p));
+// Les éditions L1 et L2 du pénal général ont le même contenu. Un étudiant qui possède
+// l'une ne se voit jamais proposer l'autre, et le catalogue analysé n'en compte qu'une.
+const editionPrincipale = (id) => PRODUITS[id]?.editionDe || id;
+
+const CATALOGUE_ANALYSE = Object.entries(PRODUITS)
+  .filter(([, p]) => !p.editionDe)
+  .map(([id, p]) => analyserProduit(id, p));
 const PAR_ID = new Map(CATALOGUE_ANALYSE.map((p) => [p.id, p]));
 const NOMBRES_DISSERTATIONS = new Map(recueils()
   .filter((produit) => produit.type === "dissertations")
@@ -172,7 +178,7 @@ function detailComplement(id) {
 }
 
 function inventaireAchete(ids) {
-  const idsPossedes = new Set(ids);
+  const idsPossedes = new Set(ids.map(editionPrincipale));
   for (const id of idsPossedes) {
     for (const inclus of PRODUITS[id]?.inclus || []) idsPossedes.add(inclus);
   }
@@ -187,9 +193,13 @@ function memeSemestre(a, b) {
 // Retourne jusqu'à `max` produits complémentaires, avec la raison de chaque
 // proposition : "meme-matiere", "autre-matiere", "semestre-suivant" ou "pack".
 function suggererComplements(produitIdsAchetes, max = 4, historique = [], niveau = null) {
-  const ids = (produitIdsAchetes || []).filter((id) => PAR_ID.has(id));
+  // Un étudiant qui a acheté l'édition L1 du pénal général reçoit des propositions de L1.
+  const acheteEditionL1 = (produitIdsAchetes || []).some((id) => PRODUITS[id]?.editionDe);
+  const editionL1 = (id) => (acheteEditionL1 && PRODUITS[id + "-s2"]?.editionDe === id ? id + "-s2" : null);
+  const niveauDe = (p) => (editionL1(p.id) ? "l1" : p.niveau);
+  const ids = (produitIdsAchetes || []).map(editionPrincipale).filter((id) => PAR_ID.has(id));
   if (!ids.length) return [];
-  const dansLeNiveau = (p) => !niveau || niveauProduit(p) === niveau;
+  const dansLeNiveau = (p) => !niveau || (editionL1(p.id) ? "l1" : niveauProduit(p)) === niveau;
 
   // Tout ce que l'étudiant a déjà, y compris les produits contenus dans un pack acheté.
   const blobsPossedes = new Set(ids.flatMap((id) => PAR_ID.get(id).blobs));
@@ -208,7 +218,7 @@ function suggererComplements(produitIdsAchetes, max = 4, historique = [], niveau
   // Années dominantes seulement : le Pack L2 contient aussi une fiche de L1, qui ne
   // doit pas faire proposer toute la L1 à un étudiant de L2.
   const comptesNiveaux = {};
-  for (const p of achetes) if (p.niveau) comptesNiveaux[p.niveau] = (comptesNiveaux[p.niveau] || 0) + 1;
+  for (const p of achetes) if (niveauDe(p)) comptesNiveaux[niveauDe(p)] = (comptesNiveaux[niveauDe(p)] || 0) + 1;
   const maxNiveau = Math.max(0, ...Object.values(comptesNiveaux));
   const niveaux = niveau ? new Set([niveau])
     : new Set(Object.keys(comptesNiveaux).filter((n) => comptesNiveaux[n] * 2 >= maxNiveau));
@@ -244,7 +254,7 @@ function suggererComplements(produitIdsAchetes, max = 4, historique = [], niveau
   // 2. Même format, autre matière de la même année.
   const autreMatiere = candidats
     .filter((p) => p.famille !== "pack-matiere" && !groupes.has(p.groupe)
-      && famillesAchetees.has(p.famille) && niveaux.has(p.niveau))
+      && famillesAchetees.has(p.famille) && niveaux.has(niveauDe(p)))
     .sort((a, b) => {
       const semA = achetes.some((x) => x.famille === a.famille && memeSemestre(x, a)) ? 0 : 1;
       const semB = achetes.some((x) => x.famille === b.famille && memeSemestre(x, b)) ? 0 : 1;
@@ -291,6 +301,12 @@ function suggererComplements(produitIdsAchetes, max = 4, historique = [], niveau
       const texte = raison === "meme-matiere" ? explication(suivant) : "";
       const detail = { ...detailComplement(suivant.id), raison };
       if (texte) detail.explication = texte;
+      const edition = editionL1(suivant.id);
+      if (edition) {
+        detail.id = edition;
+        detail.nom = PRODUITS[edition].nom;
+        delete detail.extrait;
+      }
       resultat.push(detail);
       ajoutDansTour = true;
     }
@@ -302,7 +318,7 @@ function suggererComplements(produitIdsAchetes, max = 4, historique = [], niveau
 // le même format dans la même matière, pour le semestre 2. Les identifiants
 // arrivent du plus récent au plus ancien achat, et le plus récent l'emporte.
 function suggererSuiteSemestre(produitIdsAchetes) {
-  const ids = (produitIdsAchetes || []).filter((id) => PAR_ID.has(id));
+  const ids = (produitIdsAchetes || []).map(editionPrincipale).filter((id) => PAR_ID.has(id));
   if (!ids.length) return null;
   const { idsPossedes, fichiersPossedes } = inventaireAchete(ids);
   const possede = (p) => idsPossedes.has(p.id)

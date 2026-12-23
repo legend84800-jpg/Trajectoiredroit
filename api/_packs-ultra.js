@@ -49,7 +49,7 @@ function referencesPour(packId, catalogue) {
   const generiques = RATTACHEMENTS_GENERIQUES[packId];
   return Object.keys(catalogue).filter((id) => {
     if (id.startsWith("pack-") || id.startsWith("stage-") || id === "stage-methode") return false;
-    if (HORS_PACKS.has(id)) return false;
+    if (HORS_PACKS.has(id) || catalogue[id].editionDe) return false;
     if (id.includes(`-${semestre}`)) return true;
     if (rattachements.some((matiere) => id.endsWith(`-${matiere}`))) return true;
     return generiques.includes(id);
