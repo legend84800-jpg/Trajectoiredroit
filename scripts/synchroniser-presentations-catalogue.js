@@ -111,7 +111,7 @@ function presentationPack(id) {
   const descriptions = {
     "pack-l1": `Le pack réunit ${nombre} fiches pour la L1, dont une pour chaque semestre de droit constitutionnel. ${annexe}`,
     "pack-l2": `Le pack réunit ${nombre} fiches pour la L2, dont celles de finances publiques et de philosophie du droit. La fiche de droit pénal général traite aussi des peines. Chaque fiche a son plan, et ${cartes} fiches ont aussi leurs cartes mentales.`,
-    "pack-l3": `Le pack réunit ${nombre} fiches de L3, dont le droit des sociétés S1 et S2. ${annexe}`,
+    "pack-l3": `Le pack réunit ${nombre} fiches de L3, dont les deux semestres de droit des sociétés et de droit du travail. ${annexe}`,
     "pack-complet": `Le pack réunit ${nombre} fiches pour les trois années de licence, dont celles de finances publiques et de philosophie du droit en L2. Chaque fiche a son plan. Le pack comprend aussi les cartes mentales de ${cartes} fiches.`,
   };
   const titre = id === "pack-complet" ? "Pack Licence complète" : `Pack Licence ${niveau.slice(-1)}`;

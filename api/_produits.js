@@ -622,7 +622,9 @@ const PRODUITS = {
       "r2://tjd/maj-procedure-penale-l3.pdf",
       "r2://tjd/maj-procedure-penale-l3-plan.pdf",
       "r2://tjd/maj-dip-l3-s2.pdf",
-      "r2://tjd/maj-dip-l3-s2-plan.pdf"] },
+      "r2://tjd/maj-dip-l3-s2-plan.pdf",
+      "r2://tjd/maj-societes-l3-s2.pdf",
+      "r2://tjd/maj-societes-l3-s2-plan.pdf"] },
   "pack-majeures-l2": { nom: "Pack annuel Majeures préparées L2", prix: 7900, blobs: ["r2://tjd/maj-da-l2-s1.pdf",
       "r2://tjd/maj-da-l2-s1-plan.pdf",
       "r2://tjd/maj-da-l2-s2.pdf",
@@ -711,7 +713,7 @@ const PRODUITS = {
     ],
   },
   "pack-l3": {
-    nom: "Pack Fiches L3 (6 fiches)",
+    nom: "Pack Fiches L3 (7 fiches)",
     prix: 5800,
     blobs: [
       "r2://tjd/fiche-commercial-l3-s1.pdf",
@@ -731,10 +733,12 @@ const PRODUITS = {
       "r2://tjd/fiche-procedure-penale-l3-cartesmentales.pdf",
       "r2://tjd/fiche-societes-l3-s2.pdf",
       "r2://tjd/fiche-societes-l3-s2-plan.pdf",
+      "r2://tjd/fiche-travail-l3-s2.pdf",
+      "r2://tjd/fiche-travail-l3-s2-plan.pdf",
     ],
   },
   "pack-complet": {
-    nom: "Pack Fiches L1+L2+L3 (23 fiches)",
+    nom: "Pack Fiches L1+L2+L3 (24 fiches)",
     prix: 17900,
     blobs: [
       "r2://tjd/fiche-intro-droit-l1.pdf",
@@ -803,6 +807,8 @@ const PRODUITS = {
       "r2://tjd/cours-fiche-finances-publiques-l2-s1-plan.pdf",
       "r2://tjd/cours-fiche-philo-droit-l2-s1.pdf",
       "r2://tjd/cours-fiche-philo-droit-l2-s1-plan.pdf",
+      "r2://tjd/fiche-travail-l3-s2.pdf",
+      "r2://tjd/fiche-travail-l3-s2-plan.pdf",
     ],
   },
 
@@ -1015,7 +1021,7 @@ for (const [packId, penalId] of [
 const fichiersPenalS1 = new Set(PRODUITS["fiche-penal-l2-s1"].blobs);
 for (const [id, nom] of [
   ["pack-l2", "Pack Fiches L2 (8 fiches)"],
-  ["pack-complet", "Pack Licence complète (22 fiches)"],
+  ["pack-complet", "Pack Licence complète (23 fiches)"],
   ["pack-matiere-penal-l2", PRODUITS["pack-matiere-penal-l2"].nom],
 ]) {
   const pack = PRODUITS[id];
