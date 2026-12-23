@@ -65,17 +65,28 @@ function lireCodePromo(valeur) {
   return CODE_PROMO_VALIDE.test(code) ? code : "";
 }
 
+async function lireCodePromoStripe(stripe, code) {
+  const options = { code, active: true, limit: 1 };
+  if (code.toUpperCase() === "CORRIGE10") options.expand = ["data.promotion.coupon"];
+  const liste = await stripe.promotionCodes.list(options, { timeout: 8000, maxNetworkRetries: 0 });
+  if (!liste || !Array.isArray(liste.data)) throw new Error("Réponse Stripe incomplète");
+  const promo = liste.data[0];
+  if (!promo || !promo.id || promo.active === false) return null;
+  if (promo.expires_at && promo.expires_at <= Math.floor(Date.now() / 1000)) return null;
+  if (promo.max_redemptions && promo.times_redeemed >= promo.max_redemptions) return null;
+  return promo;
+}
+
+// Vrai seulement si Stripe a répondu que le code ne sert plus. Une panne de Stripe
+// renvoie faux, car le cadeau peut encore être valable.
+async function cadeauEpuise(stripe, code) {
+  try { return !(await lireCodePromoStripe(stripe, code)); } catch { return false; }
+}
+
 async function chercherCodePromo(stripe, code) {
   if (!code) return null;
   try {
-    const options = { code, active: true, limit: 1 };
-    if (code.toUpperCase() === "CORRIGE10") options.expand = ["data.promotion.coupon"];
-    const liste = await stripe.promotionCodes.list(options, { timeout: 8000, maxNetworkRetries: 0 });
-    const promo = liste && Array.isArray(liste.data) ? liste.data[0] : null;
-    if (!promo || !promo.id || promo.active === false) return null;
-    if (promo.expires_at && promo.expires_at <= Math.floor(Date.now() / 1000)) return null;
-    if (promo.max_redemptions && promo.times_redeemed >= promo.max_redemptions) return null;
-    return promo;
+    return await lireCodePromoStripe(stripe, code);
   } catch (e) {
     console.error("create-checkout recherche du code promo impossible", {
       stripeCode: e && e.code ? e.code : "inconnu",
@@ -382,7 +393,13 @@ async function handler(req, res) {
 
   const offre = offrePartielsActive();
   const attemptId = normaliserAttemptId(corps.attemptId);
-  const cadeauEleve = lireCadeauEleve(corps, PRODUITS, offre);
+  let cadeauEleve = lireCadeauEleve(corps, PRODUITS, offre);
+  // Un cadeau déjà utilisé reste 30 jours dans le navigateur. Il est alors ignoré,
+  // sinon il bloquerait tous les achats suivants (23/12/2026).
+  if (cadeauEleve && !cadeauEleve.ignorerCode && corps.codeMemorise === true && process.env.STRIPE_SECRET_KEY
+    && await cadeauEpuise(creerClientStripe(process.env.STRIPE_SECRET_KEY), codeCadeauEleve(corps.code))) {
+    cadeauEleve = { ignorerCode: true };
+  }
   if (cadeauEleve?.erreur) {
     await noterTentative(corps, attemptId, { refusCadeau: cadeauEleve.code });
     res.status(400).json(cadeauEleve);

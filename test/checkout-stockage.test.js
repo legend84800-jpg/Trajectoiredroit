@@ -136,6 +136,7 @@ for (const scenario of [
     const { corps } = env.appels.find((appel) => appel.corps);
     assert.equal(corps.code, CODE_CADEAU);
     assert.equal(corps.prixAfficheSansCadeauMemorise, scenario.montant);
+    assert.equal(corps.codeMemorise, scenario.search || scenario.codeBouton ? undefined : true);
     assert.equal(JSON.parse(env.memoire.localStorage.tjd_code_promo).code, CODE_CADEAU);
   });
 }
@@ -152,6 +153,7 @@ test('seul le panier qui affiche un pack seul transmet son prix avec le cadeau m
     const { corps } = env.appels.find((appel) => appel.corps);
     assert.equal(corps.code, CODE_CADEAU);
     assert.equal(corps.prixAfficheSansCadeauMemorise, plusieurs ? undefined : 8700);
+    assert.equal(corps.codeMemorise, true);
   }
 });
 

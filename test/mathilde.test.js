@@ -22,13 +22,13 @@ test("le cadeau refuse les prix plus élevés et plusieurs produits même s'ils 
   ]) assert.equal(lireCadeauMathilde({ code: "MATHILDE", ...choix }, produits).code, "cadeau_ineligible");
 });
 
-async function avecStripe(operation, { promo = PROMO, erreurCreation = null } = {}) {
+async function avecStripe(operation, { promo = PROMO, erreurCreation = null, erreurRecherche = null } = {}) {
   const moduleStripe = require("../api/_stripe");
   const original = moduleStripe.creerClientStripe;
   const creations = [];
   const recherches = [];
   moduleStripe.creerClientStripe = () => ({
-    promotionCodes: { list: async (params) => { recherches.push(params); return { data: promo ? [promo] : [] }; } },
+    promotionCodes: { list: async (params) => { recherches.push(params); if (erreurRecherche) throw erreurRecherche; return { data: promo ? [promo] : [] }; } },
     checkout: { sessions: { create: async (params) => {
       creations.push(params);
       if (erreurCreation) throw erreurCreation;
@@ -90,6 +90,33 @@ for (const [nom, promo] of [
     assert.equal((await creer({ produitId: "fiche-da-l2-s1" })).statusCode, 400);
     assert.equal(creations.length, 0);
   }, { promo });
+});
+
+for (const [nom, promo] of [["absent", null], ["épuisé", { ...PROMO, times_redeemed: 2 }]]) {
+  test(`le code ${nom} gardé en mémoire laisse acheter au prix normal`, async () => {
+    for (const choix of [{ produitId: "fiche-da-l2-s1" }, { produitIds: ["fiche-da-l2-s1"] }, { produitIds: ["fiche-da-l2-s1", "fiche-da-l2-s2"] }]) {
+      await avecStripe(async ({ creer, creations }) => {
+        assert.equal((await creer({ ...choix, codeMemorise: true })).statusCode, 200);
+        assert.equal(creations.length, 1);
+        assert.equal(creations[0].discounts, undefined);
+        assert.ok(creations[0].line_items.every((ligne) => ligne.price_data.unit_amount > 0));
+      }, { promo });
+    }
+  });
+}
+
+test("un cadeau mémorisé encore valable reste appliqué", async () => {
+  await avecStripe(async ({ creer, creations }) => {
+    assert.equal((await creer({ produitId: "fiche-da-l2-s1", codeMemorise: true })).statusCode, 200);
+    assert.deepEqual(creations[0].discounts, [{ promotion_code: PROMO.id }]);
+  });
+});
+
+test("une panne de Stripe ne fait pas passer un cadeau mémorisé pour épuisé", async () => {
+  await avecStripe(async ({ creer, creations }) => {
+    assert.equal((await creer({ produitId: "fiche-da-l2-s1", codeMemorise: true })).statusCode, 400);
+    assert.equal(creations.length, 0);
+  }, { erreurRecherche: new Error("Stripe injoignable") });
 });
 
 test("si Stripe refuse la dernière utilisation entre la recherche et la création, aucun paiement sans remise n'est proposé", async () => {

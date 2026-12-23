@@ -361,6 +361,8 @@
       ? codeContextuel : (lireCodePromoPage() || CODE_PROMO_PAGE);
     var code = codeChoisi || lireCodePromo();
     if (code) corps.code = code;
+    // Le serveur peut écarter un cadeau déjà utilisé s'il vient seulement de la mémoire du navigateur.
+    if (code && !codeChoisi) corps.codeMemorise = true;
     if (code && !codeChoisi && elementPrixPack) {
       var prixAffiche = lirePrixAffiche(elementPrixPack);
       if (prixAffiche > 0) corps.prixAfficheSansCadeauMemorise = prixAffiche;
