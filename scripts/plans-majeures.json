@@ -1196,45 +1196,204 @@
   },
   "maj-da-l2-s2": {
     "sommaires": [
-      "a8f6b4354e00-p002.webp",
-      "a8f6b4354e00-p003.webp"
+      "3405d8ffb8f8-p002.webp",
+      "3405d8ffb8f8-p003.webp",
+      "3405d8ffb8f8-p004.webp"
     ],
     "groupes": [
+      {
+        "titre": "La police administrative",
+        "majeures": [
+          [
+            "1",
+            "La distinction entre police administrative et police judiciaire, qui désigne le JA ou le JJ"
+          ],
+          [
+            "2",
+            "Les composantes de l’ordre public, que la police générale protège"
+          ],
+          [
+            "3",
+            "Les autorités qui détiennent la police administrative générale et les polices spéciales"
+          ],
+          [
+            "4",
+            "Le concours de polices, quand deux pouvoirs de police visent la même situation"
+          ],
+          [
+            "5",
+            "Les quatre conditions de légalité d’une mesure de police"
+          ],
+          [
+            "6",
+            "L’interdiction pour une autorité de police de céder son pouvoir ou d’y renoncer"
+          ]
+        ]
+      },
+      {
+        "titre": "La notion de service public, la distinction SPA/SPIC et les principes du service public",
+        "majeures": [
+          [
+            "7",
+            "Les critères qui font d’une activité un service public"
+          ],
+          [
+            "8",
+            "La distinction entre service public administratif et service public industriel et commercial"
+          ],
+          [
+            "9",
+            "Les principes que tout service public doit respecter, appelés lois de Rolland"
+          ]
+        ]
+      },
       {
         "titre": "Les modes de gestion du service public",
         "majeures": [
           [
-            "1",
+            "10",
             "La régie directe et la régie autonome"
           ],
           [
-            "2",
+            "11",
             "L’établissement public, administratif ou industriel et commercial"
           ],
           [
-            "3",
+            "12",
             "La délégation de service public"
           ],
           [
-            "4",
+            "13",
             "La création et la suppression du service public"
           ]
         ]
       },
       {
-        "titre": "Les types de contrats administratifs",
+        "titre": "Identification et qualification des actes administratifs",
         "majeures": [
           [
-            "5",
+            "14",
+            "La notion d’acte administratif unilatéral décisoire"
+          ],
+          [
+            "15",
+            "La distinction entre acte réglementaire et acte individuel"
+          ],
+          [
+            "16",
+            "La distinction entre acte créateur de droits et acte non créateur de droits"
+          ],
+          [
+            "17",
+            "Les circulaires et les lignes directrices"
+          ],
+          [
+            "18",
+            "Les mesures d’ordre intérieur"
+          ],
+          [
+            "19",
+            "Les actes de droit souple contestables"
+          ],
+          [
+            "20",
+            "Les décisions implicites d’acceptation et de rejet"
+          ]
+        ]
+      },
+      {
+        "titre": "La légalité externe des actes administratifs",
+        "majeures": [
+          [
+            "21",
+            "L’incompétence de l’auteur d’un acte et les délégations de compétence et de signature"
+          ],
+          [
+            "22",
+            "Les consultations obligatoires avant une décision administrative"
+          ],
+          [
+            "23",
+            "La procédure contradictoire avant une décision qui vise une personne"
+          ],
+          [
+            "24",
+            "L’obligation de motiver les décisions individuelles défavorables"
+          ],
+          [
+            "25",
+            "Le vice de procédure substantiel"
+          ]
+        ]
+      },
+      {
+        "titre": "La légalité interne des actes administratifs",
+        "majeures": [
+          [
+            "26",
+            "L’erreur de droit, l’erreur de fait et l’erreur de qualification juridique des faits"
+          ],
+          [
+            "27",
+            "L’erreur manifeste d’appréciation et les degrés du contrôle du JA"
+          ],
+          [
+            "28",
+            "Le détournement de pouvoir et le détournement de procédure"
+          ],
+          [
+            "29",
+            "Le contrôle de proportionnalité des actes administratifs"
+          ]
+        ]
+      },
+      {
+        "titre": "Entrée en vigueur, retrait et abrogation des actes administratifs",
+        "majeures": [
+          [
+            "30",
+            "L’entrée en vigueur des actes administratifs et l’interdiction de régir le passé"
+          ],
+          [
+            "31",
+            "Le caractère exécutoire des décisions administratives et leur exécution par la force"
+          ],
+          [
+            "32",
+            "Le retrait d’un acte administratif, qui efface l’acte depuis son origine"
+          ],
+          [
+            "33",
+            "L’abrogation d’un acte administratif, qui le fait disparaître pour l’avenir"
+          ]
+        ]
+      },
+      {
+        "titre": "Les contrats administratifs, leurs critères, leurs types et leur exécution",
+        "majeures": [
+          [
+            "34",
+            "Les critères qui rendent un contrat administratif"
+          ],
+          [
+            "35",
             "Le marché public"
           ],
           [
-            "6",
+            "36",
             "La concession"
           ],
           [
-            "7",
+            "37",
             "Le marché de partenariat (PPP)"
+          ],
+          [
+            "38",
+            "Les pouvoirs de l’administration et les droits financiers du cocontractant pendant le contrat administratif"
+          ],
+          [
+            "39",
+            "La fin anticipée du contrat administratif, les sanctions du cocontractant et le contrôle du juge du contrat"
           ]
         ]
       },
@@ -1242,15 +1401,15 @@
         "titre": "Le contentieux du contrat administratif",
         "majeures": [
           [
-            "8",
+            "40",
             "Le recours en validité du contrat par les parties"
           ],
           [
-            "9",
+            "41",
             "Le recours des tiers au contrat"
           ],
           [
-            "10",
+            "42",
             "Les référés précontractuel et contractuel"
           ]
         ]
@@ -1259,15 +1418,15 @@
         "titre": "La responsabilité administrative pour faute",
         "majeures": [
           [
-            "11",
+            "43",
             "Faute de service, faute personnelle et cumuls"
           ],
           [
-            "12",
+            "44",
             "La gradation de la faute"
           ],
           [
-            "13",
+            "45",
             "La présomption de faute et le défaut d’entretien normal"
           ]
         ]
@@ -1276,15 +1435,15 @@
         "titre": "La responsabilité administrative sans faute",
         "majeures": [
           [
-            "14",
+            "46",
             "La responsabilité pour risque"
           ],
           [
-            "15",
+            "47",
             "Les collaborateurs occasionnels du service public"
           ],
           [
-            "16",
+            "48",
             "La responsabilité pour rupture d’égalité devant les charges publiques"
           ]
         ]
@@ -1293,12 +1452,29 @@
         "titre": "La responsabilité du fait des travaux publics",
         "majeures": [
           [
-            "17",
+            "49",
             "La qualification de travail public et d’ouvrage public"
           ],
           [
-            "18",
+            "50",
             "Le régime de responsabilité selon la qualité de la victime"
+          ]
+        ]
+      },
+      {
+        "titre": "Le recours pour excès de pouvoir",
+        "majeures": [
+          [
+            "51",
+            "Les conditions de recevabilité du recours pour excès de pouvoir"
+          ],
+          [
+            "52",
+            "L’illégalité externe de l’acte administratif"
+          ],
+          [
+            "53",
+            "L’illégalité interne de l’acte administratif"
           ]
         ]
       },
@@ -1306,15 +1482,15 @@
         "titre": "Le recours de plein contentieux",
         "majeures": [
           [
-            "19",
+            "54",
             "Le recours de plein contentieux en responsabilité"
           ],
           [
-            "20",
+            "55",
             "L’injonction et l’astreinte"
           ],
           [
-            "21",
+            "56",
             "Le plein contentieux objectif"
           ]
         ]
@@ -1323,11 +1499,11 @@
         "titre": "Les référés administratifs",
         "majeures": [
           [
-            "22",
+            "57",
             "Le référé-suspension"
           ],
           [
-            "23",
+            "58",
             "Le référé-liberté"
           ]
         ]
@@ -1840,15 +2016,73 @@
   },
   "maj-obligations-l2-s2": {
     "sommaires": [
-      "d25e50c5150e-p002.webp",
-      "d25e50c5150e-p003.webp"
+      "d5a0504dcd29-p002.webp",
+      "d5a0504dcd29-p003.webp"
     ],
     "groupes": [
+      {
+        "titre": "Les effets du contrat",
+        "majeures": [
+          [
+            "1",
+            "La force obligatoire et l’imprévision"
+          ],
+          [
+            "2",
+            "L’interprétation du contrat"
+          ],
+          [
+            "3",
+            "L’effet relatif et la stipulation pour autrui"
+          ],
+          [
+            "4",
+            "La durée du contrat"
+          ]
+        ]
+      },
+      {
+        "titre": "L’inexécution du contrat et la responsabilité contractuelle",
+        "majeures": [
+          [
+            "5",
+            "La mise en demeure et le choix de la sanction"
+          ],
+          [
+            "6",
+            "L’exception d’inexécution"
+          ],
+          [
+            "7",
+            "L’exécution forcée en nature"
+          ],
+          [
+            "8",
+            "La réduction du prix"
+          ],
+          [
+            "9",
+            "La résolution du contrat"
+          ],
+          [
+            "10",
+            "La responsabilité contractuelle"
+          ],
+          [
+            "11",
+            "La force majeure et les autres causes d’exonération"
+          ],
+          [
+            "12",
+            "Clauses limitatives, clause pénale et non-cumul des responsabilités"
+          ]
+        ]
+      },
       {
         "titre": "Méthode · Comment enchaîner ces majeures en cas pratique",
         "majeures": [
           [
-            "0",
+            "",
             "La méthode du cas pratique en responsabilité civile"
           ]
         ]
@@ -1857,11 +2091,11 @@
         "titre": "Introduction et frontière des responsabilités",
         "majeures": [
           [
-            "1",
+            "13",
             "Le principe du non-cumul"
           ],
           [
-            "2",
+            "14",
             "Le tiers qui invoque un manquement contractuel pour obtenir réparation"
           ]
         ]
@@ -1870,15 +2104,15 @@
         "titre": "Le préjudice réparable",
         "majeures": [
           [
-            "3",
+            "15",
             "Le préjudice réparable et la nomenclature Dintilhac"
           ],
           [
-            "4",
+            "16",
             "La perte de chance"
           ],
           [
-            "5",
+            "17",
             "Le préjudice par ricochet"
           ]
         ]
@@ -1887,11 +2121,11 @@
         "titre": "Lien de causalité et causes d’exonération",
         "majeures": [
           [
-            "6",
+            "18",
             "Le lien de causalité"
           ],
           [
-            "7",
+            "19",
             "Les causes d’exonération"
           ]
         ]
@@ -1900,7 +2134,7 @@
         "titre": "La responsabilité du fait personnel",
         "majeures": [
           [
-            "8",
+            "20",
             "La faute civile"
           ]
         ]
@@ -1909,19 +2143,19 @@
         "titre": "La responsabilité du fait des choses",
         "majeures": [
           [
-            "9",
+            "21",
             "Le fait des choses et la garde"
           ],
           [
-            "10",
+            "22",
             "Le fait des animaux"
           ],
           [
-            "11",
+            "23",
             "Le fait des bâtiments en ruine"
           ],
           [
-            "12",
+            "24",
             "La communication d’incendie"
           ]
         ]
@@ -1930,15 +2164,15 @@
         "titre": "La responsabilité du fait d’autrui",
         "majeures": [
           [
-            "13",
+            "25",
             "La responsabilité des parents du fait de leurs enfants"
           ],
           [
-            "14",
+            "26",
             "La responsabilité des commettants du fait de leurs préposés"
           ],
           [
-            "15",
+            "27",
             "Le principe général du fait d’autrui"
           ]
         ]
@@ -1947,19 +2181,19 @@
         "titre": "Les régimes spéciaux de responsabilité",
         "majeures": [
           [
-            "16",
+            "28",
             "La loi Badinter, accidents de la circulation"
           ],
           [
-            "17",
+            "29",
             "La responsabilité du fait des produits défectueux"
           ],
           [
-            "18",
-            "Les troubles anormaux du voisinage"
+            "30",
+            "Les troubles anormaux de voisinage"
           ],
           [
-            "19",
+            "31",
             "La responsabilité médicale et hospitalière"
           ]
         ]
@@ -1968,15 +2202,15 @@
         "titre": "Les quasi-contrats",
         "majeures": [
           [
-            "20",
+            "32",
             "La gestion d’affaires"
           ],
           [
-            "21",
+            "33",
             "Le paiement de l’indu"
           ],
           [
-            "22",
+            "34",
             "L’enrichissement injustifié"
           ]
         ]
@@ -2095,18 +2329,135 @@
   },
   "maj-penal-l2-s2": {
     "sommaires": [
-      "10cef52260be-p002.webp"
+      "0a8369cdb8de-p002.webp",
+      "0a8369cdb8de-p003.webp"
     ],
     "groupes": [
+      {
+        "titre": "Le cadre légal et l’applicabilité de la loi pénale",
+        "majeures": [
+          [
+            "1",
+            "Le principe de légalité criminelle"
+          ],
+          [
+            "1 bis",
+            "La classification tripartite des infractions"
+          ],
+          [
+            "2",
+            "L’application de la loi pénale dans le temps"
+          ],
+          [
+            "3",
+            "L’application de la loi pénale dans l’espace"
+          ]
+        ]
+      },
+      {
+        "titre": "L’élément matériel de l’infraction et la tentative",
+        "majeures": [
+          [
+            "4",
+            "L’élément matériel de l’infraction"
+          ],
+          [
+            "5",
+            "La tentative punissable"
+          ]
+        ]
+      },
+      {
+        "titre": "L’élément moral de l’infraction",
+        "majeures": [
+          [
+            "6",
+            "Le dol et les infractions intentionnelles"
+          ],
+          [
+            "7",
+            "La faute pénale et les infractions non intentionnelles"
+          ]
+        ]
+      },
+      {
+        "titre": "Les acteurs de l’infraction",
+        "majeures": [
+          [
+            "8",
+            "La responsabilité du fait personnel et la coaction"
+          ],
+          [
+            "9",
+            "La complicité"
+          ]
+        ]
+      },
+      {
+        "titre": "La responsabilité pénale élargie",
+        "majeures": [
+          [
+            "10",
+            "La responsabilité pénale des personnes morales"
+          ],
+          [
+            "11",
+            "La responsabilité du chef d’entreprise et la délégation de pouvoirs"
+          ]
+        ]
+      },
+      {
+        "titre": "Les faits justificatifs (causes objectives d’irresponsabilité)",
+        "majeures": [
+          [
+            "12",
+            "La légitime défense"
+          ],
+          [
+            "13",
+            "L’état de nécessité"
+          ],
+          [
+            "14",
+            "L’ordre de la loi, le commandement de l’autorité et le consentement de la victime"
+          ],
+          [
+            "15",
+            "Le lanceur d’alerte"
+          ]
+        ]
+      },
+      {
+        "titre": "Les causes subjectives d’irresponsabilité (la non-imputabilité)",
+        "majeures": [
+          [
+            "16",
+            "Le trouble psychique, la contrainte, l’erreur de droit et la minorité"
+          ]
+        ]
+      },
+      {
+        "titre": "Les issues avant jugement",
+        "majeures": [
+          [
+            "17",
+            "La prescription de l’action publique"
+          ],
+          [
+            "18",
+            "Les alternatives aux poursuites"
+          ]
+        ]
+      },
       {
         "titre": "La notion et la classification des peines",
         "majeures": [
           [
-            "1",
+            "19",
             "La notion de peine et la mesure de sûreté"
           ],
           [
-            "2",
+            "20",
             "La classification des peines"
           ]
         ]
@@ -2115,71 +2466,53 @@
         "titre": "La détermination de la peine",
         "majeures": [
           [
-            "3",
+            "21",
             "L’individualisation et la personnalisation de la peine"
           ],
           [
-            "4",
+            "22",
             "Les causes de modification de la peine"
           ],
           [
-            "5",
+            "23",
             "La récidive et la réitération"
           ],
           [
-            "6",
+            "24",
             "Le concours réel d’infractions"
           ],
           [
-            "7",
+            "25",
             "Les aménagements ab initio, sursis et alternatives"
           ]
         ]
       },
       {
-        "titre": "L’exécution et l’extinction de la peine",
+        "titre": "L’exécution de la peine, ses aménagements et son extinction",
         "majeures": [
           [
-            "8",
+            "26",
             "L’application et l’aménagement des peines en cours d’exécution"
           ],
           [
-            "9",
-            "L’extinction de la peine et de la condamnation"
-          ]
-        ]
-      },
-      {
-        "titre": "Les issues avant jugement",
-        "majeures": [
-          [
-            "10",
-            "La prescription de l’action publique"
-          ],
-          [
-            "11",
-            "Les alternatives aux poursuites"
-          ]
-        ]
-      },
-      {
-        "titre": "L’exécution de la peine, ses aménagements et ses suites",
-        "majeures": [
-          [
-            "12",
+            "27",
             "La libération sous contrainte"
           ],
           [
-            "13",
+            "28",
             "L’exécution de l’amende et la contrainte judiciaire"
           ],
           [
-            "14",
+            "29",
             "Le contentieux de l’exécution des peines"
           ],
           [
-            "15",
-            "Les conditions de détention et le recours de l’article 803-8 du Code de procédure pénale"
+            "30",
+            "Les conditions de détention et le recours de l’article 803-8 du CPP"
+          ],
+          [
+            "31",
+            "L’extinction de la peine et de la condamnation"
           ]
         ]
       },
@@ -2187,15 +2520,15 @@
         "titre": "Les régimes particuliers de la sanction pénale",
         "majeures": [
           [
-            "16",
+            "32",
             "Les mesures de sûreté post-sentencielles"
           ],
           [
-            "17",
+            "33",
             "Les peines applicables aux mineurs"
           ],
           [
-            "18",
+            "34",
             "La justice restaurative"
           ]
         ]

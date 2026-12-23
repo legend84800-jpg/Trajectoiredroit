@@ -98,7 +98,7 @@ const PRODUITS = {
   "maj-penal-l2-s1": { nom: "Majeures préparées Droit pénal L2 S1", nomPaiement: "Majeures préparées de droit pénal général · L’infraction et la responsabilité pénale", prix: 1499, blobs: ["r2://tjd/maj-penal-l2-s1.pdf",
       "r2://tjd/maj-penal-l2-s1-plan.pdf",
       "r2://tjd/maj-penal-l2-s1-exercice.pdf"] },
-  "maj-penal-l2-s2": { nom: "Majeures préparées Droit pénal L2 S2", nomPaiement: "Majeures préparées de droit pénal général · Les peines", prix: 1499, blobs: ["r2://tjd/maj-penal-l2-s2.pdf",
+  "maj-penal-l2-s2": { nom: "Majeures préparées Droit pénal L2 S2", nomPaiement: "Majeures préparées de droit pénal général · L’infraction, la responsabilité pénale et les peines", prix: 1499, blobs: ["r2://tjd/maj-penal-l2-s2.pdf",
       "r2://tjd/maj-penal-l2-s2-plan.pdf"] },
   "maj-biens-l2": { nom: "Majeures préparées de droit des biens", prix: 1499, blobs: ["r2://tjd/maj-biens-l2.pdf",
       "r2://tjd/maj-biens-l2-plan.pdf"] },

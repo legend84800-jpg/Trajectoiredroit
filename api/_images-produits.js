@@ -194,7 +194,7 @@ const VISUELS = {
   "maj-intro-droit-l1": "assets/majeures/intro-droit-l1s1-couleur.webp",
   "maj-obligations-l2-s2": "assets/majeures/obligations-l2s2-couleur.webp",
   "maj-penal-l2-s1": "assets/majeures/penal-infraction-couleur.webp",
-  "maj-penal-l2-s2": "assets/majeures/penal-peines-couleur.webp",
+  "maj-penal-l2-s2": "assets/majeures/penal-infraction-peines-couleur.webp",
   "maj-penal-special-l3": "assets/majeures/penal-special-l3s1-couleur.webp",
   "maj-personnes-l1": "assets/majeures/personnes-l1-couleur.webp",
   "maj-procedure-civile-l3-s1": "assets/majeures/procedure-civile-l3s1-couleur.webp",
