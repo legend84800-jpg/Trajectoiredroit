@@ -56,7 +56,7 @@ const CORRIGES_OFFERTS = {
   "cas-pratique-da-l2-s2": { cas: 11, partiels: 3, titre: "Les types de contrats administratifs" },
   "cas-pratique-contrats-l2-s1": { cas: 10, partiels: 3, titre: "La formation du contrat et les avant-contrats" },
   "cas-pratique-obligations-l2-s2": { cas: 10, partiels: 3, titre: "La responsabilité du fait personnel" },
-  "cas-pratique-penal-l2-s1": { cas: 10, partiels: 3, titre: "Le cadre légal en droit pénal" },
+  "cas-pratique-penal-l2-s1": { cas: 14, partiels: 3, titre: "Le cadre légal en droit pénal" },
   "cas-pratique-biens-l2": { cas: 10, partiels: 3, titre: "Notion de bien et classification" },
   "cas-pratique-commercial-l3-s1": { cas: 10, partiels: 3, titre: "La qualité de commerçant et les actes de commerce" },
   "cas-pratique-commercial-l3-s2": { cas: 10, partiels: 3, titre: "La concurrence déloyale et le dénigrement" },

@@ -993,7 +993,7 @@
   },
   "cas-pratique-penal-l2-s1": {
     "sommaires": [
-      "2b410c627810-p001.webp"
+      "268c2ed18c0d-p001.webp"
     ],
     "groupes": [
       {
@@ -1041,6 +1041,22 @@
           ],
           [
             "",
+            "Cas pratique 11. L’application de la loi pénale dans le temps"
+          ],
+          [
+            "",
+            "Cas pratique 12. L’application de la loi pénale dans l’espace"
+          ],
+          [
+            "",
+            "Cas pratique 13. La tentative"
+          ],
+          [
+            "",
+            "Cas pratique 14. Les infractions non intentionnelles"
+          ],
+          [
+            "",
             "Partiel 1. Cas pratique type examen"
           ],
           [
@@ -1054,8 +1070,8 @@
         ]
       }
     ],
-    "pages": 153,
-    "nombre": 13,
+    "pages": 189,
+    "nombre": 17,
     "debuts": [
       2,
       11,
@@ -1068,8 +1084,12 @@
       75,
       83,
       97,
-      117,
-      136
+      107,
+      115,
+      124,
+      133,
+      153,
+      172
     ]
   },
   "cas-pratique-personnes-l1": {

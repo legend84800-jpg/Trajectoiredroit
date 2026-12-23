@@ -8575,15 +8575,15 @@
       }
     },
     "cas-pratique-penal-l2-s1": {
-      "sha256": "2b410c627810521feb8dc8f7336e9a2b5dadc9cbae4ef94946976b580b3779c4",
-      "pages_pdf": 144,
+      "sha256": "268c2ed18c0d319fea84d811a95e918967a3cb6eb69bb945adda445abe7e30f7",
+      "pages_pdf": 189,
       "famille": "recueils",
       "fichier_pdf": "cas-pratique-penal-l2-s1.pdf",
       "images": [
-        "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/2b410c627810-p001.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/2b410c627810-p002.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/2b410c627810-p003.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/2b410c627810-p004.webp"
+        "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/268c2ed18c0d-p001.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/268c2ed18c0d-p002.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/268c2ed18c0d-p003.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/268c2ed18c0d-p004.webp"
       ],
       "pages_images": [
         1,
@@ -8594,10 +8594,10 @@
       "variantes": [
         {
           "avant": [
-            "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/2b410c627810-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/2b410c627810-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/2b410c627810-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/2b410c627810-p004.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/268c2ed18c0d-p001.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/268c2ed18c0d-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/268c2ed18c0d-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/268c2ed18c0d-p004.webp"
           ],
           "pages": [
             1,
@@ -8606,41 +8606,41 @@
             4
           ],
           "images": [
-            "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/2b410c627810-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/2b410c627810-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/2b410c627810-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/2b410c627810-p004.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/268c2ed18c0d-p001.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/268c2ed18c0d-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/268c2ed18c0d-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/268c2ed18c0d-p004.webp"
           ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/2b410c627810-p001.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/268c2ed18c0d-p001.webp": {
           "page_pdf": 1,
-          "sha256_image": "8f3ba067bd2fd3a5e258799e3ea06670975aa9ed41004697032d70796d4616d0",
+          "sha256_image": "348aaaed3d4d3a08af8f7ceefcc954ace3ed72896a25dd539d6b6bdafb8ce7b7",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/2b410c627810-p002.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/268c2ed18c0d-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "24b64f8c139e7119939d47305aa8429ba5bc16d05256cea7d0cb64c69ad1618a",
+          "sha256_image": "3c98da7414a15d072e423225c64913a7b719f34c721db502997afc899e3b30d1",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/2b410c627810-p003.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/268c2ed18c0d-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "8f0622011ea0d49ad40b0ccd6662e6abe6b74ed658e345cd0d20eb06a5ada44d",
+          "sha256_image": "270a29ea2cdbb7ba6a837b642f9777300dd689d06e50422d029c433813a7a3cb",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/2b410c627810-p004.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-penal-l2-s1/268c2ed18c0d-p004.webp": {
           "page_pdf": 4,
-          "sha256_image": "bff55cec3809762782d998752f173bf2fabbfc4a58b3eb31b38c923752287e92",
+          "sha256_image": "ac84c936ce3e44d6f7896d476b9e4e60345983df24f84755e2e9e2de840a920c",
           "dimensions": [
             1429,
             2021
