@@ -78,6 +78,20 @@ html[data-theme="dark"] #lecture-dol .loi { color: #99e6b9; }
 html[data-theme="dark"] #lecture-dol .exemple { color: #efc48d; }
 
 @media (max-width: 600px) {
+  #lecture-dol .lecture-nav:has(.lecture-taille:not([hidden])) {
+    flex-wrap: wrap;
+    padding-inline: 8px;
+    gap: clamp(6px, 4vw - 6px, 18px);
+  }
+  #lecture-dol .lecture-taille:not([hidden]) {
+    display: flex;
+    gap: 6px;
+    padding-left: clamp(8px, 4vw, 18px);
+    border-left: 1px solid var(--border);
+  }
+  #lecture-dol .lecture-taille button { font: 700 1.06rem/1 var(--font-body); }
+  #lecture-dol .lecture-nav button { flex: none; }
+  #lecture-dol h2 { font-size: max(1.44rem, 1.1em); }
   #apercu-produit-pages [role="button"] { cursor: zoom-in; position: relative; }
   #apercu-produit-pages [role="button"]::after {
     content: "⤢";
@@ -135,6 +149,27 @@ html[data-theme="dark"] #lecture-dol .exemple { color: #efc48d; }
   }
 
   /* Guides par matière */
+  .filtre-annee:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 15px;
+    padding: 4px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .filtre-annee button {
+    min-height: 44px;
+    font: 700 1rem var(--font-body);
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+  }
+  .filtre-annee button[aria-pressed="true"] { color: white; background: #156758; }
+  .guides-matieres a[hidden] { display: none; }
+  .guides-matieres a.btn:last-child { grid-column: 1 / -1; }
+  .guides-matieres:has(a[hidden]) a.btn:nth-last-child(2):not(:has(small)) { grid-column: 1 / -1; }
   .guides-matieres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .guides-matieres a.btn {
     padding: 8px 6px;

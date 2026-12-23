@@ -105,7 +105,7 @@
 
   </style>
   <link rel="stylesheet" href="assets/classement-chatgpt.css?v=5190f71c">
-  <link rel="stylesheet" href="assets/accueil-mobile.css?v=6bd9b0b8">
+  <link rel="stylesheet" href="assets/accueil-mobile.css?v=7fd5db4c">
   <script src="assets/js/classements-accueil.js?v=2a75d88a" defer></script>
   <!-- Plausible Analytics : décommente après création du compte -->
   <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
@@ -762,6 +762,11 @@
         <span class="eyebrow">Gratuit · sans inscription</span>
         <h2 class="h2" style="margin-top:10px">Pas encore décidé ? Lis le guide de ta matière.</h2>
         <p class="lead" style="margin-bottom:28px">Chaque guide présente le programme de la matière et explique gratuitement les notions à connaître. Il te donne aussi les arrêts à citer et la méthode, donc tu peux commencer à apprendre avant même d'acheter.</p>
+        <div class="filtre-annee" role="group" aria-label="Filtrer les matières par année" hidden>
+          <button type="button" aria-pressed="false">L1</button>
+          <button type="button" aria-pressed="false">L2</button>
+          <button type="button" aria-pressed="false">L3</button>
+        </div>
         <div class="flex guides-matieres" style="flex-wrap:wrap; gap:12px; justify-content:center">
           <a class="btn btn--outline" href="droit-constitutionnel-l1.html#programme">Droit constitutionnel <small class="niveau-L1">L1</small></a>
           <a class="btn btn--outline" href="droit-des-contrats-l2.html#programme">Droit des contrats <small class="niveau-L2">L2</small></a>
@@ -1093,6 +1098,10 @@
       <button type="button" data-prev aria-label="Page précédente">‹</button>
       <strong role="status">1 sur 3</strong>
       <button type="button" data-next aria-label="Page suivante">›</button>
+      <div class="lecture-taille" hidden>
+        <button type="button" data-smaller aria-label="Réduire la taille du texte">A−</button>
+        <button type="button" data-larger aria-label="Agrandir le texte">A+</button>
+      </div>
     </div>
   </dialog>
 
@@ -1111,7 +1120,7 @@
   <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
   <script src="assets/js/apercu-pages.js?v=6c30d9a5" defer></script>
   <script src="assets/js/achat.js?v=1d6d950d"></script>
-  <script src="assets/js/accueil-mobile.js?v=2ebb317d" defer></script>
+  <script src="assets/js/accueil-mobile.js?v=0974f006" defer></script>
   <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
   <script>
   /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */

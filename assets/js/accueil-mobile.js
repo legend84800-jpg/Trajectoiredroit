@@ -1,10 +1,31 @@
 /* Lecture des trois pages déjà présentées dans le carrousel de l'accueil. */
 (() => {
+  const mobile = matchMedia('(max-width: 600px)');
+  const filter = document.querySelector('.filtre-annee');
+  if (filter) {
+    const buttons = [...filter.querySelectorAll('button')];
+    const subjects = [...document.querySelectorAll('.guides-matieres a small')];
+    function selectYear(selected) {
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+      subjects.forEach(label => {
+        label.closest('a').hidden = !!selected && label.textContent.trim() !== selected.textContent;
+      });
+    }
+    buttons.forEach(button => button.addEventListener('click', () => {
+      selectYear(button.getAttribute('aria-pressed') === 'true' ? null : button);
+    }));
+    function adaptFilter() {
+      filter.hidden = !mobile.matches;
+      if (!mobile.matches) selectYear(null);
+    }
+    mobile.addEventListener('change', adaptFilter);
+    adaptFilter();
+  }
+
   const track = document.getElementById('apercu-produit-pages');
   const reader = document.getElementById('lecture-dol');
   if (!track || !reader || typeof reader.showModal !== 'function') return;
 
-  const mobile = matchMedia('(max-width: 600px)');
   const slides = [...track.querySelectorAll('.product-carousel__slide')];
   if (!slides.length) return;
   const images = slides.map(slide => slide.querySelector('img'));
@@ -13,6 +34,24 @@
   const status = reader.querySelector('[role="status"]');
   const prev = reader.querySelector('[data-prev]');
   const next = reader.querySelector('[data-next]');
+  const sizes = reader.querySelector('.lecture-taille');
+  const smaller = sizes.querySelector('[data-smaller]');
+  const larger = sizes.querySelector('[data-larger]');
+  const steps = [1, 1.125, 1.3125, 1.5, 1.75];
+  let size = 1;
+  function resize(step) {
+    // Retrouver le même passage après le retour à la ligne.
+    const height = text.scrollHeight - text.clientHeight;
+    const position = height > 0 ? text.scrollTop / height : 0;
+    size = Math.max(0, Math.min(steps.length - 1, size + step));
+    text.style.fontSize = steps[size] + 'rem';
+    text.scrollTop = position * (text.scrollHeight - text.clientHeight);
+    smaller.disabled = size === 0;
+    larger.disabled = size === steps.length - 1;
+  }
+  smaller.addEventListener('click', () => resize(-1));
+  larger.addEventListener('click', () => resize(1));
+
   let current = 0;
   let pages;
   let pending;
@@ -53,6 +92,7 @@
       .then(data => {
         if (data.length !== slides.length) throw new Error('Nombre de pages différent');
         pages = data.map(renderPage);
+        sizes.hidden = false;
         if (reader.open) show(current);
       })
       .catch(() => {
