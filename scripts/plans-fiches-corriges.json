@@ -5256,5 +5256,101 @@
         ]
       }
     ]
+  },
+  "cas-pratique-travail-l3-s2": {
+    "sommaires": [
+      "fe45d0ddce8a-p001.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "",
+        "titres": [
+          [
+            "",
+            "Cas pratique 1. Les syndicats dans l’entreprise"
+          ],
+          [
+            "",
+            "Cas pratique 2. Les syndicats dans l’entreprise"
+          ],
+          [
+            "",
+            "Cas pratique 3. La mise en place du comité social et économique"
+          ],
+          [
+            "",
+            "Cas pratique 4. La mise en place du comité social et économique"
+          ],
+          [
+            "",
+            "Cas pratique 5. Les élections du comité social et économique"
+          ],
+          [
+            "",
+            "Cas pratique 6. Les moyens et les pouvoirs des représentants du personnel"
+          ],
+          [
+            "",
+            "Cas pratique 7. Les moyens et les pouvoirs des représentants du personnel"
+          ],
+          [
+            "",
+            "Cas pratique 8. La protection des représentants du personnel"
+          ],
+          [
+            "",
+            "Cas pratique 9. La négociation et l’application des accords collectifs"
+          ],
+          [
+            "",
+            "Cas pratique 10. La négociation et l’application des accords collectifs"
+          ],
+          [
+            "",
+            "Cas pratique 11. La grève"
+          ],
+          [
+            "",
+            "Cas pratique 12. La santé au travail et l’inaptitude"
+          ],
+          [
+            "",
+            "Partiel 1. Cas pratique type examen"
+          ],
+          [
+            "",
+            "Partiel 2. Cas pratique type examen"
+          ],
+          [
+            "",
+            "Partiel 3. Cas pratique type examen"
+          ],
+          [
+            "",
+            "Partiel 4. Cas pratique type examen"
+          ]
+        ]
+      }
+    ],
+    "pages": 179,
+    "nombre": 16,
+    "debuts": [
+      2,
+      12,
+      23,
+      33,
+      42,
+      52,
+      62,
+      73,
+      82,
+      91,
+      100,
+      112,
+      124,
+      137,
+      152,
+      167
+    ]
   }
 }

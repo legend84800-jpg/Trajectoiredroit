@@ -318,6 +318,7 @@ const PRODUITS = {
   "commentaire-arret-personnes-l1": { nom: "Commentaires d'arrêt Droit des personnes L1", prix: 1499, blobs: ["r2://tjd/commentaire-arret-personnes-l1.pdf"] },
 
   // Cas pratiques corrigés – 14,99 €
+  "cas-pratique-travail-l3-s2": { nom: "Cas pratiques corrigés Droit du travail L3 S2", prix: 1499, blobs: ["r2://tjd/cas-pratique-travail-l3-s2.pdf"] },
   "cas-pratique-societes-l3-s2": { nom: "Cas pratiques corrigés Droit des sociétés L3 S2", prix: 1499, blobs: ["r2://tjd/cas-pratique-societes-l3-s2.pdf"] },
   "cas-pratique-procedure-penale-l3": { nom: "Cas pratiques corrigés Procédure pénale L3", prix: 1499, blobs: ["r2://tjd/cas-pratique-procedure-penale-l3.pdf"] },
   "cas-pratique-travail-l3": { nom: "Cas pratiques corrigés Droit du travail L3", prix: 1499, blobs: ["r2://tjd/cas-pratique-travail-l3.pdf"] },
@@ -503,7 +504,8 @@ const PRODUITS = {
       "r2://tjd/cas-pratique-contrats-speciaux-l3.pdf",
       "r2://tjd/cas-pratique-societes-l3.pdf",
       "r2://tjd/cas-pratique-travail-l3.pdf",
-      "r2://tjd/cas-pratique-procedure-penale-l3.pdf"] },
+      "r2://tjd/cas-pratique-procedure-penale-l3.pdf",
+      "r2://tjd/cas-pratique-travail-l3-s2.pdf"] },
 
   // Autres packs annuels
   "pack-cours-complets-l3": { nom: "Pack annuel Cours complets L3", prix: 7500, blobs: ["r2://tjd/cours-fiche-travail-l3-s1.pdf",

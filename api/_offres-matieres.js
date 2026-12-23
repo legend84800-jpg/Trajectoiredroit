@@ -38,6 +38,7 @@ const SUJETS = {
   "societes-l3-s2": { nom: "Droit des sociétés L3 S2", de: "de droit des sociétés L3", page: "droit-des-societes-l3.html" },
   "contrats-speciaux-l3": { nom: "Contrats spéciaux L3", de: "de contrats spéciaux L3", page: "contrats-speciaux-l3.html" },
   "travail-l3-s1": { nom: "Droit du travail L3", de: "de droit du travail L3", page: "droit-du-travail-l3.html" },
+  "travail-l3-s2": { nom: "Droit du travail L3 S2", de: "de droit du travail L3", page: "droit-du-travail-l3.html" },
   "procedure-penale-l3": { nom: "Procédure pénale L3", de: "de procédure pénale L3", page: "procedure-penale-l3.html" },
   "penal-special-l3": { nom: "Droit pénal spécial L3", de: "de droit pénal spécial L3", page: "" },
   "procedure-civile-l3-s1": { nom: "Procédure civile L3", de: "de procédure civile L3", page: "" },

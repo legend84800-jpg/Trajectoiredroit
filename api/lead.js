@@ -63,6 +63,7 @@ const CORRIGES_OFFERTS = {
   "cas-pratique-contrats-speciaux-l3": { cas: 15, partiels: 6, titre: "La vente, formation et obligations du vendeur" },
   "cas-pratique-societes-l3": { cas: 12, partiels: 4, titre: "La formation de la société" },
   "cas-pratique-societes-l3-s2": { cas: 12, partiels: 4, titre: "Les sociétés à risque illimité" },
+  "cas-pratique-travail-l3-s2": { cas: 12, partiels: 4, titre: "Les syndicats dans l'entreprise" },
   "cas-pratique-travail-l3": { cas: 12, partiels: 3, titre: "La naissance du contrat de travail" },
   "cas-pratique-procedure-penale-l3": { cas: 10, partiels: 3, titre: "La garde à vue" },
 };

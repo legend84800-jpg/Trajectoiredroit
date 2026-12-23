@@ -188,7 +188,7 @@ test('les deux niveaux de droit des biens ouvrent deux cartes, chacune avec son 
 });
 
 test('les cas pratiques ouvrent le sélecteur public avec le bon semestre', () => {
-  assert.equal(index.filter((entree) => entree.c === 'Cas pratiques corrigés').length, 20);
+  assert.equal(index.filter((entree) => entree.c === 'Cas pratiques corrigés').length, 21);
   for (const [semestre, requetes] of [
     ['s1', ['cas pratiques droit administratif S1', 'cas pratiques corrigés droit administratif L2S1']],
     ['s2', ['cas pratique corrigé droit administratif S2', 'droit administratif cas pratiques corrigés semestre 2']],
