@@ -96,11 +96,14 @@ const MATIERES = {
     nom: "Droit du travail L3",
     semestres: [
       { label: "Semestre 1 · les relations individuelles", id: "fiche-travail-l3-s1", prix: "14,99 €", apercus: ["assets/apercus/travail-l3-s1-zoom.webp", "assets/apercus/travail-l3-s1-1.webp", "assets/apercus/travail-l3-s1-2.webp"] },
-      { label: "Semestre 2 · les relations collectives", id: "fiche-travail-l3-s2", prix: "14,99 €", apercus: ["assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/db0f0d384f1e-p002.webp", "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/db0f0d384f1e-p003.webp", "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/db0f0d384f1e-p140.webp", "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/db0f0d384f1e-p060.webp"] },
+      { label: "Semestre 2 · les relations collectives", id: "fiche-travail-l3-s2", prix: "14,99 €", apercus: ["assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p002.webp", "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p003.webp", "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p140.webp", "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p060.webp"] },
     ],
     // Bloc vide corrigé le 12/09/2026 (audit qualité, proposition 7.7) : le
     // produit existait déjà en vente, invisible sur cette page à trafic SEO.
-    majeures: [{ label: null, id: "maj-travail-l3-s1", prix: "14,99 €" }],
+    majeures: [
+      { label: "Semestre 1 · les relations individuelles", id: "maj-travail-l3-s1", prix: "14,99 €" },
+      { label: "Semestre 2 · les relations collectives", id: "maj-travail-l3-s2", prix: "14,99 €" },
+    ],
     packMatiere: { id: "pack-matiere-travail-l3", prix: "29,98 €" },
   },
   "droit-penal-general-l2": {

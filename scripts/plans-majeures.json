@@ -4093,5 +4093,386 @@
         ]
       }
     ]
+  },
+  "maj-travail-l3-s2": {
+    "sommaires": [
+      "c8e65fe90277-p002.webp",
+      "c8e65fe90277-p003.webp",
+      "c8e65fe90277-p004.webp",
+      "c8e65fe90277-p005.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "Les syndicats dans l’entreprise",
+        "majeures": [
+          [
+            "1",
+            "Le juge compétent et les délais en matière collective"
+          ],
+          [
+            "2",
+            "La discrimination syndicale, sa preuve et sa réparation"
+          ],
+          [
+            "3",
+            "L’action d’un syndicat pour défendre l’intérêt collectif de la profession"
+          ],
+          [
+            "4",
+            "L’action d’un syndicat à la place d’un salarié"
+          ],
+          [
+            "5",
+            "Les critères de la représentativité d’un syndicat"
+          ],
+          [
+            "6",
+            "L’audience électorale et le changement d’affiliation d’un syndicat"
+          ],
+          [
+            "7",
+            "La création d’une section syndicale"
+          ],
+          [
+            "8",
+            "Le représentant de la section syndicale, de sa désignation à la fin de son mandat"
+          ],
+          [
+            "9",
+            "Les conditions pour désigner un délégué syndical"
+          ],
+          [
+            "10",
+            "Le périmètre et le nombre des délégués syndicaux"
+          ],
+          [
+            "11",
+            "La contestation d’une désignation, la fraude et la fin du mandat de délégué syndical"
+          ]
+        ]
+      },
+      {
+        "titre": "La mise en place du comité social et économique",
+        "majeures": [
+          [
+            "12",
+            "Le calcul de l’effectif, contrat par contrat"
+          ],
+          [
+            "13",
+            "Le franchissement des seuils de onze et de cinquante salariés"
+          ],
+          [
+            "14",
+            "L’établissement distinct pour les élections du comité"
+          ],
+          [
+            "15",
+            "La reconnaissance d’une unité économique et sociale"
+          ],
+          [
+            "16",
+            "L’obligation d’organiser les élections et les élections partielles"
+          ],
+          [
+            "17",
+            "L’invitation des syndicats et la validité du protocole préélectoral"
+          ],
+          [
+            "18",
+            "Le désaccord sur le protocole préélectoral"
+          ],
+          [
+            "19",
+            "L’électorat et l’éligibilité des salariés"
+          ],
+          [
+            "20",
+            "La place des femmes et des hommes sur les listes de candidats"
+          ],
+          [
+            "21",
+            "Le recours au vote électronique"
+          ],
+          [
+            "22",
+            "L’annulation des élections professionnelles"
+          ]
+        ]
+      },
+      {
+        "titre": "Le fonctionnement et les attributions du comité",
+        "majeures": [
+          [
+            "23",
+            "La composition du comité et la commission santé, sécurité et conditions de travail"
+          ],
+          [
+            "24",
+            "La durée et la fin du mandat des élus"
+          ],
+          [
+            "25",
+            "L’ordre du jour, la réunion et le vote du comité"
+          ],
+          [
+            "26",
+            "Le paiement et la contestation des heures de délégation"
+          ],
+          [
+            "27",
+            "Les heures de délégation prises hors du temps de travail ou pendant un arrêt maladie"
+          ],
+          [
+            "28",
+            "La liberté de circuler dans l’entreprise et le contact avec les salariés"
+          ],
+          [
+            "29",
+            "Les deux budgets du comité"
+          ],
+          [
+            "30",
+            "Les réclamations des salariés et leur droit d’expression"
+          ],
+          [
+            "31",
+            "Les décisions que l’employeur doit soumettre au comité avant de les prendre"
+          ],
+          [
+            "32",
+            "Les informations dues au comité et le délai pour rendre son avis"
+          ],
+          [
+            "33",
+            "La consultation du comité sur un plan de sauvegarde de l’emploi"
+          ],
+          [
+            "34",
+            "Les sanctions quand le comité n’a pas été consulté"
+          ],
+          [
+            "35",
+            "L’expertise demandée par le comité et sa contestation"
+          ],
+          [
+            "36",
+            "Les droits d’alerte du comité"
+          ],
+          [
+            "37",
+            "Le délit d’entrave"
+          ],
+          [
+            "38",
+            "Le comité central, les comités d’établissement et le conseil d’entreprise"
+          ]
+        ]
+      },
+      {
+        "titre": "La protection des représentants du personnel",
+        "majeures": [
+          [
+            "39",
+            "Les salariés protégés contre le licenciement"
+          ],
+          [
+            "40",
+            "La protection attachée à un mandat extérieur à l’entreprise"
+          ],
+          [
+            "41",
+            "La durée de la protection"
+          ],
+          [
+            "42",
+            "Les ruptures du contrat soumises à la protection"
+          ],
+          [
+            "43",
+            "La modification du contrat ou des conditions de travail d’un salarié protégé"
+          ],
+          [
+            "44",
+            "Le transfert du contrat d’un salarié protégé"
+          ],
+          [
+            "45",
+            "La procédure de licenciement d’un salarié protégé"
+          ],
+          [
+            "46",
+            "Le contrôle de l’inspecteur du travail sur le motif"
+          ],
+          [
+            "47",
+            "Le juge compétent après l’autorisation ou le refus de licencier"
+          ],
+          [
+            "48",
+            "Le licenciement d’un salarié protégé sans autorisation"
+          ],
+          [
+            "49",
+            "L’annulation de l’autorisation de licencier"
+          ]
+        ]
+      },
+      {
+        "titre": "La négociation et l’application des accords collectifs",
+        "majeures": [
+          [
+            "50",
+            "La convocation des syndicats et la loyauté de la négociation"
+          ],
+          [
+            "51",
+            "La signature majoritaire de l’accord d’entreprise et la consultation des salariés"
+          ],
+          [
+            "52",
+            "L’accord catégoriel"
+          ],
+          [
+            "53",
+            "La négociation sans délégué syndical"
+          ],
+          [
+            "54",
+            "La validité et l’extension de l’accord de branche"
+          ],
+          [
+            "55",
+            "Le rapport entre la loi et l’accord collectif"
+          ],
+          [
+            "56",
+            "Le rapport entre l’accord de branche et l’accord d’entreprise"
+          ],
+          [
+            "57",
+            "Le cumul des avantages et le rapport entre le contrat de travail et l’accord collectif"
+          ],
+          [
+            "58",
+            "La convention collective applicable dans l’entreprise"
+          ],
+          [
+            "59",
+            "Les différences de traitement prévues par un accord collectif"
+          ],
+          [
+            "60",
+            "La fin d’un usage ou d’un engagement unilatéral de l’employeur"
+          ],
+          [
+            "61",
+            "L’interprétation d’une convention collective"
+          ],
+          [
+            "62",
+            "L’action en nullité et l’exception d’illégalité contre un accord collectif"
+          ],
+          [
+            "63",
+            "La révision d’un accord collectif"
+          ],
+          [
+            "64",
+            "La dénonciation d’un accord collectif"
+          ],
+          [
+            "65",
+            "La mise en cause d’un accord collectif après un transfert ou une fusion"
+          ],
+          [
+            "66",
+            "L’obligation d’ouvrir les négociations périodiques"
+          ],
+          [
+            "67",
+            "La décision unilatérale de l’employeur pendant une négociation"
+          ],
+          [
+            "68",
+            "L’accord de performance collective et le refus du salarié"
+          ],
+          [
+            "69",
+            "La rupture conventionnelle collective"
+          ]
+        ]
+      },
+      {
+        "titre": "La grève et les conflits collectifs",
+        "majeures": [
+          [
+            "70",
+            "L’arrêt collectif et total du travail"
+          ],
+          [
+            "71",
+            "Les revendications professionnelles connues de l’employeur"
+          ],
+          [
+            "72",
+            "L’abus du droit de grève"
+          ],
+          [
+            "73",
+            "Le salaire et les primes des grévistes"
+          ],
+          [
+            "74",
+            "La faute lourde du gréviste et la nullité de la sanction"
+          ],
+          [
+            "75",
+            "Le piquet de grève et l’occupation des locaux"
+          ],
+          [
+            "76",
+            "Le remplacement des grévistes et la fermeture de l’entreprise"
+          ],
+          [
+            "77",
+            "Le salaire des non-grévistes et la responsabilité civile pendant la grève"
+          ],
+          [
+            "78",
+            "La grève dans les services publics, le préavis et la réquisition"
+          ],
+          [
+            "79",
+            "La conciliation, la médiation, l’arbitrage et l’accord de fin de conflit"
+          ]
+        ]
+      },
+      {
+        "titre": "Le danger au travail et l’inaptitude",
+        "majeures": [
+          [
+            "80",
+            "Le droit de retrait face à un danger grave et imminent"
+          ],
+          [
+            "81",
+            "La contestation de l’avis d’inaptitude"
+          ],
+          [
+            "82",
+            "Le reclassement du salarié inapte et la consultation du comité"
+          ],
+          [
+            "83",
+            "La reprise du paiement du salaire après l’avis d’inaptitude"
+          ],
+          [
+            "84",
+            "La faute de l’employeur et l’inaptitude du salarié"
+          ]
+        ]
+      }
+    ]
   }
 }

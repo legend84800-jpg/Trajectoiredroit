@@ -207,6 +207,7 @@ const VISUELS = {
   "maj-societes-l3-s1": "assets/majeures/societes-l3s1-couleur.webp",
   "maj-societes-l3-s2": "assets/majeures/societes-l3s2-couleur.webp",
   "maj-travail-l3-s1": "assets/majeures/travail-l3s1-couleur.webp",
+  "maj-travail-l3-s2": "assets/majeures/travail-l3s2-couleur.webp",
   "pack-cas-pratiques-l1": "assets/covers/exercices-20260923/pack-cas-pratiques-l1.webp?v=f78444e2",
   "pack-cas-pratiques-l1-revision": "assets/covers/exercices-20260923/pack-cas-pratiques-l1.webp?v=f78444e2",
   "pack-cas-pratiques-l2": "assets/covers/exercices-20260923/pack-cas-pratiques-l2.webp?v=ad5b22bf",

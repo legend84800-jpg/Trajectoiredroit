@@ -105,9 +105,10 @@ test("chaque matière du quiz renvoie à des supports disponibles", () => {
       continue;
     }
 
-    // Le droit du travail S2 est vendu depuis le 23/12/2026 avec sa seule fiche complète.
+    // Le droit du travail S2 est vendu depuis le 23/12/2026 avec sa fiche complète et ses majeures.
     if (!matiere.guide) {
       assert.equal(matiere.fiche, "fiche-travail-l3-s2");
+      assert.equal(matiere.majeure, "maj-travail-l3-s2");
       assert.equal(matiere.arretsDansFiche, true);
       continue;
     }
@@ -217,12 +218,15 @@ test("le quiz ouvre les majeures de droit des sociétés du S2 pour les cas prat
   assert.match(resultat.cta, /Voir les majeures préparées du S2/);
 });
 
-test("le quiz propose la fiche de droit du travail du S2", () => {
+test("le quiz propose la fiche et les majeures de droit du travail du S2", () => {
   const travailS2 = "Droit du travail (S2)";
   const comprendre = quiz().repondre("L3", travailS2, "Comprendre et apprendre tout le cours");
   assert.match(comprendre.cta, /data-tjd-produit="fiche-travail-l3-s2"/);
   const arrets = quiz().repondre("L3", travailS2, "Connaître les arrêts par cœur");
   assert.match(arrets.cta, /href="formations\.html#fiche-travail-l3-s2"/);
+  const cas = quiz().repondre("L3", travailS2, "Avoir plus de 15/20 en cas pratique et en commentaire");
+  assert.equal(cas.titre, "Les majeures préparées");
+  assert.ok(cas.cta.includes('href="majeures-preparees.html?niveau=l3#maj-travail-l3-s2"'));
 });
 
 test("le quiz propose les cas pratiques corrigés du S2 pour réviser", () => {

@@ -108,7 +108,7 @@ test("les séries des packs de majeures ouvrent leur carte publique dans la bonn
       liens++;
     }
   }
-  assert.equal(liens, 19);
+  assert.equal(liens, 20);
 });
 
 test("les fiches incluses dans les quatre packs ouvrent leur propre sommaire", () => {

@@ -161,7 +161,7 @@ test('les semestres universitaires 3 à 6 retrouvent le bon niveau et le bon sem
 });
 
 test('les majeures de droit administratif ouvrent la carte du semestre demandé', () => {
-  assert.equal(index.filter((entree) => entree.c === 'Majeures préparées').length, 23);
+  assert.equal(index.filter((entree) => entree.c === 'Majeures préparées').length, 24);
   for (const [semestre, requetes] of [
     ['s1', ['majeures droit administratif S1', 'Droit administratif S1 majeures préparées']],
     ['s2', ['majeure préparée en droit administratif L2-S2', 'majeures droit administratif licence 2 semestre 2']],
