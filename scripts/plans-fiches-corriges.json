@@ -1539,7 +1539,7 @@
   },
   "commentaire-arret-biens-l2": {
     "sommaires": [
-      "2c5ffe8407a9-p001.webp"
+      "785d04a4479b-p002.webp"
     ],
     "groupes": [
       {
@@ -1579,28 +1579,28 @@
           ],
           [
             "",
-            "Cass. 3e civ., 31 octobre 2012 (Maison de la Poésie) · Le droit réel de jouissance spéciale"
+            "Cass. 3e civ., 31 octobre 2012 (Maison de Poésie) · Le droit réel de jouissance spéciale"
           ],
           [
             "",
-            "Cass. 3e civ., 6 juin 2019 · La constitution et l’exercice des servitudes"
+            "Cass. 3e civ., 6 juin 2019 · La servitude et l’usage exclusif d’une pièce"
           ]
         ]
       }
     ],
-    "pages": 107,
+    "pages": 94,
     "nombre": 10,
     "debuts": [
       4,
-      14,
-      25,
-      35,
-      43,
-      52,
+      12,
+      21,
+      29,
+      37,
+      45,
+      53,
       61,
-      70,
-      81,
-      94
+      71,
+      83
     ]
   },
   "commentaire-arret-contrats-l2-s1": {
