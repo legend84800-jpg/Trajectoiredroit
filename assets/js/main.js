@@ -222,7 +222,7 @@ window.tjdDialogues = (function () {
     modal.id = 'apercuModal';
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
-    modal.setAttribute('aria-labelledby', 'apercuTitle');
+    modal.setAttribute('aria-labelledby', 'apercuTitle apercuSub');
     modal.setAttribute('tabindex', '-1');
     modal.innerHTML =
       '<div class="apercu-panel">' +
@@ -457,10 +457,19 @@ window.tjdDialogues = (function () {
       if (!Array.isArray(legendes)) legendes = [];
       var titre = btn.getAttribute('data-apercu-title') || 'Aperçu';
       var liste = btn.getAttribute('data-titre-liste');
-      document.getElementById('apercuTitle').textContent = modelePlan
-        ? (liste ? liste + ' · ' + titre : 'Plan · ' + titre) : titre;
+      /* La matière reste seule en grand. L’année, le semestre et le format passent
+         sur une petite ligne dessous, pour rester lisibles sur un téléphone. */
+      var morceaux = titre.split(' · ');
+      if (morceaux.length === 1) {
+        var annee = titre.match(/^(.+?) (L[123](?: .*)?)$/);
+        if (annee) morceaux = [annee[1], annee[2]];
+      }
+      var details = morceaux.slice(1);
+      if (modelePlan) details.push(liste || 'Plan');
+      var complement = btn.getAttribute('data-apercu-sub')?.trim();
+      document.getElementById('apercuTitle').textContent = morceaux[0];
       var sousTitre = document.getElementById('apercuSub');
-      sousTitre.textContent = btn.getAttribute('data-apercu-sub')?.trim() || '';
+      sousTitre.textContent = [details.join(' · '), complement].filter(Boolean).join('\n');
       sousTitre.hidden = !sousTitre.textContent;
       document.getElementById('apercuPrice').textContent = btn.getAttribute('data-apercu-price') || '';
       reglerAchatApercu(document.getElementById('apercuCta'), btn);

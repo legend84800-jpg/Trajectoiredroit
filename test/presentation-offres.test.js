@@ -24,7 +24,7 @@ test("les titres d’aperçu correspondent au produit et au niveau de la carte",
   const titresParAncre = {
     "cas-pratique-penal-general-l1-s2": "Cas pratiques corrigés de droit pénal général · L1 S2",
     "maj-penal-l3-s1-infraction": "Droit pénal général · L’infraction et la responsabilité pénale · L3 S1 · Majeures préparées",
-    "maj-penal-l3-s1-peines": "Droit pénal général · L’infraction, la responsabilité pénale et les peines · L3 S1 · Majeures préparées",
+    "maj-penal-l3-s1-peines": "Droit pénal général · L3 S1 · Majeures préparées",
   };
   let controles = 0;
   for (const fichier of fs.readdirSync(ROOT).filter((f) => f.endsWith(".html"))) {

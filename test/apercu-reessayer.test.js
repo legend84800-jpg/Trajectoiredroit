@@ -116,7 +116,8 @@ function environnement({ recommandation = false, plan = false } = {}) {
 
 test('le plan est lisible au clavier puis laisse place aux pages de l’aperçu', () => {
   const { declencheur, document, images, noeuds, modal, focus } = environnement({ plan: true });
-  assert.equal(noeuds.apercuTitle.textContent, 'Plan · Droit des personnes');
+  assert.equal(noeuds.apercuTitle.textContent, 'Droit des personnes');
+  assert.equal(noeuds.apercuSub.textContent, 'Plan');
   assert.equal(noeuds.apercuImgs.children[0].textContent, 'La personnalité juridique');
   assert.equal(noeuds.apercuImgs.getAttribute('tabindex'), '0');
   assert.equal(noeuds.apercuCta.getAttribute('data-tjd-produit'), 'maj-personnes-l1');
@@ -130,6 +131,20 @@ test('le plan est lisible au clavier puis laisse place aux pages de l’aperçu'
   assert.equal(noeuds.apercuImgs.getAttribute('tabindex'), null);
   assert.equal(noeuds.apercuImgs.children.length, images.length);
   assert.equal(modal.querySelector('.apercu-hint').hidden, false);
+});
+
+test('la matière reste seule en grand, l’année et le format passent dessous', () => {
+  const { declencheur, document, noeuds } = environnement();
+  for (const [titre, matiere, details] of [
+    ['Droit pénal général · L3 S1 · Majeures préparées', 'Droit pénal général', 'L3 S1 · Majeures préparées'],
+    ['Cas pratiques corrigés Droit commercial L2 et L3 S1', 'Cas pratiques corrigés Droit commercial', 'L2 et L3 S1'],
+  ]) {
+    document.emettre('keydown', { key: 'Escape' });
+    declencheur.setAttribute('data-apercu-title', titre);
+    declencheur.emettre('click');
+    assert.equal(noeuds.apercuTitle.textContent, matiere);
+    assert.equal(noeuds.apercuSub.textContent, details);
+  }
 });
 
 test('la modale masque le sous-titre vide et retrouve le texte informatif à l’ouverture suivante', () => {
