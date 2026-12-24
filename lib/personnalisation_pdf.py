@@ -822,14 +822,21 @@ def _ajouter_xmp(writer: PdfWriter, fields: dict[str, str]) -> None:
     writer._root_object[NameObject("/Metadata")] = writer._add_object(flux)
 
 
+# Noms de support imprimés sur les couvertures en couleur.
+SUPPORTS_EN_COULEUR = (
+    "fiche complète", "majeures préparées", "cas pratiques corrigés", "commentaires d'arrêt",
+    "dissertations corrigées", "fiches d'arrêt", "fiches de citations", "qcm corrigés", "flashcards",
+)
+
+
 def _couverture_en_couleur(page) -> bool:
     """Vrai sur la couverture en couleur, même si une réécriture du PDF a perdu sa marque."""
     if "/TJDCouverture" in page:
         return True
-    texte = " ".join((page.extract_text() or "").split()).lower()
+    texte = " ".join((page.extract_text() or "").split()).lower().replace("’", "'")
     return (
         len(texte) < 320
-        and ("fiche complète" in texte or "majeures préparées" in texte)
+        and any(support in texte for support in SUPPORTS_EN_COULEUR)
         and "interdite et passible de poursuites" in texte
         and "la nouvelle école du droit" not in texte
         and "site web" not in texte

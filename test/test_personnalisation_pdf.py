@@ -361,7 +361,14 @@ class PersonnalisationPdfTest(unittest.TestCase):
         mention = " Toute reproduction est interdite et passible de poursuites"
         self.assertTrue(_couverture_en_couleur(Page("FICHE COMPLÈTE\nDroit des biens" + mention)))
         self.assertTrue(_couverture_en_couleur(Page("Droit des biens MAJEURES PRÉPARÉES" + mention)))
+        self.assertTrue(_couverture_en_couleur(Page("Droit des biens CAS PRATIQUES CORRIGÉS" + mention)))
+        self.assertTrue(_couverture_en_couleur(Page("Droit des biens FICHES D’ARRÊT" + mention)))
+        self.assertTrue(_couverture_en_couleur(Page("Droit des biens QCM CORRIGÉS" + mention)))
         self.assertFalse(_couverture_en_couleur(Page("Fiche d'arrêt" + mention)))
+        self.assertFalse(_couverture_en_couleur(Page(
+            "Flashcards de révision Site web : TrajectoireDroit com" + mention)))
+        self.assertFalse(_couverture_en_couleur(Page(
+            "La nouvelle école du droit Fiches d'arrêt Droit des biens" + mention)))
         self.assertFalse(_couverture_en_couleur(Page("Fiche complète " + "cours " * 80 + mention)))
 
     def test_chaque_telechargement_signe_la_meme_copie_dans_le_stockage_prive(self):
