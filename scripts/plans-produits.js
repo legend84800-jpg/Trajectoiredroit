@@ -1,9 +1,9 @@
 const majeures = require('./plans-majeures.json');
 const fichesEtCorriges = require('./plans-fiches-corriges.json');
 // Les éditions d'un même support ont le même plan.
-for (const [id, { editionDe }] of Object.entries(require('../api/_produits'))) {
+for (const [id, { editionDe, sansCarte }] of Object.entries(require('../api/_produits'))) {
   for (const liste of [majeures, fichesEtCorriges]) {
-    if (editionDe && liste[editionDe]) liste[id] = liste[editionDe];
+    if (editionDe && !sansCarte && liste[editionDe]) liste[id] = liste[editionDe];
   }
 }
 const plans = { ...majeures, ...fichesEtCorriges };

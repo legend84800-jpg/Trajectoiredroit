@@ -1047,8 +1047,12 @@ for (const [origine, id, nom, annee] of [
   ...editions("fiche-penal-general-l1", "Fiche complète Droit pénal général", PENAL_GENERAL),
   ...editions("flashcards-qcm-penal-general-l1", "Flashcards + QCM Droit pénal général", PENAL_GENERAL),
   ...editions("cas-pratique-penal-general-l1", "Cas pratiques corrigés Droit pénal général", PENAL_GENERAL),
-  ...editions("fiche-arret-penal", "Fiches d'arrêt Droit pénal", PENAL_GENERAL.slice(1)),
-].map(([base, fin, nom, annee]) => [base, base.replace(/-l1$/, "") + "-" + fin, nom, annee]).concat([
+  ...editions("fiche-arret-penal", "Fiches d'arrêt Droit pénal", PENAL_GENERAL),
+  ...editions("commentaire-arret-penal-l2-s1", "Commentaires d'arrêt Droit pénal", [PENAL_GENERAL[0], PENAL_GENERAL[3]]),
+  ...editions("cas-pratique-penal-l2-s1", "Cas pratiques corrigés Droit pénal", [PENAL_GENERAL[0], PENAL_GENERAL[3]]),
+].map(([base, fin, nom, annee]) => [base, base.replace(/-l1$|-l2-s1$/, "") + "-" + fin, nom, annee]).concat([
+  ["maj-penal-l2-s1", "maj-penal-l1-s2-infraction", "Majeures préparées Droit pénal général L1 S2 · L’infraction et la responsabilité pénale", "L1 S2"],
+  ["maj-penal-l2-s2", "maj-penal-l1-s2-peines", "Majeures préparées Droit pénal général L1 S2 · L’infraction, la responsabilité pénale et les peines", "L1 S2"],
   ["maj-penal-l2-s1", "maj-penal-l3-s1-infraction", "Majeures préparées Droit pénal général L3 S1 · L’infraction et la responsabilité pénale", "L3 S1"],
   ["maj-penal-l2-s2", "maj-penal-l3-s1-peines", "Majeures préparées Droit pénal général L3 S1 · L’infraction, la responsabilité pénale et les peines", "L3 S1"],
   ["maj-biens-l2", "maj-biens-l3", "Majeures préparées Droit des biens", "L3 S1"],
@@ -1061,6 +1065,22 @@ for (const [origine, id, nom, annee] of [
     blobs: PRODUITS[origine].blobs.map((fichier) => fichier.replace(origine, id)
       .replace("-plan-l1s2", "-plan-general").replace("-plan-l2s1", "-plan")),
   };
+}
+// Dans les articles de droit pénal, l'étudiant choisit son année (assets/js/annee-etudiant.js).
+// Ces éditions n'ont pas de carte au catalogue, et le pack réunit les fichiers de la même année.
+for (const id of ["fiche-arret-penal-l1-s2", "maj-penal-l1-s2-infraction", "maj-penal-l1-s2-peines", "commentaire-arret-penal-l1-s2",
+  "commentaire-arret-penal-l3-s1", "cas-pratique-penal-l1-s2", "cas-pratique-penal-l3-s1"]) PRODUITS[id].sansCarte = true;
+for (const [fin, annee] of [PENAL_GENERAL[0], PENAL_GENERAL[3]]) {
+  for (const [id, origine, casPratiques, precision] of [
+    ["pack-matiere-penal-general", "pack-matiere-penal-general-l1", "cas-pratique-penal-general", "pénal général"],
+    ["pack-matiere-penal", "pack-matiere-penal-l2-revision", "cas-pratique-penal", "pénal"],
+  ]) {
+    PRODUITS[`${id}-${fin}`] = {
+      ...PRODUITS[origine], nom: `Pack Droit ${precision} ${annee} complet (fiche + flashcards + arrêts + cas pratique)`,
+      editionDe: origine, annee, sansCarte: true,
+      blobs: ["fiche-penal-general", "flashcards-qcm-penal-general", "fiche-arret-penal", casPratiques].flatMap((c) => PRODUITS[`${c}-${fin}`].blobs),
+    };
+  }
 }
 
 Object.assign(PRODUITS, require("./_audio-video").construireProduits(PRODUITS));

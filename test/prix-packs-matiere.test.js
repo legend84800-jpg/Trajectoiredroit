@@ -5,7 +5,7 @@ const path = require("node:path");
 const PRODUITS = require("../api/_produits");
 const { MATIERES } = require("../scripts/mapping-matieres");
 
-const enVente = Object.keys(PRODUITS).filter((id) => id.startsWith("pack-matiere-") && !PRODUITS[id].venteSuspendue);
+const enVente = Object.keys(PRODUITS).filter((id) => id.startsWith("pack-matiere-") && !PRODUITS[id].venteSuspendue && !PRODUITS[id].sansCarte);
 const ancienPackPenal = "pack-matiere-penal-l2";
 
 test("les quatorze packs matière affichent et facturent 29,98 €", () => {

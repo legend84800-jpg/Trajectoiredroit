@@ -210,7 +210,7 @@ test('les commentaires et dissertations en vente ont chacun une offre indexée a
     ['commentaire-arret-', 'Commentaires d’arrêt corrigés'],
     ['dissertation-', 'Dissertations corrigées'],
   ]) {
-    const produits = Object.entries(PRODUITS).filter(([id, produit]) => id.startsWith(prefixe) && !produit.venteSuspendue);
+    const produits = Object.entries(PRODUITS).filter(([id, produit]) => id.startsWith(prefixe) && !produit.venteSuspendue && !produit.sansCarte);
     const offres = index.filter((entree) => entree.c === categorie);
     assert.ok(produits.length > 0);
     assert.deepEqual(offres.map((offre) => offre.u).sort(), produits.map(([id]) => '/corriges.html#' + id).sort());
@@ -276,7 +276,7 @@ test('la recherche retrouve les fiches d’arrêt de la matière et du semestre 
 
 test('les fiches d’arrêt vendues à l’unité ouvrent chacune leur carte publique', () => {
   const fichesArret = index.filter((page) => page.c === 'Fiches d’arrêt');
-  const produitsActifs = Object.keys(PRODUITS).filter((produit) => produit.startsWith('fiche-arret-') && !PRODUITS[produit].venteSuspendue);
+  const produitsActifs = Object.keys(PRODUITS).filter((produit) => produit.startsWith('fiche-arret-') && !PRODUITS[produit].venteSuspendue && !PRODUITS[produit].sansCarte);
   const destinations = produitsActifs.filter((id) => id !== 'fiche-arret-penal-l2-s1').map((id) => '/revisions.html#' + id);
   assert.deepEqual(fichesArret.map((page) => page.u).sort(), destinations.sort());
 });
