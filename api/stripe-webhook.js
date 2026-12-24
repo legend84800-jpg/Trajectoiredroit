@@ -109,7 +109,7 @@ const { creerRemisePostAchat } = require("./_remise-post-achat");
 // que la matière, affichée dans Brevo pour cibler une campagne par matière.
 function deduireMatiere(nomProduit) {
   return nomProduit
-    .replace(/^(Fiche complète|Cours complet|Majeures préparées|Fiches d'arrêt|Fiche de citations|Flashcards \+ QCM|Commentaires d'arrêt|Cas pratiques corrigés|Dissertations corrigées|Pack)\s*/i, "")
+    .replace(/^(Fiche complète|Cours complet|Majeures préparées|Fiches d'arrêt|Fiche de citations|Flashcards(?: \+ QCM)?|Commentaires d'arrêt|Cas pratiques corrigés|Dissertations corrigées|Pack)\s*/i, "")
     .replace(/\s*\(.*$/, "")
     .replace(/\s*complet$/i, "")
     .trim();

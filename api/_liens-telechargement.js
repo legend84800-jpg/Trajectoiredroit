@@ -117,7 +117,7 @@ function construireLiensTelechargement(
       const matiere = match && PRODUITS[match[1]];
       if (matiere) {
         const format = match[2] === "qcm" ? "le QCM corrigé" : suffixes[match[2]];
-        nom = `${format} · ${matiere.nom.replace(/^Flashcards \+ QCM /, "")}`;
+        nom = `${format} · ${matiere.nom.replace(/^Flashcards(?: \+ QCM)? /, "")}`;
       }
     }
     if ((estVideo || estAudio) && composant?.nom?.startsWith("Podcasts et vidéos ")) {

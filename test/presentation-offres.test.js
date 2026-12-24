@@ -237,7 +237,7 @@ test("les packs de corrigés et de révision comptent des documents plutôt que 
       const noms = PRODUITS[id].blobs.map((u) => u.split("/").pop());
       const cartes = id.startsWith("pack-flashcards-qcm");
       const principaux = noms.filter((f) => cartes ? /-flashcards\.pdf$/.test(f) : /\.pdf$/.test(f) && !/-plan|-cartesmentales|-textes-des-arrets/.test(f));
-      const unit = cartes && id !== "pack-flashcards-qcm-l3" ? "séries" : cartes ? "matières" : "PDF";
+      const unit = cartes ? "séries" : "PDF";
       assert.ok(carte.includes(`<span>${principaux.length} ${unit}</span>`), `${fichier}, ${id}`);
     }
   }

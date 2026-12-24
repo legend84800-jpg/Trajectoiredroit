@@ -34,7 +34,7 @@ function synchroniserPrixQcm(html) {
     const balise = attributs.replace(/\sdata-qcm-prix-centimes="[^"]*"/g, "");
     // La carte L2 S1 du pénal général garde son identifiant et vend son édition L2 S1.
     const vendu = contenu.match(/data-tjd-produit="([^"]+)"/)?.[1];
-    if (!vendu || (vendu !== id && PRODUITS[vendu]?.editionDe !== id) || !produit || produit.venteSuspendue || produit.editionDe || !Number.isSafeInteger(produit.prix) || produit.prix <= 0) {
+    if (!vendu || (vendu !== id && PRODUITS[vendu]?.editionDe !== id) || !produit || produit.venteSuspendue || produit.editionDe || !produit.blobs.some((fichier) => fichier.endsWith("-qcm.pdf")) || !Number.isSafeInteger(produit.prix) || produit.prix <= 0) {
       return `<article${balise}>${contenu}</article>`;
     }
     return `<article${balise} data-qcm-prix-centimes="${produit.prix}">${contenu}</article>`;

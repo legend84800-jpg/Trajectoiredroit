@@ -48,7 +48,7 @@ for (const [id, produit] of Object.entries(PRODUITS)) {
     if (id.startsWith("flashcards-qcm-") && (role === "qcm" || role === "flashcards")) {
       const format = role === "qcm" ? "QCM" : "Flashcards";
       GROUPES[support] = format;
-      SUPPORTS[support] = produit.nom.replace(/^Flashcards \+ QCM/, format);
+      SUPPORTS[support] = produit.nom.replace(/^Flashcards(?: \+ QCM)?/, format);
     } else if (annexe) {
       const [titre, groupe] = annexe;
       GROUPES[support] = groupe;
