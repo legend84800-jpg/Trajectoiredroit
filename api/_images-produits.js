@@ -1,7 +1,7 @@
 // Visuels existants du site, associés aux produits affichés dans Stripe Checkout.
 const VISUELS = {
   "cas-pratique-biens-l2": "assets/covers/exercices-20260923/cas-pratique-biens-l2.webp",
-  "cas-pratique-commercial-l2-s1": "assets/covers/exercices-20260923/cas-pratique-commercial.webp",
+  "cas-pratique-commercial-l2-s1": "assets/covers/exercices-20260923/cas-pratique-commercial-l2.webp",
   "cas-pratique-commercial-l3-s1": "assets/covers/exercices-20260923/cas-pratique-commercial.webp",
   "cas-pratique-commercial-l3-s2": "assets/covers/exercices-20260923/cas-pratique-commercial-l3-s2.webp",
   "cas-pratique-contrats-l2-s1": "assets/covers/exercices-20260923/cas-pratique-contrats-l2-s1.webp",
@@ -159,7 +159,7 @@ const VISUELS = {
   "fiche-arret-travail-l3-s1": "assets/covers/fiche-arret-travail-l3-s1.webp?v=collection-graphique-20260921",
   "fiche-arret-procedure-civile-l3-s1": "assets/covers/fiche-arret-procedure-civile-l3-s1.webp?v=collection-graphique-20261115",
   "fiche-biens-l2": "assets/covers/fiche-biens-l2.webp?v=dossier-universitaire-20260915",
-  "fiche-commercial-l2-s1": "assets/covers/fiche-commercial.webp",
+  "fiche-commercial-l2-s1": "assets/covers/fiche-commercial-l2.webp",
   "fiche-commercial-l3-s1": "assets/covers/fiche-commercial.webp",
   "fiche-constit-l1-s1": "assets/covers/fiche-constit-l1-s1.webp?v=dossier-universitaire-20260915",
   "fiche-constit-l1-s2": "assets/covers/fiche-constit-l1-s2.webp?v=dossier-universitaire-20260915",
@@ -213,7 +213,7 @@ const VISUELS = {
   "flashcards-qcm-travail-l3-s2": "assets/covers/flashcards-qcm-travail-l3-s2-collection.webp?v=collection-20261224b",
   "maj-biens-l2": "assets/majeures/biens-couleur.webp",
   "maj-biens-l3": "assets/majeures/biens-l3-s1-couleur.webp",
-  "maj-commercial-l2-s1": "assets/majeures/commercial-couleur.webp",
+  "maj-commercial-l2-s1": "assets/majeures/commercial-l2-couleur.webp",
   "maj-commercial-l3-s1": "assets/majeures/commercial-couleur.webp",
   "maj-contrats-l2-s1": "assets/majeures/contrats-l2s1-couleur.webp",
   "maj-contrats-speciaux-l3": "assets/majeures/contrats-speciaux-l3s1-couleur.webp",

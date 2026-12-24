@@ -27,6 +27,8 @@
       var label = document.createElement('label');
       label.htmlFor = radio.id;
       label.textContent = 'S' + carte.semestre;
+      label.dataset.choix = label.textContent;
+      carte.article.dataset.periode = label.textContent;
       choix.append(radio, label);
       radio.addEventListener('change', function () {
         var garderFocus = choix.contains(document.activeElement);
@@ -90,6 +92,7 @@
         var label = document.createElement('label');
         label.htmlFor = radio.id;
         label.textContent = option.texte;
+        label.dataset.choix = option.texte;
         rangee.append(radio, label);
         radio.addEventListener('change', function () {
           var garderFocus = choix.contains(document.activeElement);
@@ -114,6 +117,7 @@
     rangeeAnnees.element.setAttribute('aria-label', titre + ' · Année');
     var rangeesSemestres = annees.filter(function (annee) { return annee.cartes.length > 1; }).map(function (annee) {
       var rangee = creerRangee('Semestre', annee.cartes.map(function (carte) {
+        carte.article.dataset.periode = 'S' + carte.semestre;
         return { texte: 'S' + carte.semestre, cartes: [carte] };
       }));
       rangee.element.setAttribute('aria-label', titre + ' ' + annee.texte + ' · Semestre');

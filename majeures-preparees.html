@@ -69,7 +69,7 @@
     <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
   <link rel="stylesheet" href="assets/style.css?v=691a3d74">
   <link rel="stylesheet" href="assets/css/acces-catalogue.css?v=4530186e">
-  <link rel="stylesheet" href="assets/css/catalogue-semestres.css?v=a8971fdb">
+  <link rel="stylesheet" href="assets/css/catalogue-semestres.css?v=fd629e92">
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
   <script>
@@ -583,7 +583,7 @@
             </div>
           </article>
 
-          <article id="maj-biens-l2" tabindex="-1" class="card card--product fade-in" data-niveau="L2">
+          <article id="maj-biens-l2" data-catalogue-annees="maj-biens" data-catalogue-semestre="1" tabindex="-1" class="card card--product fade-in" data-niveau="L2">
             <div class="product__thumb has-cover"><span class="badge badge--format">Majeure préparée</span><img src="assets/majeures/biens-l2-couleur.webp?v=photo-20261224" alt="Majeures préparées de droit des biens pour la L2" loading="lazy"></div>
             <div class="product__body">
               <h3 class="product__title">Droit des biens</h3>
@@ -593,7 +593,7 @@
             </div>
           </article>
 
-          <article id="maj-biens-l3" tabindex="-1" class="card card--product fade-in" data-niveau="L3" data-catalogue-produit="maj-biens-l3">
+          <article id="maj-biens-l3" data-catalogue-annees="maj-biens" data-catalogue-semestre="1" tabindex="-1" class="card card--product fade-in" data-niveau="L3" data-catalogue-produit="maj-biens-l3">
             <div class="product__thumb has-cover"><span class="badge badge--format">Majeure préparée</span><img src="assets/majeures/biens-l3-s1-couleur.webp?v=photo-20261224" alt="Majeures préparées de droit des biens pour la L3 S1" loading="lazy"></div>
             <div class="product__body">
               <h3 class="product__title">Droit des biens</h3>
@@ -603,8 +603,8 @@
             </div>
           </article>
 
-          <article id="maj-commercial-l2-s1" data-catalogue-produit="maj-commercial-l2-s1" tabindex="-1" class="card card--product fade-in" data-niveau="L2">
-            <div class="product__thumb has-cover"><span class="badge badge--format">Majeure préparée</span><img src="assets/majeures/commercial-couleur.webp?v=photo-20261224" alt="Couverture des majeures préparées de droit commercial" loading="lazy"></div>
+          <article id="maj-commercial-l2-s1" data-catalogue-annees="maj-commercial" data-catalogue-semestre="1" data-catalogue-produit="maj-commercial-l2-s1" tabindex="-1" class="card card--product fade-in" data-niveau="L2">
+            <div class="product__thumb has-cover"><span class="badge badge--format">Majeure préparée</span><img src="assets/majeures/commercial-l2-couleur.webp?v=photo-20261224" alt="Couverture des majeures préparées de droit commercial" loading="lazy"></div>
             <div class="product__body">
               <h3 class="product__title">Droit commercial</h3>
               <div class="product__meta"><span>L2</span><span>·</span><span>S1 ou S2</span><span>·</span><span>41 majeures</span><span>·</span><span>110 pages</span><span>·</span><span>PDF · Cas pratique</span></div>
@@ -613,7 +613,7 @@
             </div>
           </article>
 
-          <article id="maj-commercial-l3-s1" tabindex="-1" class="card card--product fade-in" data-niveau="L3">
+          <article id="maj-commercial-l3-s1" data-catalogue-annees="maj-commercial" data-catalogue-semestre="1" tabindex="-1" class="card card--product fade-in" data-niveau="L3">
             <div class="product__thumb has-cover"><span class="badge badge--format">Majeure préparée</span><img src="assets/majeures/commercial-l3s1-couleur.webp?v=photo-20261224" alt="Droit commercial, majeure preparee, carte Trajectoire Droit" loading="lazy"></div>
             <div class="product__body">
               <h3 class="product__title">Droit commercial</h3>
@@ -881,6 +881,7 @@
 
   <script src="assets/js/main.js?v=dd4b8c20" defer></script>
   <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
+  <script src="assets/js/catalogue-semestres.js?v=5113da44" defer></script>
   <script src="assets/js/filtre-recherche.js?v=803a6641" defer></script>
   <script src="assets/js/achat.js?v=652ea61d" defer></script>
   <script>
@@ -959,8 +960,8 @@
       copie.classList.remove('fade-in', 'hors-niveau');
       copie.hidden = false;
       copie.querySelector('.product__title').textContent = titre;
-      var choix = copie.querySelector('.catalogue-semestres__choix');
-      if (choix) choix.remove();
+      copie.removeAttribute('data-catalogue-annees');
+      copie.querySelectorAll('.catalogue-annees, .catalogue-semestres__choix').forEach(function(choix){ choix.remove(); });
       var vignette = copie.querySelector('.product__thumb');
       if (vignette) vignette.remove();
       choisie.appendChild(copie);

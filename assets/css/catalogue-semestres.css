@@ -78,3 +78,40 @@ html[data-theme="dark"] .catalogue-semestres__choix input:checked + label {
 }
 
 .catalogue-semestres__choix[hidden] { display: none; }
+
+/* Une couleur claire par année et par semestre. Le choix actif prend le fond et le contour,
+   et les repères de la carte reprennent la même couleur. */
+.catalogue-semestres__choix label[data-choix="L1"],
+.catalogue-semestres > article[data-niveau="L1"] { --choix-texte: #256628; --choix-fond: #dcefdd; --choix-bord: #93c297; --choix-repos: #f7fbf7; }
+.catalogue-semestres__choix label[data-choix="L2"],
+.catalogue-semestres > article[data-niveau="L2"] { --choix-texte: #a02344; --choix-fond: #fbe0e7; --choix-bord: #e5a0b3; --choix-repos: #fef8fa; }
+.catalogue-semestres__choix label[data-choix="L3"],
+.catalogue-semestres > article[data-niveau="L3"] { --choix-texte: #1a52a3; --choix-fond: #dbe8fb; --choix-bord: #94b7e6; --choix-repos: #f6f9fe; }
+.catalogue-semestres__choix label[data-choix="S1"],
+.catalogue-semestres > article[data-periode="S1"] .product__periode { --choix-texte: #5f3d94; --choix-fond: #e9e0f6; --choix-bord: #b9a3dc; --choix-repos: #faf8fd; }
+.catalogue-semestres__choix label[data-choix="S2"],
+.catalogue-semestres > article[data-periode="S2"] .product__periode { --choix-texte: #0f6a63; --choix-fond: #d6eeeb; --choix-bord: #8cc7c0; --choix-repos: #f6fbfa; }
+html[data-theme="dark"] .catalogue-semestres__choix label[data-choix="L1"],
+html[data-theme="dark"] .catalogue-semestres > article[data-niveau="L1"] { --choix-texte: #bfe5c1; --choix-fond: #1f4023; --choix-bord: #5f9c65; --choix-repos: transparent; }
+html[data-theme="dark"] .catalogue-semestres__choix label[data-choix="L2"],
+html[data-theme="dark"] .catalogue-semestres > article[data-niveau="L2"] { --choix-texte: #ffc4d2; --choix-fond: #532233; --choix-bord: #b8687f; --choix-repos: transparent; }
+html[data-theme="dark"] .catalogue-semestres__choix label[data-choix="L3"],
+html[data-theme="dark"] .catalogue-semestres > article[data-niveau="L3"] { --choix-texte: #c3dafb; --choix-fond: #1f3a63; --choix-bord: #6d97d1; --choix-repos: transparent; }
+html[data-theme="dark"] .catalogue-semestres__choix label[data-choix="S1"],
+html[data-theme="dark"] .catalogue-semestres > article[data-periode="S1"] .product__periode { --choix-texte: #dccbf5; --choix-fond: #3b2c58; --choix-bord: #957bc0; --choix-repos: transparent; }
+html[data-theme="dark"] .catalogue-semestres__choix label[data-choix="S2"],
+html[data-theme="dark"] .catalogue-semestres > article[data-periode="S2"] .product__periode { --choix-texte: #b5e4de; --choix-fond: #1b423f; --choix-bord: #5fa39c; --choix-repos: transparent; }
+
+.catalogue-semestres__choix label[data-choix] { background: var(--choix-repos); color: var(--choix-texte); }
+
+.catalogue-semestres__choix input:checked + label[data-choix],
+html[data-theme="dark"] .catalogue-semestres__choix input:checked + label[data-choix] {
+  border-color: var(--choix-bord);
+  background: var(--choix-fond);
+  color: var(--choix-texte);
+}
+
+.catalogue-semestres > .card--product[data-niveau] .product__meta span:is(:first-child, .product__periode) {
+  background: var(--choix-fond);
+  color: var(--choix-texte);
+}
