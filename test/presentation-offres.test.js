@@ -126,7 +126,7 @@ test("les fiches incluses dans les quatre packs ouvrent leur propre sommaire", (
       liens++;
     }
   }
-  assert.equal(liens, 46);
+  assert.equal(liens, 48);
 });
 
 test("les présentations générées restent à jour avec le catalogue de livraison", () => {
@@ -136,10 +136,10 @@ test("les présentations générées restent à jour avec le catalogue de livrai
     assert.deepEqual(verifierPrix(html, fichier), [], fichier);
   }
   const licence = presentationPack("pack-complet");
-  assert.equal(licence.nombre, 23);
-  assert.equal(licence.totalPdf, 65);
-  assert.equal(licence.totalUnite, 34477);
-  assert.equal(licence.economie, 48);
+  assert.equal(licence.nombre, 24);
+  assert.equal(licence.totalPdf, 67);
+  assert.equal(licence.totalUnite, 35976);
+  assert.equal(licence.economie, 50);
   assert.match(licence.description, /cartes mentales de 19 fiches/);
   const l2 = presentationPack("pack-l2");
   assert.equal(l2.nombre, 8);

@@ -236,7 +236,7 @@ test('le refus du stockage conserve les filtres et le niveau porté par le lien 
 test('le catalogue de fiches reste cherchable sans accents et avec des mots dans un autre ordre', () => {
   const nom = 'formations.html';
   const cartes = cartesPage(nom);
-  assert.equal(cartes.length, 28, nom);
+  assert.equal(cartes.length, 29, nom);
   const e = environnement({ cartesReelles: cartes, format: 'fiches' });
   e.chercher('penal L2'); const sansAccents = e.visibles();
   assert.ok(sansAccents.length > 0, nom);

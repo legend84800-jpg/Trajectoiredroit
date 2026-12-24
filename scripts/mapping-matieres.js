@@ -164,7 +164,8 @@ const MATIERES = {
   "contrats-speciaux-l3": {
     nom: "Contrats spéciaux L3",
     semestres: [
-      { label: null, id: "fiche-contrats-speciaux-l3", prix: "14,99 €", apercus: ["assets/apercus/contrats-speciaux-l3-zoom.webp", "assets/apercus/contrats-speciaux-l3-1.webp", "assets/apercus/contrats-speciaux-l3-2.webp"] },
+      { label: "Toute l’année", id: "fiche-contrats-speciaux-l3", prix: "14,99 €", apercus: ["assets/apercus/contrats-speciaux-l3-zoom.webp", "assets/apercus/contrats-speciaux-l3-1.webp", "assets/apercus/contrats-speciaux-l3-2.webp"] },
+      { label: "Semestre 2 · du bail à la transaction", id: "fiche-contrats-speciaux-l3-s2", prix: "14,99 €", apercus: ["assets/apercus/nouveautes-20261224/fiche-contrats-speciaux-l3-s2/a368544b7051-p002.webp", "assets/apercus/nouveautes-20261224/fiche-contrats-speciaux-l3-s2/a368544b7051-p003.webp", "assets/apercus/nouveautes-20261224/fiche-contrats-speciaux-l3-s2/a368544b7051-p028.webp", "assets/apercus/nouveautes-20261224/fiche-contrats-speciaux-l3-s2/a368544b7051-p148.webp"] },
     ],
     // Bloc vide corrigé le 12/09/2026 (audit qualité, proposition 7.7) : le
     // produit existait déjà en vente, invisible sur cette page à trafic SEO.

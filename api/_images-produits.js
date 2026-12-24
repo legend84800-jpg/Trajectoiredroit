@@ -165,6 +165,7 @@ const VISUELS = {
   "fiche-constit-l1-s2": "assets/covers/fiche-constit-l1-s2.webp?v=dossier-universitaire-20260915",
   "fiche-contrats-l2-s1": "assets/covers/fiche-contrats-l2-s1.webp?v=dossier-universitaire-20260915",
   "fiche-contrats-speciaux-l3": "assets/covers/fiche-contrats-speciaux-l3.webp?v=dossier-universitaire-20260915",
+  "fiche-contrats-speciaux-l3-s2": "assets/covers/fiche-contrats-speciaux-l3-s2.webp",
   "fiche-da-l2-s1": "assets/covers/fiche-da-l2-s1.webp?v=dossier-universitaire-20260915",
   "fiche-da-l2-s2": "assets/covers/fiche-da-l2-s2.webp?v=dossier-universitaire-20260915",
   "fiche-famille-l1-s2": "assets/covers/fiche-famille-l1-s2.webp?v=dossier-universitaire-20260915",

@@ -5,6 +5,8 @@ const PRODUITS = {
   // Fiche complète – 14,99 €
   "fiche-travail-l3-s2": { nom: "Fiche complète Droit du travail L3 S2", prix: 1499, blobs: ["r2://tjd/fiche-travail-l3-s2.pdf",
       "r2://tjd/fiche-travail-l3-s2-plan.pdf"] },
+  "fiche-contrats-speciaux-l3-s2": { nom: "Fiche complète Contrats spéciaux L3 S2", prix: 1499, blobs: ["r2://tjd/fiche-contrats-speciaux-l3-s2.pdf",
+      "r2://tjd/fiche-contrats-speciaux-l3-s2-plan.pdf"] },
   "fiche-societes-l3-s2": { nom: "Fiche complète Droit des sociétés L3 S2", prix: 1499, blobs: ["r2://tjd/fiche-societes-l3-s2.pdf",
       "r2://tjd/fiche-societes-l3-s2-plan.pdf"] },
   "fiche-da-l2-s1": { nom: "Fiche complète Droit administratif L2 S1", prix: 1499, blobs: ["r2://tjd/fiche-da-l2-s1.pdf",
@@ -727,7 +729,7 @@ const PRODUITS = {
     ],
   },
   "pack-l3": {
-    nom: "Pack Fiches L3 (7 fiches)",
+    nom: "Pack Fiches L3 (8 fiches)",
     prix: 6500,
     blobs: [
       "r2://tjd/fiche-commercial-l3-s1.pdf",
@@ -749,10 +751,12 @@ const PRODUITS = {
       "r2://tjd/fiche-societes-l3-s2-plan.pdf",
       "r2://tjd/fiche-travail-l3-s2.pdf",
       "r2://tjd/fiche-travail-l3-s2-plan.pdf",
+      "r2://tjd/fiche-contrats-speciaux-l3-s2.pdf",
+      "r2://tjd/fiche-contrats-speciaux-l3-s2-plan.pdf",
     ],
   },
   "pack-complet": {
-    nom: "Pack Fiches L1+L2+L3 (24 fiches)",
+    nom: "Pack Fiches L1+L2+L3 (25 fiches)",
     prix: 17900,
     blobs: [
       "r2://tjd/fiche-intro-droit-l1.pdf",
@@ -823,6 +827,8 @@ const PRODUITS = {
       "r2://tjd/cours-fiche-philo-droit-l2-s1-plan.pdf",
       "r2://tjd/fiche-travail-l3-s2.pdf",
       "r2://tjd/fiche-travail-l3-s2-plan.pdf",
+      "r2://tjd/fiche-contrats-speciaux-l3-s2.pdf",
+      "r2://tjd/fiche-contrats-speciaux-l3-s2-plan.pdf",
     ],
   },
 
@@ -1035,7 +1041,7 @@ for (const [packId, penalId] of [
 const fichiersPenalS1 = new Set(PRODUITS["fiche-penal-l2-s1"].blobs);
 for (const [id, nom] of [
   ["pack-l2", "Pack Fiches L2 (8 fiches)"],
-  ["pack-complet", "Pack Licence complète (23 fiches)"],
+  ["pack-complet", "Pack Licence complète (24 fiches)"],
   ["pack-matiere-penal-l2", PRODUITS["pack-matiere-penal-l2"].nom],
 ]) {
   const pack = PRODUITS[id];

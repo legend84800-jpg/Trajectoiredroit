@@ -106,6 +106,10 @@ test("chaque matière du quiz renvoie à des supports disponibles", () => {
     }
 
     // Le droit du travail S2 est vendu depuis le 23/12/2026 avec sa fiche complète et ses majeures.
+    if (matiere.fiche === "fiche-contrats-speciaux-l3-s2") {
+      assert.equal(matiere.arretsDansFiche, true);
+      continue;
+    }
     if (!matiere.guide) {
       assert.equal(matiere.fiche, "fiche-travail-l3-s2");
       assert.equal(matiere.majeure, "maj-travail-l3-s2");

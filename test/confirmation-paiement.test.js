@@ -656,8 +656,8 @@ test("les fiches d’un pack annuel sont rangées par matière avec leurs liens 
     ["pack-l2-revision", 8, 22],
     ["pack-l2", 9, 25],
     ["pack-l1-revision", 8, 24],
-    ["pack-l3", 7, 19],
-    ["pack-complet-revision", 23, 65],
+    ["pack-l3", 8, 21],
+    ["pack-complet-revision", 24, 67],
   ]) {
     const { donnees } = await apiFactice(donneesStripe({
       payment_status: "paid", amount_total: 7900, metadata: { produitIds: produitId },
