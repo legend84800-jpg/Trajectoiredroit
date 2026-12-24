@@ -14,6 +14,9 @@ const PAGES = {
   'revisions.html': { 'fiche-arret-penal': 3, 'flashcards-qcm-penal-general': 4 }
 };
 
+// Le pénal de L3 garde un seul recueil au choix, l'autre s'ouvre par son lien direct.
+const edition3 = (cle, niveau, balise) => cle !== 'maj-penal' || niveau !== 'L3' ? '' : / data-catalogue-sur-lien[ >]/.test(balise) ? '-infraction' : '-peines';
+
 test('les éditions d’une même matière tiennent sur une seule carte, avec le bon PDF pour chaque année', () => {
   for (const [page, attendus] of Object.entries(PAGES)) {
     const html = lire(page);
@@ -23,7 +26,7 @@ test('les éditions d’une même matière tiennent sur une seule carte, avec le
       const attribut = nom => balise.match(new RegExp(`(?:^|\\s)${nom}="([^"]*)"`))?.[1];
       const cle = attribut('data-catalogue-annees');
       const annee = `${cle}-${attribut('data-niveau').toLowerCase()}`;
-      const contenu = { Infraction: '-infraction', 'Infraction et peines': '-peines' }[attribut('data-catalogue-libelle')] || '';
+      const contenu = edition3(cle, attribut('data-niveau'), balise);
       const edition = PRODUITS[annee] && cle === 'maj-biens' ? annee : `${annee}-s${attribut('data-catalogue-semestre')}${contenu}`;
       const achats = [...corps.matchAll(/data-tjd-produit="([^"]*)"/g)].map(m => m[1]);
       assert.ok(attribut('id'), `${page}, ${edition}`);

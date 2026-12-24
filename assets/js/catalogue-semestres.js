@@ -110,6 +110,8 @@
       return { element: rangee, options: options };
     }
 
+    // Un recueil « sur lien » (data-catalogue-sur-lien) s'ouvre par son adresse directe, sans bouton de choix.
+    function proposee(carte) { return !carte.article.hasAttribute('data-catalogue-sur-lien'); }
     var annees = [];
     cartes.forEach(function (carte) {
       var annee = annees.find(function (a) { return a.texte === carte.niveau; });
@@ -118,14 +120,14 @@
     });
     var rangeeAnnees = creerRangee('Annee', annees);
     rangeeAnnees.element.setAttribute('aria-label', titre + ' · Année');
-    var rangeesSemestres = annees.filter(function (annee) { return annee.cartes.length > 1; }).map(function (annee) {
-      var rangee = creerRangee('Semestre', annee.cartes.map(function (carte) {
+    var rangeesSemestres = annees.filter(function (annee) {
+      return annee.cartes.filter(proposee).length > 1;
+    }).map(function (annee) {
+      var rangee = creerRangee('Semestre', annee.cartes.filter(proposee).map(function (carte) {
         carte.article.dataset.periode = 'S' + carte.semestre;
-        return { texte: carte.article.dataset.catalogueLibelle || 'S' + carte.semestre, cartes: [carte] };
+        return { texte: 'S' + carte.semestre, cartes: [carte] };
       }));
-      // Deux recueils du même semestre se distinguent par leur contenu (data-catalogue-libelle).
-      var parContenu = annee.cartes.some(function (carte) { return carte.article.dataset.catalogueLibelle; });
-      rangee.element.setAttribute('aria-label', titre + ' ' + annee.texte + (parContenu ? ' · Contenu' : ' · Semestre'));
+      rangee.element.setAttribute('aria-label', titre + ' ' + annee.texte + ' · Semestre');
       rangee.annee = annee;
       return rangee;
     });
@@ -207,7 +209,10 @@
     });
     editions.forEach(function (cartes) {
       if (cartes.length < 2) return;
-      cartes.sort(function (a, b) { return (a.niveau + a.semestre).localeCompare(b.niveau + b.semestre); });
+      cartes.sort(function (a, b) {
+        return a.article.hasAttribute('data-catalogue-sur-lien') - b.article.hasAttribute('data-catalogue-sur-lien')
+          || (a.niveau + a.semestre).localeCompare(b.niveau + b.semestre);
+      });
       var groupe = creerGroupeAnnees(cartes, cartes[0].article.dataset.catalogueTitre || cartes[0].titre.textContent.trim(), apresChoix);
       groupe.articles.forEach(function (article) { groupes.set(article, groupe); });
     });
