@@ -169,7 +169,10 @@ const MATIERES = {
     ],
     // Bloc vide corrigé le 12/09/2026 (audit qualité, proposition 7.7) : le
     // produit existait déjà en vente, invisible sur cette page à trafic SEO.
-    majeures: [{ label: null, id: "maj-contrats-speciaux-l3", prix: "14,99 €" }],
+    majeures: [
+      { label: "Semestre 1 · surtout la vente", id: "maj-contrats-speciaux-l3", prix: "14,99 €" },
+      { label: "Semestre 2 · du bail à la transaction", id: "maj-contrats-speciaux-l3-s2", prix: "14,99 €" },
+    ],
     packMatiere: { id: "pack-matiere-contrats-speciaux-l3", prix: "29,98 €" },
   },
   "relations-internationales-l1": {

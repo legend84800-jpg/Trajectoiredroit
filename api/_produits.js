@@ -72,6 +72,8 @@ const PRODUITS = {
       "r2://tjd/fiche-relations-internationales-l1-cartesmentales.pdf"] },
 
   // Majeures préparées – 14,99 €
+  "maj-contrats-speciaux-l3-s2": { nom: "Majeures préparées Contrats spéciaux L3 S2", prix: 1499, blobs: ["r2://tjd/maj-contrats-speciaux-l3-s2.pdf",
+      "r2://tjd/maj-contrats-speciaux-l3-s2-plan.pdf"] },
   "maj-travail-l3-s2": { nom: "Majeures préparées Droit du travail L3 S2", prix: 1499, blobs: ["r2://tjd/maj-travail-l3-s2.pdf",
       "r2://tjd/maj-travail-l3-s2-plan.pdf"] },
   "maj-societes-l3-s2": { nom: "Majeures préparées Droit des sociétés L3 S2", prix: 1499, blobs: ["r2://tjd/maj-societes-l3-s2.pdf",
@@ -655,7 +657,9 @@ const PRODUITS = {
       "r2://tjd/maj-societes-l3-s2.pdf",
       "r2://tjd/maj-societes-l3-s2-plan.pdf",
       "r2://tjd/maj-travail-l3-s2.pdf",
-      "r2://tjd/maj-travail-l3-s2-plan.pdf"] },
+      "r2://tjd/maj-travail-l3-s2-plan.pdf",
+      "r2://tjd/maj-contrats-speciaux-l3-s2.pdf",
+      "r2://tjd/maj-contrats-speciaux-l3-s2-plan.pdf"] },
   "pack-majeures-l2": { nom: "Pack annuel Majeures préparées L2", prix: 7900, blobs: ["r2://tjd/maj-da-l2-s1.pdf",
       "r2://tjd/maj-da-l2-s1-plan.pdf",
       "r2://tjd/maj-da-l2-s2.pdf",

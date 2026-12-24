@@ -220,6 +220,7 @@ const VISUELS = {
   "maj-commercial-l3-s1": "assets/majeures/commercial-couleur.webp",
   "maj-contrats-l2-s1": "assets/majeures/contrats-l2s1-couleur.webp",
   "maj-contrats-speciaux-l3": "assets/majeures/contrats-speciaux-l3s1-couleur.webp",
+  "maj-contrats-speciaux-l3-s2": "assets/majeures/contrats-speciaux-l3s2-couleur.webp",
   "maj-da-l2-s1": "assets/majeures/administratif-l2s1-couleur.webp",
   "maj-da-l2-s2": "assets/majeures/administratif-l2s2-couleur.webp",
   "maj-dip-l3-s2": "assets/majeures/dip-l3s2-couleur.webp",
