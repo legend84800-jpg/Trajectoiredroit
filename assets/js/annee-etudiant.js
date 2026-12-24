@@ -36,11 +36,12 @@
     [/majeures\/penal-l2s2-couleur\.webp/, 'majeures/penal-infraction-peines-couleur.webp']
   ];
   var BLOCS = '.conversion-offer__card, .article-produit-inline, .sticky-cta-bar, .card';
-  var ANNEE = /(droit pénal(?: général)?(?: ·)?) L2(?:,? (S|semestre )[12])?(?! ?S?\d)/gi;
+  var ANNEE = /(droit pénal(?: général)?(?: corrigé)?(?: ·)?) L2(?:,? (S|semestre )[12])?(?! ?S?\d)/gi;
   var PHRASE = /((?:fiches?|fiche complète) de droit pénal(?: général)?) L2/g;
 
   var annee = 'L2';
   var origines = [];
+  var textesSuivis = [];
 
   function lire(type, cle) { try { return window[type].getItem(cle); } catch (_) { return null; } }
   function valide(v) { return v === 'L1' || v === 'L2' || v === 'L3' ? v : null; }
@@ -75,7 +76,8 @@
     var noeud;
     while ((noeud = parcours.nextNode())) (function (n) {
       motif.lastIndex = 0;
-      if (!motif.test(n.data) && !/exercices du S1/.test(n.data)) return;
+      if (textesSuivis.indexOf(n) !== -1 || (!motif.test(n.data) && !/exercices du S1/.test(n.data))) return;
+      textesSuivis.push(n);
       suivre(function () { return n.data; }, function (v) { if (n.data !== v) n.data = v; }, function (t) { return avecAnnee(t, motif); });
     })(noeud);
   }
@@ -164,29 +166,34 @@
     '.annee-etudiant button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}' +
     '.article-produit-inline .annee-etudiant{margin:8px 0 0}' +
     '.sticky-cta-bar .annee-etudiant{margin:0 0 0 auto}' +
+    '.sticky-cta-bar__text .annee-etudiant{margin:6px 0 0}' +
     '@media(max-width:640px){.article-produit-inline .annee-etudiant{justify-content:center}}' +
-    '@media(max-width:540px){.sticky-cta-bar .annee-etudiant span{display:none}.sticky-cta-bar .annee-etudiant{gap:4px}.sticky-cta-bar .annee-etudiant button{min-width:36px;padding:4px 6px}}';
+    '@media(max-width:540px){.sticky-cta-bar .annee-etudiant{gap:4px}.sticky-cta-bar .annee-etudiant span,.sticky-cta-bar__text:has(.annee-etudiant) small{display:none}.sticky-cta-bar .annee-etudiant button{min-width:40px;min-height:32px;padding:2px 6px}}';
   document.head.appendChild(style);
 
   blocs.forEach(function (bloc) {
     preparer(bloc);
     var choix = bloc.querySelector('.conversion-offer__choices');
-    var texte = bloc.querySelector('.article-produit-inline__body');
+    var texte = bloc.querySelector('.article-produit-inline__body, .sticky-cta-bar__text');
     var achat = bloc.querySelector('[data-tjd-produit]');
     if (texte) texte.appendChild(selecteur());
     else (choix || achat).before(selecteur());
   });
-  // Les phrases de l'article qui présentent la fiche suivent la même année, avec leur lien.
+  // L'étiquette, le titre et l'encadré final suivent la même année.
+  // Une phrase qui présente une page de cours de L2 reste telle quelle, puisque cette page est bien celle de la L2.
+  document.querySelectorAll('.post-meta__cat, .eyebrow, h1, .text-center h2, .text-center p.lead, .text-center .btn').forEach(function (e) {
+    var encadre = e.closest('.text-center');
+    if (!e.closest(BLOCS) && !(encadre && /Ma page de droit/.test(encadre.textContent))) suivreTextes(e, ANNEE);
+  });
   document.querySelectorAll('p.lead, main p a').forEach(function (e) {
-    if (e.closest(BLOCS) || !e.textContent.match(PHRASE)) return;
-    suivreTextes(e, PHRASE);
+    if (!e.closest(BLOCS) && e.textContent.match(PHRASE)) suivreTextes(e, PHRASE);
   });
   document.querySelectorAll('a[href^="droit-penal-general-l2.html"], a[href^="droit-penal-l2.html"]').forEach(function (a) {
-    if (a.closest(BLOCS) || !/fiches? de droit pénal/i.test(a.textContent)) return;
-    if (/^Voir/.test(a.textContent.trim())) suivreTextes(a, PHRASE);
-    suivreAttribut(a, 'href', function (href) {
-      return annee === 'L2' ? href : 'formations.html#' + edition('fiche-penal-general-l1');
-    });
+    var texte = a.textContent.trim();
+    var carte = /fiches? de droit pénal/i.test(texte) ? ['formations.html#', 'fiche-penal-general-l1']
+      : /^Voir droit pénal/.test(texte) ? ['corriges.html#', 'cas-pratique-penal-general-l1'] : null;
+    if (a.closest(BLOCS) || !carte) return;
+    suivreAttribut(a, 'href', function (href) { return annee === 'L2' ? href : carte[0] + edition(carte[1]); });
   });
   appliquer(anneeConnue());
   window.addEventListener('load', relierPanier);
