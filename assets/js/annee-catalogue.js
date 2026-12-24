@@ -44,7 +44,16 @@
       barres.push(barre);
     });
     var ancre = document.getElementById(window.location.hash.slice(1));
-    if (barres.length && ancre) ancre.scrollIntoView({ block: 'start' });
+    if (!barres.length || !ancre) return;
+    // La page raccourcit après le filtre, puis bouge encore pendant son chargement : on se replace
+    // sur la rubrique demandée tant que l'étudiant n'a pas commencé à la parcourir.
+    var touche = false;
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (type) {
+      window.addEventListener(type, function () { touche = true; }, { once: true, passive: true });
+    });
+    function replacer() { if (!touche) ancre.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+    replacer();
+    window.addEventListener('load', function () { replacer(); setTimeout(replacer, 400); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', filtrer);
   else filtrer();
