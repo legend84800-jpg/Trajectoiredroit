@@ -213,6 +213,7 @@ const VISUELS = {
   "flashcards-qcm-societes-l3-s2": "assets/covers/flashcards-qcm-societes-l3-s2-collection.webp?v=photo-20261224",
   "flashcards-qcm-travail-l3-s1": "assets/covers/flashcards-qcm-travail-l3-s1-collection.webp?v=collection-20260922",
   "flashcards-qcm-travail-l3-s2": "assets/covers/flashcards-qcm-travail-l3-s2-collection.webp?v=collection-20261224b",
+  "flashcards-qcm-contrats-speciaux-l3-s2": "assets/covers/flashcards-qcm-contrats-speciaux-l3-s2-collection.webp?v=collection-20261224",
   "maj-biens-l2": "assets/majeures/biens-couleur.webp",
   "maj-biens-l3": "assets/majeures/biens-l3-s1-couleur.webp",
   "maj-commercial-l2-s1": "assets/majeures/commercial-l2-couleur.webp",
