@@ -4098,16 +4098,16 @@
       }
     },
     "maj-famille-l1-s2": {
-      "sha256": "4d8d1d3349607dc98f3877056eb9299d8301ce030e3230734366584f68be9bc2",
+      "sha256": "18c733161c0b038a737ca592775c83092d217cfe2749fa4ef4b9c868adaadd79",
       "pages_pdf": 54,
       "famille": "majeures",
       "fichier_pdf": "maj-famille-l1-s2.pdf",
       "images": [
-        "assets/apercus/finition-20261114/maj-famille-l1-s2/4d8d1d334960-p047.webp",
-        "assets/apercus/finition-20261114/maj-famille-l1-s2/4d8d1d334960-p048.webp",
-        "assets/apercus/finition-20261114/maj-famille-l1-s2/4d8d1d334960-p049.webp",
-        "assets/apercus/finition-20261114/maj-famille-l1-s2/4d8d1d334960-p002.webp",
-        "assets/apercus/finition-20261114/maj-famille-l1-s2/4d8d1d334960-p003.webp"
+        "assets/apercus/finition-20261114/maj-famille-l1-s2/18c733161c0b-p047.webp",
+        "assets/apercus/finition-20261114/maj-famille-l1-s2/18c733161c0b-p048.webp",
+        "assets/apercus/finition-20261114/maj-famille-l1-s2/18c733161c0b-p049.webp",
+        "assets/apercus/finition-20261114/maj-famille-l1-s2/18c733161c0b-p002.webp",
+        "assets/apercus/finition-20261114/maj-famille-l1-s2/18c733161c0b-p003.webp"
       ],
       "pages_images": [
         47,
@@ -4131,11 +4131,11 @@
             3
           ],
           "images": [
-            "assets/apercus/finition-20261114/maj-famille-l1-s2/4d8d1d334960-p047.webp",
-            "assets/apercus/finition-20261114/maj-famille-l1-s2/4d8d1d334960-p048.webp",
-            "assets/apercus/finition-20261114/maj-famille-l1-s2/4d8d1d334960-p049.webp",
-            "assets/apercus/finition-20261114/maj-famille-l1-s2/4d8d1d334960-p002.webp",
-            "assets/apercus/finition-20261114/maj-famille-l1-s2/4d8d1d334960-p003.webp"
+            "assets/apercus/finition-20261114/maj-famille-l1-s2/18c733161c0b-p047.webp",
+            "assets/apercus/finition-20261114/maj-famille-l1-s2/18c733161c0b-p048.webp",
+            "assets/apercus/finition-20261114/maj-famille-l1-s2/18c733161c0b-p049.webp",
+            "assets/apercus/finition-20261114/maj-famille-l1-s2/18c733161c0b-p002.webp",
+            "assets/apercus/finition-20261114/maj-famille-l1-s2/18c733161c0b-p003.webp"
           ],
           "versions_precedentes": [
             [
@@ -4210,31 +4210,31 @@
       ],
       "majeures": 39,
       "preuves_images": {
-        "assets/apercus/finition-20261114/maj-famille-l1-s2/4d8d1d334960-p047.webp": {
+        "assets/apercus/finition-20261114/maj-famille-l1-s2/18c733161c0b-p047.webp": {
           "page_pdf": 47,
-          "sha256_image": "9522ecf245049a1408df66e52cbfed1a0f04c390b356bbb0ad9a222f4250bb58",
+          "sha256_image": "c076351a934680708c402f550eff1e5fc19e8d49c6178d26d5cbff792a5c5dc5",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/maj-famille-l1-s2/4d8d1d334960-p048.webp": {
+        "assets/apercus/finition-20261114/maj-famille-l1-s2/18c733161c0b-p048.webp": {
           "page_pdf": 48,
-          "sha256_image": "c8c019f822a08332ce8042251e393f4ba3b6755a93b683c0013ffccaf18504d9",
+          "sha256_image": "7564ad28a00fc0f48f5c592896aee716a0b3a7b29e33bd50a480a45a0cc0e80b",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/maj-famille-l1-s2/4d8d1d334960-p049.webp": {
+        "assets/apercus/finition-20261114/maj-famille-l1-s2/18c733161c0b-p049.webp": {
           "page_pdf": 49,
-          "sha256_image": "a67739691b08716172ca0c3b58e411c8001e7e3182f518c02d49454d643e8ce7",
+          "sha256_image": "64e248badbc2ecb118897f9c500463e0eb94d993eec34fa0a98f70e8c1208529",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/maj-famille-l1-s2/4d8d1d334960-p002.webp": {
+        "assets/apercus/finition-20261114/maj-famille-l1-s2/18c733161c0b-p002.webp": {
           "page_pdf": 2,
           "sha256_image": "59a4245349381f87170fd0051cf83e84cb791d6866a4d3e22876956f70cf15c1",
           "dimensions": [
@@ -4242,7 +4242,7 @@
             2021
           ]
         },
-        "assets/apercus/finition-20261114/maj-famille-l1-s2/4d8d1d334960-p003.webp": {
+        "assets/apercus/finition-20261114/maj-famille-l1-s2/18c733161c0b-p003.webp": {
           "page_pdf": 3,
           "sha256_image": "446bdb87257c16f034d611c689f72648de1b9435aa753d79d0752e8cbc14627c",
           "dimensions": [
