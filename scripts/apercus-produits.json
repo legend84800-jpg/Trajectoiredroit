@@ -10759,6 +10759,81 @@
           ]
         }
       }
+    },
+    "commentaire-arret-societes-l3-s2": {
+      "sha256": "0d6d91d5863cd4172c22bde19edc9d465f3541f4e360062085d87196156ccd4a",
+      "pages_pdf": 136,
+      "famille": "recueils",
+      "fichier_pdf": "commentaire-arret-societes-l3-s2.pdf",
+      "images": [
+        "assets/apercus/nouveautes-20261224/commentaire-arret-societes-l3-s2/0d6d91d5863c-p002.webp",
+        "assets/apercus/nouveautes-20261224/commentaire-arret-societes-l3-s2/0d6d91d5863c-p007.webp",
+        "assets/apercus/nouveautes-20261224/commentaire-arret-societes-l3-s2/0d6d91d5863c-p008.webp",
+        "assets/apercus/nouveautes-20261224/commentaire-arret-societes-l3-s2/0d6d91d5863c-p009.webp"
+      ],
+      "pages_images": [
+        2,
+        7,
+        8,
+        9
+      ],
+      "variantes": [
+        {
+          "avant": [
+            "assets/apercus/nouveautes-20261224/commentaire-arret-societes-l3-s2/0d6d91d5863c-p002.webp",
+            "assets/apercus/nouveautes-20261224/commentaire-arret-societes-l3-s2/0d6d91d5863c-p007.webp",
+            "assets/apercus/nouveautes-20261224/commentaire-arret-societes-l3-s2/0d6d91d5863c-p008.webp",
+            "assets/apercus/nouveautes-20261224/commentaire-arret-societes-l3-s2/0d6d91d5863c-p009.webp"
+          ],
+          "pages": [
+            2,
+            7,
+            8,
+            9
+          ],
+          "images": [
+            "assets/apercus/nouveautes-20261224/commentaire-arret-societes-l3-s2/0d6d91d5863c-p002.webp",
+            "assets/apercus/nouveautes-20261224/commentaire-arret-societes-l3-s2/0d6d91d5863c-p007.webp",
+            "assets/apercus/nouveautes-20261224/commentaire-arret-societes-l3-s2/0d6d91d5863c-p008.webp",
+            "assets/apercus/nouveautes-20261224/commentaire-arret-societes-l3-s2/0d6d91d5863c-p009.webp"
+          ],
+          "versions_precedentes": []
+        }
+      ],
+      "preuves_images": {
+        "assets/apercus/nouveautes-20261224/commentaire-arret-societes-l3-s2/0d6d91d5863c-p002.webp": {
+          "page_pdf": 2,
+          "sha256_image": "5bb2655d83321d2938f608ae5283ec24f1caacf273adf7de2fb4d76a4cec91a0",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/nouveautes-20261224/commentaire-arret-societes-l3-s2/0d6d91d5863c-p007.webp": {
+          "page_pdf": 7,
+          "sha256_image": "6fede9f8a9c71453ca049327c75faa91a6426ffd4f03f2a15179c9503a75227c",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/nouveautes-20261224/commentaire-arret-societes-l3-s2/0d6d91d5863c-p008.webp": {
+          "page_pdf": 8,
+          "sha256_image": "47b5e0c2a1574c99864c071f41169ab9b9e440c13a297d5dd3d677b426613096",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/nouveautes-20261224/commentaire-arret-societes-l3-s2/0d6d91d5863c-p009.webp": {
+          "page_pdf": 9,
+          "sha256_image": "406b375aaf75edba86e20b7752067812c4ca30720e0d3a6c69107f7d0d299b64",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        }
+      }
     }
   },
   "remplacements_images": {

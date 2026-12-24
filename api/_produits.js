@@ -314,6 +314,7 @@ const PRODUITS = {
   "commentaire-arret-travail-l3-s2": { nom: "Commentaires d'arrêt Droit du travail L3 S2", prix: 1499, blobs: ["r2://tjd/commentaire-arret-travail-l3-s2.pdf"] },
   "commentaire-arret-travail-l3-s1": { nom: "Commentaires d'arrêt Droit du travail L3 S1", prix: 1499, blobs: ["r2://tjd/commentaire-arret-travail-l3-s1.pdf"] },
   "commentaire-arret-societes-l3-s1": { nom: "Commentaires d'arrêt Droit des sociétés L3 S1", prix: 1499, blobs: ["r2://tjd/commentaire-arret-societes-l3-s1.pdf"] },
+  "commentaire-arret-societes-l3-s2": { nom: "Commentaires d'arrêt Droit des sociétés L3 S2", prix: 1499, blobs: ["r2://tjd/commentaire-arret-societes-l3-s2.pdf"] },
   "commentaire-arret-contrats-speciaux-l3": { nom: "Commentaires d'arrêt Contrats spéciaux L3", prix: 1499, blobs: ["r2://tjd/commentaire-arret-contrats-speciaux-l3.pdf"] },
   "commentaire-arret-penal-l2-s1": { nom: "Commentaires d'arrêt Droit pénal L2 S1", prix: 1499, blobs: ["r2://tjd/commentaire-arret-penal-l2-s1.pdf"] },
   "commentaire-arret-obligations-l2-s2": { nom: "Commentaires d'arrêt Droit des obligations L2 S2", prix: 1499, blobs: ["r2://tjd/commentaire-arret-obligations-l2-s2.pdf"] },
@@ -495,6 +496,7 @@ const PRODUITS = {
   "pack-commentaires-arret-l3": { nom: "Pack annuel Commentaires d'arrêt corrigés L3", prix: 3400, blobs: [
       "r2://tjd/commentaire-arret-contrats-speciaux-l3.pdf",
       "r2://tjd/commentaire-arret-societes-l3-s1.pdf",
+      "r2://tjd/commentaire-arret-societes-l3-s2.pdf",
       "r2://tjd/commentaire-arret-travail-l3-s1.pdf",
       "r2://tjd/commentaire-arret-travail-l3-s2.pdf"] },
   "pack-cas-pratiques-l1": { nom: "Pack annuel Cas pratiques corrigés L1", prix: 4500, blobs: [

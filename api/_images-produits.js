@@ -56,6 +56,7 @@ const VISUELS = {
   "commentaire-arret-penal-l2-s1": "assets/covers/exercices-20260923/commentaire-arret-penal-l2-s1.webp",
   "commentaire-arret-personnes-l1": "assets/covers/exercices-20260923/commentaire-arret-personnes-l1.webp",
   "commentaire-arret-societes-l3-s1": "assets/covers/exercices-20260923/commentaire-arret-societes-l3-s1.webp",
+  "commentaire-arret-societes-l3-s2": "assets/covers/exercices-20260923/commentaire-arret-societes-l3-s2.webp",
   "commentaire-arret-travail-l3-s1": "assets/covers/exercices-20260923/commentaire-arret-travail-l3-s1.webp",
   "commentaire-arret-travail-l3-s2": "assets/covers/exercices-20260923/commentaire-arret-travail-l3-s2.webp",
   "coma-eviction-2021": "assets/apercus/commentaires-unitaires/coma-eviction-2021-carte.webp",
