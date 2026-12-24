@@ -206,7 +206,7 @@ test("le quiz distingue les fiches de droit des sociétés des deux semestres", 
   const objectif = "Comprendre et apprendre tout le cours";
   const s2 = quiz().repondre("L3", societesS2, objectif);
   assert.match(s2.cta, /data-tjd-produit="fiche-societes-l3-s2"/);
-  assert.equal(s2.complement, `Pour préparer ton partiel, tu peux ensuite traiter <a href="${lienCasSocietesS2}">les cas pratiques corrigés du S2</a>.`);
+  assert.ok(s2.complement.includes('href="flashcards-qcm.html#flashcards-qcm-societes-l3-s2"'));
 
   const s1 = quiz().repondre("L3", "Droit des sociétés (S1)", objectif);
   assert.match(s1.cta, /data-tjd-produit="fiche-societes-l3-s1"/);

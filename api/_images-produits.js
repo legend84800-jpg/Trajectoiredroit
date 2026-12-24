@@ -210,6 +210,7 @@ const VISUELS = {
   "flashcards-qcm-personnes-l1": "assets/covers/flashcards-qcm-personnes-l1-collection.webp?v=collection-20260922",
   "flashcards-qcm-relations-internationales-l1": "assets/covers/flashcards-qcm-relations-internationales-l1-collection.webp?v=collection-20260922",
   "flashcards-qcm-societes-l3-s1": "assets/covers/flashcards-qcm-societes-l3-s1-collection.webp?v=collection-20260922",
+  "flashcards-qcm-societes-l3-s2": "assets/covers/flashcards-qcm-societes-l3-s2-collection.webp?v=photo-20261224",
   "flashcards-qcm-travail-l3-s1": "assets/covers/flashcards-qcm-travail-l3-s1-collection.webp?v=collection-20260922",
   "flashcards-qcm-travail-l3-s2": "assets/covers/flashcards-qcm-travail-l3-s2-collection.webp?v=collection-20261224b",
   "maj-biens-l2": "assets/majeures/biens-couleur.webp",

@@ -74,7 +74,7 @@ test("les quatorze packs matière distinguent contenu livré et formats séparé
     const fichiers = PRODUITS[matiere.packMatiere.id].blobs;
     assert.ok(fichiers.every((url) => !/\/(cours-|maj-)/.test(url)), slug);
     assert.match(description, fichiers.some((u) => /dissertation-/.test(u)) ? /dissertations corrigées/ : /cas pratique/);
-    if (slug === "droit-des-societes-l3") assert.match(description, /QCM de S1/);
+    if (slug === "droit-des-societes-l3") assert.match(description, /S1 et S2 avec leurs flashcards et QCM/);
   }
 });
 
