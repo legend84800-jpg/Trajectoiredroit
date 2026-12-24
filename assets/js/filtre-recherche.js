@@ -32,7 +32,7 @@
     var dernierProduit;
     if (typeof window.tjdAppliquerFiltreRecherche !== 'function' && typeof window.tjdCartesSemestres === 'function') {
       cards.forEach(function (carte) {
-        if (!carte.getAttribute('data-catalogue-paire')) return;
+        if (!carte.getAttribute('data-catalogue-paire') && !carte.getAttribute('data-catalogue-annees')) return;
         donneesSemestres.set(carte, { contenu: contenuCarte(carte), semestres: semestresCarte(carte) });
       });
       groupes = window.tjdCartesSemestres(grille, function (article) {

@@ -71,3 +71,10 @@ html[data-theme="dark"] .catalogue-semestres__choix input:checked + label {
   background: #233d64;
   color: #fff;
 }
+
+.catalogue-annees {
+  display: grid;
+  gap: 6px;
+}
+
+.catalogue-semestres__choix[hidden] { display: none; }

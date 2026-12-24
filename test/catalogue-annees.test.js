@@ -1,0 +1,34 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const path = require('node:path');
+const PRODUITS = require('../api/_produits');
+
+const lire = f => readFileSync(path.join(__dirname, '..', f), 'utf8');
+const PAGES = {
+  'corriges.html': { 'cas-pratique-penal-general': 4 },
+  'formations.html': { 'fiche-penal-general': 4 },
+  'flashcards-qcm.html': { 'flashcards-qcm-penal-general': 4 },
+  'fiche-arrets.html': { 'fiche-arret-penal': 3 },
+  'revisions.html': { 'fiche-arret-penal': 3, 'flashcards-qcm-penal-general': 4 }
+};
+
+test('les éditions de pénal général tiennent sur une seule carte, avec le bon PDF pour chaque année', () => {
+  for (const [page, attendus] of Object.entries(PAGES)) {
+    const html = lire(page);
+    assert.match(html, /assets\/js\/catalogue-semestres\.js\?v=/, page);
+    const vus = {};
+    for (const [, balise, corps] of html.matchAll(/<article\b([^>]*data-catalogue-annees="[^"]*"[^>]*)>([\s\S]*?)<\/article>/g)) {
+      const attribut = nom => balise.match(new RegExp(`(?:^|\\s)${nom}="([^"]*)"`))?.[1];
+      const cle = attribut('data-catalogue-annees');
+      const edition = `${cle}-${attribut('data-niveau').toLowerCase()}-s${attribut('data-catalogue-semestre')}`;
+      const achats = [...corps.matchAll(/data-tjd-produit="([^"]*)"/g)].map(m => m[1]);
+      assert.ok(attribut('id'), `${page}, ${edition}`);
+      assert.ok(achats.includes(edition), `${page}, ${edition}, ${achats}`);
+      assert.ok(PRODUITS[edition] && !PRODUITS[edition].venteSuspendue, edition);
+      for (const [, apercu] of corps.matchAll(/editions-20261223\/([^/"]+)\//g)) assert.equal(apercu, edition, page);
+      vus[cle] = (vus[cle] || 0) + 1;
+    }
+    assert.deepEqual(vus, attendus, page);
+  }
+});

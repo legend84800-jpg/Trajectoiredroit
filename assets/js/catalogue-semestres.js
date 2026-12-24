@@ -1,4 +1,5 @@
-/* Regroupe les deux fiches d'une même matière sans recréer leurs actions. */
+/* Regroupe les deux fiches d'une même matière sans recréer leurs actions.
+   Regroupe aussi les éditions d'un même support vendu en L1, en L2 et en L3. */
 (function () {
   function creerGroupe(cartes, titre, apresChoix) {
     var groupe = document.createElement('div');
@@ -61,6 +62,102 @@
     };
   }
 
+  /* Une matière enseignée en L1, en L2 ou en L3 selon les facultés : l'étudiant choisit son année,
+     puis son semestre quand l'année en compte deux. Chaque édition garde son bouton et ses aperçus. */
+  function creerGroupeAnnees(cartes, titre, apresChoix) {
+    var groupe = document.createElement('div');
+    groupe.className = 'catalogue-semestres';
+    cartes[0].article.before(groupe);
+    cartes.forEach(function (carte) { groupe.append(carte.article); });
+    var choix = document.createElement('div');
+    choix.className = 'catalogue-annees';
+    var disponibles = new Set();
+    var selection = null;
+
+    function creerRangee(nom, options) {
+      var rangee = document.createElement('div');
+      rangee.className = 'catalogue-semestres__choix';
+      rangee.style.gridTemplateColumns = 'repeat(' + options.length + ', minmax(0, 1fr))';
+      rangee.setAttribute('role', 'radiogroup');
+      rangee.setAttribute('aria-label', titre + ' · ' + nom);
+      options.forEach(function (option) {
+        var radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = options[0].cartes[0].article.id + '-' + nom.toLowerCase();
+        radio.id = option.cartes[0].article.id + '-choix-' + nom.toLowerCase();
+        radio.setAttribute('aria-controls', option.cartes[0].article.id);
+        option.radio = radio;
+        var label = document.createElement('label');
+        label.htmlFor = radio.id;
+        label.textContent = option.texte;
+        rangee.append(radio, label);
+        radio.addEventListener('change', function () {
+          var garderFocus = choix.contains(document.activeElement);
+          var carte = option.cartes.find(function (c) { return disponibles.has(c.article); });
+          if (!carte) return;
+          afficher(disponibles, carte.article);
+          if (garderFocus) radio.focus({ preventScroll: true });
+          if (apresChoix) apresChoix(carte.article);
+        });
+      });
+      choix.append(rangee);
+      return { element: rangee, options: options };
+    }
+
+    var annees = [];
+    cartes.forEach(function (carte) {
+      var annee = annees.find(function (a) { return a.texte === carte.niveau; });
+      if (!annee) annees.push(annee = { texte: carte.niveau, cartes: [] });
+      annee.cartes.push(carte);
+    });
+    var rangeeAnnees = creerRangee('Annee', annees);
+    rangeeAnnees.element.setAttribute('aria-label', titre + ' · Année');
+    var rangeesSemestres = annees.filter(function (annee) { return annee.cartes.length > 1; }).map(function (annee) {
+      var rangee = creerRangee('Semestre', annee.cartes.map(function (carte) {
+        return { texte: 'S' + carte.semestre, cartes: [carte] };
+      }));
+      rangee.element.setAttribute('aria-label', titre + ' ' + annee.texte + ' · Semestre');
+      rangee.annee = annee;
+      return rangee;
+    });
+
+    function afficher(articlesDisponibles, preference) {
+      disponibles = articlesDisponibles;
+      if (disponibles.has(preference)) selection = preference;
+      if (!disponibles.has(selection)) {
+        selection = cartes.find(function (carte) { return disponibles.has(carte.article); })?.article || null;
+      }
+      groupe.hidden = !selection;
+      var active = cartes.find(function (carte) { return carte.article === selection; });
+      if (active && choix.previousElementSibling !== active.titre) active.titre.after(choix);
+      cartes.forEach(function (carte) { carte.article.hidden = carte.article !== selection; });
+      function actualiser(rangee) {
+        var ouvertes = 0;
+        rangee.options.forEach(function (option) {
+          var ouverte = option.cartes.some(function (carte) { return disponibles.has(carte.article); });
+          if (ouverte) ouvertes += 1;
+          option.radio.disabled = !ouverte;
+          option.radio.checked = option.cartes.includes(active);
+        });
+        return ouvertes;
+      }
+      // Quand le catalogue est déjà filtré sur une année, le choix de l'année n'a plus d'objet.
+      rangeeAnnees.element.hidden = actualiser(rangeeAnnees) < 2;
+      rangeesSemestres.forEach(function (rangee) {
+        rangee.element.hidden = actualiser(rangee) < 2 || !rangee.annee.cartes.includes(active);
+      });
+    }
+
+    var articles = cartes.map(function (carte) { return carte.article; });
+    afficher(new Set(articles));
+    return {
+      element: groupe,
+      articles: articles,
+      actif: function () { return selection; },
+      afficher: afficher
+    };
+  }
+
   function initialiser(grille, apresChoix) {
     var paires = new Map();
     grille.querySelectorAll(':scope > article[data-catalogue-paire]').forEach(function (article) {
@@ -85,6 +182,24 @@
       if (paire.length !== 2 || paire[0].matiere !== paire[1].matiere || paire[0].semestre === paire[1].semestre) return;
       paire.sort(function (a, b) { return a.semestre.localeCompare(b.semestre); });
       var groupe = creerGroupe(paire, paire[0].matiere, apresChoix);
+      groupe.articles.forEach(function (article) { groupes.set(article, groupe); });
+    });
+
+    var editions = new Map();
+    grille.querySelectorAll(':scope > article[data-catalogue-annees]').forEach(function (article) {
+      var titre = article.querySelector('.product__title');
+      if (!titre || !article.id) return;
+      var cle = article.dataset.catalogueAnnees;
+      if (!editions.has(cle)) editions.set(cle, []);
+      editions.get(cle).push({
+        article: article, titre: titre,
+        niveau: article.getAttribute('data-niveau'), semestre: article.dataset.catalogueSemestre
+      });
+    });
+    editions.forEach(function (cartes) {
+      if (cartes.length < 2) return;
+      cartes.sort(function (a, b) { return (a.niveau + a.semestre).localeCompare(b.niveau + b.semestre); });
+      var groupe = creerGroupeAnnees(cartes, cartes[0].titre.textContent.trim(), apresChoix);
       groupe.articles.forEach(function (article) { groupes.set(article, groupe); });
     });
     return groupes;

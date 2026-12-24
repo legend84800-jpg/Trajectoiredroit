@@ -322,8 +322,8 @@
       return ancre === '#a-l-unite' || Object.hasOwn(HASH_NIVEAU, ancre) || ANCRES_PACKS_ANNUELS.includes(ancre);
     }
     function secondsSemestresChoisis() {
-      return Array.from(groupes).filter(function (groupe) { return groupe.actif() === groupe.articles[1]; })
-        .map(function (groupe) { return groupe.articles[1].id; });
+      return Array.from(groupes).filter(function (groupe) { return groupe.actif() && groupe.actif() !== groupe.articles[0]; })
+        .map(function (groupe) { return groupe.actif().id; });
     }
     function reprendreRetourPack() {
       if (!catalogueFiches || window.location.hash === ANCRE_RETOUR_PAIEMENT
