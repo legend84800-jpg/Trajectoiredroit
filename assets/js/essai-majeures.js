@@ -7,6 +7,8 @@
     '.tjd-ek{box-sizing:border-box;max-width:680px;margin:22px auto 6px;padding:22px 22px 18px;background:var(--white,#fff);border:1px solid var(--border,#E2E8F0);border-radius:var(--r-lg,14px);text-align:left;container-type:inline-size}',
     '.tjd-ek *{box-sizing:border-box}',
     '.tjd-ek__titre{margin:0 0 6px;font-family:"Spectral",Georgia,serif;font-size:1.35rem;line-height:1.3;font-weight:600;color:var(--navy,#1A2851)}',
+    '.tjd-ek h2.tjd-ek__titre{margin:0 0 6px!important;padding:0!important;border:0!important;font-size:1.35rem!important}',
+    '.tjd-ek h2.tjd-ek__titre::before{content:none!important;display:none!important}',
     '.tjd-ek__texte{margin:0 0 14px;font-size:.92rem;line-height:1.5;color:var(--body,#475569)}',
     '.tjd-ek__form{display:grid;gap:10px;margin:0}',
     '.tjd-ek__ligne{display:grid;gap:8px}',
