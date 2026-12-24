@@ -5352,5 +5352,71 @@
       152,
       167
     ]
+  },
+  "commentaire-arret-travail-l3-s2": {
+    "sommaires": [
+      "573e646711e8-p001.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "",
+        "titres": [
+          [
+            "",
+            "Cass. soc., 4 juillet 2018 · La représentativité des syndicats"
+          ],
+          [
+            "",
+            "Cass. soc., 19 décembre 2018 (SNCF) · L’établissement distinct du comité social et économique"
+          ],
+          [
+            "",
+            "Cass. soc., 17 avril 2019 (Listes de candidats) · La représentation équilibrée des femmes et des hommes"
+          ],
+          [
+            "",
+            "Cass. soc., 5 mars 2008 · La consultation du comité"
+          ],
+          [
+            "",
+            "Cass. ch. mixte, 21 juin 1974 (Perrier) · Le licenciement du salarié protégé"
+          ],
+          [
+            "",
+            "Cass. soc., 27 janvier 2015 · Les différences de traitement dans la convention collective"
+          ],
+          [
+            "",
+            "Cass. soc., 13 janvier 2021 (SPEDIDAM) · La nullité de l’accord collectif"
+          ],
+          [
+            "",
+            "Cass. soc., 10 septembre 2025 (Edilians) · L’accord de performance collective"
+          ],
+          [
+            "",
+            "Cass. soc., 2 février 2006 (Générale des Eaux) · La notion de grève"
+          ],
+          [
+            "",
+            "Cass. soc., 1er juin 2010 (Safen) · Les effets de la grève"
+          ]
+        ]
+      }
+    ],
+    "pages": 110,
+    "nombre": 10,
+    "debuts": [
+      4,
+      14,
+      25,
+      36,
+      47,
+      58,
+      68,
+      80,
+      92,
+      101
+    ]
   }
 }

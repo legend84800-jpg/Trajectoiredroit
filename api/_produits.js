@@ -305,6 +305,7 @@ const PRODUITS = {
       "r2://tjd/flashcards-qcm-personnes-l1-anki.apkg"] },
 
   // Commentaires d'arrêt – 19,99 €
+  "commentaire-arret-travail-l3-s2": { nom: "Commentaires d'arrêt Droit du travail L3 S2", prix: 1499, blobs: ["r2://tjd/commentaire-arret-travail-l3-s2.pdf"] },
   "commentaire-arret-travail-l3-s1": { nom: "Commentaires d'arrêt Droit du travail L3 S1", prix: 1499, blobs: ["r2://tjd/commentaire-arret-travail-l3-s1.pdf"] },
   "commentaire-arret-societes-l3-s1": { nom: "Commentaires d'arrêt Droit des sociétés L3 S1", prix: 1499, blobs: ["r2://tjd/commentaire-arret-societes-l3-s1.pdf"] },
   "commentaire-arret-contrats-speciaux-l3": { nom: "Commentaires d'arrêt Contrats spéciaux L3", prix: 1499, blobs: ["r2://tjd/commentaire-arret-contrats-speciaux-l3.pdf"] },
@@ -485,7 +486,8 @@ const PRODUITS = {
   "pack-commentaires-arret-l3": { nom: "Pack annuel Commentaires d'arrêt corrigés L3", prix: 3400, blobs: [
       "r2://tjd/commentaire-arret-contrats-speciaux-l3.pdf",
       "r2://tjd/commentaire-arret-societes-l3-s1.pdf",
-      "r2://tjd/commentaire-arret-travail-l3-s1.pdf"] },
+      "r2://tjd/commentaire-arret-travail-l3-s1.pdf",
+      "r2://tjd/commentaire-arret-travail-l3-s2.pdf"] },
   "pack-cas-pratiques-l1": { nom: "Pack annuel Cas pratiques corrigés L1", prix: 4500, blobs: [
       "r2://tjd/cas-pratique-intro-droit-l1.pdf",
       "r2://tjd/cas-pratique-personnes-l1.pdf",

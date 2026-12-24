@@ -57,6 +57,7 @@ const VISUELS = {
   "commentaire-arret-personnes-l1": "assets/covers/exercices-20260923/commentaire-arret-personnes-l1.webp",
   "commentaire-arret-societes-l3-s1": "assets/covers/exercices-20260923/commentaire-arret-societes-l3-s1.webp",
   "commentaire-arret-travail-l3-s1": "assets/covers/exercices-20260923/commentaire-arret-travail-l3-s1.webp",
+  "commentaire-arret-travail-l3-s2": "assets/covers/exercices-20260923/commentaire-arret-travail-l3-s2.webp",
   "coma-eviction-2021": "assets/apercus/commentaires-unitaires/coma-eviction-2021-carte.webp",
   "coma-iron-mountain-2020": "assets/apercus/commentaires-unitaires/coma-iron-mountain-2020-carte.webp",
   "coma-transsexualisme-1992": "assets/apercus/commentaires-unitaires/coma-transsexualisme-1992-carte.webp",

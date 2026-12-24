@@ -10624,6 +10624,81 @@
           ]
         }
       }
+    },
+    "commentaire-arret-travail-l3-s2": {
+      "sha256": "573e646711e84ae365a54c70c26f961eec50a762a2fde93c42644106b202f2e4",
+      "pages_pdf": 110,
+      "famille": "recueils",
+      "fichier_pdf": "commentaire-arret-travail-l3-s2.pdf",
+      "images": [
+        "assets/apercus/nouveautes-20261223/commentaire-arret-travail-l3-s2/573e646711e8-p001.webp",
+        "assets/apercus/nouveautes-20261223/commentaire-arret-travail-l3-s2/573e646711e8-p006.webp",
+        "assets/apercus/nouveautes-20261223/commentaire-arret-travail-l3-s2/573e646711e8-p007.webp",
+        "assets/apercus/nouveautes-20261223/commentaire-arret-travail-l3-s2/573e646711e8-p008.webp"
+      ],
+      "pages_images": [
+        1,
+        6,
+        7,
+        8
+      ],
+      "variantes": [
+        {
+          "avant": [
+            "assets/apercus/nouveautes-20261223/commentaire-arret-travail-l3-s2/573e646711e8-p001.webp",
+            "assets/apercus/nouveautes-20261223/commentaire-arret-travail-l3-s2/573e646711e8-p006.webp",
+            "assets/apercus/nouveautes-20261223/commentaire-arret-travail-l3-s2/573e646711e8-p007.webp",
+            "assets/apercus/nouveautes-20261223/commentaire-arret-travail-l3-s2/573e646711e8-p008.webp"
+          ],
+          "pages": [
+            1,
+            6,
+            7,
+            8
+          ],
+          "images": [
+            "assets/apercus/nouveautes-20261223/commentaire-arret-travail-l3-s2/573e646711e8-p001.webp",
+            "assets/apercus/nouveautes-20261223/commentaire-arret-travail-l3-s2/573e646711e8-p006.webp",
+            "assets/apercus/nouveautes-20261223/commentaire-arret-travail-l3-s2/573e646711e8-p007.webp",
+            "assets/apercus/nouveautes-20261223/commentaire-arret-travail-l3-s2/573e646711e8-p008.webp"
+          ],
+          "versions_precedentes": []
+        }
+      ],
+      "preuves_images": {
+        "assets/apercus/nouveautes-20261223/commentaire-arret-travail-l3-s2/573e646711e8-p001.webp": {
+          "page_pdf": 1,
+          "sha256_image": "bcc2bf8b77b81cd4da8ef36142c81dddbab8c173b01997443778a45389128b7d",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/nouveautes-20261223/commentaire-arret-travail-l3-s2/573e646711e8-p006.webp": {
+          "page_pdf": 6,
+          "sha256_image": "a64e51477ea5ba1b9f65d5735b6000238d0e89133809fd2f586fc5612c844600",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/nouveautes-20261223/commentaire-arret-travail-l3-s2/573e646711e8-p007.webp": {
+          "page_pdf": 7,
+          "sha256_image": "aa4822fc6fa730a8fe06848c9b565b553cba6ce7865b860bcea8415f1cf0e00b",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/nouveautes-20261223/commentaire-arret-travail-l3-s2/573e646711e8-p008.webp": {
+          "page_pdf": 8,
+          "sha256_image": "acc3d2a398069b3f2122c678e5826302433d4081977704aafa73ca9182325e42",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        }
+      }
     }
   },
   "remplacements_images": {
