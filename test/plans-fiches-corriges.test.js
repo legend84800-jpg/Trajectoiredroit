@@ -34,8 +34,8 @@ test('un aperçu garde six pages et leurs légendes, avec le plan complet à cô
   const valeur = (attr) => JSON.parse(choix.match(new RegExp(`${attr}='([^']+)'`))[1].replaceAll('&quot;', '"'));
   assert.deepEqual(valeur('data-apercu'), pages.slice(0, 6));
   assert.deepEqual(valeur('data-apercu-legendes'), legendes.slice(1, 7));
-  assert.deepEqual([...choix.matchAll(/>([^<]+)<\/button>/g)].map(match => match[1]), ['Voir un aperçu', 'Voir les treize exercices']);
-  assert.match(choix, /data-apercu-plan="[^"]+"[^>]*><svg[^>]+aria-hidden="true"[^>]*>[^<]*<path[^>]*\/><\/svg>Voir les treize exercices/);
+  assert.deepEqual([...choix.matchAll(/>([^<]+)<\/button>/g)].map(match => match[1]), ['Voir un aperçu', 'Voir le plan']);
+  assert.match(choix, /data-apercu-plan="[^"]+"[^>]*><svg[^>]+aria-hidden="true"[^>]*>[^<]*<path[^>]*\/><\/svg>Voir le plan/);
   const chapitres = plans[id].groupes.reduce((total, groupe) => total + groupe.titres.length, 0);
   assert.equal([...sortie.matchAll(/<li>/g)].length, chapitres);
 });
@@ -92,7 +92,7 @@ test('les sommaires suivent les pages du fichier vendu et les extraits du premie
 test('liens de la banque, contenu du recueil et retour au compte', () => {
   const html = page('sujets-droit-constitutionnel-l1.html');
   assert.match(html, /Lire le corrigé sur la Constitution écrite/);
-  assert.match(html, /Voir les dix sujets<\/button>/);
+  assert.match(html, /Voir le plan<\/button>/);
   assert.match(html, /Voir les trois extraits du sujet 1/);
   assert.match(html, /L’introduction rédigée/);
   assert.match(html, /Le début de la première partie/);

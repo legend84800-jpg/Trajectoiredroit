@@ -8,7 +8,7 @@ const lire = f => readFileSync(path.join(__dirname, '..', f), 'utf8');
 const PAGES = {
   'corriges.html': { 'cas-pratique-penal-general': 4, 'cas-pratique-commercial': 3 },
   'formations.html': { 'fiche-penal-general': 4, 'fiche-commercial': 2 },
-  'majeures-preparees.html': { 'maj-commercial': 2, 'maj-biens': 2 },
+  'majeures-preparees.html': { 'maj-commercial': 2, 'maj-biens': 2, 'maj-penal': 4 },
   'flashcards-qcm.html': { 'flashcards-qcm-penal-general': 4 },
   'fiche-arrets.html': { 'fiche-arret-penal': 3 },
   'revisions.html': { 'fiche-arret-penal': 3, 'flashcards-qcm-penal-general': 4 }
@@ -23,7 +23,8 @@ test('les éditions d’une même matière tiennent sur une seule carte, avec le
       const attribut = nom => balise.match(new RegExp(`(?:^|\\s)${nom}="([^"]*)"`))?.[1];
       const cle = attribut('data-catalogue-annees');
       const annee = `${cle}-${attribut('data-niveau').toLowerCase()}`;
-      const edition = PRODUITS[annee] && cle === 'maj-biens' ? annee : `${annee}-s${attribut('data-catalogue-semestre')}`;
+      const contenu = { Infraction: '-infraction', 'Infraction et peines': '-peines' }[attribut('data-catalogue-libelle')] || '';
+      const edition = PRODUITS[annee] && cle === 'maj-biens' ? annee : `${annee}-s${attribut('data-catalogue-semestre')}${contenu}`;
       const achats = [...corps.matchAll(/data-tjd-produit="([^"]*)"/g)].map(m => m[1]);
       assert.ok(attribut('id'), `${page}, ${edition}`);
       assert.ok(achats.includes(edition), `${page}, ${edition}, ${achats}`);

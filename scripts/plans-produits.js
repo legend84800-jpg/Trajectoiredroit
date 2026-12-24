@@ -108,7 +108,7 @@ function ajouterPlansProduits(html, fichier = '') {
     }
     const libellePlan = bouton.match(/\bdata-apercu-plan-libelle="([^"]+)"/)?.[1];
     const liste = plan.nombre && nomListe(id, plan.nombre);
-    const textePlan = libellePlan ? echapper(libellePlan) : liste ? `Voir ${liste}${precision}` : `Voir le plan${precision}`;
+    const textePlan = libellePlan ? echapper(libellePlan) : `Voir le plan${precision}`;
     const titreListe = liste ? ` data-titre-liste="L${liste.slice(1)} du PDF"` : '';
     const titreProduit = id === 'dissertation-intro-droit-l1' && !recueil
       ? 'data-apercu-title="Dissertations corrigées Introduction au droit L1 S1"' : titre;
