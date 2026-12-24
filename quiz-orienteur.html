@@ -554,7 +554,7 @@
         {nom:"Droit des sociétés", sem:"S1", fiche:"fiche-societes-l3-s1", arret:"fiche-arret-societes", majeure:"maj-societes-l3-s1", fc:"flashcards-qcm-societes-l3-s1"},
         {nom:"Droit des sociétés", sem:"S2", fiche:"fiche-societes-l3-s2", majeure:"maj-societes-l3-s2", casPratiques:{id:"cas-pratique-societes-l3-s2", nombre:12, partiels:4}, arretsDansFiche:true},
         {nom:"Droit du travail", sem:"S1", fiche:"fiche-travail-l3-s1", arret:"fiche-arret-travail-l3-s1", majeure:"maj-travail-l3-s1", fc:"flashcards-qcm-travail-l3-s1"},
-        {nom:"Droit du travail", sem:"S2", fiche:"fiche-travail-l3-s2", majeure:"maj-travail-l3-s2", fc:"flashcards-qcm-travail-l3-s2", fcSansQcm:true, casPratiques:{id:"cas-pratique-travail-l3-s2", nombre:12, partiels:4}, arretsDansFiche:true},
+        {nom:"Droit du travail", sem:"S2", fiche:"fiche-travail-l3-s2", majeure:"maj-travail-l3-s2", fc:"flashcards-qcm-travail-l3-s2", casPratiques:{id:"cas-pratique-travail-l3-s2", nombre:12, partiels:4}, arretsDansFiche:true},
         {nom:"Contrats spéciaux", sem:"", fiche:"fiche-contrats-speciaux-l3", arret:"fiche-arret-contrats-speciaux-l3", majeure:"maj-contrats-speciaux-l3", fc:"flashcards-qcm-contrats-speciaux-l3"},
         {nom:"Procédure pénale", sem:"", fiche:"fiche-procedure-penale-l3", arret:"fiche-arret-procedure-penale", majeure:"maj-procedure-penale-l3", fc:"flashcards-qcm-procedure-penale-l3"},
         {nom:"Droit des biens", sem:"S1", majeure:"maj-biens-l3"}
@@ -674,7 +674,7 @@
         lead.textContent = m.ficheCatalogue.description;
         ctaMain.innerHTML = boutonLien(lienFiche, 'Voir la fiche du ' + m.sem);
         if (ech === 'proche' && m.fc) {
-          ctaSecondary.innerHTML = "Ton échéance est proche. En complément, les <a href=\"" + lienFlashcards + "\">" + (m.fcSansQcm ? "flashcards" : "flashcards + QCM") + "</a> de " + m.nom + " te permettent de réviser plus vite juste avant l'examen.";
+          ctaSecondary.innerHTML = "Ton échéance est proche. En complément, les <a href=\"" + lienFlashcards + "\">flashcards + QCM</a> de " + m.nom + " te permettent de réviser plus vite juste avant l'examen.";
         }
       } else if (obj === 'comprendre') {
         var fichePenal = m.fiche === 'fiche-penal-general-l1';
@@ -684,7 +684,7 @@
           : "La fiche réunit les définitions et les articles, avec des exemples qui t'aident à comprendre chaque notion.";
         ctaMain.innerHTML = m.ficheCarte ? boutonLien(lienFiche, 'Voir la fiche complète') : boutonAchat(m.fiche, 'Acheter la fiche', '14,99 €');
         if (ech === 'proche' && m.fc) {
-          ctaSecondary.innerHTML = "Ton échéance est proche. En complément, les <a href=\"" + lienFlashcards + "\">" + (m.fcSansQcm ? "flashcards" : "flashcards + QCM") + "</a> de " + m.nom + " te permettent de réviser plus vite juste avant l'examen.";
+          ctaSecondary.innerHTML = "Ton échéance est proche. En complément, les <a href=\"" + lienFlashcards + "\">flashcards + QCM</a> de " + m.nom + " te permettent de réviser plus vite juste avant l'examen.";
         } else if (ech === 'proche' && lienCasPratiques) {
           ctaSecondary.innerHTML = 'Pour préparer ton partiel, tu peux ensuite traiter <a href="' + lienCasPratiques + '">les cas pratiques corrigés' + suffixeSemestre + '</a>.';
         } else if (ech === 'debut') {
@@ -720,8 +720,8 @@
         ctaMain.innerHTML = boutonLien('revisions.html#' + m.arret, 'Voir les fiches d’arrêt');
       } else if (obj === 'reviser') {
         if (m.fc) {
-          title.textContent = (m.fcSansQcm ? 'Flashcards de ' : 'Flashcards + QCM de ') + m.nom + (m.fcSansQcm ? suffixeSemestre : '');
-          lead.textContent = m.fcSansQcm ? "Chaque flashcard pose une question, puis donne la réponse et son explication. Le paquet de cartes pour Anki, une application de révision, est aussi fourni, prêt à importer." : "Tu as une flashcard par notion et un QCM corrigé pour tester ce que tu retiens vraiment. Le paquet de cartes pour Anki, une application de révision, est aussi fourni, prêt à importer.";
+          title.textContent = 'Flashcards + QCM de ' + m.nom;
+          lead.textContent = "Tu as une flashcard par notion et un QCM corrigé pour tester ce que tu retiens vraiment. Le paquet de cartes pour Anki, une application de révision, est aussi fourni, prêt à importer.";
           ctaMain.innerHTML = m.fcCarte ? boutonLien(lienFlashcards, 'Voir les flashcards et les QCM') : boutonAchat(m.fc, 'Acheter les flashcards', '9,99 €');
         } else {
           title.textContent = 'Quatre questions pour te tester';

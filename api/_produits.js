@@ -249,7 +249,8 @@ const PRODUITS = {
   "flashcards-qcm-travail-l3-s1": { nom: "Flashcards + QCM Droit du travail L3 S1", prix: 999, blobs: ["r2://tjd/flashcards-qcm-travail-l3-s1-flashcards.pdf",
       "r2://tjd/flashcards-qcm-travail-l3-s1-qcm.pdf",
       "r2://tjd/flashcards-qcm-travail-l3-s1-anki.apkg"] },
-  "flashcards-qcm-travail-l3-s2": { nom: "Flashcards Droit du travail L3 S2", prix: 999, blobs: ["r2://tjd/flashcards-qcm-travail-l3-s2-flashcards.pdf",
+  "flashcards-qcm-travail-l3-s2": { nom: "Flashcards + QCM Droit du travail L3 S2", prix: 999, blobs: ["r2://tjd/flashcards-qcm-travail-l3-s2-flashcards.pdf",
+      "r2://tjd/flashcards-qcm-travail-l3-s2-qcm.pdf",
       "r2://tjd/flashcards-qcm-travail-l3-s2-anki.apkg"] },
   "flashcards-qcm-procedure-penale-l3": { nom: "Flashcards + QCM Procédure pénale L3", prix: 999, blobs: ["r2://tjd/flashcards-qcm-procedure-penale-l3-flashcards.pdf",
       "r2://tjd/flashcards-qcm-procedure-penale-l3-qcm.pdf",
@@ -473,6 +474,7 @@ const PRODUITS = {
       "r2://tjd/flashcards-qcm-procedure-penale-l3-qcm.pdf",
       "r2://tjd/flashcards-qcm-procedure-penale-l3-anki.apkg",
       "r2://tjd/flashcards-qcm-travail-l3-s2-flashcards.pdf",
+      "r2://tjd/flashcards-qcm-travail-l3-s2-qcm.pdf",
       "r2://tjd/flashcards-qcm-travail-l3-s2-anki.apkg"
   ] },
 

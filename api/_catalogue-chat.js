@@ -61,7 +61,6 @@ ${liensCatalogue("Fiche complète")}
 
 FLASHCARDS ET QCM PAR ANNÉE ET SEMESTRE
 ${liensCatalogue("Flashcards + QCM")}
-Pour le droit du travail L3 S2, le produit contient les flashcards et le deck Anki, sans QCM.
 
 Cas pratiques corrigés de droit pénal général en L1 S2 (/corriges.html#cas-pratique-penal-general-l1-s2).`;
 }
