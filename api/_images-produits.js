@@ -6,6 +6,7 @@ const VISUELS = {
   "cas-pratique-commercial-l3-s2": "assets/covers/exercices-20260923/cas-pratique-commercial-l3-s2.webp",
   "cas-pratique-contrats-l2-s1": "assets/covers/exercices-20260923/cas-pratique-contrats-l2-s1.webp",
   "cas-pratique-contrats-speciaux-l3": "assets/covers/exercices-20260923/cas-pratique-contrats-speciaux-l3.webp",
+  "cas-pratique-contrats-speciaux-l3-s2": "assets/covers/exercices-20260923/cas-pratique-contrats-speciaux-l3-s2.webp",
   "cas-pratique-da-l2-s1": "assets/covers/exercices-20260923/cas-pratique-da-l2-s1.webp",
   "cas-pratique-da-l2-s2": "assets/covers/exercices-20260923/cas-pratique-da-l2-s2.webp",
   "cas-pratique-famille-l1-s2": "assets/covers/exercices-20260923/cas-pratique-famille-l1-s2.webp",
