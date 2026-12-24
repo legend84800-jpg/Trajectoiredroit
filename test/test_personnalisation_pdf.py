@@ -13,6 +13,7 @@ from lib.personnalisation_pdf import (
     SOURCE_PRIVEE_PREFIX,
     cle_source_pdf,
     codes_licence_depuis_session,
+    _couverture_en_couleur,
     generer_signature_personnalisation,
     identite_depuis_session,
     lien_media_prive,
@@ -348,6 +349,20 @@ class PersonnalisationPdfTest(unittest.TestCase):
         for numero, page in enumerate(lecteur.pages, start=1):
             self.assertEqual(page["/TJDFingerprint"], identite.fingerprint)
             self.assertIn(f"PAGE:{numero}", page.extract_text())
+
+    def test_couverture_reconnue_sans_sa_marque(self):
+        class Page(dict):
+            def __init__(self, texte):
+                self.texte = texte
+
+            def extract_text(self):
+                return self.texte
+
+        mention = " Toute reproduction est interdite et passible de poursuites"
+        self.assertTrue(_couverture_en_couleur(Page("FICHE COMPLÈTE\nDroit des biens" + mention)))
+        self.assertTrue(_couverture_en_couleur(Page("Droit des biens MAJEURES PRÉPARÉES" + mention)))
+        self.assertFalse(_couverture_en_couleur(Page("Fiche d'arrêt" + mention)))
+        self.assertFalse(_couverture_en_couleur(Page("Fiche complète " + "cours " * 80 + mention)))
 
     def test_chaque_telechargement_signe_la_meme_copie_dans_le_stockage_prive(self):
         produit_id = "fiche-da-l2-s1"

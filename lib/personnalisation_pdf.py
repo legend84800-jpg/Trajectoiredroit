@@ -822,6 +822,20 @@ def _ajouter_xmp(writer: PdfWriter, fields: dict[str, str]) -> None:
     writer._root_object[NameObject("/Metadata")] = writer._add_object(flux)
 
 
+def _couverture_en_couleur(page) -> bool:
+    """Vrai sur la couverture en couleur, même si une réécriture du PDF a perdu sa marque."""
+    if "/TJDCouverture" in page:
+        return True
+    texte = " ".join((page.extract_text() or "").split()).lower()
+    return (
+        len(texte) < 320
+        and ("fiche complète" in texte or "majeures préparées" in texte)
+        and "interdite et passible de poursuites" in texte
+        and "la nouvelle école du droit" not in texte
+        and "site web" not in texte
+    )
+
+
 def personnaliser_pdf(
     source: bytes,
     identite: IdentiteLicence,
@@ -839,7 +853,7 @@ def personnaliser_pdf(
 
     # La couverture en couleur ouvre le document, et la licence vient juste après
     # (décision de Julien du 23/12/2026). Sans cette couverture, la licence reste en tête.
-    position = 1 if len(reader.pages) and "/TJDCouverture" in reader.pages[0] else 0
+    position = 1 if len(reader.pages) and _couverture_en_couleur(reader.pages[0]) else 0
     page_licence = PdfReader(
         io.BytesIO(_page_licence(identite, nom_produit, position + 1))
     ).pages[0]
