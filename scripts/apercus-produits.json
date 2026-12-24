@@ -3459,21 +3459,19 @@
       }
     },
     "maj-penal-special-l3": {
-      "sha256": "faafae9c6708c130fb710d0784d4a2fee54d4745e82fa1bead3bc52f36712fe9",
-      "pages_pdf": 124,
+      "sha256": "ec233d0bb77b883b67b7c91e3d6ea9d365118cc9a51ced7e768035db270bf74f",
+      "pages_pdf": 82,
       "famille": "majeures",
       "fichier_pdf": "maj-penal-special-l3.pdf",
       "images": [
-        "assets/apercus/finition-20261114/maj-penal-special-l3/faafae9c6708-p067.webp",
-        "assets/apercus/finition-20261114/maj-penal-special-l3/faafae9c6708-p069.webp",
-        "assets/apercus/finition-20261114/maj-penal-special-l3/faafae9c6708-p002.webp",
-        "assets/apercus/finition-20261114/maj-penal-special-l3/faafae9c6708-p088.webp"
+        "assets/apercus/majeures-penal-20261224/maj-penal-special-l3/ec233d0bb77b-p057.webp",
+        "assets/apercus/majeures-penal-20261224/maj-penal-special-l3/ec233d0bb77b-p002.webp",
+        "assets/apercus/majeures-penal-20261224/maj-penal-special-l3/ec233d0bb77b-p039.webp"
       ],
       "pages_images": [
-        67,
-        69,
+        57,
         2,
-        88
+        39
       ],
       "variantes": [
         {
@@ -3483,16 +3481,14 @@
             "assets/apercus/maj-penal-special-l3-2.webp"
           ],
           "pages": [
-            67,
-            69,
+            57,
             2,
-            88
+            39
           ],
           "images": [
-            "assets/apercus/finition-20261114/maj-penal-special-l3/faafae9c6708-p067.webp",
-            "assets/apercus/finition-20261114/maj-penal-special-l3/faafae9c6708-p069.webp",
-            "assets/apercus/finition-20261114/maj-penal-special-l3/faafae9c6708-p002.webp",
-            "assets/apercus/finition-20261114/maj-penal-special-l3/faafae9c6708-p088.webp"
+            "assets/apercus/majeures-penal-20261224/maj-penal-special-l3/ec233d0bb77b-p057.webp",
+            "assets/apercus/majeures-penal-20261224/maj-penal-special-l3/ec233d0bb77b-p002.webp",
+            "assets/apercus/majeures-penal-20261224/maj-penal-special-l3/ec233d0bb77b-p039.webp"
           ],
           "versions_precedentes": [
             [
@@ -3545,39 +3541,37 @@
               "assets/apercus/typographie-20261113/maj-penal-special-l3/1ee4cb01d6ad-p069.webp",
               "assets/apercus/typographie-20261113/maj-penal-special-l3/1ee4cb01d6ad-p002.webp",
               "assets/apercus/typographie-20261113/maj-penal-special-l3/1ee4cb01d6ad-p088.webp"
+            ],
+            [
+              "assets/apercus/finition-20261114/maj-penal-special-l3/faafae9c6708-p067.webp",
+              "assets/apercus/finition-20261114/maj-penal-special-l3/faafae9c6708-p069.webp",
+              "assets/apercus/finition-20261114/maj-penal-special-l3/faafae9c6708-p002.webp",
+              "assets/apercus/finition-20261114/maj-penal-special-l3/faafae9c6708-p088.webp"
             ]
           ]
         }
       ],
       "majeures": 15,
       "preuves_images": {
-        "assets/apercus/finition-20261114/maj-penal-special-l3/faafae9c6708-p067.webp": {
-          "page_pdf": 67,
-          "sha256_image": "25165d4bedb8ab04befc70320d60e5da734e35aed81e22dd9c6456f4ec30c4c3",
+        "assets/apercus/majeures-penal-20261224/maj-penal-special-l3/ec233d0bb77b-p057.webp": {
+          "page_pdf": 57,
+          "sha256_image": "a5247ad9d3a2dffeeea011703e826b822fae1b593ba4f337e94138bc0bc88254",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/maj-penal-special-l3/faafae9c6708-p069.webp": {
-          "page_pdf": 69,
-          "sha256_image": "d28b6dd5137c92fd76030cd67a9dff2b914b1fec6a80aeb7158f3a3d4dea962a",
-          "dimensions": [
-            1429,
-            2021
-          ]
-        },
-        "assets/apercus/finition-20261114/maj-penal-special-l3/faafae9c6708-p002.webp": {
+        "assets/apercus/majeures-penal-20261224/maj-penal-special-l3/ec233d0bb77b-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "8c4e0a88c95127c611d01243aed243eff99825e0967491e504d7cfed4c561be4",
+          "sha256_image": "182b5a24cab6ee58d1ea93867e81ceb7776b4c990f5cd33a1d1f5cfd4a91ee88",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/maj-penal-special-l3/faafae9c6708-p088.webp": {
-          "page_pdf": 88,
-          "sha256_image": "f06efa50068138988e6501304697688455c3f8107e930caf6d734bf622a440a2",
+        "assets/apercus/majeures-penal-20261224/maj-penal-special-l3/ec233d0bb77b-p039.webp": {
+          "page_pdf": 39,
+          "sha256_image": "102f6d23ffd412ccf52369195ad9194db5027e410101fd2fd42b3fe30993ea45",
           "dimensions": [
             1429,
             2021
@@ -4897,19 +4891,19 @@
       }
     },
     "maj-penal-l2-s1": {
-      "sha256": "b88253d7d96af5e7d0daca8420a8637dc7dea41b1daa0fcca8a3b12dcfa57c5d",
-      "pages_pdf": 70,
+      "sha256": "4cdf37e679de9bce159ed2a1cfbee5df10ca17678a83d327cc25247f773add7c",
+      "pages_pdf": 67,
       "famille": "majeures",
       "fichier_pdf": "maj-penal-l2-s1.pdf",
       "images": [
-        "assets/apercus/finition-20261114/maj-penal-l2-s1/b88253d7d96a-p004.webp",
-        "assets/apercus/finition-20261114/maj-penal-l2-s1/b88253d7d96a-p002.webp",
-        "assets/apercus/finition-20261114/maj-penal-l2-s1/b88253d7d96a-p005.webp"
+        "assets/apercus/majeures-penal-20261224/maj-penal-l2-s1/4cdf37e679de-p055.webp",
+        "assets/apercus/majeures-penal-20261224/maj-penal-l2-s1/4cdf37e679de-p002.webp",
+        "assets/apercus/majeures-penal-20261224/maj-penal-l2-s1/4cdf37e679de-p004.webp"
       ],
       "pages_images": [
-        4,
+        55,
         2,
-        5
+        4
       ],
       "variantes": [
         {
@@ -4919,14 +4913,14 @@
             "assets/apercus/maj-penal-l2-s1-2.webp"
           ],
           "pages": [
-            4,
+            55,
             2,
-            5
+            4
           ],
           "images": [
-            "assets/apercus/finition-20261114/maj-penal-l2-s1/b88253d7d96a-p004.webp",
-            "assets/apercus/finition-20261114/maj-penal-l2-s1/b88253d7d96a-p002.webp",
-            "assets/apercus/finition-20261114/maj-penal-l2-s1/b88253d7d96a-p005.webp"
+            "assets/apercus/majeures-penal-20261224/maj-penal-l2-s1/4cdf37e679de-p055.webp",
+            "assets/apercus/majeures-penal-20261224/maj-penal-l2-s1/4cdf37e679de-p002.webp",
+            "assets/apercus/majeures-penal-20261224/maj-penal-l2-s1/4cdf37e679de-p004.webp"
           ],
           "versions_precedentes": [
             [
@@ -4970,31 +4964,36 @@
               "assets/apercus/typographie-20261113/maj-penal-l2-s1/1053dae46bd5-p004.webp",
               "assets/apercus/typographie-20261113/maj-penal-l2-s1/1053dae46bd5-p002.webp",
               "assets/apercus/typographie-20261113/maj-penal-l2-s1/1053dae46bd5-p005.webp"
+            ],
+            [
+              "assets/apercus/finition-20261114/maj-penal-l2-s1/b88253d7d96a-p004.webp",
+              "assets/apercus/finition-20261114/maj-penal-l2-s1/b88253d7d96a-p002.webp",
+              "assets/apercus/finition-20261114/maj-penal-l2-s1/b88253d7d96a-p005.webp"
             ]
           ]
         }
       ],
       "majeures": 17,
       "preuves_images": {
-        "assets/apercus/finition-20261114/maj-penal-l2-s1/b88253d7d96a-p004.webp": {
-          "page_pdf": 4,
-          "sha256_image": "c133433cfcf6ff1b0c6f5ba33cc3dbfaaa92483c5d7a9f623e737e6a0f115a50",
+        "assets/apercus/majeures-penal-20261224/maj-penal-l2-s1/4cdf37e679de-p055.webp": {
+          "page_pdf": 55,
+          "sha256_image": "1204de6c51ec4d405861485e7f928bb35a18670bbfc7751cfef6fdc18a74b8cc",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/maj-penal-l2-s1/b88253d7d96a-p002.webp": {
+        "assets/apercus/majeures-penal-20261224/maj-penal-l2-s1/4cdf37e679de-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "97b4425270887ca4abc277571e2c85198ed2518f9f0d3195f76902bbba9a8c83",
+          "sha256_image": "c5710399770df37ff39114b3e1dd7099b19ceb13762e7aebbffdb507216319a5",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/maj-penal-l2-s1/b88253d7d96a-p005.webp": {
-          "page_pdf": 5,
-          "sha256_image": "5c001c7d6ddebcbe44462a8413ad6fd4bb42ffd0548c49fd7bf9dd62c7ceff66",
+        "assets/apercus/majeures-penal-20261224/maj-penal-l2-s1/4cdf37e679de-p004.webp": {
+          "page_pdf": 4,
+          "sha256_image": "9bdcf7c6295699be81299a11fbe763ae65f7118f3517b7210cda0119838110e4",
           "dimensions": [
             1429,
             2021
@@ -5003,21 +5002,21 @@
       }
     },
     "maj-penal-l2-s2": {
-      "sha256": "cb960e208d46ae4d6eef58ab40d2793cc7de260ea9d08f97e29ba25cafeee5ea",
-      "pages_pdf": 100,
+      "sha256": "8b6155b2acf8abd2061f917c2197439ddd26e74fd93ee5e6bd2ed2174dd9a640",
+      "pages_pdf": 97,
       "famille": "majeures",
       "fichier_pdf": "maj-penal-l2-s2.pdf",
       "images": [
-        "assets/apercus/s1-dans-s2-20261223/maj-penal-l2-s2/cb960e208d46-p002.webp",
-        "assets/apercus/s1-dans-s2-20261223/maj-penal-l2-s2/cb960e208d46-p003.webp",
-        "assets/apercus/s1-dans-s2-20261223/maj-penal-l2-s2/cb960e208d46-p004.webp",
-        "assets/apercus/s1-dans-s2-20261223/maj-penal-l2-s2/cb960e208d46-p080.webp"
+        "assets/apercus/majeures-penal-20261224/maj-penal-l2-s2/8b6155b2acf8-p002.webp",
+        "assets/apercus/majeures-penal-20261224/maj-penal-l2-s2/8b6155b2acf8-p003.webp",
+        "assets/apercus/majeures-penal-20261224/maj-penal-l2-s2/8b6155b2acf8-p004.webp",
+        "assets/apercus/majeures-penal-20261224/maj-penal-l2-s2/8b6155b2acf8-p077.webp"
       ],
       "pages_images": [
         2,
         3,
         4,
-        80
+        77
       ],
       "variantes": [
         {
@@ -5030,13 +5029,13 @@
             2,
             3,
             4,
-            80
+            77
           ],
           "images": [
-            "assets/apercus/s1-dans-s2-20261223/maj-penal-l2-s2/cb960e208d46-p002.webp",
-            "assets/apercus/s1-dans-s2-20261223/maj-penal-l2-s2/cb960e208d46-p003.webp",
-            "assets/apercus/s1-dans-s2-20261223/maj-penal-l2-s2/cb960e208d46-p004.webp",
-            "assets/apercus/s1-dans-s2-20261223/maj-penal-l2-s2/cb960e208d46-p080.webp"
+            "assets/apercus/majeures-penal-20261224/maj-penal-l2-s2/8b6155b2acf8-p002.webp",
+            "assets/apercus/majeures-penal-20261224/maj-penal-l2-s2/8b6155b2acf8-p003.webp",
+            "assets/apercus/majeures-penal-20261224/maj-penal-l2-s2/8b6155b2acf8-p004.webp",
+            "assets/apercus/majeures-penal-20261224/maj-penal-l2-s2/8b6155b2acf8-p077.webp"
           ],
           "versions_precedentes": [
             [
@@ -5091,39 +5090,45 @@
               "assets/apercus/s1-dans-s2-20261223/maj-penal-l2-s2/0a8369cdb8de-p003.webp",
               "assets/apercus/s1-dans-s2-20261223/maj-penal-l2-s2/0a8369cdb8de-p005.webp",
               "assets/apercus/s1-dans-s2-20261223/maj-penal-l2-s2/0a8369cdb8de-p081.webp"
+            ],
+            [
+              "assets/apercus/s1-dans-s2-20261223/maj-penal-l2-s2/cb960e208d46-p002.webp",
+              "assets/apercus/s1-dans-s2-20261223/maj-penal-l2-s2/cb960e208d46-p003.webp",
+              "assets/apercus/s1-dans-s2-20261223/maj-penal-l2-s2/cb960e208d46-p004.webp",
+              "assets/apercus/s1-dans-s2-20261223/maj-penal-l2-s2/cb960e208d46-p080.webp"
             ]
           ]
         }
       ],
       "majeures": 35,
       "preuves_images": {
-        "assets/apercus/s1-dans-s2-20261223/maj-penal-l2-s2/cb960e208d46-p002.webp": {
+        "assets/apercus/majeures-penal-20261224/maj-penal-l2-s2/8b6155b2acf8-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "c66ed441324d45beb493e912bd0c62e667edd24e4d42d39e6e6cb24a4451e82f",
+          "sha256_image": "e19f87058fe41d93838723540daa5fb68168bbda7ed1cd1c1b6dc700a238e46b",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/s1-dans-s2-20261223/maj-penal-l2-s2/cb960e208d46-p003.webp": {
+        "assets/apercus/majeures-penal-20261224/maj-penal-l2-s2/8b6155b2acf8-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "f11fd40abbddcda55d11fc5a18b5dd104bb6317ef2cd60d07aff37cc2f3e458a",
+          "sha256_image": "adaad7ae765f2ed589141361056a6c2a570ac4ff4c407d0df9f36feedb8b8d2a",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/s1-dans-s2-20261223/maj-penal-l2-s2/cb960e208d46-p004.webp": {
+        "assets/apercus/majeures-penal-20261224/maj-penal-l2-s2/8b6155b2acf8-p004.webp": {
           "page_pdf": 4,
-          "sha256_image": "1112b37a31c846688400f996285b2a58cdc7caf67fb1862371575f11812863aa",
+          "sha256_image": "a4853a82f02f1d028a671510b2ee7ddc72f30672a0ab90b68b6d15ac6f48cd17",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/s1-dans-s2-20261223/maj-penal-l2-s2/cb960e208d46-p080.webp": {
-          "page_pdf": 80,
-          "sha256_image": "fa49eaac1e350778c2ebc23da5294bdeea64ad47bb194ae86b79027224ff5872",
+        "assets/apercus/majeures-penal-20261224/maj-penal-l2-s2/8b6155b2acf8-p077.webp": {
+          "page_pdf": 77,
+          "sha256_image": "1029fcd62509215b5efeaea1dab58d0ad45fa43e9738abb54efcd43e3d3d0f84",
           "dimensions": [
             1429,
             2021
