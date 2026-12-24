@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>Dissertation de droit civil L1 : sujets et corrigé</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="Dissertation de droit civil L1 sur l’écrit comme mode de preuve. Tu lis l’analyse et la partie I, puis huit autres sujets avec leur plan.">
+  <link rel="canonical" href="https://trajectoiredroit.com/dissertations-corrigees-droit-civil-l1.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dissertation de droit civil L1 : sujets et corrigé">
+  <meta property="og:description" content="Dissertation de droit civil L1 sur l’écrit comme mode de preuve. Tu lis l’analyse et la partie I, puis huit autres sujets avec leur plan.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/dissertations-corrigees-droit-civil-l1.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/dissertations-corrigees-droit-civil-l1.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dissertation de droit civil L1 : sujets et corrigé">
+  <meta name="twitter:description" content="Dissertation de droit civil L1 sur l’écrit comme mode de preuve. Tu lis l’analyse et la partie I, puis huit autres sujets avec leur plan.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/dissertations-corrigees-droit-civil-l1.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Dissertation de droit civil L1 : sujets et corrigé",
+      "description": "Dissertation de droit civil L1 sur l’écrit comme mode de preuve. Tu lis l’analyse et la partie I, puis huit autres sujets avec leur plan.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Dissertation corrigée de droit civil L1 sur l’écrit comme mode de preuve"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/dissertations-corrigees-droit-civil-l1.html"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/dissertations-corrigees-droit-civil-l1.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dissertations de droit civil L1",
+          "item": "https://trajectoiredroit.com/dissertations-corrigees-droit-civil-l1.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "À partir de quel montant faut-il un écrit ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L’article 1359 du Code civil renvoie à un décret, qui fixe aujourd’hui le montant à 1 500 euros. L’écrit est exigé au-delà de cette somme pour les actes juridiques. Un accident, au contraire, se prouve en principe par tout moyen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un SMS peut-il servir de preuve écrite ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un SMS peut constituer un commencement de preuve par écrit. Il faut pour cela qu’il vienne de la personne qui conteste l’acte et qu’il rende vraisemblable ce que l’autre affirme. Une autre preuve doit ensuite le compléter, car ce message ne remplace pas à lui seul un écrit signé."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment trouver la problématique d’une dissertation de droit civil ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Repère les deux idées qui s’opposent dans le sujet, par exemple l’exigence d’un écrit et la liberté de la preuve. Formule ensuite une question à laquelle tes deux parties répondent ensemble."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=691a3d74">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="exodroit.html" role="menuitem"><span aria-hidden="true">🤖</span> ExoDroit IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 199 € au lieu de 209,83 €, 5 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-5 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 32 ressources, 199 € au lieu de 394,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">394,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 39 ressources, 229 € au lieu de 489,61 €, 53 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-53 %</span></span>
+                    <span class="megamenu__pack-tile-meta">39 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">489,61 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#une-seance" role="menuitem" data-formule-cours="formule-cours-1">
+              <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span>
+              <span><strong>1 séance</strong> <small>104 €</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>168 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
+            <a class="dropdown__item" href="ambassadeurs.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-target"/></svg></span><span><strong>Devenir ambassadeur</strong></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="exodroit.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>ExoDroit IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="ambassadeurs.html"><span class="mobile-nav__item-icon" aria-hidden="true">🤝</span><span>Devenir ambassadeur</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">Dissertation de droit civil L1 : sujets et corrigé</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">Tu cherches un sujet de dissertation de droit civil avec son corrigé ? Le sujet traité ici demande si l’écrit reste le mode de preuve privilégié. Tu y trouves d’abord l’analyse du sujet et l’introduction. La première partie de la copie est aussi rédigée en entier. Huit autres sujets viennent ensuite avec leur problématique et leur plan, pour t’entraîner avant les partiels.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--primary btn--lg" href="#sujet">Le sujet corrigé →</a>
+<a class="btn btn--outline btn--lg" href="#autres">Huit autres sujets</a>
+</div>
+<div data-tjd-pdf-offert="exercice" data-id="dissertations-corrigees-droit-civil-l1" data-titre="Le sujet et son corrigé en PDF" data-texte="Je t’envoie par email « Dissertation corrigée sur l’écrit comme mode de preuve ». Le PDF contient le sujet et sa correction complète. Tu peux donc traiter l’exercice sur papier, puis comparer ta copie avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-revision-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/exercices-20260923/dissertation-intro-droit-l1.webp" alt="Couverture du PDF de dix dissertations corrigées d’introduction au droit L1 S1, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async">
+</div>
+<div>
+<h2 class="conversion-offer__title" id="offre-revision-titre">Introduction au droit L1 S1, dix dissertations corrigées</h2>
+<p class="conversion-offer__summary">Le PDF réunit dix sujets d’introduction au droit du premier semestre, corrigés en entier. Chaque sujet commence par une page de brouillon, que j’appelle le décorticage. J’y analyse les mots du sujet, puis je pose la problématique et le plan. La copie modèle vient ensuite, avec son introduction et ses deux parties rédigées. L’un de ces sujets porte sur la charge de la preuve, la question de savoir qui doit prouver. Il complète celui de cette page.</p>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p001.webp","assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p002.webp","assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p003.webp","assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p004.webp"]' data-apercu-title="Dissertations corrigées Introduction au droit L1 S1" data-apercu-price="14,99 €" data-apercu-cta="dissertation-intro-droit-l1" data-apercu-sub="Le sommaire, puis le brouillon du premier sujet et le début de sa copie modèle."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des dissertations corrigées</button>
+<div class="conversion-offer__choices">
+<div class="conversion-offer__option"><button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="dissertation-intro-droit-l1">Dissertations corrigées · 14,99 €</button><p class="conversion-offer__objectif">Pour viser plus de 15/20 en dissertation</p></div>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="fiche-intro-droit-l1">Fiche complète · 14,99 €</button><p class="conversion-offer__objectif">Pour revoir tout le cours d’introduction au droit</p></div>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="pack-l1-revision">Les 8 fiches de L1 · 87 €</button><p class="conversion-offer__objectif">Pour viser le top 15 de ta promotion</p></div>
+</div>
+<p class="conversion-offer__note">Paiement sécurisé. Si tu hésites entre les deux PDF, choisis les dissertations pour t’entraîner à rédiger, ou la fiche complète pour revoir le cours d’<a href="introduction-au-droit-l1.html">introduction au droit L1</a>.</p>
+<div data-tjd-avis data-matiere="intro-droit-l1"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="sujet">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#sujet-titre">Que demande le sujet ?</a></li>
+<li><a href="#introduction">L’introduction rédigée en sept étapes</a></li>
+<li><a href="#plan">Le plan détaillé</a></li>
+<li><a href="#arrets">Les textes et les arrêts à citer</a></li>
+<li><a href="#copie">La première partie de la copie rédigée</a></li>
+<li><a href="#erreurs">Les erreurs qui font perdre des points</a></li>
+<li><a href="#autres">Huit autres sujets avec leur plan</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/dissertations-corrigees-droit-civil-l1.webp" srcset="assets/blog/dissertations-corrigees-droit-civil-l1-640.webp 640w, assets/blog/dissertations-corrigees-droit-civil-l1.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Casier en bois d’une ancienne étude notariale rempli de liasses ficelées, avec au premier plan une liasse fermée par un cachet de cire rouge" width="1200" height="675" decoding="async" style="width:100%;height:auto;border-radius:12px"></figure>
+<h2 id="sujet-titre">Comment analyser le sujet sur l’écrit et la preuve ?</h2>
+<p>Le sujet exact est « <strong>L’écrit est-il encore le mode de preuve privilégié en droit civil ?</strong> ». Le mot « encore » compte beaucoup. Il suppose que l’écrit a longtemps été la preuve préférée du droit civil. Ta dissertation doit donc dire si cette préférence dure, puis sur quels points elle a reculé.</p>
+<h3>Les termes du sujet</h3>
+<p>Une <strong>preuve</strong> est ce qui permet au juge de considérer qu’un fait ou un acte a bien existé. Un <strong>mode de preuve</strong> est l’un des moyens admis pour le faire, par exemple l’écrit, le témoignage ou l’aveu.</p>
+<p>Un <strong>écrit</strong> est une suite de lettres, de chiffres ou de signes qui a un sens, quel que soit son support. C’est la définition de l’article 1365 du Code civil. Un papier signé est donc un écrit, et un message électronique peut l’être aussi.</p>
+<p><strong>Privilégié</strong> veut dire placé avant les autres. La loi peut placer l’écrit avant les autres preuves de deux façons. Ton brouillon commence donc par deux questions. La loi exige-t-elle un écrit pour prouver ? Lui donne-t-elle ensuite une force que le témoignage n’a pas ? Les juristes parlent d’ailleurs de preuve légale quand la loi fixe elle-même la preuve à fournir. Ils parlent au contraire de preuve libre quand tous les moyens sont admis et que le juge les apprécie.</p>
+<p>La mention « <strong>en droit civil</strong> » limite le sujet. En effet, en droit commercial, un acte de commerce se prouve en principe librement contre un commerçant. De même, en droit pénal, les infractions se prouvent en principe par tout moyen. Tu cites donc ces deux matières seulement pour montrer la différence.</p>
+<h3>Le piège du sujet</h3>
+<p>Beaucoup de copies récitent les modes de preuve un par un. Le sujet demande pourtant une comparaison. Chaque développement doit dire ce que l’écrit a de plus, ou ce qu’il a perdu face à une autre preuve.</p>
+<p>La distinction centrale est celle de l’<strong>acte juridique</strong> et du <strong>fait juridique</strong>. Un acte juridique est une manifestation de volonté destinée à produire un effet de droit, par exemple un prêt. Un fait juridique est un agissement ou un événement auquel la loi attache un effet, par exemple un accident. Les parties à un prêt peuvent préparer un écrit avant tout litige. La victime d’un accident ne le peut pas, puisque l’accident arrive sans prévenir. C’est pourquoi l’écrit est exigé pour l’acte au-delà d’un certain montant, tandis que le fait se prouve en principe par tout moyen.</p>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="introduction">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Introduction rédigée du sujet</h2>
+<h3>1. L’accroche</h3>
+<p>« Témoins passent lettres », disait-on d’abord dans l’ancien droit, pour placer la parole des témoins au-dessus de l’écrit. L’adage s’est ensuite renversé en « lettres passent témoins », ce qui veut dire que l’écrit l’emporte sur le témoignage. L’ordonnance de Moulins de 1566 en a tiré une règle, puisqu’elle a imposé un écrit au-delà de cent livres, la monnaie de l’époque. Le Code civil a gardé ce choix, puisque son article 1359 exige encore un écrit pour prouver les actes juridiques les plus importants.</p>
+<h3>2. La définition des termes</h3>
+<p>Prouver, c’est convaincre le juge qu’un acte ou un fait a bien existé. L’écrit est une suite de signes qui a un sens, quel que soit son support. Il est <strong>privilégié</strong> lorsque la loi le préfère aux autres preuves, soit en l’exigeant, soit en lui donnant une force supérieure.</p>
+<h3>3. La délimitation du sujet</h3>
+<p>L’étude porte sur le droit civil. Les règles du droit commercial et du droit pénal ne sont évoquées que pour comparaison. De même, la charge de la preuve, qui est la question de savoir qui doit prouver, reste en dehors du sujet.</p>
+<h3>4. L’état de la question</h3>
+<p>La loi du 13 mars 2000 a fait entrer l’écrit électronique dans le Code civil. L’ordonnance du 10 février 2016 a ensuite réorganisé les règles de preuve. Enfin, le 22 décembre 2023, l’Assemblée plénière (la formation la plus solennelle de la Cour de cassation) a admis que le juge civil pouvait, sous conditions, examiner une preuve obtenue de façon déloyale, comme un enregistrement fait en cachette.</p>
+<h3>5. La difficulté du sujet</h3>
+<p>Un écrit préparé avant le litige est plus sûr que des souvenirs. Pourtant, beaucoup d’accords ne sont jamais mis sur papier, alors que les téléphones gardent des messages et des images. Le droit doit donc décider jusqu’où ces autres traces peuvent remplacer un document signé.</p>
+<h3>6. La problématique</h3>
+<p>Dans quelle mesure l’écrit reste-t-il la première des preuves, alors que le juge civil en admet de plus en plus d’autres ?</p>
+<h3>7. L’annonce du plan</h3>
+<p>L’écrit reste la première preuve des actes juridiques <strong>(I)</strong>. Il recule cependant devant les exceptions et les preuves numériques <strong>(II)</strong>.</p>
+</div>
+</div>
+</section>
+<section class="section" id="plan">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Plan détaillé du sujet</h2>
+<p>Voici les titres des deux parties et de leurs sous-parties, avec les points d’appui de la première partie.</p>
+<h3>I. Le maintien de la primauté de l’écrit pour les actes juridiques</h3>
+<h4>A. L’exigence d’un écrit au-delà du seuil de 1 500 euros</h4>
+<ul>
+<li>un écrit préparé avant le litige, prévu par les articles 1359 et 1364 du Code civil</li>
+<li>un seuil que le demandeur ne peut pas contourner en réduisant sa demande</li>
+<li>une remise de fonds qui ne prouve pas à elle seule un prêt (1re civ., 8 avril 2010)</li>
+</ul>
+<h4>B. La force particulière de l’écrit devant le juge civil</h4>
+<ul>
+<li>contre un écrit, il faut en principe un autre écrit</li>
+<li>l’acte authentique fait foi jusqu’à inscription de faux pour ce que l’officier public a constaté</li>
+<li>nul ne peut se constituer de titre à soi-même</li>
+</ul>
+<h3>II. Le recul de la primauté de l’écrit devant les autres preuves</h3>
+<h4>A. Les nombreuses exceptions à l’exigence d’un écrit</h4>
+<h4>B. La place croissante des preuves numériques devant le juge</h4>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="arrets">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Textes et arrêts à citer sur l’écrit</h2>
+<p>Chaque référence sert une seule idée. La colonne de droite indique où la placer dans ta copie.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Textes et arrêts à citer, avec leur place dans le plan" style="overflow-x:auto">
+<table style="width:100%;min-width:760px;border-collapse:collapse">
+<thead><tr><th scope="col">Décision ou texte</th><th scope="col">Ce qu’elle juge ou ce qu’il dit</th><th scope="col">Où la placer</th></tr></thead>
+<tbody>
+<tr><th scope="row">Article 1359 du Code civil</th><td>La preuve d’un acte juridique au-delà du seuil se fait en principe par écrit.</td><td>I. A</td></tr>
+<tr><th scope="row">1re civ., 8 avril 2010, n° 09-10.977</th><td>La remise de fonds ne prouve pas à elle seule l’obligation de les rendre.</td><td>I. A</td></tr>
+<tr><th scope="row">3e civ., 17 novembre 2021, n° 20-20.409</th><td>Sans écrit ni commencement de preuve par écrit, l’entrepreneur ne prouve pas qu’une cliente non commerçante lui a commandé 14 013 euros de travaux.</td><td>I. A</td></tr>
+<tr><th scope="row">1re civ., 23 février 2012, n° 11-11.230</th><td>Entre celui qui doit l’argent et celui qui le réclame, il faut un écrit pour prouver que le motif inscrit sur la reconnaissance de dette est faux.</td><td>I. B</td></tr>
+<tr><th scope="row">1re civ., 19 janvier 2022, n° 19-25.944</th><td>La cour d’appel a pu juger que le lien de famille ne rendait pas l’écrit impossible entre une mère et sa fille (arrêt non publié).</td><td>II. A</td></tr>
+<tr><th scope="row">Com., 2 décembre 1997, n° 95-14.251</th><td>Un fax peut servir d’écrit pour accepter la cession d’une créance professionnelle, si son auteur est sûr et son texte intact.</td><td>II. B</td></tr>
+<tr><th scope="row">3e civ., 5 mars 2026, n° 24-21.034</th><td>Pour une signature électronique contestée qui n’est pas « qualifiée », il faut encore démontrer qu’elle est fiable.</td><td>II. B</td></tr>
+<tr><th scope="row">1re civ., 28 octobre 2015, n° 14-23.110</th><td>La mention de la somme peut ne pas être manuscrite si un procédé montre que le signataire l’a écrite.</td><td>II. B</td></tr>
+<tr><th scope="row">Ass. plén., 22 décembre 2023, n° 20-20.648</th><td>Une preuve déloyale n’est pas forcément écartée du procès civil.</td><td>II. B</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="container container--narrow">
+<div class="article-produit-inline" data-emplacement="milieu-fiche">
+<img class="article-produit-inline__thumb" src="assets/covers/fiche-intro-droit-l1.webp?v=5c3cefc6" width="60" height="80" alt="Couverture de la fiche complète d’introduction au droit L1 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Fiche complète</p>
+<p class="article-produit-inline__title">Introduction au droit L1 S1</p>
+<p class="article-produit-inline__meta">Le cours d’introduction au droit en entier, y compris les modes de preuve.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="fiche-intro-droit-l1">Acheter la fiche complète · 14,99 €</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="copie">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Partie I rédigée de la dissertation</h2>
+<h3>I. Le maintien de la primauté de l’écrit pour les actes juridiques</h3>
+<p>La loi demande d’abord un écrit pour les actes importants (A). Elle donne ensuite à cet écrit une force que le témoignage ou le simple indice n’ont pas (B).</p>
+<h4>A. L’exigence d’un écrit au-delà du seuil de 1 500 euros</h4>
+<p>La loi continue de placer l’écrit au premier rang, car elle l’exige pour prouver les actes juridiques qui engagent des sommes importantes. Celui qui réclame l’exécution d’un tel acte ne peut donc pas, en principe, s’appuyer sur la seule parole de témoins. Il doit présenter un document préparé à l’avance, avant tout conflit, sauf dans les cas où la loi l’en dispense. Cette règle protège les deux parties, puisque chacune sait dès la signature ce qu’elle pourra prouver devant le juge.</p>
+<p>L’article 1359 du Code civil pose cette exigence. Un acte juridique portant sur une somme ou une valeur qui dépasse un montant fixé par décret doit être prouvé par <strong>un écrit sous signature privée ou authentique</strong>. L’écrit sous signature privée est signé par les parties elles-mêmes. L’écrit authentique est reçu par un officier public, par exemple un notaire. Le décret du 15 juillet 1980 fixe aujourd’hui ce montant à <strong>1 500 euros</strong>. L’article 1364 du Code civil parle d’ailleurs de <strong>preuve préconstituée</strong>, c’est-à-dire préparée avant tout litige.</p>
+<p><strong>Ce seuil ne se contourne pas</strong>. Un prêteur à qui l’emprunteur doit 2 000 euros ne peut pas réclamer 1 400 euros pour échapper à l’exigence, car l’article 1359 exclut cette manœuvre. De même, celui qui réclame seulement ce qui lui reste dû sur un prêt de 2 000 euros doit encore produire un écrit.</p>
+<p>La Cour de cassation applique cette exigence aux prêts d’argent comme aux travaux. Dans son arrêt du 8 avril 2010 (n° 09-10.977), la première chambre civile juge que la remise de fonds à une personne ne suffit pas à justifier qu’elle doive les rendre. Celui qui se dit prêteur doit donc prouver le prêt lui-même, selon les règles des actes juridiques. Un virement montre en effet que l’argent a circulé, sans dire s’il a été prêté ou donné.</p>
+<p>Pour les travaux, la troisième chambre civile statue dans le même sens le 17 novembre 2021 (n° 20-20.409). Elle applique l’ancien article 1341, dont la règle figure aujourd’hui à l’article 1359. Un entrepreneur réclamait 14 013 euros pour des travaux supplémentaires dans la maison d’une cliente. Or celle-ci n’était pas commerçante, si bien que la liberté de la preuve en matière commerciale ne s’appliquait pas. Il devait donc prouver la commande par écrit. L’entrepreneur n’avait pourtant ni écrit ni commencement de preuve par écrit (un écrit venant de la cliente et rendant la commande vraisemblable). Sa demande a donc été rejetée.</p>
+<p>Jusqu’à ce seuil, la règle change, puisque l’acte juridique se prouve alors en principe par tout moyen. Un achat de 80 euros peut ainsi être prouvé avec un témoin. L’écrit demeure donc la preuve que la loi attend pour les engagements les plus lourds d’un particulier.</p>
+<p>Exiger l’écrit ne suffirait pourtant pas à lui donner la première place. Le juge doit aussi le croire davantage qu’une autre preuve.</p>
+<h4>B. La force particulière de l’écrit devant le juge civil</h4>
+<p>Les parties préparent l’écrit elles-mêmes, au moment où elles sont d’accord. Le juge civil sait donc ce qu’elles ont voulu à ce moment-là, alors qu’un souvenir peut changer avec le conflit et qu’un témoin peut se tromper ou mentir. C’est pourquoi la loi limite les moyens de contester un écrit. Les juristes appellent l’écrit signé une <strong>preuve parfaite</strong>, parce qu’il s’impose au juge. Au contraire, le juge apprécie librement les témoignages et les présomptions qu’il tire lui-même d’indices, comme le prévoient les articles 1381 et 1382 du Code civil. L’aveu fait devant lui et le serment décisoire, qu’une partie demande à l’autre de prêter, s’imposent eux aussi.</p>
+<p>Selon l’article 1359 du Code civil, pour contredire l’écrit qui établit un acte juridique, ou pour y ajouter quelque chose, il faut un autre écrit sous signature privée ou authentique. La loi appelle cela prouver <strong>« contre » ou « outre »</strong> l’écrit. Cette règle s’applique même lorsque la somme reste inférieure au seuil.</p>
+<p>La Cour de cassation l’a rappelé, sous l’ancien article 1341, à propos d’une reconnaissance de dette, c’est-à-dire un document où une personne écrit qu’elle doit de l’argent. Une femme avait signé un tel document pour 76 300 euros au profit de son ancien compagnon. Le document donnait aussi le motif de la dette, à savoir le remboursement de prêts et le paiement de travaux. Or la cour d’appel, en s’appuyant sur une expertise, avait jugé que ce motif était en partie faux. Dans son arrêt du 23 février 2012 (n° 11-11.230), la première chambre civile casse cette décision, car entre cette femme et son ancien compagnon, il fallait un écrit pour prouver que ce motif était faux.</p>
+<p>L’acte authentique va plus loin encore, puisque, selon l’article 1371 du Code civil, il fait foi jusqu’à <strong>inscription de faux</strong> de ce que l’officier public dit avoir personnellement accompli ou constaté. L’inscription de faux est une procédure spéciale qui sert à démontrer que ce document contient un faux. Tant qu’elle n’a pas abouti, le juge tient donc pour vrai que le notaire a reçu les signatures qu’il mentionne.</p>
+<p>La loi interdit aussi de fabriquer seul la preuve de son propre droit. L’article 1363 du Code civil le dit avec la formule « nul ne peut se constituer de titre à soi-même ». Une facture rédigée par un vendeur ne suffit donc pas à prouver la commande d’un client particulier. Le principe s’arrête toutefois aux actes juridiques, puisque la chambre commerciale l’écarte pour la preuve d’un fait comme la livraison d’une marchandise (26 juin 2024, n° 22-24.487).</p>
+<p>L’écrit sous signature privée n’a sa force qu’à certaines conditions. Quand la personne contre qui il est présenté le reconnaît, ou que la loi le tient pour reconnu, il fait foi entre les signataires et à l’égard de leurs héritiers (article 1372 du Code civil). Ensuite, lorsqu’il constate un contrat qui oblige les deux parties, il faut en principe autant d’originaux que de parties ayant un intérêt distinct (article 1375). Sa date, enfin, ne s’impose aux tiers (les personnes extérieures à l’acte) que dans trois situations. C’est le cas après son enregistrement ou après la mort d’un signataire. C’est aussi le cas à partir du jour où un acte authentique en constate le contenu (article 1377 du Code civil).</p>
+<p>La force de l’écrit s’arrête cependant devant la <strong>fraude</strong> (une tromperie faite pour contourner une règle). La fraude se prouve en effet par tout moyen, comme la première chambre civile l’a rappelé le 19 mars 2009 (n° 08-15.251). L’écrit reste privilégié de deux façons, puisque la loi l’exige et qu’elle protège ensuite son contenu contre des preuves plus fragiles.</p>
+<p>L’écrit garde donc la première place pour prouver les actes juridiques importants. Cependant, cela suppose que les parties aient pu le rédiger à l’avance. Or ce n’est pas toujours possible, et de nouvelles preuves sont apparues. L’écrit recule alors devant les exceptions (II, A), puis devant les preuves numériques (II, B).</p>
+</div>
+<!-- 24/12/2026 : partie II retirée, corrigé complet par email et dissertations corrigées de la matière -->
+<div data-exercice="dissertations-corrigees-droit-civil-l1" data-titre="Dissertation corrigée sur l’écrit comme mode de preuve" data-accroche="La partie II est dans le PDF" data-texte="Je t’envoie par email le corrigé complet de ce sujet. Il contient la partie II, avec les exceptions à l’écrit et les preuves numériques, **chaque arrêt à sa place** dans le raisonnement." data-bouton="Recevoir la partie II" data-tjd-corrige-offert=""></div>
+<aside class="conversion-offer" aria-label="Dissertations corrigées Introduction au droit L1 S1">
+  <div class="conversion-offer__card">
+    <div class="conversion-offer__visual">
+      <img src="assets/covers/exercices-20260923/dissertation-intro-droit-l1.webp" alt="Couverture du PDF Dissertations corrigées Introduction au droit L1 S1" loading="lazy" width="960" height="540" decoding="async">
+    </div>
+    <div>
+      <p class="conversion-offer__eyebrow">Pour t’entraîner sur dix sujets du semestre</p>
+      <p class="conversion-offer__title">Dissertations corrigées Introduction au droit L1 S1</p>
+      <p class="conversion-offer__summary">Dix sujets d’introduction au droit corrigés en entier, avec le brouillon de chaque sujet et la copie rédigée. La dissertation sur <strong>la charge de la preuve</strong> en fait partie.</p>
+      <button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p001.webp","assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p002.webp","assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p003.webp","assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p004.webp"]' data-apercu-title="Dissertations corrigées Introduction au droit L1 S1" data-apercu-price="14,99 €" data-apercu-cta="dissertation-intro-droit-l1" data-apercu-sub="Le sommaire, puis le brouillon du premier sujet et le début de sa copie modèle."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des dissertations corrigées</button>
+      <div class="conversion-offer__choices">
+        <button type="button" class="btn btn--primary" data-tjd-produit="dissertation-intro-droit-l1">Acheter les dissertations corrigées · 14,99 €</button>
+      </div>
+      <p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+      <p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+    </div>
+  </div>
+</aside>
+</div>
+</section>
+<section class="section section--alt" id="erreurs">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Les erreurs qui font perdre des points sur ce sujet</h2>
+<ul>
+<li>Réciter les modes de preuve l’un après l’autre, sans dire pourquoi l’écrit passe ou non avant les autres.</li>
+<li>Oublier la distinction entre l’acte juridique et le fait juridique, qui décide quand l’écrit est exigé.</li>
+<li>Reprendre un ancien seuil, comme les 150 francs du Code de 1804, alors que le montant actuel est de 1 500 euros.</li>
+<li>Confondre la charge de la preuve (savoir qui doit prouver) avec le mode de preuve (savoir comment on prouve).</li>
+<li>Écrire qu’un message électronique a toujours la force d’un écrit sur papier, sans parler de l’identité de l’auteur ni de l’intégrité du contenu.</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="section" id="autres">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Huit autres sujets de dissertation en droit civil L1</h2>
+<p>Voici huit sujets liés aux premiers cours de droit civil. Chacun a sa problématique et un plan en deux parties. Avant de lire le plan proposé, écris le tien sur une feuille sans regarder la page.</p>
+<h3>La coutume est-elle encore une source du droit ?</h3>
+<p><strong>Problématique.</strong> Comment une règle née des habitudes garde-t-elle une force à côté de la loi ?</p>
+<ul>
+<li><strong>I. La survie de la coutume dans un droit écrit.</strong> A. L’exigence d’une pratique répétée tenue pour obligatoire. B. Les renvois de la loi à l’usage, comme à l’article 1194 du Code civil.</li>
+<li><strong>II. La soumission de la coutume à la loi.</strong> A. La primauté de la loi en cas de contradiction. B. Les rares pratiques admises contre un texte, comme le don de la main à la main alors que l’article 931 exige un acte devant notaire.</li>
+</ul>
+<h3>La doctrine est-elle une source du droit ?</h3>
+<p><strong>Problématique.</strong> Quel poids a l’avis des auteurs devant un juge qui applique la loi ?</p>
+<ul>
+<li><strong>I. L’absence de force obligatoire de la doctrine.</strong> A. Des opinions que le juge n’est pas tenu de suivre. B. Une différence nette avec la loi, votée selon une procédure.</li>
+<li><strong>II. L’influence réelle de la doctrine.</strong> A. L’inspiration des réformes, comme celle des contrats en 2016. B. Le commentaire des arrêts, qui éclaire les solutions à venir.</li>
+</ul>
+<h3>L’équité a-t-elle une place en droit civil ?</h3>
+<p><strong>Problématique.</strong> Comment le juge concilie-t-il ce qui est juste dans un cas précis avec la règle commune à tous ?</p>
+<ul>
+<li><strong>I. La place laissée à l’équité par les textes.</strong> A. Les suites que l’équité donne au contrat (article 1194). B. La mission d’amiable compositeur, par laquelle les parties autorisent le juge à statuer en équité (article 12 du Code de procédure civile).</li>
+<li><strong>II. La limite de l’équité devant la règle.</strong> A. L’obligation de trancher selon les règles de droit (article 12). B. Le risque de solutions différentes pour des cas semblables.</li>
+</ul>
+<h3>La personne morale est-elle une fiction ?</h3>
+<p><strong>Problématique.</strong> La personne morale, comme une société ou une association, a-t-elle des droits parce que la loi les lui donne ou parce qu’elle existe réellement ?</p>
+<ul>
+<li><strong>I. La thèse d’une personnalité créée par la loi.</strong> A. Des droits réservés aux groupements désignés par un texte. B. Le pouvoir du législateur sur leur existence.</li>
+<li><strong>II. La reconnaissance d’une réalité par le juge.</strong> A. La personnalité d’un groupement capable de s’exprimer (2e civ., 28 janvier 1954). B. La condition d’intérêts licites à protéger.</li>
+</ul>
+<h3>Le droit au respect de la vie privée a-t-il des limites ?</h3>
+<p><strong>Problématique.</strong> Jusqu’où la protection de l’intimité résiste-t-elle aux autres droits ?</p>
+<ul>
+<li><strong>I. Un droit protégé avec force.</strong> A. Le principe de l’article 9 du Code civil. B. Les mesures du juge pour faire cesser une atteinte.</li>
+<li><strong>II. Un droit mis en balance avec d’autres.</strong> A. La liberté d’informer le public. B. Le droit à la preuve (Ass. plén., 22 décembre 2023).</li>
+</ul>
+<h3>Le corps humain peut-il faire l’objet d’un contrat ?</h3>
+<p><strong>Problématique.</strong> Comment le droit permet-il certains actes sur le corps sans en faire un bien ?</p>
+<ul>
+<li><strong>I. Le principe de protection du corps humain.</strong> A. Son inviolabilité (article 16-1 du Code civil). B. La nullité des conventions qui lui donnent une valeur d’argent (article 16-5) ou portent sur la gestation pour autrui (article 16-7).</li>
+<li><strong>II. Les atteintes admises sous conditions.</strong> A. L’atteinte justifiée par un motif médical, pour soigner la personne elle-même ou, à titre exceptionnel, un tiers, comme lors d’un don d’organe (article 16-3). B. Le consentement préalable, sauf quand l’état de la personne rend nécessaires des soins auxquels elle ne peut pas consentir (article 16-3).</li>
+</ul>
+<h3>Les animaux sont-ils encore des biens ?</h3>
+<p><strong>Problématique.</strong> Que change la reconnaissance de la sensibilité des animaux ?</p>
+<ul>
+<li><strong>I. La reconnaissance d’êtres sensibles.</strong> A. La qualité d’« êtres vivants doués de sensibilité » (article 515-14 du Code civil). B. Les lois qui les protègent.</li>
+<li><strong>II. Le maintien du régime des biens.</strong> A. La vente et la propriété des animaux. B. L’absence de droits propres reconnus à l’animal.</li>
+</ul>
+<h3>L’abus de droit limite-t-il vraiment le droit de propriété ?</h3>
+<p><strong>Problématique.</strong> Un propriétaire peut-il user de son bien pour nuire à son voisin ?</p>
+<ul>
+<li><strong>I. Un droit de propriété très étendu.</strong> A. La définition de l’article 544 du Code civil. B. La liberté du propriétaire sur son terrain.</li>
+<li><strong>II. Un droit limité par l’intention de nuire.</strong> A. L’affaire Clément-Bayard, où un voisin avait dressé des pointes de fer pour abîmer des dirigeables (chambre des requêtes, 3 août 1915). B. La responsabilité de celui qui abuse de son droit.</li>
+</ul>
+
+<h3>Pour aller plus loin</h3>
+<ul>
+<li><a href="les-modes-de-preuve-en-droit-civil.html">Les modes de preuve en droit civil</a>, pour revoir chaque moyen de preuve.</li>
+<li><a href="cas-pratique-corrige-preuve-droit-civil.html">Cas pratique corrigé sur la preuve</a>, pour appliquer les règles à des faits.</li>
+<li><a href="dissertation-le-juge-et-la-loi-corrigee.html">Dissertation sur le juge et la loi</a>, avec son plan détaillé.</li>
+<li><a href="dissertation-sources-du-droit-corrigee.html">Dissertation sur les sources du droit</a>, utile pour les sujets sur la coutume.</li>
+<li><a href="sujets-introduction-au-droit-l1.html">Sujets d’introduction au droit L1</a>, avec la méthode pour chacun.</li>
+</ul>
+<div class="author-box">
+<img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">168 avis 5/5</a>. J'aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, je leur apprends une méthode qu'ils réutilisent ensuite seuls, à chaque copie. Sur TrajectoireDroit, j'ai donc réuni mes fiches complètes et mes majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir mon profil LinkedIn &#8594;</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur l’écrit et la preuve</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">À partir de quel montant faut-il un écrit ?</summary><div class="accordion__body"><p>L’article 1359 du Code civil renvoie à un décret, qui fixe aujourd’hui le montant à 1 500 euros. L’écrit est exigé au-delà de cette somme pour les actes juridiques. Un accident, au contraire, se prouve en principe par tout moyen.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Un SMS peut-il servir de preuve écrite ?</summary><div class="accordion__body"><p>Un SMS peut constituer un commencement de preuve par écrit. Il faut pour cela qu’il vienne de la personne qui conteste l’acte et qu’il rende vraisemblable ce que l’autre affirme. Une autre preuve doit ensuite le compléter, car ce message ne remplace pas à lui seul un écrit signé.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Comment trouver la problématique d’une dissertation de droit civil ?</summary><div class="accordion__body"><p>Repère les deux idées qui s’opposent dans le sujet, par exemple l’exigence d’un écrit et la liberté de la preuve. Formule ensuite une question à laquelle tes deux parties répondent ensemble.</p></div></details>
+</div>
+</div>
+</section>
+<!-- fin-article:pack-ultra -->
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L1 S1 réunit les 31 ressources de ton premier semestre de L1 pour 199 €. La fiche d’introduction au droit L1 S1 en fait partie. <a href="pack-ultra.html#pack-ultra-l1-s1">Voir le contenu du pack →</a></p></div></section>
+</main>
+
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Droit civil L1, dissertation sur l’écrit comme mode de preuve">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Droit civil L1, dissertation sur l’écrit comme mode de preuve">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Introduction au droit L1 S1</strong>
+      <small>Dix dissertations corrigées</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="dissertation-intro-droit-l1" aria-label="Acheter les dissertations corrigées · 14,99 €">Acheter · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=652ea61d" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=dd4b8c20" defer></script>
+  <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=dcb53170" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+<script src="assets/js/corrige-offert.js?v=59a30d98" defer></script>
+<script src="assets/js/corrige-exercice.js?v=bdcecb5e" defer></script>
+</body>
+</html>

@@ -491,5 +491,12 @@
     "page": "cas-pratique-convention-reglementee-corrige.html",
     "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/cas-pratique-convention-reglementee-corrige.pdf",
     "hors_compilation": true
+  },
+  "dissertations-corrigees-droit-civil-l1": {
+    "titre": "Dissertation corrigée sur l’écrit comme mode de preuve",
+    "produit": "dissertation-intro-droit-l1",
+    "page": "dissertations-corrigees-droit-civil-l1.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertations-corrigees-droit-civil-l1.pdf",
+    "hors_compilation": true
   }
 }
