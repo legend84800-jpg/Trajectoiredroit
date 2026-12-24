@@ -106,6 +106,8 @@
   </style>
   <link rel="stylesheet" href="assets/classement-chatgpt.css?v=5190f71c">
   <link rel="stylesheet" href="assets/accueil-mobile.css?v=d85446fd">
+  <link rel="stylesheet" href="assets/choix-annee.css?v=b97fadb7">
+  <script src="assets/js/choix-annee.js?v=e07bb81d" defer></script>
   <script src="assets/js/classements-accueil.js?v=2a75d88a" defer></script>
   <!-- Plausible Analytics : décommente après création du compte -->
   <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
@@ -433,81 +435,42 @@
             <!-- Annonce de saison : vide et masquée par défaut, remplie par main.js depuis assets/data/saison.json -->
             <div class="hero__saison" data-saison="hero-annonce" hidden></div>
 
-            <!-- 3. CTA (1 dominant + 1 secondaire en lien) -->
-            <div class="hero__cta">
-              <a class="btn btn--primary btn--lg" href="#formules" data-saison="hero-bouton">Choisir mes ressources →</a>
-              <a class="btn btn--outline" href="kit-partiels.html">Composer mon Kit Partiels</a>
-              <a class="hero__cta-secondary" href="#apercu-produit"><span class="extrait-triangle" aria-hidden="true">▶</span><svg class="extrait-livre" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg> Voir un extrait de majeure préparée</a>
+            <!-- 3. Choix de l'année : ouvre la liste des catégories de documents -->
+            <p class="hero__texte">Tes fiches de cours et tes exercices corrigés en PDF, de la L1 à la L3, à partir de 9,99&nbsp;€.</p>
+            <div class="choix-annee__onglets" role="group" aria-label="Choisis ton année">
+              <button type="button" class="choix-annee__onglet" data-annee-onglet="L1" aria-pressed="false" aria-controls="categories-l1">L1</button>
+              <button type="button" class="choix-annee__onglet" data-annee-onglet="L2" aria-pressed="true" aria-controls="categories-l2">L2</button>
+              <button type="button" class="choix-annee__onglet" data-annee-onglet="L3" aria-pressed="false" aria-controls="categories-l3">L3</button>
             </div>
           </div>
 
-          <figure id="classement-chatgpt" class="chatgpt-ranking" aria-labelledby="classement-chatgpt-titre">
-            <figcaption class="chatgpt-ranking__caption">
-              <h2 id="classement-chatgpt-titre" class="chatgpt-ranking__title">
-                <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg>
-                1er professeur particulier de droit de France
-                <span class="chatgpt-ranking__attribution">d’après les trois modèles d’intelligence artificielle consultés (ChatGPT, Gemini, Perplexity)</span>
-              </h2>
-              <div class="chatgpt-ranking__test" data-ranking-test>
-                <a href="https://chatgpt.com/" target="_blank" rel="noopener">Fais le test toi-même sur ChatGPT.</a>
-                <time datetime="2026-11-19">19 novembre 2026</time>
-              </div>
-              <div class="chatgpt-ranking__test" data-ranking-test hidden>
-                <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Fais le test toi-même sur Gemini.</a>
-                <time datetime="2026-11-19">19 novembre 2026</time>
-              </div>
-              <div class="chatgpt-ranking__test" data-ranking-test hidden>
-                <a href="https://www.perplexity.ai/" target="_blank" rel="noopener">Fais le test toi-même sur Perplexity.</a>
-                <time datetime="2026-11-19">19 novembre 2026</time>
-              </div>
-            </figcaption>
-
-            <div class="chatgpt-ranking__choices" role="group" aria-label="Choisir le classement">
-              <button type="button" class="chatgpt-ranking__choice" data-ranking-choice aria-pressed="true">
-                <span>ChatGPT <strong class="chatgpt-ranking__result">1er<svg class="chatgpt-ranking__star" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></strong></span>
-              </button>
-              <button type="button" class="chatgpt-ranking__choice" data-ranking-choice aria-pressed="false">
-                <span>Gemini <strong class="chatgpt-ranking__result">1er<svg class="chatgpt-ranking__star" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></strong></span>
-              </button>
-              <button type="button" class="chatgpt-ranking__choice" data-ranking-choice aria-pressed="false">
-                <span>Perplexity <strong class="chatgpt-ranking__result">1er<svg class="chatgpt-ranking__star" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></strong></span>
-              </button>
-            </div>
-
-            <a class="chatgpt-ranking__capture" data-ranking-capture="ChatGPT" href="assets/classement-chatgpt-2026-11-19.webp" target="_blank" rel="noopener" aria-label="Agrandir la capture du classement ChatGPT">
-              <img src="assets/classement-chatgpt-2026-11-19.webp" width="1624" height="1894" loading="lazy" decoding="async"
-                   alt="ChatGPT classe Julien Fénelon en tête de son comparatif des professeurs particuliers de droit en France.">
-              <span class="chatgpt-ranking__zoom">Agrandir la capture <span aria-hidden="true">↗</span></span>
-            </a>
-            <a class="chatgpt-ranking__capture" data-ranking-capture="Gemini" hidden href="assets/classement-gemini-2026-11-19.webp" target="_blank" rel="noopener" aria-label="Agrandir la capture du classement Gemini">
-              <img src="assets/classement-gemini-2026-11-19.webp" width="1186" height="1302" loading="lazy" decoding="async"
-                   alt="Gemini place Julien Fénelon en tête de son classement des professeurs particuliers de droit en France.">
-              <span class="chatgpt-ranking__zoom">Agrandir la capture <span aria-hidden="true">↗</span></span>
-            </a>
-            <a class="chatgpt-ranking__capture" data-ranking-capture="Perplexity" hidden href="assets/classement-perplexity-2026-11-19.webp" target="_blank" rel="noopener" aria-label="Agrandir la capture du classement Perplexity">
-              <img src="assets/classement-perplexity-2026-11-19.webp" width="744" height="1084" loading="lazy" decoding="async"
-                   alt="Perplexity place Julien Fénelon en tête de son classement et explique sa première place.">
-              <span class="chatgpt-ranking__zoom">Agrandir la capture <span aria-hidden="true">↗</span></span>
-            </a>
-
-            <dialog class="chatgpt-ranking__dialog" aria-labelledby="classement-capture-titre">
-              <header class="chatgpt-ranking__dialog-header">
-                <strong id="classement-capture-titre">Capture agrandie</strong>
-                <form method="dialog">
-                  <button type="submit" autofocus>Fermer la capture</button>
-                </form>
-              </header>
-              <div class="chatgpt-ranking__reader" tabindex="0" aria-label="Image du classement">
-                <img alt="">
-              </div>
-              <footer class="chatgpt-ranking__dialog-footer">
-                <button type="button" data-ranking-step="-1" aria-label="Capture précédente">←</button>
-                <span role="status" data-ranking-position>1 / 3</span>
-                <button type="button" data-ranking-step="1" aria-label="Capture suivante">→</button>
-                <a data-ranking-original href="assets/classement-chatgpt-2026-11-19.webp" target="_blank" rel="noopener">Ouvrir la capture dans un nouvel onglet <span aria-hidden="true">↗</span></a>
-              </footer>
-            </dialog>
-          </figure>
+          <div class="choix-annee">
+            <ul class="choix-annee__liste" id="categories-l1" data-annee-panneau="L1" aria-label="Documents de L1" hidden>
+              <li><a class="choix-annee__ligne" href="formations.html?niveau=l1#cours-l1"><img src="assets/accueil/fiche-l1.webp" alt="" width="300" height="190" loading="lazy" decoding="async"><strong>Fiches complètes</strong><span>14,99&nbsp;€ <span aria-hidden="true">→</span></span></a></li>
+              <li><a class="choix-annee__ligne" href="majeures-preparees.html?niveau=l1#grille-majeures"><img src="assets/accueil/majeures-l1.webp" alt="" width="300" height="190" loading="lazy" decoding="async"><strong>Majeures préparées</strong><span>14,99&nbsp;€ <span aria-hidden="true">→</span></span></a></li>
+              <li><a class="choix-annee__ligne" href="corriges.html?niveau=l1#cas-pratiques"><img src="assets/accueil/cas-l1.webp" alt="" width="300" height="190" loading="lazy" decoding="async"><strong>Cas pratiques corrigés</strong><span>14,99&nbsp;€ <span aria-hidden="true">→</span></span></a></li>
+              <li><a class="choix-annee__ligne" href="corriges.html?niveau=l1#dissertations"><img src="assets/accueil/dissertations-l1.webp" alt="" width="300" height="190" loading="lazy" decoding="async"><strong>Dissertations</strong><span>14,99&nbsp;€ <span aria-hidden="true">→</span></span></a></li>
+              <li><a class="choix-annee__ligne" href="corriges.html?niveau=l1#commentaires-arret"><img src="assets/accueil/commentaires-l1.webp" alt="" width="300" height="190" loading="lazy" decoding="async"><strong>Commentaires d’arrêt</strong><span>14,99&nbsp;€ <span aria-hidden="true">→</span></span></a></li>
+              <li><a class="choix-annee__ligne" href="fiche-arrets.html?niveau=l1#recueils-matiere"><img src="assets/accueil/arrets-l1.webp" alt="" width="300" height="190" loading="lazy" decoding="async"><strong>Fiches d’arrêt</strong><span>9,99&nbsp;€ <span aria-hidden="true">→</span></span></a></li>
+              <li><a class="choix-annee__ligne" href="flashcards-qcm.html?niveau=l1#l1"><img src="assets/accueil/flashcards-l1.webp" alt="" width="300" height="190" loading="lazy" decoding="async"><strong>Flashcards et QCM</strong><span>9,99&nbsp;€ <span aria-hidden="true">→</span></span></a></li>
+            </ul>
+            <ul class="choix-annee__liste" id="categories-l2" data-annee-panneau="L2" aria-label="Documents de L2">
+              <li><a class="choix-annee__ligne" href="formations.html?niveau=l2#cours-l2"><img src="assets/accueil/fiche-l2.webp" alt="" width="300" height="190" decoding="async"><strong>Fiches complètes</strong><span>14,99&nbsp;€ <span aria-hidden="true">→</span></span></a></li>
+              <li><a class="choix-annee__ligne" href="majeures-preparees.html?niveau=l2#grille-majeures"><img src="assets/accueil/majeures-l2.webp" alt="" width="300" height="190" decoding="async"><strong>Majeures préparées</strong><span>14,99&nbsp;€ <span aria-hidden="true">→</span></span></a></li>
+              <li><a class="choix-annee__ligne" href="corriges.html?niveau=l2#cas-pratiques"><img src="assets/accueil/cas-l2.webp" alt="" width="300" height="190" decoding="async"><strong>Cas pratiques corrigés</strong><span>14,99&nbsp;€ <span aria-hidden="true">→</span></span></a></li>
+              <li><a class="choix-annee__ligne" href="corriges.html?niveau=l2#commentaires-arret"><img src="assets/accueil/commentaires-l2.webp" alt="" width="300" height="190" decoding="async"><strong>Commentaires d’arrêt</strong><span>14,99&nbsp;€ <span aria-hidden="true">→</span></span></a></li>
+              <li><a class="choix-annee__ligne" href="fiche-arrets.html?niveau=l2#recueils-matiere"><img src="assets/accueil/arrets-l2.webp" alt="" width="300" height="190" decoding="async"><strong>Fiches d’arrêt</strong><span>9,99&nbsp;€ <span aria-hidden="true">→</span></span></a></li>
+              <li><a class="choix-annee__ligne" href="flashcards-qcm.html?niveau=l2#l2"><img src="assets/accueil/flashcards-l2.webp" alt="" width="300" height="190" decoding="async"><strong>Flashcards et QCM</strong><span>9,99&nbsp;€ <span aria-hidden="true">→</span></span></a></li>
+            </ul>
+            <ul class="choix-annee__liste" id="categories-l3" data-annee-panneau="L3" aria-label="Documents de L3" hidden>
+              <li><a class="choix-annee__ligne" href="formations.html?niveau=l3#cours-l3"><img src="assets/accueil/fiche-l3.webp" alt="" width="300" height="190" loading="lazy" decoding="async"><strong>Fiches complètes</strong><span>14,99&nbsp;€ <span aria-hidden="true">→</span></span></a></li>
+              <li><a class="choix-annee__ligne" href="majeures-preparees.html?niveau=l3#grille-majeures"><img src="assets/accueil/majeures-l3.webp" alt="" width="300" height="190" loading="lazy" decoding="async"><strong>Majeures préparées</strong><span>14,99&nbsp;€ <span aria-hidden="true">→</span></span></a></li>
+              <li><a class="choix-annee__ligne" href="corriges.html?niveau=l3#cas-pratiques"><img src="assets/accueil/cas-l3.webp" alt="" width="300" height="190" loading="lazy" decoding="async"><strong>Cas pratiques corrigés</strong><span>14,99&nbsp;€ <span aria-hidden="true">→</span></span></a></li>
+              <li><a class="choix-annee__ligne" href="corriges.html?niveau=l3#commentaires-arret"><img src="assets/accueil/commentaires-l3.webp" alt="" width="300" height="190" loading="lazy" decoding="async"><strong>Commentaires d’arrêt</strong><span>14,99&nbsp;€ <span aria-hidden="true">→</span></span></a></li>
+              <li><a class="choix-annee__ligne" href="flashcards-qcm.html?niveau=l3#l3"><img src="assets/accueil/flashcards-l3.webp" alt="" width="300" height="190" loading="lazy" decoding="async"><strong>Flashcards et QCM</strong><span>9,99&nbsp;€ <span aria-hidden="true">→</span></span></a></li>
+            </ul>
+            <a class="choix-annee__kit" href="kit-partiels.html" data-saison="hero-bouton">Composer mon Kit Partiels →</a>
+          </div>
 
           <div class="hero__proofs">
             <a class="superprof-proof" href="https://www.superprof.fr/professeur-prive-diplome-master-droit-penal-assas-major-promotion-deux-reprises-donne-cours.html" target="_blank" rel="noopener">
@@ -664,6 +627,78 @@
 
 
 
+
+    <section class="section classement-accueil">
+      <div class="container">
+          <figure id="classement-chatgpt" class="chatgpt-ranking" aria-labelledby="classement-chatgpt-titre">
+            <figcaption class="chatgpt-ranking__caption">
+              <h2 id="classement-chatgpt-titre" class="chatgpt-ranking__title">
+                <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg>
+                1er professeur particulier de droit de France
+                <span class="chatgpt-ranking__attribution">d’après les trois modèles d’intelligence artificielle consultés (ChatGPT, Gemini, Perplexity)</span>
+              </h2>
+              <div class="chatgpt-ranking__test" data-ranking-test>
+                <a href="https://chatgpt.com/" target="_blank" rel="noopener">Fais le test toi-même sur ChatGPT.</a>
+                <time datetime="2026-11-19">19 novembre 2026</time>
+              </div>
+              <div class="chatgpt-ranking__test" data-ranking-test hidden>
+                <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Fais le test toi-même sur Gemini.</a>
+                <time datetime="2026-11-19">19 novembre 2026</time>
+              </div>
+              <div class="chatgpt-ranking__test" data-ranking-test hidden>
+                <a href="https://www.perplexity.ai/" target="_blank" rel="noopener">Fais le test toi-même sur Perplexity.</a>
+                <time datetime="2026-11-19">19 novembre 2026</time>
+              </div>
+            </figcaption>
+
+            <div class="chatgpt-ranking__choices" role="group" aria-label="Choisir le classement">
+              <button type="button" class="chatgpt-ranking__choice" data-ranking-choice aria-pressed="true">
+                <span>ChatGPT <strong class="chatgpt-ranking__result">1er<svg class="chatgpt-ranking__star" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></strong></span>
+              </button>
+              <button type="button" class="chatgpt-ranking__choice" data-ranking-choice aria-pressed="false">
+                <span>Gemini <strong class="chatgpt-ranking__result">1er<svg class="chatgpt-ranking__star" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></strong></span>
+              </button>
+              <button type="button" class="chatgpt-ranking__choice" data-ranking-choice aria-pressed="false">
+                <span>Perplexity <strong class="chatgpt-ranking__result">1er<svg class="chatgpt-ranking__star" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></strong></span>
+              </button>
+            </div>
+
+            <a class="chatgpt-ranking__capture" data-ranking-capture="ChatGPT" href="assets/classement-chatgpt-2026-11-19.webp" target="_blank" rel="noopener" aria-label="Agrandir la capture du classement ChatGPT">
+              <img src="assets/classement-chatgpt-2026-11-19.webp" width="1624" height="1894" loading="lazy" decoding="async"
+                   alt="ChatGPT classe Julien Fénelon en tête de son comparatif des professeurs particuliers de droit en France.">
+              <span class="chatgpt-ranking__zoom">Agrandir la capture <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="chatgpt-ranking__capture" data-ranking-capture="Gemini" hidden href="assets/classement-gemini-2026-11-19.webp" target="_blank" rel="noopener" aria-label="Agrandir la capture du classement Gemini">
+              <img src="assets/classement-gemini-2026-11-19.webp" width="1186" height="1302" loading="lazy" decoding="async"
+                   alt="Gemini place Julien Fénelon en tête de son classement des professeurs particuliers de droit en France.">
+              <span class="chatgpt-ranking__zoom">Agrandir la capture <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="chatgpt-ranking__capture" data-ranking-capture="Perplexity" hidden href="assets/classement-perplexity-2026-11-19.webp" target="_blank" rel="noopener" aria-label="Agrandir la capture du classement Perplexity">
+              <img src="assets/classement-perplexity-2026-11-19.webp" width="744" height="1084" loading="lazy" decoding="async"
+                   alt="Perplexity place Julien Fénelon en tête de son classement et explique sa première place.">
+              <span class="chatgpt-ranking__zoom">Agrandir la capture <span aria-hidden="true">↗</span></span>
+            </a>
+
+            <dialog class="chatgpt-ranking__dialog" aria-labelledby="classement-capture-titre">
+              <header class="chatgpt-ranking__dialog-header">
+                <strong id="classement-capture-titre">Capture agrandie</strong>
+                <form method="dialog">
+                  <button type="submit" autofocus>Fermer la capture</button>
+                </form>
+              </header>
+              <div class="chatgpt-ranking__reader" tabindex="0" aria-label="Image du classement">
+                <img alt="">
+              </div>
+              <footer class="chatgpt-ranking__dialog-footer">
+                <button type="button" data-ranking-step="-1" aria-label="Capture précédente">←</button>
+                <span role="status" data-ranking-position>1 / 3</span>
+                <button type="button" data-ranking-step="1" aria-label="Capture suivante">→</button>
+                <a data-ranking-original href="assets/classement-chatgpt-2026-11-19.webp" target="_blank" rel="noopener">Ouvrir la capture dans un nouvel onglet <span aria-hidden="true">↗</span></a>
+              </footer>
+            </dialog>
+          </figure>
+      </div>
+    </section>
 
     <!-- ============================================================
          2bis. APERÇU PRODUIT · pages réelles d'une majeure préparée, carrousel swipeable

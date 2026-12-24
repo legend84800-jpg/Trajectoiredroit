@@ -1,0 +1,36 @@
+/* Haut de l'accueil : l'étudiant choisit son année, puis la catégorie de documents. */
+.hero__texte { max-width: 560px; margin: 14px 0 0; color: #3A4768; font-size: 1.08rem; line-height: 1.5; }
+.choix-annee__onglets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 560px; margin-top: 18px; }
+.choix-annee__onglet { min-height: 48px; border: 2px solid var(--navy); border-radius: 12px; background: var(--white); color: var(--navy); font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+.choix-annee__onglet:hover { background: var(--slate-50); }
+.choix-annee__onglet[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.choix-annee__onglet:focus-visible, .choix-annee__ligne:focus-visible { outline: 3px solid var(--blue-600); outline-offset: 2px; }
+.choix-annee { grid-area: ranking; min-width: 0; }
+.choix-annee__liste { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.choix-annee__liste[hidden] { display: none; }
+.choix-annee__ligne { display: flex; align-items: center; gap: 16px; overflow: hidden; padding-right: 18px; border: 1px solid var(--border-strong); border-radius: 14px; background: var(--white); color: var(--navy); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.choix-annee__ligne:hover { border-color: var(--navy); box-shadow: 0 6px 18px rgba(26, 38, 80, .12); }
+.choix-annee__ligne img { flex: none; width: 122px; height: 76px; object-fit: cover; }
+.choix-annee__ligne strong { flex: 1; min-width: 0; font-size: 1.12rem; line-height: 1.25; }
+.choix-annee__ligne > span { color: var(--blue-600); font-weight: 650; white-space: nowrap; }
+.choix-annee__kit { display: block; width: fit-content; margin: 12px auto 0; padding: 6px; color: var(--blue-600); font-weight: 600; }
+.classement-accueil .chatgpt-ranking { width: min(100%, 560px); margin-inline: auto; }
+html[data-theme="dark"] .choix-annee__onglet, html[data-theme="dark"] .choix-annee__ligne { border-color: #45618f; background: #14233f; color: #eef4ff; }
+html[data-theme="dark"] .choix-annee__onglet[aria-pressed="true"] { background: #2E6DB4; color: #fff; }
+html[data-theme="dark"] .hero__texte { color: #c9d6ee; }
+html[data-theme="dark"] :is(.choix-annee__ligne > span, .choix-annee__kit) { color: #9fc0f3; }
+@media (max-width: 980px) {
+  .choix-annee { width: min(100%, 520px); justify-self: center; }
+}
+@media (max-width: 600px) {
+  .hero__intro h1.h1 { margin: 12px 0 10px !important; }
+  .hero__texte { margin: 0 auto; font-size: 1rem; line-height: 1.42; text-align: center; }
+  .choix-annee__onglets { margin-top: 12px; }
+  .choix-annee__onglet { min-height: 46px; }
+  .choix-annee { width: min(100%, 100vw - 2 * var(--home-inset)); }
+  .choix-annee__liste { gap: 6px; }
+  .choix-annee__ligne { gap: 12px; padding-right: 12px; border-radius: 12px; }
+  .choix-annee__ligne img { width: 84px; height: 52px; }
+  .choix-annee__ligne strong { font-size: 1rem; }
+  .choix-annee__ligne > span { font-size: .93rem; }
+}
