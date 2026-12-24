@@ -2790,21 +2790,21 @@
       }
     },
     "fiche-relations-internationales-l1": {
-      "sha256": "995c333c462c400aa260bf15c7cacb0c4d22e6dc958bd87f06958b3d0c241170",
-      "pages_pdf": 161,
+      "sha256": "ccd0c806dca6c101d167d095d9ce4a46e563d31df7d9ac143aeaeada5680f650",
+      "pages_pdf": 163,
       "famille": "fiches",
       "fichier_pdf": "fiche-relations-internationales-l1.pdf",
       "images": [
-        "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p119.webp",
-        "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p120.webp",
-        "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p074.webp",
-        "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p133.webp"
+        "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p121.webp",
+        "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p122.webp",
+        "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p074.webp",
+        "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p135.webp"
       ],
       "pages_images": [
-        119,
-        120,
+        121,
+        122,
         74,
-        133
+        135
       ],
       "variantes": [
         {
@@ -2814,16 +2814,16 @@
             "assets/apercus/relations-internationales-l1-2.webp"
           ],
           "pages": [
-            119,
-            120,
+            121,
+            122,
             74,
-            133
+            135
           ],
           "images": [
-            "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p119.webp",
-            "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p120.webp",
-            "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p074.webp",
-            "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p133.webp"
+            "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p121.webp",
+            "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p122.webp",
+            "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p074.webp",
+            "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p135.webp"
           ],
           "versions_precedentes": [
             [
@@ -2871,38 +2871,44 @@
               "assets/apercus/finition-20261114/fiche-relations-internationales-l1/92999d536011-p118.webp",
               "assets/apercus/finition-20261114/fiche-relations-internationales-l1/92999d536011-p074.webp",
               "assets/apercus/finition-20261114/fiche-relations-internationales-l1/92999d536011-p131.webp"
+            ],
+            [
+              "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p119.webp",
+              "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p120.webp",
+              "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p074.webp",
+              "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p133.webp"
             ]
           ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p119.webp": {
-          "page_pdf": 119,
-          "sha256_image": "7397fe0cdaa251a1ef342f4170ac13a8836aaa8c9816791f0aa5371beafe8e88",
+        "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p121.webp": {
+          "page_pdf": 121,
+          "sha256_image": "3cad9e0bb6017aa8bed943a41643fd39a17e9b2b7a9987664cc0acd8abe99936",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p120.webp": {
-          "page_pdf": 120,
-          "sha256_image": "def0a78c2f8bd06c8d50e386cb1f12791bd8dd2a9a02fd867c9468a8cbdeed33",
+        "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p122.webp": {
+          "page_pdf": 122,
+          "sha256_image": "cfa6b406194a3cbcac235a20f8bad03f28499babc8db5372301ef98d80432e97",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p074.webp": {
+        "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p074.webp": {
           "page_pdf": 74,
-          "sha256_image": "790366f8ca1bccf0c51681e520c271edbe24ed77c0bd1e43b13c90f979c2d1df",
+          "sha256_image": "0106b43069c69d11a189bc1858444aefd6f1056748faa318de25b64eb238fac4",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p133.webp": {
-          "page_pdf": 133,
-          "sha256_image": "2c5e19d65e600ee779679ba1c78e5da13412d11974698038f95bf88158f24487",
+        "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p135.webp": {
+          "page_pdf": 135,
+          "sha256_image": "31d07ad8efbdb7ac080c5fc98a76f08bdf3c03ee82ce7ec797ecb7685fcd1103",
           "dimensions": [
             1429,
             2021
@@ -11122,17 +11128,17 @@
     "assets/apercus/relations-internationales-l1-zoom.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 117,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p119.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p121.webp"
     },
     "assets/apercus/relations-internationales-l1-1.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 117,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p119.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p121.webp"
     },
     "assets/apercus/relations-internationales-l1-2.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 74,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p074.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p074.webp"
     },
     "assets/apercus/maj-dip-l3-s2-zoom.webp": {
       "produit": "maj-dip-l3-s2",
@@ -13284,22 +13290,22 @@
     "assets/apercus/lisibilite-20261107/fiche-relations-internationales-l1/bb2d8893bc34-p117.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 117,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p119.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p121.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-relations-internationales-l1/bb2d8893bc34-p118.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 118,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p120.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p122.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-relations-internationales-l1/bb2d8893bc34-p074.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 74,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p074.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p074.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-relations-internationales-l1/bb2d8893bc34-p117-vignette.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 117,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p119.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p121.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-societes-l3-s1/4e78b2783da1-p002.webp": {
       "produit": "fiche-societes-l3-s1",
@@ -14039,22 +14045,22 @@
     "assets/apercus/lisibilite-20261107/fiche-relations-internationales-l1/c5fba4ee4911-p074.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 74,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p074.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p074.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-relations-internationales-l1/c5fba4ee4911-p117.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 117,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p119.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p121.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-relations-internationales-l1/c5fba4ee4911-p118.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 118,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p120.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p122.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-relations-internationales-l1/c5fba4ee4911-p131.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 131,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p133.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p135.webp"
     },
     "assets/apercus/lisibilite-20261107/maj-dip-l3-s2/b18bca738890-p002.webp": {
       "produit": "maj-dip-l3-s2",
@@ -14929,22 +14935,22 @@
     "assets/apercus/abreviations-20261110/fiche-relations-internationales-l1/51e635953f68-p074.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 74,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p074.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p074.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-relations-internationales-l1/51e635953f68-p117.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 117,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p119.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p121.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-relations-internationales-l1/51e635953f68-p118.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 118,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p120.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p122.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-relations-internationales-l1/51e635953f68-p131.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 131,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p133.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p135.webp"
     },
     "assets/apercus/abreviations-majeures-20261110/maj-contrats-l2-s1/225ed02956c2-p002.webp": {
       "produit": "maj-contrats-l2-s1",
@@ -16449,22 +16455,22 @@
     "assets/apercus/abreviations-tjd-20261110/fiche-relations-internationales-l1/be9e4effe9a3-p117.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 117,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p119.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p121.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-relations-internationales-l1/be9e4effe9a3-p118.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 118,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p120.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p122.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-relations-internationales-l1/be9e4effe9a3-p074.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 74,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p074.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p074.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-relations-internationales-l1/be9e4effe9a3-p131.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 131,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p133.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p135.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-societes-l3-s1/3a04cf08de4d-p002.webp": {
       "produit": "fiche-societes-l3-s1",
@@ -17504,22 +17510,22 @@
     "assets/apercus/affichage-20261111/fiche-relations-internationales-l1/39238bf2d527-p117.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 117,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p119.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p121.webp"
     },
     "assets/apercus/affichage-20261111/fiche-relations-internationales-l1/39238bf2d527-p118.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 118,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p120.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p122.webp"
     },
     "assets/apercus/affichage-20261111/fiche-relations-internationales-l1/39238bf2d527-p074.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 74,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p074.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p074.webp"
     },
     "assets/apercus/affichage-20261111/fiche-relations-internationales-l1/39238bf2d527-p131.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 131,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p133.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p135.webp"
     },
     "assets/apercus/affichage-20261111/fiche-commercial-l3-s1/77742b16656d-p057.webp": {
       "produit": "fiche-commercial-l3-s1",
@@ -18404,22 +18410,22 @@
     "assets/apercus/typographie-20261113/fiche-relations-internationales-l1/9ecd6b90554b-p117.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 117,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p119.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p121.webp"
     },
     "assets/apercus/typographie-20261113/fiche-relations-internationales-l1/9ecd6b90554b-p118.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 118,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p120.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p122.webp"
     },
     "assets/apercus/typographie-20261113/fiche-relations-internationales-l1/9ecd6b90554b-p074.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 74,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p074.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p074.webp"
     },
     "assets/apercus/typographie-20261113/fiche-relations-internationales-l1/9ecd6b90554b-p131.webp": {
       "produit": "fiche-relations-internationales-l1",
       "page": 131,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/995c333c462c-p133.webp"
+      "image": "assets/apercus/fiches-s2-20261223/fiche-relations-internationales-l1/ccd0c806dca6-p135.webp"
     },
     "assets/apercus/typographie-20261113/fiche-da-l2-s1/b316bc8342ef-p090.webp": {
       "produit": "fiche-da-l2-s1",
