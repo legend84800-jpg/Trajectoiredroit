@@ -98,7 +98,7 @@ test('liens de la banque, contenu du recueil et retour au compte', () => {
   assert.match(html, /Le début de la première partie/);
   assert.match(html, /viser plus de 15 sur 20 en dissertation/);
   assert.match(html, /Après le paiement, tu reçois le lien par mail/);
-  assert.deepEqual(plans['dissertation-constit-l1-s1'].debuts,[2,11,18,25,32,39,46,53,59,66]);
+  assert.deepEqual(plans['dissertation-constit-l1-s1'].debuts,[3,12,19,26,33,40,47,54,60,67]);
   for (const i of [3,5,9]) {
     const ancre = 'dissertation-pdf-' + i;
     const texte = html.split('href="#' + ancre + '">')[1].split('</a>')[0];
