@@ -856,6 +856,43 @@ async function envoyerFiche(email, attributs, apiKey) {
   });
   if (!resp.ok) throw new Error(`Brevo ${resp.status}: ${await resp.text()}`);
 }
+// Sujet blanc du DCG offert sur sujet-dcg-ue2-droit-des-affaires-corrige.html (24/12/2026).
+// Liste Brevo séparée, sans la newsletter ni la séquence des étudiants en licence.
+const SUJET_DCG = {
+  pdf: `${R2_PUBLIC}/tjd/dcg/sujet-blanc-dcg-ue2-2027-corrige.pdf`,
+  liste: 22,
+  pagesSujet: 6,
+};
+
+function construireEmailDcg(a = {}) {
+  return construireEmailArret("Ton sujet blanc du DCG en droit des affaires, avec son corrigé", [
+    SALUT_PDF(a),
+    "Voici le sujet blanc de l’UE2 et son corrigé, réunis dans le même PDF.",
+    { lien: SUJET_DCG.pdf, texte: "Ouvrir le sujet et son corrigé", format: "principal" },
+    `Le sujet occupe les ${SUJET_DCG.pagesSujet} premières pages, et le corrigé commence juste après. Garde donc trois heures devant toi et rédige ta copie sans code ni calculatrice, comme le jour de l’épreuve. Ensuite, compare ta copie avec le barème de chaque question.`,
+    "Si une question t’a bloqué, réponds à cet email et dis-moi laquelle. Je m’en servirai pour préparer le prochain sujet.",
+    "Julien",
+  ], ["trois heures", "barème de chaque question"]);
+}
+
+async function envoyerDcg(email, attributs, apiKey) {
+  const contenu = construireEmailDcg(attributs);
+  const resp = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "api-key": apiKey, accept: "application/json" },
+    body: JSON.stringify({
+      sender: { name: "Julien", email: "contact@trajectoiredroit.com" },
+      to: [{ email }],
+      replyTo: { email: "julien.prof1@gmail.com", name: "Julien" },
+      subject: contenu.sujet,
+      htmlContent: contenu.html,
+      textContent: contenu.texte,
+      tags: ["sujet-dcg-ue2"],
+    }),
+  });
+  if (!resp.ok) throw new Error(`Brevo ${resp.status}: ${await resp.text()}`);
+}
+
 function ipVisiteur(req) {
   const brut = (req.headers && (req.headers["x-forwarded-for"] || req.headers["x-real-ip"])) || "";
   return String(brut).split(",")[0].trim() || "inconnue";
@@ -945,6 +982,24 @@ async function handler(req, res) {
       poserCookieContact(res, email);
       return res.status(200).json({ ok: true, envoye: true });
     }
+    if (body.dcg) {
+      if (String(body.dcg) !== "ue2-2027") return res.status(400).json({ error: "Sujet inconnu." });
+      if (proposition && body.confirmerDomaine !== true) {
+        return res.status(409).json({ error: 'Vérifie le domaine de ton adresse email.', suggestion: proposition });
+      }
+      if (typeof body.site === "string" && body.site.trim()) return res.status(200).json({ ok: true });
+      if (limiteAtteinte(ipVisiteur(req)) || limiteAtteinte("email:" + email)) {
+        return res.status(429).json({ error: "Trop de demandes. Réessaie dans quelques minutes." });
+      }
+      const profil = await lireProfil(email, apiKey);
+      const inscription = await inscrireContact(email, { SOURCE: "sujet-dcg-ue2" }, apiKey, [SUJET_DCG.liste], profil);
+      if (!inscription.ok) {
+        console.error("Brevo error:", inscription.status, inscription.detail);
+        return res.status(502).json({ error: "Inscription impossible pour le moment." });
+      }
+      await envoyerDcg(email, { PRENOM: prenomDuContact(profil?.attributes) }, apiKey);
+      return res.status(200).json({ ok: true, envoye: true });
+    }
     if (body.plan !== undefined && body.plan !== null && body.plan !== "") {
       const plan = String(body.plan).trim();
       if (!planValide(plan)) return res.status(400).json({ error: "Plan inconnu." });
@@ -995,3 +1050,5 @@ module.exports.construireEmailPlan = construireEmailPlan;
 module.exports.construireModeleBrevoPlan = construireModeleBrevoPlan;
 module.exports.attributsFiche = attributsFiche;
 module.exports.construireEmailFiche = construireEmailFiche;
+module.exports.construireEmailDcg = construireEmailDcg;
+module.exports.SUJET_DCG = SUJET_DCG;
