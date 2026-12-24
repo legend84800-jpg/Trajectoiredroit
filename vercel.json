@@ -145,6 +145,9 @@
   "redirects": [
     {"source": "/garantie-reussite.html", "destination": "/faq.html#remboursement", "permanent": true},
     {"source": "/garantie-reussite", "destination": "/faq.html#remboursement", "permanent": true},
+    {"source": "/majeures", "destination": "/majeures-preparees.html", "permanent": false},
+    {"source": "/fiches", "destination": "/formations.html", "permanent": false},
+    {"source": "/:page(majeures-preparees|corriges|formations|cas-pratiques-corriges|commentaires-arret-corriges|pack-ultra|temoignages|cours-particuliers|faq|methodologie-juridique)", "destination": "/:page.html", "permanent": false},
     {"source":"/cours-fiches.html","destination":"/formations.html","permanent":true},
     {"source":"/cours-fiches","destination":"/formations.html","permanent":true},
     {"source":"/fiches-ultra-completes.html","destination":"/formations.html","permanent":true},
