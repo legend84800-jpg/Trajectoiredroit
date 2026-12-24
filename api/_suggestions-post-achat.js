@@ -13,6 +13,7 @@
 const PRODUITS = require("./_produits");
 const { selectionner } = require("./_supabase");
 const { recueils } = require("./_corriges-exercices");
+const { RATTACHEMENTS_ANNUELS } = require("./_packs-ultra");
 const { POURCENTAGE_REMISE_POST_ACHAT } = require("./_remise-post-achat");
 const { produits: APERCUS } = require("../scripts/apercus-produits.json");
 
@@ -319,9 +320,52 @@ function suggererComplements(produitIdsAchetes, max = 4, historique = [], niveau
   return resultat;
 }
 
-// Passage du S1 au S2 (B2, 10/12/2026) : une seule ressource pour la suite,
-// le même format dans la même matière, pour le semestre 2. Les identifiants
-// arrivent du plus récent au plus ancien achat, et le plus récent l'emporte.
+// Passage du S1 au S2 (B2, 10/12/2026 ; toutes les matières depuis le 24/12/2026) :
+// le format déjà acheté, dans les matières du semestre 2 de la même année. Les
+// identifiants arrivent du plus récent au plus ancien achat, et le plus récent l'emporte.
+const FORMATS_SUITE = {
+  "fiche-complete": "la fiche complète",
+  majeure: "les majeures préparées",
+  "cas-pratique": "les cas pratiques corrigés",
+  "commentaire-arret": "les commentaires d'arrêt",
+  dissertation: "les dissertations corrigées",
+  "flashcards-qcm": "les flashcards et les QCM",
+  "fiche-arret": "les fiches d'arrêt",
+  "podcasts-videos": "les podcasts et les vidéos",
+};
+const MATIERES_SUITE = {
+  da: "Droit administratif",
+  biens: "Droit des biens",
+  commercial: "Droit commercial",
+  constit: "Droit constitutionnel",
+  contrats: "Droit des contrats",
+  "contrats-speciaux": "Droit des contrats spéciaux",
+  dip: "Droit international privé",
+  famille: "Droit de la famille",
+  "finances-publiques": "Finances publiques",
+  "hist-droit": "Histoire du droit",
+  "hist-institutions": "Histoire des institutions",
+  "intro-droit": "Introduction au droit",
+  obligations: "Droit des obligations",
+  penal: "Droit pénal",
+  "penal-general": "Droit pénal général",
+  "penal-special": "Droit pénal spécial",
+  personnes: "Droit des personnes",
+  "philo-droit": "Philosophie du droit",
+  "procedure-civile": "Procédure civile",
+  "procedure-penale": "Procédure pénale",
+  "relations-internationales": "Relations internationales",
+  societes: "Droit des sociétés",
+  travail: "Droit du travail",
+};
+
+// Un support annuel suit le semestre du Pack Ultra qui le contient.
+function semestreSuite(p) {
+  if (p.semestre) return p.semestre;
+  const cle = `${p.sujet}-${p.niveau}`;
+  return ["s1", "s2"].find((s) => (RATTACHEMENTS_ANNUELS[`pack-ultra-${p.niveau}-${s}`] || []).includes(cle)) || null;
+}
+
 function suggererSuiteSemestre(produitIdsAchetes) {
   const ids = (produitIdsAchetes || []).map(editionPrincipale).filter((id) => PAR_ID.has(id));
   if (!ids.length) return null;
@@ -330,17 +374,16 @@ function suggererSuiteSemestre(produitIdsAchetes) {
     || (p.blobs.length > 0 && p.blobs.every((b) => fichiersPossedes.has(b)));
   for (const id of ids) {
     const achat = PAR_ID.get(id);
-    if (!achat || achat.semestre !== "s1" || !achat.groupe) continue;
-    const suite = CATALOGUE_ANALYSE.find((p) => proposable(p)
-      && p.famille !== "pack-matiere"
-      && p.groupe === achat.groupe
-      && p.famille === achat.famille
-      && p.semestre === "s2"
-      && (!achat.niveau || !p.niveau || p.niveau === achat.niveau)
-      && !possede(p));
-    if (suite) {
-      const detail = detailComplement(suite.id);
-      if (detail) return { ...detail, depuis: achat.nom };
+    const format = FORMATS_SUITE[achat.famille];
+    const matiere = MATIERES_SUITE[achat.sujet];
+    if (!format || !matiere || semestreSuite(achat) !== "s1") continue;
+    const produits = CATALOGUE_ANALYSE
+      .filter((p) => proposable(p) && p.famille === achat.famille && p.niveau === achat.niveau
+        && MATIERES_SUITE[p.sujet] && semestreSuite(p) === "s2" && !possede(p))
+      .sort((a, b) => (b.groupe === achat.groupe) - (a.groupe === achat.groupe))
+      .map((p) => ({ id: p.id, matiere: MATIERES_SUITE[p.sujet], prix: p.prix }));
+    if (produits.length) {
+      return { depuis: `${format} ${/^[HI]/.test(matiere) ? "d'" : "de "}${matiere}`, produits };
     }
   }
   return null;

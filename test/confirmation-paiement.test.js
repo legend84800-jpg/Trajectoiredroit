@@ -460,7 +460,7 @@ test("la confirmation réduit les rappels par email quand les fichiers suffisent
   ]) {
     const nav = navigateur([[200, { montant: 19.99, produitIds, liens, cadeau, emailsAcceptes: true }]]);
     await laisserRepondre();
-    for (const id of ["purchaseStatusMessage", "purchaseSpamReminder", "purchaseEmailSupport", "purchaseSurveyEmail"]) {
+    for (const id of ["purchaseStatusMessage", "purchaseSpamReminder", "purchaseEmailSupport"]) {
       assert.equal(nav.element(id).hidden, confirmationSimple, id + " · " + produitIds.join(","));
     }
     assert.equal(nav.element("purchaseSteps").hidden, !etapesVisibles);

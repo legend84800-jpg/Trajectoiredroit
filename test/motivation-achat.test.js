@@ -70,7 +70,7 @@ test('refuse commande impayée, stage, test interne et réponse invalide', async
 test('le questionnaire est dans le bloc caché avant confirmation', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'merci-achat.html'), 'utf8');
   const blockStart = html.indexOf('<div id="purchaseConfirmedContent" hidden>');
-  const formIndex = html.indexOf('<form id="achatRetourForm">');
+  const formIndex = html.indexOf('<div id="achatRetourQuestion">');
   const blockEnd = html.indexOf('<div id="purchaseStatusActions"', blockStart);
   assert.ok(blockStart >= 0 && formIndex > blockStart && formIndex < blockEnd);
   assert.match(html, /afficherAchatConfirme\(\);[\s\S]*?afficherRetourSiEligible\(d\)/);
@@ -105,11 +105,15 @@ test('refuse une origine inconnue et une réponse vide', async () => {
   }
 });
 
-test('la question de découverte reste facultative et les packs peuvent y répondre', () => {
+test('chaque bouton de la question de découverte envoie une origine acceptée', async () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'merci-achat.html'), 'utf8');
-  assert.match(html, /name="origine"/);
-  assert.doesNotMatch(html, /name="(?:origine|declencheur|resultat)"[^>]*required/);
-  assert.match(html, /origine: valeurs\.get\('origine'\)/);
+  const origines = [...html.matchAll(/data-origine="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(origines.length, 6);
+  for (const origine of origines) {
+    const { response, inserts } = await tester(session, { origine, declencheur: null, resultat: null });
+    assert.equal(response.code, 200);
+    assert.equal(inserts[0][1].origine, origine);
+  }
 });
 
 test('les scripts de la page après achat peuvent être exécutés', () => {

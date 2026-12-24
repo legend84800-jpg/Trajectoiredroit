@@ -107,4 +107,4 @@ function construireProduits(catalogue) {
   return packs;
 }
 
-module.exports = { DEFINITIONS, referencesPour, referenceVente, construireProduits };
+module.exports = { DEFINITIONS, RATTACHEMENTS_ANNUELS, referencesPour, referenceVente, construireProduits };

@@ -21,6 +21,13 @@ alter table public.motivations_achats add column if not exists origine text
   check (origine in ('recherche', 'youtube', 'instagram', 'facebook', 'linkedin',
     'reddit', 'email', 'recommandation', 'autre', 'souvenir_inconnu'));
 
+-- D8, 24/12/2026. Une seule question, en un clic, avec deux nouvelles réponses.
+alter table public.motivations_achats drop constraint motivations_achats_origine_check;
+alter table public.motivations_achats add constraint motivations_achats_origine_check
+  check (origine in ('recherche', 'youtube', 'instagram', 'facebook', 'linkedin',
+    'reddit', 'email', 'recommandation', 'autre', 'souvenir_inconnu',
+    'tiktok_instagram', 'ia'));
+
 create index if not exists motivations_achats_cree_le_idx
   on public.motivations_achats (cree_le);
 

@@ -117,7 +117,7 @@ module.exports = async (req, res) => {
   let suiteSemestre = null;
   try {
     suiteSemestre = suggererSuiteSemestre(idsPossedes);
-    if (suiteSemestre) suggestions = suggestions.filter((s) => s.id !== suiteSemestre.id);
+    if (suiteSemestre) suggestions = suggestions.filter((s) => !suiteSemestre.produits.some((p) => p.id === s.id));
   } catch (e) {
     console.error("mes-telechargements suite S2 indisponible:", e.message);
   }

@@ -338,27 +338,33 @@
       boite.hidden = false;
     }
 
-    // Passage du S1 au S2 (B2, 10/12/2026) : une seule ressource pour la suite.
+    // Passage du S1 au S2 (B2, 10/12/2026) : le même format dans les matières du semestre 2.
     function afficherSuiteSemestre(suite, remise){
       var boite = document.getElementById("suiteSemestreBox");
       if (!boite) return;
-      if (!suite){ boite.hidden = true; return; }
-      function euros(c){ return (c / 100).toFixed(2).replace(".", ",") + " €"; }
-      function minuscule(t){ return t ? t.charAt(0).toLowerCase() + t.slice(1) : ""; }
-      document.getElementById("suiteSemestreTexte").textContent = "Tu as acheté " + minuscule(suite.depuis) + ". Pour le semestre 2, je te propose " + minuscule(suite.nom) + ", dans le même format.";
-      var bouton = document.getElementById("suiteSemestreBouton");
-      bouton.setAttribute("data-tjd-produit", suite.id);
-      if (remise && remise.code) bouton.setAttribute("data-tjd-code", remise.code); else bouton.removeAttribute("data-tjd-code");
-      bouton.textContent = "Acheter · " + euros(suite.prix);
-      var extrait = document.getElementById("suiteSemestreExtrait");
-      if (suite.extrait && suite.extrait.url){
-        extrait.href = suite.extrait.url;
-        extrait.textContent = suite.extrait.libelle;
-        extrait.setAttribute("data-apercu-alt", suite.nom);
-        extrait.hidden = false;
-      } else {
-        extrait.hidden = true;
-      }
+      if (!suite || !suite.produits || !suite.produits.length){ boite.hidden = true; return; }
+      var plusieurs = suite.produits.length > 1;
+      document.getElementById("suiteSemestreTexte").textContent = "Tu as acheté " + suite.depuis + ". Tu peux continuer dans le même format avec " + (plusieurs ? "les matières" : "cette matière") + " de ton semestre 2.";
+      var liste = document.getElementById("suiteSemestreListe");
+      liste.textContent = "";
+      suite.produits.forEach(function(p){
+        var ligne = document.createElement("div");
+        ligne.style.cssText = "display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-top:1px solid var(--blue-100)";
+        var nom = document.createElement("span");
+        nom.style.fontWeight = "600";
+        nom.textContent = p.matiere;
+        var bouton = document.createElement("button");
+        bouton.type = "button";
+        bouton.className = "btn btn--primary btn--sm";
+        bouton.style.whiteSpace = "nowrap";
+        bouton.textContent = "Acheter · " + (p.prix / 100).toFixed(2).replace(".", ",") + " €";
+        bouton.setAttribute("aria-label", bouton.textContent + ", " + p.matiere);
+        bouton.setAttribute("data-tjd-produit", p.id);
+        bouton.setAttribute("data-emplacement", "mon-compte-suite-s2");
+        if (remise && remise.code) bouton.setAttribute("data-tjd-code", remise.code);
+        ligne.append(nom, bouton);
+        liste.appendChild(ligne);
+      });
       boite.hidden = false;
     }
 

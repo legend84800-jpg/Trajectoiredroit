@@ -73,45 +73,17 @@
     #purchaseDownloads { scroll-margin-top:110px }
     #purchaseStatusActions:not([hidden]) { display:flex; justify-content:center; flex-wrap:wrap; gap:12px }
     #purchaseDownloadsHelp a { text-decoration: underline; text-underline-offset: .15em; }
-    .achat-retour__volet > summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: 54px;
-      padding: 14px 18px;
-      font-size: .95rem;
-      line-height: 1.35;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--ink);
-      border-radius: 12px;
-      list-style: none;
-    }
-    .achat-retour__volet > summary::-webkit-details-marker { display: none; }
-    .achat-retour__volet > summary::after {
-      content: '';
-      flex: none;
-      width: .45em;
-      height: .45em;
-      border: solid currentColor;
-      border-width: 0 2px 2px 0;
-      transform: translateY(-2px) rotate(45deg);
-    }
-    .achat-retour__volet[open] > summary::after { transform: translateY(2px) rotate(225deg); }
-    .achat-retour__volet > summary:focus-visible { outline: 2px solid var(--blue-600); outline-offset: -3px; }
-    .achat-retour__corps { padding: 6px 18px 24px; }
-    .achat-retour__facultatif { color: var(--body); font-weight: 400; }
-    .achat-retour__question { border: 0; padding: 0; margin: 20px 0 0; min-width: 0; }
-    .achat-retour__question legend { font-weight: 700; color: var(--ink); line-height: 1.4; }
-    .achat-retour__choix { display: grid; gap: 8px; margin-top: 12px; }
-    .achat-retour__choix label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; color: var(--ink); cursor: pointer; }
-    .achat-retour__choix label:has(input:checked) { border-color: var(--blue-600); background: var(--blue-50); }
-    .achat-retour__choix input { margin-top: 4px; flex-shrink: 0; accent-color: var(--blue-600); }
-    .achat-retour__choix label:focus-within, .achat-retour__actions button:focus-visible { outline: 2px solid var(--blue-600); outline-offset: 2px; }
-    .achat-retour__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
-    .achat-retour__actions .btn { width: auto; }
-    @media (max-width: 480px) { .achat-retour__actions .btn { width: 100%; } }
+    .achat-retour { max-width: 520px; margin: 24px auto 0; padding: 22px 24px; text-align: left; }
+    .achat-retour h2 { margin: 0; }
+    .achat-retour p { margin: 8px 0 14px; color: var(--body); }
+    .achat-retour__choix { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .achat-retour__choix button { font: inherit; font-weight: 600; min-height: 48px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer; }
+    .achat-retour__choix button:hover { border-color: var(--blue-600); }
+    .achat-retour__choix button:focus-visible { outline: 2px solid var(--blue-600); outline-offset: 2px; }
+    .achat-retour__choix button:disabled { opacity: .6; cursor: default; }
+    .achat-retour #achatRetourStatut { margin: 0; font-weight: 600; color: var(--ink); }
+    .achat-retour #achatRetourStatut:empty { display: none; }
+    .achat-retour #achatRetourQuestion:not([hidden]) + #achatRetourStatut { margin-top: 14px; }
     #purchaseDownloads .telechargements-produit {
       border: 1px solid var(--border, #e2e8f0);
       border-radius: 12px;
@@ -504,65 +476,20 @@
             </a>
           </div>
 
-          <div class="card achat-retour" id="achatRetour" hidden style="margin-top:24px; max-width:520px; margin-left:auto; margin-right:auto; text-align:left; padding:0">
-            <details class="achat-retour__volet">
-              <summary><span>Répondre à 3 questions <span class="achat-retour__facultatif">(facultatif)</span></span></summary>
-              <div class="achat-retour__corps">
-                <h2 class="h4" style="margin:0">Ton achat et tes révisions</h2>
-                <p style="margin:8px 0 0; color:var(--body)">Tu peux répondre aux questions que tu veux. Tes réponses m'aident à améliorer les supports et à comprendre comment les étudiants me découvrent.<span id="purchaseSurveyEmail"> Tes documents arrivent par email dans tous les cas.</span></p>
-                <form id="achatRetourForm">
-                  <fieldset class="achat-retour__question">
-                    <legend>Comment as-tu connu Trajectoire Droit ?</legend>
-                    <label class="sr-only" for="achatOrigine">Choisir une réponse</label>
-                    <select class="form__input" id="achatOrigine" name="origine">
-                      <option value="">Choisir une réponse (facultatif)</option>
-                      <option value="recherche">Une recherche sur Google ou un autre moteur</option>
-                      <option value="youtube">Une vidéo YouTube</option>
-                      <option value="instagram">Instagram</option>
-                      <option value="facebook">Facebook</option>
-                      <option value="linkedin">LinkedIn</option>
-                      <option value="reddit">Reddit</option>
-                      <option value="email">Un email de Trajectoire Droit</option>
-                      <option value="recommandation">Une recommandation d'un proche ou d'un étudiant</option>
-                      <option value="autre">Autre</option>
-                      <option value="souvenir_inconnu">Je ne sais plus</option>
-                    </select>
-                  </fieldset>
-                  <fieldset class="achat-retour__question">
-                    <legend>Qu'est-ce qui t'a décidé à acheter aujourd'hui ?</legend>
-                    <div class="achat-retour__choix">
-                      <label><input type="radio" name="declencheur" value="td"> Un TD m'a posé problème</label>
-                      <label><input type="radio" name="declencheur" value="note"> J'ai reçu une note qui m'a déçu</label>
-                      <label><input type="radio" name="declencheur" value="partiel"> Un partiel approche</label>
-                      <label><input type="radio" name="declencheur" value="nouvelle_matiere"> Je commence une nouvelle matière</label>
-                      <label><input type="radio" name="declencheur" value="autre"> Autre chose</label>
-                    </div>
-                    <div id="achatRetourAutre" hidden style="margin-top:10px">
-                      <label class="form__label" for="achatRetourAutreTexte">Tu peux préciser en quelques mots</label>
-                      <input class="form__input" id="achatRetourAutreTexte" name="declencheur_autre" maxlength="160" autocomplete="off">
-                    </div>
-                  </fieldset>
-                  <fieldset class="achat-retour__question">
-                    <legend>Qu'aimerais-tu surtout faire grâce à cet achat ?</legend>
-                    <div class="achat-retour__choix">
-                      <label><input type="radio" name="resultat" value="comprendre"> Comprendre mon cours</label>
-                      <label><input type="radio" name="resultat" value="exercice"> Réussir un exercice juridique</label>
-                      <label><input type="radio" name="resultat" value="partiel"> Réviser pour mon partiel</label>
-                      <label><input type="radio" name="resultat" value="temps"> Gagner du temps dans mes révisions</label>
-                      <label><input type="radio" name="resultat" value="autre"> Autre chose</label>
-                    </div>
-                    <label class="form__label" for="achatRetourPrecision" style="display:block; margin-top:12px">Si tu veux, précise ton objectif avec tes mots</label>
-                    <input class="form__input" id="achatRetourPrecision" name="resultat_precision" maxlength="160" autocomplete="off">
-                  </fieldset>
-                  <div class="achat-retour__actions">
-                    <button class="btn btn--primary" type="submit" id="achatRetourEnvoyer">Envoyer mes réponses</button>
-                    <button class="btn btn--outline" type="button" id="achatRetourPasser">Passer</button>
-                  </div>
-                </form>
-                <p id="achatRetourStatut" role="status" aria-live="polite" style="margin:12px 0 0; color:var(--body)"></p>
-                <p style="margin:14px 0 0; font-size:.82rem; color:var(--muted)">Évite d'indiquer ton nom ou tes coordonnées dans les champs libres. Tes réponses ne sont pas ajoutées à ton compte. <a href="confidentialite.html">Comment elles sont utilisées</a>.</p>
+          <div class="card achat-retour" id="achatRetour" hidden>
+            <div id="achatRetourQuestion">
+              <h2 class="h4" id="achatRetourTitre">Comment as-tu connu Trajectoire Droit ?</h2>
+              <p>Tu peux répondre en un clic. Ta réponse m'aide à savoir où les étudiants me découvrent.</p>
+              <div class="achat-retour__choix" role="group" aria-labelledby="achatRetourTitre">
+                <button type="button" data-origine="recherche">Google</button>
+                <button type="button" data-origine="youtube">YouTube</button>
+                <button type="button" data-origine="tiktok_instagram">TikTok ou Instagram</button>
+                <button type="button" data-origine="ia">ChatGPT ou une autre IA</button>
+                <button type="button" data-origine="recommandation">Un ami</button>
+                <button type="button" data-origine="autre">Autre</button>
               </div>
-            </details>
+            </div>
+            <p id="achatRetourStatut" role="status" aria-live="polite"></p>
           </div>
 
           <div class="card" id="remiseCard" style="margin-top:24px; max-width:520px; margin-left:auto; margin-right:auto; text-align:center; border:2px solid var(--gold, #8EAADD)" hidden>
@@ -855,7 +782,6 @@
       document.getElementById('purchaseSteps').hidden = confirmationSimple || cadeau || (contientPackUltra && !fichiersVisibles);
       document.getElementById('purchaseSpamReminder').hidden = confirmationSimple;
       document.getElementById('purchaseEmailSupport').hidden = confirmationSimple;
-      document.getElementById('purchaseSurveyEmail').hidden = confirmationSimple;
       if (fichiersVisibles) {
         afficherTelechargements(liens, d.nomsProduits);
         if (confirmationSimple && d.montant > 0 && d.devise === 'EUR' && Array.isArray(d.nomsCommande)
@@ -1019,49 +945,28 @@
     var metaEnvoye = false;
 
     var retour = document.getElementById('achatRetour');
-    var formulaireRetour = document.getElementById('achatRetourForm');
+    var questionRetour = document.getElementById('achatRetourQuestion');
     var statutRetour = document.getElementById('achatRetourStatut');
-    var boutonRetour = document.getElementById('achatRetourEnvoyer');
     var cleRetour = 'tjd_motivation_' + sessionId;
 
-    formulaireRetour.addEventListener('change', function () {
-      document.getElementById('achatRetourAutre').hidden =
-        !formulaireRetour.querySelector('input[name="declencheur"][value="autre"]:checked');
-    });
-    document.getElementById('achatRetourPasser').addEventListener('click', function () {
-      try { sessionStorage.setItem(cleRetour, 'passee'); } catch (_) {}
-      retour.hidden = true;
-    });
-    formulaireRetour.addEventListener('submit', function (evenement) {
-      evenement.preventDefault();
-      if (!formulaireRetour.reportValidity()) return;
-      boutonRetour.disabled = true;
-      statutRetour.textContent = 'Enregistrement en cours…';
-      var valeurs = new FormData(formulaireRetour);
-      if (!valeurs.get('origine') && !valeurs.get('declencheur') && !valeurs.get('resultat') && !String(valeurs.get('resultat_precision') || '').trim()) {
-        boutonRetour.disabled = false;
-        statutRetour.textContent = 'Tu peux choisir une réponse ou passer ces questions.';
-        return;
-      }
+    questionRetour.addEventListener('click', function (evenement) {
+      var bouton = evenement.target.closest('button[data-origine]');
+      if (!bouton) return;
+      var boutons = questionRetour.querySelectorAll('button');
+      boutons.forEach(function (b) { b.disabled = true; });
+      statutRetour.textContent = '';
       fetch('/api/motivation-achat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          session_id: sessionId,
-          origine: valeurs.get('origine'),
-          declencheur: valeurs.get('declencheur'),
-          declencheur_autre: valeurs.get('declencheur_autre'),
-          resultat: valeurs.get('resultat'),
-          resultat_precision: valeurs.get('resultat_precision')
-        })
+        body: JSON.stringify({ session_id: sessionId, origine: bouton.getAttribute('data-origine') })
       }).then(function (reponse) {
         if (!reponse.ok) throw new Error('enregistrement_indisponible');
         try { sessionStorage.setItem(cleRetour, 'envoyee'); } catch (_) {}
-        formulaireRetour.hidden = true;
+        questionRetour.hidden = true;
         statutRetour.textContent = 'Merci pour ta réponse.';
       }).catch(function () {
-        boutonRetour.disabled = false;
-        statutRetour.textContent = 'Tes réponses n’ont pas été enregistrées. Tu peux réessayer. Tes documents arrivent par email.';
+        boutons.forEach(function (b) { b.disabled = false; });
+        statutRetour.textContent = 'Ta réponse n’a pas été enregistrée. Tu peux réessayer.';
       });
     });
 

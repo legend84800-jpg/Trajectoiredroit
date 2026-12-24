@@ -7,7 +7,7 @@ const { insererSiAbsent } = require("./_supabase");
 
 const DECLENCHEURS = new Set(["td", "note", "partiel", "nouvelle_matiere", "autre"]);
 const RESULTATS = new Set(["comprendre", "exercice", "partiel", "temps", "autre"]);
-const ORIGINES = new Set(["recherche", "youtube", "instagram", "facebook", "linkedin", "reddit", "email", "recommandation", "autre", "souvenir_inconnu"]);
+const ORIGINES = new Set(["recherche", "youtube", "instagram", "facebook", "linkedin", "reddit", "email", "recommandation", "autre", "souvenir_inconnu", "tiktok_instagram", "ia"]);
 
 function choixFacultatif(valeur, choix) {
   return valeur == null || valeur === "" ? null : choix.has(valeur) ? valeur : undefined;
