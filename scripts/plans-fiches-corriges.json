@@ -1,7 +1,7 @@
 {
   "cas-pratique-biens-l2": {
     "sommaires": [
-      "968df5a53266-p001.webp"
+      "7e3d63fcde9d-p001.webp"
     ],
     "groupes": [
       {
@@ -62,22 +62,22 @@
         ]
       }
     ],
-    "pages": 96,
+    "pages": 126,
     "nombre": 13,
     "debuts": [
       3,
-      9,
-      15,
-      21,
-      29,
-      37,
-      44,
-      51,
-      57,
-      63,
-      70,
-      77,
-      87
+      11,
+      20,
+      28,
+      39,
+      48,
+      56,
+      64,
+      73,
+      81,
+      89,
+      100,
+      114
     ]
   },
   "cas-pratique-commercial-l3-s1": {
