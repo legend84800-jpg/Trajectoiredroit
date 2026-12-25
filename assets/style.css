@@ -611,13 +611,22 @@ section + section:not(.section--alt):not(.section--blue):not(.section--dark):not
 .grid-3 .card--product[data-niveau]:hover {
   border-color: var(--blue-500);
 }
-.card--product .product__meta:has(.product__periode) { align-items: center; column-gap: 8px }
-.card--product[data-niveau] .product__meta span:is(:first-child, .product__periode) {
-  padding: 2px 9px; border-radius: var(--r-pill); font-weight: 700;
-}
-.card--product[data-niveau="L1"] .product__meta span:is(:first-child, .product__periode) { color: var(--blue-700); background: var(--blue-50) }
-.card--product[data-niveau="L2"] .product__meta span:is(:first-child, .product__periode) { color: var(--violet); background: var(--violet-bg) }
-.card--product[data-niveau="L3"] .product__meta span:is(:first-child, .product__periode) { color: var(--accent); background: var(--amber-bg) }
+.card--product .product__meta:has(.repere) { align-items: center; column-gap: 8px }
+/* Année et semestre : une couleur par année, une autre par semestre, les mêmes que les boutons de choix du catalogue. */
+.repere { padding: 2px 9px; border-radius: var(--r-pill); font-weight: 700; white-space: nowrap; color: var(--repere-texte); background: var(--repere-fond) }
+.repere--l1 { --repere-texte: #256628; --repere-fond: #dcefdd }
+.repere--l2 { --repere-texte: #a02344; --repere-fond: #fbe0e7 }
+.repere--l3 { --repere-texte: #1a52a3; --repere-fond: #dbe8fb }
+.repere--s1 { --repere-texte: #5f3d94; --repere-fond: #e9e0f6 }
+.repere--s2 { --repere-texte: #0f6a63; --repere-fond: #d6eeeb }
+.repere--annee { --repere-texte: #3f4a63; --repere-fond: #e4e8f0 }
+html[data-theme="dark"] .repere--l1 { --repere-texte: #bfe5c1; --repere-fond: #1f4023 }
+html[data-theme="dark"] .repere--l2 { --repere-texte: #ffc4d2; --repere-fond: #532233 }
+html[data-theme="dark"] .repere--l3 { --repere-texte: #c3dafb; --repere-fond: #1f3a63 }
+html[data-theme="dark"] .repere--s1 { --repere-texte: #dccbf5; --repere-fond: #3b2c58 }
+html[data-theme="dark"] .repere--s2 { --repere-texte: #b5e4de; --repere-fond: #1b423f }
+html[data-theme="dark"] .repere--annee { --repere-texte: #d5dcea; --repere-fond: #343e52 }
+.reperes { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 6px 0 8px; font-size: .78rem; line-height: 1.6; text-transform: uppercase; letter-spacing: .03em }
 
 /* Notes de réassurance sous le hero (garantie, lien de comparaison) : taille uniforme, distincte du trust-row */
 .hero-note { font-size: .8rem; color: var(--muted) }
@@ -5629,6 +5638,7 @@ html[data-theme="dark"] .search-result:hover, html[data-theme="dark"] .search-re
 }
 @media (max-width: 640px) {
   .article-produit-inline { flex-direction: column; text-align: center; }
+  .article-produit-inline .reperes { justify-content: center; }
   .article-produit-inline__actions { align-items: center; width: 100%; }
   .article-produit-inline__actions .btn { width: 100%; }
 }
@@ -6139,7 +6149,7 @@ html[data-theme="dark"] .btn.btn--primary:is([data-tjd-produit^="maj-"], [data-t
 .card--product:has(.apercu-choix-plan) .product__meta {
   color: var(--ink);
 }
-.card--product:has(.apercu-choix-plan) :is(.product__meta span, .product__edition) {
+.card--product:has(.apercu-choix-plan) :is(.product__meta span:not(.repere), .product__edition) {
   color: inherit;
 }
 :is(.card--product, .conversion-offer):has(.apercu-choix-plan) .btn.btn--primary[data-tjd-produit],

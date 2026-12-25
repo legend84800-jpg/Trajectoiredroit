@@ -53,15 +53,28 @@ test('la publication reprend en pastilles les périodes déjà affichées sur le
     '<span>L2</span><span>·</span><span>S1 / S2</span>'
   ];
   const suite = '<span>·</span><span>PDF · 75 p.</span></div>';
-  p.ecrire('formations.html', anciensReperes.map(meta => '<div class="product__meta">' + meta + suite).join('\n'));
+  p.ecrire('formations.html', anciensReperes.map(meta => '<article class="card card--product"><h3 class="product__title">Droit commercial</h3><div class="product__meta">' + meta + suite + '</article>').join('\n'));
   const { sortie } = preparerPublication(p.racine);
   const catalogue = fs.readFileSync(path.join(sortie, 'formations.html'), 'utf8');
-  const libelles = [...catalogue.matchAll(/<span>(L[123])<\/span> <span class="product__periode">([^<]+)<\/span>/g)]
+  const libelles = [...catalogue.matchAll(/<span class="repere repere--l[123]">(L[123])<\/span> <span class="product__periode repere repere--(?:s[12]|annee)">([^<]+)<\/span>/g)]
     .map(([, niveau, periode]) => [niveau, periode]);
   assert.deepEqual(libelles, [
     ['L1', 'Semestre 2'], ['L3', 'Semestre 1'], ['L2', 'Semestre 1'], ['L1', 'Année'], ['L2', 'S1 / S2']
   ]);
   assert.equal(catalogue.split(suite).length - 1, anciensReperes.length);
+  assert.equal(catalogue.split('Droit commercial (S1)</h3>').length - 1, 2);
+});
+
+test('la publication ajoute l’année et le semestre aux cartes et aux encarts qui ne les affichent pas', () => {
+  const { ajouterReperes } = require('../scripts/reperes-produits');
+  const carte = (id, titre, meta = '') => `<article class="card card--product"><h3 class="product__title">${titre}</h3>${meta}<button data-tjd-produit="${id}"></button></article>`;
+  const contrats = ajouterReperes(carte('fiche-arret-contrats', 'Droit des contrats', '<div class="product__meta"><span>L2</span><span>·</span><span>PDF · 56 p.</span></div>'));
+  assert.match(contrats, /Droit des contrats \(S1\)<\/h3>.*L2<\/span> <span[^>]*>Semestre 1<\/span><span>·<\/span><span>PDF · 56 p\./);
+  assert.match(ajouterReperes(carte('fiche-biens-l2', 'Droit des biens')), /repere--l2">L2<\/span> <span[^>]*repere--annee">Année</);
+  assert.match(ajouterReperes(carte('pack-majeures-l3', 'Majeures préparées L3')), /repere--l3">L3<\/span><\/div>/);
+  assert.doesNotMatch(ajouterReperes(carte('citations-ue', "Droit de l'Union européenne")), /repere/);
+  const encart = titre => `<div class="article-produit-inline"><p class="article-produit-inline__title">${titre}</p><div class="article-produit-inline__actions"><a data-tjd-produit="fiche-da-l2-s2"></a></div></div>`;
+  assert.match(ajouterReperes(encart('Droit administratif L2')), /Droit administratif L2 \(S2\)<\/p>\s*<p class="reperes">.*Semestre 2/);
 });
 
 test('la sortie actualise les versions des ressources partagées sans modifier les sources', (t) => {

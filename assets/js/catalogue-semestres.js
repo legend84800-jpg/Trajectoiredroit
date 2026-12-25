@@ -1,6 +1,13 @@
 /* Regroupe les deux fiches d'une même matière sans recréer leurs actions.
    Regroupe aussi les éditions d'un même support vendu en L1, en L2 et en L3. */
 (function () {
+  var SUFFIXE = /\s+(?:\(S([12])\)|S([12]))$/;
+  // Le titre garde son semestre entre parenthèses, même quand la carte porte aussi les boutons de choix.
+  function titrer(carte, titre) {
+    var suffixe = carte.titre.textContent.trim().match(SUFFIXE);
+    carte.titre.textContent = titre + (suffixe ? ' (S' + (suffixe[1] || suffixe[2]) + ')' : '');
+  }
+
   function creerGroupe(cartes, titre, apresChoix) {
     var groupe = document.createElement('div');
     groupe.className = 'catalogue-semestres';
@@ -14,7 +21,7 @@
     var disponibles = new Set();
     var selection = null;
     cartes.forEach(function (carte) {
-      carte.titre.textContent = titre;
+      titrer(carte, titre);
       groupe.append(carte.article);
 
       var radio = document.createElement('input');
@@ -71,7 +78,7 @@
     groupe.className = 'catalogue-semestres';
     cartes[0].article.before(groupe);
     cartes.forEach(function (carte) {
-      carte.titre.textContent = titre;
+      titrer(carte, titre);
       groupe.append(carte.article);
     });
     var choix = document.createElement('div');
@@ -175,7 +182,7 @@
       var titre = article.querySelector('.product__title');
       if (!titre || !article.id) return;
       var libelle = titre.textContent.trim();
-      var suffixe = libelle.match(/\s+(?:\(S([12])\)|S([12]))$/);
+      var suffixe = libelle.match(SUFFIXE);
       var semestre = article.dataset.catalogueSemestre || suffixe?.[1] || suffixe?.[2];
       if (semestre !== '1' && semestre !== '2') return;
       var cle = article.dataset.cataloguePaire;
@@ -213,7 +220,7 @@
         return a.article.hasAttribute('data-catalogue-sur-lien') - b.article.hasAttribute('data-catalogue-sur-lien')
           || (a.niveau + a.semestre).localeCompare(b.niveau + b.semestre);
       });
-      var groupe = creerGroupeAnnees(cartes, cartes[0].article.dataset.catalogueTitre || cartes[0].titre.textContent.trim(), apresChoix);
+      var groupe = creerGroupeAnnees(cartes, cartes[0].article.dataset.catalogueTitre || cartes[0].titre.textContent.trim().replace(SUFFIXE, ''), apresChoix);
       groupe.articles.forEach(function (article) { groupes.set(article, groupe); });
     });
     return groupes;

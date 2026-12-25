@@ -5,6 +5,7 @@ const PRODUITS = require('../api/_produits');
 const { CHEMIN_INCLUSIONS_PANIER, construireInclusionsPanier } = require('./generer-inclusions-panier');
 const { encartPortalisArticle } = require('./encart-portalis-articles');
 const { ajouterPlansProduits } = require('./plans-produits');
+const { ajouterReperes, releverReperes } = require('./reperes-produits');
 
 const DOSSIERS_PUBLICS = ['assets', 'apercus', 'jeu', '.well-known'];
 const FICHIERS_PUBLICS = ['robots.txt', 'sitemap.xml', 'llms.txt'];
@@ -17,19 +18,6 @@ const IDENTIFIANTS_COURS_RETIRES = Object.entries(PRODUITS)
   .map(([id]) => id);
 const APERCUS_COURS_RETIRES = new RegExp(`(?:^|[/_-])(?:${IDENTIFIANTS_COURS_RETIRES.join('|')})(?:[/_.-]|$)`, 'i');
 const VISUELS_COURS_RETIRES = /(?:comparatif-dol-cours-|photo-cours-complet-|og-cours-complet\.|hero-video-produits-poster\.jpg$)/;
-const META_PRODUIT = /(<div class="product__meta">)([\s\S]*?)(<\/div>)/g;
-const DEBUT_NIVEAU_PERIODE = /^(\s*)<span>(L[123])(?:<\/span>\s*<span>·<\/span>\s*<span>|\s*·\s*|\s+)(Semestre\s+[12]|S[12](?:\s+(?:ou|\/)\s+S[12])?|Année)<\/span>/i;
-
-function ajouterPastillesCatalogue(html) {
-  return html.replace(META_PRODUIT, (_, debut, meta, fin) => {
-    const contenu = meta.replace(DEBUT_NIVEAU_PERIODE, (_, indentation, niveau, periode) => {
-      const semestre = periode.match(/^s(?:emestre\s+)?([12])$/i);
-      const libelle = semestre ? `Semestre ${semestre[1]}` : periode;
-      return `${indentation}<span>${niveau}</span> <span class="product__periode">${libelle}</span>`;
-    });
-    return `${debut}${contenu}${fin}`;
-  });
-}
 
 // Le symbole € reste sur la même ligne que le prix dans les boutons.
 function lierPrixBoutons(html) {
@@ -71,6 +59,10 @@ function preparerPublication(racine = path.resolve(__dirname, '..')) {
       throw new Error(`Un fichier du produit ${id} ne référence pas le stockage privé.`);
     }
   }
+  const reperesConnus = releverReperes(page => {
+    const chemin = path.join(racine, page);
+    return fs.existsSync(chemin) ? fs.readFileSync(chemin, 'utf8') : '';
+  });
   const sortie = path.join(racine, 'build', 'site-public');
   const build = path.dirname(sortie);
   if (fs.existsSync(build) && fs.lstatSync(build).isSymbolicLink()) throw new Error('Le dossier build est un lien symbolique.');
@@ -102,6 +94,7 @@ function preparerPublication(racine = path.resolve(__dirname, '..')) {
     'assets/style.css', 'assets/js/cookie-consent.js', 'assets/js/main.js', 'assets/js/achat.js',
     'assets/js/catalogue.js', 'assets/js/filtre-recherche.js', 'assets/js/portalis.js', 'assets/js/recueil-selectionne.js',
     'assets/js/offre-partiels.js', 'assets/js/apercu-pages.js',
+    'assets/js/catalogue-semestres.js', 'assets/css/catalogue-semestres.css',
     'assets/js/pdf-offert.js', 'assets/js/corrige-exercice.js', 'assets/js/compte.js',
     'assets/js/prix-promotion.js', 'assets/prix-promotion.css',
     pdfParents,
@@ -118,7 +111,7 @@ function preparerPublication(racine = path.resolve(__dirname, '..')) {
     const source = path.join(racine, relatif);
     if (versionsRessources.size && relatif.endsWith('.html')) {
       const html = fs.readFileSync(source, 'utf8');
-      const htmlVersionne = html.replace(/(assets\/style\.css|assets\/js\/[a-z0-9-]+\.js)\?v=[a-f0-9]+/g, (reference, ressource) => {
+      const htmlVersionne = html.replace(/(assets\/style\.css|assets\/css\/[a-z0-9-]+\.css|assets\/js\/[a-z0-9-]+\.js)\?v=[a-f0-9]+/g, (reference, ressource) => {
         const version = versionsRessources.get(ressource);
         return version ? `${ressource}?v=${version}` : reference;
       }).replaceAll(`href="${pdfParents}"`, (reference) => {
@@ -134,7 +127,7 @@ function preparerPublication(racine = path.resolve(__dirname, '..')) {
         ? htmlVersionne.replace(/<\/head>/i, balisesPromotion + '</head>')
         : htmlVersionne;
       const htmlAvecPlans = ajouterPlansProduits(encartPortalisArticle(relatif, htmlAvecPromotion), relatif);
-      fs.writeFileSync(destination, lierPrixBoutons(ajouterPastillesCatalogue(preciserOffres(htmlAvecPlans))));
+      fs.writeFileSync(destination, lierPrixBoutons(ajouterReperes(preciserOffres(htmlAvecPlans), reperesConnus)));
     } else if (relatif === 'assets/data/saison.json' && scriptPromotion) {
       const saison = JSON.parse(fs.readFileSync(source, 'utf8'));
       if (saison.offre_partiels) {
