@@ -133,7 +133,7 @@ test('le panier garde la fiche et le pack dans les deux ordres d’ajout et perm
     b.panier.rendre();
     await viderMicrotaches();
     assert.deepEqual(b.ids(), ordre);
-    assert.match(b.elements.tjdPanierTotalMontant.textContent, /44,97/);
+    assert.match(b.elements.tjdPanierTotalMontant.textContent, /49,98/);
     assert.equal(b.elements.tjdPanierCta.disabled, false);
 
     const ligne = b.lignes.get(fiche);
@@ -144,7 +144,7 @@ test('le panier garde la fiche et le pack dans les deux ordres d’ajout et perm
     ligne.retrait.action();
     assert.deepEqual(b.ids(), [pack]);
     assert.equal(b.lignes.has(fiche), false);
-    assert.match(b.elements.tjdPanierTotalMontant.textContent, /29,98/);
+    assert.match(b.elements.tjdPanierTotalMontant.textContent, /34,99/);
     assert.equal(b.elements.tjdPanierCta.disabled, false);
     assert.equal(b.requetes.length, 1);
   }
@@ -176,7 +176,7 @@ test('des offres distinctes et un fichier public indisponible laissent le panier
     b.panier.rendre();
     await viderMicrotaches();
     assert.deepEqual(b.ids(), ids);
-    assert.match(b.elements.tjdPanierTotalMontant.textContent, /44,97/);
+    assert.match(b.elements.tjdPanierTotalMontant.textContent, /49,98/);
     assert.equal(b.elements.tjdPanierCta.disabled, false);
   }
 });

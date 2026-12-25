@@ -868,7 +868,7 @@ const PRODUITS = {
   // valeur à l'unité ~50 € selon la matière). Générés par scripts/gen-packs-matiere.js (vague 2.4).
   // Histoire du droit L1, histoire des institutions L1, procédure pénale L3 et relations
   // internationales L1 n'ont pas encore tous les formats nécessaires pour ce pack.
-  "pack-matiere-da-l2": { nom: "Pack Droit administratif L2 complet (fiche + flashcards + arrêts + cas pratiques)", prix: 2998, blobs: [
+  "pack-matiere-da-l2": { nom: "Pack Droit administratif L2 complet (fiche + flashcards + majeures + arrêts + cas pratiques)", prix: 3499, blobs: [
       "r2://tjd/fiche-da-l2-s1.pdf",
       "r2://tjd/fiche-da-l2-s1-plan.pdf",
       "r2://tjd/fiche-da-l2-s1-cartesmentales.pdf",
@@ -885,9 +885,13 @@ const PRODUITS = {
       "r2://tjd/fiche-arret-administratif-plan-l2s1.pdf",
       "r2://tjd/fiche-arret-administratif-plan-l2s2.pdf",
       "r2://tjd/cas-pratique-da-l2-s1.pdf",
-      "r2://tjd/cas-pratique-da-l2-s2.pdf"
+      "r2://tjd/cas-pratique-da-l2-s2.pdf",
+      "r2://tjd/maj-da-l2-s1.pdf",
+      "r2://tjd/maj-da-l2-s1-plan.pdf",
+      "r2://tjd/maj-da-l2-s2.pdf",
+      "r2://tjd/maj-da-l2-s2-plan.pdf"
   ] },
-  "pack-matiere-commercial-l3": { nom: "Pack Droit commercial L3 complet (fiche + flashcards + arrêts + cas pratique)", prix: 2998, blobs: [
+  "pack-matiere-commercial-l3": { nom: "Pack Droit commercial L3 complet (fiche + flashcards + majeures + arrêts + cas pratique)", prix: 3499, blobs: [
       "r2://tjd/fiche-commercial-l3-s1.pdf",
       "r2://tjd/fiche-commercial-l3-s1-plan.pdf",
       "r2://tjd/fiche-commercial-l3-s1-cartesmentales.pdf",
@@ -896,7 +900,9 @@ const PRODUITS = {
       "r2://tjd/flashcards-qcm-commercial-l3-s1-anki.apkg",
       "r2://tjd/fiche-arret-commercial-l3-s1.pdf",
       "r2://tjd/fiche-arret-commercial-l3-s1-plan.pdf",
-      "r2://tjd/cas-pratique-commercial-l3-s1.pdf"
+      "r2://tjd/cas-pratique-commercial-l3-s1.pdf",
+      "r2://tjd/maj-commercial-l3-s1.pdf",
+      "r2://tjd/maj-commercial-l3-s1-plan.pdf"
   ] },
   "pack-matiere-constit-l1": { nom: "Pack Droit constitutionnel L1 complet (fiche + flashcards + arrêts + dissertations)", prix: 2998, blobs: [
       "r2://tjd/fiche-constit-l1-s1.pdf",
@@ -918,7 +924,7 @@ const PRODUITS = {
       "r2://tjd/dissertation-constit-l1-s1.pdf",
       "r2://tjd/dissertation-constit-l1-s2.pdf"
   ] },
-  "pack-matiere-famille-l1": { nom: "Pack Droit de la famille L1 complet (fiche + flashcards + arrêts + cas pratique)", prix: 2998, blobs: [
+  "pack-matiere-famille-l1": { nom: "Pack Droit de la famille L1 complet (fiche + flashcards + majeures + arrêts + cas pratique)", prix: 3499, blobs: [
       "r2://tjd/fiche-famille-l1-s2.pdf",
       "r2://tjd/fiche-famille-l1-s2-plan.pdf",
       "r2://tjd/fiche-famille-l1-s2-cartesmentales.pdf",
@@ -927,9 +933,11 @@ const PRODUITS = {
       "r2://tjd/flashcards-qcm-famille-l1-s2-anki.apkg",
       "r2://tjd/fiche-arret-famille.pdf",
       "r2://tjd/fiche-arret-famille-plan.pdf",
-      "r2://tjd/cas-pratique-famille-l1-s2.pdf"
+      "r2://tjd/cas-pratique-famille-l1-s2.pdf",
+      "r2://tjd/maj-famille-l1-s2.pdf",
+      "r2://tjd/maj-famille-l1-s2-plan.pdf"
   ] },
-  "pack-matiere-biens-l2": { nom: "Pack Droit des biens L2 complet (fiche + flashcards + arrêts + cas pratique)", prix: 2998, blobs: [
+  "pack-matiere-biens-l2": { nom: "Pack Droit des biens L2 complet (fiche + flashcards + majeures + arrêts + cas pratique)", prix: 3499, blobs: [
       "r2://tjd/fiche-biens-l2.pdf",
       "r2://tjd/fiche-biens-l2-plan.pdf",
       "r2://tjd/fiche-biens-l2-cartesmentales.pdf",
@@ -938,9 +946,11 @@ const PRODUITS = {
       "r2://tjd/flashcards-qcm-biens-l2-anki.apkg",
       "r2://tjd/fiche-arret-biens.pdf",
       "r2://tjd/fiche-arret-biens-plan.pdf",
-      "r2://tjd/cas-pratique-biens-l2.pdf"
+      "r2://tjd/cas-pratique-biens-l2.pdf",
+      "r2://tjd/maj-biens-l2.pdf",
+      "r2://tjd/maj-biens-l2-plan.pdf"
   ] },
-  "pack-matiere-contrats-l2": { nom: "Pack Droit des contrats L2 complet (fiche + flashcards + arrêts + cas pratique)", prix: 2998, blobs: [
+  "pack-matiere-contrats-l2": { nom: "Pack Droit des contrats L2 complet (fiche + flashcards + majeures + arrêts + cas pratique)", prix: 3499, blobs: [
       "r2://tjd/fiche-contrats-l2-s1.pdf",
       "r2://tjd/fiche-contrats-l2-s1-plan.pdf",
       "r2://tjd/fiche-contrats-l2-s1-cartesmentales.pdf",
@@ -949,9 +959,11 @@ const PRODUITS = {
       "r2://tjd/flashcards-qcm-contrats-l2-s1-anki.apkg",
       "r2://tjd/fiche-arret-contrats.pdf",
       "r2://tjd/fiche-arret-contrats-plan.pdf",
-      "r2://tjd/cas-pratique-contrats-l2-s1.pdf"
+      "r2://tjd/cas-pratique-contrats-l2-s1.pdf",
+      "r2://tjd/maj-contrats-l2-s1.pdf",
+      "r2://tjd/maj-contrats-l2-s1-plan.pdf"
   ] },
-  "pack-matiere-obligations-l2": { nom: "Pack Droit des obligations L2 complet (fiche + flashcards + arrêts + cas pratique)", prix: 2998, blobs: [
+  "pack-matiere-obligations-l2": { nom: "Pack Droit des obligations L2 complet (fiche + flashcards + majeures + arrêts + cas pratique)", prix: 3499, blobs: [
       "r2://tjd/fiche-obligations-l2-s2.pdf",
       "r2://tjd/fiche-obligations-l2-s2-plan.pdf",
       "r2://tjd/fiche-obligations-l2-s2-cartesmentales.pdf",
@@ -960,9 +972,11 @@ const PRODUITS = {
       "r2://tjd/flashcards-qcm-obligations-l2-s2-anki.apkg",
       "r2://tjd/fiche-arret-obligations.pdf",
       "r2://tjd/fiche-arret-obligations-plan.pdf",
-      "r2://tjd/cas-pratique-obligations-l2-s2.pdf"
+      "r2://tjd/cas-pratique-obligations-l2-s2.pdf",
+      "r2://tjd/maj-obligations-l2-s2.pdf",
+      "r2://tjd/maj-obligations-l2-s2-plan.pdf"
   ] },
-  "pack-matiere-personnes-l1": { nom: "Pack Droit des personnes L1 complet (fiche + flashcards + arrêts + cas pratique)", prix: 2998, blobs: [
+  "pack-matiere-personnes-l1": { nom: "Pack Droit des personnes L1 complet (fiche + flashcards + majeures + arrêts + cas pratique)", prix: 3499, blobs: [
       "r2://tjd/fiche-personnes-l1.pdf",
       "r2://tjd/fiche-personnes-l1-plan.pdf",
       "r2://tjd/fiche-personnes-l1-cartesmentales.pdf",
@@ -971,9 +985,11 @@ const PRODUITS = {
       "r2://tjd/flashcards-qcm-personnes-l1-anki.apkg",
       "r2://tjd/fiche-arret-personnes.pdf",
       "r2://tjd/fiche-arret-personnes-plan.pdf",
-      "r2://tjd/cas-pratique-personnes-l1.pdf"
+      "r2://tjd/cas-pratique-personnes-l1.pdf",
+      "r2://tjd/maj-personnes-l1.pdf",
+      "r2://tjd/maj-personnes-l1-plan.pdf"
   ] },
-  "pack-matiere-societes-l3": { nom: "Pack Droit des sociétés L3 complet (fiche + flashcards + arrêts + cas pratique)", prix: 2998, blobs: [
+  "pack-matiere-societes-l3": { nom: "Pack Droit des sociétés L3 complet (fiche + flashcards + majeures + arrêts + cas pratique)", prix: 3499, blobs: [
       "r2://tjd/fiche-societes-l3-s1.pdf",
       "r2://tjd/fiche-societes-l3-s1-plan.pdf",
       "r2://tjd/fiche-societes-l3-s1-cartesmentales.pdf",
@@ -989,9 +1005,13 @@ const PRODUITS = {
       "r2://tjd/fiche-arret-societes-plan.pdf",
       "r2://tjd/cas-pratique-societes-l3.pdf",
       "r2://tjd/cas-pratique-societes-l3-s2.pdf",
-      "r2://tjd/fiche-societes-l3-s2-cartesmentales.pdf"
+      "r2://tjd/fiche-societes-l3-s2-cartesmentales.pdf",
+      "r2://tjd/maj-societes-l3-s1.pdf",
+      "r2://tjd/maj-societes-l3-s1-plan.pdf",
+      "r2://tjd/maj-societes-l3-s2.pdf",
+      "r2://tjd/maj-societes-l3-s2-plan.pdf"
   ] },
-  "pack-matiere-travail-l3": { nom: "Pack Droit du travail L3 complet (fiche + flashcards + arrêts + cas pratique)", prix: 2998, blobs: [
+  "pack-matiere-travail-l3": { nom: "Pack Droit du travail L3 complet (fiche + flashcards + majeures + arrêts + cas pratique)", prix: 3499, blobs: [
       "r2://tjd/fiche-travail-l3-s1.pdf",
       "r2://tjd/fiche-travail-l3-s1-plan.pdf",
       "r2://tjd/fiche-travail-l3-s1-cartesmentales.pdf",
@@ -1007,9 +1027,13 @@ const PRODUITS = {
       "r2://tjd/flashcards-qcm-travail-l3-s2-flashcards.pdf",
       "r2://tjd/flashcards-qcm-travail-l3-s2-qcm.pdf",
       "r2://tjd/flashcards-qcm-travail-l3-s2-anki.apkg",
-      "r2://tjd/cas-pratique-travail-l3-s2.pdf"
+      "r2://tjd/cas-pratique-travail-l3-s2.pdf",
+      "r2://tjd/maj-travail-l3-s1.pdf",
+      "r2://tjd/maj-travail-l3-s1-plan.pdf",
+      "r2://tjd/maj-travail-l3-s2.pdf",
+      "r2://tjd/maj-travail-l3-s2-plan.pdf"
   ] },
-  "pack-matiere-penal-general-l1": { nom: "Pack Droit pénal général L2 complet (fiche + flashcards + arrêts + cas pratique)", prix: 2998, blobs: [
+  "pack-matiere-penal-general-l1": { nom: "Pack Droit pénal général L2 complet (fiche + flashcards + majeures + arrêts + cas pratique)", prix: 3499, blobs: [
       "r2://tjd/fiche-penal-general-l1.pdf",
       "r2://tjd/fiche-penal-general-l1-plan.pdf",
       "r2://tjd/fiche-penal-general-l1-cartesmentales.pdf",
@@ -1019,7 +1043,9 @@ const PRODUITS = {
       "r2://tjd/fiche-arret-penal.pdf",
       "r2://tjd/fiche-arret-penal-plan-l1s2.pdf",
       "r2://tjd/fiche-arret-penal-plan-l2s1.pdf",
-      "r2://tjd/cas-pratique-penal-general-l1.pdf"
+      "r2://tjd/cas-pratique-penal-general-l1.pdf",
+      "r2://tjd/maj-penal-l2-s2.pdf",
+      "r2://tjd/maj-penal-l2-s2-plan.pdf"
   ] },
   "pack-matiere-penal-l2": { nom: "Pack Droit pénal L2 complet (fiche + flashcards + arrêts + cas pratique)", prix: 2998, blobs: [
       "r2://tjd/fiche-penal-l2-s1.pdf",
@@ -1033,7 +1059,7 @@ const PRODUITS = {
       "r2://tjd/fiche-arret-penal-plan-l2s1.pdf",
       "r2://tjd/cas-pratique-penal-l2-s1.pdf"
   ] },
-  "pack-matiere-intro-droit-l1": { nom: "Pack Introduction au droit L1 complet (fiche + flashcards + arrêts + cas pratique)", prix: 2998, blobs: [
+  "pack-matiere-intro-droit-l1": { nom: "Pack Introduction au droit L1 complet (fiche + flashcards + majeures + arrêts + cas pratique)", prix: 3499, blobs: [
       "r2://tjd/fiche-intro-droit-l1.pdf",
       "r2://tjd/fiche-intro-droit-l1-plan.pdf",
       "r2://tjd/fiche-intro-droit-l1-cartesmentales.pdf",
@@ -1042,9 +1068,11 @@ const PRODUITS = {
       "r2://tjd/flashcards-qcm-intro-droit-l1-anki.apkg",
       "r2://tjd/fiche-arret-intro-droit-l1.pdf",
       "r2://tjd/fiche-arret-intro-droit-l1-plan.pdf",
-      "r2://tjd/cas-pratique-intro-droit-l1.pdf"
+      "r2://tjd/cas-pratique-intro-droit-l1.pdf",
+      "r2://tjd/maj-intro-droit-l1.pdf",
+      "r2://tjd/maj-intro-droit-l1-plan.pdf"
   ] },
-  "pack-matiere-contrats-speciaux-l3": { nom: "Pack Contrats spéciaux L3 complet (fiche + flashcards + arrêts + cas pratique)", prix: 2998, blobs: [
+  "pack-matiere-contrats-speciaux-l3": { nom: "Pack Contrats spéciaux L3 complet (fiche + flashcards + majeures + arrêts + cas pratique)", prix: 3499, blobs: [
       "r2://tjd/fiche-contrats-speciaux-l3.pdf",
       "r2://tjd/fiche-contrats-speciaux-l3-plan.pdf",
       "r2://tjd/fiche-contrats-speciaux-l3-cartesmentales.pdf",
@@ -1060,7 +1088,11 @@ const PRODUITS = {
       "r2://tjd/flashcards-qcm-contrats-speciaux-l3-s2-flashcards.pdf",
       "r2://tjd/flashcards-qcm-contrats-speciaux-l3-s2-qcm.pdf",
       "r2://tjd/flashcards-qcm-contrats-speciaux-l3-s2-anki.apkg",
-      "r2://tjd/cas-pratique-contrats-speciaux-l3-s2.pdf"
+      "r2://tjd/cas-pratique-contrats-speciaux-l3-s2.pdf",
+      "r2://tjd/maj-contrats-speciaux-l3.pdf",
+      "r2://tjd/maj-contrats-speciaux-l3-plan.pdf",
+      "r2://tjd/maj-contrats-speciaux-l3-s2.pdf",
+      "r2://tjd/maj-contrats-speciaux-l3-s2-plan.pdf"
   ] },
 
   // Stage de méthode en direct (inscription à une session datée, pas de PDF à livrer :
@@ -1092,13 +1124,15 @@ const fichiersPenalS1 = new Set(PRODUITS["fiche-penal-l2-s1"].blobs);
 for (const [id, nom] of [
   ["pack-l2", "Pack Fiches L2 (8 fiches)"],
   ["pack-complet", "Pack Licence complète (24 fiches)"],
-  ["pack-matiere-penal-l2", PRODUITS["pack-matiere-penal-l2"].nom],
+  ["pack-matiere-penal-l2", "Pack Droit pénal L2 complet (fiche + flashcards + majeures + arrêts + cas pratique)"],
 ]) {
   const pack = PRODUITS[id];
   const blobs = id === "pack-matiere-penal-l2"
-    ? [...PRODUITS["fiche-penal-general-l1"].blobs, ...pack.blobs.filter((fichier) => !fichiersPenalS1.has(fichier))]
+    ? [...PRODUITS["fiche-penal-general-l1"].blobs, ...pack.blobs.filter((fichier) => !fichiersPenalS1.has(fichier)), ...PRODUITS["maj-penal-l2-s1"].blobs]
     : pack.blobs.filter((fichier) => !fichiersPenalS1.has(fichier));
   PRODUITS[id + "-revision"] = { ...pack, nom, blobs };
+  // Les packs de matière contiennent aussi les majeures depuis le 24/12/2026, à 34,99 €.
+  if (id === "pack-matiere-penal-l2") PRODUITS[id + "-revision"].prix = 3499;
   pack.venteSuspendue = true;
 }
 
@@ -1135,14 +1169,15 @@ for (const [origine, id, nom, annee] of [
 for (const id of ["fiche-arret-penal-l1-s2", "maj-penal-l1-s2-infraction", "maj-penal-l1-s2-peines", "commentaire-arret-penal-l1-s2",
   "commentaire-arret-penal-l3-s1", "cas-pratique-penal-l1-s2", "cas-pratique-penal-l3-s1"]) PRODUITS[id].sansCarte = true;
 for (const [fin, annee] of [PENAL_GENERAL[0], PENAL_GENERAL[3]]) {
-  for (const [id, origine, casPratiques, precision] of [
-    ["pack-matiere-penal-general", "pack-matiere-penal-general-l1", "cas-pratique-penal-general", "pénal général"],
-    ["pack-matiere-penal", "pack-matiere-penal-l2-revision", "cas-pratique-penal", "pénal"],
+  for (const [id, origine, casPratiques, precision, majeures] of [
+    ["pack-matiere-penal-general", "pack-matiere-penal-general-l1", "cas-pratique-penal-general", "pénal général", "peines"],
+    ["pack-matiere-penal", "pack-matiere-penal-l2-revision", "cas-pratique-penal", "pénal", "infraction"],
   ]) {
     PRODUITS[`${id}-${fin}`] = {
-      ...PRODUITS[origine], nom: `Pack Droit ${precision} ${annee} complet (fiche + flashcards + arrêts + cas pratique)`,
+      ...PRODUITS[origine], nom: `Pack Droit ${precision} ${annee} complet (fiche + flashcards + majeures + arrêts + cas pratique)`,
       editionDe: origine, annee, sansCarte: true,
-      blobs: ["fiche-penal-general", "flashcards-qcm-penal-general", "fiche-arret-penal", casPratiques].flatMap((c) => PRODUITS[`${c}-${fin}`].blobs),
+      blobs: ["fiche-penal-general", "flashcards-qcm-penal-general", "fiche-arret-penal", casPratiques].flatMap((c) => PRODUITS[`${c}-${fin}`].blobs)
+        .concat(PRODUITS[`maj-penal-${fin}-${majeures}`].blobs),
     };
   }
 }

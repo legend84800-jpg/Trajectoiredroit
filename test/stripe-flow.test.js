@@ -323,6 +323,8 @@ test("les fichiers d'un pack portent des noms distincts dans l'email et Mon comp
     "Fiches d'arrêt Introduction au droit L1",
     "Fiches d'arrêt Introduction au droit L1 · le plan",
     "Cas pratiques corrigés Introduction au droit L1 S1",
+    "Majeures préparées Introduction au droit L1",
+    "Majeures préparées Introduction au droit L1 · le plan",
   ]);
   assert.deepEqual(liensPour("fiche-arret-penal").map((lien) => lien.nom), [
     "les fiches d'arrêt", "le plan de droit pénal général L2", "le plan L2 S1",

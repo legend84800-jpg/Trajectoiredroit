@@ -14,7 +14,7 @@ const MATIERES = {
       { label: "Semestre 1", id: "maj-da-l2-s1", prix: "14,99 €" },
       { label: "Semestre 2", id: "maj-da-l2-s2", prix: "14,99 €" },
     ],
-    packMatiere: { id: "pack-matiere-da-l2", prix: "29,98 €" },
+    packMatiere: { id: "pack-matiere-da-l2", prix: "34,99 €" },
   },
   "droit-commercial-l3": {
     nom: "Droit commercial L3",
@@ -22,7 +22,7 @@ const MATIERES = {
       { label: null, id: "fiche-commercial-l3-s1", prix: "14,99 €", apercus: ["assets/apercus/commercial-l3-s1-zoom.webp", "assets/apercus/commercial-l3-s1-1.webp", "assets/apercus/commercial-l3-s1-2.webp"] },
     ],
     majeures: [{ label: null, id: "maj-commercial-l3-s1", prix: "14,99 €" }],
-    packMatiere: { id: "pack-matiere-commercial-l3", prix: "29,98 €" },
+    packMatiere: { id: "pack-matiere-commercial-l3", prix: "34,99 €" },
   },
   "droit-constitutionnel-l1": {
     nom: "Droit constitutionnel L1",
@@ -39,7 +39,7 @@ const MATIERES = {
       { label: null, id: "fiche-famille-l1-s2", prix: "14,99 €", apercus: ["assets/apercus/famille-l1-s2-zoom.webp", "assets/apercus/famille-l1-s2-1.webp", "assets/apercus/famille-l1-s2-2.webp"] },
     ],
     majeures: [{ label: null, id: "maj-famille-l1-s2", prix: "14,99 €" }],
-    packMatiere: { id: "pack-matiere-famille-l1", prix: "29,98 €" },
+    packMatiere: { id: "pack-matiere-famille-l1", prix: "34,99 €" },
   },
   "droit-des-biens-l2": {
     nom: "Droit des biens L2",
@@ -47,7 +47,7 @@ const MATIERES = {
       { label: null, id: "fiche-biens-l2", prix: "14,99 €", apercus: ["assets/apercus/biens-l2-zoom.webp", "assets/apercus/biens-l2-1.webp", "assets/apercus/biens-l2-2.webp"] },
     ],
     majeures: [{ label: null, id: "maj-biens-l2", prix: "14,99 €" }],
-    packMatiere: { id: "pack-matiere-biens-l2", prix: "29,98 €" },
+    packMatiere: { id: "pack-matiere-biens-l2", prix: "34,99 €" },
   },
   "droit-des-contrats-l2": {
     nom: "Droit des contrats L2",
@@ -55,7 +55,7 @@ const MATIERES = {
       { label: null, id: "fiche-contrats-l2-s1", prix: "14,99 €", apercus: ["assets/apercus/contrats-l2-s1-zoom.webp", "assets/apercus/contrats-l2-s1-1.webp", "assets/apercus/contrats-l2-s1-2.webp"] },
     ],
     majeures: [{ label: null, id: "maj-contrats-l2-s1", prix: "14,99 €" }],
-    packMatiere: { id: "pack-matiere-contrats-l2", prix: "29,98 €" },
+    packMatiere: { id: "pack-matiere-contrats-l2", prix: "34,99 €" },
   },
   "droit-des-obligations-l2": {
     nom: "Droit des obligations L2",
@@ -63,7 +63,7 @@ const MATIERES = {
       { label: null, id: "fiche-obligations-l2-s2", prix: "14,99 €", apercus: ["assets/apercus/obligations-l2-s2-zoom.webp", "assets/apercus/obligations-l2-s2-1.webp", "assets/apercus/obligations-l2-s2-2.webp"] },
     ],
     majeures: [{ label: null, id: "maj-obligations-l2-s2", prix: "14,99 €" }],
-    packMatiere: { id: "pack-matiere-obligations-l2", prix: "29,98 €" },
+    packMatiere: { id: "pack-matiere-obligations-l2", prix: "34,99 €" },
   },
   "droit-des-personnes-l1": {
     nom: "Droit des personnes L1",
@@ -71,7 +71,7 @@ const MATIERES = {
       { label: null, id: "fiche-personnes-l1", prix: "14,99 €", apercus: ["assets/apercus/personnes-l1-zoom.webp", "assets/apercus/personnes-l1-1.webp", "assets/apercus/personnes-l1-2.webp"] },
     ],
     majeures: [{ label: null, id: "maj-personnes-l1", prix: "14,99 €" }],
-    packMatiere: { id: "pack-matiere-personnes-l1", prix: "29,98 €" },
+    packMatiere: { id: "pack-matiere-personnes-l1", prix: "34,99 €" },
   },
   "droit-des-societes-l3": {
     nom: "Droit des sociétés L3",
@@ -90,7 +90,7 @@ const MATIERES = {
     // Les deux semestres portent un libellé enrichi, parce que le programme les
     // sépare nettement, le droit commun d'abord et le droit spécial ensuite, et
     // qu'un acheteur doit savoir lequel correspond à son semestre.
-    packMatiere: { id: "pack-matiere-societes-l3", prix: "29,98 €" },
+    packMatiere: { id: "pack-matiere-societes-l3", prix: "34,99 €" },
   },
   "droit-du-travail-l3": {
     nom: "Droit du travail L3",
@@ -104,7 +104,7 @@ const MATIERES = {
       { label: "Semestre 1 · les relations individuelles", id: "maj-travail-l3-s1", prix: "14,99 €" },
       { label: "Semestre 2 · les relations collectives", id: "maj-travail-l3-s2", prix: "14,99 €" },
     ],
-    packMatiere: { id: "pack-matiere-travail-l3", prix: "29,98 €" },
+    packMatiere: { id: "pack-matiere-travail-l3", prix: "34,99 €" },
   },
   "droit-penal-general-l2": {
     nom: "Droit pénal général L2",
@@ -112,7 +112,7 @@ const MATIERES = {
       { label: null, id: "fiche-penal-general-l1", prix: "14,99 €", apercus: ["assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p002.webp", "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p049.webp", "assets/apercus/fiches-s2-20261223/fiche-penal-general-l1/5f0ca97698a3-p059.webp"] },
     ],
     majeures: [],
-    packMatiere: { id: "pack-matiere-penal-general-l1", prix: "29,98 €" },
+    packMatiere: { id: "pack-matiere-penal-general-l1", prix: "34,99 €" },
   },
   "droit-penal-l2": {
     nom: "Droit pénal L2",
@@ -125,7 +125,7 @@ const MATIERES = {
       { label: "Semestre 1", id: "maj-penal-l2-s1", prix: "14,99 €" },
       { label: "Semestre 2", id: "maj-penal-l2-s2", prix: "14,99 €" },
     ],
-    packMatiere: { id: "pack-matiere-penal-l2-revision", prix: "29,98 €" },
+    packMatiere: { id: "pack-matiere-penal-l2-revision", prix: "34,99 €" },
   },
   "histoire-des-institutions-l1": {
     nom: "Histoire des institutions L1",
@@ -149,7 +149,7 @@ const MATIERES = {
       { label: null, id: "fiche-intro-droit-l1", prix: "14,99 €", apercus: ["assets/apercus/intro-droit-l1-zoom.webp", "assets/apercus/intro-droit-l1-1.webp", "assets/apercus/intro-droit-l1-2.webp"] },
     ],
     majeures: [{ label: null, id: "maj-intro-droit-l1", prix: "14,99 €" }],
-    packMatiere: { id: "pack-matiere-intro-droit-l1", prix: "29,98 €" },
+    packMatiere: { id: "pack-matiere-intro-droit-l1", prix: "34,99 €" },
   },
   "procedure-penale-l3": {
     nom: "Procédure pénale L3",
@@ -173,7 +173,7 @@ const MATIERES = {
       { label: "Semestre 1 · surtout la vente", id: "maj-contrats-speciaux-l3", prix: "14,99 €" },
       { label: "Semestre 2 · du bail à la transaction", id: "maj-contrats-speciaux-l3-s2", prix: "14,99 €" },
     ],
-    packMatiere: { id: "pack-matiere-contrats-speciaux-l3", prix: "29,98 €" },
+    packMatiere: { id: "pack-matiere-contrats-speciaux-l3", prix: "34,99 €" },
   },
   "relations-internationales-l1": {
     nom: "Relations internationales L1",

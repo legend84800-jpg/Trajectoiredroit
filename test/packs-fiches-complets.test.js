@@ -58,7 +58,8 @@ test('la fiche de pénal retirée reste attachée aux anciens achats seulement',
     assert.ok(ancienneFiche.blobs.every(fichier => produits[id].blobs.includes(fichier)), id);
     const revision = produits[id + '-revision'];
     assert.ok(!revision.venteSuspendue, id);
-    assert.equal(revision.prix, produits[id].prix, id);
+    // Le pack matière révisé contient aussi les majeures, à 34,99 €.
+    assert.equal(revision.prix, id === 'pack-matiere-penal-l2' ? 3499 : produits[id].prix, id);
     assert.ok(ficheUnique.blobs.every(fichier => revision.blobs.includes(fichier)), id);
   }
   for (const [id, produit] of Object.entries(produits)) {

@@ -312,6 +312,9 @@
       var produits = (offre.produitsDeduits || []).map(minuscule).join(" et ");
       document.getElementById("deductionTitre").textContent = "Ton prix pour " + nomPack;
       document.getElementById("deductionTexte").textContent = "Tu as déjà payé " + euros(offre.deduction) + " pour " + produits + ". Ce montant est déduit du prix du pack, donc tu paies " + euros(offre.prixFinal) + " au lieu de " + euros(offre.prixPack) + ".";
+      // Le droit constitutionnel est la seule matière dont le pack n'a pas de majeures.
+      var majeures = document.getElementById("deductionMajeures");
+      if (majeures) majeures.hidden = offre.packId === "pack-matiere-constit-l1";
       var bouton = document.getElementById("deductionBouton");
       var message = document.getElementById("deductionMessage");
       bouton.textContent = "Prendre le pack · " + euros(offre.prixFinal);

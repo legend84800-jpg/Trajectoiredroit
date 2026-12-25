@@ -70,9 +70,14 @@ test("les quatorze packs matière distinguent contenu livré et formats séparé
     assert.ok(option.includes(`data-tjd-produit="${matiere.packMatiere.id}"`), slug);
     assert.match(option, /<s>[0-9]+,[0-9]{2} €<\/s>/, slug);
     assert.match(option, /offre-matiere__contenu/, slug);
-    assert.ok(description.includes("s'achètent à part"));
     const fichiers = PRODUITS[matiere.packMatiere.id].blobs;
-    assert.ok(fichiers.every((url) => !/\/(cours-|maj-)/.test(url)), slug);
+    assert.ok(fichiers.every((url) => !/\/cours-/.test(url)), slug);
+    // Les majeures sont dans tous les packs depuis le 24/12/2026, sauf en droit constitutionnel.
+    const majeures = fichiers.some((url) => /\/maj-/.test(url));
+    assert.equal(majeures, slug !== "droit-constitutionnel-l1", slug);
+    assert.equal(/majeures préparées/.test(option), majeures, slug);
+    assert.equal(/majeures préparées/.test(description), majeures, slug);
+    assert.ok(option.includes(`${(PRODUITS[matiere.packMatiere.id].prix / 100).toFixed(2).replace(".", ",")} €`), slug);
     assert.match(description, fichiers.some((u) => /dissertation-/.test(u)) ? /dissertations corrigées/ : /cas pratique/);
     if (slug === "droit-des-societes-l3") assert.match(description, /S1 et S2 avec leurs flashcards et QCM/);
   }

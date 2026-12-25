@@ -51,8 +51,8 @@ test("une majeure propose d'abord le recueil de la même matière, puis d'autres
 test("un pack qui contient un document déjà acheté n'est jamais proposé", () => {
   const ids = suggererComplements(["fiche-da-l2-s1"], 6).map((x) => x.id);
   assert.ok(!ids.includes("pack-matiere-da-l2"));
-  // La majeure n'est pas dans le pack matière : le pack reste proposable.
-  assert.ok(suggererComplements(["maj-da-l2-s1"], 4).some((x) => x.id === "pack-matiere-da-l2"));
+  // Le pack matière contient les majeures depuis le 24/12/2026 : il n'est plus proposé après leur achat.
+  assert.ok(!suggererComplements(["maj-da-l2-s1"], 6).some((x) => x.id === "pack-matiere-da-l2"));
 });
 
 test("un pack annuel acheté fait proposer ce qu'il ne contient pas, dans la bonne année", () => {

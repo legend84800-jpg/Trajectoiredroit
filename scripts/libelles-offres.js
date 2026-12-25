@@ -28,11 +28,11 @@ function presentationPackMatiere(matiere) {
   const titre = `${nom}${double ? ` ${semestre}` : semestre ? ` S${semestre}` : ""}`;
   let description;
   if (id === "pack-matiere-constit-l1") {
-    description = "Le pack contient les fiches S1 et S2 avec leurs flashcards et QCM. Tu reçois aussi les fiches d'arrêt et deux dissertations corrigées. Les majeures préparées s'achètent à part.";
+    description = "Le pack contient les fiches S1 et S2 avec leurs flashcards et QCM. Tu reçois aussi les fiches d'arrêt et deux dissertations corrigées.";
   } else if (double) {
-    description = `Le pack contient les fiches S1 et S2 avec leurs flashcards et QCM. Tu reçois aussi les fiches d'arrêt et deux cas pratiques corrigés. Les majeures préparées s'achètent à part.`;
+    description = `Le pack contient les fiches S1 et S2 avec leurs flashcards et QCM. Tu reçois aussi les majeures préparées, les cas pratiques corrigés et les fiches d'arrêt.`;
   } else {
-    description = "Le pack contient la fiche complète et les flashcards avec QCM. Tu reçois aussi les fiches d'arrêt et un cas pratique corrigé. Les majeures préparées s'achètent à part.";
+    description = "Le pack contient la fiche complète et les flashcards avec QCM. Tu reçois aussi les majeures préparées, les cas pratiques corrigés et les fiches d'arrêt.";
   }
   return { titre, description };
 }
