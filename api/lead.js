@@ -61,6 +61,7 @@ const CORRIGES_OFFERTS = {
   "cas-pratique-commercial-l3-s1": { cas: 10, partiels: 3, titre: "La qualité de commerçant et les actes de commerce" },
   "cas-pratique-commercial-l3-s2": { cas: 10, partiels: 3, titre: "La concurrence déloyale et le dénigrement" },
   "cas-pratique-contrats-speciaux-l3": { cas: 15, partiels: 6, titre: "La vente, formation et obligations du vendeur" },
+  "cas-pratique-contrats-speciaux-l3-s2": { cas: 15, partiels: 4, titre: "Le bail du Code civil" },
   "cas-pratique-societes-l3": { cas: 12, partiels: 4, titre: "La formation de la société" },
   "cas-pratique-societes-l3-s2": { cas: 12, partiels: 4, titre: "Les sociétés à risque illimité" },
   "cas-pratique-travail-l3-s2": { cas: 12, partiels: 4, titre: "Les syndicats dans l'entreprise" },

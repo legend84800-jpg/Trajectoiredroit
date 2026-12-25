@@ -25,7 +25,8 @@
     ['Licence 3', [
       ['cas-pratique-commercial-l3-s1', 'Droit commercial L3 S1'],
       ['cas-pratique-commercial-l3-s2', 'Droit commercial L3 S2'],
-      ['cas-pratique-contrats-speciaux-l3', 'Contrats spéciaux L3'],
+      ['cas-pratique-contrats-speciaux-l3', 'Contrats spéciaux L3, toute l’année'],
+      ['cas-pratique-contrats-speciaux-l3-s2', 'Contrats spéciaux L3 S2'],
       ['cas-pratique-societes-l3', 'Droit des sociétés L3 S1'],
       ['cas-pratique-societes-l3-s2', 'Droit des sociétés L3 S2'],
       ['cas-pratique-travail-l3', 'Droit du travail L3 S1'],
@@ -36,7 +37,7 @@
 
   var TEXTES = {
     titre: 'Un cas pratique corrigé offert, en PDF',
-    intro: 'Tu choisis ta matière, et tu reçois par email un cas pratique complet, avec son énoncé et son corrigé.',
+    intro: 'Tu choisis ta matière, et tu reçois par email l’énoncé d’un cas pratique et le début de son corrigé.',
     matiere: 'Matière',
     choisir: 'Choisis ta matière',
     email: 'Ton email',
@@ -125,7 +126,7 @@
       bloc.hidden = !offre;
       if (!offre) return;
       bloc.appendChild(el('h3', { 'class': 'tjd-co__titre' }, 'Pour continuer en ' + offre.matiere));
-      bloc.appendChild(el('p', { 'class': 'tjd-co__intro' }, 'Le PDF offert contient un cas pratique, avec son énoncé et son corrigé complet.'));
+      bloc.appendChild(el('p', { 'class': 'tjd-co__intro' }, 'Le PDF offert contient l’énoncé d’un cas pratique et le début de son corrigé.'));
       bloc.appendChild(el('p', { 'class': 'tjd-co__intro' }, 'La compilation payante contient ' + offre.cas + ' cas pratiques et ' + offre.partiels + ' sujets de partiel, tous corrigés en entier. Tu y retrouves le cas offert et ' + (offre.cas - 1) + ' autres cas pour t’entraîner sur le reste du programme.'));
       bloc.appendChild(el('a', { href: offre.url, 'class': 'tjd-co__bouton', style: 'text-align:center;text-decoration:none' }, 'Voir la compilation de cas pratiques corrigés · ' + (offre.prix / 100).toFixed(2).replace('.', ',') + ' €'));
     });

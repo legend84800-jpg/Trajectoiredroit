@@ -10,7 +10,7 @@ const { donneesAchat } = require('../api/stripe-webhook')._test;
 
 test('la suite du corrigé gratuit désigne le même recueil et son prix actuel', () => {
   const offres = catalogue.offres();
-  assert.equal(offres.length, 18);
+  assert.equal(offres.length, 19);
   for (const offre of offres) {
     const url = new URL(offre.url, 'https://trajectoiredroit.com');
     assert.equal(url.searchParams.get('matiere'), offre.id);
