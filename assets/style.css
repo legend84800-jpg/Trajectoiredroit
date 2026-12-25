@@ -1573,7 +1573,7 @@ html[data-theme="dark"] .megamenu--fiches .megamenu__niveau-col:not(.megamenu__n
 .megamenu__packs-head small { margin-left: auto; color: var(--body); font-size: .74rem; }
 .megamenu__packs-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 10px;
 }
 .megamenu__pack-tile {

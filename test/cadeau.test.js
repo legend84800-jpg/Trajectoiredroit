@@ -348,7 +348,7 @@ test("la confirmation au parent vouvoie, détaille les échéances et ne contien
   assert.match(unique.texte, /LYON3JULIE/);
 });
 
-test("la page parents affiche les cinq packs en vente au bon prix", () => {
+test("la page parents affiche les six packs en vente au bon prix", () => {
   const html = fs.readFileSync(path.join(RACINE, "parents.html"), "utf8");
   const options = [...html.matchAll(/<option value="(pack-ultra-[a-z0-9-]+)" data-prix="(\d+)">/g)];
   const enVente = Object.entries(PRODUITS)
@@ -373,7 +373,7 @@ test("chaque carte Pack Ultra ouvre la présentation Parents et transmet son sem
   const packs = fs.readFileSync(path.join(RACINE, "pack-ultra.html"), "utf8");
   const parents = fs.readFileSync(path.join(RACINE, "parents.html"), "utf8");
   const cartes = [...packs.matchAll(/<article class="ultra-card" id="([^"]+)">([\s\S]*?)<\/article>/g)];
-  assert.equal(cartes.length, 5);
+  assert.equal(cartes.length, 6);
 
   for (const [, semestre, carte] of cartes) {
     const produit = carte.match(/data-tjd-produit="([^"]+)"/)?.[1];

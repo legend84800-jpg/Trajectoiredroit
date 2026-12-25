@@ -1,5 +1,5 @@
 // Met à jour la navigation commune des pages statiques. Relancer avec --check
-// pour vérifier que chaque page porte les cinq Packs Ultra et le quiz déplacé.
+// pour vérifier que chaque page porte les Packs Ultra en vente et le quiz déplacé.
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');

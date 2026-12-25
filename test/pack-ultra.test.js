@@ -77,11 +77,11 @@ test("les fichiers du pack conservent le nom de chaque ressource et un lien sign
   assert.match(liens.at(-1).url, /sid=cs_test_pack/);
 });
 
-test("la page dédiée montre seulement les cinq packs en vente et leurs ressources", () => {
+test("la page dédiée montre seulement les six packs en vente et leurs ressources", () => {
   const html = fs.readFileSync(path.join(__dirname, "../pack-ultra.html"), "utf8");
   assert.match(html, /<h1 class="h1" id="pack-ultra-title"[^>]*>Le Pack Ultra<\/h1>/);
-  assert.equal((html.match(/<article class="ultra-card"/g) || []).length, 5);
-  assert.equal((html.match(/<details class="ultra-inclusions__item"/g) || []).length, 5);
+  assert.equal((html.match(/<article class="ultra-card"/g) || []).length, 6);
+  assert.equal((html.match(/<details class="ultra-inclusions__item"/g) || []).length, 6);
   for (const chemin of ["assets/pack-ultra.css", "assets/js/pack-ultra-inclusions.js"]) {
     const source = fs.readFileSync(path.join(__dirname, "..", chemin));
     const version = createHash("sha256").update(source).digest("hex").slice(0, 8);
@@ -125,7 +125,7 @@ test("la page dédiée montre seulement les cinq packs en vente et leurs ressour
   }
 });
 
-test("le sommaire par matière classe toutes les ressources des cinq semestres", () => {
+test("le sommaire par matière classe toutes les ressources des six semestres", () => {
   const html = fs.readFileSync(path.join(__dirname, "../pack-ultra.html"), "utf8");
   for (const [semestre, matieres] of Object.entries(MATIERES)) {
     const debut = `<details class="ultra-inclusions__item" id="pack-ultra-detail-${semestre}">`;
@@ -150,7 +150,7 @@ test("l'accueil oriente vers la page dédiée et garde les anciens liens utilisa
   const accueil = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
   assert.match(accueil, /href="pack-ultra\.html#pack-ultra-ressources">Voir le contenu par semestre<\/a>/);
   assert.match(accueil, /src="assets\/covers\/pack-ultra-l1-s2\.webp" alt="Exemple de couverture du Pack Ultra L1 semestre 2"/);
-  assert.match(accueil, /<span class="ultra-home-card__cover-label">5 packs au choix<\/span>/);
+  assert.match(accueil, /<span class="ultra-home-card__cover-label">6 packs au choix<\/span>/);
   assert.equal((accueil.match(/<article class="ultra-card"/g) || []).length, 0);
   assert.equal((accueil.match(/<details class="ultra-inclusions__item"/g) || []).length, 0);
   assert.match(accueil, /window\.location\.replace\('pack-ultra\.html'/);
@@ -246,7 +246,7 @@ test("le webhook livre le pack par l'espace client sans envoyer 67 liens dans l'
   assert.deepEqual(emailEnvoye.liens, []);
 });
 
-test("un ancien paiement L3 S2 reste livrable, sans relance pour cette offre suspendue", async () => {
+test("un ancien paiement L3 S2 reste livrable, sans relance pour cette ancienne référence", async () => {
   const pack = PRODUITS["pack-ultra-l3-s2"];
   assert.ok(pack);
   assert.equal(pack.venteSuspendue, true);

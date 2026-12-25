@@ -37,6 +37,13 @@
       ['Procédure civile', ['Procédure civile']],
       ['Droit pénal spécial', ['Droit pénal spécial']],
     ],
+    'l3-s2': [
+      ['Droit des sociétés', ['Droit des sociétés']],
+      ['Droit du travail', ['Droit du travail']],
+      ['Contrats spéciaux', ['Contrats spéciaux']],
+      ['Droit international privé', ['Droit international privé']],
+      ['Droit commercial', ['Droit commercial']],
+    ],
   };
 
   const COULEURS = ['#293f7d', '#526baa', '#267056', '#217184', '#893b55', '#76549b', '#916020'];

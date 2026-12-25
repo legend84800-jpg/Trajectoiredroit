@@ -95,8 +95,8 @@ test('Ressources conserve les articles et les quatre méthodes juridiques', () =
   }
 });
 
-test('Fiches montre les cinq Packs Ultra et Ressources accueille le quiz', () => {
-  const packs = ['l1-s1', 'l1-s2', 'l2-s1', 'l2-s2', 'l3-s1'];
+test('Fiches montre les six Packs Ultra et Ressources accueille le quiz', () => {
+  const packs = ['l1-s1', 'l1-s2', 'l2-s1', 'l2-s2', 'l3-s1', 'l3-s2'];
   for (const { nom, html } of pages) {
     const nav = extraire(html, '<nav class="primary-nav"', '</nav>');
     assert.match(nav, /<strong>Le Pack Ultra<\/strong><span>Choisis ton semestre<\/span><small>Payable en 3 fois · accès à vie<\/small>/, nom);
@@ -105,7 +105,6 @@ test('Fiches montre les cinq Packs Ultra et Ressources accueille le quiz', () =>
       assert.ok(nav.includes(`src="assets/covers/pack-ultra-${pack}.webp"`), `${nom}: couverture ${pack}`);
       assert.ok(fs.existsSync(path.join(racine, `assets/covers/pack-ultra-${pack}.webp`)), `${nom}: fichier de couverture ${pack}`);
     }
-    assert.ok(!nav.includes('href="pack-ultra.html#pack-ultra-l3-s2"'), `${nom}: L3 S2 suspendu`);
     assert.ok(!nav.includes('Pack Licence complète'), `${nom}: ancien pack dans Fiches`);
     assert.ok(!nav.includes('class="megamenu__footer"'), `${nom}: ancien encart quiz dans Fiches`);
     assert.ok(nav.indexOf('href="quiz-methode.html"') > nav.indexOf('dropdown--resources'), `${nom}: quiz dans Ressources`);

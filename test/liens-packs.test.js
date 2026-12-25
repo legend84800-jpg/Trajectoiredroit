@@ -41,7 +41,7 @@ test("les packs Ultra renvoient au document vendu dans le bon semestre", () => {
   const blocs = Array.from(lire("pack-ultra.html").matchAll(
     /<details class="ultra-inclusions__item" id="pack-ultra-detail-([^"]+)">([\s\S]+?)<\/details>/g,
   ));
-  assert.equal(blocs.length, 5);
+  assert.equal(blocs.length, 6);
   for (const [, semestre, bloc] of blocs) {
     const { inclus } = produits[referenceVente("pack-ultra-" + semestre)];
     verifierLiens(bloc, inclus.filter(produit => !produit.startsWith("audio-video-")));

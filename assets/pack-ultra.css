@@ -253,7 +253,7 @@ html[data-theme="dark"] .ultra-card__split-btn { color: #D4E0F6; }
 .ultra-inclusions__experience { margin-top: 24px; }
 .ultra-inclusions__semestres {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 20px;
 }
