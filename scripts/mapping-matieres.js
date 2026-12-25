@@ -165,7 +165,7 @@ const MATIERES = {
     nom: "Contrats spéciaux L3",
     semestres: [
       { label: "Toute l’année", id: "fiche-contrats-speciaux-l3", prix: "14,99 €", apercus: ["assets/apercus/contrats-speciaux-l3-zoom.webp", "assets/apercus/contrats-speciaux-l3-1.webp", "assets/apercus/contrats-speciaux-l3-2.webp"] },
-      { label: "Semestre 2 · du bail à la transaction", id: "fiche-contrats-speciaux-l3-s2", prix: "14,99 €", apercus: ["assets/apercus/nouveautes-20261224/fiche-contrats-speciaux-l3-s2/7cb0a3faf7ba-p002.webp", "assets/apercus/nouveautes-20261224/fiche-contrats-speciaux-l3-s2/7cb0a3faf7ba-p003.webp", "assets/apercus/nouveautes-20261224/fiche-contrats-speciaux-l3-s2/7cb0a3faf7ba-p028.webp", "assets/apercus/nouveautes-20261224/fiche-contrats-speciaux-l3-s2/7cb0a3faf7ba-p147.webp"] },
+      { label: "Semestre 2 · du bail à la transaction", id: "fiche-contrats-speciaux-l3-s2", prix: "14,99 €", apercus: ["assets/apercus/nouveautes-20261224/fiche-contrats-speciaux-l3-s2/4162da6029a7-p002.webp", "assets/apercus/nouveautes-20261224/fiche-contrats-speciaux-l3-s2/4162da6029a7-p003.webp", "assets/apercus/nouveautes-20261224/fiche-contrats-speciaux-l3-s2/4162da6029a7-p028.webp", "assets/apercus/nouveautes-20261224/fiche-contrats-speciaux-l3-s2/4162da6029a7-p147.webp"] },
     ],
     // Bloc vide corrigé le 12/09/2026 (audit qualité, proposition 7.7) : le
     // produit existait déjà en vente, invisible sur cette page à trafic SEO.
