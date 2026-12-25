@@ -34,3 +34,37 @@ html[data-theme="dark"] :is(.choix-annee__ligne > span, .choix-annee__kit) { col
   .choix-annee__ligne strong { font-size: 1rem; }
   .choix-annee__ligne > span { font-size: .93rem; }
 }
+
+/* Dégradé de bleus : les fiches complètes, en tête, portent le bleu le plus foncé. */
+.choix-annee__ligne > span { color: inherit; }
+.choix-annee__liste li:nth-child(1) .choix-annee__ligne { border-color: #1A2650; background: #1A2650; color: #fff; }
+.choix-annee__liste li:nth-child(2) .choix-annee__ligne { border-color: #2C4785; background: #2C4785; color: #fff; }
+.choix-annee__liste li:nth-child(3) .choix-annee__ligne { border-color: #3F66AE; background: #3F66AE; color: #fff; }
+.choix-annee__liste li:nth-child(4) .choix-annee__ligne { border-color: #7FA3DD; background: #A5C1EE; color: #1A2650; }
+.choix-annee__liste li:nth-child(5) .choix-annee__ligne { border-color: #93B3E6; background: #C3D6F5; color: #1A2650; }
+.choix-annee__liste li:nth-child(6) .choix-annee__ligne { border-color: #AFC7EE; background: #DDE8FA; color: #1A2650; }
+.choix-annee__liste li:nth-child(7) .choix-annee__ligne { border-color: #C5D7F3; background: #E9F0FC; color: #1A2650; }
+.choix-annee__ligne--ia { margin-top: 10px; border-color: #1A2650; background: #1A2650; color: #fff; }
+.choix-annee__ligne--ia small { display: block; margin-top: 2px; color: #D5DFF5; font-size: .9rem; font-weight: 500; line-height: 1.3; }
+.choix-annee .choix-annee__ligne:hover { border-color: var(--blue-600); }
+html[data-theme="dark"] .choix-annee__liste li:nth-child(1) .choix-annee__ligne { border-color: #5674AE; background: #3F66AE; color: #fff; }
+html[data-theme="dark"] .choix-annee__liste li:nth-child(2) .choix-annee__ligne { border-color: #5674AE; background: #36599B; color: #fff; }
+html[data-theme="dark"] .choix-annee__liste li:nth-child(3) .choix-annee__ligne { border-color: #5674AE; background: #2C4785; color: #fff; }
+html[data-theme="dark"] .choix-annee__liste li:nth-child(4) .choix-annee__ligne { border-color: #5674AE; background: #263E75; color: #fff; }
+html[data-theme="dark"] .choix-annee__liste li:nth-child(5) .choix-annee__ligne { border-color: #5674AE; background: #213665; color: #fff; }
+html[data-theme="dark"] .choix-annee__liste li:nth-child(6) .choix-annee__ligne { border-color: #5674AE; background: #1C2E57; color: #fff; }
+html[data-theme="dark"] .choix-annee__liste li:nth-child(7) .choix-annee__ligne { border-color: #5674AE; background: #18274A; color: #fff; }
+html[data-theme="dark"] .choix-annee__ligne--ia { border-color: #5674AE; background: #2C4785; color: #fff; }
+html[data-theme="dark"] .choix-annee .choix-annee__ligne > span { color: inherit; }
+@media (max-width: 600px) {
+  .choix-annee__ligne--ia { margin-top: 6px; }
+  .choix-annee__ligne--ia img { height: 62px; }
+  .choix-annee__ligne--ia small { font-size: .84rem; }
+}
+@media (max-width: 350px) {
+  .choix-annee__ligne--ia { gap: 10px; }
+  .choix-annee__ligne--ia img { width: 72px; height: 56px; }
+  .choix-annee__ligne--ia strong { white-space: nowrap; }
+  .choix-annee__ligne--ia small { display: none; }
+  .choix-annee__ligne--ia > span { font-size: .86rem; }
+}
