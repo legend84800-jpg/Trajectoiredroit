@@ -1,20 +1,20 @@
 {
   "produits": {
     "fiche-societes-l3-s2": {
-      "sha256": "1d179b050ea21733e9c32d044eddb0fa0826797d76232fb9a837e0b512078d1b",
+      "sha256": "0d7a4f414cc9ae2e8b8b0b4632ca8b17e26328fab8ef9692c1501ba1dd7e5027",
       "pages_pdf": 176,
       "famille": "fiches",
       "fichier_pdf": "fiche-societes-l3-s2.pdf",
       "images": [
-        "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp",
-        "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp",
-        "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p052.webp",
-        "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p024.webp"
+        "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p163.webp",
+        "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p159.webp",
+        "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p054.webp",
+        "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p024.webp"
       ],
       "pages_images": [
-        161,
-        157,
-        52,
+        163,
+        159,
+        54,
         24
       ],
       "variantes": [
@@ -25,16 +25,16 @@
             "assets/apercus/societes-l3-s2-2.webp"
           ],
           "pages": [
-            161,
-            157,
-            52,
+            163,
+            159,
+            54,
             24
           ],
           "images": [
-            "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp",
-            "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp",
-            "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p052.webp",
-            "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p024.webp"
+            "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p163.webp",
+            "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p159.webp",
+            "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p054.webp",
+            "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p024.webp"
           ],
           "versions_precedentes": [
             [
@@ -80,36 +80,42 @@
               "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p156.webp",
               "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p051.webp",
               "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p023.webp"
+            ],
+            [
+              "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp",
+              "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp",
+              "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p052.webp",
+              "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p024.webp"
             ]
           ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp": {
-          "page_pdf": 161,
-          "sha256_image": "5eb24bbf25a163806aa4b59384d27fc23fe75c9906c2a66d261159712aa558f2",
+        "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p163.webp": {
+          "page_pdf": 163,
+          "sha256_image": "328f84f62567a7b2b2c6b22d4db3ff4b67b651466e35a2531bd03b9c48b181dc",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp": {
-          "page_pdf": 157,
-          "sha256_image": "98c2b140d4c65f6c10d04fa5f191982cf3e31daa9d25b2642a54c82d13e1a3b6",
+        "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p159.webp": {
+          "page_pdf": 159,
+          "sha256_image": "d7309eac140329a1bbab1423d2408834af335915a3aba73c4d441a8ca12b9485",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p052.webp": {
-          "page_pdf": 52,
-          "sha256_image": "49697d41d6e8b7c6401e7861e28bd68e2f6d2543de54bfb1e6ce5c4bd8bdfc49",
+        "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p054.webp": {
+          "page_pdf": 54,
+          "sha256_image": "2ef1f007541e5de0ac790f08dd6de8ddaf32e026dee4b80cc96f95d4b8be5571",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p024.webp": {
+        "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p024.webp": {
           "page_pdf": 24,
           "sha256_image": "114d686efbc44f19a959d9121eacaca37c3b4a94fe9170f379961c81551f4d3c",
           "dimensions": [
@@ -1842,7 +1848,7 @@
       }
     },
     "fiche-biens-l2": {
-      "sha256": "f49fb94f414c48cf62cf1ad62e1a9f3a4e2662bb83019bdfb2b0d28b8db98b46",
+      "sha256": "98de78ba12243ec9f14f8ceb10b259b57ca04bfe419861886893adc013e4b3eb",
       "pages_pdf": 125,
       "famille": "fiches",
       "fichier_pdf": "fiche-biens-l2.pdf",
@@ -1933,44 +1939,44 @@
       ],
       "vignette": {
         "image": "assets/apercus/2026-12-24/fiche-biens-l2/f49fb94f414c-vignette-p045.webp",
-        "page_pdf": 41
+        "page_pdf": 45
       },
       "preuves_images": {
         "assets/apercus/2026-12-24/fiche-biens-l2/f49fb94f414c-p045.webp": {
-          "page_pdf": 41,
-          "sha256_image": "13158792d37e2c37bdc54d8955a8224d589846e3a4187497a7818c1b1f3f77d1",
+          "page_pdf": 45,
+          "sha256_image": "405e6d14dc7cb13ecff5dd2fc36cc7f49d03a2cfae8387d8e9a739c85a3378a6",
           "dimensions": [
             1429,
             2021
           ]
         },
         "assets/apercus/2026-12-24/fiche-biens-l2/f49fb94f414c-p046.webp": {
-          "page_pdf": 42,
-          "sha256_image": "aa4fe3098004ab65df5375df92cf2209f4161041a18e988cdb5fa9be149a729d",
+          "page_pdf": 46,
+          "sha256_image": "42019d82c86b0dc1baefa0483d1bee6fdf7e1e02a1153f378323ad652ad3b591",
           "dimensions": [
             1429,
             2021
           ]
         },
         "assets/apercus/2026-12-24/fiche-biens-l2/f49fb94f414c-p109.webp": {
-          "page_pdf": 103,
-          "sha256_image": "73cee00d6c26ed9c37e03e9c9d54076ee0c4b021e793090ec29de04f9dedf014",
+          "page_pdf": 109,
+          "sha256_image": "2aadcc0dded427a1261efccea2f74017b217c1f41e54a0fdaf36a9356ad95c62",
           "dimensions": [
             1429,
             2021
           ]
         },
         "assets/apercus/2026-12-24/fiche-biens-l2/f49fb94f414c-p110.webp": {
-          "page_pdf": 104,
-          "sha256_image": "5cc23a3bc5466a5a47172fd2f29d7e16da4161b430bfd8dfa996e91cba11e05c",
+          "page_pdf": 110,
+          "sha256_image": "4b46339f3521a9d27d526ad1af0953393950b84034fb26f05a65a400af84115c",
           "dimensions": [
             1429,
             2021
           ]
         },
         "assets/apercus/2026-12-24/fiche-biens-l2/f49fb94f414c-vignette-p045.webp": {
-          "page_pdf": 41,
-          "sha256_image": "9a0536c56af182e54b0329ce2200215a1720f82fd2a5cc586bc409d7c8941f16",
+          "page_pdf": 45,
+          "sha256_image": "3bbd3db9ab166e87d9b61122fec17a35e8c0c38d33f6dd5ac00c4cd6b4698278",
           "dimensions": [
             358,
             506
@@ -5139,7 +5145,7 @@
       }
     },
     "maj-biens-l2": {
-      "sha256": "80445bba186adda268d638e5dba668dd796a15212212a3988f39a44e39c3fd62",
+      "sha256": "282cc5ab8086a00ba48e993464b9665d1847d3688f51b25e6a3fb8215d8a643e",
       "pages_pdf": 66,
       "famille": "majeures",
       "fichier_pdf": "maj-biens-l2.pdf",
@@ -5228,9 +5234,9 @@
       ],
       "majeures": 28,
       "preuves_images": {
-        "assets/apercus/finition-20261114/maj-biens-l2/8744761740f7-p049.webp": {
-          "page_pdf": 49,
-          "sha256_image": "246db3b250d6a200de82d2c8723540664990f83513b0ccdd5af2cf62cc8d6503",
+        "assets/apercus/2026-12-24/maj-biens-l2/80445bba186a-p004.webp": {
+          "page_pdf": 4,
+          "sha256_image": "dce5fc7f8f60c66b0736fc7663c201bcb527713f8e6ff1c24d908ee5dbeea2fe",
           "dimensions": [
             1429,
             2021
@@ -5238,23 +5244,15 @@
         },
         "assets/apercus/2026-12-24/maj-biens-l2/80445bba186a-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "c36fc717dd965ea09aee3415b44ce47659b47a5f99a8bb0510598a648d8be75b",
+          "sha256_image": "f570d457aac14375b7c82668e24c26734d828e40051658c311051636cffc426d",
           "dimensions": [
             1429,
             2021
           ]
         },
         "assets/apercus/2026-12-24/maj-biens-l2/80445bba186a-p033.webp": {
-          "page_pdf": 32,
-          "sha256_image": "82b7e51ca9b352bac376e226df49994b6c5fbc0d8c46f6e432cda04f92d916cf",
-          "dimensions": [
-            1429,
-            2021
-          ]
-        },
-        "assets/apercus/2026-12-24/maj-biens-l2/80445bba186a-p004.webp": {
-          "page_pdf": 4,
-          "sha256_image": "5e3ba00e2d1af10a3e3972b45d9e74a7723bdb9a9ab7274a3cd4375fae0e6126",
+          "page_pdf": 33,
+          "sha256_image": "72571d4adcc573f72a29daa3cee475cda1b8504f51e51c2435fe55bc59491d63",
           "dimensions": [
             1429,
             2021
@@ -7869,10 +7867,10 @@
         "assets/apercus/commercial-20261124/cas-pratique-commercial-l3-s1/22f579609f52-p005.webp"
       ],
       "pages_images": [
-        1,
         2,
         3,
-        5
+        4,
+        6
       ],
       "variantes": [
         {
@@ -7883,10 +7881,10 @@
             "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s1/0d9b793f3dc1-p005.webp"
           ],
           "pages": [
-            1,
             2,
             3,
-            5
+            4,
+            6
           ],
           "images": [
             "assets/apercus/commercial-20261124/cas-pratique-commercial-l3-s1/22f579609f52-p001.webp",
@@ -7906,23 +7904,23 @@
       ],
       "preuves_images": {
         "assets/apercus/commercial-20261124/cas-pratique-commercial-l3-s1/22f579609f52-p001.webp": {
-          "page_pdf": 1,
-          "sha256_image": "23fe33f8683ed594f36c6073d10802d6a592a35783b66b86c80a514089441620",
+          "page_pdf": 2,
+          "sha256_image": "966e659f38fdfbe65b56d7e797dad16b7e72c5963e87a764832f6dcbfbf9e0b0",
           "dimensions": [
             1429,
             2021
           ]
         },
         "assets/apercus/commercial-20261124/cas-pratique-commercial-l3-s1/22f579609f52-p002.webp": {
-          "page_pdf": 2,
-          "sha256_image": "23fe33f8683ed594f36c6073d10802d6a592a35783b66b86c80a514089441620",
+          "page_pdf": 3,
+          "sha256_image": "545e232f32d3bb44db6b6f35552894ee2be6510c76b532d18e162a3444b17ae0",
           "dimensions": [
             1429,
             2021
           ]
         },
         "assets/apercus/commercial-20261124/cas-pratique-commercial-l3-s1/22f579609f52-p003.webp": {
-          "page_pdf": 3,
+          "page_pdf": 4,
           "sha256_image": "23fe33f8683ed594f36c6073d10802d6a592a35783b66b86c80a514089441620",
           "dimensions": [
             1429,
@@ -7930,7 +7928,7 @@
           ]
         },
         "assets/apercus/commercial-20261124/cas-pratique-commercial-l3-s1/22f579609f52-p005.webp": {
-          "page_pdf": 5,
+          "page_pdf": 6,
           "sha256_image": "9eadf08427cd11a57fe4c39c63298d51c6a319ecdbab23c73f15ebbdd78dcd2a",
           "dimensions": [
             1429,
@@ -9050,7 +9048,7 @@
       }
     },
     "commentaire-arret-biens-l2": {
-      "sha256": "785d04a4479b929d5a507a0d6ad658ded01f240dc985a7ca4a3d9a5484c29f1a",
+      "sha256": "a9e613657cb651d847d3347ec916bfb1cf8237bfc09d619d25859ccc0a99b4e5",
       "pages_pdf": 94,
       "famille": "recueils",
       "fichier_pdf": "commentaire-arret-biens-l2.pdf",
@@ -9090,32 +9088,32 @@
       ],
       "preuves_images": {
         "assets/apercus/2026-12-24/commentaire-arret-biens-l2/785d04a4479b-p002.webp": {
-          "page_pdf": 1,
-          "sha256_image": "1fd5f34eff6218ebfed200ccb374818ca3dec6a5dd5d3858d99c5bcbdea01bc8",
+          "page_pdf": 2,
+          "sha256_image": "5a58b48bbdfd190330adfcd3b850c729a5648de851112260e0799c00c42ac24e",
           "dimensions": [
             1429,
             2021
           ]
         },
         "assets/apercus/2026-12-24/commentaire-arret-biens-l2/785d04a4479b-p007.webp": {
-          "page_pdf": 6,
-          "sha256_image": "0ee8ce04f328e812d78e5f8f6ccf9ffb75b96316a84f0a0a59ef5015bffeae85",
+          "page_pdf": 7,
+          "sha256_image": "17c0d1ffe7904abbff0d32c170f8abd11f0b48fcc731a3a70455256c6fdf7f2d",
           "dimensions": [
             1429,
             2021
           ]
         },
         "assets/apercus/2026-12-24/commentaire-arret-biens-l2/785d04a4479b-p008.webp": {
-          "page_pdf": 7,
-          "sha256_image": "73a2a2e9bcaaf512fc093ea18926cfeb758809830f24632753d17bf60789185a",
+          "page_pdf": 8,
+          "sha256_image": "e6c39ee55bce1aeefaf85d815b14d0f96c10411ee8d9788587eef856993999f5",
           "dimensions": [
             1429,
             2021
           ]
         },
         "assets/apercus/2026-12-24/commentaire-arret-biens-l2/785d04a4479b-p009.webp": {
-          "page_pdf": 8,
-          "sha256_image": "ad7d23c55c835d269062a5c4b3686498d3bb5cac015e5bb5e937be7b84f6018a",
+          "page_pdf": 9,
+          "sha256_image": "52915dd471cca2f4852829f2d6c8894aa92f567cb5f1bbf5421e25c798ada6c3",
           "dimensions": [
             1429,
             2021
@@ -9494,21 +9492,21 @@
       }
     },
     "commentaire-arret-obligations-l2-s2": {
-      "sha256": "d96c636b02c42a3ba0150b517e32202023b76f55d32f8c84bd1fd7ac28bd013f",
-      "pages_pdf": 189,
+      "sha256": "62b9cf8e3cfe25c112bdf5021663fc207153f651dffd5a1b4523c3e3765c812d",
+      "pages_pdf": 192,
       "famille": "recueils",
       "fichier_pdf": "commentaire-arret-obligations-l2-s2.pdf",
       "images": [
-        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/d96c636b02c4-p001.webp",
-        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/d96c636b02c4-p009.webp",
-        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/d96c636b02c4-p010.webp",
-        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/d96c636b02c4-p011.webp"
+        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p002.webp",
+        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p010.webp",
+        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p011.webp",
+        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p012.webp"
       ],
       "pages_images": [
-        1,
-        9,
+        2,
         10,
-        11
+        11,
+        12
       ],
       "variantes": [
         {
@@ -9519,47 +9517,55 @@
             "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/d96c636b02c4-p011.webp"
           ],
           "pages": [
-            1,
-            9,
+            2,
             10,
-            11
+            11,
+            12
           ],
           "images": [
-            "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/d96c636b02c4-p001.webp",
-            "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/d96c636b02c4-p009.webp",
-            "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/d96c636b02c4-p010.webp",
-            "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/d96c636b02c4-p011.webp"
+            "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p002.webp",
+            "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p010.webp",
+            "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p011.webp",
+            "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p012.webp"
+          ],
+          "versions_precedentes": [
+            [
+              "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/d96c636b02c4-p001.webp",
+              "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/d96c636b02c4-p009.webp",
+              "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/d96c636b02c4-p010.webp",
+              "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/d96c636b02c4-p011.webp"
+            ]
           ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/d96c636b02c4-p001.webp": {
-          "page_pdf": 1,
-          "sha256_image": "badbfa8b2ca98aa62f750492d75bcf29ad635ef45f5cd36699c7b27738adbeb9",
+        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p002.webp": {
+          "page_pdf": 2,
+          "sha256_image": "671c208b448f6aa2996ae1e5a669871ac09dd28ef792d41546b60686fd0e4d4a",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/d96c636b02c4-p009.webp": {
-          "page_pdf": 9,
-          "sha256_image": "3c454db14192b3e360924127647f5888d5768b67f1c62e7af3245c1764b4006a",
-          "dimensions": [
-            1429,
-            2021
-          ]
-        },
-        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/d96c636b02c4-p010.webp": {
+        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p010.webp": {
           "page_pdf": 10,
-          "sha256_image": "47ff0ff124ac1260fe9a1c35a26855b8a97627dd19e577eb7b200ab1705335f1",
+          "sha256_image": "108c1015b9d209d0158f3d34467fb1e5718d962a319ca49fafd6570d9ba9ecf0",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/d96c636b02c4-p011.webp": {
+        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p011.webp": {
           "page_pdf": 11,
-          "sha256_image": "9d6ffddef51b8907563ca9fc5a3dae2bf97f8578ac5823a9daf06e42df958363",
+          "sha256_image": "b88619635acab509453d78aece0836d0332ab2e57766cdcc80cb8523453434a6",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p012.webp": {
+          "page_pdf": 12,
+          "sha256_image": "d9f6f698adb7cd08056b545f8e798fe7d89a70aaf705af7dbaf7e220ac4fde94",
           "dimensions": [
             1429,
             2021
@@ -11103,18 +11109,18 @@
   "remplacements_images": {
     "assets/apercus/societes-l3-s2-zoom.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 161,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp"
+      "page": 163,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p163.webp"
     },
     "assets/apercus/societes-l3-s2-1.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 161,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp"
+      "page": 163,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p163.webp"
     },
     "assets/apercus/societes-l3-s2-2.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 157,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp"
+      "page": 159,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p159.webp"
     },
     "assets/apercus/da-l2-s1-zoom.webp": {
       "produit": "fiche-da-l2-s1",
@@ -13175,18 +13181,18 @@
     },
     "assets/apercus/lisibilite-20261107/fiche-societes-l3-s2/9455612a8c8e-p161.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 161,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp"
+      "page": 163,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p163.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-societes-l3-s2/9455612a8c8e-p157.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 157,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp"
+      "page": 159,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p159.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-societes-l3-s2/9455612a8c8e-p161-vignette.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 161,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp"
+      "page": 163,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p163.webp"
     },
     "assets/apercus/lisibilite-20261107/cours-fiche-societes-l3-s1/5c7e8cbc3e3f-p145.webp": {
       "produit": "cours-fiche-societes-l3-s1",
@@ -13826,22 +13832,22 @@
     "assets/apercus/lisibilite-20261107/fiche-societes-l3-s2/b6a8460d2a9e-p023.webp": {
       "produit": "fiche-societes-l3-s2",
       "page": 24,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p024.webp"
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p024.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-societes-l3-s2/b6a8460d2a9e-p051.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 52,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p052.webp"
+      "page": 54,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p054.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-societes-l3-s2/b6a8460d2a9e-p156.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 157,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp"
+      "page": 159,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p159.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-societes-l3-s2/b6a8460d2a9e-p160.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 161,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp"
+      "page": 163,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p163.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-da-l2-s2/87ba77f55395-p018.webp": {
       "produit": "fiche-da-l2-s2",
@@ -15546,22 +15552,22 @@
     "assets/apercus/abreviations-20261110/fiche-societes-l3-s2/d1597016969d-p023.webp": {
       "produit": "fiche-societes-l3-s2",
       "page": 24,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p024.webp"
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p024.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-societes-l3-s2/d1597016969d-p051.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 52,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p052.webp"
+      "page": 54,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p054.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-societes-l3-s2/d1597016969d-p156.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 157,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp"
+      "page": 159,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p159.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-societes-l3-s2/d1597016969d-p160.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 161,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp"
+      "page": 163,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p163.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-procedure-penale-l3/b981588f96fb-p031.webp": {
       "produit": "fiche-procedure-penale-l3",
@@ -16785,23 +16791,23 @@
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-societes-l3-s2/8a79924ea994-p160.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 161,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp"
+      "page": 163,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p163.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-societes-l3-s2/8a79924ea994-p156.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 157,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp"
+      "page": 159,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p159.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-societes-l3-s2/8a79924ea994-p051.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 52,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p052.webp"
+      "page": 54,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p054.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-societes-l3-s2/8a79924ea994-p023.webp": {
       "produit": "fiche-societes-l3-s2",
       "page": 24,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p024.webp"
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p024.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-travail-l3-s1/59fdb829f93c-p026.webp": {
       "produit": "fiche-travail-l3-s1",
@@ -17350,23 +17356,23 @@
     },
     "assets/apercus/affichage-20261111/fiche-societes-l3-s2/51415931a9af-p160.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 161,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp"
+      "page": 163,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p163.webp"
     },
     "assets/apercus/affichage-20261111/fiche-societes-l3-s2/51415931a9af-p156.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 157,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp"
+      "page": 159,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p159.webp"
     },
     "assets/apercus/affichage-20261111/fiche-societes-l3-s2/51415931a9af-p051.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 52,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p052.webp"
+      "page": 54,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p054.webp"
     },
     "assets/apercus/affichage-20261111/fiche-societes-l3-s2/51415931a9af-p023.webp": {
       "produit": "fiche-societes-l3-s2",
       "page": 24,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p024.webp"
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p024.webp"
     },
     "assets/apercus/affichage-20261111/fiche-da-l2-s2/39bb5b421968-p019.webp": {
       "produit": "fiche-da-l2-s2",
@@ -18885,23 +18891,23 @@
     },
     "assets/apercus/typographie-20261113/fiche-societes-l3-s2/5a035f3a8953-p160.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 161,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp"
+      "page": 163,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p163.webp"
     },
     "assets/apercus/typographie-20261113/fiche-societes-l3-s2/5a035f3a8953-p156.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 157,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp"
+      "page": 159,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p159.webp"
     },
     "assets/apercus/typographie-20261113/fiche-societes-l3-s2/5a035f3a8953-p051.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 52,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p052.webp"
+      "page": 54,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p054.webp"
     },
     "assets/apercus/typographie-20261113/fiche-societes-l3-s2/5a035f3a8953-p023.webp": {
       "produit": "fiche-societes-l3-s2",
       "page": 24,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p024.webp"
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p024.webp"
     },
     "assets/apercus/typographie-20261113/fiche-famille-l1-s2/7cfa85988d8d-p017.webp": {
       "produit": "fiche-famille-l1-s2",
@@ -19450,23 +19456,43 @@
     },
     "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p160.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 161,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp"
+      "page": 163,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p163.webp"
     },
     "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p156.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 157,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp"
+      "page": 159,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p159.webp"
     },
     "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p051.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 52,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p052.webp"
+      "page": 54,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p054.webp"
     },
     "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p023.webp": {
       "produit": "fiche-societes-l3-s2",
       "page": 24,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p024.webp"
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p024.webp"
+    },
+    "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp": {
+      "produit": "fiche-societes-l3-s2",
+      "page": 163,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p163.webp"
+    },
+    "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp": {
+      "produit": "fiche-societes-l3-s2",
+      "page": 159,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p159.webp"
+    },
+    "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p052.webp": {
+      "produit": "fiche-societes-l3-s2",
+      "page": 54,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p054.webp"
+    },
+    "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p024.webp": {
+      "produit": "fiche-societes-l3-s2",
+      "page": 24,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p024.webp"
     }
   },
   "decomptes": {
