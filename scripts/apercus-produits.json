@@ -8974,72 +8974,72 @@
       }
     },
     "cas-pratique-travail-l3": {
-      "sha256": "83f4e827794ba88ec116af21c16825dd0df36e949067e7a5d0ee8bbb511cbdd0",
-      "pages_pdf": 169,
+      "sha256": "ffbdb917774a9a39d0e52a1d96f08526c0f24eb816743c7f616f39e18902d3c8",
+      "pages_pdf": 172,
       "famille": "recueils",
       "fichier_pdf": "cas-pratique-travail-l3.pdf",
       "images": [
-        "assets/apercus/recueils-20261115/cas-pratique-travail-l3/83f4e827794b-p001.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-travail-l3/83f4e827794b-p002.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-travail-l3/83f4e827794b-p003.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-travail-l3/83f4e827794b-p005.webp"
+        "assets/apercus/recueils-20261115/cas-pratique-travail-l3/ffbdb917774a-p002.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-travail-l3/ffbdb917774a-p003.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-travail-l3/ffbdb917774a-p004.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-travail-l3/ffbdb917774a-p006.webp"
       ],
       "pages_images": [
-        1,
         2,
         3,
-        5
+        4,
+        6
       ],
       "variantes": [
         {
           "avant": [
-            "assets/apercus/recueils-20261115/cas-pratique-travail-l3/83f4e827794b-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-travail-l3/83f4e827794b-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-travail-l3/83f4e827794b-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-travail-l3/83f4e827794b-p005.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-travail-l3/ffbdb917774a-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-travail-l3/ffbdb917774a-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-travail-l3/ffbdb917774a-p004.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-travail-l3/ffbdb917774a-p006.webp"
           ],
           "pages": [
-            1,
             2,
             3,
-            5
+            4,
+            6
           ],
           "images": [
-            "assets/apercus/recueils-20261115/cas-pratique-travail-l3/83f4e827794b-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-travail-l3/83f4e827794b-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-travail-l3/83f4e827794b-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-travail-l3/83f4e827794b-p005.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-travail-l3/ffbdb917774a-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-travail-l3/ffbdb917774a-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-travail-l3/ffbdb917774a-p004.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-travail-l3/ffbdb917774a-p006.webp"
           ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/recueils-20261115/cas-pratique-travail-l3/83f4e827794b-p001.webp": {
-          "page_pdf": 1,
-          "sha256_image": "91e0df487071068801aa3496b1922b306f815521118b22917d304222f9b2952a",
-          "dimensions": [
-            1429,
-            2021
-          ]
-        },
-        "assets/apercus/recueils-20261115/cas-pratique-travail-l3/83f4e827794b-p002.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-travail-l3/ffbdb917774a-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "cc46cee3519e6ad26ec921ad824d8ee552795d7885e03c897f6a34872448372e",
+          "sha256_image": "9cf8a9613701fa7b4171db3c91d96171f57aab6a8fdb128e8ab3162b9c482fb5",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-travail-l3/83f4e827794b-p003.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-travail-l3/ffbdb917774a-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "1d8ebe0756a2b7c7040950bc43dd1b4fb7b6a38ba04c69600ee61e50a66fba1c",
+          "sha256_image": "3fa30547657706ae2a064319292496635e8bbe943346ccef42b4d025b520dcf8",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-travail-l3/83f4e827794b-p005.webp": {
-          "page_pdf": 5,
-          "sha256_image": "966e9696b0b6df7cac41b1eafc065ecb8d6bf9862c530a498881712f356250be",
+        "assets/apercus/recueils-20261115/cas-pratique-travail-l3/ffbdb917774a-p004.webp": {
+          "page_pdf": 4,
+          "sha256_image": "4308419b4a21b0105e3d9a1fcee050342b88d28691444524581fcb9d4d89dc50",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/recueils-20261115/cas-pratique-travail-l3/ffbdb917774a-p006.webp": {
+          "page_pdf": 6,
+          "sha256_image": "0aa42e0d387dd6e5fb7de1c67a2e26ba2014da170bc0888e4ca4d6459ab6a0dc",
           "dimensions": [
             1429,
             2021
