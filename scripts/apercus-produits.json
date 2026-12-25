@@ -7938,15 +7938,15 @@
       }
     },
     "cas-pratique-commercial-l3-s2": {
-      "sha256": "72758b6fe33f2efba19557e68aa5b60e4f9c30f525586778b67e80958813f2f7",
-      "pages_pdf": 156,
+      "sha256": "a4c690e340fae2fbd4ee9d328a0cb6ada2883e7e8ff7632649a84f4af19c7114",
+      "pages_pdf": 166,
       "famille": "recueils",
       "fichier_pdf": "cas-pratique-commercial-l3-s2.pdf",
       "images": [
-        "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/72758b6fe33f-p001.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/72758b6fe33f-p002.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/72758b6fe33f-p003.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/72758b6fe33f-p006.webp"
+        "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/a4c690e340fa-p001.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/a4c690e340fa-p002.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/a4c690e340fa-p003.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/a4c690e340fa-p006.webp"
       ],
       "pages_images": [
         1,
@@ -7957,10 +7957,10 @@
       "variantes": [
         {
           "avant": [
-            "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/72758b6fe33f-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/72758b6fe33f-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/72758b6fe33f-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/72758b6fe33f-p006.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/a4c690e340fa-p001.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/a4c690e340fa-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/a4c690e340fa-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/a4c690e340fa-p006.webp"
           ],
           "pages": [
             1,
@@ -7969,41 +7969,41 @@
             6
           ],
           "images": [
-            "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/72758b6fe33f-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/72758b6fe33f-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/72758b6fe33f-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/72758b6fe33f-p006.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/a4c690e340fa-p001.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/a4c690e340fa-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/a4c690e340fa-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/a4c690e340fa-p006.webp"
           ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/72758b6fe33f-p001.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/a4c690e340fa-p001.webp": {
           "page_pdf": 1,
-          "sha256_image": "6698a4fe0a620e5cecd02c4b658d6d8f0b12eef814369c3acd62cab46ed92a80",
+          "sha256_image": "058d927b54e8b9e0852e9a89a1ac8f02e5558bd0ae08a7260fc43df5c95ab2ef",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/72758b6fe33f-p002.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/a4c690e340fa-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "b77778777729ec79cc99ad070f45f7a510db50ad24f3905ad689e21827a24e16",
+          "sha256_image": "a5eacac2d1aa7eed9d09a864dac1ac39db3fc977dd20adfcad323b68acc1150f",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/72758b6fe33f-p003.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/a4c690e340fa-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "7d2937f4074e17e6fdccf9052bdb2cbf85b3dc6568ee6e8222b9bd3dbbaa0791",
+          "sha256_image": "ab0e5bdd9308b230bdb9aabb8af043e4ef8654b6b65f811d1b26c68510f82c57",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/72758b6fe33f-p006.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-commercial-l3-s2/a4c690e340fa-p006.webp": {
           "page_pdf": 6,
-          "sha256_image": "6759094d4c015e5505ca7d7c53bbbf1d8011a29e48408bc4618a84ba64796f00",
+          "sha256_image": "f2d58c5b7c9d442218e4f7a0d4beeb42be70ce05b981caf8d5254b08f6d2b844",
           "dimensions": [
             1429,
             2021
