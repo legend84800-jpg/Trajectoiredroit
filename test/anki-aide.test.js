@@ -10,7 +10,19 @@ const script = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)]
 
 function charger(hash) {
   const events = {};
-  const window = { location: { hash }, addEventListener(nom, fn) { events[nom] = fn; } };
+  const ecouteurs = {};
+  const window = {
+    location: { hash },
+    addEventListener(nom, fn) {
+      (ecouteurs[nom] ||= new Set()).add(fn);
+      events[nom] = e => ecouteurs[nom].forEach(f => f(e));
+    },
+    removeEventListener(nom, fn) { ecouteurs[nom].delete(fn); }
+  };
+  let rappel;
+  function setTimeout(fn) { rappel = fn; }
+  function clearTimeout() { rappel = undefined; }
+  events.fin = () => rappel?.();
   const volet = { open: false, defilements: 0 };
   const document = {
     getElementById(id) {
@@ -21,7 +33,7 @@ function charger(hash) {
       };
     }
   };
-  vm.runInNewContext(script, { window, document });
+  vm.runInNewContext(script, { window, document, setTimeout, clearTimeout });
   return { events, volet, window };
 }
 
@@ -51,4 +63,29 @@ test('Seule l’ancre Anki ouvre le volet et déplace la page', () => {
   window.location.hash = '#importer-anki';
   events.hashchange();
   assert.deepEqual(volet, { open: true, defilements: 1 });
+});
+
+test('Le changement de hauteur du catalogue est compensé tant que le lecteur reste inactif', () => {
+  for (const geste of [null, 'wheel', 'touchstart', 'pointerdown', 'keydown', 'pagehide']) {
+    const { events, volet } = charger('#importer-anki');
+    events.pageshow({ persisted: false });
+    if (geste) events[geste]();
+    events.fin();
+    assert.equal(volet.defilements, geste ? 1 : 2);
+  }
+});
+
+test('La correction de position respecte une fermeture ou un autre lien', () => {
+  for (const cas of ['fermer', 'lien']) {
+    const { window, events, volet } = charger('#importer-anki');
+    events.pageshow({ persisted: false });
+    if (cas === 'fermer') volet.open = false;
+    else {
+      window.location.hash = '#l1';
+      events.hashchange();
+    }
+    events.fin();
+    assert.equal(volet.defilements, 1);
+    assert.equal(volet.open, cas !== 'fermer');
+  }
 });

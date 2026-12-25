@@ -905,7 +905,22 @@
       aide.scrollIntoView({ behavior: 'instant', block: 'start' });
     }
     window.addEventListener('pageshow', function (event) {
-      if (!event.persisted) ouvrirAideAnki();
+      if (event.persisted || window.location.hash !== '#importer-anki') return;
+      ouvrirAideAnki();
+      // Le catalogue peut encore changer de hauteur après la restauration du défilement.
+      var gestes = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange', 'pagehide'];
+      function annuler() {
+        clearTimeout(rappel);
+        gestes.forEach(function (type) { window.removeEventListener(type, annuler); });
+      }
+      var rappel = setTimeout(function () {
+        annuler();
+        var aide = document.getElementById('importer-anki');
+        if (window.location.hash === '#importer-anki' && aide.closest('details').open) {
+          aide.scrollIntoView({ behavior: 'instant', block: 'start' });
+        }
+      }, 400);
+      gestes.forEach(function (type) { window.addEventListener(type, annuler, { passive: true }); });
     });
     window.addEventListener('hashchange', ouvrirAideAnki);
   })();
