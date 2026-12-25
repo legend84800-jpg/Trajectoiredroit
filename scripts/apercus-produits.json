@@ -10955,73 +10955,72 @@
       }
     },
     "cas-pratique-contrats-speciaux-l3-s2": {
-      "sha256": "60b0f4af6881beb2656bec1977d7eb6020e4879ca802c76581dd7ad0a5cf2a71",
-      "pages_pdf": 245,
+      "sha256": "7081542240146015102f7545958a571d8e55720157d79a50f0fb7f555e2fc79a",
+      "pages_pdf": 247,
       "famille": "recueils",
       "fichier_pdf": "cas-pratique-contrats-speciaux-l3-s2.pdf",
       "images": [
-        "assets/apercus/nouveautes-20261224/cas-pratique-contrats-speciaux-l3-s2/60b0f4af6881-p001.webp",
-        "assets/apercus/nouveautes-20261224/cas-pratique-contrats-speciaux-l3-s2/60b0f4af6881-p002.webp",
-        "assets/apercus/nouveautes-20261224/cas-pratique-contrats-speciaux-l3-s2/60b0f4af6881-p003.webp",
-        "assets/apercus/nouveautes-20261224/cas-pratique-contrats-speciaux-l3-s2/60b0f4af6881-p004.webp"
+        "assets/apercus/recueils-20261115/cas-pratique-contrats-speciaux-l3-s2/708154224014-p002.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-contrats-speciaux-l3-s2/708154224014-p003.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-contrats-speciaux-l3-s2/708154224014-p004.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-contrats-speciaux-l3-s2/708154224014-p007.webp"
       ],
       "pages_images": [
-        1,
         2,
         3,
-        4
+        4,
+        7
       ],
       "variantes": [
         {
           "avant": [
-            "assets/apercus/nouveautes-20261224/cas-pratique-contrats-speciaux-l3-s2/60b0f4af6881-p001.webp",
-            "assets/apercus/nouveautes-20261224/cas-pratique-contrats-speciaux-l3-s2/60b0f4af6881-p002.webp",
-            "assets/apercus/nouveautes-20261224/cas-pratique-contrats-speciaux-l3-s2/60b0f4af6881-p003.webp",
-            "assets/apercus/nouveautes-20261224/cas-pratique-contrats-speciaux-l3-s2/60b0f4af6881-p004.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-contrats-speciaux-l3-s2/708154224014-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-contrats-speciaux-l3-s2/708154224014-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-contrats-speciaux-l3-s2/708154224014-p004.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-contrats-speciaux-l3-s2/708154224014-p007.webp"
           ],
           "pages": [
-            1,
             2,
             3,
-            4
+            4,
+            7
           ],
           "images": [
-            "assets/apercus/nouveautes-20261224/cas-pratique-contrats-speciaux-l3-s2/60b0f4af6881-p001.webp",
-            "assets/apercus/nouveautes-20261224/cas-pratique-contrats-speciaux-l3-s2/60b0f4af6881-p002.webp",
-            "assets/apercus/nouveautes-20261224/cas-pratique-contrats-speciaux-l3-s2/60b0f4af6881-p003.webp",
-            "assets/apercus/nouveautes-20261224/cas-pratique-contrats-speciaux-l3-s2/60b0f4af6881-p004.webp"
-          ],
-          "versions_precedentes": []
+            "assets/apercus/recueils-20261115/cas-pratique-contrats-speciaux-l3-s2/708154224014-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-contrats-speciaux-l3-s2/708154224014-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-contrats-speciaux-l3-s2/708154224014-p004.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-contrats-speciaux-l3-s2/708154224014-p007.webp"
+          ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/nouveautes-20261224/cas-pratique-contrats-speciaux-l3-s2/60b0f4af6881-p001.webp": {
-          "page_pdf": 1,
-          "sha256_image": "b2dc2caee30d438161869e3d03c404f2306a72a512fe54b5179c6c0c3b3c2cd0",
-          "dimensions": [
-            1429,
-            2021
-          ]
-        },
-        "assets/apercus/nouveautes-20261224/cas-pratique-contrats-speciaux-l3-s2/60b0f4af6881-p002.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-contrats-speciaux-l3-s2/708154224014-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "a573025cd96f26fd033845071d56a26af001ba651ff2b43306cf21eecd8ebc71",
+          "sha256_image": "3d5783ef14d103fa02934e42a3ef477755674802b7b9e43646d8adbeb57eb3d3",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/nouveautes-20261224/cas-pratique-contrats-speciaux-l3-s2/60b0f4af6881-p003.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-contrats-speciaux-l3-s2/708154224014-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "79f512be0633ba57540aadf36784bb8a5d7f874e136b321990cf3a3e8baa5257",
+          "sha256_image": "db7d5b0b68a5d2f9da5d1a860be308eceba9ef91a3a59b574bd0c8f56a98c2d2",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/nouveautes-20261224/cas-pratique-contrats-speciaux-l3-s2/60b0f4af6881-p004.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-contrats-speciaux-l3-s2/708154224014-p004.webp": {
           "page_pdf": 4,
-          "sha256_image": "91cf829cd6d31367a03f8804962a8453a7e3fac37ae41b2c087da191206363e0",
+          "sha256_image": "65bd9de20f228c912e0e2d5ecc8d5ee1bce39c3d462f17c714c132629062d753",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/recueils-20261115/cas-pratique-contrats-speciaux-l3-s2/708154224014-p007.webp": {
+          "page_pdf": 7,
+          "sha256_image": "0bf47f400c0f3cb227ba4867c6844f098da547032fa519e19b5b926637cd6c82",
           "dimensions": [
             1429,
             2021
