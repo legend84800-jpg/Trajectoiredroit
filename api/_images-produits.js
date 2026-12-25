@@ -50,6 +50,7 @@ const VISUELS = {
   "commentaire-arret-biens-l2": "assets/covers/exercices-20260923/commentaire-arret-biens-l2.webp",
   "commentaire-arret-contrats-l2-s1": "assets/covers/exercices-20260923/commentaire-arret-contrats-l2-s1.webp",
   "commentaire-arret-contrats-speciaux-l3": "assets/covers/exercices-20260923/commentaire-arret-contrats-speciaux-l3.webp",
+  "commentaire-arret-contrats-speciaux-l3-s2": "assets/covers/exercices-20260923/commentaire-arret-contrats-speciaux-l3-s2.webp",
   "commentaire-arret-da-l2-s1": "assets/covers/exercices-20260923/commentaire-arret-da-l2-s1.webp",
   "commentaire-arret-da-l2-s2": "assets/covers/exercices-20260923/commentaire-arret-da-l2-s2.webp",
   "commentaire-arret-famille-l1-s2": "assets/covers/exercices-20260923/commentaire-arret-famille-l1-s2.webp",

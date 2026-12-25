@@ -5746,5 +5746,71 @@
       219,
       232
     ]
+  },
+  "commentaire-arret-contrats-speciaux-l3-s2": {
+    "sommaires": [
+      "c94907630da5-p002.webp"
+    ],
+    "groupes": [
+      {
+        "titre": "",
+        "titres": [
+          [
+            "",
+            "Cass. 3e civ., 22 mars 2006 · Les obligations du preneur"
+          ],
+          [
+            "",
+            "Cass. 3e civ., 18 septembre 2025 · Le bail commercial, loyer, charges et garanties"
+          ],
+          [
+            "",
+            "Cass. 1re civ., 3 février 2004 · Le prêt à usage"
+          ],
+          [
+            "",
+            "Cass. 1re civ., 19 juin 2008 · Le prêt de consommation et le prêt d’argent"
+          ],
+          [
+            "",
+            "Cass. ch. mixte, 13 avril 2018 · Le crédit-bail et les contrats interdépendants"
+          ],
+          [
+            "",
+            "Cass. 1re civ., 24 novembre 1993 · La qualification et la formation du contrat d’entreprise"
+          ],
+          [
+            "",
+            "Cass. ass. plén., 12 juillet 1991 (Besse) · La sous-traitance"
+          ],
+          [
+            "",
+            "Cass. com., 3 décembre 2002 · Les obligations et la fin du mandat"
+          ],
+          [
+            "",
+            "Cass. 1re civ., 14 février 1990 · Le dépôt et le séquestre"
+          ],
+          [
+            "",
+            "Cass. com., 4 octobre 2011 · La franchise, la concession et la distribution sélective"
+          ]
+        ]
+      }
+    ],
+    "pages": 98,
+    "nombre": 10,
+    "debuts": [
+      4,
+      13,
+      22,
+      31,
+      41,
+      52,
+      61,
+      70,
+      79,
+      89
+    ]
   }
 }
