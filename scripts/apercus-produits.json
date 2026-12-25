@@ -8900,72 +8900,72 @@
       }
     },
     "cas-pratique-societes-l3-s2": {
-      "sha256": "a774a47e0c5de113a346393ab67c5bbcf7f6e22c7b5775f1fcc6161c59c21d81",
-      "pages_pdf": 224,
+      "sha256": "51760b87d257e465550d26477d69759c43c760409c590f9bc6ae75847ad944e8",
+      "pages_pdf": 219,
       "famille": "recueils",
       "fichier_pdf": "cas-pratique-societes-l3-s2.pdf",
       "images": [
-        "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/a774a47e0c5d-p001.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/a774a47e0c5d-p002.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/a774a47e0c5d-p003.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/a774a47e0c5d-p005.webp"
+        "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/51760b87d257-p002.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/51760b87d257-p003.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/51760b87d257-p004.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/51760b87d257-p006.webp"
       ],
       "pages_images": [
-        1,
         2,
         3,
-        5
+        4,
+        6
       ],
       "variantes": [
         {
           "avant": [
-            "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/a774a47e0c5d-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/a774a47e0c5d-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/a774a47e0c5d-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/a774a47e0c5d-p005.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/51760b87d257-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/51760b87d257-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/51760b87d257-p004.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/51760b87d257-p006.webp"
           ],
           "pages": [
-            1,
             2,
             3,
-            5
+            4,
+            6
           ],
           "images": [
-            "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/a774a47e0c5d-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/a774a47e0c5d-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/a774a47e0c5d-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/a774a47e0c5d-p005.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/51760b87d257-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/51760b87d257-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/51760b87d257-p004.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/51760b87d257-p006.webp"
           ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/a774a47e0c5d-p001.webp": {
-          "page_pdf": 1,
-          "sha256_image": "37195417288d342db6b11bfe9951b78416e6fa669cf3f45a4dca2181084446f7",
-          "dimensions": [
-            1429,
-            2021
-          ]
-        },
-        "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/a774a47e0c5d-p002.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/51760b87d257-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "7c8d4b16e5b81b7a438ece8f17c44eb785ca0b6820960fa3f63c97826765a5de",
+          "sha256_image": "8b4eb298df21c989a9aaa305e465694dfdc2432eb179bebcf5089c2269f0b724",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/a774a47e0c5d-p003.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/51760b87d257-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "da72ddc40d54f24708b5f06860b3a356701e710ba8c5f4736627b603b1f5ef40",
+          "sha256_image": "cb188b0f391c3a0f227663fdae1f1b43ad59b4d239b63d28ba4387d086f36307",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/a774a47e0c5d-p005.webp": {
-          "page_pdf": 5,
-          "sha256_image": "d450f5de937b1246ef31168104940697d9900b72311793a3c139c32426f978ef",
+        "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/51760b87d257-p004.webp": {
+          "page_pdf": 4,
+          "sha256_image": "cae4ff2e7bf4e9c0bd5dcde97f509da2fcb4f1ad00c08b58a470f00678e8da8c",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/recueils-20261115/cas-pratique-societes-l3-s2/51760b87d257-p006.webp": {
+          "page_pdf": 6,
+          "sha256_image": "475bd3a5af5ee06542a4d98d7cdb68420355e98109abb2d2996341b2d80b5cb9",
           "dimensions": [
             1429,
             2021

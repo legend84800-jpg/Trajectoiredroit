@@ -1351,7 +1351,7 @@
   },
   "cas-pratique-societes-l3-s2": {
     "sommaires": [
-      "a774a47e0c5d-p001.webp"
+      "51760b87d257-p002.webp"
     ],
     "groupes": [
       {
@@ -1359,51 +1359,51 @@
         "titres": [
           [
             "",
-            "Cas pratique 1. Les sociétés à risque illimité"
+            "Cas pratique 1. La SNC : le nouvel associé et l’ancien prêt"
           ],
           [
             "",
-            "Cas pratique 2. Les sociétés à risque illimité"
+            "Cas pratique 2. La SNC : la cession non publiée et l’héritier mineur"
           ],
           [
             "",
-            "Cas pratique 3. Les sociétés à risque illimité"
+            "Cas pratique 3. La société civile : l’achat pour revendre et l’associé poursuivi"
           ],
           [
             "",
-            "Cas pratique 4. Les sociétés à risque illimité"
+            "Cas pratique 4. La commandite simple : le commanditaire qui signe un contrat"
           ],
           [
             "",
-            "Cas pratique 5. La SARL"
+            "Cas pratique 5. La SARL : la gérante salariée et le cautionnement"
           ],
           [
             "",
-            "Cas pratique 6. La SARL"
+            "Cas pratique 6. La SARL : la révocation de la gérante"
           ],
           [
             "",
-            "Cas pratique 7. L’EURL et la SASU"
+            "Cas pratique 7. L’EURL et la SASU : la confusion des patrimoines"
           ],
           [
             "",
-            "Cas pratique 8. Le financement des sociétés par actions"
+            "Cas pratique 8. Les valeurs mobilières : les mêmes actions vendues deux fois"
           ],
           [
             "",
-            "Cas pratique 9. Le financement des sociétés par actions"
+            "Cas pratique 9. Les valeurs mobilières : les actions de préférence"
           ],
           [
             "",
-            "Cas pratique 10. La SA"
+            "Cas pratique 10. La SA : la clause d’agrément"
           ],
           [
             "",
-            "Cas pratique 11. Les autres sociétés par actions"
+            "Cas pratique 11. La SAS : les décisions collectives et l’exclusion"
           ],
           [
             "",
-            "Cas pratique 12. La transformation et les restructurations"
+            "Cas pratique 12. La fusion : le passif de la société absorbée"
           ],
           [
             "",
@@ -1424,25 +1424,25 @@
         ]
       }
     ],
-    "pages": 224,
+    "pages": 219,
     "nombre": 16,
     "debuts": [
       3,
-      16,
-      29,
-      40,
-      50,
-      65,
-      79,
-      98,
-      110,
-      122,
+      17,
+      30,
+      42,
+      51,
+      66,
+      80,
+      99,
+      112,
+      124,
       135,
-      146,
-      159,
-      178,
-      196,
-      211
+      143,
+      153,
+      173,
+      192,
+      207
     ]
   },
   "cas-pratique-travail-l3": {
