@@ -30,7 +30,7 @@ test('les domaines demandés restent appliqués après une pause de la recherche
   },payload,{allowedDomains:domaines});
   assert.equal(outils.length,2);
   for(const outil of outils)assert.deepEqual(outil.allowed_domains,domaines);
-  assert.equal(outils[1].max_uses,4);assert.equal(payload.tools,undefined);
+  assert.deepEqual(outils[1],outils[0]);assert.equal(payload.tools,undefined);
 });
 test('les pages lues accompagnent les citations et sont disponibles pour la relecture',async()=>{
   const url='https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032040841';
@@ -67,7 +67,7 @@ test('une pause conserve chaque bloc signé et chiffré puis cumule les usages e
   const appels=[];let temps=1000;
   const sortie=await genererAvecRecherche(async(endpoint,p,delai)=>{appels.push({endpoint,p,delai});temps+=5000;return appels.length===1?pause:finTour;},payload,{maintenant:()=>temps});
   assert.equal(appels.length,2);assert.deepEqual(appels[0].p.tools,[OUTIL_WEB]);
-  assert.deepEqual(appels[1].p.tools,[{...OUTIL_WEB,max_uses:4}]);assert.equal(appels[1].p.max_tokens,900);
+  assert.deepEqual(appels[1].p.tools,appels[0].p.tools);assert.equal(appels[1].p.max_tokens,900);
   assert.equal(appels[1].delai,DELAI_TOTAL-5000);
   assert.strictEqual(appels[1].p.messages.at(-1).content,contenu);
   assert.deepEqual(appels[1].p.messages[0],payload.messages[0]);
@@ -89,13 +89,13 @@ test('un tour encore en pause après deux reprises est rejeté',async()=>{
   await assert.rejects(genererAvecRecherche(async()=>{n++;return {stop_reason:'pause_turn',content:[{type:'text',text:texte}],usage:{input_tokens:1,output_tokens:1}};},payload),/reponse_incomplete/);
   assert.equal(n,3);
 });
-test('les recherches restantes diminuent et aucune reprise ne réinitialise le plafond global',async()=>{
+test('une reprise garde les mêmes outils et s’arrête une fois le plafond global atteint',async()=>{
   const plafonds=[];
   await assert.rejects(genererAvecRecherche(async(endpoint,p)=>{
     plafonds.push(p.tools[0].max_uses);
     return {stop_reason:'pause_turn',content:[appel('a'+plafonds.length)],usage:{input_tokens:10,output_tokens:20,server_tool_use:{web_search_requests:plafonds.length===1?3:2}}};
   },payload),/reponse_incomplete/);
-  assert.deepEqual(plafonds,[5,2]);
+  assert.deepEqual(plafonds,[5,5]);
 });
 test('les résultats terminés limitent les reprises même si le compteur de recherches manque',async()=>{
   let n=0;
@@ -110,7 +110,7 @@ test('quatre recherches terminées permettent de reprendre le cinquième appel e
     plafonds.push(p.tools[0].max_uses);
     return plafonds.length===1?pause:fin([resultat('a4'),{type:'text',text:texte}],{input_tokens:10,output_tokens:20,server_tool_use:{web_search_requests:1}});
   },payload);
-  assert.deepEqual(plafonds,[5,1]);assert.equal(sortie.recherches.tentatives,5);assert.equal(sortie.recherches.reussies,5);
+  assert.deepEqual(plafonds,[5,5]);assert.equal(sortie.recherches.tentatives,5);assert.equal(sortie.recherches.reussies,5);
   assert.equal(sortie.usage.server_tool_use.web_search_requests,5);
 });
 test('les appels en attente ne consomment pas le budget avant leurs résultats',async()=>{

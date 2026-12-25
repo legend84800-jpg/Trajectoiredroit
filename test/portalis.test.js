@@ -243,7 +243,7 @@ test('une recherche en pause reprend sous la même réservation et enregistre le
   assert.equal(calls.filter(c=>c.name==='portalis_terminer').length,1);
   assert.ok(!calls.some(c=>c.name==='portalis_echouer'));
   assert.deepEqual(payloads[2].messages.at(-1).content,pause.content);
-  assert.equal(payloads[2].tools[0].max_uses,4);
+  assert.deepEqual(payloads[2].tools,payloads[1].tools);
   const termine=calls.find(c=>c.name==='portalis_terminer').args;
   assert.equal(termine.p_entree,300);assert.equal(termine.p_sortie,130);
   assert.match(result.reponse,/\[Source 1\]\(https:\/\/www\.legifrance\.gouv\.fr\/\)/);
@@ -278,7 +278,7 @@ test('les quinze combinaisons utilisent les budgets et les efforts de la formule
     assert.equal(budgetSortie(exercice,formule),budget);
     if (!compare) assert.equal(payloads.length, 2);
     assert.equal(payloads[1].stream,true);
-    assert.equal(payloads[1].model,'claude-sonnet-5-5');
+    assert.equal(payloads[1].model,'claude-sonnet-5-6');
     assert.equal(payloads[1].output_config.effort,effort);assert.equal(payloads[1].max_tokens,compare?budget-24000:formule==='pro'?48000:budget-4000);
     if(compare){
       assert.equal(payloads.length,6);assert.equal(payloads[3].max_tokens,Math.min(20000,budget-jetonsRedaction-10000));

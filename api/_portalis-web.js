@@ -91,14 +91,15 @@ async function genererAvecRecherche(anthropic,payload,{timeoutMs=DELAI_TOTAL,mai
   const incomplet = raison => Object.assign(new Error('reponse_incomplete'), { raison });
   const erreurs=new Set(),appels=new Set(),termines=new Set(),contenus=[];
   let messages=payload.messages.slice(),reussies=0;
-  let secours=false, plafond=budgetTotal-reserveReprise;
+  let secours=false, plafond=budgetTotal-reserveReprise, outils=null;
   for(let reprise=0;reprise<=MAX_REPRISES;reprise++) {
     const restant=Math.floor(limite-(maintenant()-debut));
     if(restant<=0)throw delaiDepasse();
     const jetons=Math.min(payload.max_tokens,plafond-usage.output_tokens);
     const recherches=OUTIL_WEB.max_uses-Math.max(usage.server_tool_use.web_search_requests,termines.size);
     if(jetons<=0||recherches<=0)throw incomplet(jetons<=0?'budget_epuise':'recherches_epuisees');
-    const outils=outilsRecherche({allowedDomains,lireSources,recherches});
+    // Une conversation reprise garde les mêmes outils, sinon Sonnet 5.6 refuse ses blocs de réflexion (erreur 400).
+    outils??=outilsRecherche({allowedDomains,lireSources,recherches});
     const config=secours ? {output_config:{...payload.output_config,
       task_budget:{type:'tokens',total:reserveReprise}}} : {};
     const resultat=await anthropic('',{...payload,...config,messages,max_tokens:jetons,...(autoriser?{tools:outils}:{})},restant);
@@ -133,6 +134,7 @@ async function genererAvecRecherche(anthropic,payload,{timeoutMs=DELAI_TOTAL,mai
       secours=true;
       plafond=usage.output_tokens+reserveReprise;
       messages=payload.messages.slice();
+      outils=null;
       contenus.length=0;
       erreurs.clear();
       signalerReprise();

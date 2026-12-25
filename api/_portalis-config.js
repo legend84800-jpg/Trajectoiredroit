@@ -6,7 +6,7 @@ const FORMULES = Object.freeze({
   pro: Object.freeze({ nom: "ExoDroit IA Élite", effort: "high", prix: 1800, recharges: {20:600,60:1600} }),
 });
 const ABONNEMENTS_OUVERTS = true;
-const MODELE = "claude-sonnet-5-5";
+const MODELE = "claude-sonnet-5-6";
 const MODELE_RELECTURE = "claude-opus-5-5";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 function formuleValide(v) { return typeof v === "string" && Object.hasOwn(FORMULES, v); }

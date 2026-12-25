@@ -187,7 +187,7 @@ async function cycle({citation=feedback,evaluation=proposition(),inputTokens=100
     const payload=JSON.parse(options.body);payloads.push(payload);
     if(url.endsWith('count_tokens'))return new Response(JSON.stringify({input_tokens:inputTokens}));
     messages++;assert.equal(messages,1);
-    assert.equal(payload.model,'claude-sonnet-5-5');
+    assert.equal(payload.model,'claude-sonnet-5-6');
     assert.equal(payload.output_config.effort,'medium');
     assert.deepEqual(payload.output_config.format.schema.required,['reponse','evaluation']);
     const rapport={reponse:citation,evaluation};
