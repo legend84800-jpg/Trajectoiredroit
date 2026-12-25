@@ -59,8 +59,8 @@ function preciserOffres(html) {
       const l1 = annee === 'l1';
       if (!contenus.every(paire => l1 ? paire.some(([id]) => id === 'dissertation-constit-l1-s1')
         : paire.every(([id]) => id.startsWith('cas-pratique-')))) return _;
-      const rappel = l1 ? 'Le pack contient déjà le recueil des dix dissertations de droit constitutionnel, vendu 14,99 € séparément.'
-        : 'Le pack contient déjà les deux recueils de cas pratiques des matières choisies, vendus 14,99 € chacun.';
+      const rappel = l1 ? 'Le pack contient déjà la compilation des dix dissertations de droit constitutionnel, vendue 14,99 € séparément.'
+        : 'Le pack contient déjà les deux compilations de cas pratiques des matières choisies, vendues 14,99 € chacune.';
       return debut + texte + '<p class="recueil-info">' + rappel + '</p>' + fin;
     });
 }
