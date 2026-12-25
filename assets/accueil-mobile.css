@@ -124,6 +124,9 @@ html[data-theme="dark"] #lecture-dol .exemple { color: #efc48d; }
     transform: none;
     animation: none;
   }
+  /* Le cadre arrondi coupait l'ombre de la vidéo et laissait un aplat gris autour du badge. */
+  #video-des-formats .fiche-preview { border: 1px solid #d3dae4; border-top: 5px solid var(--navy); box-shadow: none; }
+  #video-des-formats .edu-badge { margin: 14px auto 2px; box-shadow: none; }
   #video-des-formats .fiche-preview__caption-sub {
     display: block;
     font-size: .94rem;
@@ -131,6 +134,10 @@ html[data-theme="dark"] #lecture-dol .exemple { color: #efc48d; }
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+
+  /* Fin de page : le dernier bloc bleu nuit touche le pied de page, et ses boutons restent visibles. */
+  .site-footer { margin-top: 0; border-top: 1px solid rgba(255, 255, 255, .16); }
+  .section--dark .btn--primary, .site-footer .btn--primary { border: 1px solid rgba(255, 255, 255, .6); }
 
   /* Comparatif */
   #comparatif .text-center { margin-bottom: 17px !important; }
