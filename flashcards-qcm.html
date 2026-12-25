@@ -786,10 +786,12 @@
         </div>
         <div class="accordion">
           <details class="accordion__item">
-            <summary><h3>Le deck Anki, comment je l'utilise ?</h3></summary>
+            <summary><h3>Comment importer mes cartes dans Anki ?</h3></summary>
             <div class="accordion__body" id="importer-anki" style="scroll-margin-top:100px">
+              <p>Choisis le fichier Anki de ta matière. Son nom se termine par <strong>.apkg</strong>. Les deux PDF se lisent séparément.</p>
               <p><strong>Sur ordinateur</strong>, Anki est gratuit sur Windows, macOS et Linux. Tu ouvres ensuite le menu « Fichier », puis « Importer », pour ajouter le fichier .apkg fourni avec l'achat.</p>
-              <p><strong>Sur Android</strong>, AnkiDroid est gratuit et permet aussi d'importer ce fichier.</p>
+              <p><strong>Sur Android</strong>, AnkiDroid est gratuit. Dans tes téléchargements, touche le fichier .apkg. Ouvre-le avec AnkiDroid, puis confirme l’importation.</p>
+              <p>Si une autre application ouvre le fichier, lance AnkiDroid. Dans la liste des paquets, touche les trois points, puis « Importer ». Si AnkiDroid te demande le format, choisis « Fichier du paquet (.apkg) ». Sélectionne alors le fichier et confirme.</p>
               <p><strong>Sur iPhone</strong>, l'application officielle AnkiMobile est payante. Pour réviser gratuitement dans le navigateur de l'iPhone, il faut d'abord importer le deck dans l'application Anki, sur un ordinateur. On synchronise ensuite les cartes avec un compte gratuit <a href="https://ankiweb.net/" target="_blank" rel="noopener">AnkiWeb</a>. Il suffit alors de se connecter à ce compte depuis l'iPhone pour retrouver ses cartes.</p>
               <p>Les cartes sont déjà classées. Anki espace les révisions selon tes réponses. Ainsi, une carte que tu connais bien revient moins souvent, tandis qu'une carte oubliée est proposée plus rapidement.</p>
             </div>
@@ -894,6 +896,20 @@
     </div>
   </div>
 
+  <script>
+  (function () {
+    function ouvrirAideAnki() {
+      if (window.location.hash !== '#importer-anki') return;
+      var aide = document.getElementById('importer-anki');
+      aide.closest('details').open = true;
+      aide.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+    window.addEventListener('pageshow', function (event) {
+      if (!event.persisted) ouvrirAideAnki();
+    });
+    window.addEventListener('hashchange', ouvrirAideAnki);
+  })();
+  </script>
   <script src="assets/js/main.js?v=dd4b8c20" defer></script>
   <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
   <script src="assets/js/catalogue-semestres.js?v=18d39167" defer></script>

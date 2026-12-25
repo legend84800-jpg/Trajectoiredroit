@@ -1012,6 +1012,6 @@ test('Mon compte montre le guide Anki près des seuls téléchargements .apkg', 
   assert.match(rendu, /<video controls/);
 
   const guide = fs.readFileSync(path.join(__dirname, '../flashcards-qcm.html'), 'utf8');
-  assert.match(guide, /<div class="accordion__body" id="importer-anki"[^>]*>\s*<p><strong>Sur ordinateur<\/strong>[^<]+\.apkg/);
+  assert.match(guide, /<div class="accordion__body" id="importer-anki"[^>]*>\s*<p>[^<]+<strong>\.apkg<\/strong>[^<]+PDF[^<]+<\/p>\s*<p><strong>Sur ordinateur<\/strong>[^<]+\.apkg/);
   assert.equal((guide.match(/id="importer-anki"/g) || []).length, 1);
 });
