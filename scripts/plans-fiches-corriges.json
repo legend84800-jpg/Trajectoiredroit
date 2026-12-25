@@ -5557,7 +5557,7 @@
   },
   "commentaire-arret-societes-l3-s2": {
     "sommaires": [
-      "0d6d91d5863c-p002.webp"
+      "32bcf7c3c84f-p002.webp"
     ],
     "groupes": [
       {
@@ -5614,12 +5614,16 @@
           [
             "",
             "Cass. com., 29 mai 2024 · L’exclusion d’un associé de SAS"
+          ],
+          [
+            "",
+            "Cass. com., 3 juin 2008 · Les effets de la fusion sur les contrats"
           ]
         ]
       }
     ],
-    "pages": 136,
-    "nombre": 13,
+    "pages": 145,
+    "nombre": 14,
     "debuts": [
       4,
       14,
@@ -5633,7 +5637,8 @@
       98,
       107,
       117,
-      128
+      128,
+      137
     ]
   },
   "cas-pratique-contrats-speciaux-l3-s2": {
