@@ -50,7 +50,7 @@ test('la publication reprend en pastilles les périodes déjà affichées sur le
     '<span>L3 · S1</span>',
     '<span>L2 semestre 1</span>',
     '<span>L1 · Année</span>',
-    '<span>L2</span><span>·</span><span>S1 ou S2</span>'
+    '<span>L2</span><span>·</span><span>S1 / S2</span>'
   ];
   const suite = '<span>·</span><span>PDF · 75 p.</span></div>';
   p.ecrire('formations.html', anciensReperes.map(meta => '<div class="product__meta">' + meta + suite).join('\n'));
@@ -59,7 +59,7 @@ test('la publication reprend en pastilles les périodes déjà affichées sur le
   const libelles = [...catalogue.matchAll(/<span>(L[123])<\/span> <span class="product__periode">([^<]+)<\/span>/g)]
     .map(([, niveau, periode]) => [niveau, periode]);
   assert.deepEqual(libelles, [
-    ['L1', 'Semestre 2'], ['L3', 'Semestre 1'], ['L2', 'Semestre 1'], ['L1', 'Année'], ['L2', 'S1 ou S2']
+    ['L1', 'Semestre 2'], ['L3', 'Semestre 1'], ['L2', 'Semestre 1'], ['L1', 'Année'], ['L2', 'S1 / S2']
   ]);
   assert.equal(catalogue.split(suite).length - 1, anciensReperes.length);
 });

@@ -54,7 +54,7 @@ function cartesCatalogue(html, page, formatAttendu, categorieRecherche) {
     const semestreTitre = titre.match(/ \((?:Semestre\s+|S)([12])\)$/i)?.[1];
     if (!semestres.length && semestreTitre) semestres.push(semestreTitre);
     const sujet = semestres.length === 1 && semestreTitre === semestres[0] ? titre.replace(/ \([^()]+\)$/, '') : titre;
-    const repere = [libelleNiveaux || 'Complément', semestres.map((semestre) => 'S' + semestre).join(' ou ')].filter(Boolean).join(' ');
+    const repere = [libelleNiveaux || 'Complément', semestres.map((semestre) => 'S' + semestre).join(' / ')].filter(Boolean).join(' ');
     const licence = [...niveauxMeta.map((niveau) => 'Licence ' + niveau.slice(1)), ...semestres.map((semestre) => 'semestre ' + semestre)].filter(Boolean).join(' ');
     const categorieCarte = categorieRecherche
       || (majeure ? 'Majeures préparées' : citation ? 'Fiches de citations' : ficheArret ? 'Fiches d’arrêt' : format);
@@ -73,7 +73,7 @@ function choixCasPratiques(html) {
   for (const [, attributs, contenu] of options.matchAll(/<option\b([^>]*)>([\s\S]*?)<\/option>/gi)) {
     const choix = attributs.match(/\bvalue=["'](cas-pratique-[a-z0-9]+(?:-[a-z0-9]+)*)["']/)?.[1];
     const produit = attributs.match(/\bdata-catalogue-produit=["']([^"']+)["']/)?.[1] || choix;
-    const libelle = texteHtml(contenu).match(/^(.+?) (L[123])(?: (S[12](?: ou S[12])?))?(?: · |$)/);
+    const libelle = texteHtml(contenu).match(/^(.+?) (L[123])(?: (S[12](?: \/ S[12])?))?(?: · |$)/);
     if (!choix || !Object.hasOwn(PRODUITS, produit) || PRODUITS[produit].venteSuspendue || !libelle || /\s(?:disabled|hidden)(?:\s|=|$)/i.test(attributs)) continue;
     const [, sujet, niveau, semestre] = libelle;
     if (!recueils.has(choix)) recueils.set(choix, { sujet, niveaux: new Set(), semestre });

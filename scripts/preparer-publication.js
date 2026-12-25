@@ -18,7 +18,7 @@ const IDENTIFIANTS_COURS_RETIRES = Object.entries(PRODUITS)
 const APERCUS_COURS_RETIRES = new RegExp(`(?:^|[/_-])(?:${IDENTIFIANTS_COURS_RETIRES.join('|')})(?:[/_.-]|$)`, 'i');
 const VISUELS_COURS_RETIRES = /(?:comparatif-dol-cours-|photo-cours-complet-|og-cours-complet\.|hero-video-produits-poster\.jpg$)/;
 const META_PRODUIT = /(<div class="product__meta">)([\s\S]*?)(<\/div>)/g;
-const DEBUT_NIVEAU_PERIODE = /^(\s*)<span>(L[123])(?:<\/span>\s*<span>·<\/span>\s*<span>|\s*·\s*|\s+)(Semestre\s+[12]|S[12](?:\s+ou\s+S[12])?|Année)<\/span>/i;
+const DEBUT_NIVEAU_PERIODE = /^(\s*)<span>(L[123])(?:<\/span>\s*<span>·<\/span>\s*<span>|\s*·\s*|\s+)(Semestre\s+[12]|S[12](?:\s+(?:ou|\/)\s+S[12])?|Année)<\/span>/i;
 
 function ajouterPastillesCatalogue(html) {
   return html.replace(META_PRODUIT, (_, debut, meta, fin) => {

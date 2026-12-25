@@ -383,7 +383,7 @@ test('les mêmes supports de droit commercial se trouvent en L2 et en L3', () =>
       if (niveau === 'l2') {
         const offres = Array.from(rechercher(index, `${format} droit commercial L2`));
         assert.equal(offres.filter((offre) => offre.u === destination).length, 1);
-        assert.match(offres.find((offre) => offre.u === destination).t, /L2 S1 ou S2$/);
+        assert.match(offres.find((offre) => offre.u === destination).t, /L2 S1 \/ S2$/);
       }
     }
   }
