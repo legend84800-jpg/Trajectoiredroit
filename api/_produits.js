@@ -9,7 +9,8 @@ const PRODUITS = {
   "fiche-contrats-speciaux-l3-s2": { nom: "Fiche complète Contrats spéciaux L3 S2", prix: 1499, blobs: ["r2://tjd/fiche-contrats-speciaux-l3-s2.pdf",
       "r2://tjd/fiche-contrats-speciaux-l3-s2-plan.pdf"] },
   "fiche-societes-l3-s2": { nom: "Fiche complète Droit des sociétés L3 S2", prix: 1499, blobs: ["r2://tjd/fiche-societes-l3-s2.pdf",
-      "r2://tjd/fiche-societes-l3-s2-plan.pdf"] },
+      "r2://tjd/fiche-societes-l3-s2-plan.pdf",
+      "r2://tjd/fiche-societes-l3-s2-cartesmentales.pdf"] },
   "fiche-da-l2-s1": { nom: "Fiche complète Droit administratif L2 S1", prix: 1499, blobs: ["r2://tjd/fiche-da-l2-s1.pdf",
       "r2://tjd/fiche-da-l2-s1-plan.pdf",
       "r2://tjd/fiche-da-l2-s1-cartesmentales.pdf"] },
@@ -776,7 +777,8 @@ const PRODUITS = {
       "r2://tjd/fiche-travail-l3-s2-plan.pdf",
       "r2://tjd/fiche-contrats-speciaux-l3-s2.pdf",
       "r2://tjd/fiche-contrats-speciaux-l3-s2-plan.pdf",
-      "r2://tjd/fiche-travail-l3-s2-cartesmentales.pdf"
+      "r2://tjd/fiche-travail-l3-s2-cartesmentales.pdf",
+      "r2://tjd/fiche-societes-l3-s2-cartesmentales.pdf"
     ],
   },
   "pack-complet": {
@@ -853,7 +855,8 @@ const PRODUITS = {
       "r2://tjd/fiche-travail-l3-s2-plan.pdf",
       "r2://tjd/fiche-contrats-speciaux-l3-s2.pdf",
       "r2://tjd/fiche-contrats-speciaux-l3-s2-plan.pdf",
-      "r2://tjd/fiche-travail-l3-s2-cartesmentales.pdf"
+      "r2://tjd/fiche-travail-l3-s2-cartesmentales.pdf",
+      "r2://tjd/fiche-societes-l3-s2-cartesmentales.pdf"
     ],
   },
 
@@ -981,7 +984,8 @@ const PRODUITS = {
       "r2://tjd/fiche-arret-societes.pdf",
       "r2://tjd/fiche-arret-societes-plan.pdf",
       "r2://tjd/cas-pratique-societes-l3.pdf",
-      "r2://tjd/cas-pratique-societes-l3-s2.pdf"
+      "r2://tjd/cas-pratique-societes-l3-s2.pdf",
+      "r2://tjd/fiche-societes-l3-s2-cartesmentales.pdf"
   ] },
   "pack-matiere-travail-l3": { nom: "Pack Droit du travail L3 complet (fiche + flashcards + arrêts + cas pratique)", prix: 2998, blobs: [
       "r2://tjd/fiche-travail-l3-s1.pdf",
