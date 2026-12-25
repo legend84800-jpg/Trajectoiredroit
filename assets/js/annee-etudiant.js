@@ -22,8 +22,8 @@
   var APERCUS = {
     'fiche-penal-general-l1-s2': ['77cde1ef2a-p049', '59e0fe85ac-p059'],
     'fiche-penal-general-l3-s1': ['6b205f953e-p049', 'b8a929c396-p059'],
-    'cas-pratique-penal-general-l1-s2': ['a6fea6a626-p002', 'bb252622ec-p003', '1b58d8067d-p007'],
-    'cas-pratique-penal-general-l3-s1': ['359a3b3480-p002', 'cc578b638d-p003', '0ee2bb0f63-p007'],
+    'cas-pratique-penal-general-l1-s2': ['5d142c61c6-p002', '9196228ba5-p003', 'e012b02843-p007'],
+    'cas-pratique-penal-general-l3-s1': ['518dfc87a1-p002', '1d51fc88a3-p003', '6238c84796-p007'],
     'cas-pratique-penal-l1-s2': ['9723e2dbad-p002', 'c12932ff4a-p003', '8548af3b3a-p004'],
     'cas-pratique-penal-l3-s1': ['7e7bc43b35-p002', 'be4e5b319e-p003', 'd12c157d57-p004']
   };
