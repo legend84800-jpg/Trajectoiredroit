@@ -498,5 +498,26 @@
     "page": "dissertations-corrigees-droit-civil-l1.html",
     "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertations-corrigees-droit-civil-l1.pdf",
     "hors_compilation": true
+  },
+  "exercices-corriges-droit-des-contrats-l2-1": {
+    "titre": "Exercice corrigé 1, offre ou invitation à négocier ?",
+    "produit": "cas-pratique-contrats-l2-s1",
+    "page": "exercices-corriges-droit-des-contrats-l2.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/exercices-corriges-droit-des-contrats-l2-1.pdf",
+    "hors_compilation": true
+  },
+  "exercices-corriges-droit-des-contrats-l2-2": {
+    "titre": "Exercice corrigé 2, un mineur peut-il acheter seul ?",
+    "produit": "cas-pratique-contrats-l2-s1",
+    "page": "exercices-corriges-droit-des-contrats-l2.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/exercices-corriges-droit-des-contrats-l2-2.pdf",
+    "hors_compilation": true
+  },
+  "exercices-corriges-droit-des-contrats-l2-3": {
+    "titre": "Exercice corrigé 3, une clause peut-elle supprimer toute responsabilité ?",
+    "produit": "cas-pratique-contrats-l2-s1",
+    "page": "exercices-corriges-droit-des-contrats-l2.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/exercices-corriges-droit-des-contrats-l2-3.pdf",
+    "hors_compilation": true
   }
 }
