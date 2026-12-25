@@ -81,7 +81,7 @@ function construireSticky(matiereSlug) {
   const m = MATIERES[matiereSlug];
   const pageMatiere = matiereSlug + ".html";
   const prix = m.semestres[0].prix;
-  const sousTitre = m.semestres.length > 1 ? "Fiche S1 ou S2 · accès à vie" : "Fiche complète · accès à vie";
+  const sousTitre = m.semestres.length > 1 ? "Fiche S1 / S2 · accès à vie" : "Fiche complète · accès à vie";
   return `  ${MARQUEUR_STICKY}
   <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
     <div class="sticky-cta-bar__text">
