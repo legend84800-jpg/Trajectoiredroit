@@ -27,13 +27,13 @@
     'cas-pratique-penal-l1-s2': ['b638a00ba4-p002', 'cda01eaee0-p003', '533c4677a4-p004'],
     'cas-pratique-penal-l3-s1': ['6d3c9f21fe-p002', '73c2ba8b78-p003', '09f857c6af-p004']
   };
-  // Les couvertures de L2 portent leur année, celles-ci n'en portent aucune.
+  // Couverture de L2 : [celle de L1, celle de L3]. Chaque photo porte l'année et le semestre de l'édition vendue.
   var COUVERTURES = [
-    [/covers\/fiche-penal-general-l1\.webp/, 'covers/fiche-penal-general.webp'],
-    [/exercices-20260923\/cas-pratique-penal-(?:general-l1|general-l2-s1|l2-s1)\.webp/, 'exercices-20260923/cas-pratique-penal-general.webp'],
-    [/exercices-20260923\/commentaire-arret-penal-l2-s1\.webp/, 'exercices-20260923/commentaire-arret-penal-general.webp'],
-    [/majeures\/penal-l2s1-couleur\.webp/, 'majeures/penal-infraction-couleur.webp'],
-    [/majeures\/penal-l2s2-couleur\.webp/, 'majeures/penal-infraction-peines-couleur.webp']
+    [/covers\/fiche-penal-general-l1\.webp/, 'covers/fiche-penal-general-l1-s2.webp', 'covers/fiche-penal-general-l3-s1.webp'],
+    [/exercices-20260923\/cas-pratique-penal-(?:general-l1|general-l2-s1|l2-s1)\.webp/, 'exercices-20260923/cas-pratique-penal-general-l1-s2.webp', 'exercices-20260923/cas-pratique-penal-general-l3-s1.webp'],
+    [/exercices-20260923\/commentaire-arret-penal-l2-s1\.webp/, 'exercices-20260923/commentaire-arret-penal-l1-s2.webp', 'exercices-20260923/commentaire-arret-penal-l3-s1.webp'],
+    [/majeures\/penal-l2s1-couleur\.webp/, 'majeures/penal-l1s2-infraction-couleur.webp', 'majeures/penal-l3s1-infraction-couleur.webp'],
+    [/majeures\/penal-l2s2-couleur\.webp/, 'majeures/penal-l1s2-couleur.webp', 'majeures/penal-l3s1-couleur.webp']
   ];
   var BLOCS = '.conversion-offer__card, .article-produit-inline, .sticky-cta-bar, .card';
   var ANNEE = /(droit pénal(?: général)?(?: corrigé)?(?: ·)?) L2(?:,? (S|semestre )[12])?(?! ?S?\d)/gi;
@@ -98,13 +98,21 @@
         if (annee === 'L2') return src;
         var fiche = APERCUS[edition('fiche-penal-general-l1')];
         if (/fiche-penal-general-l1\/[^/]*vignette/.test(src)) return A + edition('fiche-penal-general-l1') + '/' + fiche[0] + '.webp';
-        return COUVERTURES.reduce(function (s, c) { return s.replace(c[0], c[1]); }, src);
+        return COUVERTURES.reduce(function (s, c) { return s.replace(c[0], c[annee === 'L1' ? 1 : 2]); }, src);
       });
     });
     [bloc].concat(Array.from(bloc.querySelectorAll('[aria-label],[alt],[data-apercu-title]'))).forEach(function (e) {
       ['aria-label', 'alt', 'data-apercu-title'].forEach(function (nom) { suivreAttribut(e, nom, function (t) { return avecAnnee(t); }); });
     });
     suivreTextes(bloc, ANNEE);
+  }
+
+  // Les pastilles posées sous le titre par scripts/reperes-produits.js suivent l'année choisie.
+  function pastilles(origine) {
+    if (annee === 'L2') return origine;
+    var semestre = LIBELLES[annee].slice(-1);
+    return '<span class="repere repere--' + annee.toLowerCase() + '">' + annee + '</span> ' +
+      '<span class="product__periode repere repere--s' + semestre + '">Semestre ' + semestre + '</span>';
   }
 
   // Les liens « Ajouter au panier » créés par achat.js suivent le bouton d'achat voisin.
@@ -178,6 +186,11 @@
     var achat = bloc.querySelector('[data-tjd-produit]');
     if (texte) texte.appendChild(selecteur());
     else (choix || achat).before(selecteur());
+  });
+  document.querySelectorAll('.reperes').forEach(function (r) {
+    var offre = r.closest('.article-produit-inline, .conversion-offer, .card');
+    if (!offre || r.textContent.trim().slice(0, 2) !== 'L2' || !blocs.some(function (b) { return offre.contains(b); })) return;
+    suivre(function () { return r.innerHTML; }, function (v) { r.innerHTML = v; }, pastilles);
   });
   // L'étiquette, le titre et l'encadré final suivent la même année.
   // Une phrase qui présente une page de cours de L2 reste telle quelle, puisque cette page est bien celle de la L2.

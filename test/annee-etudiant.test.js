@@ -40,7 +40,18 @@ test("les aperçus et les couvertures du choix de l’année existent", () => {
       assert.ok(fs.existsSync(path.join(RACINE, "assets/apercus/editions-20261223", id, page + ".webp")), `${id}, ${page}`);
     }
   }
-  for (const [, image] of script.matchAll(/, '((?:covers|exercices-20260923|majeures)\/[^']+\.webp)'\]/g)) {
+  const couvertures = [...script.matchAll(/, '((?:covers|exercices-20260923|majeures)\/[^']+\.webp)'/g)];
+  assert.equal(couvertures.length, 10);
+  for (const [, image] of couvertures) {
+    assert.match(image, /l1-?s2|l3-?s1/, "la photo porte l'année de l'édition");
     assert.ok(fs.existsSync(path.join(RACINE, "assets", image.startsWith("exercices") ? "covers/" + image : image)), image);
   }
+});
+
+test("les pastilles sous le titre suivent l’année choisie par l’étudiant", () => {
+  const corps = script.match(/function pastilles\(origine\) \{[\s\S]*?\n  \}/)[0];
+  const rendre = (annee) => new Function("annee", "LIBELLES", `${corps}; return pastilles("origine");`)(annee, { L1: "L1 S2", L3: "L3 S1" });
+  assert.equal(rendre("L2"), "origine");
+  assert.match(rendre("L1"), /repere--l1">L1<.*repere--s2">Semestre 2</);
+  assert.match(rendre("L3"), /repere--l3">L3<.*repere--s1">Semestre 1</);
 });
