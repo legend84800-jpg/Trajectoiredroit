@@ -7,11 +7,6 @@ const root=path.join(__dirname,'..');
 const lire=f=>fs.readFileSync(path.join(root,f),'utf8');
 const USER='10000000-0000-4000-8000-000000000001';
 const ID='20000000-0000-4000-8000-000000000001';
-function rapportRelecture(payload,corrections=[]){
-  const extrait=payload.messages[0].content.match(/<document[^>]*>\n([\s\S]*?)\n<\/document>/)?.[1];
-  assert.ok(extrait);
-  return {reperes:[{reference:'Décision de test',points:[{statut:'a_rechercher',enonce:'Le sujet doit être examiné.',extrait}]}],corrections,blocages:[]};
-}
 const res=()=>({headers:{},setHeader(n,v){this.headers[n]=v;},status(c){this.statusCode=c;return this;},json(p){this.payload=p;return this;},end(){}});
 function charger(file,stubs,globals={}){
   if(file==='api/_portalis-generation.js')stubs={
@@ -269,38 +264,24 @@ test('les quinze combinaisons utilisent les budgets et les efforts de la formule
     const jetonsRedaction = compare ? [32000,36000,45000][index] : [22000,28000,41000][index];
     const generation=charger('api/_portalis-generation.js',{'./_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async(name)=>{
       calls.push(name);if(name==='portalis_etat')return{actif:true};if(name==='portalis_reserver')return{code:'reservee',formule};return true;
-    }}},{AbortSignal:{timeout:ms=>{timeouts.push(ms);return undefined;},any:signals=>signals.find(Boolean)},fetch:async(url,options)=>{const p=JSON.parse(options.body);payloads.push(p);headers.push(options.headers);return{ok:true,json:async()=>url.endsWith('count_tokens')?{input_tokens:100}:p.system.includes('# Relecture finale du commentaire comparé')?
-      {stop_reason:'end_turn',content:[{type:'text',text:JSON.stringify(rapportRelecture(p))}],usage:{input_tokens:100,output_tokens:40}}:
+    }}},{AbortSignal:{timeout:ms=>{timeouts.push(ms);return undefined;},any:signals=>signals.find(Boolean)},fetch:async(url,options)=>{const p=JSON.parse(options.body);payloads.push(p);headers.push(options.headers);return{ok:true,json:async()=>url.endsWith('count_tokens')?{input_tokens:100}:
       {stop_reason:'end_turn',content:[{type:'thinking',thinking:'Réflexion privée.'},{type:'text',text:'Une première partie complète pour cet exercice.'},{type:'redacted_thinking',data:'fixture'},{type:'text',text:'Une seconde partie qui termine la réponse.'}],usage:{input_tokens:100,output_tokens:jetonsRedaction}}};}});
     const result=await generation.generer({exercice,demandeId:ID,texte:'Un sujet suffisamment long pour être traité.',formule:'pro',effort:'max',max_tokens:99999},USER);
-    const budgets=compare?[66000,74000,88000]:[42000,48000,68000];
+    const budgets=compare?[46000,54000,68000]:[42000,48000,68000];
     const budget=budgets[index];
     assert.equal(budgetSortie(exercice,formule),budget);
-    if (!compare) assert.equal(payloads.length, 2);
+    assert.equal(payloads.length, 2);
     assert.equal(payloads[1].stream,true);
     assert.equal(payloads[1].model,'claude-sonnet-5-6');
-    assert.equal(payloads[1].output_config.effort,effort);assert.equal(payloads[1].max_tokens,compare?budget-24000:formule==='pro'?48000:budget-4000);
-    if(compare){
-      assert.equal(payloads.length,6);assert.equal(payloads[3].max_tokens,Math.min(20000,budget-jetonsRedaction-10000));
-      assert.equal(payloads[5].max_tokens,20000);assert.match(payloads[5].system,/Dernier contrôle de cohérence/);
-      assert.equal(payloads[3].output_config.effort,'low');assert.equal(payloads[5].output_config.effort,'medium');
-      for(const i of [3,5]){assert.equal(payloads[i].model,'claude-opus-5-5');assert.equal(payloads[i].stream,true);}
-      for(const i of [3,5]){
-        assert.deepEqual(payloads[i].output_config.task_budget,{type:'tokens',total:24000});
-        assert.equal(payloads[i].output_config.format.type,'json_schema');
-        assert.equal(headers[i]['anthropic-beta'],'task-budgets-2026-03-13');
-      }
-      assert.equal(calls.filter(n=>n==='portalis_prolonger_relecture').length,2);
-    }
+    assert.equal(payloads[1].output_config.effort,effort);assert.equal(payloads[1].max_tokens,!compare&&formule==='pro'?48000:budget-4000);
+    assert.ok(payloads.every(p=>p.model==='claude-sonnet-5-6'));
     assert.equal(payloads[1].system,payloads[0].system);assert.deepEqual(payloads[1].messages,payloads[0].messages);
     if(systemes.has(exercice))assert.equal(payloads[1].system,systemes.get(exercice));else systemes.set(exercice,payloads[1].system);
     assert.doesNotMatch(payloads[1].system,/900\s*mots/i);assert.equal(timeouts[0],15000);assert.ok(timeouts[1]>0&&timeouts[1]<=720000);
-    if (compare) assert.ok(timeouts[1]>400000&&timeouts[1]<=480000);
     assert.deepEqual(payloads[0].tools,payloads[1].tools);assert.equal(payloads[1].tools[0].name,'web_search');
     assert.deepEqual(payloads[1].output_config.task_budget, { type: 'tokens', total: 24000 });
     for (const [i, header] of headers.entries()) {
-      const utiliseBudgetIndicatif = i === 1 || (compare && [3, 5].includes(i));
-      assert.equal(header['anthropic-beta'], utiliseBudgetIndicatif ? 'task-budgets-2026-03-13' : undefined);
+      assert.equal(header['anthropic-beta'], i === 1 ? 'task-budgets-2026-03-13' : undefined);
     }
     assert.deepEqual(payloads[1].tools[0].allowed_domains,compare?require('../api/_portalis-web').DOMAINES_JURIDIQUES:undefined);
     assert.equal(result.reponse,'Une première partie complète pour cet exercice.\n\nUne seconde partie qui termine la réponse.');
@@ -308,107 +289,6 @@ test('les quinze combinaisons utilisent les budgets et les efforts de la formule
   });
   assert.throws(()=>budgetSortie('inconnu','pro'),{message:'configuration_budget'});
   assert.throws(()=>budgetSortie('cas','inconnu'),{message:'configuration_budget'});
-});
-test('les deux relectures corrigent successivement la copie avant un seul débit et cumulent les usages',async()=>{
-  const calls=[],payloads=[];
-  const brouillon='Les juges ont déjà renvoyé l’affaire. Le vendeur doit encore obtenir le renvoi.';
-  const generation=charger('api/_portalis-generation.js',{'./_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async(nom,args)=>{
-    calls.push({nom,args});if(nom==='portalis_etat')return{actif:true};if(nom==='portalis_reserver')return{code:'reservee',formule:'portalis'};return true;
-  }}},{fetch:async(url,options)=>{
-    const p=JSON.parse(options.body);payloads.push(p);
-    return{ok:true,json:async()=>url.endsWith('count_tokens')?{input_tokens:100}:
-      p.system.includes('# Relecture finale du commentaire comparé')?{stop_reason:'end_turn',content:[{type:'text',text:JSON.stringify(rapportRelecture(p,p.system.includes('Dernier contrôle de cohérence')?
-        [{avant:'Les juges ont déjà renvoyé l’affaire.',apres:'La Cour a renvoyé l’affaire devant le juge compétent.'}]:
-        [{avant:'Le vendeur doit encore obtenir le renvoi.',apres:'Le juge de renvoi doit encore statuer sur la demande du vendeur.'}]))}],usage:{input_tokens:200,output_tokens:70}}:
-      {stop_reason:'end_turn',content:[{type:'text',text:brouillon}],usage:{input_tokens:100,output_tokens:300}}};
-  }});
-  const resultat=await generation.generer({exercice:'commentaire-compare',demandeId:ID,texte:'Les textes de deux décisions suffisamment longs pour ce test.'},USER);
-  assert.equal(calls.filter(c=>c.nom==='portalis_reserver').length,1);assert.equal(calls.filter(c=>c.nom==='portalis_terminer').length,1);
-  assert.ok(!calls.some(c=>c.nom==='portalis_echouer'));assert.match(resultat.reponse,/doit encore statuer sur la demande/);assert.doesNotMatch(resultat.reponse,/obtenir le renvoi/);
-  assert.match(resultat.reponse,/La Cour a renvoyé/);assert.match(payloads[5].messages[0].content,/Le juge de renvoi doit encore statuer/);
-  assert.match(payloads[3].messages[0].content,/<copie_a_relire>/);assert.doesNotMatch(payloads[3].messages[0].content,/<corpus_pedagogique>/);
-  const terme=calls.find(c=>c.nom==='portalis_terminer').args;assert.equal(terme.p_reponse,resultat.reponse);assert.equal(terme.p_entree,500);assert.equal(terme.p_sortie,440);
-});
-test('un commentaire Pro dépassant 18 000 jetons termine ses deux relectures dans le budget de la formule',async()=>{
-  const calls=[];let redactions=0,relectures=0;
-  const generation=charger('api/_portalis-generation.js',{'./_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async(nom,args)=>{
-    calls.push({nom,args});if(nom==='portalis_etat')return{actif:true};if(nom==='portalis_reserver')return{code:'reservee',formule:'pro'};return true;
-  }}},{fetch:async(url,options)=>{
-    const p=JSON.parse(options.body);
-    if(url.endsWith('count_tokens'))return new Response(JSON.stringify({input_tokens:100}));
-    const revue=p.system.includes('# Relecture finale du commentaire comparé');
-    if(revue)relectures++;else redactions++;
-    return new Response(JSON.stringify({stop_reason:!revue&&p.max_tokens<19000?'max_tokens':'end_turn',
-      content:[{type:'text',text:revue?JSON.stringify(rapportRelecture(p)):'Le commentaire complet conserve la comparaison des deux décisions.'}],
-      usage:{input_tokens:100,output_tokens:revue?300:19000}}));
-  }});
-  const r=await generation.generer({demandeId:ID,exercice:'commentaire-compare',texte:'Deux décisions de justice sont fournies pour ce commentaire.',documents:[]},USER);
-  assert.match(r.reponse,/commentaire complet/);assert.equal(redactions,1);assert.equal(relectures,2);
-  assert.equal(calls.filter(c=>c.nom==='portalis_terminer').length,1);assert.ok(!calls.some(c=>c.nom==='portalis_echouer'));
-  assert.equal(calls.find(c=>c.nom==='portalis_terminer').args.p_sortie,19600);
-});
-test('une relecture reprise termine les deux contrôles avec un seul débit et tous les usages',async()=>{
-  const calls=[];let relectures=0;
-  const generation=charger('api/_portalis-generation.js',{'./_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async(nom,args)=>{
-    calls.push({nom,args});if(nom==='portalis_etat')return{actif:true};if(nom==='portalis_reserver')return{code:'reservee',formule:'pro'};return true;
-  }}},{fetch:async(url,options)=>{
-    const p=JSON.parse(options.body);
-    if(url.endsWith('count_tokens'))return new Response(JSON.stringify({input_tokens:100}));
-    const revue=p.system.includes('# Relecture finale du commentaire comparé');
-    const rapport=revue?rapportRelecture(p):null;
-    if(revue&&++relectures===1)rapport.blocages=['Le passage doit recevoir une correction avant sa livraison.'];
-    return new Response(JSON.stringify({stop_reason:'end_turn',content:[{type:'text',text:revue?JSON.stringify(rapport):'Un commentaire complet qui conserve les décisions du dossier.'}],usage:{input_tokens:100,output_tokens:revue?100:300}}));
-  }});
-  await generation.generer({demandeId:ID,exercice:'commentaire-compare',texte:'Deux décisions de justice sont fournies pour ce commentaire.',documents:[]},USER);
-  assert.equal(relectures,3);
-  assert.equal(calls.filter(c=>c.nom==='portalis_reserver').length,1);
-  assert.equal(calls.filter(c=>c.nom==='portalis_terminer').length,1);
-  assert.ok(!calls.some(c=>c.nom==='portalis_echouer'));
-  const termine=calls.find(c=>c.nom==='portalis_terminer').args;
-  assert.equal(termine.p_entree,400);assert.equal(termine.p_sortie,600);
-});
-test('une relecture inachevée restitue le crédit sans enregistrer le premier texte',async()=>{
-  const calls=[];
-  const generation=charger('api/_portalis-generation.js',{'./_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async nom=>{
-    calls.push(nom);if(nom==='portalis_etat')return{actif:true};if(nom==='portalis_reserver')return{code:'reservee',formule:'pro'};return true;
-  }}},{fetch:async(url,options)=>{
-    const p=JSON.parse(options.body);
-    return{ok:true,json:async()=>url.endsWith('count_tokens')?{input_tokens:100}:
-      p.system.includes('# Relecture finale du commentaire comparé')?{stop_reason:'max_tokens',content:[{type:'text',text:'{"corrections":['}],usage:{input_tokens:100,output_tokens:100}}:
-      {stop_reason:'end_turn',content:[{type:'text',text:'Un premier texte qui attend encore sa vérification.'}],usage:{input_tokens:100,output_tokens:300}}};
-  }});
-  await assert.rejects(generation.generer({exercice:'commentaire-compare',demandeId:ID,texte:'Les textes de deux décisions suffisamment longs pour ce test.'},USER),{code:'generation_echouee'});
-  assert.equal(calls.filter(n=>n==='portalis_reserver').length,1);assert.equal(calls.filter(n=>n==='portalis_echouer').length,1);assert.ok(!calls.includes('portalis_terminer'));
-});
-test('un extrait inventé dans la relecture restitue le crédit et garde la copie hors affichage',async()=>{
-  const calls=[];
-  const generation=charger('api/_portalis-generation.js',{'./_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async nom=>{
-    calls.push(nom);if(nom==='portalis_etat')return{actif:true};if(nom==='portalis_reserver')return{code:'reservee',formule:'portalis'};return true;
-  }}},{fetch:async(url,options)=>{
-    const p=JSON.parse(options.body),relecture=p.system.includes('# Relecture finale du commentaire comparé');
-    const rapport=relecture?rapportRelecture(p):null;
-    if(rapport)rapport.reperes[0].points[0].extrait='Un extrait inventé qui apparaît seulement dans la copie.';
-    return{ok:true,json:async()=>url.endsWith('count_tokens')?{input_tokens:100}:{stop_reason:'end_turn',content:[{type:'text',text:rapport?JSON.stringify(rapport):'Une copie initiale qui attend encore sa relecture.'}],usage:{input_tokens:100,output_tokens:300}}};
-  }});
-  await assert.rejects(generation.generer({exercice:'commentaire-compare',demandeId:ID,texte:'Les textes de deux décisions suffisamment longs pour ce test.'},USER),{code:'generation_echouee'});
-  assert.equal(calls.filter(n=>n==='portalis_echouer').length,1);assert.ok(!calls.includes('portalis_terminer'));
-});
-test('un dernier contrôle interrompu restitue le crédit même après une première relecture terminée',async()=>{
-  const calls=[];
-  let relectures=0;
-  const generation=charger('api/_portalis-generation.js',{'./_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async nom=>{
-    calls.push(nom);if(nom==='portalis_etat')return{actif:true};if(nom==='portalis_reserver')return{code:'reservee',formule:'classique'};return true;
-  }}},{fetch:async(url,options)=>{
-    const p=JSON.parse(options.body);
-    if(url.endsWith('count_tokens'))return{ok:true,json:async()=>({input_tokens:100})};
-    const relecture=p.system.includes('# Relecture finale du commentaire comparé');
-    if(relecture)relectures++;
-    return{ok:true,json:async()=>({stop_reason:p.system.includes('Dernier contrôle de cohérence')?'max_tokens':'end_turn',
-      content:[{type:'text',text:relecture?JSON.stringify(rapportRelecture(p)):'Une copie qui doit encore recevoir ses deux contrôles.'}],usage:{input_tokens:100,output_tokens:100}})};
-  }});
-  await assert.rejects(generation.generer({exercice:'commentaire-compare',demandeId:ID,texte:'Les textes de deux décisions suffisamment longs pour ce test.'},USER),{code:'generation_echouee'});
-  assert.equal(relectures,3);assert.equal(calls.filter(n=>n==='portalis_prolonger_relecture').length,2);
-  assert.equal(calls.filter(n=>n==='portalis_echouer').length,1);assert.ok(!calls.includes('portalis_terminer'));
 });
 test('le dossier conserve les documents dans l’ordre demandé, les pages connues et la date UTC',async()=>{
   const id2='20000000-0000-4000-8000-000000000002';

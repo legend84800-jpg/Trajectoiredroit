@@ -1,5 +1,5 @@
 const {createHash,createHmac}=require('node:crypto');
-const {MODELE_RELECTURE}=require('./_portalis-config');
+const {MODELE}=require('./_portalis-config');
 const {retirerEvaluation} = require('./_portalis-correction');
 const {sha256:version}=require('./_portalis-skills-manifest.json');
 
@@ -216,7 +216,7 @@ async function relireEtVerifier(appeler,{reponse,sansRelecture=false,mesurer=fal
     const budgetRelecture = Math.max(16000, Math.ceil(longueur / 2) + 10000);
     const format = lecture ? lecture.format : reprise ? FORMAT_REPRISE : note ? FORMAT_CORRECTION : null;
     const resultat=await appeler('',{
-      model:MODELE_RELECTURE,stream:true,thinking:{type:'adaptive'},
+      model:MODELE,stream:true,thinking:{type:'adaptive'},
       output_config: { effort: reprise ? 'medium' : 'low', ...(format ? { format } : {}) },
       system:[{type:'text',text:system,cache_control:{type:'ephemeral'}}],
       messages:[{role:'user',content:message}],

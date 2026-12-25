@@ -7,13 +7,12 @@ const FORMULES = Object.freeze({
 });
 const ABONNEMENTS_OUVERTS = true;
 const MODELE = "claude-sonnet-5-6";
-const MODELE_RELECTURE = "claude-opus-5-5";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 function formuleValide(v) { return typeof v === "string" && Object.hasOwn(FORMULES, v); }
 const EXERCICES_CREATION = Object.freeze(['fiche-detaillee', 'fiche-complete', 'sujets']);
 const PLAFONDS_REDACTION = Object.freeze({ portalis:42000, classique:48000, pro:68000 });
 const PLAFONDS_CORRECTION = Object.freeze({ portalis:42000, classique:48000, pro:60000 });
-const PLAFONDS_COMPARAISON = Object.freeze({ portalis:66000, classique:74000, pro:88000 });
+const PLAFONDS_COMPARAISON = Object.freeze({ portalis:46000, classique:54000, pro:68000 });
 function budgetSortie(exercice,formule,mode='rediger') {
   const creation=EXERCICES_CREATION.includes(exercice);
   if (!formuleValide(formule)||(!creation&&!['fiche','commentaire','commentaire-compare','cas','dissertation'].includes(exercice))) throw new Error('configuration_budget');
@@ -25,4 +24,4 @@ function configurationPublique() {
   return {abonnementsOuverts:ABONNEMENTS_OUVERTS,limites:{jetonsEleve:LIMITES.jetonsEleve,jetonsEntreeTotal:LIMITES.jetonsEntreeTotal,documents:LIMITES.documents,reponses:LIMITES.reponses,caracteres:LIMITES.caracteres,pages:LIMITES.pages,octetsPDF:LIMITES.octetsPDF},
     formules:Object.fromEntries(Object.entries(FORMULES).map(([code,p])=>[code,{nom:p.nom,prix:p.prix,recharges:p.recharges}]))};
 }
-module.exports = { ABONNEMENTS_OUVERTS, LIMITES, FORMULES, MODELE, MODELE_RELECTURE, UUID, EXERCICES_CREATION, formuleValide, budgetSortie, configurationPublique };
+module.exports = { ABONNEMENTS_OUVERTS, LIMITES, FORMULES, MODELE, UUID, EXERCICES_CREATION, formuleValide, budgetSortie, configurationPublique };

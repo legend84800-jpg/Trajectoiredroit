@@ -3,7 +3,7 @@ const {dimensionner,consigneVolume}=require('./_portalis-volume');
 const controleLocal=require('./_portalis-controle');
 const {createHash}=require('node:crypto');
 const {Worker}=require('node:worker_threads');
-const {LIMITES,FORMULES,MODELE,MODELE_RELECTURE,UUID,EXERCICES_CREATION,budgetSortie}=require('./_portalis-config');
+const {LIMITES,FORMULES,MODELE,UUID,EXERCICES_CREATION,budgetSortie}=require('./_portalis-config');
 const {ErreurPortalis,service,rpc,documents,retirerObjet}=require('./_portalis-store');
 const {profil,methodeCompilee,systemeEnCache}=require('./_portalis-contexte');
 const METHODES=require('./_portalis-methodes');
@@ -14,7 +14,6 @@ const {rechercher,formaterCorpus,limiterSelection}=require('./_portalis-corpus')
 const methodeEtapes=require('./_portalis-etapes');
 const {outilsRecherche,bibliographie,genererAvecRecherche,DOMAINES_JURIDIQUES,DELAI_TOTAL=720000}=require('./_portalis-web');
 const {maintenirReservation}=require('./_portalis-reservation');
-const {relire}=require('./_portalis-relecture');
 const {lireReponse}=require('./_portalis-anthropic');
 const correctionCopie=require('./_portalis-correction');
 const {retrouverDecisions,formaterSources}=require('./_portalis-decisions');
@@ -303,7 +302,7 @@ async function generer(body,user) {
       etape='redaction';tracer();
     }
     const plan=FORMULES[reservation.formule];
-    const corriger=preparation.mode==='corriger',compare=body.exercice==='commentaire-compare',relecture=compare,pro=reservation.formule==='pro',budget=budgetSortie(body.exercice,reservation.formule,preparation.mode);
+    const corriger=preparation.mode==='corriger',compare=body.exercice==='commentaire-compare',pro=reservation.formule==='pro',budget=budgetSortie(body.exercice,reservation.formule,preparation.mode);
     const messages=preparation.messages;
     // Le raisonnement et la copie partagent le plafond de sortie.
     const outputConfig = { effort: plan.effort };
@@ -314,11 +313,10 @@ async function generer(body,user) {
     } else if (!corriger || compare) {
       outputConfig.task_budget = { type: 'tokens', total: 24000 };
     }
-    const plafondRedaction = relecture ? budget - 20000 - usageRecherche.output_tokens : budget;
-    const reserveReprise = pro && !relecture ? 20000 : 0;
+    const plafondRedaction = budget - usageRecherche.output_tokens;
+    const reserveReprise = pro && !compare ? 20000 : 0;
     const plafondAppel = plafondRedaction - (reserveReprise || (!corriger || compare ? 4000 : 0));
     if(preparation.volume)console.log?.('Portalis volume adapté',{demandeId:body.demandeId,nb:preparation.volume.nb});
-    const delaiRedaction = compare ? 480000 : relecture ? 400000 : DELAI_TOTAL;
     const resultat = await genererAvecRecherche(appeler, {
       model: MODELE,
       system: systemeEnCache(preparation),
@@ -328,7 +326,7 @@ async function generer(body,user) {
       thinking: { type: 'adaptive' },
       output_config: outputConfig,
     }, {
-      timeoutMs: Math.max(1, Math.min(delaiRedaction, DELAI_TOTAL - (Date.now() - debut))),
+      timeoutMs: Math.max(1, DELAI_TOTAL - (Date.now() - debut)),
       annexer:true,
       ...recherche(preparation),
       budgetTotal: plafondRedaction,
@@ -351,26 +349,6 @@ async function generer(body,user) {
     }
     const references=(resultat.sources||[]).map((s,i)=>`<reference_consultee numero="${i+1}">\n${s.url}\n${s.titre}\n${s.texte}\n</reference_consultee>`).join('\n\n');
     const sourcesVerifiees=references?'\n\n<references_consultees>\n'+references+'\n</references_consultees>':'';
-    const dossierRelecture=preparation.pieces+sourcesVerifiees;
-    if(compare){
-      for(const finale of [false,true]){
-        etape=finale?'controle_final':'relecture';tracer();garde.verifier();
-        if(!await rpc('portalis_prolonger_relecture',{p_user:user,p_id:body.demandeId}))throw Error('reservation_expiree');
-        const revue=await relire(appeler,{message:dossierRelecture,copie:reponse,modele:MODELE_RELECTURE,methode:preparation.methodeProjet,
-          budget:Math.min(20000,budget-resultat.usage.output_tokens-(finale?0:10000)),
-          effort:finale?'medium':'low',timeoutMs:Math.min(180000,DELAI_TOTAL-(Date.now()-debut)),finale,
-          ...(corriger?{consignes:correctionCopie.consignesRelecture(METHODES[body.exercice],finale,body.exercice),format:finale?correctionCopie.SCHEMA_RAPPORT:correctionCopie.SCHEMA_PREMIERE_RELECTURE,
-            ...(finale?{verifierRapport:(rapport,texte)=>{correctionCopie.verifierCitations(texte,preparation.sourcesCopie);correctionCopie.verifierEvaluation(rapport.evaluation,preparation.sourcesSujet);}}:{})}:{})});
-        reponse=corriger?correctionCopie.retirerEvaluation(revue.reponse):revue.reponse;
-        if(corriger&&finale)evaluation=revue.evaluation;
-        for(const cle of ['input_tokens','output_tokens']){
-          const nombre=revue.usage?.[cle];
-          if(!Number.isInteger(nombre)||nombre<0)throw Error('usage_relecture');
-          resultat.usage[cle]+=nombre;
-        }
-        if(resultat.usage.output_tokens>budget)throw Error('reponse_incomplete');
-      }
-    }
     const note = corriger ? correctionCopie.preparerRelectureEvaluation(evaluation, preparation.sourcesSujet) : undefined;
     const titresSeuls=methodeEtapes.planSeul(body.exercice,corriger,body.question);
     if(titresSeuls)reponse=methodeEtapes.extrairePlan(reponse);
@@ -412,10 +390,10 @@ async function generer(body,user) {
       return '';
     }:verifierUnitaire;
     const controle=await relireEtVerifier(appeler,{
-      sansRelecture:!compare,
+      sansRelecture:true,
       reponse,style:preparation.style,dossier:preparation.piecesControle+sourcesVerifiees,dossierReprise:preparation.pieces+sourcesVerifiees,annexes,note,
       consigne:[preparation.consigneEtapes,consigne,preparation.dissertationComplete&&PLAN_DISSERTATION,preparation.methodeProjet].filter(Boolean).join('\n\n'),
-      etapes:!compare?preparation.etapes:undefined,verifierStructure,
+      verifierStructure,
     });
     reponse=controle.reponse;
     for(const cle of ['input_tokens','output_tokens'])resultat.usage[cle]+=controle.usage[cle];

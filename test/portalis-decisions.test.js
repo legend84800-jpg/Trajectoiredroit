@@ -32,19 +32,18 @@ test('la recherche reprend les blocs signés puis utilise les textes récupéré
 });
 const METHODE_PROJET='Instructions du projet ChatGPT de test.';
 function charger({rechercheErreur=false,dejaTerminee=false}={}){
-  const calls=[],relectures=[],controles=[],requetes=[],fichier=path.join(__dirname,'../api/_portalis-generation.js'),real=require('node:module').createRequire(fichier),module={exports:{}};
+  const calls=[],controles=[],requetes=[],fichier=path.join(__dirname,'../api/_portalis-generation.js'),real=require('node:module').createRequire(fichier),module={exports:{}};
   const stubs={
     './_portalis-skills':{chargerMethode:async exercice=>({system:exercice==='commentaire-compare'?METHODE_PROJET:'',style:'',methodeProjet:exercice==='commentaire-compare'?METHODE_PROJET:''})},
     './_portalis-redaction':{relireEtVerifier:async(_,{reponse,annexes='',consigne})=>{controles.push(consigne);return{reponse:reponse+annexes,usage:{input_tokens:0,output_tokens:0}};}},
     './_portalis-store':{...real('./_portalis-store'),documents:async()=>[],rpc:async(n,args)=>{calls.push({n,args});if(n==='portalis_etat')return{actif:true,restant:59};if(n==='portalis_reserver')return dejaTerminee?{code:'deja_terminee',reponse:'La réponse déjà préparée.'}:{code:'reservee',formule:'pro'};return true;}},
     './_portalis-corpus':{...real('./_portalis-corpus'),rechercher:async()=>({version:'test',passages:[]})},
-    './_portalis-decisions':{...decisions,retrouverDecisions:async()=>{calls.push({n:'recherche'});if(rechercheErreur)throw new (real('./_portalis-store').ErreurPortalis)('arrets_introuvables','Précise les dates.',422);return{decisions:decisions.selectionner(selection,pages,2),usage:{input_tokens:700,output_tokens:200}};}},
-    './_portalis-relecture':{relire:async(_,params)=>{relectures.push(params);return{reponse:params.copie,usage:{input_tokens:500,output_tokens:100}};}}
+    './_portalis-decisions':{...decisions,retrouverDecisions:async()=>{calls.push({n:'recherche'});if(rechercheErreur)throw new (real('./_portalis-store').ErreurPortalis)('arrets_introuvables','Précise les dates.',422);return{decisions:decisions.selectionner(selection,pages,2),usage:{input_tokens:700,output_tokens:200}};}}
   };
   const requireStub=n=>Object.hasOwn(stubs,n)?stubs[n]:real(n);requireStub.resolve=real.resolve;
   const fetch=async(url,options)=>{requetes.push(JSON.parse(options.body));return{ok:true,json:async()=>url.endsWith('count_tokens')?{input_tokens:1000}:{stop_reason:'end_turn',content:[{type:'web_fetch_tool_result',tool_use_id:'article',content:{type:'web_fetch_result',url:'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032040841',content:{type:'document',source:{type:'text',data:article}}}},{type:'text',text:'Le commentaire rédigé compare les deux décisions du sujet.'}],usage:{input_tokens:1000,output_tokens:300}}};};
   vm.runInNewContext(fs.readFileSync(fichier,'utf8'),{module,require:requireStub,Buffer,AbortSignal,setTimeout,clearTimeout,URLSearchParams,console:{log(){},error(){}},process:{env:{ANTHROPIC_API_KEY:'fixture'}},fetch});
-  return{g:module.exports,calls,relectures,controles,requetes};
+  return{g:module.exports,calls,controles,requetes};
 }
 const demande=()=>({exercice:'commentaire-compare',demandeId:ID,arrets:['Poussin','Fragonard']});
 test('deux noms courts suffisent et les autres exercices gardent leurs conditions',async()=>{
@@ -57,18 +56,16 @@ test('deux noms courts suffisent et les autres exercices gardent leurs condition
   assert.equal(interface.volumeDemande({mode:'corriger',arrets:['Poussin','Fragonard']}).complet,false);
   assert.equal(interface.construireDemande(demande()).arrets,undefined);
 });
-test('la recherche et les deux relectures utilisent une réservation et enregistrent tous leurs usages',async()=>{
-  const {g,calls,relectures,controles,requetes}=charger();const result=await g.generer(demande(),USER);
+test('la recherche et la rédaction utilisent une réservation et enregistrent tous leurs usages',async()=>{
+  const {g,calls,controles,requetes}=charger();const result=await g.generer(demande(),USER);
   assert.equal(calls.filter(c=>c.n==='portalis_reserver').length,1);assert.equal(calls.filter(c=>c.n==='portalis_terminer').length,1);
-  assert.equal(relectures.length,2);
   assert.ok(requetes.some(r=>r.stream&&r.system.includes(METHODE_PROJET)));
   assert.ok(controles[0].endsWith(METHODE_PROJET));
-  for(const r of relectures){assert.equal(r.methode,METHODE_PROJET);for(const texte of textes)assert.ok(r.message.includes(texte));assert.ok(r.message.includes(article));assert.ok(r.message.includes('LEGIARTI000032040841'));}
-  const args=calls.find(c=>c.n==='portalis_terminer').args;assert.equal(args.p_entree,2700);assert.equal(args.p_sortie,700);
+  const args=calls.find(c=>c.n==='portalis_terminer').args;assert.equal(args.p_entree,1700);assert.equal(args.p_sortie,500);
   assert.match(result.reponse,/## Arrêts retrouvés/);assert.ok(result.reponse.includes(urls[0]));assert.ok(result.reponse.includes(urls[1]));
 });
 test('une recherche incomplète rend le crédit et une demande déjà terminée ne relance aucune recherche',async()=>{
   const echec=charger({rechercheErreur:true});await assert.rejects(echec.g.generer(demande(),USER),{code:'arrets_introuvables'});
-  assert.equal(echec.calls.filter(c=>c.n==='portalis_echouer').length,1);assert.ok(!echec.calls.some(c=>c.n==='portalis_terminer'));assert.equal(echec.relectures.length,0);
+  assert.equal(echec.calls.filter(c=>c.n==='portalis_echouer').length,1);assert.ok(!echec.calls.some(c=>c.n==='portalis_terminer'));
   const repetition=charger({dejaTerminee:true});assert.equal((await repetition.g.generer(demande(),USER)).reponse,'La réponse déjà préparée.');assert.ok(!repetition.calls.some(c=>c.n==='recherche'));
 });
