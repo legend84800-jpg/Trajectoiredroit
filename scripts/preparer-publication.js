@@ -31,6 +31,12 @@ function ajouterPastillesCatalogue(html) {
   });
 }
 
+// Le symbole € reste sur la même ligne que le prix dans les boutons.
+function lierPrixBoutons(html) {
+  return html.replace(/<(button|a)\b[^>]*\bclass="[^"]*\bbtn\b[^"]*"[^>]*>[\s\S]*?<\/\1>/g, bouton =>
+    bouton.replace(/>[^<]+/g, texte => texte.replace(/(\d) €/g, '$1\u00a0€')));
+}
+
 function preciserOffres(html) {
   const formulaires = html.replace(/<div\b[^>]*data-tjd-pdf-offert="(?:exercice|matiere)"[^>]*>/g, bloc => {
     if (bloc.includes('data-tjd-pdf-offert="matiere"')) {
@@ -128,7 +134,7 @@ function preparerPublication(racine = path.resolve(__dirname, '..')) {
         ? htmlVersionne.replace(/<\/head>/i, balisesPromotion + '</head>')
         : htmlVersionne;
       const htmlAvecPlans = ajouterPlansProduits(encartPortalisArticle(relatif, htmlAvecPromotion), relatif);
-      fs.writeFileSync(destination, ajouterPastillesCatalogue(preciserOffres(htmlAvecPlans)));
+      fs.writeFileSync(destination, lierPrixBoutons(ajouterPastillesCatalogue(preciserOffres(htmlAvecPlans))));
     } else if (relatif === 'assets/data/saison.json' && scriptPromotion) {
       const saison = JSON.parse(fs.readFileSync(source, 'utf8'));
       if (saison.offre_partiels) {

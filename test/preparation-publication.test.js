@@ -171,3 +171,11 @@ test('Vercel sert la sortie publique et garde les fonctions natives à la racine
   assert.ok(config.functions['api/personnaliser-pdf.py']);
   assert.equal(fs.existsSync(path.join(__dirname, '../api/create-checkout.js')), true);
 });
+
+test('le symbole euro reste collé au prix dans les boutons, jamais dans les attributs ni la prose', (t) => {
+  const p = projet(t);
+  p.ecrire('cours.html', '<p>Prix 9,99 €</p><button class="btn product__cta" data-prix="14,99 €">Acheter · <b>14,99 €</b></button><a class="btn" href="/x">Voir · 5 €</a>');
+  const { sortie } = preparerPublication(p.racine);
+  assert.equal(fs.readFileSync(path.join(sortie, 'cours.html'), 'utf8'),
+    '<p>Prix 9,99 €</p><button class="btn product__cta" data-prix="14,99 €">Acheter · <b>14,99\u00a0€</b></button><a class="btn" href="/x">Voir · 5\u00a0€</a>');
+});

@@ -739,7 +739,7 @@
       var prefixe = texteBase.replace(/[\d]+[,.]?\d{0,2}\s*€\s*$/, '').replace(/[·\-–:]\s*$/, '').trim();
       checkbox.addEventListener('change', function () {
         var total = prixBaseCentimes + (checkbox.checked ? prixBumpCentimes : 0);
-        btn.textContent = prefixe + ' · ' + centimesVersEuro(total);
+        btn.textContent = prefixe + ' · ' + centimesVersEuro(total).replace(' ', '\u00a0');
       });
     });
   }
