@@ -24,8 +24,8 @@
     'fiche-penal-general-l3-s1': ['6b205f953e-p049', 'b8a929c396-p059'],
     'cas-pratique-penal-general-l1-s2': ['355407f105-p003', 'a8e2af9143-p004', '55936d48bf-p009'],
     'cas-pratique-penal-general-l3-s1': ['88149d3aa6-p003', 'af9c7514d9-p004', '57578a9aac-p009'],
-    'cas-pratique-penal-l1-s2': ['b638a00ba4-p002', 'cda01eaee0-p003', '533c4677a4-p004'],
-    'cas-pratique-penal-l3-s1': ['6d3c9f21fe-p002', '73c2ba8b78-p003', '09f857c6af-p004']
+    'cas-pratique-penal-l1-s2': ['60aca7edd8-p003', '39eaf6142b-p004', 'c67df257a7-p005'],
+    'cas-pratique-penal-l3-s1': ['4488e5a81a-p003', 'bfde1f4362-p004', '0c3322f342-p005']
   };
   // Couverture de L2 : [celle de L1, celle de L3]. Chaque photo porte l'année et le semestre de l'édition vendue.
   var COUVERTURES = [
