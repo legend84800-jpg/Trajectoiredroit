@@ -111,7 +111,7 @@ test("la page dédiée montre seulement les cinq packs en vente et leurs ressour
       const totalUnitaire = pack.inclus.reduce((total, reference) => total + PRODUITS[reference].prix, 0);
       const totalAffiche = `${(totalUnitaire / 100).toFixed(2).replace(".", ",")} €`;
       const pourcentage = Math.round((totalUnitaire - DEFINITIONS[id].prix) / totalUnitaire * 100);
-      assert.ok(carte.includes(`class="ultra-card__comparison">Total à l’unité : <span class="ultra-card__unit-total">${totalAffiche}</span></span>`), id);
+      assert.ok(carte.includes(`class="ultra-card__comparison"><span class="ultra-card__unit-total">${totalAffiche}</span></span>`), id);
       assert.ok(carte.includes(`class="ultra-card__saving">${pourcentage} % d’économie</span>`), id);
       assert.ok(carte.includes(`class="ultra-card__price">${prixAffiche}</span>`), id);
       const echeances = [...carte.matchAll(/<button\b[^>]*class="ultra-card__split-btn" data-tjd-produit="([^"]+)" data-tjd-echeances="([23])">([^<]+)<\/button>/g)];
