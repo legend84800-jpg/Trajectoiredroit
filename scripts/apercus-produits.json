@@ -7782,15 +7782,15 @@
       }
     },
     "cas-pratique-biens-l2": {
-      "sha256": "1b449e86119393296ccf5ec3587e4750a1200b40811eeb76e6c69402ab5eff75",
+      "sha256": "968df5a53266ebdde291d85b85d2cf70ba7a17f0c14c3ae2f5613f96da42aa7e",
       "pages_pdf": 96,
       "famille": "recueils",
       "fichier_pdf": "cas-pratique-biens-l2.pdf",
       "images": [
-        "assets/apercus/recueils-20261115/cas-pratique-biens-l2/1b449e861193-p001.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-biens-l2/1b449e861193-p002.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-biens-l2/1b449e861193-p003.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-biens-l2/1b449e861193-p005.webp"
+        "assets/apercus/recueils-20261115/cas-pratique-biens-l2/968df5a53266-p001.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-biens-l2/968df5a53266-p002.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-biens-l2/968df5a53266-p003.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-biens-l2/968df5a53266-p005.webp"
       ],
       "pages_images": [
         1,
@@ -7801,10 +7801,10 @@
       "variantes": [
         {
           "avant": [
-            "assets/apercus/recueils-20261115/cas-pratique-biens-l2/1b449e861193-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-biens-l2/1b449e861193-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-biens-l2/1b449e861193-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-biens-l2/1b449e861193-p005.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-biens-l2/968df5a53266-p001.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-biens-l2/968df5a53266-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-biens-l2/968df5a53266-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-biens-l2/968df5a53266-p005.webp"
           ],
           "pages": [
             1,
@@ -7813,15 +7813,15 @@
             5
           ],
           "images": [
-            "assets/apercus/recueils-20261115/cas-pratique-biens-l2/1b449e861193-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-biens-l2/1b449e861193-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-biens-l2/1b449e861193-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-biens-l2/1b449e861193-p005.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-biens-l2/968df5a53266-p001.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-biens-l2/968df5a53266-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-biens-l2/968df5a53266-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-biens-l2/968df5a53266-p005.webp"
           ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/recueils-20261115/cas-pratique-biens-l2/1b449e861193-p001.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-biens-l2/968df5a53266-p001.webp": {
           "page_pdf": 1,
           "sha256_image": "1ed942dedb4c4b7c985c971a927e01560a5628715841e3ae05baaefd0208fa3d",
           "dimensions": [
@@ -7829,7 +7829,7 @@
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-biens-l2/1b449e861193-p002.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-biens-l2/968df5a53266-p002.webp": {
           "page_pdf": 2,
           "sha256_image": "02e8fc3f8d18f658ab222dda609a68f29c1a190fcad93e683f1e82091a9757ad",
           "dimensions": [
@@ -7837,7 +7837,7 @@
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-biens-l2/1b449e861193-p003.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-biens-l2/968df5a53266-p003.webp": {
           "page_pdf": 3,
           "sha256_image": "ec6b1e2bd783445480edc02b9f8237ba4404621c4aceed82fd4bf39163263f8e",
           "dimensions": [
@@ -7845,9 +7845,9 @@
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-biens-l2/1b449e861193-p005.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-biens-l2/968df5a53266-p005.webp": {
           "page_pdf": 5,
-          "sha256_image": "a5602361423e3128ca17d16d8ddd33dd5927280a3002e6f0816607b65c011b86",
+          "sha256_image": "17509ac2f15b327d5757b32e6cd5e00f43b1d352f945ebfc562571de28e514f9",
           "dimensions": [
             1429,
             2021
