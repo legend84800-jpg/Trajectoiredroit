@@ -24,8 +24,8 @@
     'fiche-penal-general-l3-s1': ['6b205f953e-p049', 'b8a929c396-p059'],
     'cas-pratique-penal-general-l1-s2': ['5d142c61c6-p002', '9196228ba5-p003', 'e012b02843-p007'],
     'cas-pratique-penal-general-l3-s1': ['518dfc87a1-p002', '1d51fc88a3-p003', '6238c84796-p007'],
-    'cas-pratique-penal-l1-s2': ['9723e2dbad-p002', 'c12932ff4a-p003', '8548af3b3a-p004'],
-    'cas-pratique-penal-l3-s1': ['7e7bc43b35-p002', 'be4e5b319e-p003', 'd12c157d57-p004']
+    'cas-pratique-penal-l1-s2': ['b638a00ba4-p002', 'cda01eaee0-p003', '533c4677a4-p004'],
+    'cas-pratique-penal-l3-s1': ['6d3c9f21fe-p002', '73c2ba8b78-p003', '09f857c6af-p004']
   };
   // Les couvertures de L2 portent leur année, celles-ci n'en portent aucune.
   var COUVERTURES = [
