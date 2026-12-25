@@ -1,7 +1,7 @@
 {
   "cas-pratique-biens-l2": {
     "sommaires": [
-      "86d20993ebfb-p001.webp"
+      "1b449e861193-p001.webp"
     ],
     "groupes": [
       {
@@ -17,7 +17,7 @@
           ],
           [
             "",
-            "Cas pratique 3. Les modes d’acquisition de la propriété"
+            "Cas pratique 3. Les modes d'acquisition de la propriété"
           ],
           [
             "",
@@ -33,7 +33,7 @@
           ],
           [
             "",
-            "Cas pratique 7. Les modes d’acquisition de la propriété"
+            "Cas pratique 7. Les modes d'acquisition de la propriété"
           ],
           [
             "",
@@ -62,22 +62,22 @@
         ]
       }
     ],
-    "pages": 134,
+    "pages": 96,
     "nombre": 13,
     "debuts": [
       3,
-      11,
-      20,
+      9,
+      15,
+      21,
       29,
-      39,
-      49,
+      37,
+      44,
+      51,
       57,
-      66,
-      75,
-      85,
-      94,
-      106,
-      121
+      63,
+      70,
+      77,
+      87
     ]
   },
   "cas-pratique-commercial-l3-s1": {
