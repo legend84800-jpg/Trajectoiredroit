@@ -8234,72 +8234,72 @@
       }
     },
     "cas-pratique-da-l2-s2": {
-      "sha256": "592d6ded30ac4b7d45fee866b4ec88d79354f52a71a8995c83513ad8422d9bca",
-      "pages_pdf": 161,
+      "sha256": "dcccd7b5abd26c4f5cb418e8bed34d33fb2a227a10e0dc298458d09c5ce88706",
+      "pages_pdf": 138,
       "famille": "recueils",
       "fichier_pdf": "cas-pratique-da-l2-s2.pdf",
       "images": [
-        "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/592d6ded30ac-p001.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/592d6ded30ac-p002.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/592d6ded30ac-p003.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/592d6ded30ac-p005.webp"
+        "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/dcccd7b5abd2-p002.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/dcccd7b5abd2-p003.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/dcccd7b5abd2-p004.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/dcccd7b5abd2-p006.webp"
       ],
       "pages_images": [
-        1,
         2,
         3,
-        5
+        4,
+        6
       ],
       "variantes": [
         {
           "avant": [
-            "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/592d6ded30ac-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/592d6ded30ac-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/592d6ded30ac-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/592d6ded30ac-p005.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/dcccd7b5abd2-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/dcccd7b5abd2-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/dcccd7b5abd2-p004.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/dcccd7b5abd2-p006.webp"
           ],
           "pages": [
-            1,
             2,
             3,
-            5
+            4,
+            6
           ],
           "images": [
-            "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/592d6ded30ac-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/592d6ded30ac-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/592d6ded30ac-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/592d6ded30ac-p005.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/dcccd7b5abd2-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/dcccd7b5abd2-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/dcccd7b5abd2-p004.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/dcccd7b5abd2-p006.webp"
           ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/592d6ded30ac-p001.webp": {
-          "page_pdf": 1,
-          "sha256_image": "c7a346f75435810fd04d38fb07b10c096d628446b225c3fd4c23b21a4e776469",
-          "dimensions": [
-            1429,
-            2021
-          ]
-        },
-        "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/592d6ded30ac-p002.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/dcccd7b5abd2-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "cee9b4b5d32d333fd5d11f4aa17279b51d93ae41f4d32f7ac58d2a6de018fae5",
+          "sha256_image": "324f53e8511e636307df4c932cdf78508f59df5fd5f9c70e7c04aa03be8cdefe",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/592d6ded30ac-p003.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/dcccd7b5abd2-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "2487a13bac5059c600263f7eff6204bfa9df1d49cae892bb2da34accfd10f8e7",
+          "sha256_image": "f64599fbd985cdc16dd2fa86dbc94c57fe25b7f933b8b271a17be24d34a902ff",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/592d6ded30ac-p005.webp": {
-          "page_pdf": 5,
-          "sha256_image": "58c4ef129ff49eb0f27f146f41fe47daf1ea9dbc4aa9aa847f5f6a43815070d6",
+        "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/dcccd7b5abd2-p004.webp": {
+          "page_pdf": 4,
+          "sha256_image": "264d2bdb4bb7aec46b56039c34c2cd32aa8455496ec6851ec53d293f3c3fb5f9",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/recueils-20261115/cas-pratique-da-l2-s2/dcccd7b5abd2-p006.webp": {
+          "page_pdf": 6,
+          "sha256_image": "19ab3ea45fb163b0d1fc9895936b3e06e97722426921102f1799abb41ebf3b28",
           "dimensions": [
             1429,
             2021
