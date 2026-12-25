@@ -1,21 +1,21 @@
 {
   "produits": {
     "fiche-societes-l3-s2": {
-      "sha256": "e5767bf82cb8020ac97d079f58b987fdf842abe3e07096e005d6b56bd738e430",
+      "sha256": "1d179b050ea21733e9c32d044eddb0fa0826797d76232fb9a837e0b512078d1b",
       "pages_pdf": 174,
       "famille": "fiches",
       "fichier_pdf": "fiche-societes-l3-s2.pdf",
       "images": [
-        "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p160.webp",
-        "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p156.webp",
-        "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p051.webp",
-        "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p023.webp"
+        "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp",
+        "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp",
+        "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p052.webp",
+        "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p024.webp"
       ],
       "pages_images": [
-        160,
-        156,
-        51,
-        23
+        161,
+        157,
+        52,
+        24
       ],
       "variantes": [
         {
@@ -25,16 +25,16 @@
             "assets/apercus/societes-l3-s2-2.webp"
           ],
           "pages": [
-            160,
-            156,
-            51,
-            23
+            161,
+            157,
+            52,
+            24
           ],
           "images": [
-            "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p160.webp",
-            "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p156.webp",
-            "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p051.webp",
-            "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p023.webp"
+            "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp",
+            "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp",
+            "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p052.webp",
+            "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p024.webp"
           ],
           "versions_precedentes": [
             [
@@ -74,38 +74,44 @@
               "assets/apercus/typographie-20261113/fiche-societes-l3-s2/5a035f3a8953-p156.webp",
               "assets/apercus/typographie-20261113/fiche-societes-l3-s2/5a035f3a8953-p051.webp",
               "assets/apercus/typographie-20261113/fiche-societes-l3-s2/5a035f3a8953-p023.webp"
+            ],
+            [
+              "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p160.webp",
+              "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p156.webp",
+              "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p051.webp",
+              "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p023.webp"
             ]
           ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p160.webp": {
-          "page_pdf": 160,
-          "sha256_image": "e031ad13349ba169f360bcfb29e90b8e0a1943a3fe943f843d610a1d51cb3e04",
+        "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp": {
+          "page_pdf": 161,
+          "sha256_image": "5eb24bbf25a163806aa4b59384d27fc23fe75c9906c2a66d261159712aa558f2",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p156.webp": {
-          "page_pdf": 156,
-          "sha256_image": "f22463848813b8000ed0adad6d9af9a61888881e523afb4df41ef26f7dbde295",
+        "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp": {
+          "page_pdf": 157,
+          "sha256_image": "98c2b140d4c65f6c10d04fa5f191982cf3e31daa9d25b2642a54c82d13e1a3b6",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p051.webp": {
-          "page_pdf": 51,
-          "sha256_image": "12bc920359b9275bd395147d2a094c842d28d8198a9e6eb0119a22ac62780e65",
+        "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p052.webp": {
+          "page_pdf": 52,
+          "sha256_image": "49697d41d6e8b7c6401e7861e28bd68e2f6d2543de54bfb1e6ce5c4bd8bdfc49",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p023.webp": {
-          "page_pdf": 23,
-          "sha256_image": "e79338904218d778990ffea39a3124a85e670a6be87c85295fe45735b6728511",
+        "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p024.webp": {
+          "page_pdf": 24,
+          "sha256_image": "114d686efbc44f19a959d9121eacaca37c3b4a94fe9170f379961c81551f4d3c",
           "dimensions": [
             1429,
             2021
@@ -11097,18 +11103,18 @@
   "remplacements_images": {
     "assets/apercus/societes-l3-s2-zoom.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 160,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p160.webp"
+      "page": 161,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp"
     },
     "assets/apercus/societes-l3-s2-1.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 160,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p160.webp"
+      "page": 161,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp"
     },
     "assets/apercus/societes-l3-s2-2.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 156,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p156.webp"
+      "page": 157,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp"
     },
     "assets/apercus/da-l2-s1-zoom.webp": {
       "produit": "fiche-da-l2-s1",
@@ -13169,18 +13175,18 @@
     },
     "assets/apercus/lisibilite-20261107/fiche-societes-l3-s2/9455612a8c8e-p161.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 160,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p160.webp"
+      "page": 161,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-societes-l3-s2/9455612a8c8e-p157.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 156,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p156.webp"
+      "page": 157,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-societes-l3-s2/9455612a8c8e-p161-vignette.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 160,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p160.webp"
+      "page": 161,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp"
     },
     "assets/apercus/lisibilite-20261107/cours-fiche-societes-l3-s1/5c7e8cbc3e3f-p145.webp": {
       "produit": "cours-fiche-societes-l3-s1",
@@ -13819,23 +13825,23 @@
     },
     "assets/apercus/lisibilite-20261107/fiche-societes-l3-s2/b6a8460d2a9e-p023.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 23,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p023.webp"
+      "page": 24,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p024.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-societes-l3-s2/b6a8460d2a9e-p051.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 51,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p051.webp"
+      "page": 52,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p052.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-societes-l3-s2/b6a8460d2a9e-p156.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 156,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p156.webp"
+      "page": 157,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-societes-l3-s2/b6a8460d2a9e-p160.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 160,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p160.webp"
+      "page": 161,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-da-l2-s2/87ba77f55395-p018.webp": {
       "produit": "fiche-da-l2-s2",
@@ -15539,23 +15545,23 @@
     },
     "assets/apercus/abreviations-20261110/fiche-societes-l3-s2/d1597016969d-p023.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 23,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p023.webp"
+      "page": 24,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p024.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-societes-l3-s2/d1597016969d-p051.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 51,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p051.webp"
+      "page": 52,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p052.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-societes-l3-s2/d1597016969d-p156.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 156,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p156.webp"
+      "page": 157,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-societes-l3-s2/d1597016969d-p160.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 160,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p160.webp"
+      "page": 161,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-procedure-penale-l3/b981588f96fb-p031.webp": {
       "produit": "fiche-procedure-penale-l3",
@@ -16779,23 +16785,23 @@
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-societes-l3-s2/8a79924ea994-p160.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 160,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p160.webp"
+      "page": 161,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-societes-l3-s2/8a79924ea994-p156.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 156,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p156.webp"
+      "page": 157,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-societes-l3-s2/8a79924ea994-p051.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 51,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p051.webp"
+      "page": 52,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p052.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-societes-l3-s2/8a79924ea994-p023.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 23,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p023.webp"
+      "page": 24,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p024.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-travail-l3-s1/59fdb829f93c-p026.webp": {
       "produit": "fiche-travail-l3-s1",
@@ -17344,23 +17350,23 @@
     },
     "assets/apercus/affichage-20261111/fiche-societes-l3-s2/51415931a9af-p160.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 160,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p160.webp"
+      "page": 161,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp"
     },
     "assets/apercus/affichage-20261111/fiche-societes-l3-s2/51415931a9af-p156.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 156,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p156.webp"
+      "page": 157,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp"
     },
     "assets/apercus/affichage-20261111/fiche-societes-l3-s2/51415931a9af-p051.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 51,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p051.webp"
+      "page": 52,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p052.webp"
     },
     "assets/apercus/affichage-20261111/fiche-societes-l3-s2/51415931a9af-p023.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 23,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p023.webp"
+      "page": 24,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p024.webp"
     },
     "assets/apercus/affichage-20261111/fiche-da-l2-s2/39bb5b421968-p019.webp": {
       "produit": "fiche-da-l2-s2",
@@ -18879,23 +18885,23 @@
     },
     "assets/apercus/typographie-20261113/fiche-societes-l3-s2/5a035f3a8953-p160.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 160,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p160.webp"
+      "page": 161,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp"
     },
     "assets/apercus/typographie-20261113/fiche-societes-l3-s2/5a035f3a8953-p156.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 156,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p156.webp"
+      "page": 157,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp"
     },
     "assets/apercus/typographie-20261113/fiche-societes-l3-s2/5a035f3a8953-p051.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 51,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p051.webp"
+      "page": 52,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p052.webp"
     },
     "assets/apercus/typographie-20261113/fiche-societes-l3-s2/5a035f3a8953-p023.webp": {
       "produit": "fiche-societes-l3-s2",
-      "page": 23,
-      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p023.webp"
+      "page": 24,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p024.webp"
     },
     "assets/apercus/typographie-20261113/fiche-famille-l1-s2/7cfa85988d8d-p017.webp": {
       "produit": "fiche-famille-l1-s2",
@@ -19441,6 +19447,26 @@
       "produit": "commentaire-arret-biens-l2",
       "page": 9,
       "image": "assets/apercus/2026-12-24/commentaire-arret-biens-l2/785d04a4479b-p009.webp"
+    },
+    "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p160.webp": {
+      "produit": "fiche-societes-l3-s2",
+      "page": 161,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p161.webp"
+    },
+    "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p156.webp": {
+      "produit": "fiche-societes-l3-s2",
+      "page": 157,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p157.webp"
+    },
+    "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p051.webp": {
+      "produit": "fiche-societes-l3-s2",
+      "page": 52,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p052.webp"
+    },
+    "assets/apercus/finition-20261114/fiche-societes-l3-s2/e5767bf82cb8-p023.webp": {
+      "produit": "fiche-societes-l3-s2",
+      "page": 24,
+      "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/1d179b050ea2-p024.webp"
     }
   },
   "decomptes": {
