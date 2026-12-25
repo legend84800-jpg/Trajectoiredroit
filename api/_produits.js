@@ -538,7 +538,8 @@ const PRODUITS = {
       "r2://tjd/cas-pratique-travail-l3.pdf",
       "r2://tjd/cas-pratique-procedure-penale-l3.pdf",
       "r2://tjd/cas-pratique-travail-l3-s2.pdf",
-      "r2://tjd/cas-pratique-contrats-speciaux-l3-s2.pdf"] },
+      "r2://tjd/cas-pratique-contrats-speciaux-l3-s2.pdf",
+      "r2://tjd/cas-pratique-societes-l3-s2.pdf"] },
 
   // Autres packs annuels
   "pack-cours-complets-l3": { nom: "Pack annuel Cours complets L3", prix: 7500, blobs: ["r2://tjd/cours-fiche-travail-l3-s1.pdf",
@@ -999,7 +1000,14 @@ const PRODUITS = {
       "r2://tjd/flashcards-qcm-travail-l3-s1-anki.apkg",
       "r2://tjd/fiche-arret-travail-l3-s1.pdf",
       "r2://tjd/fiche-arret-travail-l3-s1-plan.pdf",
-      "r2://tjd/cas-pratique-travail-l3.pdf"
+      "r2://tjd/cas-pratique-travail-l3.pdf",
+      "r2://tjd/fiche-travail-l3-s2.pdf",
+      "r2://tjd/fiche-travail-l3-s2-plan.pdf",
+      "r2://tjd/fiche-travail-l3-s2-cartesmentales.pdf",
+      "r2://tjd/flashcards-qcm-travail-l3-s2-flashcards.pdf",
+      "r2://tjd/flashcards-qcm-travail-l3-s2-qcm.pdf",
+      "r2://tjd/flashcards-qcm-travail-l3-s2-anki.apkg",
+      "r2://tjd/cas-pratique-travail-l3-s2.pdf"
   ] },
   "pack-matiere-penal-general-l1": { nom: "Pack Droit pénal général L2 complet (fiche + flashcards + arrêts + cas pratique)", prix: 2998, blobs: [
       "r2://tjd/fiche-penal-general-l1.pdf",
@@ -1045,7 +1053,14 @@ const PRODUITS = {
       "r2://tjd/flashcards-qcm-contrats-speciaux-l3-anki.apkg",
       "r2://tjd/fiche-arret-contrats-speciaux-l3.pdf",
       "r2://tjd/fiche-arret-contrats-speciaux-l3-plan.pdf",
-      "r2://tjd/cas-pratique-contrats-speciaux-l3.pdf"
+      "r2://tjd/cas-pratique-contrats-speciaux-l3.pdf",
+      "r2://tjd/fiche-contrats-speciaux-l3-s2.pdf",
+      "r2://tjd/fiche-contrats-speciaux-l3-s2-plan.pdf",
+      "r2://tjd/fiche-contrats-speciaux-l3-s2-cartesmentales.pdf",
+      "r2://tjd/flashcards-qcm-contrats-speciaux-l3-s2-flashcards.pdf",
+      "r2://tjd/flashcards-qcm-contrats-speciaux-l3-s2-qcm.pdf",
+      "r2://tjd/flashcards-qcm-contrats-speciaux-l3-s2-anki.apkg",
+      "r2://tjd/cas-pratique-contrats-speciaux-l3-s2.pdf"
   ] },
 
   // Stage de méthode en direct (inscription à une session datée, pas de PDF à livrer :

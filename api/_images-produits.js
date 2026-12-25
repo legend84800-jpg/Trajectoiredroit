@@ -246,7 +246,7 @@ const VISUELS = {
   "pack-cas-pratiques-l1": "assets/covers/exercices-20260923/pack-cas-pratiques-l1.webp?v=photo-20261224",
   "pack-cas-pratiques-l1-revision": "assets/covers/exercices-20260923/pack-cas-pratiques-l1.webp?v=photo-20261224",
   "pack-cas-pratiques-l2": "assets/covers/exercices-20260923/pack-cas-pratiques-l2.webp?v=photo-20261224",
-  "pack-cas-pratiques-l3": "assets/covers/exercices-20260923/pack-cas-pratiques-l3.webp",
+  "pack-cas-pratiques-l3": "assets/covers/exercices-20260923/pack-cas-pratiques-l3-5-matieres.webp",
   "pack-citations-l1": "assets/covers/pack-citations-l1.webp?v=packs-citations-20260926",
   "pack-citations-l2": "assets/covers/pack-citations-l2.webp?v=packs-citations-20260926",
   "pack-citations-l3": "assets/covers/pack-citations-l3.webp?v=packs-citations-20260926",

@@ -65,6 +65,13 @@
   font-size: .85rem;
   line-height: 1.45;
 }
+.offre-matiere__avantage {
+  margin: 0;
+  color: var(--navy);
+  font-size: .85rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
 .offre-matiere__contenu {
   margin: 2px 0 4px;
   padding: 0;
