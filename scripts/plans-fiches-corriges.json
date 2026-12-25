@@ -608,7 +608,7 @@
   },
   "cas-pratique-famille-l1-s2": {
     "sommaires": [
-      "a4ad578e71b5-p001.webp"
+      "02175484b539-p001.webp"
     ],
     "groupes": [
       {
@@ -656,7 +656,7 @@
           ],
           [
             "",
-            "Cas pratique 11. La désunion"
+            "Cas pratique 11. Le divorce"
           ],
           [
             "",
@@ -680,11 +680,11 @@
           ],
           [
             "",
-            "Cas pratique 17. Actions en filiation"
+            "Cas pratique 17. Actions en filiation et PMA"
           ],
           [
             "",
-            "Cas pratique 18. PMA et filiation"
+            "Cas pratique 18. Actions en filiation et PMA"
           ],
           [
             "",
@@ -713,33 +713,33 @@
         ]
       }
     ],
-    "pages": 221,
+    "pages": 184,
     "nombre": 24,
     "debuts": [
       3,
-      13,
-      22,
-      31,
-      40,
-      47,
-      56,
-      63,
-      72,
-      84,
-      92,
-      100,
-      108,
-      115,
-      121,
-      128,
-      135,
-      142,
-      150,
-      158,
-      165,
-      175,
-      190,
-      205
+      11,
+      18,
+      25,
+      33,
+      39,
+      46,
+      52,
+      59,
+      69,
+      76,
+      83,
+      89,
+      94,
+      99,
+      105,
+      111,
+      116,
+      122,
+      127,
+      133,
+      140,
+      154,
+      169
     ]
   },
   "cas-pratique-intro-droit-l1": {

@@ -8308,15 +8308,15 @@
       }
     },
     "cas-pratique-famille-l1-s2": {
-      "sha256": "a4ad578e71b57d54617fcc7632434ffff4592b3971643c8fd10c5061f32583c6",
-      "pages_pdf": 220,
+      "sha256": "02175484b539330e9c091da1c418fae90a7867ced57b8e04bee8c06189bc8ee1",
+      "pages_pdf": 184,
       "famille": "recueils",
       "fichier_pdf": "cas-pratique-famille-l1-s2.pdf",
       "images": [
-        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/a4ad578e71b5-p001.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/a4ad578e71b5-p002.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/a4ad578e71b5-p003.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/a4ad578e71b5-p006.webp"
+        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/02175484b539-p001.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/02175484b539-p002.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/02175484b539-p003.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/02175484b539-p006.webp"
       ],
       "pages_images": [
         1,
@@ -8327,10 +8327,10 @@
       "variantes": [
         {
           "avant": [
-            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/a4ad578e71b5-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/a4ad578e71b5-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/a4ad578e71b5-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/a4ad578e71b5-p006.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/02175484b539-p001.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/02175484b539-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/02175484b539-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/02175484b539-p006.webp"
           ],
           "pages": [
             1,
@@ -8339,41 +8339,41 @@
             6
           ],
           "images": [
-            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/a4ad578e71b5-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/a4ad578e71b5-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/a4ad578e71b5-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/a4ad578e71b5-p006.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/02175484b539-p001.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/02175484b539-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/02175484b539-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/02175484b539-p006.webp"
           ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/a4ad578e71b5-p001.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/02175484b539-p001.webp": {
           "page_pdf": 1,
-          "sha256_image": "87be0afef1031954f7c30a97085b335b975845ce38419a8c0a4b521c24cd4ae4",
+          "sha256_image": "3eace311d4776743ed32deeb82ac2d7b87815c7ccc05bac3b62f8ce66b7a7827",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/a4ad578e71b5-p002.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/02175484b539-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "b935d348c4e85c3d507b8fdd69968acc87e127935f1dab5a404b3760508face7",
+          "sha256_image": "501561bace344bfc02003773a93276e6e2c2207ea1501b8846039bcf649e71d9",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/a4ad578e71b5-p003.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/02175484b539-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "19f238ff7fce84659fb986fd2db28fe334c3e7e0ff61aee1ae208763177a0182",
+          "sha256_image": "13560a097945f8864b9c49b994677db35a03748b3949b87be7f3991c8052135b",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/a4ad578e71b5-p006.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/02175484b539-p006.webp": {
           "page_pdf": 6,
-          "sha256_image": "3e15f790ddf3806973363d9e22fdbd8ecc8ce4df6ffc5d176454e730fbe72891",
+          "sha256_image": "5452b1ed2dfc49210e697174d7f7024f61b049858c768d7e5f577eae9d79e514",
           "dimensions": [
             1429,
             2021
