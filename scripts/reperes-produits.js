@@ -19,7 +19,12 @@ const PERIODES = {
   'fiche-arret-administratif': 'Année', 'fiche-arret-contrats': 'S1', 'fiche-arret-obligations': 'S2',
   'fiche-arret-famille': 'S2', 'fiche-arret-intro-droit-l1': 'S1', 'citations-intro-droit-l1': 'S1',
   'maj-intro-droit-l1': 'S1', 'cas-pratique-intro-droit-l1': 'S1', 'dissertation-intro-droit-l1': 'S1',
+  // Leur sommaire suit le programme du semestre 1 ; celui du travail ajoute les relations collectives du semestre 2.
+  'fiche-arret-societes': 'S1', 'citations-societes-l3': 'S1', 'citations-travail-l3': 'Année',
+  // Semestre le plus fréquent dans les maquettes des facultés, relevé du 25/12/2026.
+  'citations-rgo-l3': 'S2', 'citations-ue': 'S2', 'citations-libertes-fondamentales': 'S1 / S2',
 };
+const NIVEAUX = { 'citations-ue': 'L2', 'citations-libertes-fondamentales': 'L3' };
 
 const texte = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -35,7 +40,7 @@ function reperesIdentifiant(id, connus = {}) {
   if (!id) return {};
   const nom = PRODUITS[id]?.nom || '';
   const slug = id.match(/-l([123])(?:-s([12]))?(?:-|$)/);
-  const niveau = connus[id]?.niveau || nom.match(/\bL[123]\b/)?.[0] || (slug && 'L' + slug[1]) || null;
+  const niveau = connus[id]?.niveau || nom.match(/\bL[123]\b/)?.[0] || (slug && 'L' + slug[1]) || NIVEAUX[id] || null;
   if (id.startsWith('pack-')) return { niveau };
   const periode = connus[id]?.periode || lirePeriode(nom) || (slug?.[2] && 'S' + slug[2])
     || PERIODES[id] || (ANNEE.test(id) ? 'Année' : null);

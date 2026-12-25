@@ -72,7 +72,9 @@ test('la publication ajoute l’année et le semestre aux cartes et aux encarts 
   assert.match(contrats, /Droit des contrats \(S1\)<\/h3>.*L2<\/span> <span[^>]*>Semestre 1<\/span><span>·<\/span><span>PDF · 56 p\./);
   assert.match(ajouterReperes(carte('fiche-biens-l2', 'Droit des biens')), /repere--l2">L2<\/span> <span[^>]*repere--annee">Année</);
   assert.match(ajouterReperes(carte('pack-majeures-l3', 'Majeures préparées L3')), /repere--l3">L3<\/span><\/div>/);
-  assert.doesNotMatch(ajouterReperes(carte('citations-ue', "Droit de l'Union européenne")), /repere/);
+  assert.match(ajouterReperes(carte('citations-ue', "Droit de l'Union européenne")), /européenne \(S2\)<.*repere--l2">L2<.*Semestre 2/s);
+  assert.match(ajouterReperes(carte('citations-libertes-fondamentales', 'Libertés fondamentales')), /Libertés fondamentales<.*repere--l3">L3<.*S1 \/ S2/s);
+  assert.doesNotMatch(ajouterReperes(carte('produit-inconnu', 'Culture juridique')), /repere/);
   const encart = titre => `<div class="article-produit-inline"><p class="article-produit-inline__title">${titre}</p><div class="article-produit-inline__actions"><a data-tjd-produit="fiche-da-l2-s2"></a></div></div>`;
   assert.match(ajouterReperes(encart('Droit administratif L2')), /Droit administratif L2 \(S2\)<\/p>\s*<p class="reperes">.*Semestre 2/);
 });

@@ -318,7 +318,7 @@ test('la recherche générique de citations ouvre la section existante', () => {
     assert.equal(rechercher(index, requete)[0].u, '/revisions.html#citations', requete);
   }
   const niveau = Array.from(rechercher(index, 'citations L2'));
-  assert.equal(niveau.length, 7);
+  assert.equal(niveau.length, 8);
   assert.ok(niveau.every((resultat) => resultat.c === 'Fiches de citations' && /· L2\b/.test(resultat.t)));
 });
 
