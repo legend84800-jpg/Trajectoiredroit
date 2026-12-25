@@ -9,7 +9,7 @@ const { construireInclusionsPanier } = require('../scripts/generer-inclusions-pa
 
 const attentes = {
   'pack-l1': { prix: 8700, fichiers: 27, ajout: 'fiche-penal-general-l1', anciens: ['fiche-intro-droit-l1','fiche-constit-l1-s1','fiche-constit-l1-s2','fiche-hist-droit-l1','fiche-hist-institutions-l1','fiche-personnes-l1','fiche-famille-l1-s2','fiche-relations-internationales-l1'] },
-  'pack-l3': { prix: 6500, fichiers: 23, ajout: 'fiche-contrats-speciaux-l3-s2', anciens: ['fiche-travail-l3-s2','fiche-societes-l3-s2','fiche-commercial-l3-s1','fiche-societes-l3-s1','fiche-contrats-speciaux-l3','fiche-travail-l3-s1','fiche-procedure-penale-l3'] }
+  'pack-l3': { prix: 6500, fichiers: 24, ajout: 'fiche-contrats-speciaux-l3-s2', anciens: ['fiche-travail-l3-s2','fiche-societes-l3-s2','fiche-commercial-l3-s1','fiche-societes-l3-s1','fiche-contrats-speciaux-l3','fiche-travail-l3-s1','fiche-procedure-penale-l3'] }
 };
 for (const [id, attendu] of Object.entries(attentes)) test(id + ' conserve ses fichiers et son prix en ajoutant la fiche manquante', () => {
   const p = produits[id];
@@ -25,7 +25,7 @@ test('la licence contient les fiches des trois packs sans fichier en double', ()
   const union = new Set(['pack-l1-revision', 'pack-l2-revision', 'pack-l3'].flatMap(id => produits[id].blobs));
   assert.deepEqual(new Set(produits['pack-complet-revision'].blobs), union);
   assert.equal(produits['pack-complet-revision'].prix, 17900);
-  assert.equal(produits['pack-complet-revision'].blobs.length, 69);
+  assert.equal(produits['pack-complet-revision'].blobs.length, 70);
   assert.equal(produits['pack-l2-revision'].blobs.length, 22);
   assert.equal(produits['pack-l2-revision'].prix, 7900);
 });
@@ -77,7 +77,7 @@ test('les deux fiches et leurs plans sont ajoutés après tous les anciens indic
   const panier = construireInclusionsPanier(produits);
   for (const [id, avant] of Object.entries(anciennesListes)) {
     const { blobs } = produits[id];
-    const ajouts = id === 'pack-complet' ? [...ajoutsL2, ...produits['fiche-travail-l3-s2'].blobs.slice(0, 2), ...produits['fiche-contrats-speciaux-l3-s2'].blobs.slice(0, 2), 'r2://tjd/fiche-travail-l3-s2-cartesmentales.pdf', 'r2://tjd/fiche-societes-l3-s2-cartesmentales.pdf'] : ajoutsL2;
+    const ajouts = id === 'pack-complet' ? [...ajoutsL2, ...produits['fiche-travail-l3-s2'].blobs.slice(0, 2), ...produits['fiche-contrats-speciaux-l3-s2'].blobs.slice(0, 2), 'r2://tjd/fiche-travail-l3-s2-cartesmentales.pdf', 'r2://tjd/fiche-societes-l3-s2-cartesmentales.pdf', 'r2://tjd/fiche-contrats-speciaux-l3-s2-cartesmentales.pdf'] : ajoutsL2;
     const empreinte = createHash('sha256').update(JSON.stringify(blobs.slice(0, avant.taille))).digest('hex');
     assert.equal(empreinte, avant.empreinte, id);
     assert.deepEqual(blobs.slice(avant.taille), ajouts, id);
@@ -112,7 +112,7 @@ test('Mon compte propose les nouveaux fichiers sur deux anciens achats fictifs',
     const [{ id, fichiers }] = achat.produits;
     const { taille } = anciennesListes[id];
     const attendus = [/Finances publiques/, /Finances publiques.+plan/, /Philosophie du droit/, /Philosophie du droit.+plan/];
-    if (id === 'pack-complet') attendus.push(/Droit du travail L3 S2/, /Droit du travail L3 S2.+plan/, /Contrats spéciaux L3 S2/, /Contrats spéciaux L3 S2.+plan/, /Droit du travail L3 S2.+carte mentale/, /Droit des sociétés L3 S2.+carte mentale/);
+    if (id === 'pack-complet') attendus.push(/Droit du travail L3 S2/, /Droit du travail L3 S2.+plan/, /Contrats spéciaux L3 S2/, /Contrats spéciaux L3 S2.+plan/, /Droit du travail L3 S2.+carte mentale/, /Droit des sociétés L3 S2.+carte mentale/, /Contrats spéciaux L3 S2.+carte mentale/);
     assert.equal(fichiers.length, taille + attendus.length);
     attendus.forEach((motif, rang) => assert.match(fichiers[taille + rang].nom, motif));
     for (let index = 0; index < fichiers.length; index++) {

@@ -7,7 +7,8 @@ const PRODUITS = {
       "r2://tjd/fiche-travail-l3-s2-plan.pdf",
       "r2://tjd/fiche-travail-l3-s2-cartesmentales.pdf"] },
   "fiche-contrats-speciaux-l3-s2": { nom: "Fiche complète Contrats spéciaux L3 S2", prix: 1499, blobs: ["r2://tjd/fiche-contrats-speciaux-l3-s2.pdf",
-      "r2://tjd/fiche-contrats-speciaux-l3-s2-plan.pdf"] },
+      "r2://tjd/fiche-contrats-speciaux-l3-s2-plan.pdf",
+      "r2://tjd/fiche-contrats-speciaux-l3-s2-cartesmentales.pdf"] },
   "fiche-societes-l3-s2": { nom: "Fiche complète Droit des sociétés L3 S2", prix: 1499, blobs: ["r2://tjd/fiche-societes-l3-s2.pdf",
       "r2://tjd/fiche-societes-l3-s2-plan.pdf",
       "r2://tjd/fiche-societes-l3-s2-cartesmentales.pdf"] },
@@ -778,7 +779,8 @@ const PRODUITS = {
       "r2://tjd/fiche-contrats-speciaux-l3-s2.pdf",
       "r2://tjd/fiche-contrats-speciaux-l3-s2-plan.pdf",
       "r2://tjd/fiche-travail-l3-s2-cartesmentales.pdf",
-      "r2://tjd/fiche-societes-l3-s2-cartesmentales.pdf"
+      "r2://tjd/fiche-societes-l3-s2-cartesmentales.pdf",
+      "r2://tjd/fiche-contrats-speciaux-l3-s2-cartesmentales.pdf"
     ],
   },
   "pack-complet": {
@@ -856,7 +858,8 @@ const PRODUITS = {
       "r2://tjd/fiche-contrats-speciaux-l3-s2.pdf",
       "r2://tjd/fiche-contrats-speciaux-l3-s2-plan.pdf",
       "r2://tjd/fiche-travail-l3-s2-cartesmentales.pdf",
-      "r2://tjd/fiche-societes-l3-s2-cartesmentales.pdf"
+      "r2://tjd/fiche-societes-l3-s2-cartesmentales.pdf",
+      "r2://tjd/fiche-contrats-speciaux-l3-s2-cartesmentales.pdf"
     ],
   },
 
