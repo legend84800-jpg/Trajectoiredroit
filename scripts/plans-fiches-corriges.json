@@ -2662,7 +2662,7 @@
   },
   "dissertation-hist-institutions-l1": {
     "sommaires": [
-      "24caf5cfa071-p002.webp"
+      "e251dc7bd085-p002.webp"
     ],
     "groupes": [
       {
@@ -2711,26 +2711,26 @@
         ]
       }
     ],
-    "pages": 54,
+    "pages": 83,
     "nombre": 10,
     "debuts": [
       3,
-      9,
-      14,
+      11,
       19,
-      24,
-      29,
-      34,
-      39,
-      44,
-      49
+      27,
+      35,
+      43,
+      51,
+      59,
+      67,
+      75
     ],
     "extraits": [
-      "assets/apercus/recueils-20261115/dissertation-hist-institutions-l1/24caf5cfa071-p003.webp",
-      "assets/apercus/recueils-20261115/dissertation-hist-institutions-l1/24caf5cfa071-p004.webp",
-      "assets/apercus/recueils-20261115/dissertation-hist-institutions-l1/24caf5cfa071-p005.webp"
+      "assets/apercus/recueils-20261115/dissertation-hist-institutions-l1/e251dc7bd085-p003.webp",
+      "assets/apercus/recueils-20261115/dissertation-hist-institutions-l1/e251dc7bd085-p004.webp",
+      "assets/apercus/recueils-20261115/dissertation-hist-institutions-l1/e251dc7bd085-p005.webp"
     ],
-    "planY": 0.704
+    "planY": 0.454
   },
   "dissertation-intro-droit-l1": {
     "sommaires": [
@@ -2814,7 +2814,7 @@
   },
   "dissertation-obligations-l2-s2": {
     "sommaires": [
-      "2d18feec616d-p002.webp"
+      "74f94c1d4b17-p002.webp"
     ],
     "groupes": [
       {
@@ -2863,26 +2863,26 @@
         ]
       }
     ],
-    "pages": 53,
+    "pages": 83,
     "nombre": 10,
     "debuts": [
       3,
-      8,
-      13,
-      18,
-      23,
-      28,
-      33,
-      38,
+      11,
+      19,
+      27,
+      35,
       43,
-      48
+      51,
+      59,
+      67,
+      75
     ],
     "extraits": [
-      "assets/apercus/recueils-20261115/dissertation-obligations-l2-s2/2d18feec616d-p003.webp",
-      "assets/apercus/recueils-20261115/dissertation-obligations-l2-s2/2d18feec616d-p004.webp",
-      "assets/apercus/recueils-20261115/dissertation-obligations-l2-s2/2d18feec616d-p005.webp"
+      "assets/apercus/recueils-20261115/dissertation-obligations-l2-s2/74f94c1d4b17-p003.webp",
+      "assets/apercus/recueils-20261115/dissertation-obligations-l2-s2/74f94c1d4b17-p004.webp",
+      "assets/apercus/recueils-20261115/dissertation-obligations-l2-s2/74f94c1d4b17-p005.webp"
     ],
-    "planY": 0.626
+    "planY": 0.454
   },
   "fiche-biens-l2": {
     "sommaires": [],
