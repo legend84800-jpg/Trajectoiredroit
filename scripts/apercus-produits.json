@@ -8456,15 +8456,15 @@
       }
     },
     "cas-pratique-obligations-l2-s2": {
-      "sha256": "9d76ad4461f44d2a1554729ed40818ac682889c2b6a70d427214f680cbf6694b",
-      "pages_pdf": 125,
+      "sha256": "4edbb9f2c9cfe1b022816ae7d5ff44672088ac9f37c7a2557e7e6c51c36a7e20",
+      "pages_pdf": 118,
       "famille": "recueils",
       "fichier_pdf": "cas-pratique-obligations-l2-s2.pdf",
       "images": [
-        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/9d76ad4461f4-p001.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/9d76ad4461f4-p002.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/9d76ad4461f4-p003.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/9d76ad4461f4-p005.webp"
+        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p001.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p002.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p003.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p005.webp"
       ],
       "pages_images": [
         1,
@@ -8475,10 +8475,10 @@
       "variantes": [
         {
           "avant": [
-            "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/9d76ad4461f4-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/9d76ad4461f4-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/9d76ad4461f4-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/9d76ad4461f4-p005.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p001.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p005.webp"
           ],
           "pages": [
             1,
@@ -8487,41 +8487,41 @@
             5
           ],
           "images": [
-            "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/9d76ad4461f4-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/9d76ad4461f4-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/9d76ad4461f4-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/9d76ad4461f4-p005.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p001.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p005.webp"
           ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/9d76ad4461f4-p001.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p001.webp": {
           "page_pdf": 1,
-          "sha256_image": "8a2f4b2b0bce42a35abdc4607efc250b6d24be666fc8a020378e4b31cc9054b2",
+          "sha256_image": "f7ba78d0927e2068d999a149beb4ac68fb4d0099e9498d988dc06a9ffded9147",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/9d76ad4461f4-p002.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "6ecb81efcc171d6a4c729a6a6e57307e6ff2494abe0976c7085df561f0fd6f54",
+          "sha256_image": "697a041b4669f9d0a6aaafc6ccf9916aa8b79427cf0471cb0b73838af81d5f7d",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/9d76ad4461f4-p003.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "ef97591ae02aee6c1238828c716f3b128a5d6e077c98edefb5bb6462e36eac52",
+          "sha256_image": "e33d958189b99881a30cae3cdfa4d01d3c2cbc353921481e3154aef4933eb0e8",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/9d76ad4461f4-p005.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p005.webp": {
           "page_pdf": 5,
-          "sha256_image": "2ce74e38abfe5ef15eb577f7ef044bc12e57004ff69f421c8dae84a9a293a8f1",
+          "sha256_image": "4a11ed1b3ac3f9eeaadadc3f7b7185ddacea247481d8f83a6288d89f1430a411",
           "dimensions": [
             1429,
             2021
