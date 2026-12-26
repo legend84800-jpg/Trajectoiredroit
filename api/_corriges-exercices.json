@@ -519,5 +519,12 @@
     "page": "exercices-corriges-droit-des-contrats-l2.html",
     "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/exercices-corriges-droit-des-contrats-l2-3.pdf",
     "hors_compilation": true
+  },
+  "exemple-commentaire-arret-droit-des-obligations": {
+    "titre": "Commentaire de l'arrêt Huard en droit des obligations",
+    "produit": "commentaire-arret-contrats-l2-s1",
+    "page": "exemple-commentaire-arret-droit-des-obligations.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/exemple-commentaire-arret-droit-des-obligations.pdf",
+    "hors_compilation": true
   }
 }
