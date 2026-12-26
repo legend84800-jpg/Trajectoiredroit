@@ -80,6 +80,34 @@
     '.tjd-co .tjd-co__gmail:hover,.tjd-co .tjd-co__gmail:focus-visible{text-decoration:underline;border-color:#174e86}',
     '.tjd-co .tjd-co__gmail-note{font-size:14px;margin:8px 0 0}',
     '.tjd-co__succes{overflow-wrap:anywhere}',
+    '.tjd-gmail{background:white;border:1px solid #cbd9eb;border-radius:12px;margin:16px 0 12px;font:16px/1.5 var(--font-body,Arial,sans-serif);color:#243750;text-align:left}',
+    '.tjd-gmail summary{display:flex;align-items:center;gap:10px;padding:14px;min-height:48px;font-weight:700;color:#162f58;cursor:pointer;line-height:1.35;list-style:none}',
+    '.tjd-gmail summary::-webkit-details-marker{display:none}',
+    '.tjd-gmail summary:after{content:"";flex:none;width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin:0 4px 4px auto}',
+    '.tjd-gmail[open] summary:after{transform:rotate(225deg);margin-bottom:-4px}',
+    '.tjd-gmail .tg-choix{display:flex;padding:3px;margin:0 12px;background:#edf2fa;border-radius:10px}',
+    '.tjd-gmail .tg-choix button{flex:1;min-width:0;padding:5px 1px;min-height:44px;background:transparent;border:0;border-radius:8px;color:#405474;font:inherit;font-size:15px;font-weight:600;cursor:pointer}',
+    '.tjd-gmail button[aria-pressed="true"]{background:#1a2851;color:white}',
+    '.tjd-gmail ol{padding:0 15px;margin:18px 0;list-style:none;counter-reset:aide}',
+    '.tjd-gmail ol[hidden]{display:none}',
+    '.tjd-gmail ol li{position:relative;counter-increment:aide;margin:0 0 16px;padding:0 0 0 36px;font-size:16px;line-height:1.5;color:#253950}',
+    '.tjd-gmail ol li:before{content:counter(aide);position:absolute;left:0;top:0;width:26px;height:26px;display:grid;place-items:center;background:#dff3eb;color:#00664c;border-radius:50%;font:bold 15px Arial}',
+    '.tjd-gmail b{color:#142c51;font-weight:700}',
+    '.tjd-gmail .tg-exemple{background:white;border:1px solid #ced9e8;border-radius:11px;margin:12px 0 0 -36px;font:15px Arial;overflow:hidden}',
+    '.tg-barre{display:flex;align-items:center;gap:14px;padding:7px 10px 7px 15px;background:#f1f5fa}',
+    '.tg-barre svg:first-child{margin-right:auto}',
+    '.tg-barre .tg-points{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:#005944;background:#d5f5e6;border:2px solid #007454}',
+    '.tg-sujet{padding:14px 16px;color:#142c51;font-size:17px}',
+    '.tg-ordi{position:relative}',
+    '.tg-onglets{display:flex;text-align:center;line-height:40px}',
+    '.tg-onglets>*{flex:1}',
+    '.tg-onglets b{background:#dff3eb;border:1px dashed #00664c;border-radius:8px}',
+    '.tg-onglets span{border-bottom:2px solid #174e86}',
+    '.tg-ordi svg{position:absolute;top:42px;left:16%;height:68px}',
+    '.tg-fin,.tg-debut{position:absolute;font-weight:bold;color:#00664c;font-size:14px}',
+    '.tg-fin{left:27%;top:50px}',
+    '.tg-debut{left:64%;top:88px;color:#174e86}',
+    '.tg-ligne{margin-top:68px;padding:12px;background:#edf3fc;text-align:center}',
     '.tjd-co{container-type:inline-size}',
     '@media (min-width:600px){.tjd-co{padding:24px 26px}}',
     '@container (min-width:500px){.tjd-co__form{grid-template-columns:1fr 1fr;align-items:end}.tjd-co__ligne--large,.tjd-co__rgpd,.tjd-co__statut{grid-column:1 / -1}}'
@@ -136,6 +164,57 @@
     });
   }
 
+  function aideGmail() {
+    var aide = el('details', { 'class': 'tjd-gmail' });
+    aide.innerHTML = `
+      <summary>Mon mail est dans Promotions ou Notifications ?</summary>
+      <div class="tg-choix">
+        <button type="button">Téléphone</button>
+        <button type="button">Ordinateur</button>
+      </div>
+      <ol>
+        <li>Dans l’application <b>Gmail</b>, ouvre mon mail.</li>
+        <li>Tout en haut à droite de l’écran, appuie sur <b>les trois points</b>.
+          <div class="tg-exemple" aria-hidden="true">
+            <div class="tg-barre"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+            <svg width="64" height="22" viewBox="0 0 64 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3h17v4H3zM5 7v12h13V7m-6 2v6m-3-3 3 3 3-3M44 5h17m-14 0 1 14h9l1-14m-8-3h5"/></svg>
+            <span class="tg-points"><svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor"><circle cx="4" cy="11" r="2"/><circle cx="11" cy="11" r="2"/><circle cx="18" cy="11" r="2"/></svg></span></div>
+            <div class="tg-sujet">Ton corrigé offert</div>
+          </div>
+        </li>
+        <li>Appuie sur <b>Déplacer vers</b>, puis sur <b>Principale</b>.</li>
+      </ol>
+      <ol>
+        <li>Sur ton ordinateur, ouvre Gmail et retrouve mon mail dans Promotions ou Notifications.</li>
+        <li>Place ta souris sur le titre de mon mail. Appuie sur le bouton gauche de ta souris et garde-le enfoncé.</li>
+        <li>Sans lâcher ce bouton, fais glisser mon mail jusqu’à l’onglet <b>Principale</b>, en haut de ta boîte de réception.
+          <div class="tg-exemple tg-ordi" aria-hidden="true">
+            <div class="tg-onglets"><b>Principale</b><span>Promotions</span></div>
+            <span class="tg-fin">Relâche ici</span>
+            <svg width="46%" height="68" viewBox="0 0 160 68" preserveAspectRatio="none"><path d="M154 66 Q150 41 80 38 T7 7" stroke="#007459" stroke-dasharray="5 3" stroke-width="2.5" fill="none"/><path d="M0 12 7 0 15 12Z" fill="#007459"/></svg>
+            <div class="tg-debut">Appuie ici</div>
+            <div class="tg-ligne">Julien　<b>Ton corrigé offert</b></div>
+          </div>
+        </li>
+        <li>Quand ta souris est sur <b>Principale</b>, relâche le bouton.</li>
+        <li>Si Gmail te propose de faire la même chose pour mes prochains mails, clique sur <b>Oui</b>.</li>
+      </ol>`;
+    var choix = aide.querySelectorAll('button');
+    var listes = aide.querySelectorAll('ol');
+    function afficher(index) {
+      choix.forEach(function (bouton, i) {
+        bouton.setAttribute('aria-pressed', String(i === index));
+        listes[i].hidden = i !== index;
+      });
+    }
+    choix.forEach(function (bouton, i) {
+      bouton.addEventListener('click', function () { afficher(i); });
+    });
+    if (/Android/i.test(navigator.userAgent)) aide.querySelector('.tg-points svg').style.transform = 'rotate(90deg)';
+    afficher(window.matchMedia('(pointer: coarse), (max-width: 700px)').matches ? 0 : 1);
+    return aide;
+  }
+
   function confirmationGmail(bloc, email) {
     if (!/@(?:gmail|googlemail)\.com$/i.test(email)) return false;
     injecterStyles();
@@ -151,6 +230,7 @@
     bloc.appendChild(lien);
     bloc.appendChild(el('p', { 'class': 'tjd-co__gmail-note' }, 'Si tu as plusieurs comptes Gmail, ouvre celui qui correspond à l’adresse que tu as indiquée pour recevoir le corrigé.'));
     bloc.appendChild(el('p', { 'class': 'tjd-co__gmail-note' }, 'Si tu ne trouves pas le mail, vérifie aussi tes spams.'));
+    bloc.appendChild(aideGmail());
     return true;
   }
 
