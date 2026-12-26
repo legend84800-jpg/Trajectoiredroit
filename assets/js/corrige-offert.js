@@ -76,6 +76,10 @@
     '.tjd-co__succes{padding:4px 0}',
     '.tjd-co__succes strong{display:block;margin-bottom:4px;font-size:1.05rem;color:var(--emerald,#257952)}',
     '.tjd-co__succes p{margin:0;font-size:.95rem;line-height:1.5;color:var(--body,#475569)}',
+    '.tjd-co .tjd-co__gmail{display:flex;align-items:center;justify-content:center;gap:10px;background:white;border:1px solid #b6c7de;border-radius:9px;color:#174e86;text-decoration:none;font-size:16px;font-weight:700;margin-top:15px;padding:13px;text-align:center}',
+    '.tjd-co .tjd-co__gmail:hover,.tjd-co .tjd-co__gmail:focus-visible{text-decoration:underline;border-color:#174e86}',
+    '.tjd-co .tjd-co__gmail-note{font-size:14px;margin:8px 0 0}',
+    '.tjd-co__succes{overflow-wrap:anywhere}',
     '.tjd-co{container-type:inline-size}',
     '@media (min-width:600px){.tjd-co{padding:24px 26px}}',
     '@container (min-width:500px){.tjd-co__form{grid-template-columns:1fr 1fr;align-items:end}.tjd-co__ligne--large,.tjd-co__rgpd,.tjd-co__statut{grid-column:1 / -1}}'
@@ -130,6 +134,24 @@
       bloc.appendChild(el('p', { 'class': 'tjd-co__intro' }, 'La compilation payante contient ' + offre.cas + ' cas pratiques et ' + offre.partiels + ' sujets de partiel, tous corrigés en entier. Tu y retrouves le cas offert et ' + (offre.cas - 1) + ' autres cas pour t’entraîner sur le reste du programme.'));
       bloc.appendChild(el('a', { href: offre.url, 'class': 'tjd-co__bouton', style: 'text-align:center;text-decoration:none' }, 'Voir la compilation de cas pratiques corrigés · ' + (offre.prix / 100).toFixed(2).replace('.', ',') + ' €'));
     });
+  }
+
+  function confirmationGmail(bloc, email) {
+    if (!/@(?:gmail|googlemail)\.com$/i.test(email)) return false;
+    injecterStyles();
+    var recherche = 'from:contact@trajectoiredroit.com subject:"Ton corrigé offert"';
+    var lien = el('a', {
+      'class': 'tjd-co__gmail',
+      href: 'https://mail.google.com/mail/u/0/#search/' + encodeURIComponent(recherche),
+      target: '_blank', rel: 'noopener noreferrer'
+    });
+    lien.innerHTML = '<svg aria-hidden="true" width="22" height="20" viewBox="0 0 24 20"><path fill="none" stroke="currentColor" stroke-width="1.9" d="M2 3h20v14H2z M2 4l10 7 10-7"/></svg>';
+    lien.appendChild(document.createTextNode('Retrouver mon corrigé dans Gmail'));
+    bloc.appendChild(el('p', null, 'Le PDF part à l’adresse ' + email + '.'));
+    bloc.appendChild(lien);
+    bloc.appendChild(el('p', { 'class': 'tjd-co__gmail-note' }, 'Si tu as plusieurs comptes Gmail, ouvre celui qui correspond à l’adresse que tu as indiquée pour recevoir le corrigé.'));
+    bloc.appendChild(el('p', { 'class': 'tjd-co__gmail-note' }, 'Si tu ne trouves pas le mail, vérifie aussi tes spams.'));
+    return true;
   }
 
   function monter(bloc) {
@@ -241,7 +263,9 @@
           ? (donnees.renvoye ? TEXTES.titreRenvoye : TEXTES.titreCorrige).replace('{titre}', donnees.titreCorrige)
           : TEXTES.succesTitre;
         succes.appendChild(el('strong', null, titre));
-        succes.appendChild(el('p', null, TEXTES.succes.replace('{email}', corps.email)));
+        if (!confirmationGmail(succes, corps.email)) {
+          succes.appendChild(el('p', null, TEXTES.succes.replace('{email}', corps.email)));
+        }
         if (donnees.suiteCorrige) succes.appendChild(el('a', {
           href: donnees.suiteCorrige.url, 'class': 'tjd-co__bouton',
           style: 'margin-top:10px;text-align:center;text-decoration:none'
@@ -287,7 +311,7 @@
     Array.prototype.forEach.call(blocs, monter);
   }
 
-  window.tjdCorrigeOffert = { monter: function (bloc) { injecterStyles(); monter(bloc); } };
+  window.tjdCorrigeOffert = { confirmationGmail: confirmationGmail, monter: function (bloc) { injecterStyles(); monter(bloc); } };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
   else demarrer();

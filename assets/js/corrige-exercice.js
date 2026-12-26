@@ -66,7 +66,12 @@
         carte.appendChild(el('h3', {'class':'tjd-co__titre'}, titre
           ? 'Ton corrigé « ' + titre + ' » est ' + (d.renvoye ? 'renvoyé.' : 'envoyé.')
           : 'Ton corrigé est envoyé.'));
-        carte.appendChild(el('p', null, 'Le PDF part à l’adresse ' + corps.email + '. Tu peux aussi vérifier les spams et l’onglet Promotions.'));
+        var confirmation = el('div', { 'class': 'tjd-co__succes', role: 'status' });
+        if (window.tjdCorrigeOffert?.confirmationGmail?.(confirmation, corps.email)) {
+          carte.appendChild(confirmation);
+        } else {
+          carte.appendChild(el('p', null, 'Le PDF part à l’adresse ' + corps.email + '. Tu peux aussi vérifier les spams et l’onglet Promotions.'));
+        }
         var suite = !d.renvoye && bloc.dataset.tjdSuite && document.getElementById(bloc.dataset.tjdSuite);
         if (suite && suite.content) carte.appendChild(suite.content.cloneNode(true));
         else if (d.suiteCorrige) carte.appendChild(el('a', {
