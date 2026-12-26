@@ -3719,18 +3719,18 @@
       }
     },
     "maj-contrats-speciaux-l3": {
-      "sha256": "a93b381e3fa516f8a36ad160eafd4ccd27f0686b0d41442dffa3bfaac61ed252",
-      "pages_pdf": 223,
+      "sha256": "8b28537fc5187ad707a1a2172133ad034017e4ebf55a39913bf09a166a5b0c46",
+      "pages_pdf": 229,
       "famille": "majeures",
       "fichier_pdf": "maj-contrats-speciaux-l3.pdf",
       "images": [
-        "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p036.webp",
-        "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p037.webp",
-        "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p038.webp",
-        "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p002.webp",
-        "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p003.webp",
-        "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p004.webp",
-        "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p053.webp"
+        "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p036.webp",
+        "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p037.webp",
+        "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p038.webp",
+        "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p002.webp",
+        "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p003.webp",
+        "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p004.webp",
+        "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p053.webp"
       ],
       "pages_images": [
         36,
@@ -3758,13 +3758,13 @@
             53
           ],
           "images": [
-            "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p036.webp",
-            "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p037.webp",
-            "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p038.webp",
-            "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p002.webp",
-            "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p003.webp",
-            "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p004.webp",
-            "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p053.webp"
+            "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p036.webp",
+            "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p037.webp",
+            "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p038.webp",
+            "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p002.webp",
+            "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p003.webp",
+            "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p004.webp",
+            "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p053.webp"
           ],
           "versions_precedentes": [
             [
@@ -3862,66 +3862,75 @@
               "assets/apercus/finition-20261114/maj-contrats-speciaux-l3/18bc7f0fd986-p003.webp",
               "assets/apercus/finition-20261114/maj-contrats-speciaux-l3/18bc7f0fd986-p004.webp",
               "assets/apercus/finition-20261114/maj-contrats-speciaux-l3/18bc7f0fd986-p152.webp"
+            ],
+            [
+              "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p036.webp",
+              "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p037.webp",
+              "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p038.webp",
+              "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p002.webp",
+              "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p003.webp",
+              "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p004.webp",
+              "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p053.webp"
             ]
           ]
         }
       ],
       "majeures": 73,
       "preuves_images": {
-        "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p036.webp": {
+        "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p036.webp": {
           "page_pdf": 36,
-          "sha256_image": "9ddb7ba108ae25c764b63024337f282039b99a0f1c4d7bbd23dd3c59f49cc012",
+          "sha256_image": "7f8a335eb295177f8b5861f47c5e680cabd012e4dd94eaf480ebb314b475f94d",
           "dimensions": [
             1429,
-            2022
+            2021
           ]
         },
-        "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p037.webp": {
+        "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p037.webp": {
           "page_pdf": 37,
-          "sha256_image": "2f578c5d24735187c4db3c61bd78990223f0bfc82cc7a6eace1275df30e50b93",
+          "sha256_image": "a2cd11ce3a3aaf5772f147cc9b279a16afc7b5f19a6305859486d868d08d674a",
           "dimensions": [
             1429,
-            2022
+            2021
           ]
         },
-        "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p038.webp": {
+        "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p038.webp": {
           "page_pdf": 38,
-          "sha256_image": "7237b6320a2a5711f7fc3c49cb494a7f0ca11220172a073bbaae47e8ad2f2ea5",
+          "sha256_image": "55069dc6ccb53557f473f20134e3eb44c879539e9e82ef38c36c7ac86faea608",
           "dimensions": [
             1429,
-            2022
+            2021
           ]
         },
-        "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p002.webp": {
+        "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "898b04d47112ae0639519dea69edd9a0ab13c455becc9649980e5147cba432ad",
+          "sha256_image": "f37d50228de58ef9c1c098c2978326f341cd8386249d0d9c3d4ace1ca5563b1c",
           "dimensions": [
             1429,
-            2022
+            2021
           ]
         },
-        "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p003.webp": {
+        "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "cc948e21e8c04709e4c08e25d83fa1382e69f212c50ad4479f21c7fcc536ec45",
+          "sha256_image": "260adc552f6e453bd260d0830b738e4401d0713fb6d1baa694cb7dd1daa77cc1",
           "dimensions": [
             1429,
-            2022
+            2021
           ]
         },
-        "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p004.webp": {
+        "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p004.webp": {
           "page_pdf": 4,
-          "sha256_image": "02913d8706ec21e4c700d25af729861c3984d83b60525a2de6269d69b1b3fa8c",
+          "sha256_image": "90837ca32d73776b8740f286491ca59cf7cdbd336521e9105a19d35807ebac9a",
           "dimensions": [
             1429,
-            2022
+            2021
           ]
         },
-        "assets/apercus/majeures-20261225/maj-contrats-speciaux-l3/a93b381e3fa5-p053.webp": {
+        "assets/apercus/majeures-20261226/maj-contrats-speciaux-l3/8b28537fc518-p053.webp": {
           "page_pdf": 53,
-          "sha256_image": "548c395e2f41f480d8aebb12310249ad6e94381c426d81256e46f0594c43cb16",
+          "sha256_image": "e714aba91c2dd922ed122e97b992b19f3c52a9e3b340c3ea7f03f17350e4bd2a",
           "dimensions": [
             1429,
-            2022
+            2021
           ]
         }
       }
