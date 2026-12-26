@@ -195,6 +195,8 @@
 html[data-theme="dark"] #fiche-travail-l3-choix-1:checked ~ .fiche-semestre__choix [for="fiche-travail-l3-choix-1"],
 html[data-theme="dark"] #fiche-travail-l3-choix-2:checked ~ .fiche-semestre__choix [for="fiche-travail-l3-choix-2"]{background:#233d64;border-color:#91b4ed;color:#fff}
 </style>
+  <link rel="stylesheet" href="assets/css/questions-memoire.css?v=931085e0">
+  <script defer src="assets/js/questions-memoire.js?v=aee33f36"></script>
 </head>
 <body>
 
@@ -758,12 +760,16 @@ html[data-theme="dark"] #fiche-travail-l3-choix-2:checked ~ .fiche-semestre__cho
     <section class="section section--alt" id="teste-toi">
       <div class="container container--narrow">
         <h2 class="h2" style="margin-bottom:8px">Quatre questions pour te tester</h2>
-        <p class="lead" style="margin-bottom:24px">Il faut d'abord répondre de tête, puis ouvrir la réponse pour vérifier. Si une question bloque, il faut reprendre la notion correspondante dans le cours.</p>
+        <div data-questions-memoire>
+        <p class="lead" style="margin-bottom:24px">Avant de lire la réponse, écris la tienne de mémoire. Si tu découvres la notion, lis d’abord la réponse. Puis cache-la et explique la notion avec tes mots.</p>
+        <button type="button" class="btn btn--outline btn--sm" data-afficher-reponses hidden>Afficher les quatre réponses</button>
         <div class="accordion">
           <details class="accordion__item"><summary><h3>Comment se définit le lien de subordination ?</h3></summary><div class="accordion__body">Par le triple pouvoir de l'employeur, à savoir donner des ordres, contrôler leur exécution et sanctionner les manquements, selon <a href="arret-societe-generale-1996-explique.html">l'arrêt Société générale du 13 novembre 1996</a>.</div></details>
           <details class="accordion__item"><summary><h3>Sur quoi doit reposer tout licenciement ?</h3></summary><div class="accordion__body">Sur une cause réelle et sérieuse, c'est-à-dire des faits objectifs, vérifiables et assez graves pour justifier la rupture. À défaut, le licenciement est sans cause réelle et sérieuse.</div></details>
           <details class="accordion__item"><summary><h3>Quelle est la durée légale du travail ?</h3></summary><div class="accordion__body">35 heures par semaine. Au-delà, ce sont des heures supplémentaires, payées à un taux majoré.</div></details>
           <details class="accordion__item"><summary><h3>Que pose l'arrêt Uber de 2020 ?</h3></summary><div class="accordion__body">La requalification de la relation entre la plateforme et un chauffeur en contrat de travail, parce que le faisceau d'indices révèle un lien de subordination.</div></details>
+        </div>
+        <p class="reprise-cours">Demain, reprends la même question sur une feuille blanche. Réponds de mémoire, puis vérifie l’écart entre ta réponse et le corrigé.</p>
         </div>
       </div>
     </section>

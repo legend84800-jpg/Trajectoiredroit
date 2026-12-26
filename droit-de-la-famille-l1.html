@@ -175,6 +175,8 @@
     }
   </script>
   <!-- End Matomo Code -->
+  <link rel="stylesheet" href="assets/css/questions-memoire.css?v=931085e0">
+  <script defer src="assets/js/questions-memoire.js?v=aee33f36"></script>
 </head>
 <body>
 
@@ -714,12 +716,16 @@
     <section class="section section--alt" id="teste-toi">
       <div class="container container--narrow">
         <h2 class="h2" style="margin-bottom:8px">Quatre questions pour te tester</h2>
-        <p class="lead" style="margin-bottom:24px">Il faut d'abord répondre de tête, puis ouvrir la réponse pour vérifier. Si une question bloque, il faut reprendre la notion correspondante dans le cours.</p>
+        <div data-questions-memoire>
+        <p class="lead" style="margin-bottom:24px">Avant de lire la réponse, écris la tienne de mémoire. Si tu découvres la notion, lis d’abord la réponse. Puis cache-la et explique la notion avec tes mots.</p>
+        <button type="button" class="btn btn--outline btn--sm" data-afficher-reponses hidden>Afficher les quatre réponses</button>
         <div class="accordion">
           <details class="accordion__item"><summary><h3>Que pose l'arrêt Bouvier de 1838 ?</h3></summary><div class="accordion__body">Toute promesse de mariage est nulle en soi. La rupture des fiançailles est libre, donc elle n'est pas fautive en elle-même.</div></details>
           <details class="accordion__item"><summary><h3>Quel article protège le logement de la famille ?</h3></summary><div class="accordion__body">L'article 215 du Code civil. Un époux ne peut pas disposer seul du logement de la famille, même s'il en est le seul propriétaire.</div></details>
           <details class="accordion__item"><summary><h3>Qu'est-ce que la présomption de paternité ?</h3></summary><div class="accordion__body">Le mari de la mère est présumé être le père de l'enfant né pendant le mariage. Cette règle figure à l'article 312 du Code civil.</div></details>
           <details class="accordion__item"><summary><h3>Sur quoi le juge raisonne-t-il en matière d'autorité parentale ?</h3></summary><div class="accordion__body">Sur l'intérêt de l'enfant (article 371-1). Le juge part de cet intérêt pour toutes ses décisions sur la résidence de l'enfant et sur ses liens avec chaque parent.</div></details>
+        </div>
+        <p class="reprise-cours">Demain, reprends la même question sur une feuille blanche. Réponds de mémoire, puis vérifie l’écart entre ta réponse et le corrigé.</p>
         </div>
       </div>
     </section>

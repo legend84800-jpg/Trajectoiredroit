@@ -175,6 +175,8 @@
     }
   </script>
   <!-- End Matomo Code -->
+  <link rel="stylesheet" href="assets/css/questions-memoire.css?v=931085e0">
+  <script defer src="assets/js/questions-memoire.js?v=aee33f36"></script>
 </head>
 <body>
 
@@ -683,12 +685,16 @@
     <section class="section section--alt" id="teste-toi">
       <div class="container container--narrow">
         <h2 class="h2" style="margin-bottom:8px">Quatre questions pour te tester</h2>
-        <p class="lead" style="margin-bottom:24px">Le mieux est de répondre de tête avant d'ouvrir chaque réponse. Une question qui bloque montre la notion à revoir en priorité.</p>
+        <div data-questions-memoire>
+        <p class="lead" style="margin-bottom:24px">Avant de lire la réponse, écris la tienne de mémoire. Si tu découvres la notion, lis d’abord la réponse. Puis cache-la et explique la notion avec tes mots.</p>
+        <button type="button" class="btn btn--outline btn--sm" data-afficher-reponses hidden>Afficher les quatre réponses</button>
         <div class="accordion">
           <details class="accordion__item"><summary><h3>Que change la souveraineté nationale en 1789 ?</h3></summary><div class="accordion__body">Le pouvoir cesse d'appartenir au roi pour appartenir à la Nation, un ensemble abstrait qui réunit les générations passées, présentes et à venir. Des représentants élus exercent ce pouvoir en son nom.</div></details>
           <details class="accordion__item"><summary><h3>Quelle est la première constitution écrite française ?</h3></summary><div class="accordion__body">La Constitution de 1791, qui organise la monarchie constitutionnelle avec un roi à l'exécutif et une Assemblée qui vote la loi.</div></details>
           <details class="accordion__item"><summary><h3>Quel régime crée les préfets et fonde l'État administratif moderne ?</h3></summary><div class="accordion__body">Le Consulat de Napoléon, par la loi du 28 pluviôse an VIII. Ce modèle survit à tous les régimes suivants.</div></details>
           <details class="accordion__item"><summary><h3>Quelle constitution fonde la Cinquième République ?</h3></summary><div class="accordion__body">La Constitution du 4 octobre 1958, qui renforce l'exécutif et rationalise le parlementarisme, c'est-à-dire qu'elle encadre les pouvoirs du Parlement pour que les gouvernements tombent moins souvent.</div></details>
+        </div>
+        <p class="reprise-cours">Demain, reprends la même question sur une feuille blanche. Réponds de mémoire, puis vérifie l’écart entre ta réponse et le corrigé.</p>
         </div>
       </div>
     </section>

@@ -175,6 +175,8 @@
     }
   </script>
   <!-- End Matomo Code -->
+  <link rel="stylesheet" href="assets/css/questions-memoire.css?v=931085e0">
+  <script defer src="assets/js/questions-memoire.js?v=aee33f36"></script>
 </head>
 <body>
 
@@ -694,12 +696,16 @@
     <section class="section section--alt" id="teste-toi">
       <div class="container container--narrow">
         <h2 class="h2" style="margin-bottom:8px">Quatre questions pour te tester</h2>
-        <p class="lead" style="margin-bottom:24px">Il faut d'abord répondre de tête, puis ouvrir la réponse pour vérifier. Si une question bloque, il faut reprendre la notion correspondante dans le cours.</p>
+        <div data-questions-memoire>
+        <p class="lead" style="margin-bottom:24px">Avant de lire la réponse, écris la tienne de mémoire. Si tu découvres la notion, lis d’abord la réponse. Puis cache-la et explique la notion avec tes mots.</p>
+        <button type="button" class="btn btn--outline btn--sm" data-afficher-reponses hidden>Afficher les quatre réponses</button>
         <div class="accordion">
           <details class="accordion__item"><summary><h3>Que désigne la <em>res publica</em> à Rome ?</h3></summary><div class="accordion__body">Elle désigne la chose publique, c'est-à-dire l'idée que le pouvoir appartient à la collectivité, et plus à un seul homme. Avec elle naît l'idée d'État.</div></details>
           <details class="accordion__item"><summary><h3>Qu'apporte la codification de Justinien ?</h3></summary><div class="accordion__body">Elle rassemble tout le droit romain dans une compilation au VIe siècle, et elle transmet ainsi ce droit à l'Occident médiéval.</div></details>
           <details class="accordion__item"><summary><h3>Que pose Jean Bodin sur la souveraineté ?</h3></summary><div class="accordion__body">Il définit la souveraineté comme le pouvoir de faire la loi sans dépendre de personne, dans les <em>Six livres de la République</em> en 1576.</div></details>
           <details class="accordion__item"><summary><h3>À quoi sert la loi salique dans la monarchie ?</h3></summary><div class="accordion__body">Elle sert de justification à la règle qui réserve la couronne aux héritiers mâles. Cette règle date des successions de 1316 et de 1328, et les juristes invoquent la loi salique ensuite, à partir du milieu du XIVe siècle, pour la justifier.</div></details>
+        </div>
+        <p class="reprise-cours">Demain, reprends la même question sur une feuille blanche. Réponds de mémoire, puis vérifie l’écart entre ta réponse et le corrigé.</p>
         </div>
       </div>
     </section>

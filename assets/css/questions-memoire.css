@@ -1,0 +1,18 @@
+[data-afficher-reponses][hidden] { display: none }
+[data-afficher-reponses] { margin: 0 0 1.25rem; white-space: normal; min-height: 44px }
+[data-questions-memoire] details.reponse-cours > summary {
+  color: var(--blue-600); font-weight: 700; cursor: pointer;
+  padding: 10px 0; min-height: 44px; list-style: revert; display: list-item;
+}
+[data-questions-memoire] details.reponse-cours[open] > summary { margin-bottom: 8px }
+[data-questions-memoire] :is(summary,button):focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+[data-questions-memoire] p.reprise-cours {
+  border-left: 4px solid #256352; padding: 10px 14px; margin: 18px 0;
+  background: #f1f7f4; color: #163b34; line-height: 1.5; font-size: 1.125rem;
+}
+html[data-theme="dark"] [data-questions-memoire] details.reponse-cours > summary { color: #abcaff }
+html[data-theme="dark"] [data-questions-memoire] p.reprise-cours { color: #d5f6ea; background: #132f2b; border-color: #78d6b6 }
+@media print {
+  [data-questions-memoire] [data-afficher-reponses], [data-questions-memoire] details.reponse-cours > summary { display: none }
+  [data-questions-memoire] details::details-content { content-visibility: visible; display: block }
+}

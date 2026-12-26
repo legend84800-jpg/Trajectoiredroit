@@ -252,6 +252,8 @@
 html[data-theme="dark"] #fiche-constit-l1-choix-1:checked ~ .fiche-semestre__choix [for="fiche-constit-l1-choix-1"],
 html[data-theme="dark"] #fiche-constit-l1-choix-2:checked ~ .fiche-semestre__choix [for="fiche-constit-l1-choix-2"]{background:#233d64;border-color:#91b4ed;color:#fff}
 </style>
+  <link rel="stylesheet" href="assets/css/questions-memoire.css?v=931085e0">
+  <script defer src="assets/js/questions-memoire.js?v=aee33f36"></script>
 </head>
 <body>
 
@@ -867,12 +869,16 @@ html[data-theme="dark"] #fiche-constit-l1-choix-2:checked ~ .fiche-semestre__cho
     <section class="section section--alt" id="teste-toi">
       <div class="container container--narrow">
         <h2 class="h2" style="margin-bottom:8px">Quatre questions pour te tester</h2>
-        <p class="lead" style="margin-bottom:24px">Il faut d'abord répondre de tête, puis ouvrir la réponse pour vérifier. Si tu hésites, reprends la notion concernée.</p>
+        <div data-questions-memoire>
+        <p class="lead" style="margin-bottom:24px">Avant de lire la réponse, écris la tienne de mémoire. Si tu découvres la notion, lis d’abord la réponse. Puis cache-la et explique la notion avec tes mots.</p>
+        <button type="button" class="btn btn--outline btn--sm" data-afficher-reponses hidden>Afficher les quatre réponses</button>
         <div class="accordion">
           <details class="accordion__item"><summary><h3>Quels sont les trois éléments constitutifs de l'État ?</h3></summary><div class="accordion__body">Un territoire, une population et un pouvoir souverain.</div></details>
           <details class="accordion__item"><summary><h3>Quelle décision a créé le bloc de constitutionnalité ?</h3></summary><div class="accordion__body">La décision Liberté d'association du Conseil constitutionnel, 16 juillet 1971. Elle reconnaît la valeur constitutionnelle du Préambule de 1958, donc de la Déclaration de 1789 et du Préambule de 1946 auxquels il renvoie.</div></details>
           <details class="accordion__item"><summary><h3>Depuis quand existe la question prioritaire de constitutionnalité ?</h3></summary><div class="accordion__body">Elle est issue de la révision du 23 juillet 2008 et s'applique depuis le 1er mars 2010.</div></details>
           <details class="accordion__item"><summary><h3>Quelle est la différence entre une constitution rigide et souple ?</h3></summary><div class="accordion__body">La constitution rigide exige une procédure spéciale et plus lourde pour être révisée, alors que la constitution souple se modifie comme une loi ordinaire. Celle de 1958 est rigide.</div></details>
+        </div>
+        <p class="reprise-cours">Demain, reprends la même question sur une feuille blanche. Réponds de mémoire, puis vérifie l’écart entre ta réponse et le corrigé.</p>
         </div>
       </div>
     </section>
