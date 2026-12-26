@@ -1008,10 +1008,12 @@ test('Mon compte montre le guide Anki près des seuls téléchargements .apkg', 
   assert.equal(paquets.length, 18);
   const liensAnki = Array.from(rendu.matchAll(/href="([^"]+)"[^>]*>Télécharger [^<>]+<\/a><a [^>]*href="flashcards-qcm\.html#importer-anki"[^>]*>Importer les cartes dans Anki<\/a>/g), m => m[1].replaceAll('&amp;', '&'));
   assert.deepEqual(liensAnki, paquets.map(fichier => fichier.url));
+  assert.equal((rendu.match(/href="tutoriel-anki\.html"/g) || []).length, paquets.length);
+  assert.equal((rendu.match(/Importer les cartes dans Anki<\/a><a [^>]*href="tutoriel-anki\.html"/g) || []).length, paquets.length);
   assert.match(rendu, /<audio controls/);
   assert.match(rendu, /<video controls/);
 
   const guide = fs.readFileSync(path.join(__dirname, '../flashcards-qcm.html'), 'utf8');
-  assert.match(guide, /<div class="accordion__body" id="importer-anki"[^>]*>\s*<p>[^<]+<strong>\.apkg<\/strong>[^<]+PDF[^<]+<\/p>\s*<p><strong>Sur ordinateur<\/strong>[^<]+\.apkg/);
+  assert.match(guide, /<div class="accordion__body" id="importer-anki"[^>]*>\s*<p>[^<]+<strong>\.apkg<\/strong>[^<]+PDF[^<]+<\/p>\s*<p><strong>Tu as déjà des cartes sur AnkiWeb \?<\/strong>[\s\S]+?<p><strong>Sur ordinateur<\/strong>[^<]+\.apkg/);
   assert.equal((guide.match(/id="importer-anki"/g) || []).length, 1);
 });

@@ -89,3 +89,42 @@ test('La correction de position respecte une fermeture ou un autre lien', () => 
     assert.equal(volet.open, cas !== 'fermer');
   }
 });
+
+test('Le tutoriel accompagne seulement la confirmation avec Anki et donne accès à l’aide', () => {
+  const lire = nom => fs.readFileSync(path.join(__dirname, '..', nom), 'utf8');
+  const confirmation = lire('merci-achat.html');
+  const aide = confirmation.match(/<p id="purchaseAnkiHelp" hidden[^>]*>(.*?)<\/p>/)[1];
+  assert.match(aide, /href="tutoriel-anki\.html"/);
+  assert.equal(confirmation.split('href="tutoriel-anki.html"').length, 2);
+  const film = lire('tutoriel-anki.html');
+  assert.match(film, /<video controls playsinline/);
+  assert.match(film, /kind="captions"[^>]+srclang="fr"/);
+  assert.match(film, /flashcards-qcm\.html#importer-anki/);
+  for (const ext of ['mp4','vtt','webp']) {
+    const chemin = 'assets/video/premiere-revision.' + ext;
+    assert.ok(film.includes(chemin));
+    assert.ok(fs.statSync(path.join(__dirname,'..',chemin)).size > 100);
+  }
+  const cues = [...lire('assets/video/premiere-revision.vtt').matchAll(/^(\d+:\d+:\d+\.\d+) --> (\d+:\d+:\d+\.\d+)/gm)];
+  assert.ok(cues.length > 20);
+  let fin = '00:00:00.000';
+  for (const [,debut,suite] of cues) {
+    assert.ok(fin <= debut && debut < suite && suite <= '00:02:00.000');
+    fin = suite;
+  }
+});
+
+test('Les deux catalogues distinguent les questions du PDF, les cartes à trous et le QCM', () => {
+  const descriptions = html => {
+    const lignes = [...html.matchAll(/<p class="product__desc">([^\n]*?questions du PDF[^\n]*?)<\/p>/g)];
+    assert.equal(lignes.length, 26);
+    return lignes.map(([,texte]) => {
+      const [,pdf,trous,total,qcm] = texte.replaceAll(' ','').match(/(\d+) questions du PDF.*?(\d+) cartes à trous.*?(\d+) cartes<\/strong> en tout.*?(\d+) questions du QCM/);
+      assert.equal(Number(pdf) + Number(trous), Number(total));
+      return [pdf,trous,total,qcm].join('/');
+    }).sort();
+  };
+  const offres = descriptions(page);
+  assert.ok(offres.includes('850/618/1468/508'));
+  assert.deepEqual(offres, descriptions(fs.readFileSync(path.join(__dirname, '../revisions.html'),'utf8')));
+});
