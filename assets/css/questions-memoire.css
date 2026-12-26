@@ -1,6 +1,17 @@
-[data-afficher-reponses][hidden] { display: none }
-[data-afficher-reponses] { margin: 0 0 1.25rem; white-space: normal; min-height: 44px }
-[data-questions-memoire] details.reponse-cours > summary {
+[data-questions-memoire] .commandes-cours { display: flex; flex-wrap: wrap; gap: 8px }
+[data-questions-memoire] .commandes-cours:has(button:not([hidden])) { margin-bottom: 1.25rem }
+[data-questions-memoire] .commandes-cours button[hidden] { display: none }
+[data-questions-memoire] .commandes-cours button { min-height: 44px; max-width: 100%; white-space: normal }
+[data-questions-memoire] .exercice-cours {
+  background: #edf4fc; color: #152e4e; border-left: 4px solid #31638b;
+  border-radius: 0 9px 9px 0; margin: 12px 0; padding: 13px 15px;
+}
+html[data-theme="dark"] [data-questions-memoire] .exercice-cours {
+  background: #152c43; color: #ebf4ff; border-color: #85baf1;
+}
+[data-questions-memoire] .exercice-cours p { margin: 0 0 9px; line-height: 1.5; color: inherit }
+[data-questions-memoire] .aide-cours p { margin: 0; border-top: 1px solid var(--border); padding-top: 9px }
+[data-questions-memoire] details:is(.reponse-cours, .aide-cours) > summary {
   color: var(--blue-600); font-weight: 700; cursor: pointer;
   padding: 10px 0; min-height: 44px; list-style: revert; display: list-item;
 }
@@ -10,9 +21,9 @@
   border-left: 4px solid #256352; padding: 10px 14px; margin: 18px 0;
   background: #f1f7f4; color: #163b34; line-height: 1.5; font-size: 1.125rem;
 }
-html[data-theme="dark"] [data-questions-memoire] details.reponse-cours > summary { color: #abcaff }
+html[data-theme="dark"] [data-questions-memoire] details:is(.reponse-cours, .aide-cours) > summary { color: #abcaff }
 html[data-theme="dark"] [data-questions-memoire] p.reprise-cours { color: #d5f6ea; background: #132f2b; border-color: #78d6b6 }
 @media print {
-  [data-questions-memoire] [data-afficher-reponses], [data-questions-memoire] details.reponse-cours > summary { display: none }
+  [data-questions-memoire] .commandes-cours, [data-questions-memoire] details.reponse-cours > summary { display: none }
   [data-questions-memoire] details::details-content { content-visibility: visible; display: block }
 }

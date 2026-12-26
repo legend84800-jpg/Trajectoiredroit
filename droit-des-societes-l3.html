@@ -161,8 +161,8 @@
 html[data-theme="dark"] #fiche-societes-l3-choix-1:checked ~ .fiche-semestre__choix [for="fiche-societes-l3-choix-1"],
 html[data-theme="dark"] #fiche-societes-l3-choix-2:checked ~ .fiche-semestre__choix [for="fiche-societes-l3-choix-2"]{background:#233d64;border-color:#91b4ed;color:#fff}
 </style>
-  <link rel="stylesheet" href="assets/css/questions-memoire.css?v=931085e0">
-  <script defer src="assets/js/questions-memoire.js?v=aee33f36"></script>
+  <link rel="stylesheet" href="assets/css/questions-memoire.css?v=0f58c3ba">
+  <script defer src="assets/js/questions-memoire.js?v=929d7a66"></script>
 </head>
 <body>
 
@@ -796,7 +796,10 @@ html[data-theme="dark"] #fiche-societes-l3-choix-2:checked ~ .fiche-semestre__ch
         <h2 class="h2" style="margin-bottom:8px">Quatre questions pour te tester</h2>
         <div data-questions-memoire>
         <p class="lead" style="margin-bottom:24px">Avant de lire la réponse, écris la tienne de mémoire. Si tu découvres la notion, lis d’abord la réponse. Puis cache-la et explique la notion avec tes mots.</p>
-        <button type="button" class="btn btn--outline btn--sm" data-afficher-reponses hidden>Afficher les quatre réponses</button>
+        <div class="commandes-cours">
+          <button type="button" class="btn btn--outline btn--sm" data-afficher-reponses hidden>Afficher les quatre réponses</button>
+          <button type="button" class="btn btn--outline btn--sm" data-masquer-reponses hidden>Masquer les quatre réponses</button>
+        </div>
         <div class="accordion">
           <details class="accordion__item"><summary><h3>Quels sont les éléments du contrat de société ?</h3></summary><div class="accordion__body">Des apports, la participation aux bénéfices et aux pertes, et l'affectio societatis, selon l'article 1832 du Code civil.</div></details>
           <details class="accordion__item"><summary><h3>Quels sont les trois types d'apports ?</h3></summary><div class="accordion__body">L'apport en numéraire (de l'argent), l'apport en nature (un bien) et l'apport en industrie (un savoir-faire ou un travail).</div></details>

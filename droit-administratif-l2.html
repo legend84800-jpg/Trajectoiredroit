@@ -223,8 +223,8 @@ html[data-theme="dark"] #fiche-da-choix-2:checked ~ .fiche-semestre__choix [for=
 .comparaison-blanco{margin-top:24px}.comparaison-blanco__pages{display:grid;grid-template-columns:1fr 1fr;gap:20px}.comparaison-blanco figure{margin:0;min-width:0}.comparaison-blanco figcaption{margin-bottom:10px;font-size:.88rem}.comparaison-blanco__image{display:block;padding:0;border:1px solid var(--border,#dce2e8);border-radius:8px;background:#fff;overflow:hidden;width:100%;cursor:zoom-in}.comparaison-blanco__image img{display:block;width:100%;height:auto}.comparaison-blanco__image:hover{opacity:.95}@media(max-width:640px){.comparaison-blanco__pages{grid-template-columns:1fr}}
 </style>
   <link rel="stylesheet" href="assets/css/offre-partiels.css?v=63ac2e7c">
-  <link rel="stylesheet" href="assets/css/questions-memoire.css?v=931085e0">
-  <script defer src="assets/js/questions-memoire.js?v=aee33f36"></script>
+  <link rel="stylesheet" href="assets/css/questions-memoire.css?v=0f58c3ba">
+  <script defer src="assets/js/questions-memoire.js?v=929d7a66"></script>
 </head>
 <body>
 
@@ -925,7 +925,10 @@ html[data-theme="dark"] #fiche-da-choix-2:checked ~ .fiche-semestre__choix [for=
         <h2 class="h2" style="margin-bottom:8px">Quatre questions pour te tester</h2>
         <div data-questions-memoire>
         <p class="lead" style="margin-bottom:24px">Avant de lire la réponse, écris la tienne de mémoire. Si tu découvres la notion, lis d’abord la réponse. Puis cache-la et explique la notion avec tes mots.</p>
-        <button type="button" class="btn btn--outline btn--sm" data-afficher-reponses hidden>Afficher les quatre réponses</button>
+        <div class="commandes-cours">
+          <button type="button" class="btn btn--outline btn--sm" data-afficher-reponses hidden>Afficher les quatre réponses</button>
+          <button type="button" class="btn btn--outline btn--sm" data-masquer-reponses hidden>Masquer les quatre réponses</button>
+        </div>
         <div class="accordion">
           <details class="accordion__item"><summary><h3>Quel arrêt fonde la responsabilité administrative et la compétence du juge administratif ?</h3></summary><div class="accordion__body">L'arrêt Blanco du Tribunal des conflits, 8 février 1873.</div></details>
           <details class="accordion__item"><summary><h3>Quels sont les quatre cas d'ouverture du recours pour excès de pouvoir ?</h3></summary><div class="accordion__body">L'incompétence, le vice de forme, le détournement de pouvoir et la violation de la loi.</div></details>
