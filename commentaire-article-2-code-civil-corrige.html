@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#1A2851">
+  <title>Commentaire de l’article 2 du Code civil, exemple corrigé</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="Commentaire corrigé de l’article 2 du Code civil sur la loi dans le temps, avec l’introduction et la première partie rédigées à partir d’un plan détaillé.">
+  <link rel="canonical" href="https://trajectoiredroit.com/commentaire-article-2-code-civil-corrige.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Commentaire de l’article 2 du Code civil, exemple corrigé">
+  <meta property="og:description" content="Commentaire corrigé de l’article 2 du Code civil sur la loi dans le temps, avec l’introduction et la première partie rédigées à partir d’un plan détaillé.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/commentaire-article-2-code-civil-corrige.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/commentaire-article-2-code-civil-corrige.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Commentaire de l’article 2 du Code civil, exemple corrigé">
+  <meta name="twitter:description" content="Commentaire corrigé de l’article 2 du Code civil sur la loi dans le temps, avec l’introduction et la première partie rédigées à partir d’un plan détaillé.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/commentaire-article-2-code-civil-corrige.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Commentaire de l’article 2 du Code civil, exemple corrigé",
+      "description": "Commentaire corrigé de l’article 2 du Code civil sur la loi dans le temps, avec l’introduction et la première partie rédigées à partir d’un plan détaillé.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "image": "https://trajectoiredroit.com/assets/blog/commentaire-article-2-code-civil-corrige.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Commentaire d’article corrigé sur l’article 2 du Code civil et l’application de la loi dans le temps"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://trajectoiredroit.com/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Commentaire de l’article 2 du Code civil",
+          "item": "https://trajectoiredroit.com/commentaire-article-2-code-civil-corrige.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quel plan pour commenter l’article 2 du Code civil ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le plan le plus simple suit les deux propositions du texte. La première partie porte sur l’avenir, avec l’effet immédiat de la loi nouvelle et le sort des contrats en cours. La seconde porte sur le passé, avec le principe de non-rétroactivité et ses exceptions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "La loi nouvelle s’applique-t-elle aux contrats en cours ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En principe, un contrat conclu avant la loi nouvelle reste soumis à la loi ancienne. La loi nouvelle s’applique pourtant à ses effets légaux, autrement dit aux conséquences que la loi elle-même attache au contrat. Elle s’applique aussi quand une raison d’intérêt général très forte l’exige. Le législateur peut également décider lui-même du sort de ces contrats."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "La non-rétroactivité des lois a-t-elle valeur constitutionnelle ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La non-rétroactivité a valeur constitutionnelle seulement pour les règles qui punissent, d’après la décision du Conseil constitutionnel n° 97-391 DC du 7 novembre 1997. Ailleurs, le législateur peut voter une loi rétroactive, à condition notamment de la justifier par un motif impérieux d’intérêt général et de respecter les décisions de justice définitives (décision n° 2013-366 QPC du 14 février 2014). Le droit à un procès équitable limite aussi son intervention dans les procès en cours."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=2c689e1c">
+  <link rel="stylesheet" href="assets/css/offres-corriges.css?v=d7bc5f81">
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+  <link rel="stylesheet" href="assets/css/offre-partiels.css?v=63ac2e7c">
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="exodroit.html" role="menuitem"><span aria-hidden="true">🤖</span> ExoDroit IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>8 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal (S1 et S2)</a>
+              <a href="droit-penal-general-l2.html" role="menuitem">Droit pénal général</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 129 € au lieu de 209,83 €, 39 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-39 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">129 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 32 ressources, 199 € au lieu de 394,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">394,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 39 ressources, 229 € au lieu de 489,61 €, 53 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-53 %</span></span>
+                    <span class="megamenu__pack-tile-meta">39 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">489,61 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 2, 18 ressources, 199 € au lieu de 249,82 €, 20 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S2</span><span class="badge badge--success">-20 %</span></span>
+                    <span class="megamenu__pack-tile-meta">18 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">249,82 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#une-seance" role="menuitem" data-formule-cours="formule-cours-1">
+              <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span>
+              <span><strong>1 séance</strong> <small>104 €</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span><span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>168 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes vos questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn, WhatsApp</small></span></a>
+            <a class="dropdown__item" href="ambassadeurs.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-target"/></svg></span><span><strong>Devenir ambassadeur</strong></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="exodroit.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>ExoDroit IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="ambassadeurs.html"><span class="mobile-nav__item-icon" aria-hidden="true">🤝</span><span>Devenir ambassadeur</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+  <main>
+<!-- HERO ARTICLE -->
+<article>
+<section class="article-hero">
+<div class="container container--narrow">
+<nav class="article-breadcrumb" aria-label="Fil d'Ariane">
+<a href="/">Accueil</a> · <a href="blog.html">Blog</a> · <span>Commentaire de l’article 2 du Code civil</span>
+</nav>
+<div class="post-meta">
+<span class="post-meta__cat">Introduction au droit · L1</span>
+<span class="post-meta__dot"></span>
+<span>12 min de lecture</span>
+<span class="post-meta__dot"></span>
+<span>Mis à jour le 27 décembre 2026</span>
+</div>
+<h1 class="article-hero__title">Commentaire de l’article 2 du Code civil, exemple corrigé</h1>
+<p class="article-hero__standfirst">L’article 2 du Code civil dit que la loi s’applique à l’avenir et qu’elle ne revient pas sur le passé. Pour le commenter, tu montres d’abord que la loi nouvelle s’applique en principe aussitôt aux situations encore en cours. Tu montres ensuite que les faits passés restent protégés, avec des exceptions. Tu trouveras ici le plan détaillé, avec l’introduction et la partie I rédigées.</p>
+<div data-tjd-pdf-offert="exercice" data-id="commentaire-article-2-code-civil-corrige" data-titre="Le commentaire de l’article 2 en PDF" data-texte="Je t’envoie gratuitement par email le commentaire de l’article 2 en entier, avec la partie II rédigée. Tu peux écrire ta partie II avant de la comparer à la mienne." data-bouton="Recevoir le commentaire complet"></div>
+<div class="article-author">
+<img class="article-author__avatar" src="assets/julien-sm.webp" alt="Julien, professeur de droit">
+<div>
+<div class="article-author__name">Julien</div>
+<div class="article-author__role">Master II de droit, Panthéon-Assas · Major de promo</div>
+</div>
+</div>
+</div>
+</section>
+<section class="conversion-offer" aria-labelledby="offre-commentaire-titre">
+<div class="container">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/exercices-20260923/dissertation-intro-droit-l1.webp" alt="Couverture de la compilation de dissertations corrigées d’introduction au droit, Trajectoire Droit" fetchpriority="high" width="960" height="540" decoding="async">
+</div>
+<div>
+<p class="conversion-offer__eyebrow">Pour rédiger à ton tour en introduction au droit</p>
+<h2 class="conversion-offer__title" id="offre-commentaire-titre">Dix dissertations d’introduction au droit rédigées en entier</h2>
+<p class="conversion-offer__summary">La compilation traite dix sujets de dissertation. Chacun est d’abord préparé au brouillon, puis rédigé dans une copie modèle. L’un d’eux porte sur l’application de la loi dans le temps, et tu y retrouves les grandes règles de ce commentaire.</p>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p001.webp","assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p002.webp","assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p003.webp","assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p004.webp"]' data-apercu-title="Dissertations corrigées Introduction au droit L1 S1" data-apercu-price="14,99 €" data-apercu-cta="dissertation-intro-droit-l1" data-apercu-sub="Le sommaire, puis le brouillon du premier sujet et le début de sa copie modèle."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des dissertations corrigées</button>
+<div class="conversion-offer__choices" aria-label="Choisir la compilation ou la fiche">
+<button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="dissertation-intro-droit-l1">Dissertations corrigées · 14,99 €</button>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="cas-pratique-intro-droit-l1">Cas pratiques corrigés · 14,99 €</button><p class="conversion-offer__objectif">Pour appliquer la loi dans le temps à des faits</p></div>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="fiche-intro-droit-l1">Fiche complète d’introduction au droit · 14,99 €</button><p class="conversion-offer__objectif">Un chapitre entier sur la loi dans le temps</p></div>
+</div>
+<p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+<div data-tjd-avis data-matiere="intro-droit-l1"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" style="padding-top:36px">
+<div class="container container--narrow">
+<div class="prose">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cette page</p>
+<ol>
+<li><a href="#methode">Ce que demande un commentaire d’article</a></li>
+<li><a href="#texte">Le texte de l’article 2</a></li>
+<li><a href="#histoire">D’où vient cet article</a></li>
+<li><a href="#introduction">L’introduction rédigée</a></li>
+<li><a href="#plan">Le plan détaillé</a></li>
+<li><a href="#partie-1-copie">La partie I rédigée</a></li>
+<li><a href="#erreurs">Les erreurs à éviter</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<figure style="margin:0 0 28px"><img src="assets/blog/commentaire-article-2-code-civil-corrige.webp" srcset="assets/blog/commentaire-article-2-code-civil-corrige-640.webp 640w, assets/blog/commentaire-article-2-code-civil-corrige.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Vieille horloge sans chiffres au-dessus d’un banc en bois" width="1200" height="675" decoding="async" style="width:100%;height:auto;border-radius:12px"></figure>
+<h2 id="methode">Que demande un commentaire d’article ?</h2>
+<p>En introduction au droit, un commentaire d’article te demande de critiquer un texte de loi. Critiquer veut dire d’abord expliquer ce que le texte prévoit et pourquoi il a été écrit. Ensuite, tu discutes ses limites. Tu pars des mots de l’article, et ton cours sert à les expliquer. J’ai accompagné plus de <a href="temoignages.html">620 étudiants</a>, et je leur conseille de définir les mots importants avant de chercher un plan.</p>
+<p>Il existe deux formes de commentaire, il faut donc savoir laquelle attend ton chargé de travaux dirigés. Dans la forme classique, l’introduction reste courte et le plan suit l’ordre de l’article. En revanche, la forme dite problématisée demande une question dans l’introduction. Le plan y répond ensuite. La copie ci-dessous pose une question et garde l’ordre du texte. Si ton chargé de travaux dirigés attend la forme classique, retire la phrase qui pose la question. Dans les deux cas, ne rédige pas de conclusion, sauf s’il en demande une.</p>
+<p>Pour trouver ton plan, il faut d’abord lire l’article mot à mot. Regarde ensuite sa ponctuation. Ici, un point-virgule sépare deux affirmations qui ont chacune leur verbe, et on les appelle des propositions. Chacune d’elles te donne donc une partie de ton plan.</p>
+<h2 id="texte">Que dit l’article 2 du Code civil ?</h2>
+<blockquote><p>La loi ne dispose que pour l’avenir ; elle n’a point d’effet rétroactif.</p><cite>Article 2 du Code civil</cite></blockquote>
+<h3>Les mots qui comptent dans le texte</h3>
+<ul>
+<li><strong>La loi.</strong> Le texte vise d’abord les règles votées par le Parlement, qui s’imposent à tous. En principe, les textes pris par le gouvernement ou par un maire, comme les décrets ou les arrêtés, ne peuvent pas non plus revenir sur le passé.</li>
+<li><strong>Ne dispose que pour l’avenir.</strong> « Disposer » veut dire ici fixer des règles. Avec « ne… que », le texte limite ces règles à ce qui se passe à partir du jour où la loi s’applique. Ce qui arrive après ce jour peut donc relever de la loi nouvelle, même dans une situation commencée avant, sauf en principe pour les contrats.</li>
+<li><strong>Point.</strong> Ce mot ancien veut dire « pas du tout ». Le texte n’annonce donc aucune exception.</li>
+<li><strong>Effet rétroactif.</strong> Une loi rétroactive remonte dans le passé et change les conséquences d’un fait déjà accompli. Elle pourrait par exemple rendre nul un contrat que la loi de l’époque déclarait valable.</li>
+</ul>
+<h2 id="histoire">D’où vient cet article ?</h2>
+<p>Pendant la Révolution, la loi du 17 nivôse an II, votée en janvier 1794, a changé les règles d’héritage pour les personnes mortes depuis le 14 juillet 1789. Des héritages déjà partagés étaient donc remis en cause. En 1795, la Déclaration placée en tête de la nouvelle Constitution affirme au contraire qu’« aucune loi, ni criminelle ni civile, ne peut avoir d’effet rétroactif » (article 14). Les rédacteurs du Code civil veulent à leur tour empêcher ce genre de loi.</p>
+<p>Le 23 février 1803, Portalis, l’un des quatre rédacteurs du Code, en explique la raison devant le Corps législatif, l’assemblée qui vote alors les lois. D’après lui, la loi règle seulement l’avenir. En effet, si elle pouvait revenir en arrière, plus personne ne serait en sécurité face au pouvoir, et il appelle cette sécurité la « sûreté ». L’article 2 est ensuite voté le 5 mars 1803, et son texte n’a jamais changé depuis.</p>
+<h2 id="introduction">L’introduction rédigée</h2>
+<p>« L’office des lois est de régler l’avenir. Le passé n’est plus en leur pouvoir. » Par ces mots prononcés en 1803, Portalis, l’un des rédacteurs du Code civil, explique que le rôle de la loi concerne l’avenir. Elle ne doit donc pas revenir sur ce qui est déjà accompli.</p>
+<p>L’article 2 du Code civil reprend cette idée en une phrase, « La loi ne dispose que pour l’avenir ; elle n’a point d’effet rétroactif ». Ce texte, voté en 1803 et inchangé depuis, répond ainsi aux lois rétroactives de la Révolution. Il figure au titre préliminaire du Code et concerne donc toutes les lois. De plus, un point-virgule sépare ses deux propositions, la première sur l’avenir et la seconde sur le passé.</p>
+<p>La règle protège ce que les juristes appellent la sécurité juridique. Chacun doit pouvoir connaître la loi au moment où il agit, sans craindre qu’une loi votée plus tard transforme son acte après coup. Cependant, la société change, et le législateur veut souvent que sa réforme s’applique vite à tous.</p>
+<p>Or le texte se tait sur les situations commencées avant la loi et encore en cours. Il ne dit pas non plus si le législateur lui-même doit respecter la règle.</p>
+<p>La question est donc de savoir comment l’article 2 permet à la loi nouvelle de s’appliquer tout de suite sans remettre en cause ce qui s’est passé avant elle.</p>
+<p>L’article affirme d’abord que la loi ne dispose que pour l’avenir, ce qui conduit à l’appliquer aussitôt aux situations encore en cours (I). Il refuse ensuite à la loi tout effet rétroactif, mais cette interdiction est plus ou moins forte selon la matière (II).</p>
+<h2 id="plan">Quel plan détaillé pour commenter l’article 2 ?</h2>
+<ul>
+<li><strong>I. La loi dispose pour l’avenir, et elle s’applique donc aussitôt au présent</strong>
+<ul>
+<li>A. La loi nouvelle s’applique aux situations en cours, hors contrats</li>
+<li>B. Les contrats déjà conclus gardent en principe la loi du jour de leur conclusion</li>
+</ul>
+</li>
+<li><strong>II. La loi nouvelle respecte en principe le passé</strong>
+<ul>
+<li>A. Le législateur peut voter une loi rétroactive sous conditions, mais jamais pour punir plus sévèrement</li>
+<li>B. Certaines règles nouvelles s’appliquent quand même à des faits anciens</li>
+</ul>
+</li>
+</ul>
+<p>Tu peux aussi commencer par la non-rétroactivité. J’ai pourtant gardé l’ordre de l’article, car chaque partie commente alors l’une de ses deux propositions.</p>
+<h2 id="partie-1-copie">La partie I de la copie rédigée</h2>
+<h3 id="partie-1">I. La loi dispose pour l’avenir, et elle s’applique donc aussitôt au présent</h3>
+<p>La première proposition, « la loi ne dispose que pour l’avenir », limite la loi à l’avenir. Or, pour chaque loi, cet avenir commence le jour de son entrée en vigueur, autrement dit le jour à partir duquel elle s’impose. Ainsi, une loi nouvelle s’applique aux situations qui naissent après ce jour, mais aussi aux effets à venir de celles qui sont nées avant et durent encore (A). Les contrats forment pourtant un cas à part (B).</p>
+<h4>A. La loi nouvelle s’applique aux situations en cours, hors contrats</h4>
+<p>D’après l’article premier du Code civil, la loi entre en vigueur à la date qu’elle fixe ou, à défaut, le lendemain de sa publication au Journal officiel. La difficulté vient alors des situations commencées avant ce jour et pas encore terminées. Il faut d’abord vérifier si la loi nouvelle contient des dispositions transitoires, qui disent elles-mêmes comment passer de l’ancienne règle à la nouvelle.</p>
+<p>Pendant longtemps, on a distingué deux choses. D’un côté, un droit acquis appartient déjà à une personne, et la loi nouvelle devait donc le respecter. De l’autre, la loi nouvelle pouvait supprimer un simple espoir, comme celui d’hériter d’un parent encore vivant. La frontière entre les deux restait pourtant floue. C’est pourquoi, au siècle dernier, le professeur Paul Roubier a proposé de regarder plutôt la situation juridique, comme un mariage, en séparant ce qui est déjà accompli de ce qui reste à venir.</p>
+<p>Les juges suivent encore cette idée. La loi nouvelle ne revient donc en principe ni sur la création d’une situation ni sur les effets déjà produits. Une loi qui relèverait l’âge du mariage laisserait ainsi valables les mariages déjà célébrés. En revanche, la loi nouvelle s’applique aux effets à venir des situations qui durent encore, et on parle alors d’effet immédiat ou d’application immédiate.</p>
+<p>Par exemple, la loi du 5 juillet 1974 abaisse l’âge de la majorité de 21 à 18 ans. Une personne de 19 ans devient alors majeure dès l’entrée en vigueur de la loi. Sa majorité commence seulement ce jour-là, car la faire débuter à son dix-huitième anniversaire rendrait la loi rétroactive.</p>
+<p>Le 10 novembre 2026, la chambre sociale de la Cour de cassation, qui juge les litiges du travail, applique ce raisonnement. En 2018, une salariée signale des actes de gestion suspects du directeur qu’elle devait remplacer. Elle est ensuite licenciée en février 2023. Elle se présente comme lanceuse d’alerte, autrement dit comme une personne qui signale des faits graves. Or une loi du 21 mars 2022, entrée en vigueur le 1er septembre 2022, protège mieux les lanceurs d’alerte contre le licenciement. La chambre sociale juge que cette loi s’applique à la salariée, même si ses signalements sont plus anciens, parce que son licenciement est postérieur à l’entrée en vigueur de la loi (Cass. soc., 10 novembre 2026, n° 25-19.212).</p>
+<p>Cette salariée avait un contrat de travail, mais sa protection de lanceuse d’alerte vient directement de la loi. La chambre sociale range donc cette protection parmi les situations « non contractuelles », dont les effets à venir relèvent tout de suite de la loi nouvelle. Les contrats suivent une autre règle (B).</p>
+<p>Les lois de procédure, qui organisent le déroulement d’un procès, suivent la même logique. Elles s’appliquent aux procès en cours pour les démarches qui restent à faire, et les démarches déjà faites restent valables.</p>
+<p>La prescription est le délai au-delà duquel on ne peut plus agir en justice. D’après l’article 2222 du Code civil, une loi qui allonge ce délai ne permet pas d’agir quand l’ancien délai est déjà terminé. Elle prolonge en revanche un délai qui court encore, en tenant compte du temps déjà écoulé. Enfin, quand la loi raccourcit le délai, le nouveau délai part du jour de son entrée en vigueur, sans que la durée totale dépasse la durée prévue par l’ancienne loi. Ces règles de prescription s’appliquent aussi aux dettes nées d’un contrat.</p>
+<h4>B. Les contrats déjà conclus gardent en principe la loi du jour de leur conclusion</h4>
+<p>Quand deux personnes concluent un contrat, elles calculent leurs engagements d’après la loi en vigueur ce jour-là. Changer cette loi ensuite bouleverserait leur accord. C’est pourquoi la loi ancienne continue en principe de régir le contrat jusqu’à son terme. On parle alors de survie de la loi ancienne.</p>
+<p>La troisième chambre civile de la Cour de cassation applique cette règle le 3 juillet 1979. Une banque réclamait à une associée le quart des dettes de deux sociétés civiles immobilières. La loi ancienne partageait en effet ces dettes à parts égales, et chaque société avait quatre associés. Or l’associée détenait moins du quart des parts. Elle invoquait donc une loi du 16 juillet 1971, qui fait payer chaque associé en proportion de ses parts. La Cour juge pourtant que la loi de 1971 ne pouvait pas modifier les engagements que ces sociétés avaient pris envers la banque en 1962. Les effets des contrats déjà conclus restent soumis à la loi ancienne, « même s’ils continuent à se réaliser postérieurement » à la loi nouvelle (Cass. civ. 3e, 3 juillet 1979, n° 77-15.552).</p>
+<p>La survie de la loi ancienne connaît pourtant des limites. D’abord, certaines conséquences d’un contrat sont fixées directement par la loi. On les appelle les effets légaux, et la loi nouvelle s’applique à eux. En 2022, la Cour de cassation juge l’affaire d’un propriétaire qui avait donné congé à son locataire, autrement dit qui avait mis fin au bail, pour reprendre le logement. Le bail avait été conclu avant une loi du 24 mars 2014, qui permet au juge de contrôler si le motif de reprise est réel et sérieux. Pour la Cour, ce contrôle porte sur un effet légal du bail. Elle applique donc la loi de 2014, puisque le propriétaire avait donné congé après son entrée en vigueur (Cass. civ. 3e, 9 février 2022, n° 21-10.388).</p>
+<p>Ensuite, certaines lois sont d’ordre public, ce qui interdit aux parties de les écarter dans leur contrat. Une telle loi s’applique aux contrats déjà conclus lorsqu’un intérêt général très fort l’exige. La Cour parle alors de « considérations d’ordre public particulièrement impérieuses ». La chambre commerciale l’a jugé le 3 mars 2009 pour une loi de 2001 sur les pénalités dues quand une facture est payée en retard. Cette loi s’est appliquée à un contrat de travaux conclu avant elle (Cass. com., 3 mars 2009, n° 07-16.527).</p>
+<p>De plus, le législateur peut choisir lui-même le sort des contrats en cours, et même leur imposer la loi nouvelle. L’ordonnance du 10 février 2016, qui réforme le droit des contrats, a au contraire laissé sous la loi ancienne les contrats conclus avant le 1er octobre 2016. Une loi de 2018 a précisé que cette survie s’étend « y compris pour leurs effets légaux et pour les dispositions d’ordre public ». Pour cette réforme, le législateur écarte ainsi les deux limites précédentes.</p>
+<p>Les lois nouvelles sur la preuve des actes juridiques suivent une autre règle. Elles s’appliquent dès leur entrée en vigueur, même à un ancien contrat. Un acte juridique est un acte voulu pour produire des effets de droit, comme un contrat. Un cautionnement est l’engagement de payer la dette d’une autre personne si elle ne la paie pas. Par exemple, dans une affaire jugée le 25 novembre 2026, une banque voulait prouver deux cautionnements signés en 1991 et 1992, mais elle ne produisait pas les originaux. Or l’article 1379 du Code civil, dans sa version de 2016, donne à une copie fiable la même force qu’à l’original. La chambre commerciale applique cet article, car les dispositions transitoires de 2016 visent seulement les règles des contrats (Cass. com., 25 novembre 2026, n° 25-16.746).</p>
+<p>La loi nouvelle peut donc atteindre certains contrats déjà conclus. La seconde proposition dit ensuite ce que la loi nouvelle peut faire aux faits déjà accomplis.</p>
+<h3>II. La loi nouvelle respecte en principe le passé</h3>
+<p>Cette partie est rédigée dans le PDF envoyé par email.</p>
+<h4>A. Le législateur peut voter une loi rétroactive sous conditions, mais jamais pour punir plus sévèrement</h4>
+<h4>B. Certaines règles nouvelles s’appliquent quand même à des faits anciens</h4>
+<!-- 27/12/2026 : partie II retirée du site, commentaire complet par email et compilation de la matière -->
+<div data-exercice="commentaire-article-2-code-civil-corrige" data-titre="Commentaire de l’article 2 du Code civil" data-accroche="La partie II rédigée par email" data-texte="Je t’envoie gratuitement le commentaire complet, avec la partie II sur la non-rétroactivité et ses exceptions." data-bouton="Recevoir le commentaire complet" data-tjd-corrige-offert=""></div>
+
+<aside class="conversion-offer" aria-label="Dissertations corrigées d’introduction au droit">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/exercices-20260923/dissertation-intro-droit-l1.webp" alt="Couverture de la compilation de dissertations corrigées d’introduction au droit" loading="lazy" width="960" height="540" decoding="async">
+</div>
+<div>
+<p class="conversion-offer__eyebrow">Pour t’entraîner sur le même thème</p>
+<p class="conversion-offer__title">10 dissertations corrigées, Introduction au droit L1</p>
+<p class="conversion-offer__summary">La compilation réunit dix sujets sur 60 pages. Le septième porte sur l’application de la loi dans le temps, avec son brouillon et sa copie modèle.</p>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p001.webp","assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p002.webp","assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p003.webp","assets/apercus/recueils-20261115/dissertation-intro-droit-l1/50cc3bec5c84-p004.webp"]' data-apercu-title="Dissertations corrigées Introduction au droit L1 S1" data-apercu-price="14,99 €" data-apercu-cta="dissertation-intro-droit-l1" data-apercu-sub="Le sommaire, puis le brouillon du premier sujet et le début de sa copie modèle."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des dissertations corrigées</button>
+<div class="conversion-offer__choices">
+<button type="button" class="btn btn--primary" data-tjd-produit="dissertation-intro-droit-l1">Acheter les dissertations corrigées · 14,99 €</button>
+</div>
+<p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+<p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+</div>
+</div>
+</aside>
+
+<h2 id="erreurs">Les erreurs qui font perdre des points</h2>
+<ul>
+<li><strong>Recopier l’article avec d’autres mots.</strong> Un commentaire explique pourquoi la règle existe et ce que les juges en font.</li>
+<li><strong>Oublier la jurisprudence.</strong> La Cour de cassation a précisé les deux propositions du texte, et ses arrêts te donnent le contenu de tes sous-parties.</li>
+<li><strong>Confondre l’effet immédiat et la rétroactivité.</strong> Une loi qui s’applique aujourd’hui à une situation commencée hier respecte l’article 2 tant qu’elle laisse en l’état ce qui est déjà accompli.</li>
+<li><strong>Étendre la survie de la loi ancienne à toutes les situations.</strong> Cette survie concerne les contrats, avec les limites vues plus haut.</li>
+<li><strong>Écrire que la non-rétroactivité a toujours une valeur constitutionnelle.</strong> Le Conseil constitutionnel lui reconnaît cette valeur seulement pour les règles qui punissent.</li>
+</ul>
+<aside class="key-callout" data-emplacement="pour-aller-plus-loin">
+<p><strong>Pour aller plus loin</strong></p>
+<ul>
+<li><a href="cas-pratique-corrige-droit-civil-l1.html">Le cas pratique corrigé sur la loi dans le temps</a> applique ces règles à une situation concrète.</li>
+<li><a href="commentaire-article-1124-code-civil-corrige.html">Le commentaire corrigé de l’article 1124</a> montre le même exercice sur la promesse unilatérale de contrat.</li>
+</ul>
+</aside>
+<h2 id="faq">Questions fréquentes</h2>
+<div class="accordion">
+<details class="accordion__item" open=""><summary><h3>Quel plan pour commenter l’article 2 du Code civil ?</h3></summary><div class="accordion__body">Le plan le plus simple suit les deux propositions du texte. La première partie porte sur l’avenir, avec l’effet immédiat de la loi nouvelle et le sort des contrats en cours. La seconde porte sur le passé, avec le principe de non-rétroactivité et ses exceptions.</div></details>
+<details class="accordion__item"><summary><h3>La loi nouvelle s’applique-t-elle aux contrats en cours ?</h3></summary><div class="accordion__body">En principe, un contrat conclu avant la loi nouvelle reste soumis à la loi ancienne. La loi nouvelle s’applique pourtant à ses effets légaux, autrement dit aux conséquences que la loi elle-même attache au contrat. Elle s’applique aussi quand une raison d’intérêt général très forte l’exige. Le législateur peut également décider lui-même du sort de ces contrats.</div></details>
+<details class="accordion__item"><summary><h3>La non-rétroactivité des lois a-t-elle valeur constitutionnelle ?</h3></summary><div class="accordion__body">La non-rétroactivité a valeur constitutionnelle seulement pour les règles qui punissent, d’après la décision du Conseil constitutionnel n° 97-391 DC du 7 novembre 1997. Ailleurs, le législateur peut voter une loi rétroactive, à condition notamment de la justifier par un motif impérieux d’intérêt général et de respecter les décisions de justice définitives (décision n° 2013-366 QPC du 14 février 2014). Le droit à un procès équitable limite aussi son intervention dans les procès en cours.</div></details>
+</div>
+<div class="author-box">
+<img alt="Julien, professeur de droit" class="author-box__avatar" src="assets/julien-md.webp"/>
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">168 avis 5/5</a>. Je donne aux étudiants en droit une méthode qu'ils appliquent à chaque copie. Le but est de les faire passer de la moyenne à la mention. Sur TrajectoireDroit, on peut ainsi travailler avec mes fiches complètes. Il y a aussi mes majeures préparées, qui donnent les règles de droit déjà rédigées pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" rel="noopener" style="font-size:.85rem; font-weight:600" target="_blank">Voir mon profil LinkedIn →</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- fin-article:pack-ultra -->
+<section class="section article-pack-ligne" aria-label="Pack Ultra du semestre">
+<div class="container">
+<p class="article-pack-ligne__texte">Le Pack Ultra L1 S1 réunit les 31 ressources de ton premier semestre de L1 pour 199 €. La compilation de dissertations d’introduction au droit en fait partie. <a href="pack-ultra.html#pack-ultra-l1-s1">Voir le contenu du pack →</a></p>
+<p class="article-pack__back"><a href="blog.html">← Revenir au blog</a></p>
+</div>
+</section>
+<!-- CLUSTER -->
+<section class="section section--alt" aria-labelledby="cluster-commentaire-titre">
+<div class="container container--narrow">
+<h2 class="h2" id="cluster-commentaire-titre">Les autres pages d’introduction au droit</h2>
+<p class="lead">Ces pages reprennent le programme de première année et ses exercices.</p>
+<ul style="line-height:2; padding-left:1.2em; margin-top:8px">
+<li><a href="introduction-au-droit-l1.html">Introduction au droit L1, le programme et les supports</a></li>
+<li><a href="exercices-corriges-introduction-au-droit-l1.html">Les exercices corrigés d’introduction au droit</a></li>
+<li><a href="sujets-introduction-au-droit-l1.html">Les sujets d’introduction au droit pour t’entraîner</a></li>
+<li><a href="corriges.html">Le catalogue des corrigés par matière</a></li>
+</ul>
+</div>
+</section>
+</article>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+            <a href="https://whatsapp.com/channel/0029Vb9a3KIFsn0mFSNjE52b" aria-label="WhatsApp" target="_blank" rel="noopener" data-canal="pied-de-page"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.9L0 24l6.3-1.6A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="majeures-preparees.html">Majeures préparées</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a><a href="blog.html">Blog</a><a href="methode-cas-pratique.html">Méthode du cas pratique</a><a href="fiche-arrets.html">Fiche d'arrêt</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Kit de survie partiels (commentaire de l’article 2 du Code civil)">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+<div class="sticky-cta-bar__text">
+<strong>Dissertations corrigées</strong>
+<small>Intro au droit L1 · 10 sujets</small>
+</div>
+<button type="button" class="btn btn--primary" data-tjd-produit="dissertation-intro-droit-l1" aria-label="Acheter les dissertations corrigées · 14,99 €">Acheter · 14,99 €</button>
+</div>
+
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Lead magnet exit-intent (commentaire de l’article 2 du Code civil)">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <script src="assets/js/corrige-offert.js?v=b3f517ff" defer></script>
+  <script src="assets/js/main.js?v=dd4b8c20" defer></script>
+  <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
+  <script src="assets/js/achat.js?v=652ea61d" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+<script src="assets/js/corrige-exercice.js?v=bdcecb5e" defer></script>
+<script src="/assets/js/pdf-offert.js?v=dcb53170" defer></script>
+</body>
+</html>

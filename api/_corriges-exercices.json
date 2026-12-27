@@ -526,5 +526,12 @@
     "page": "exemple-commentaire-arret-droit-des-obligations.html",
     "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/exemple-commentaire-arret-droit-des-obligations.pdf",
     "hors_compilation": true
+  },
+  "commentaire-article-2-code-civil-corrige": {
+    "titre": "Commentaire de l’article 2 du Code civil",
+    "produit": "dissertation-intro-droit-l1",
+    "page": "commentaire-article-2-code-civil-corrige.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/commentaire-article-2-code-civil-corrige.pdf",
+    "hors_compilation": true
   }
 }
