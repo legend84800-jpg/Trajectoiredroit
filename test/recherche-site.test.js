@@ -127,6 +127,53 @@ test('les fiches complètes actives mènent toutes à une carte au bon niveau da
   assert.equal(rechercher(index, 'fiche droit des biens L2 S1').filter((entree) => entree.u.startsWith(prefixe)).length, 0);
 });
 
+test('les formats et le corrigé précisent la recherche de QCM sans perdre la matière ni le semestre', () => {
+  const liens = q => Array.from(rechercher(index, q), page => page.u);
+  const contrats = liens('QCM contrats');
+  assert.equal(contrats.length, 4);
+  for (const q of ['QCM contrats PDF', 'Anki contrats', 'QCM contrats corrigé', 'contrats QCM avec corriges', 'QCM contrats en PDF']) {
+    assert.deepEqual(liens(q), contrats, q);
+  }
+  const s1 = '/flashcards-qcm.html#flashcards-qcm-contrats-l2-s1';
+  for (const q of ['QCM contrats L2 S1 PDF', 'Anki contrats S3', 'QCMs contrats L2S1 corrigés']) {
+    assert.deepEqual(liens(q), [s1], q);
+  }
+  for (const q of ['QCM contrats L2 S1 PDF gratuit', 'QCM contrats L2 S5 Anki', 'QCM contrats L3 S1 corrigé']) {
+    assert.deepEqual(liens(q), [], q);
+  }
+  assert.ok(liens('QCM pénal L2 PDF').includes('/qcm-droit-penal-general-l2-corrige.html'));
+  for (const page of index.filter(p => p.c === 'Flashcards + QCM')) {
+    const requete = 'QCM ' + page.t.replace(' · ', ' ');
+    for (const terme of ['PDF', 'Anki', 'corrigé', 'corrigés']) {
+      assert.ok(liens(requete + ' ' + terme).includes(page.u), page.u + ' ' + terme);
+    }
+  }
+});
+
+test('une série ne promet que les formats effectivement livrés et le corrigé annoncé', (t) => {
+  const id = 'flashcards-qcm-contrats-l2-s1';
+  const offre = PRODUITS[id];
+  const fichiers = offre.blobs;
+  t.after(() => { offre.blobs = fichiers; });
+  const site = fs.mkdtempSync(path.join(os.tmpdir(), 'tjd-formats-'));
+  t.after(() => fs.rmSync(site, { recursive: true, force: true }));
+  const page = 'flashcards-qcm.html';
+  const html = fs.readFileSync(path.join(racine, page), 'utf8');
+  function mots(fichiersLivres, source) {
+    offre.blobs = fichiersLivres;
+    fs.writeFileSync(path.join(site, page), source);
+    return construireIndex(site).find(p => p.u.endsWith('#' + id)).k;
+  }
+  const pdf = mots(fichiers.filter(f => f.endsWith('-qcm.pdf')), html);
+  assert.match(pdf, /PDF/);
+  assert.doesNotMatch(pdf, /Anki/i);
+  const anki = mots(fichiers.filter(f => f.endsWith('.apkg')), html);
+  assert.match(anki, /Anki/);
+  assert.doesNotMatch(anki, /PDF|corrigé/i);
+  assert.doesNotMatch(mots(fichiers, html.replaceAll('QCM corrigé', 'QCM')), /corrigé/i);
+  assert.doesNotMatch(mots([], html), /Anki|PDF|corrigé/i);
+});
+
 test('la recherche QCM reconnaît aussi les années et semestres séparés par un tiret', () => {
   for (const repere of ['L1S2', 'L1-S2', 'L1 S2', 'L1 S.2', 'Licence 1 semestre 2']) {
     assert.equal(rechercher(index, 'QCM droit constitutionnel ' + repere)[0].u, '/flashcards-qcm.html#flashcards-qcm-constit-l1-s2');

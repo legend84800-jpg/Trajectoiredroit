@@ -28,6 +28,15 @@ const FORMATS_CARTES = {
   'majeures-preparees.html': 'Majeure préparée',
 };
 
+function motsQcm(fichiers, meta, corps) {
+  const mots = [];
+  const pdf = fichiers.some(fichier => /-qcm\.pdf$/i.test(fichier));
+  if (pdf && /\bPDF\b/i.test(meta)) mots.push('en PDF');
+  if (fichiers.some(fichier => /\.apkg$/i.test(fichier)) && /\bAnki\b/i.test(meta)) mots.push('Anki');
+  if (pdf && /\bQCM corrigés?(?!\p{L})/iu.test(texteHtml(corps))) mots.push('avec corrigé corrigés');
+  return mots.join(' ');
+}
+
 function cartesCatalogue(html, page, formatAttendu, categorieRecherche) {
   const cartes = [];
   const citation = formatAttendu === 'Citations';
@@ -59,8 +68,9 @@ function cartesCatalogue(html, page, formatAttendu, categorieRecherche) {
     const categorieCarte = categorieRecherche
       || (majeure ? 'Majeures préparées' : citation ? 'Fiches de citations' : ficheArret ? 'Fiches d’arrêt' : format);
     const motsFormat = format === 'Fiche complète' ? 'Fiche complète fiche de révision PDF' : categorieCarte.replace(' + ', ' et ');
+    const formatsLivres = format === 'Flashcards + QCM' ? motsQcm(PRODUITS[produit].blobs || [], meta, corps) : '';
     const adresse = '/' + page + (majeure ? '?niveau=' + niveaux[0].toLowerCase() : '') + '#' + ancre;
-    cartes.push({ t: sujet + ' · ' + repere, u: adresse, c: categorieCarte, k: [motsFormat + ' de ' + sujet, licence].filter(Boolean).join(' ') });
+    cartes.push({ t: sujet + ' · ' + repere, u: adresse, c: categorieCarte, k: [motsFormat + ' de ' + sujet, licence, formatsLivres].filter(Boolean).join(' ') });
   }
   return cartes;
 }
