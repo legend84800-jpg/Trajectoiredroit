@@ -482,6 +482,12 @@
     "video": "r2://tjd/av/relations-internationales-l1-77e12eae046a45d1/U16-video.mp4"
    },
    {
+    "unit": "U20",
+    "titre": "La responsabilité internationale de l’État",
+    "audio": "r2://tjd/av/relations-internationales-l1-77e12eae046a45d1/U20-podcast.m4a",
+    "video": "r2://tjd/av/relations-internationales-l1-77e12eae046a45d1/U20-video.mp4"
+   },
+   {
     "unit": "U17",
     "titre": "La guerre et le recours à la force",
     "audio": "r2://tjd/av/relations-internationales-l1-77e12eae046a45d1/U17-podcast.m4a",
@@ -492,6 +498,12 @@
     "titre": "Le droit des conflits armés et le désarmement",
     "audio": "r2://tjd/av/relations-internationales-l1-77e12eae046a45d1/U18-podcast.m4a",
     "video": "r2://tjd/av/relations-internationales-l1-77e12eae046a45d1/U18-video.mp4"
+   },
+   {
+    "unit": "U21",
+    "titre": "Le droit international économique et la gouvernance mondiale",
+    "audio": "r2://tjd/av/relations-internationales-l1-77e12eae046a45d1/U21-podcast.m4a",
+    "video": "r2://tjd/av/relations-internationales-l1-77e12eae046a45d1/U21-video.mp4"
    },
    {
     "unit": "U19",
