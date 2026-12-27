@@ -6,7 +6,7 @@ const { runInNewContext } = require('node:vm');
 const source = readFileSync(require.resolve('../assets/js/main.js'), 'utf8');
 const code = source.slice(source.indexOf('// ----- 3. Burger menu mobile'), source.indexOf('// ----- 4. Bascule saisonnière'));
 
-function environnement() {
+function environnement({ avecFiches = false, accesDirect = false } = {}) {
   const document = { body: { style: { overflow: 'auto' } } };
   function cible(attributs = {}) {
     const classes = new Set();
@@ -16,6 +16,7 @@ function environnement() {
       tabIndex: 0,
       classList: {
         contains: nom => classes.has(nom),
+        add: nom => classes.add(nom),
         toggle(nom, actif) { if (actif) classes.add(nom); else classes.delete(nom); }
       },
       getAttribute: nom => attributs[nom] ?? null,
@@ -33,6 +34,16 @@ function environnement() {
   const media = Object.assign(cible(), { matches: true });
   const recherche = cible(), declencheurRecherche = cible(), sommaire = cible(), dernier = cible();
   const rubriques = [{ open: true }, { open: false }, { open: false }];
+  rubriques[0].querySelector = () => sommaire;
+  const livre = { cloneNode: () => livre };
+  const lienFiches = {
+    querySelector: () => livre,
+    cloneNode: () => ({ childNodes: [livre, 'Fiches'] }),
+    closest: () => ({ after: element => { boutonFiches = element; } })
+  };
+  const catalogue = cible();
+  catalogue.prepend = icone => { catalogue.icone = icone; };
+  let boutonFiches;
   const invisible = cible(), masque = cible(), inactif = cible();
   invisible.getClientRects = () => [];
   masque.visibility = 'hidden';
@@ -45,12 +56,19 @@ function environnement() {
     getElementById: id => ({ burgerBtn: bouton, mobileNav: menu }[id]),
     querySelector: selecteur => ({
       '.site-header': { getBoundingClientRect: () => ({ bottom: 70 }) },
+      '.primary-nav .has-megamenu > .nav-item__link': avecFiches ? lienFiches : null,
+      '.site-header__cta a[href*="formations.html"]': accesDirect ? catalogue : null,
       '.search-trigger': declencheurRecherche
     }[selecteur]),
+    createElement: () => Object.assign(cible(), { append() {} }),
     addEventListener: clavier.addEventListener
   });
   menu.hidden = true;
-  menu.querySelector = selecteur => selecteur === '[data-mobile-search]' ? recherche : null;
+  menu.id = 'mobileNav';
+  menu.querySelector = selecteur => ({
+    '[data-mobile-search]': recherche,
+    '.mobile-nav__format': avecFiches ? { closest: () => rubriques[0] } : null
+  }[selecteur]);
   menu.querySelectorAll = selecteur => selecteur === 'details.mobile-nav__group[open]'
     ? rubriques.filter(rubrique => rubrique.open)
     : [recherche, sommaire, invisible, masque, inactif, dernier];
@@ -63,8 +81,35 @@ function environnement() {
     clavier.emettre('keydown', evenement);
     return evenement.defaultPrevented === true;
   }
-  return { bouton, menu, media, recherche, sommaire, dernier, rubriques, document, touche, retourRecherche: () => retourRecherche };
+  return { bouton, boutonFiches, catalogue, menu, media, recherche, sommaire, dernier, rubriques, document, touche, retourRecherche: () => retourRecherche };
 }
+
+test('Fiches ouvre les formats en un clic et Échap rend le focus au bouton Fiches', () => {
+  const e = environnement({ avecFiches: true });
+  assert.equal(e.boutonFiches.getAttribute('aria-controls'), 'mobileNav');
+  e.boutonFiches.click();
+  assert.equal(e.menu.hidden, false);
+  assert.equal(e.boutonFiches.getAttribute('aria-expanded'), 'true');
+  assert.equal(e.rubriques[0].open, true);
+  assert.equal(e.document.activeElement, e.sommaire);
+  e.touche('Escape');
+  assert.equal(e.menu.hidden, true);
+  assert.equal(e.document.activeElement, e.boutonFiches);
+  assert.equal(e.boutonFiches.getAttribute('aria-expanded'), 'false');
+  e.bouton.click();
+  assert.equal(e.rubriques[0].open, false);
+  e.media.matches = false;
+  e.media.emettre('change');
+  assert.equal(e.boutonFiches.getAttribute('aria-expanded'), 'false');
+  assert.equal(e.document.body.style.overflow, 'auto');
+});
+
+test('la page qui propose déjà Voir les fiches garde un seul accès dans son en-tête mobile', () => {
+  const e = environnement({ avecFiches: true, accesDirect: true });
+  assert.ok(e.catalogue.icone);
+  assert.equal(e.catalogue.classList.contains('fiches-direct'), true);
+  assert.equal(e.boutonFiches, undefined);
+});
 
 test('Échap ferme le menu, remet le nom d’ouverture et rend le focus au bouton', () => {
   const e = environnement();

@@ -873,11 +873,37 @@ window.tjdDialogues = (function () {
     var mediaMenuMobile = window.matchMedia('(max-width: 1080px)');
     var libelleOuvrirMenu = burger.getAttribute('aria-label') || 'Ouvrir le menu';
     var defilementAvantMenu = '';
+    var retourMenu = burger;
+    var lienFiches = document.querySelector('.primary-nav .has-megamenu > .nav-item__link');
+    var accesDirect = document.querySelector('.site-header__cta a[href*="formations.html"]');
+    var premierFormat = mobileNav.querySelector('.mobile-nav__format');
+    var formats = premierFormat && premierFormat.closest('details');
+    var boutonFiches;
+
+    // Le lien « Voir les fiches » mène au catalogue. Sur les pages avec
+    // « Mon compte », le bouton Fiches ouvre directement la liste des formats.
+    if (lienFiches && accesDirect) {
+      // Le catalogue réécrit l’adresse du lien quand l’étudiant change d’année.
+      accesDirect.classList.add('fiches-direct');
+      var livre = lienFiches.querySelector('.nav-icon');
+      if (livre) accesDirect.prepend(livre.cloneNode(true));
+    } else if (lienFiches && formats) {
+      boutonFiches = document.createElement('button');
+      boutonFiches.type = 'button';
+      boutonFiches.className = 'fiches-mobile';
+      boutonFiches.setAttribute('aria-controls', mobileNav.id);
+      boutonFiches.setAttribute('aria-expanded', 'false');
+      boutonFiches.append(...lienFiches.cloneNode(true).childNodes);
+      lienFiches.closest('nav').after(boutonFiches);
+      boutonFiches.addEventListener('click', function () { basculerMenuMobile(boutonFiches); });
+    }
+
     function reglerMenuMobile(ouvert) {
       if (mobileNav.classList.contains('open') === ouvert) return;
       mobileNav.classList.toggle('open', ouvert);
       mobileNav.hidden = !ouvert;
       burger.setAttribute('aria-expanded', String(ouvert));
+      if (boutonFiches) boutonFiches.setAttribute('aria-expanded', String(ouvert));
       burger.setAttribute('aria-label', ouvert ? 'Fermer le menu' : libelleOuvrirMenu);
       burger.innerHTML = ouvert ? CLOSE_ICON : BURGER_ICON;
       if (ouvert) {
@@ -890,15 +916,21 @@ window.tjdDialogues = (function () {
         var headerEl = document.querySelector('.site-header');
         if (headerEl) mobileNav.style.top = headerEl.getBoundingClientRect().bottom + 'px';
         mobileNav.scrollTop = 0;
+        if (retourMenu === boutonFiches) {
+          formats.open = true;
+          formats.querySelector('summary').focus({ preventScroll: true });
+        }
       } else {
         document.body.style.overflow = defilementAvantMenu;
       }
     }
-    burger.addEventListener('click', function () {
+    function basculerMenuMobile(declencheur) {
       if (mediaMenuMobile.matches && !window.tjdDialogues.estOuvert()) {
+        retourMenu = declencheur;
         reglerMenuMobile(!mobileNav.classList.contains('open'));
       }
-    });
+    }
+    burger.addEventListener('click', function () { basculerMenuMobile(burger); });
     mobileNav.addEventListener('click', function (evenement) {
       if (evenement.target.closest('a[href]')) reglerMenuMobile(false);
     });
@@ -915,9 +947,9 @@ window.tjdDialogues = (function () {
       if (evenement.key === 'Escape') {
         evenement.preventDefault();
         reglerMenuMobile(false);
-        burger.focus({ preventScroll: true });
+        retourMenu.focus({ preventScroll: true });
       } else if (evenement.key === 'Tab') {
-        var controles = [burger].concat(Array.prototype.filter.call(
+        var controles = (boutonFiches ? [boutonFiches, burger] : [burger]).concat(Array.prototype.filter.call(
           mobileNav.querySelectorAll('a[href], button, summary, input, select, textarea, [tabindex]'),
           function (element) {
             return !element.disabled && element.tabIndex >= 0 && element.getClientRects().length > 0
@@ -1347,23 +1379,31 @@ window.tjdDialogues = (function () {
 
   // ----- 7b. Mega-menu / dropdown accessibilité -----
   var navItems = document.querySelectorAll('.primary-nav .has-dropdown');
+  function fermerRubriques(sauf) {
+    navItems.forEach(function (item) {
+      if (item === sauf) return;
+      clearTimeout(item._closeTimer);
+      item.classList.remove('open');
+      // Échap doit aussi fermer le panneau quand le pointeur ou le focus reste dessus.
+      item.classList.toggle('replie', item.matches(':hover, :focus-within'));
+      var link = item.querySelector('.nav-item__link');
+      if (link) link.setAttribute('aria-expanded', 'false');
+    });
+  }
   navItems.forEach(function (item) {
     var link = item.querySelector('.nav-item__link');
     if (!link) return;
-    // Click sur chevron ou link → toggle open (utile tablette touch)
+    function ouvrirRubrique() {
+      fermerRubriques(item);
+      clearTimeout(item._closeTimer);
+      item.classList.remove('replie');
+      item.classList.add('open');
+      link.setAttribute('aria-expanded', 'true');
+    }
     link.addEventListener('click', function (e) {
-      // Si écran tactile (pas de hover capable), on toggle au lieu de naviguer immédiatement
-      var hasHover = window.matchMedia('(hover: hover)').matches;
-      if (!hasHover && !item.classList.contains('open')) {
+      if (!window.matchMedia('(hover: hover)').matches && !item.classList.contains('open')) {
         e.preventDefault();
-        // ferme les autres
-        navItems.forEach(function (other) {
-          if (other !== item) other.classList.remove('open');
-          var otherLink = other.querySelector('.nav-item__link');
-          if (otherLink) otherLink.setAttribute('aria-expanded', 'false');
-        });
-        item.classList.add('open');
-        link.setAttribute('aria-expanded', 'true');
+        ouvrirRubrique();
       }
     });
     // Sur desktop : sync aria-expanded au hover, avec un délai avant fermeture
@@ -1371,13 +1411,22 @@ window.tjdDialogues = (function () {
     // un élément éloigné du menu (ex. le pilier L3, le plus à droite) peut
     // sortir un instant de la zone survolée et fermer le menu avant le clic.
     item.addEventListener('mouseenter', function () {
-      clearTimeout(item._closeTimer);
-      link.setAttribute('aria-expanded', 'true');
-      item.classList.add('open');
+      if (window.matchMedia('(hover: hover)').matches) ouvrirRubrique();
     });
     item.addEventListener('mouseleave', function () {
+      if (item.contains(document.activeElement)) return;
+      item._closeTimer = setTimeout(function () {
+        item.classList.remove('open');
+        link.setAttribute('aria-expanded', 'false');
+      }, 300);
+    });
+    item.addEventListener('focusin', function (e) {
+      if (e.target.matches(':focus-visible')) ouvrirRubrique();
+    });
+    item.addEventListener('focusout', function (e) {
+      if (item.contains(e.relatedTarget) || item.matches(':hover')) return;
+      item.classList.remove('open');
       link.setAttribute('aria-expanded', 'false');
-      item._closeTimer = setTimeout(function () { item.classList.remove('open'); }, 300);
     });
   });
 
@@ -1388,6 +1437,7 @@ window.tjdDialogues = (function () {
     var marge = 16;
     var largeur = document.documentElement.clientWidth;
     document.querySelectorAll('.primary-nav .megamenu').forEach(function (menu) {
+      menu.style.maxWidth = (largeur - 2 * marge) + 'px';
       menu.style.setProperty('--mm-decalage', '0px');
       var r = menu.getBoundingClientRect();
       if (!r.width) return;
@@ -1401,24 +1451,14 @@ window.tjdDialogues = (function () {
   window.addEventListener('resize', recalerMegamenus);
   window.addEventListener('load', recalerMegamenus);
 
-  // Click extérieur ferme tous les dropdowns
   document.addEventListener('click', function (e) {
-    if (e.target.closest('.has-dropdown')) return;
-    navItems.forEach(function (item) {
-      item.classList.remove('open');
-      var link = item.querySelector('.nav-item__link');
-      if (link) link.setAttribute('aria-expanded', 'false');
-    });
+    if (!e.target.closest('.has-dropdown')) fermerRubriques();
   });
-  // Escape ferme tous les dropdowns
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      navItems.forEach(function (item) {
-        item.classList.remove('open');
-        var link = item.querySelector('.nav-item__link');
-        if (link) link.setAttribute('aria-expanded', 'false');
-      });
-    }
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    var active = document.activeElement.closest('.primary-nav .has-dropdown.open');
+    if (active) active.querySelector('.nav-item__link').focus({ preventScroll: true });
+    fermerRubriques();
   });
 
   // ----- 8. Compteurs animés (count-up) -----
