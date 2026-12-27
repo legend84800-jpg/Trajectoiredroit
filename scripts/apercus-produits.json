@@ -270,7 +270,7 @@
     },
     "fiche-da-l2-s2": {
       "sha256": "30a7717a7e57c4c25b1a94c91b1b503c315768129999e1abd3ce95aa6fb23538",
-      "pages_pdf": 110,
+      "pages_pdf": 117,
       "famille": "fiches",
       "fichier_pdf": "fiche-da-l2-s2.pdf",
       "images": [
@@ -633,7 +633,7 @@
     },
     "fiche-constit-l1-s2": {
       "sha256": "ffda66d0a5e5d3aa1ad7bdea04df154aa53e0b7bc5b82ed02392501c18787b79",
-      "pages_pdf": 113,
+      "pages_pdf": 118,
       "famille": "fiches",
       "fichier_pdf": "fiche-constit-l1-s2.pdf",
       "images": [
@@ -1249,7 +1249,7 @@
     },
     "fiche-famille-l1-s2": {
       "sha256": "1e0f6dbeadab74d7dc7f36aff4429d35c128eea4a3c5139791fb858d21e06dc1",
-      "pages_pdf": 131,
+      "pages_pdf": 134,
       "famille": "fiches",
       "fichier_pdf": "fiche-famille-l1-s2.pdf",
       "images": [
@@ -1488,7 +1488,7 @@
     },
     "fiche-obligations-l2-s2": {
       "sha256": "46ca3fd8c70daebb06e3a9f7e252d7f25a8b9da83461a20a427a2bb6dfebd73d",
-      "pages_pdf": 90,
+      "pages_pdf": 123,
       "famille": "fiches",
       "fichier_pdf": "fiche-obligations-l2-s2.pdf",
       "images": [
@@ -4113,7 +4113,7 @@
     },
     "maj-famille-l1-s2": {
       "sha256": "e82120740381f278a26cfd59fa102c70d607e87e4fd6febc20514fcff1f5b2f5",
-      "pages_pdf": 56,
+      "pages_pdf": 59,
       "famille": "majeures",
       "fichier_pdf": "maj-famille-l1-s2.pdf",
       "images": [
@@ -4268,7 +4268,7 @@
     },
     "maj-da-l2-s1": {
       "sha256": "08f49d05ba0b6591e2648e88adfccf293553fbc48e4a4f8a43ffd44757931d0a",
-      "pages_pdf": 259,
+      "pages_pdf": 263,
       "famille": "majeures",
       "fichier_pdf": "maj-da-l2-s1.pdf",
       "images": [
@@ -4411,7 +4411,7 @@
     },
     "maj-da-l2-s2": {
       "sha256": "3405d8ffb8f8f7f7369bca8b0ee198474e25e877a653992704321de0cdd71684",
-      "pages_pdf": 189,
+      "pages_pdf": 198,
       "famille": "majeures",
       "fichier_pdf": "maj-da-l2-s2.pdf",
       "images": [
@@ -4755,7 +4755,7 @@
     },
     "maj-obligations-l2-s2": {
       "sha256": "d5a0504dcd292aec9542870a65cfcbc2c07a03286a958a8e57e2639b07d9860c",
-      "pages_pdf": 72,
+      "pages_pdf": 79,
       "famille": "majeures",
       "fichier_pdf": "maj-obligations-l2-s2.pdf",
       "images": [
@@ -10489,7 +10489,7 @@
     },
     "maj-travail-l3-s2": {
       "sha256": "22bd02a3070015cb762df1733ee9502cc681a256f9296b7a4253b298dda8fadf",
-      "pages_pdf": 187,
+      "pages_pdf": 188,
       "famille": "majeures",
       "fichier_pdf": "maj-travail-l3-s2.pdf",
       "images": [
