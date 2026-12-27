@@ -1,0 +1,780 @@
+{
+  "flashcards-qcm-biens-l2": {
+    "questions": 386,
+    "exemples": [
+      1,
+      2
+    ],
+    "fiches": [
+      "La distinction des personnes et des biens",
+      "La classification des biens",
+      "Les droits réels et les droits personnels",
+      "Le patrimoine",
+      "La notion de possession",
+      "Les effets et la protection de la possession",
+      "Le contenu du droit de propriété",
+      "L’étendue de la propriété",
+      "Les limites du droit de propriété",
+      "La protection du droit de propriété",
+      "L’accession",
+      "L’occupation et la propriété mobilière",
+      "La prescription acquisitive",
+      "L’usufruit, notion, constitution, caractères",
+      "L’usufruit, droits, obligations, extinction",
+      "L’usage et l’habitation",
+      "Les servitudes, notion, caractères, classification",
+      "Les servitudes, constitution, exercice, extinction",
+      "L’indivision",
+      "La copropriété des immeubles bâtis",
+      "La mitoyenneté"
+    ]
+  },
+  "flashcards-qcm-commercial-l3-s1": {
+    "questions": 432,
+    "exemples": [
+      1,
+      2
+    ],
+    "fiches": [
+      "Qu’est-ce que le droit commercial ?",
+      "L’histoire et les sources du droit commercial",
+      "Les actes de commerce par nature",
+      "Les actes de commerce par la forme et par accessoire",
+      "Les actes mixtes et le régime distributif",
+      "La preuve, la prescription et la solidarité commerciales",
+      "Le tribunal de commerce et le règlement des litiges",
+      "La définition du commerçant",
+      "Les acteurs voisins du commerçant",
+      "La liberté du commerce et ses limites",
+      "L’entrepreneur individuel et la réforme du 14 février 2022",
+      "Les obligations professionnelles du commerçant",
+      "Le statut du conjoint du commerçant",
+      "La nature juridique du fonds de commerce",
+      "Les éléments du fonds de commerce",
+      "La vente du fonds de commerce",
+      "Le nantissement du fonds de commerce",
+      "La location-gérance du fonds de commerce",
+      "Le champ et la formation du bail commercial",
+      "Le loyer du bail commercial",
+      "La propriété commerciale, renouvellement et indemnité",
+      "La concurrence déloyale et le parasitisme",
+      "Les pratiques restrictives et la rupture brutale des relations"
+    ]
+  },
+  "flashcards-qcm-constit-l1-s1": {
+    "questions": 474,
+    "exemples": [
+      5,
+      7
+    ],
+    "fiches": [
+      "Qu’est-ce que le droit constitutionnel ?",
+      "La méthode du droit constitutionnel",
+      "Les composantes de l’État",
+      "L’État unitaire",
+      "L’État fédéral",
+      "L’État régional",
+      "La notion de souveraineté",
+      "Les modes d’exercice du pouvoir",
+      "La Constitution",
+      "La hiérarchie des normes (pyramide de Kelsen)",
+      "Le bloc de constitutionnalité",
+      "La révision de la Constitution",
+      "Le contrôle politique de la Constitution",
+      "Le contrôle juridictionnel de la Constitution",
+      "La démocratie (notion)",
+      "Le suffrage et les modes de scrutin",
+      "La séparation des pouvoirs",
+      "Le régime présidentiel",
+      "Le régime parlementaire",
+      "Les États-Unis",
+      "Le Royaume-Uni",
+      "De la Révolution à l’Empire (1789 à 1814)",
+      "De la Restauration au Second Empire (1814 à 1870)",
+      "La IIIe République (1870 à 1940)",
+      "La IVe République (1946 à 1958)"
+    ]
+  },
+  "flashcards-qcm-constit-l1-s2": {
+    "questions": 476,
+    "exemples": [
+      4,
+      19
+    ],
+    "fiches": [
+      "L’échec de la IVe République et la crise de mai 1958",
+      "L’élaboration et l’adoption de la Constitution du 4 octobre 1958",
+      "Les principes fondateurs et la nature juridique du régime",
+      "Le statut du Président de la République",
+      "Les pouvoirs propres du Président de la République",
+      "Les pouvoirs partagés et le contreseing",
+      "La responsabilité du Président de la République",
+      "L’organisation et la composition du Gouvernement",
+      "Les pouvoirs et le fonctionnement du Gouvernement",
+      "Le couple exécutif : cohabitation et fait majoritaire",
+      "La composition et l’organisation du Parlement",
+      "Le statut du parlementaire et les sessions",
+      "Le domaine de la loi et le domaine réglementaire",
+      "La procédure législative ordinaire et les procédures spéciales",
+      "La fonction de contrôle du Parlement",
+      "Les rapports de responsabilité gouvernementale (49-1, 49-2, 49-3, dissolution)",
+      "Origine et évolution du rôle du Conseil constitutionnel",
+      "Composition, statut et attributions du Conseil constitutionnel",
+      "Le bloc de constitutionnalité",
+      "Le contrôle a priori de constitutionnalité (DC)",
+      "La QPC : procédure, objet et effets",
+      "La procédure de révision constitutionnelle (art. 89 vs art. 11)",
+      "Les grandes révisions de la Ve République",
+      "Constitution et droit supranational (UE, CEDH)"
+    ]
+  },
+  "flashcards-qcm-contrats-l2-s1": {
+    "questions": 508,
+    "exemples": [
+      7,
+      13
+    ],
+    "fiches": [
+      "Les sources des obligations et la notion de contrat",
+      "La classification des contrats",
+      "Les principes directeurs du droit des contrats",
+      "L’application de la réforme dans le temps",
+      "Les pourparlers et la bonne foi précontractuelle",
+      "L’obligation d’information et la confidentialité",
+      "L’offre et l’acceptation",
+      "Les contrats entre absents et le contrat électronique",
+      "Le pacte de préférence",
+      "La promesse unilatérale de contrat",
+      "L’existence et l’intégrité du consentement",
+      "L’erreur",
+      "Le dol",
+      "La violence et l’abus de dépendance",
+      "La capacité et la représentation",
+      "Le contenu licite et certain",
+      "Le déséquilibre contractuel et les clauses abusives",
+      "La forme du contrat",
+      "La nullité et la caducité du contrat",
+      "L’interprétation du contrat",
+      "La force obligatoire et l’imprévision",
+      "L’effet relatif et l’opposabilité",
+      "La stipulation pour autrui, le porte-fort et la simulation",
+      "L’exception d’inexécution et l’exécution forcée en nature",
+      "La réduction du prix et la résolution",
+      "La responsabilité contractuelle et la clause pénale",
+      "La méthodologie des exercices juridiques",
+      "Les outils de révision du semestre"
+    ]
+  },
+  "flashcards-qcm-contrats-speciaux-l3": {
+    "questions": 379,
+    "exemples": [
+      2,
+      8
+    ],
+    "fiches": [
+      "La notion de contrat spécial",
+      "Les avant-contrats de la vente",
+      "Le consentement, la capacité et le pouvoir",
+      "La chose vendue",
+      "Le prix",
+      "Le transfert de propriété et des risques",
+      "La délivrance et la conformité",
+      "La garantie des vices cachés",
+      "La garantie d’éviction",
+      "Les obligations de l’acheteur et les ventes spéciales",
+      "La formation et la nature du bail",
+      "Les obligations du bailleur",
+      "Les obligations du preneur et l’extinction du bail",
+      "Le prêt à usage et le prêt de consommation",
+      "Le contrat d’entreprise",
+      "Le mandat",
+      "Le dépôt",
+      "Les contrats de distribution",
+      "La transaction",
+      "Les contrats aléatoires"
+    ]
+  },
+  "flashcards-qcm-contrats-speciaux-l3-s2": {
+    "questions": 644,
+    "exemples": [
+      2,
+      12
+    ],
+    "fiches": [
+      "La qualification et la formation du bail",
+      "Les obligations du bailleur",
+      "Les obligations du preneur",
+      "La circulation du bail",
+      "L’extinction du bail de droit commun",
+      "Le bail d’habitation, champ, formation, loyer et garanties",
+      "Le bail d’habitation, décence, congé et résiliation",
+      "Le bail commercial, champ d’application et durée",
+      "Le bail commercial, loyer, charges et garanties",
+      "Le bail commercial, renouvellement, cession et résiliation",
+      "Les baux professionnels, ruraux et emphytéotiques",
+      "Le prêt à usage",
+      "Le prêt de consommation et le prêt d’argent",
+      "Le crédit à la consommation",
+      "Le crédit immobilier et l’assurance de l’emprunteur",
+      "Le crédit-bail et les contrats interdépendants"
+    ]
+  },
+  "flashcards-qcm-da-l2-s1": {
+    "questions": 413,
+    "exemples": [
+      1,
+      11
+    ],
+    "fiches": [
+      "La naissance historique du droit administratif",
+      "La notion et les critères du droit administratif",
+      "Les caractères du droit administratif",
+      "Le principe de séparation des deux ordres de juridiction",
+      "L’organisation de la juridiction administrative",
+      "Le Tribunal des conflits et les conflits de compétence",
+      "Les empiètements et compétences réservées au juge judiciaire",
+      "Le principe de légalité : signification",
+      "L’étendue du contrôle de légalité",
+      "Les limites au principe de légalité",
+      "Les sources constitutionnelles",
+      "Les sources législatives et réglementaires",
+      "Les principes généraux du droit",
+      "Les sources internationales et européennes",
+      "Centralisation, déconcentration et décentralisation",
+      "L’administration de l’État",
+      "Les collectivités territoriales",
+      "Les établissements publics et les autorités administratives indépendantes",
+      "La méthodologie du commentaire d’arrêt",
+      "La méthodologie de la dissertation juridique",
+      "La méthodologie du cas pratique et du commentaire de texte",
+      "Les grands arrêts et notions clés du semestre"
+    ]
+  },
+  "flashcards-qcm-da-l2-s2": {
+    "questions": 414,
+    "exemples": [
+      1,
+      6
+    ],
+    "fiches": [
+      "La notion de service public",
+      "La distinction SPA / SPIC",
+      "Les lois du service public",
+      "Les modes de gestion du service public",
+      "La création et la suppression du service public",
+      "La notion de police administrative",
+      "L’ordre public, finalité de la police",
+      "Les autorités de police administrative",
+      "Le contrôle des mesures de police",
+      "La notion d’acte administratif unilatéral",
+      "La typologie des actes administratifs",
+      "L’élaboration de l’acte administratif unilatéral",
+      "L’entrée en vigueur et l’application dans le temps",
+      "Le retrait et l’abrogation",
+      "Les critères du contrat administratif",
+      "Les types de contrats administratifs",
+      "L’exécution du contrat administratif",
+      "Le contentieux du contrat administratif",
+      "Les principes de la responsabilité administrative",
+      "La responsabilité pour faute",
+      "La responsabilité sans faute",
+      "Le recours pour excès de pouvoir",
+      "Le recours de plein contentieux",
+      "Les référés administratifs",
+      "Les grands arrêts et notions clés du semestre 2"
+    ]
+  },
+  "flashcards-qcm-famille-l1-s2": {
+    "questions": 428,
+    "exemples": [
+      1,
+      2
+    ],
+    "fiches": [
+      "Les fiançailles et la liberté du mariage",
+      "Les conditions de fond du mariage",
+      "Les conditions de forme et la célébration du mariage",
+      "Les nullités du mariage et le mariage putatif",
+      "Les devoirs personnels entre époux",
+      "La contribution aux charges et la solidarité ménagère",
+      "La protection du logement familial",
+      "Le concubinage",
+      "Le pacte civil de solidarité",
+      "Le divorce par consentement mutuel",
+      "Les divorces contentieux",
+      "La procédure du divorce contentieux (réforme 2021)",
+      "Les conséquences du divorce",
+      "La séparation de corps",
+      "Les principes communs du droit de la filiation",
+      "L’établissement non contentieux de la filiation",
+      "Les actions relatives à la filiation",
+      "La PMA et l’établissement de la filiation (loi bioéthique 2021)",
+      "La gestation pour autrui et la jurisprudence",
+      "L’adoption plénière et l’adoption simple (réforme 2022)",
+      "L’autorité parentale",
+      "L’obligation alimentaire et le nom de l’enfant"
+    ]
+  },
+  "flashcards-qcm-finances-publiques-l2-s1": {
+    "questions": 211,
+    "exemples": [
+      1,
+      2
+    ],
+    "fiches": [
+      "Introduction aux finances publiques",
+      "Les principes budgétaires",
+      "La LOLF et le droit budgétaire contemporain",
+      "La procédure budgétaire",
+      "L’exécution et le contrôle budgétaires",
+      "L’impôt et les autres ressources de l’État",
+      "La dépense publique et la dette publique",
+      "Les finances sociales et la loi de financement de la sécurité sociale",
+      "Les finances des collectivités territoriales"
+    ]
+  },
+  "flashcards-qcm-hist-droit-l1": {
+    "questions": 397,
+    "exemples": [
+      1,
+      2
+    ],
+    "fiches": [
+      "Qu’est-ce que l’histoire des institutions ?",
+      "La royauté et la naissance de la République romaine",
+      "Les institutions de la République romaine",
+      "Du Principat au Dominat : l’Empire romain",
+      "L’héritage politique et juridique de Rome",
+      "Les Mérovingiens : le pouvoir personnel et patrimonial",
+      "Les Carolingiens : la restauration impériale et la théocratie",
+      "La dislocation carolingienne et la naissance de la féodalité",
+      "La société féodale : vassalité, fief, hommage",
+      "La seigneurie et la privatisation de la justice",
+      "L’Église médiévale : sacre, réforme grégorienne, droit canonique",
+      "L’affirmation de la souveraineté royale",
+      "Les lois fondamentales du royaume",
+      "L’administration royale : Conseil, baillis, sénéchaux",
+      "La justice royale et les Parlements",
+      "Les États généraux et la représentation",
+      "La théorie de l’absolutisme royal",
+      "Le roi législateur et les grandes ordonnances",
+      "L’administration de la monarchie absolue",
+      "Contre-pouvoirs et contestation jusqu’à 1789"
+    ]
+  },
+  "flashcards-qcm-intro-droit-l1": {
+    "questions": 419,
+    "exemples": [
+      1,
+      2
+    ],
+    "fiches": [
+      "La définition de la règle de droit",
+      "La distinction de la règle de droit avec les autres règles sociales",
+      "Les différentes branches du droit",
+      "L’organisation des juridictions",
+      "Les sources écrites internes",
+      "Les sources internationales et européennes",
+      "Les sources non écrites du droit objectif",
+      "La hiérarchie des normes",
+      "L’interprétation du droit",
+      "L’application de la loi dans le temps",
+      "L’application de la loi dans l’espace",
+      "Les actes juridiques",
+      "Les faits juridiques",
+      "Les droits patrimoniaux",
+      "Les droits extrapatrimoniaux",
+      "L’objet et la charge de la preuve",
+      "Les modes de preuve",
+      "L’admissibilité et la force probante",
+      "Les personnes physiques et morales",
+      "Le droit de propriété et les choses",
+      "Les méthodes des grands exercices",
+      "Révisions, annales et stratégie d’examen"
+    ]
+  },
+  "flashcards-qcm-obligations-l2-s2": {
+    "questions": 408,
+    "exemples": [
+      6,
+      17
+    ],
+    "fiches": [
+      "La notion et les fonctions de la responsabilité civile",
+      "La distinction des responsabilités",
+      "La frontière entre contractuel et extracontractuel",
+      "Le dommage, le préjudice et ses caractères",
+      "Les chefs de préjudice (nomenclature Dintilhac)",
+      "Le lien de causalité",
+      "Les causes d’exonération",
+      "La faute civile, ses éléments",
+      "Les typologies de la faute civile",
+      "Le principe général du fait des choses",
+      "La notion de garde",
+      "Le fait des animaux et des bâtiments en ruine",
+      "La responsabilité des parents",
+      "La responsabilité des commettants",
+      "La responsabilité générale du fait d’autrui",
+      "Les autres régimes de fait d’autrui",
+      "La loi Badinter",
+      "La responsabilité du fait des produits défectueux",
+      "Les troubles anormaux du voisinage",
+      "La responsabilité médicale et hospitalière",
+      "La gestion d’affaires",
+      "Le paiement de l’indu",
+      "L’enrichissement injustifié"
+    ]
+  },
+  "flashcards-qcm-penal-general-l1-s2": {
+    "questions": 390,
+    "exemples": [
+      1,
+      2
+    ],
+    "fiches": [
+      "La notion de droit pénal et ses branches",
+      "L’histoire du droit pénal",
+      "Les sources du droit pénal",
+      "Le principe de légalité criminelle (fondements)",
+      "Les corollaires du principe de légalité",
+      "L’application de la loi pénale dans le temps",
+      "L’application de la loi pénale dans l’espace",
+      "La classification des infractions",
+      "L’élément légal de l’infraction",
+      "L’élément matériel et la tentative",
+      "L’élément moral de l’infraction",
+      "Le principe de personnalité et la responsabilité du fait personnel",
+      "La complicité",
+      "La responsabilité pénale des personnes morales",
+      "Les causes objectives d’irresponsabilité (faits justificatifs)",
+      "Les causes subjectives d’irresponsabilité (non-imputabilité)",
+      "La notion et la classification des peines",
+      "La détermination et la personnalisation de la peine",
+      "L’exécution et l’aménagement de la peine",
+      "L’extinction de la peine"
+    ]
+  },
+  "flashcards-qcm-penal-general-l2-s1": {
+    "questions": 390,
+    "exemples": [
+      19,
+      13
+    ],
+    "fiches": [
+      "La notion de droit pénal et ses branches",
+      "L’histoire du droit pénal",
+      "Les sources du droit pénal",
+      "Le principe de légalité criminelle (fondements)",
+      "Les corollaires du principe de légalité",
+      "L’application de la loi pénale dans le temps",
+      "L’application de la loi pénale dans l’espace",
+      "La classification des infractions",
+      "L’élément légal de l’infraction",
+      "L’élément matériel et la tentative",
+      "L’élément moral de l’infraction",
+      "Le principe de personnalité et la responsabilité du fait personnel",
+      "La complicité",
+      "La responsabilité pénale des personnes morales",
+      "Les causes objectives d’irresponsabilité (faits justificatifs)",
+      "Les causes subjectives d’irresponsabilité (non-imputabilité)",
+      "La notion et la classification des peines",
+      "La détermination et la personnalisation de la peine",
+      "L’exécution et l’aménagement de la peine",
+      "L’extinction de la peine"
+    ]
+  },
+  "flashcards-qcm-penal-general-l2-s2": {
+    "questions": 390,
+    "exemples": [
+      1,
+      2
+    ],
+    "fiches": [
+      "La notion de droit pénal et ses branches",
+      "L’histoire du droit pénal",
+      "Les sources du droit pénal",
+      "Le principe de légalité criminelle (fondements)",
+      "Les corollaires du principe de légalité",
+      "L’application de la loi pénale dans le temps",
+      "L’application de la loi pénale dans l’espace",
+      "La classification des infractions",
+      "L’élément légal de l’infraction",
+      "L’élément matériel et la tentative",
+      "L’élément moral de l’infraction",
+      "Le principe de personnalité et la responsabilité du fait personnel",
+      "La complicité",
+      "La responsabilité pénale des personnes morales",
+      "Les causes objectives d’irresponsabilité (faits justificatifs)",
+      "Les causes subjectives d’irresponsabilité (non-imputabilité)",
+      "La notion et la classification des peines",
+      "La détermination et la personnalisation de la peine",
+      "L’exécution et l’aménagement de la peine",
+      "L’extinction de la peine"
+    ]
+  },
+  "flashcards-qcm-penal-general-l3-s1": {
+    "questions": 390,
+    "exemples": [
+      1,
+      2
+    ],
+    "fiches": [
+      "La notion de droit pénal et ses branches",
+      "L’histoire du droit pénal",
+      "Les sources du droit pénal",
+      "Le principe de légalité criminelle (fondements)",
+      "Les corollaires du principe de légalité",
+      "L’application de la loi pénale dans le temps",
+      "L’application de la loi pénale dans l’espace",
+      "La classification des infractions",
+      "L’élément légal de l’infraction",
+      "L’élément matériel et la tentative",
+      "L’élément moral de l’infraction",
+      "Le principe de personnalité et la responsabilité du fait personnel",
+      "La complicité",
+      "La responsabilité pénale des personnes morales",
+      "Les causes objectives d’irresponsabilité (faits justificatifs)",
+      "Les causes subjectives d’irresponsabilité (non-imputabilité)",
+      "La notion et la classification des peines",
+      "La détermination et la personnalisation de la peine",
+      "L’exécution et l’aménagement de la peine",
+      "L’extinction de la peine"
+    ]
+  },
+  "flashcards-qcm-penal-l2-s1": {
+    "questions": 265,
+    "exemples": [
+      12,
+      13
+    ],
+    "fiches": [
+      "Les éléments introductifs du droit pénal",
+      "Les sources du droit pénal",
+      "La classification des infractions",
+      "L’élément légal, le principe de légalité",
+      "Les corollaires du principe de légalité",
+      "L’élément matériel de l’infraction",
+      "L’élément moral de l’infraction",
+      "L’application de la loi pénale dans le temps",
+      "L’application de la loi pénale dans l’espace",
+      "La responsabilité pénale du fait personnel",
+      "La responsabilité pénale des personnes morales",
+      "La responsabilité pénale du fait d’autrui",
+      "La complicité",
+      "Les causes subjectives d’irresponsabilité",
+      "Les causes objectives d’irresponsabilité"
+    ]
+  },
+  "flashcards-qcm-personnes-l1": {
+    "questions": 418,
+    "exemples": [
+      1,
+      2
+    ],
+    "fiches": [
+      "La naissance et la personnalité juridique",
+      "Le statut juridique de l’enfant à naître",
+      "La mort",
+      "La mort incertaine : absence et disparition",
+      "L’état civil",
+      "Le nom et le prénom",
+      "Le domicile",
+      "Le sexe et l’identité de genre",
+      "La nationalité (notions fondamentales)",
+      "La dignité, l’inviolabilité et la non-patrimonialité du corps humain",
+      "Le don d’organes et l’expérimentation médicale",
+      "La PMA, la GPA et la filiation",
+      "L’IVG et la fin de vie",
+      "Le droit au respect de la vie privée",
+      "Le droit à l’image, à la voix et à la sépulture",
+      "L’honneur et la présomption d’innocence",
+      "Le droit à l’oubli et la mémoire numérique",
+      "La capacité juridique",
+      "La protection du mineur",
+      "Sauvegarde de justice, curatelle, tutelle",
+      "Mandat de protection future et habilitation familiale",
+      "Les personnes morales"
+    ]
+  },
+  "flashcards-qcm-procedure-penale-l3": {
+    "questions": 543,
+    "exemples": [
+      1,
+      2
+    ],
+    "fiches": [
+      "Notion et objet de la procédure pénale",
+      "Systèmes procéduraux et historique de la procédure pénale",
+      "Sources de la procédure pénale",
+      "Le droit au procès équitable",
+      "Présomption d’innocence et droits de la défense",
+      "Droit à la sûreté et liberté individuelle",
+      "La preuve pénale",
+      "Le ministère public",
+      "La police judiciaire",
+      "Juridictions répressives et parties au procès pénal",
+      "L’enquête de flagrance",
+      "L’enquête préliminaire",
+      "Actes d’enquête et techniques spéciales",
+      "Garde à vue et contrôles d’identité",
+      "L’action publique",
+      "Alternatives aux poursuites et justice négociée",
+      "L’action civile",
+      "Le juge d’instruction et sa saisine",
+      "Statut des personnes et actes d’instruction",
+      "Mesures de contrainte et détention provisoire",
+      "La chambre de l’instruction et la clôture de l’instruction",
+      "Les juridictions de jugement",
+      "L’audience et le jugement",
+      "Les voies de recours ordinaires",
+      "Les voies de recours extraordinaires et l’autorité de la chose jugée"
+    ]
+  },
+  "flashcards-qcm-relations-internationales-l1": {
+    "questions": 370,
+    "exemples": [
+      1,
+      2
+    ],
+    "fiches": [
+      "La notion de relations internationales et de société internationale",
+      "Les grandes théories des relations internationales",
+      "Les facteurs des relations internationales",
+      "Histoire des relations internationales : des origines à 1945",
+      "Histoire des relations internationales : de 1945 à nos jours",
+      "L’État et ses éléments constitutifs",
+      "La souveraineté de l’État",
+      "La reconnaissance et les mutations de l’État",
+      "Les organisations internationales",
+      "L’ONU et le système onusien",
+      "Les organisations régionales",
+      "Les acteurs non étatiques",
+      "La diplomatie et les relations diplomatiques",
+      "Les sources du droit international",
+      "Le règlement pacifique des différends",
+      "La sécurité collective et le maintien de la paix",
+      "La guerre et le recours à la force",
+      "Le droit des conflits armés et le désarmement",
+      "La mondialisation et la gouvernance mondiale"
+    ]
+  },
+  "flashcards-qcm-societes-l3-s1": {
+    "questions": 477,
+    "exemples": [
+      8,
+      10
+    ],
+    "fiches": [
+      "La société, notion, fonctions, enjeux",
+      "La société face aux groupements voisins",
+      "Les sources et l’évolution du droit des sociétés",
+      "La classification des sociétés",
+      "La nature juridique de la société",
+      "Le consentement et la capacité des associés",
+      "L’objet, l’intérêt social et la raison d’être",
+      "Les apports",
+      "La participation aux résultats et les clauses léonines",
+      "L’affectio societatis",
+      "Les nullités de la société",
+      "L’acquisition de la personnalité morale",
+      "La société en formation et la reprise des actes",
+      "L’identification de la société",
+      "Le patrimoine, la capacité et la responsabilité de la société",
+      "La société en participation et créée de fait",
+      "Le statut et les pouvoirs des dirigeants",
+      "La responsabilité des dirigeants",
+      "Les droits politiques de l’associé",
+      "Les droits financiers et la qualité d’associé",
+      "Les abus du droit de vote",
+      "Le contrôle des comptes et les conventions réglementées",
+      "La dissolution de la société",
+      "La liquidation et le partage",
+      "La fiche d’arrêt et le commentaire",
+      "Le cas pratique et la dissertation"
+    ]
+  },
+  "flashcards-qcm-societes-l3-s2": {
+    "questions": 772,
+    "exemples": [
+      3,
+      10
+    ],
+    "fiches": [
+      "Le choix de la forme sociale",
+      "La constitution de la SNC et la qualité de commerçant",
+      "La gérance de la SNC",
+      "L’obligation aux dettes des associés en nom",
+      "Les droits de l’associé en nom et la cession des parts",
+      "La société en commandite simple",
+      "La constitution et la gérance de la société civile",
+      "L’associé de société civile, ses dettes et ses droits",
+      "Les sociétés sans personnalité morale",
+      "La constitution de la SARL",
+      "Les décisions collectives de la SARL",
+      "La cession et la transmission des parts de SARL",
+      "Le statut du gérant de SARL",
+      "Les pouvoirs du gérant de SARL et les conventions",
+      "Le capital, la transformation et la fin de la SARL",
+      "L’EURL",
+      "La valeur mobilière et la dématérialisation des titres",
+      "Les actions ordinaires et les actions de préférence",
+      "Les obligations et les valeurs mobilières composées"
+    ]
+  },
+  "flashcards-qcm-travail-l3-s1": {
+    "questions": 465,
+    "exemples": [
+      3,
+      6
+    ],
+    "fiches": [
+      "La notion, le domaine et les acteurs du droit du travail",
+      "Les sources du droit du travail",
+      "La qualification du contrat de travail",
+      "Le recrutement et l’embauche",
+      "Le CDI et la période d’essai",
+      "Le contrat à durée déterminée",
+      "Le travail temporaire et le temps partiel",
+      "Les clauses du contrat de travail",
+      "Le pouvoir de direction et réglementaire",
+      "Le pouvoir disciplinaire",
+      "La modification du contrat de travail",
+      "La suspension du contrat de travail",
+      "Le transfert du contrat de travail",
+      "La cause réelle et sérieuse et la procédure",
+      "Le licenciement pour motif personnel",
+      "Le licenciement pour motif économique",
+      "Les sanctions du licenciement injustifié et le harcèlement",
+      "La démission, la prise d’acte et la résiliation judiciaire",
+      "La rupture conventionnelle",
+      "Le départ à la retraite et les suites de la rupture",
+      "La durée du travail et le travail de nuit"
+    ]
+  },
+  "flashcards-qcm-travail-l3-s2": {
+    "questions": 696,
+    "exemples": [
+      4,
+      6
+    ],
+    "fiches": [
+      "Les sources et les juges des relations collectives",
+      "La liberté syndicale et la discrimination syndicale",
+      "Le syndicat, sa création, ses moyens et son action en justice",
+      "La représentativité des syndicats",
+      "La section syndicale et son représentant",
+      "Le délégué syndical",
+      "Les organisations professionnelles d’employeurs",
+      "Les seuils et le calcul de l’effectif",
+      "Le périmètre du comité et l’unité économique et sociale",
+      "La préparation des élections professionnelles",
+      "Le scrutin et le contentieux électoral",
+      "La composition, les mandats et le fonctionnement du comité",
+      "Les moyens des élus et les budgets du comité",
+      "Les attributions du comité selon la taille de l’entreprise",
+      "L’information et la consultation du comité",
+      "L’expertise, les droits d’alerte et l’entrave",
+      "Les autres instances de représentation"
+    ]
+  }
+}

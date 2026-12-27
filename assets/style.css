@@ -5607,6 +5607,32 @@ html[data-theme="dark"] .search-result:hover, html[data-theme="dark"] .search-re
   .search-result__cat { min-width: 0; }
 }
 
+.search-panel__status { padding-inline:22px; margin:10px 0; }
+.search-panel__example strong, .search-year, .search-result__detail { color:#066653; }
+html[data-theme="dark"] :is(.search-panel__example strong, .search-year, .search-result__detail) { color:#80dec3; }
+.search-panel__actions:not(:empty) { display:flex; flex-wrap:wrap; gap:6px; padding:0 16px 6px; }
+.search-choice {
+  appearance:none; background:var(--blue-50); color:var(--accent); font:600 .94rem/1.35 var(--font-body);
+  cursor:pointer; border:1px solid var(--border); border-radius:10px;
+  min-height:44px; min-width:48px; padding:9px 13px; overflow-wrap:anywhere;
+}
+.search-panel__more { display:block; width:100%; margin-top:6px; }
+.search-choice:hover { background:var(--blue-100); }
+.search-year { font:700 1rem/1.3 var(--font-body); margin:8px 14px 0; }
+.search-result__body { min-width:0; overflow-wrap:anywhere; }
+.search-result__detail { display:block; margin-top:3px; font-size:.89rem; line-height:1.35; }
+.search-result:focus, .search-choice:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+.search-panel__results { overscroll-behavior:contain; }
+@media (max-width:420px) {
+  .search-panel__example { font-size:clamp(.77rem,3.6vw,.9rem); padding-inline:16px; }
+  .search-panel__input { font-size:1rem; }
+}
+@media (max-height:520px) {
+  .search-overlay { padding-top:3vh; }
+  .search-panel { max-height:91vh; overflow-y:auto; }
+  .search-panel__results { flex-shrink:0; }
+}
+
 /* ===== Encart produit inline (vague 2, trafic SEO -> vente) ===== */
 .article-produit-inline {
   display: flex; align-items: center; gap: var(--sp-4);

@@ -464,3 +464,45 @@ test('la recherche de droit pénal général en L3 ouvre les formats et les deux
   const majeures = Array.from(rechercher(index, 'majeures droit pénal général L3 S1'), (offre) => offre.u);
   assert.deepEqual(majeures.sort(), ['/majeures-preparees.html?niveau=l3#maj-penal-l3-s1-infraction', '/majeures-preparees.html?niveau=l3#maj-penal-l3-s1-peines']);
 });
+
+test('chaque intitulé du sommaire retrouve son numéro et sa série publique', () => {
+  const series = index.filter(item => item.c === 'Flashcards + QCM');
+  assert.equal(series.length, 26);
+  for (const item of series) {
+    const { fiches, exemples } = item.qcm;
+    assert.ok(exemples.every(numero => fiches[numero - 1]));
+    for (const [i, titre] of fiches.entries()) {
+      const q = 'QCM ' + item.t.split(' · ')[1] + ' ' + titre;
+      assert.ok(rechercher(index, q).some(r => r.u === item.u && r.numero === i + 1), q);
+    }
+  }
+});
+
+test('un chapitre respecte le format, la matière, le semestre et la gratuité', () => {
+  for (const q of ['QCM dol L2', 'QCM contrats L2 dol', 'QCM L2 S1 le dol', 'QCMs S3 dol en PDF']) {
+    const choix = Array.from(rechercher(index, q));
+    assert.equal(choix.length, 1, q);
+    assert.match(choix[0].u, /#flashcards-qcm-contrats-l2-s1$/);
+    assert.equal(choix[0].numero, 13);
+  }
+  assert.equal(rechercher(index, 'QCM L2 la complicité').length, 3);
+  assert.deepEqual(Array.from(rechercher(index, 'QCM L2 S1 la complicité'), p => p.numero), [13, 13]);
+  assert.equal(rechercher(index, 'QCM L2 police administrative')[0].numero, 6);
+  for (const q of ['QCM doléances L2', 'QCM dol L2 S2', 'QCM dol L2 gratuit', 'QCM L2 S5', 'QCM L3 S3', 'QCM droit des personnes S2']) {
+    assert.equal(rechercher(index, q).length, 0, q);
+  }
+  assert.equal(rechercher(index, 'QCM contrats').length, 4);
+  assert.ok(!rechercher(index, 'QCM contrats L2 S1')[0].numero);
+  assert.equal(rechercher(index, 'QCM administratif S4')[0].t, 'Droit administratif · L2 S2');
+});
+
+test('une demande de QCM gratuit donne accès à l’exercice libre uniquement', () => {
+  const gratuits = Array.from(rechercher(index, 'QCM pénal L2 gratuit'));
+  assert.equal(gratuits.length, 1);
+  assert.equal(rechercher(index, 'QCM pénal L2 gratuit avec corrigé')[0].u, gratuits[0].u);
+  assert.equal(rechercher(index, 'QCM droit constitutionnel L1 S1 La Constitution')[0].numero, 9);
+  assert.equal(gratuits[0].u, '/qcm-droit-penal-general-l2-corrige.html');
+  assert.equal(gratuits[0].libres, 12);
+  assert.deepEqual(gratuits[0].serie, { questions: 390, centimes: 999 });
+  assert.equal(rechercher(index, 'QCM contrats L2 gratuit').length, 0);
+});

@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const SOMMAIRES_QCM = require('./sommaires-qcm.json');
 const PRODUITS = require('../api/_produits');
 
 function texteHtml(texte) {
@@ -70,7 +71,11 @@ function cartesCatalogue(html, page, formatAttendu, categorieRecherche) {
     const motsFormat = format === 'Fiche complète' ? 'Fiche complète fiche de révision PDF' : categorieCarte.replace(' + ', ' et ');
     const formatsLivres = format === 'Flashcards + QCM' ? motsQcm(PRODUITS[produit].blobs || [], meta, corps) : '';
     const adresse = '/' + page + (majeure ? '?niveau=' + niveaux[0].toLowerCase() : '') + '#' + ancre;
-    cartes.push({ t: sujet + ' · ' + repere, u: adresse, c: categorieCarte, k: [motsFormat + ' de ' + sujet, licence, formatsLivres].filter(Boolean).join(' ') });
+    // Les sommaires ne contiennent que les intitulés des fiches, sans question ni corrigé.
+    const plan = format === 'Flashcards + QCM' && SOMMAIRES_QCM[produit];
+    const volume = Number(texteHtml(corps).match(/(\d+) questions du QCM/)?.[1]);
+    const qcm = plan && plan.questions === volume && formatsLivres.includes('corrigé') ? plan : null;
+    cartes.push({ t: sujet + ' · ' + repere, u: adresse, c: categorieCarte, k: [motsFormat + ' de ' + sujet, licence, formatsLivres].filter(Boolean).join(' '), ...(qcm && { qcm }) });
   }
   return cartes;
 }
@@ -161,6 +166,20 @@ function construireIndex(racine) {
       k: h1 + ' ' + nom.replace(/\.html$/, '').replace(/-/g, ' ') + (nom === 'exodroit.html' ? ' exo droit exodroitia portalis' : ''),
       ...(guides.has(nom) ? { g: guides.get(nom) } : {}),
     });
+    if (nom === 'qcm-droit-penal-general-l2-corrige.html') {
+      const questions = Array.from(html.matchAll(/<h3 id="question-(\d+)">/g));
+      const offre = html.match(/data-tjd-produit="(flashcards-qcm-[a-z0-9-]+)"/)?.[1];
+      const serie = PRODUITS[offre];
+      if (questions.length && /gratuitement/i.test(html) && questions.every((m, i) => Number(m[1]) === i + 1)) {
+        const exercice = index.at(-1);
+        exercice.k += ' gratuit gratuits gratuite gratuites avec corrigé corrigés';
+        exercice.libres = questions.length;
+        const total = Number(html.match(/Le PDF de QCM réunit (\d+) questions/)?.[1]);
+        if (total && serie && !serie.venteSuspendue && Number.isInteger(serie.prix)) {
+          exercice.serie = { questions: total, centimes: serie.prix };
+        }
+      }
+    }
     const guide = guideIndexe(html, nom);
     if (guide) index.push(guide);
     if (FORMATS_CARTES[nom]) index.push(...cartesCatalogue(html, nom, FORMATS_CARTES[nom]));
