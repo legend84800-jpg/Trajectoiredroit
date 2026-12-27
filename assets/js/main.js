@@ -700,10 +700,13 @@ window.tjdDialogues = (function () {
     if (!barres.length) return;
     var media = window.matchMedia('(max-width: 768px)');
     var visibles = new Set();
+    // Devant la carte de fin d'article, la barre s'efface aussi sur ordinateur,
+    // car elle vend souvent un autre PDF que la carte (27/12/2026).
+    var carteFin = document.querySelector('[data-emplacement="fin-article"]');
     var attente = false;
     function actualiser() {
       attente = false;
-      var suspendre = media.matches && (visibles.size > 0 || window.tjdDialogues.estOuvert() ||
+      var suspendre = visibles.has(carteFin) || media.matches && (visibles.size > 0 || window.tjdDialogues.estOuvert() ||
         !!document.querySelector('#mobileNav.open, #tjdPanierBackdrop.open, #exitModal.open'));
       var hauteur = 0;
       barres.forEach(function (barre) {
@@ -720,7 +723,7 @@ window.tjdDialogues = (function () {
     }
     var observation = typeof IntersectionObserver === 'function' ? new IntersectionObserver(function (entrees) {
       entrees.forEach(function (entree) {
-        if (entree.isIntersecting && (entree.target === bandeau || entree.intersectionRatio >= 0.5)) visibles.add(entree.target); else visibles.delete(entree.target);
+        if (entree.isIntersecting && (entree.target === bandeau || entree.target === carteFin || entree.intersectionRatio >= 0.5)) visibles.add(entree.target); else visibles.delete(entree.target);
       });
       programmer();
     }, { threshold: [0, 0.5] }) : null;
@@ -737,6 +740,7 @@ window.tjdDialogues = (function () {
       document.querySelectorAll('main [data-tjd-produit], .site-footer').forEach(function (element) {
         if (!element.closest('.sticky-cta-bar, .sticky-cta')) observation.observe(element);
       });
+      if (carteFin) observation.observe(carteFin);
       observerBandeau();
     }
     if (typeof ResizeObserver === 'function') {
@@ -753,6 +757,24 @@ window.tjdDialogues = (function () {
     window.addEventListener('resize', programmer, { passive: true });
     if (media.addEventListener) media.addEventListener('change', programmer);
     actualiser();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialiser);
+  else initialiser();
+})();
+
+/* Nombre d'affichages réels de la carte de fin d'article, à comparer aux clics
+   « fin-article » d'achat.js. Un affichage compte quand le bouton est visible. */
+(function () {
+  function initialiser() {
+    var bouton = document.querySelector('[data-emplacement="fin-article"] [data-tjd-produit]');
+    if (!bouton || typeof IntersectionObserver !== 'function') return;
+    var observation = new IntersectionObserver(function (entrees) {
+      if (!entrees.some(function (entree) { return entree.isIntersecting; })) return;
+      observation.disconnect();
+      if (window.tjdTestInterne || !window._paq) return;
+      window._paq.push(['trackContentImpression', 'fin-article', bouton.getAttribute('data-tjd-produit'), location.pathname]);
+    }, { threshold: 0.5 });
+    observation.observe(bouton);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialiser);
   else initialiser();

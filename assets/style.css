@@ -168,6 +168,11 @@
   line-height: 1.4;
 }
 .conversion-offer__choices .conversion-offer__option .tjd-panier-lien { margin: 6px 0 0; }
+/* Carte de fin d'article : les liens d'aperçu ne touchent plus le bouton d'achat. */
+[data-emplacement="fin-article"] .apercu-choix-plan { margin-bottom: 12px; }
+@media (max-width: 380px) {
+  [data-emplacement="fin-article"] .conversion-offer__choices .btn { padding-inline: 8px; }
+}
 .conversion-offer__note {
   margin: 12px 0 0;
   color: var(--muted);
