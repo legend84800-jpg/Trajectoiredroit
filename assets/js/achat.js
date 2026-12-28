@@ -649,6 +649,12 @@
 
     lancerPaiement();
 
+    function mesurerCarteFin(action) {
+      if (corps.emplacement === 'fin-article' && !estTestInterne()) {
+        window.tjdMesurerCarteFin?.(action, produitId);
+      }
+    }
+
     function lancerPaiement() {
       // Mesure du funnel : le clic Acheter, avant même la redirection Stripe,
       // pour pouvoir calculer un taux de clic par page et un taux d'abandon vers le paiement.
@@ -667,6 +673,7 @@
         }
       } catch (_) {}
 
+      mesurerCarteFin('Clic');
       btnEl.disabled = true;
       btnEl.textContent = 'Chargement…';
       demanderPaiement(corps, btnEl, TEXTES_ORIGINAUX[idx])
@@ -678,6 +685,7 @@
               }
             } catch (_) {}
             mesurerCheckout('CheckoutCree', produitId);
+            mesurerCarteFin('CheckoutCree');
             delete TENTATIVES_PAIEMENT[idx];
             ouvrirPaiement(d.url, corps.pageActuelle, corps);
           }
@@ -686,6 +694,7 @@
           }
         })
         .catch(function (erreur) {
+          mesurerCarteFin('CheckoutErreur');
           mesurerCheckout('CheckoutErreur', produitId, {
             type: erreur && erreur.tjdType ? erreur.tjdType : 'reseau',
             statut: erreur && Number.isInteger(erreur.tjdStatut) ? erreur.tjdStatut : 0,

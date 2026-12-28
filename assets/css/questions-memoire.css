@@ -16,6 +16,12 @@ html[data-theme="dark"] [data-questions-memoire] .exercice-cours {
   padding: 10px 0; min-height: 44px; list-style: revert; display: list-item;
 }
 [data-questions-memoire] details.reponse-cours[open] > summary { margin-bottom: 8px }
+[data-questions-memoire] :is(.reponse-cours, .aide-cours) a:not(.btn) {
+  color: var(--accent-soft); font-weight: 600; text-decoration: underline; text-underline-offset: 2px;
+}
+[data-questions-memoire] :is(.reponse-cours, .aide-cours) a:not(.btn):hover { color: var(--accent) }
+[data-questions-memoire] :is(.reponse-cours, .aide-cours) a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+[data-questions-memoire] .reponse-cours [id] { scroll-margin-top: 100px }
 [data-questions-memoire] :is(summary,button):focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
 [data-questions-memoire] p.reprise-cours {
   border-left: 4px solid #256352; padding: 10px 14px; margin: 18px 0;

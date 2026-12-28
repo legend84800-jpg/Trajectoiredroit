@@ -300,7 +300,8 @@ def traiter(f, cle, sid):
     # 2. Section sombre finale -> carte Pack Ultra
     a, n = re.subn(r'(    <!-- CTA FINAL -->\n)?    <section class="section section--dark[^"]*".*?</section>\n'
                    r'|    <!-- fin-article:pack-ultra -->\n    <section.*?</section>\n',
-                   lambda m: carte_pack(cle, sid), a, count=1, flags=re.S)
+                   lambda m: m.group() if 'pack-ultra.html#pack-ultra-detail-' in m.group() else carte_pack(cle, sid),
+                   a, count=1, flags=re.S)
     assert n == 1, f
     # 3. Barre collante
     motif = r'(  <!-- (vague2:sticky-bar|fin-article:sticky) -->\n)?  <div class="sticky-cta-bar[^"]*" id="stickyCta">.*?\n  </div>\n'
@@ -332,7 +333,8 @@ if __name__ == "__main__":
     blog = (ROOT / "blog.html").read_text()
     articles = [re.search(r'href="([^"]+)"', c).group(1)
                 for c in re.findall(r'<article class="post-card">(.*?)</article>', blog, re.S)]
-    manquants = [f for f in articles if f not in M and f not in ("methode-cas-pratique.html", "fiche-arrets.html")]
+    # Un lien vers un exercice dans une page de méthode ne crée pas une nouvelle page d'article.
+    manquants = [f for f in articles if "#" not in f and f not in M and f not in ("methode-cas-pratique.html", "fiche-arrets.html")]
     if manquants: sys.exit(f"Articles sans correspondance : {manquants}")
     cibles = sys.argv[1:] or list(M)
     for f in cibles:

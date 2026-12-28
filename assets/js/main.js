@@ -762,19 +762,61 @@ window.tjdDialogues = (function () {
   else initialiser();
 })();
 
-/* Nombre d'affichages réels de la carte de fin d'article, à comparer aux clics
-   « fin-article » d'achat.js. Un affichage compte quand le bouton est visible. */
+/* Les fiches empilées sur téléphone reprennent les titres des colonnes du tableau. */
 (function () {
   function initialiser() {
-    var bouton = document.querySelector('[data-emplacement="fin-article"] [data-tjd-produit]');
-    if (!bouton || typeof IntersectionObserver !== 'function') return;
+    document.querySelectorAll('.article-table-scroll table:has(th[scope="row"])').forEach(function (table) {
+      if (!table.tHead || table.tHead.rows.length !== 1) return;
+      var titres = Array.from(table.tHead.rows[0].cells, function (cellule) {
+        return cellule.textContent.trim().replace(/\s+/g, ' ');
+      });
+      var cellules = Array.from(table.querySelectorAll('tbody td'));
+      if (!cellules.length || cellules.some(function (cellule) {
+        return cellule.colSpan !== 1 || cellule.rowSpan !== 1 || !titres[cellule.cellIndex];
+      })) return;
+      cellules.forEach(function (cellule) {
+        cellule.dataset.label = titres[cellule.cellIndex];
+      });
+      table.setAttribute('data-libelles-mobiles', '');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialiser);
+  else initialiser();
+})();
+
+/* Le rapport Matomo regroupe les événements par article, emplacement et produit.
+   Pour les affichages, compter les visites distinctes, y compris après un retour sur la page. */
+(function () {
+  var produitsVus = new Set();
+  window.tjdMesurerCarteFin = function (action, produit) {
+    if (!produit || window.tjdTestInterne || !window._paq) return;
+    var page = window.location.pathname;
+    var nom = page + ' | fin-article | ' + produit;
+    try {
+      // Un clic sur le bouton prouve aussi que le lecteur l'a vu.
+      if (!produitsVus.has(produit)) {
+        window._paq.push(['trackContentImpression', 'fin-article', produit, page]);
+        window._paq.push(['trackEvent', 'CarteFinArticle', 'Affichage', nom]);
+        produitsVus.add(produit);
+      }
+      if (action !== 'Affichage') window._paq.push(['trackEvent', 'CarteFinArticle', action, nom]);
+    } catch (_) {
+      // Une panne de la mesure doit laisser le paiement disponible.
+    }
+  };
+
+  function initialiser() {
+    if (typeof IntersectionObserver !== 'function') return;
+    var boutons = document.querySelectorAll('[data-emplacement="fin-article"] [data-tjd-produit]');
+    if (!boutons.length) return;
     var observation = new IntersectionObserver(function (entrees) {
-      if (!entrees.some(function (entree) { return entree.isIntersecting; })) return;
-      observation.disconnect();
-      if (window.tjdTestInterne || !window._paq) return;
-      window._paq.push(['trackContentImpression', 'fin-article', bouton.getAttribute('data-tjd-produit'), location.pathname]);
+      entrees.forEach(function (entree) {
+        if (!entree.isIntersecting || entree.intersectionRatio < 0.5) return;
+        window.tjdMesurerCarteFin('Affichage', entree.target.getAttribute('data-tjd-produit'));
+        observation.unobserve(entree.target);
+      });
     }, { threshold: 0.5 });
-    observation.observe(bouton);
+    boutons.forEach(function (bouton) { observation.observe(bouton); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialiser);
   else initialiser();

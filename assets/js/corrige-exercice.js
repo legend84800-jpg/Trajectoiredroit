@@ -26,6 +26,7 @@
       if (button.disabled) return;
       button.disabled = true;
       button.textContent = 'Envoi…';
+      status.className = 'tjd-co__statut';
       status.textContent = '';
       var simulation = interne();
       try {
@@ -81,6 +82,7 @@
         if (window._paq) window._paq.push(['trackEvent','Lead','CorrigeExercice',id]);
         if (typeof window.gtag === 'function') window.gtag('event','generate_lead',{lead_source:'corrige-exercice',exercice:id});
       } catch (e) {
+        status.className = 'tjd-co__statut tjd-co__statut--erreur';
         status.textContent = e.message;
       } finally {
         button.disabled = false;

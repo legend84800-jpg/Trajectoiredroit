@@ -4467,6 +4467,7 @@ body:has(.sticky-cta-bar--always) { padding-bottom: 80px; }
   color:var(--navy); margin:32px 0 12px; scroll-margin-top:90px;
 }
 .prose strong{color:var(--ink); font-weight:700}
+main strong.regle-cle { color: var(--navy); font-weight: 700; }
 .prose a:not(.btn){color:var(--blue-600); font-weight:600; text-decoration:underline; text-underline-offset:2px}
 .prose a:not(.btn):hover{color:var(--accent)}
 .prose ul,.prose ol{margin:0 0 22px; padding-left:24px; color:var(--body)}
@@ -5728,6 +5729,7 @@ html[data-theme="dark"] :is(.search-panel__example strong, .search-year, .search
 }
 .article-produit-inline__meta { font-size: .85rem; color: var(--muted); margin: 0; }
 .article-produit-inline__meta strong { color: var(--navy); }
+.article-produit-inline__meta a { color: var(--accent-soft); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .article-produit-inline__actions {
   display: flex; flex-direction: column; gap: 6px; align-items: flex-end; flex-shrink: 0;
 }
@@ -6093,22 +6095,23 @@ html[data-theme="dark"] .article-produit-inline { background: rgba(94,139,218,0.
 .article-table-scroll tbody tr:last-child > *, .table-wrap tbody tr:last-child > * { border-bottom: 0; }
 @media (max-width: 700px) {
   /* Sur téléphone, chaque sujet devient une fiche empilée, sans défilement de côté. */
-  .article-table-scroll table:has(th[scope="row"]) { min-width: 0 !important; }
-  .article-table-scroll table:has(th[scope="row"]),
-  .article-table-scroll table:has(th[scope="row"]) tbody,
-  .article-table-scroll table:has(th[scope="row"]) tr,
-  .article-table-scroll table:has(th[scope="row"]) th,
-  .article-table-scroll table:has(th[scope="row"]) td { display: block; width: auto; }
-  .article-table-scroll table:has(th[scope="row"]) thead { display: none; }
-  .article-table-scroll table:has(th[scope="row"]) tr { border-bottom: 1px solid var(--border-strong); }
-  .article-table-scroll table:has(th[scope="row"]) tr > * { border-bottom: 0; padding: 10px 14px 0; }
-  .article-table-scroll table:has(th[scope="row"]) tr > *:last-child { padding-bottom: 14px; }
-  .article-table-scroll table:has(th[scope="row"]) tbody th[scope="row"] { width: auto; padding-top: 14px; }
-  .article-table-scroll table:has(th[scope="row"]) td::before { display: block; margin-bottom: 4px; font-size: .74rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--navy); }
-  .article-table-scroll table:has(th[scope="row"]) td:nth-of-type(1)::before { content: "Travail demandé"; }
-  .article-table-scroll table:has(th[scope="row"]) td:nth-of-type(2)::before { content: "Ce qu’il faut vérifier dans ta copie"; }
-  .article-table-scroll table:has(th[scope="row"]) td[data-label]::before { content: attr(data-label); }
-  .article-table-scroll table:has(th[scope="row"]) th[scope="colgroup"] { padding: 12px 14px; }
+  .article-table-scroll table[data-libelles-mobiles] { min-width: 0 !important; }
+  .article-table-scroll table[data-libelles-mobiles],
+  .article-table-scroll table[data-libelles-mobiles] :is(tbody, tr, th, td) {
+    display: block; width: auto; overflow-wrap: anywhere;
+  }
+  .article-table-scroll table[data-libelles-mobiles] thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .article-table-scroll table[data-libelles-mobiles] tr { border-bottom: 1px solid var(--border-strong); }
+  .article-table-scroll table[data-libelles-mobiles] tr > * { border-bottom: 0; padding: 10px 14px 0; }
+  .article-table-scroll table[data-libelles-mobiles] tr > *:last-child { padding-bottom: 14px; }
+  .article-table-scroll table[data-libelles-mobiles] tbody th[scope="row"] { width: auto; padding-top: 14px; }
+  .article-table-scroll table[data-libelles-mobiles] td[data-label]::before {
+    content: attr(data-label); display: block; margin-bottom: 4px;
+    font-size: .74rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--navy);
+  }
+  .article-table-scroll table[data-libelles-mobiles] th[scope="colgroup"] { padding: 12px 14px; }
 }
 
 
@@ -6116,6 +6119,9 @@ html[data-theme="dark"] .article-produit-inline { background: rgba(94,139,218,0.
 
 /* Mode sombre, audit du 15/11/2026 : texte blanc sur le bleu clair du mode sombre
    (contraste 2,5) remplacé par le bleu des boutons principaux (contraste 5,2). */
+html[data-theme="dark"] :is(.tjd-po__statut--erreur, .tjd-co__statut--erreur, .tjd-pc__statut--erreur, .tjd-ek__statut--erreur) {
+  color: #FCA5A5;
+}
 html[data-theme="dark"] .skip-link,
 html[data-theme="dark"] .tjd-po__bouton,
 html[data-theme="dark"] .tjd-co__bouton,
@@ -6140,6 +6146,14 @@ html[data-theme="dark"] [style*="background: white"] { background: var(--white) 
 /* Lien secondaire posé dans un bandeau sombre : bleu marine sur bleu nuit, illisible (15/11/2026). */
 .section--dark .hero__cta-secondary { color: #C2CCE6; }
 .section--dark .hero__cta-secondary:hover { color: #fff; }
+.section--dark .btn--primary[data-tjd-produit] { background: #315CA6; color: #fff; }
+.section--dark .btn--primary[data-tjd-produit]:hover { background: #3768B8; }
+.section--dark .tjd-panier-lien { color: #D4E0F0; margin-inline: auto; }
+.section--dark .tjd-panier-lien:is(:hover, :focus-visible) { color: #fff; }
+.section--dark .tjd-panier-lien:disabled { color: #A7F3D0; }
+.section--dark :is(.tjd-panier-lien, .btn--primary[data-tjd-produit]):focus-visible { outline-color: #fff; }
+.section--dark .tjd-checkout-message { color: #FCA5A5 !important; }
+.section--dark .tjd-checkout-message p { color: inherit; }
 
 
 /* Couleurs de repérage des formats dans le catalogue et les blocs de méthode. */

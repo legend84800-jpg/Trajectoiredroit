@@ -106,7 +106,7 @@ function synchroniserPrixFormats(contenu, fichier) {
       .replace(/(<p class="ultra-card__bonus">[^<]*ils coûtent )[^€]+€/, `$1${euro(p.totalMedias)}`);
   });
   sortie = sortie.replace(/<p class="article-pack-ligne__texte">[\s\S]*?<\/p>/g, (bloc) => {
-    const id = bloc.match(/href="pack-ultra\.html#([^"]+)"/)?.[1];
+    const id = bloc.match(/href="pack-ultra\.html#([^"]+)"/)?.[1].replace("pack-ultra-detail-", "pack-ultra-");
     const p = packs[id];
     if (!p) return bloc;
     return bloc.replace(/\d+ ressources/, `${p.ressources} ressources`)
