@@ -29,4 +29,13 @@
     const ligne = evenement.target.closest('a');
     if (ligne) suivre('Clic catégorie', panneau.dataset.anneePanneau + ' · ' + ligne.querySelector('strong').textContent);
   }));
+
+  // Au toucher, le navigateur peut attendre le relâchement avant d'activer :active.
+  document.querySelectorAll('.choix-annee__ligne').forEach(ligne => {
+    ligne.addEventListener('pointerdown', evenement => {
+      if (evenement.pointerType === 'touch') ligne.classList.add('est-appuyee');
+    });
+    const relacher = () => ligne.classList.remove('est-appuyee');
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(type => ligne.addEventListener(type, relacher));
+  });
 })();
