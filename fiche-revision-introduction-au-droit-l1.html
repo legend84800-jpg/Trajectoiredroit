@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>Fiche de révision introduction au droit L1 : plan et PDF</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="Fiche de révision d'introduction au droit L1 sur la loi dans le temps et la preuve. Tu y trouves un cas pratique rédigé et la fiche complète en PDF.">
+  <link rel="canonical" href="https://trajectoiredroit.com/fiche-revision-introduction-au-droit-l1.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fiche de révision introduction au droit L1 : plan et PDF">
+  <meta property="og:description" content="Fiche de révision d'introduction au droit L1 sur la loi dans le temps et la preuve. Tu y trouves un cas pratique rédigé et la fiche complète en PDF.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/fiche-revision-introduction-au-droit-l1.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/fiche-revision-introduction-au-droit-l1.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Fiche de révision introduction au droit L1 : sources, loi dans le temps et preuve",
+      "description": "Fiche de révision d'introduction au droit L1 sur la loi dans le temps et la preuve. Tu y trouves un cas pratique rédigé et la fiche complète en PDF.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit pénal à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Introduction au droit L1"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/fiche-revision-introduction-au-droit-l1.webp",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/fiche-revision-introduction-au-droit-l1.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Fiche de révision introduction au droit L1",
+          "item": "https://trajectoiredroit.com/fiche-revision-introduction-au-droit-l1.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Que faut-il réviser en introduction au droit en L1 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Commence par la règle de droit et ses sources. Vois ensuite la loi dans le temps, puis les droits subjectifs avec leur preuve."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Existe-t-il une fiche PDF d'introduction au droit pour la L1 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. La fiche complète compte 142 pages, avec un plan de 8 pages et des cartes mentales de 12 pages. Elle coûte 14,99 €."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=2c689e1c">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="exodroit.html" role="menuitem"><span aria-hidden="true">🤖</span> ExoDroit IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>8 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal (S1 et S2)</a>
+              <a href="droit-penal-general-l2.html" role="menuitem">Droit pénal général</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 129 € au lieu de 209,83 €, 39 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-39 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">129 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 32 ressources, 199 € au lieu de 394,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">394,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 39 ressources, 229 € au lieu de 489,61 €, 53 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-53 %</span></span>
+                    <span class="megamenu__pack-tile-meta">39 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">489,61 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 2, 18 ressources, 199 € au lieu de 249,82 €, 20 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S2</span><span class="badge badge--success">-20 %</span></span>
+                    <span class="megamenu__pack-tile-meta">18 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">249,82 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#une-seance" role="menuitem" data-formule-cours="formule-cours-1">
+              <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span>
+              <span><strong>1 séance</strong> <small>104 €</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Réserver une séance →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>168 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes vos questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn, WhatsApp</small></span></a>
+            <a class="dropdown__item" href="ambassadeurs.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-target"/></svg></span><span><strong>Devenir ambassadeur</strong></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="exodroit.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>ExoDroit IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span></a>
+        <a class="mobile-nav__illustrated" href="ambassadeurs.html"><span class="mobile-nav__item-icon" aria-hidden="true">🤝</span><span>Devenir ambassadeur</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="section--sm" style="padding-top:48px">
+      <div class="container container--narrow text-center">
+        <h1 class="h1">Fiche de révision d'introduction au droit L1, semestre 1</h1>
+        <p class="lead">L'introduction au droit de L1 répond à quatre grandes questions. D'abord, qu'est-ce qu'une règle de droit ? Ensuite, d'où vient-elle, et laquelle l'emporte quand deux règles se contredisent ? Puis, à partir de quelle date s'applique-t-elle ? Enfin, quels droits chacun peut-il faire valoir devant un juge, et comment les prouver ? Cette fiche de révision répond donc à chacune avec les articles à citer.</p>
+        <div class="hero__cta flex flex--center" style="margin-top:24px">
+          <a class="btn btn--primary btn--lg" href="#loi-dans-le-temps">Voir la loi dans le temps →</a>
+          <a class="btn btn--outline btn--lg" href="#preuve">Voir les règles de preuve</a>
+        </div>
+      </div>
+    </section>
+
+    <div data-tjd-pdf-offert="matiere" data-id="cas-pratique-intro-droit-l1" data-titre="Un cas pratique corrigé d&#x27;introduction au droit L1, en PDF" data-texte="Je t&#x27;envoie par email un cas pratique sur la loi dans le temps, avec son énoncé et le début de sa correction, rédigée comme une copie de partiel." data-bouton="Recevoir le corrigé"></div>
+
+    <section class="section">
+      <div class="container container--narrow">
+        <p style="color:var(--body); line-height:1.75">Je suis Julien, professeur de droit, et j'ai rédigé la fiche complète de la matière en croisant les cours de fac et les dossiers de mes élèves. Plus de <a href="temoignages.html">4 500 élèves utilisent les fiches de Trajectoire Droit</a>. La <a href="introduction-au-droit-l1.html">page de la matière</a> rassemble les autres supports.</p>
+        <nav class="toc" aria-label="Sommaire">
+          <p class="toc__title">Dans cette fiche</p>
+          <ol>
+            <li><a href="#regle-de-droit">À quoi reconnaît-on une règle de droit ?</a></li>
+            <li><a href="#droit-et-branches">Droit objectif, droits subjectifs et branches</a></li>
+            <li><a href="#sources">D'où vient la règle de droit ?</a></li>
+            <li><a href="#hierarchie">Quelle règle l'emporte ?</a></li>
+            <li><a href="#loi-dans-le-temps">La loi dans le temps et dans l'espace</a></li>
+            <li><a href="#droits-subjectifs">Les droits subjectifs</a></li>
+            <li><a href="#preuve">La preuve</a></li>
+            <li><a href="#copie">Placer les règles dans une copie</a></li>
+            <li><a href="#faq">Questions fréquentes</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- vague2:encart-produit -->
+    <section class="conversion-offer" aria-labelledby="choix-fiche-intro-droit-titre">
+      <div class="container container--narrow">
+        <div class="conversion-offer__card">
+          <div class="conversion-offer__visual">
+            <img src="assets/covers/fiche-intro-droit-l1.webp?v=photo-20261224" alt="Fiche complète d'introduction au droit L1 S1, couverture Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async">
+          </div>
+          <div>
+            <p class="conversion-offer__eyebrow">Fiche complète d'introduction au droit L1</p>
+            <h2 class="conversion-offer__title" id="choix-fiche-intro-droit-titre">Tout le semestre 1, de la règle de droit à la preuve</h2>
+            <p class="conversion-offer__summary">La fiche complète part de la règle de droit et de ses sources. Elle va ensuite jusqu'aux droits subjectifs et à la preuve.</p>
+            <ul class="conversion-offer__benefits">
+              <li>142 pages de cours, avec un plan détaillé de 8 pages</li>
+              <li>Des cartes mentales de 12 pages pour réviser avant le partiel</li>
+              <li>Accès à vie et mises à jour comprises</li>
+            </ul>
+            <button type="button" class="apercu-link" data-apercu='["assets/apercus/finition-20261114/fiche-intro-droit-l1/c81b715fba74-p002.webp","assets/apercus/finition-20261114/fiche-intro-droit-l1/c81b715fba74-p036.webp"]' data-apercu-title="Introduction au droit · L1 S1 · Fiche complète" data-apercu-price="14,99 €" data-apercu-cta="fiche-intro-droit-l1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu de la fiche complète</button>
+            <div class="conversion-offer__choices">
+              <button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="fiche-intro-droit-l1">Acheter la fiche complète · 14,99 €</button>
+              <button type="button" class="btn btn--outline" data-tjd-produit="pack-matiere-intro-droit-l1">Acheter le pack de la matière · 34,99 €</button>
+            </div>
+            <p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+            <div data-tjd-avis data-produit="fiche-intro-droit-l1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container container--narrow">
+        <h2 class="h2" id="regle-de-droit" style="margin-bottom:8px">À quoi reconnaît-on une règle de droit ?</h2>
+        <p class="lead" style="margin-bottom:24px">Tu obéis chaque jour à beaucoup de règles. Certaines viennent par exemple de ta famille, d'autres de ta religion ou de la politesse. Comment reconnaître alors la règle de droit parmi elles ?</p>
+        <p style="color:var(--body); line-height:1.75">Demande-toi à quoi sert la règle de droit. Elle poursuit d'abord la sécurité juridique. Chacun doit donc pouvoir connaître la règle à l'avance et compter sur elle. Elle organise aussi la vie en société, par exemple en interdisant le vol et en prévoyant une peine. Enfin, elle cherche la justice.</p>
+        <p style="color:var(--body); line-height:1.75">On reconnaît la règle de droit à trois caractères.</p>
+        <ol style="color:var(--body); line-height:1.75; padding-left:20px">
+          <li><strong>Générale et impersonnelle.</strong> Elle vise tous ceux qui se trouvent dans la situation qu'elle décrit, sans nommer personne. L'art. 9 du Code civil commence ainsi par « Chacun a droit au respect de sa vie privée ». En revanche, un jugement qui condamne Paul n'est pas une règle générale.</li>
+          <li><strong>Permanente et obligatoire.</strong> Elle s'applique tant qu'elle n'a pas été abrogée, autrement dit supprimée pour l'avenir. Chacun doit la respecter, qu'il soit d'accord avec elle ou non.</li>
+          <li><strong>Sanctionnée par l'autorité publique.</strong> En cas de violation, une autorité organisée, comme un juge, peut donc employer la contrainte. La sanction civile peut réparer un dommage (art. 1240 C. civ.). Elle peut aussi annuler un acte ou forcer une partie à tenir son engagement. La sanction pénale punit de son côté l'auteur de l'infraction. Voler quelqu'un expose par exemple à trois ans d'emprisonnement et 45 000 € d'amende (art. 311-3 C. pén.).</li>
+        </ol>
+        
+        <div style="overflow-x:auto">
+        <table style="width:100%; border-collapse:collapse; color:var(--body)" class="table-fiche-mobile" role="table">
+          <tbody role="rowgroup">
+          <tr role="row"><th scope="row" style="text-align:left; padding:10px 14px; vertical-align:top" role="rowheader">Règle de droit</th><td style="padding:10px 14px; line-height:1.65" role="cell">Une autorité organisée la pose ou la reconnaît, et les tribunaux sanctionnent sa violation. Elle s'intéresse surtout aux comportements extérieurs.</td></tr>
+          <tr role="row"><th scope="row" style="text-align:left; padding:10px 14px; vertical-align:top" role="rowheader">Règle morale</th><td style="padding:10px 14px; line-height:1.65" role="cell">Elle vient de la conscience, qui la sanctionne par le remords. Elle s'intéresse aussi aux intentions.</td></tr>
+          <tr role="row"><th scope="row" style="text-align:left; padding:10px 14px; vertical-align:top" role="rowheader">Politesse</th><td style="padding:10px 14px; line-height:1.65" role="cell">Elle vient des habitudes sociales, et seule la désapprobation des autres la sanctionne.</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h3 style="margin:28px 0 12px">Règle impérative ou supplétive, quelle différence ?</h3>
+        <p style="color:var(--body); line-height:1.75">L'ordre public réunit les exigences essentielles pour la société, comme la protection des plus faibles. Une règle impérative le protège, si bien qu'elle s'impose même quand tous les intéressés veulent l'écarter. L'art. 6 C. civ. interdit ainsi de « déroger, par des conventions particulières, aux lois qui intéressent l'ordre public et les bonnes mœurs », c'est-à-dire de les écarter par un accord. Deux adolescents de 16 ans ne peuvent donc pas se marier par leur seul accord, puisque l'art. 144 C. civ. fixe à 18 ans l'âge minimum du mariage. Seul le procureur peut accorder une dispense, pour des motifs graves.</p>
+        <p style="color:var(--body); line-height:1.75">Une règle supplétive s'applique seulement si les parties n'ont rien prévu d'autre. Prenons la vente d'une vieille voiture entre particuliers. Le vendeur répond des défauts cachés, même ceux qu'il ignorait (art. 1643 C. civ.). S'il ignorait le défaut, le même article lui permet pourtant d'écrire dans le contrat qu'il ne donne aucune garantie. La loi propose donc une solution, et le contrat peut la remplacer. Le vendeur professionnel ne peut en principe pas invoquer cette clause, car le juge présume qu'il connaissait le défaut.</p>
+        <p style="color:var(--body); line-height:1.75">Il existe enfin des règles permissives, qui ouvrent une possibilité sans rien imposer. La loi te permet par exemple de rédiger un testament, sans jamais t'y obliger. Si tu en écris un, tu dois pourtant respecter les conditions qu'elle fixe. Ne confonds pas cette règle permissive avec la règle supplétive, qui s'impose quand les parties n'ont rien prévu.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container container--narrow">
+        <h2 class="h2" id="droit-et-branches" style="margin-bottom:8px">Droit objectif et droits subjectifs, de quoi parle-t-on ?</h2>
+        <p class="lead" style="margin-bottom:24px">Le mot « droit » désigne deux choses. Quand tu dis que le droit français interdit le vol, tu parles d'un ensemble de règles. Quand tu dis que tu as le droit de vendre ton vélo, tu parles d'un pouvoir qui t'appartient.</p>
+        <p style="color:var(--body); line-height:1.75">Le premier sens s'appelle le droit objectif. Cette expression désigne l'ensemble des règles en vigueur dans une société. L'autre sens, en revanche, désigne les droits subjectifs, au pluriel. Ce sont les pouvoirs que le droit objectif reconnaît à une personne, et qu'elle peut faire valoir devant un juge. Les juristes les appellent également des prérogatives. L'art. 544 C. civ. définit la propriété. Cet article relève donc du droit objectif, tandis que ton pouvoir sur ton vélo est un droit subjectif.</p>
+
+        <h3 style="margin:28px 0 12px">Les deux grandes branches</h3>
+        <p style="color:var(--body); line-height:1.75">Les juristes rangent ensuite les règles en deux grands ensembles. D'un côté, le droit public règle l'organisation de l'État, mais aussi ses rapports avec les particuliers. Le droit administratif en fait partie. De l'autre, le droit privé règle les rapports entre particuliers, et sa matière principale est le droit civil. C'est pourquoi le droit civil sert de droit commun, autrement dit il s'applique quand aucune règle spéciale ne prévoit autre chose. Le droit pénal, enfin, est traditionnellement rattaché au droit privé, même s'il oppose à la société la personne poursuivie pour une infraction. Approfondis la <a href="difference-droit-civil-droit-penal.html">différence entre droit civil et droit pénal</a>.</p>
+
+        <h3 style="margin:28px 0 12px">Quel juge saisir ?</h3>
+        <p style="color:var(--body); line-height:1.75">La France sépare deux ordres de juridictions, c'est-à-dire deux familles de tribunaux. L'ordre judiciaire juge les litiges entre particuliers et les infractions, avec au sommet la Cour de cassation. L'ordre administratif, de son côté, juge la plupart des litiges avec l'administration, avec au sommet le Conseil d'État. Enfin, quand les deux ordres se disputent une affaire ou la refusent tous les deux, le Tribunal des conflits tranche.</p>
+        <p style="color:var(--body); line-height:1.75">Dans l'ordre judiciaire, les tribunaux et les cours d'appel examinent les faits et leur appliquent la règle. La Cour de cassation vérifie ensuite que cette application est correcte. Un étudiant qui écrit que la Cour de cassation « rejuge l'affaire » perd donc des points.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container container--narrow">
+        <h2 class="h2" id="sources" style="margin-bottom:8px">D'où vient la règle de droit ?</h2>
+        <p class="lead" style="margin-bottom:24px">Une source du droit est ce qui produit la règle.</p>
+        <p style="color:var(--body); line-height:1.75">Certaines sources sont écrites.</p>
+        <ul style="color:var(--body); line-height:1.75; padding-left:20px">
+          <li><strong>La Constitution</strong> de 1958 organise les pouvoirs publics. Son préambule renvoie à la Déclaration des droits de l'homme de 1789 et au Préambule de 1946, ainsi qu'à la Charte de l'environnement de 2004. L'ensemble forme donc le bloc de constitutionnalité.</li>
+          <li><strong>Les traités</strong> lient la France à d'autres États, comme la Convention européenne des droits de l'homme signée à Rome en 1950.</li>
+          <li><strong>Le droit de l'Union européenne</strong> comprend des règlements, qui s'appliquent directement en France, et des directives, que chaque État doit transposer dans son droit. Ne confonds pas ce règlement européen avec le règlement français.</li>
+          <li><strong>La loi</strong> est votée par le Parlement dans les matières que l'art. 34 de la Constitution lui réserve.</li>
+          <li><strong>Le règlement français</strong> est un texte pris par le pouvoir exécutif ou par une autorité locale, par exemple un décret du Premier ministre ou un arrêté du maire.</li>
+        </ul>
+        <p style="color:var(--body); line-height:1.75">L'ordonnance est un texte que le Gouvernement prend dans le domaine de la loi, avec l'autorisation du Parlement (art. 38). Le Gouvernement doit ensuite demander au Parlement d'approuver cette ordonnance, ce qu'on appelle la ratification. Avant la ratification, l'ordonnance a la valeur d'un règlement. Après, elle a la valeur d'une loi. La réforme du droit des contrats vient ainsi de l'ordonnance du 10 février 2016.</p>
+        <p style="color:var(--body); line-height:1.75">D'autres sources sont non écrites, puisqu'aucun texte officiel ne les formule à l'avance. La coutume est une pratique répétée que les intéressés suivent parce qu'ils la croient obligatoire. Elle suppose donc deux éléments, la répétition dans le temps et la conviction d'obéir à une règle. Quand cette conviction manque, les juristes parlent d'usage, et la pratique s'applique parce que les parties l'ont admise dans leur contrat.</p>
+        <p style="color:var(--body); line-height:1.75">La jurisprudence est l'ensemble des décisions des juridictions sur une question de droit. En principe, le juge ne peut pas poser de règle générale, puisque l'art. 5 C. civ. le lui interdit. Il doit pourtant juger même quand la loi se tait. S'il refuse, il commet un déni de justice (art. 4). Il finit donc par dire lui-même la solution, et elle se répète d'un procès à l'autre.</p>
+        <p style="color:var(--body); line-height:1.75">Enfin, le juge peut reconnaître un principe général du droit qu'aucun texte n'avait encore écrit. Le Conseil d'État l'impose à l'administration. Les droits de la défense avant une sanction en sont un exemple, reconnu dès 1944.</p>
+
+        <h3 style="margin:28px 0 12px">Comment le juge interprète-t-il un texte ?</h3>
+        <p style="color:var(--body); line-height:1.75">Quand un texte est obscur, le juge doit l'interpréter. La méthode exégétique cherche alors ce qu'a voulu son auteur, en lisant ses mots et les travaux préparatoires. La méthode téléologique cherche plutôt le but de la règle, car ce but permet de l'appliquer à des situations que son auteur n'avait pas prévues. Un adage est une formule ancienne que les juristes se transmettent. L'un de ces adages dit que les lois spéciales dérogent aux lois générales, autrement dit les écartent. Une règle propre à un contrat l'emporte donc sur la règle commune à tous les contrats.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container container--narrow">
+        <h2 class="h2" id="hierarchie" style="margin-bottom:8px">Quelle règle l'emporte quand deux règles se contredisent ?</h2>
+        <p class="lead" style="margin-bottom:24px">Prenons un décret qui dit le contraire d'une loi. La loi l'emporte, car les règles de droit, aussi appelées normes, sont classées par rang. Ce classement s'appelle la hiérarchie des normes.</p>
+        <p style="color:var(--body); line-height:1.75">Chaque règle doit respecter les règles placées au-dessus d'elle. C'est pourquoi on représente souvent cet ordre par la <a href="la-hierarchie-des-normes.html">pyramide de Kelsen</a>, un juriste autrichien. Le juge qui vérifie qu'une règle respecte l'autre change selon les deux règles en cause.</p>
+        <div style="overflow-x:auto">
+        <table style="width:100%; border-collapse:collapse; color:var(--body)" class="table-fiche-mobile" role="table">
+          <tbody role="rowgroup">
+          <tr role="row"><th scope="row" style="text-align:left; padding:10px 14px; vertical-align:top" role="rowheader">La loi face à la Constitution</th><td style="padding:10px 14px; line-height:1.65" role="cell">Le Conseil constitutionnel peut la contrôler avant sa promulgation, quand on le saisit (art. 61). Après sa promulgation, une partie à un procès peut aussi soutenir que la loi porte atteinte aux droits et libertés que la Constitution garantit. C'est alors la question prioritaire de constitutionnalité ou QPC (art. 61-1).</td></tr>
+          <tr role="row"><th scope="row" style="text-align:left; padding:10px 14px; vertical-align:top" role="rowheader">La loi face à un traité</th><td style="padding:10px 14px; line-height:1.65" role="cell">Le juge ordinaire, judiciaire ou administratif, écarte la loi contraire à un traité ratifié ou approuvé et publié, même quand cette loi est plus récente (art. 55). La Cour de cassation l'a admis en 1975 (arrêt Jacques Vabre), puis le Conseil d'État en 1989 (arrêt Nicolo). Pour certains traités, il faut aussi que l'autre État les applique.</td></tr>
+          <tr role="row"><th scope="row" style="text-align:left; padding:10px 14px; vertical-align:top" role="rowheader">Le règlement face à la loi</th><td style="padding:10px 14px; line-height:1.65" role="cell">On peut demander au juge administratif d'annuler un règlement illégal par un recours pour excès de pouvoir, en principe dans les deux mois de sa publication. Passé ce délai, on peut encore contester sa légalité à l'occasion d'un autre litige.</td></tr>
+          <tr role="row"><th scope="row" style="text-align:left; padding:10px 14px; vertical-align:top" role="rowheader">La Constitution face à un traité</th><td style="padding:10px 14px; line-height:1.65" role="cell">Devant les juges français, la Constitution reste supérieure aux traités. Le Conseil d'État l'a jugé en 1998 (arrêt Sarran), et la Cour de cassation en 2000 (arrêt Fraisse).</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p style="color:var(--body); line-height:1.75">La Cour de justice de l'Union européenne défend une autre position. Pour elle, le droit de l'Union européenne l'emporte même sur les constitutions nationales. Elle l'a jugé quand elle était encore la Cour des Communautés européennes (arrêt Internationale Handelsgesellschaft, 17 décembre 1970).</p>
+        <p style="color:var(--body); line-height:1.75">Évite aussi d'écrire que le Conseil constitutionnel contrôle la loi face aux traités. Depuis sa décision sur l'interruption volontaire de grossesse du 15 janvier 1975 (n° 74-54 DC), il refuse ce contrôle quand il juge la constitutionnalité d'une loi.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container container--narrow">
+        <h2 class="h2" id="loi-dans-le-temps" style="margin-bottom:8px">Quelle loi appliquer quand le droit change ?</h2>
+        <p class="lead" style="margin-bottom:24px">Une loi nouvelle arrive sur une situation existante. Faut-il appliquer l'ancienne loi ou la nouvelle ?</p>
+
+        <h3 style="margin:28px 0 12px">À partir de quand la loi s'applique-t-elle ?</h3>
+        <p style="color:var(--body); line-height:1.75">Une fois la loi adoptée, elle est transmise au Gouvernement. Le Président de la République a alors quinze jours pour la promulguer, autrement dit pour ordonner son exécution (art. 10 de la Constitution). La loi paraît ensuite au Journal officiel. Elle entre en vigueur à la date qu'elle fixe. Sans date, c'est le lendemain de sa publication (art. 1er C. civ.), mais, en cas d'urgence, le décret de promulgation peut la rendre applicable dès sa publication. Les dispositions qui exigent des mesures d'application, souvent un décret, attendent ces mesures.</p>
+        <p style="color:var(--body); line-height:1.75">La loi reste en vigueur jusqu'à son abrogation, sauf si elle fixe elle-même sa durée. Cette abrogation est expresse quand un texte le dit, et tacite quand une loi nouvelle contredit l'ancienne. Une loi que plus personne n'applique, mais qu'aucun texte n'a abrogée, reste donc en vigueur. Ne confonds pas l'abrogation, qui supprime la règle pour l'avenir, avec l'annulation par un juge, qui fait en principe disparaître un acte comme s'il n'avait jamais existé.</p>
+
+        <h3 style="margin:28px 0 12px">La loi nouvelle peut-elle toucher le passé ?</h3>
+        <p style="color:var(--body); line-height:1.75">En principe, non. L'art. 2 C. civ. dit que « la loi ne dispose que pour l'avenir ; elle n'a point d'effet rétroactif ». En matière civile, ce principe a la valeur d'une loi, si bien que le Parlement peut l'écarter. En matière pénale, il a au contraire une valeur constitutionnelle (art. 8 de la Déclaration de 1789). Personne ne peut donc être puni pour un fait qui n'était pas une infraction quand il l'a commis. Le <a href="commentaire-article-2-code-civil-corrige.html">commentaire de l'article 2</a> montre comment en tirer un plan.</p>
+        <p style="color:var(--body); line-height:1.75">Quatre sortes de lois peuvent pourtant atteindre le passé.</p>
+        <ol style="color:var(--body); line-height:1.75; padding-left:20px">
+          <li><strong>La loi interprétative</strong> précise le sens d'une loi ancienne, et elle s'applique donc à partir de la même date que cette loi.</li>
+          <li><strong>La loi expressément rétroactive</strong> annonce elle-même qu'elle s'applique au passé, comme la loi Badinter du 5 juillet 1985 sur les accidents de la circulation (art. 47).</li>
+          <li><strong>La loi de validation</strong> régularise après coup des actes contestés. Le Conseil constitutionnel exige alors un motif impérieux d'intérêt général (14 février 2014, n° 2013-366 QPC).</li>
+          <li><strong>La loi pénale plus douce</strong> s'applique aux faits passés qui n'ont pas encore été définitivement jugés (art. 112-1 C. pén.).</li>
+        </ol>
+
+        <h3 style="margin:28px 0 12px">Que devient une situation qui dure encore ?</h3>
+        <p style="color:var(--body); line-height:1.75">Une loi nouvelle touche aussi des situations nées avant elle et qui durent encore. Le principe est alors l'effet immédiat. La loi nouvelle s'applique à ce qui se passe après son entrée en vigueur, sans revenir sur ce qui s'est déjà produit. Par exemple, la loi du 5 juillet 1974 a abaissé la majorité de 21 à 18 ans. Une personne de 19 ans est donc devenue majeure dès l'entrée en vigueur de cette loi, mais les actes qu'elle avait passés avant sont restés soumis aux règles des mineurs.</p>
+        <p style="color:var(--body); line-height:1.75">Cette façon de raisonner vient du juriste Paul Roubier. Elle a remplacé l'ancienne théorie des droits acquis.</p>
+        <p style="color:var(--body); line-height:1.75">Les contrats font exception. La loi ancienne continue de s'appliquer au contrat conclu avant la loi nouvelle, car les parties ont réglé leurs engagements en fonction d'elle. On parle de survie de la loi ancienne, et la troisième chambre civile de la Cour de cassation l'a retenue le 3 juillet 1979 (n° 77-15.552). La loi nouvelle s'applique pourtant tout de suite quand son texte le prévoit, et dans deux autres cas. Elle le fait d'abord quand elle protège un ordre public impérieux, par exemple en fixant le montant du SMIC. Elle le fait aussi quand elle modifie un effet du contrat que la loi fixe elle-même, sans choix des parties. Les lois de procédure s'appliquent tout de suite aux actes qui restent à accomplir.</p>
+        <p style="color:var(--body); line-height:1.75">Et quand c'est la jurisprudence qui change ? La nouvelle solution s'applique en principe aux faits passés, tant que l'affaire n'est pas définitivement jugée, car « nul ne peut se prévaloir d'un droit acquis à une jurisprudence figée » (1re chambre civile, 9 octobre 2001, n° 00-14.564). La Cour de cassation peut toutefois limiter le changement à l'avenir, notamment quand une application au passé priverait une partie d'un procès équitable (2e chambre civile, 8 juillet 2004, n° 01-10.426).</p>
+
+        <h3 style="margin:28px 0 12px">La méthode en quatre questions</h3>
+        <p style="color:var(--body); line-height:1.75">Face à un cas, pose ces questions dans l'ordre.</p>
+        <ol style="color:var(--body); line-height:1.75; padding-left:20px">
+          <li><strong>La loi nouvelle prévoit-elle des règles transitoires ?</strong> Si oui, applique-les, car elles disent à quelles situations la loi s'applique.</li>
+          <li><strong>La loi nouvelle définit-elle une infraction ou une peine ?</strong> Si oui, applique la loi du jour des faits, sauf si une loi plus douce arrive avant la condamnation définitive. Une loi de procédure pénale s'applique au contraire en principe tout de suite (art. 112-2 C. pén.).</li>
+          <li><strong>La situation était-elle terminée avant la loi nouvelle ?</strong> Si oui, applique la loi ancienne, sauf si l'une des lois rétroactives vues plus haut s'applique.</li>
+          <li><strong>La situation dure-t-elle encore ?</strong> Applique la loi nouvelle à ses effets à venir, sans revenir sur ce qui s'est déjà produit. Pour un contrat, la loi ancienne continue en principe de s'appliquer, sauf ordre public impérieux ou effet fixé par la loi.</li>
+        </ol>
+
+        <h3 style="margin:28px 0 12px">Où la loi française s'applique-t-elle ?</h3>
+        <p style="color:var(--body); line-height:1.75">La loi pénale française s'applique en principe aux infractions commises en France, quelle que soit la nationalité de leur auteur (art. 113-2 C. pén.). C'est le principe de territorialité, et un touriste étranger qui vole un sac à Lyon relève donc du droit français. Pour l'état des personnes, comme le mariage, et pour leur capacité à agir seules, la loi française suit au contraire les Français à l'étranger (art. 3 C. civ.).</p>
+
+        <div class="article-produit-inline" data-emplacement="milieu-majeures">
+          <img class="article-produit-inline__thumb" src="assets/majeures/intro-droit-l1s1-couleur.webp" width="60" height="80" alt="Couverture des majeures préparées d'introduction au droit L1" loading="lazy">
+          <div class="article-produit-inline__body">
+            <p class="article-produit-inline__label">Majeures préparées</p>
+            <p class="article-produit-inline__title">Introduction au droit L1</p>
+            <p class="article-produit-inline__meta">La compilation compte 21 majeures, c'est-à-dire 21 règles de droit déjà rédigées pour le début d'un cas pratique. Les quatre premières portent sur la loi dans le temps.</p>
+          </div>
+          <div class="article-produit-inline__actions">
+            <button type="button" class="btn btn--primary" data-tjd-produit="maj-intro-droit-l1">Acheter les majeures préparées · 14,99 €</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container container--narrow">
+        <h2 class="h2" id="droits-subjectifs" style="margin-bottom:8px">Quels droits chacun peut-il faire valoir ?</h2>
+        <p class="lead" style="margin-bottom:24px">Seule une personne peut avoir un droit. On appelle personnalité juridique l'aptitude à avoir des droits et des obligations.</p>
+        <p style="color:var(--body); line-height:1.75">Les êtres humains ont cette personnalité dès leur naissance, s'ils naissent vivants et viables (capables de survivre), et jusqu'à leur mort. On les appelle donc les personnes physiques. Certains groupements, comme une société immatriculée ou une association déclarée, l'ont aussi, et ce sont les personnes morales. Un animal, en revanche, reste soumis au régime des biens, même si la loi le reconnaît comme un être vivant doué de sensibilité (art. 515-14 C. civ.).</p>
+        <p style="color:var(--body); line-height:1.75">Avoir un droit et pouvoir l'exercer seul sont deux choses différentes. La capacité de jouissance permet d'être titulaire d'un droit. La capacité d'exercice permet de le mettre en œuvre soi-même. Un bébé qui hérite d'une maison en devient ainsi propriétaire, mais ses parents devront agir pour lui, avec l'autorisation du juge, s'il faut la vendre.</p>
+        <p style="color:var(--body); line-height:1.75">Les droits subjectifs se rangent ensuite en deux familles.</p>
+        <ul style="color:var(--body); line-height:1.75; padding-left:20px">
+          <li><strong>Les droits patrimoniaux</strong> ont une valeur en argent. Ils font donc partie du patrimoine. Le patrimoine réunit les biens et les dettes d'une personne. Le droit réel porte directement sur une chose, comme la propriété. Le droit personnel, ou créance, s'exerce en revanche contre une personne, comme quand on te doit de l'argent. Les droits intellectuels protègent enfin les créations, comme une chanson.</li>
+          <li><strong>Les droits extrapatrimoniaux</strong> protègent la personne elle-même, comme sa vie privée ou son image. Tu ne peux pas les vendre, et tu les gardes même si tu ne t'en sers pas.</li>
+        </ul>
+        <p style="color:var(--body); line-height:1.75">D'où naissent ces droits ? Pour le savoir, tu dois distinguer l'acte juridique du fait juridique. L'acte juridique est une volonté exprimée pour produire des effets de droit, comme un contrat de vente ou un testament (art. 1100-1 C. civ.). Le fait juridique est au contraire un agissement ou un événement auquel la loi attache des effets, comme un accident (art. 1100-2). Un fait juridique peut pourtant être voulu, comme un coup de poing. Son auteur a en effet voulu frapper, sans rechercher l'obligation de réparer qui en découle.</p>
+        <p style="color:var(--body); line-height:1.75">Enfin, l'exercice d'un droit a une limite. Celui qui s'en sert dans le seul but de nuire commet en effet un abus de droit. Dans l'affaire Clément-Bayard, par exemple, un propriétaire avait dressé sur son terrain de hautes carcasses de bois garnies de piques de fer pour abîmer les dirigeables de son voisin. La Cour de cassation a donc approuvé la condamnation de ce propriétaire (chambre des requêtes, 3 août 1915).</p>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container container--narrow">
+        <h2 class="h2" id="preuve" style="margin-bottom:8px">Comment prouver son droit ?</h2>
+        <p class="lead" style="margin-bottom:24px">Un droit que tu ne peux pas prouver ne te sert à rien devant un juge. Pose-toi donc deux questions. Qui doit apporter la preuve, et par quels moyens ?</p>
+
+        <h3 style="margin:28px 0 12px">Qui doit prouver ?</h3>
+        <p style="color:var(--body); line-height:1.75">Celui qui réclame l'exécution d'une obligation doit d'abord la prouver. Celui qui affirme ne plus rien devoir doit de son côté prouver qu'il a payé, ou qu'un autre fait a éteint son obligation (art. 1353 C. civ.). Si aucune preuve ne convainc le juge, la partie qui devait prouver perd alors le procès. Il existe toutefois des présomptions, qui tiennent pour vrai un fait inconnu à partir d'un fait connu. Quand la loi établit la présomption, elle dispense son bénéficiaire de prouver ce fait (art. 1354). La présomption est simple quand tout moyen permet de la combattre, et mixte lorsque la loi limite ces moyens ou ce qu'on peut contester. Enfin, une présomption irréfragable ne se renverse jamais. Quand le juge tire lui-même la présomption des indices, elle est en revanche un moyen de preuve, admis seulement quand tout moyen de preuve est permis (art. 1382).</p>
+
+        <h3 style="margin:28px 0 12px">Par quels moyens ?</h3>
+        <p style="color:var(--body); line-height:1.75">La preuve est libre en principe, puisque l'art. 1358 C. civ. permet de prouver par tout moyen, sauf quand la loi en décide autrement. Un accident, qui est un fait juridique, se prouve donc avec des témoignages ou des photos. Pour un acte juridique qui porte sur plus de 1 500 €, il faut en revanche un écrit signé ou authentique (art. 1359). L'écrit signé par les parties elles-mêmes s'appelle un acte sous signature privée. L'écrit établi par un officier public, comme un notaire, s'appelle un acte authentique. Un prêt d'argent entre particuliers reste valable sans écrit, car l'écrit sert seulement à le prouver.</p>
+        <p style="color:var(--body); line-height:1.75">Cette exigence connaît pourtant des exceptions. L'écrit n'est d'abord pas demandé quand il était matériellement ou moralement impossible de s'en procurer un (art. 1360). Il en va de même quand l'usage est de ne pas en faire, ou quand l'écrit a été perdu par force majeure. L'aveu devant le juge ou le serment décisoire peuvent le remplacer. Un commencement de preuve par écrit peut aussi le remplacer, s'il est complété par un autre élément (art. 1361 et 1362). Ce commencement de preuve est un écrit de l'adversaire qui rend vraisemblable ce qu'on affirme. Enfin, contre un commerçant, les actes de commerce se prouvent en principe par tout moyen (art. L110-3 du Code de commerce).</p>
+
+        <h3 style="margin:28px 0 12px">Toutes les preuves ont-elles la même force ?</h3>
+        <p style="color:var(--body); line-height:1.75">Non. Une preuve parfaite s'impose au juge, même s'il n'est pas convaincu. Une preuve imparfaite, comme un témoignage, reste en revanche soumise à son appréciation. Voici donc les quatre preuves parfaites.</p>
+        <ul style="color:var(--body); line-height:1.75; padding-left:20px">
+          <li><strong>L'acte authentique</strong>, reçu par un officier public, comme un notaire.</li>
+          <li><strong>L'acte sous signature privée</strong>, reconnu par la personne à laquelle on l'oppose ou tenu pour reconnu par la loi.</li>
+          <li><strong>L'aveu judiciaire</strong>, quand une partie reconnaît devant le juge un fait qui la désavantage.</li>
+          <li><strong>Le serment décisoire</strong>, quand une partie demande à l'autre de jurer, et ce serment tranche le litige.</li>
+        </ul>
+
+        <h3 style="margin:28px 0 12px">Peut-on tout montrer au juge ?</h3>
+        <p style="color:var(--body); line-height:1.75">Au procès civil, la preuve doit en principe être loyale, autrement dit obtenue sans ruse. Depuis l'arrêt de l'assemblée plénière de la Cour de cassation du 22 décembre 2023 (n° 20-20.648), une preuve obtenue de façon déloyale, comme un enregistrement caché, n'y est pourtant plus écartée d'office. Le juge peut en effet l'admettre à deux conditions. Cette preuve doit être indispensable à la personne qui la produit pour faire valoir son droit. L'atteinte aux droits de son adversaire doit aussi rester strictement proportionnée à ce but. Approfondis les <a href="les-modes-de-preuve-en-droit-civil.html">modes de preuve en droit civil</a>.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container container--narrow">
+        <h2 class="h2" id="copie" style="margin-bottom:8px">Comment placer ces règles dans une copie ?</h2>
+
+        <h3 style="margin:28px 0 12px">Dans un cas pratique</h3>
+        <p style="color:var(--body); line-height:1.75">Un cas pratique suit le <a href="syllogisme-juridique.html">syllogisme juridique</a>, qui va de la règle aux faits. Prends cet énoncé. En septembre, Manon vire 2 400 € à son ami Théo sans rien lui faire signer. En novembre, Théo lui écrit ensuite par SMS qu'il lui rendra ses 2 400 € avant la fin janvier. En février, il refuse pourtant de payer et affirme que l'argent était un cadeau.</p>
+        <p style="color:var(--body); line-height:1.75"><strong>Problématique.</strong> Comment prouver un prêt conclu entre particuliers quand personne n'a signé d'écrit ?</p>
+        <p style="color:var(--body); line-height:1.75"><strong>Majeure.</strong> Celui qui réclame l'exécution d'une obligation doit la prouver (art. 1353 C. civ.). Pour un prêt, la remise de l'argent ne suffit donc pas à prouver qu'il faut le rendre (1re chambre civile, 8 avril 2010, n° 09-10.977). L'art. 1359 impose ensuite de prouver par un écrit sous signature privée ou authentique un acte juridique qui porte sur plus de 1 500 €, montant fixé par décret. Cette règle suppose quatre conditions.</p>
+        <ol style="color:var(--body); line-height:1.75; padding-left:20px">
+          <li><strong>Un acte juridique.</strong> La preuve porte sur un acte juridique, comme un prêt.</li>
+          <li><strong>La matière civile.</strong> L'acte ne doit pas être un acte de commerce invoqué contre un commerçant, car il se prouverait alors par tout moyen.</li>
+          <li><strong>Plus de 1 500 €.</strong> La somme ou la valeur dépasse ce seuil.</li>
+          <li><strong>Entre les parties.</strong> La preuve est faite entre les personnes qui ont passé l'acte, alors qu'un tiers peut prouver par tout moyen.</li>
+        </ol>
+        <p style="color:var(--body); line-height:1.75">Quand ces conditions sont réunies, un commencement de preuve par écrit, complété par un autre élément, peut remplacer l'écrit (art. 1361). D'après l'art. 1362, le commencement de preuve par écrit est un écrit qui vient de la personne contestant l'acte et qui rend vraisemblable ce qui est affirmé. La preuve redevient aussi libre quand il était matériellement ou moralement impossible de se procurer un écrit (art. 1360).</p>
+        <p style="color:var(--body); line-height:1.75"><strong>Mineure.</strong> D'abord, la première condition est remplie, puisque le prêt que Manon invoque est un acte juridique. Théo conteste toutefois ce prêt et parle d'un cadeau, si bien que Manon doit prouver qu'il s'est engagé à rembourser.</p>
+        <p style="color:var(--body); line-height:1.75">Ensuite, l'acte relève de la matière civile, car Théo et Manon sont deux amis qui n'agissent pas comme commerçants.</p>
+        <p style="color:var(--body); line-height:1.75">De plus, la somme de 2 400 € dépasse le seuil de 1 500 €.</p>
+        <p style="color:var(--body); line-height:1.75">En outre, le litige oppose Manon à Théo, les deux parties au prêt qu'elle invoque, si bien que l'écrit est en principe exigé. La seule amitié ne suffit pas à rendre moralement impossible la demande d'un écrit, et l'énoncé ne montre aucun autre obstacle.</p>
+        <p style="color:var(--body); line-height:1.75">Enfin, le SMS de Théo n'est pas un acte signé. Manon y trouve toutefois un commencement de preuve par écrit, puisque c'est un écrit au sens de l'art. 1365. Ce SMS a la force d'un écrit sur papier si l'on sait qu'il vient de Théo et qu'il a été conservé intact (art. 1366). Son auteur, Théo, est aussi celui qui conteste le prêt. Comme Théo y promet de rendre l'argent, le SMS rend ce prêt vraisemblable. Le virement le complète, car il montre que l'argent est bien passé de Manon à Théo.</p>
+        <p style="color:var(--body); line-height:1.75"><strong>Conclusion.</strong> Manon devrait donc pouvoir prouver le prêt, si le message et le virement convainquent le juge. Comme la date promise par Théo est passée, elle pourrait alors obtenir les 2 400 €.</p>
+        <p style="color:var(--body); line-height:1.75"><strong>Ce qui changerait la solution.</strong> Si Manon avait prêté 1 400 €, aucun écrit n'aurait été exigé, et elle aurait pu prouver le prêt par tout moyen (art. 1358).</p>
+
+        <h3 style="margin:28px 0 12px">Dans une dissertation</h3>
+        <p style="color:var(--body); line-height:1.75">Une dissertation discute une règle au lieu de l'appliquer à des faits. Pour voir la méthode, lis ma <a href="dissertation-sources-du-droit-corrigee.html">dissertation corrigée sur les sources du droit</a>. Entraîne-toi ensuite avec les <a href="exercices-corriges-introduction-au-droit-l1.html">exercices corrigés</a> et les <a href="sujets-introduction-au-droit-l1.html">sujets d'introduction au droit</a>.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="faq">
+      <div class="container container--narrow">
+        <h2 class="h2 text-center" style="margin-bottom:32px">Questions fréquentes sur l'introduction au droit en L1</h2>
+        <div class="accordion">
+          <details class="accordion__item" open><summary><h3>Que faut-il réviser en introduction au droit en L1 ?</h3></summary><div class="accordion__body">Commence par la règle de droit et ses sources. Vois ensuite la loi dans le temps, puis les droits subjectifs avec leur preuve.</div></details>
+          <details class="accordion__item"><summary><h3>Existe-t-il une fiche PDF d'introduction au droit pour la L1 ?</h3></summary><div class="accordion__body">Oui. La fiche complète compte 142 pages, avec un plan de 8 pages et des cartes mentales de 12 pages. Elle coûte 14,99 €.</div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container container--narrow">
+        <div class="author-box">
+          <img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+          <div>
+            <p class="author-box__name">Julien</p>
+            <p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+            <p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">168 avis 5/5</a>. J'aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, je leur apprends une méthode qu'ils réutilisent ensuite seuls, à chaque copie. Sur TrajectoireDroit, j'ai donc réuni mes fiches complètes et mes majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+            <p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir mon profil LinkedIn &#8594;</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- fin-article:carte-achat -->
+<section class="section--sm">
+  <div class="container container--narrow">
+<aside class="conversion-offer" aria-label="Fiche complète Introduction au droit L1 S1" data-emplacement="fin-article">
+  <div class="conversion-offer__card">
+    <div class="conversion-offer__visual"><img src="assets/covers/fiche-intro-droit-l1.webp" alt="Couverture du PDF Fiche complète Introduction au droit L1 S1" loading="lazy" width="960" height="540" decoding="async"></div>
+    <div>
+      <p class="conversion-offer__eyebrow">Pour réviser la loi dans le temps</p>
+      <p class="conversion-offer__title">Fiche complète Introduction au droit L1 S1</p>
+      <p class="conversion-offer__summary">Le chapitre 10 porte sur la loi dans le temps. Il explique quand un contrat conclu avant une loi nouvelle reste soumis à la loi ancienne, et dans quels cas la loi nouvelle s'applique quand même. Tu reçois <strong>les 20 chapitres de la matière</strong>, avec un plan et des cartes mentales.</p>
+      <button type="button" class="apercu-link" data-apercu='["assets/apercus/finition-20261114/fiche-intro-droit-l1/c81b715fba74-p002.webp", "assets/apercus/finition-20261114/fiche-intro-droit-l1/c81b715fba74-p036.webp"]' data-apercu-title="Introduction au droit · L1 S1 · Fiche complète" data-apercu-price="14,99 €" data-apercu-cta="fiche-intro-droit-l1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu de la fiche complète</button>
+      <div class="conversion-offer__choices"><button type="button" class="btn btn--primary" data-tjd-produit="fiche-intro-droit-l1">Acheter la fiche complète · 14,99 €</button></div>
+      <p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+      <p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+    </div>
+  </div>
+</aside>
+  </div>
+</section>
+<!-- /fin-article:carte-achat -->
+
+
+    <!-- fin-article:pack-ultra -->
+    <section class="section article-pack-ligne" aria-label="Pack Ultra du semestre">
+      <div class="container">
+        <p class="article-pack-ligne__texte">Le Pack Ultra L1 S1 réunit les 31 ressources de ton premier semestre de L1 pour 199 €. On y trouve la fiche d'introduction au droit L1. <a href="pack-ultra.html#pack-ultra-l1-s1">Voir le contenu du pack →</a></p>
+        <p class="article-pack__back"><a href="blog.html">← Revenir au blog</a></p>
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">4 500+ élèves utilisent nos fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+            <a href="https://whatsapp.com/channel/0029Vb9a3KIFsn0mFSNjE52b" aria-label="WhatsApp" target="_blank" rel="noopener" data-canal="pied-de-page"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.9L0 24l6.3-1.6A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Kit de survie partiels (footer)">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Introduction au droit L1 · 14,99 €</strong>
+      <small>Fiche complète · accès à vie</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="fiche-intro-droit-l1">Acheter · 14,99 €</button>
+  </div>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Lead magnet exit-intent (fiche revision introduction au droit L1)">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir mon guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+
+
+
+  <script src="assets/js/achat.js?v=652ea61d" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+
+
+  <script src="assets/js/main.js?v=dd4b8c20" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=dfe0185c" defer></script>
+  <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=aa0b8951" defer></script>
+</body>
+</html>
