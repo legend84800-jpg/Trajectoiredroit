@@ -362,8 +362,10 @@ async function generer(body,user) {
     const note = corriger ? correctionCopie.preparerRelectureEvaluation(evaluation, preparation.sourcesSujet) : undefined;
     const titresSeuls=methodeEtapes.planSeul(body.exercice,corriger,body.question);
     if(titresSeuls)reponse=methodeEtapes.extrairePlan(reponse);
-    if(!corriger&&body.exercice==='commentaire'&&!titresSeuls){
-      const normalisee=methodeEtapes.reparerCommentaire(reponse);
+    if(!corriger&&!titresSeuls&&['commentaire','dissertation'].includes(body.exercice)){
+      const normalisee=body.exercice==='commentaire'
+        ? methodeEtapes.reparerCommentaire(reponse)
+        : methodeEtapes.normaliserPlans(reponse,true);
       if(normalisee!==reponse)console.log?.('Portalis présentation normalisée',{demandeId:body.demandeId});
       reponse=normalisee;
     }
@@ -394,7 +396,7 @@ async function generer(body,user) {
     // Les plans de deux réponses distinctes ne forment pas un plan unique.
     const lot=preparation.volume?.nb>1&&!corriger;
     const verifierStructure=lot&&verifierUnitaire?texte=>{
-      const blocs=texte.split(/(?=^#{1,3} (?:Sujet|Cas pratique|Exercice|Dissertation|Commentaire) (?:n° ?)?\d+\b)/im).filter(b=>b.trim());
+      const blocs=methodeEtapes.decouperTravaux(texte).filter(b=>b.trim());
       if(blocs.length!==preparation.volume.nb||blocs.some(b=>verifierUnitaire(b)))
         console.warn?.('Portalis contrôle du lot à vérifier',{demandeId:body.demandeId,blocs:blocs.length});
       return '';

@@ -85,3 +85,30 @@ test('le commentaire retrouve ses six titres sans réécrire les motifs',()=>{
     assert.deepEqual(motifs,[code]);
   }
 });
+
+test('les titres de deux commentaires sont remis en forme séparément',()=>{
+  const {reparerCommentaire}=require('../api/_portalis-etapes');
+  const plan=['I','A','B','II','A','B'].map((n,i)=>'**'+n+') Partie '+i+'**\nTexte '+i+'.').join('\n\n');
+  const sujet='## Commentaire 1\n\n'+plan+'\n\n## Commentaire 2\n\n'+plan;
+  const rendu=reparerCommentaire(sujet);
+  assert.deepEqual(rendu.match(/^#{2,3} [IAB]+\./gm),Array(2).fill(['## I.','### A.','### B.','## II.','### A.','### B.']).flat());
+  assert.equal(reparerCommentaire(rendu),rendu);
+  const incomplet=plan.replace('**B) Partie 5**','');
+  assert.equal(reparerCommentaire(sujet.replace(/## Commentaire 2[\s\S]+/,'## Commentaire 2\n\n'+incomplet)),
+    rendu.split('## Commentaire 2')[0]+'## Commentaire 2\n\n'+incomplet);
+});
+
+test('la dissertation retrouve ses titres sans inventer une introduction ou une sous-partie',()=>{
+  const {normaliserPlans}=require('../api/_portalis-etapes');
+  const {verifierPlanDissertation}=require('../api/_portalis-generation');
+  const brut='**Introduction**\nDébut.\n**I. Titre**\nA) Un\nPremier.\nB) Deux\nDeuxième.\nII. Titre\nA. Trois\nTroisième.\nB. Quatre\nQuatrième.';
+  const rendu=normaliserPlans(brut,true);
+  assert.equal(verifierPlanDissertation(rendu),'');
+  assert.equal(normaliserPlans(rendu,true),rendu);
+  assert.equal(normaliserPlans(rendu.replace('A. Un','A. La **règle**'),true),rendu.replace('A. Un','A. La **règle**'));
+  for(const absence of ['**Introduction**','B. Quatre']){
+    const incomplet=brut.replace(absence,'');
+    assert.equal(normaliserPlans(incomplet,true),incomplet);
+  }
+  assert.ok(verifierPlanDissertation(normaliserPlans(brut.replace('Quatrième.',''),true)));
+});

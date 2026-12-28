@@ -92,19 +92,39 @@ function consigne(etapes){
 }
 
 
-// Réparer uniquement la présentation. Une rubrique absente reste bloquante.
-function reparerCommentaire(texte){
-  const lignes=texte.split(/\r?\n/);
+function decouperTravaux(texte){
+  return texte.split(/(?=^#{1,3}[ \t]+(?:Sujet|Cas pratique|Exercice|Dissertation|Commentaire)[ \t]+(?:n°[ \t]*)?\d+\b)/im);
+}
+
+// Vérifier les six titres de chaque travail avant de modifier leur présentation.
+function normaliserPlan(texte,dissertation=false){
+  const lignes=texte.split('\n');
   const titres=[];
+  const introductions=[];
   for(const [index,ligne] of lignes.entries()){
-    const m=ligne.trim().replace(/^#{1,6}[ \t]*/,'').replace(/\*\*/g,'')
-      .match(/^(II?|[AB])\s*[.):–—-]\s*(.+)$/u);
+    const contenu=ligne.trim().replace(/^#{1,6}[ \t]*/,'')
+      .replace(/^\*\*(.*?)\*\*$/u,'$1')
+      .replace(/^\*\*((?:II?|[AB])\s*[.):–—-])\*\*/u,'$1');
+    if(dissertation&&/^Introduction[.:]?$/i.test(contenu))introductions.push(index);
+    const m=contenu.match(/^(II?|[AB])\s*[.):–—-]\s*(.+)$/u);
     if(m&&/\p{L}/u.test(m[2]))titres.push({index,numero:m[1],titre:m[2]});
   }
-  if(titres.map(t=>t.numero).join(' ')==='I A B II A B'){
-    for(const {index,numero,titre} of titres)
-      lignes[index]=(numero.startsWith('I')?'## ':'### ')+numero+'. '+titre;
+  if(titres.map(t=>t.numero).join(' ')!==numeros.join(' '))return texte;
+  if(dissertation){
+    if(introductions.length!==1||introductions[0]>=titres[0].index)return texte;
+    lignes[introductions[0]]='## Introduction';
   }
+  for(const {index,numero,titre} of titres)
+    lignes[index]=(numero.startsWith('I')?'## ':'### ')+numero+'. '+titre;
+  return lignes.join('\n');
+}
+
+function normaliserPlans(texte,dissertation=false){
+  return decouperTravaux(texte).map(bloc=>normaliserPlan(bloc,dissertation)).join('');
+}
+
+function reparerCommentaire(texte){
+  const lignes=normaliserPlans(texte).split(/\r?\n/);
   return lignes.map(ligne=>{
     if(/^\s*>/.test(ligne))return ligne;
     const faits=ligne.replace(/^\s*(?:#{1,6}\s*)?(?:\*\*)?(?:Les )?Faits(?: de l[’']espèce)?(?:\*\*)?\s*[:.–-](?:\*\*)?\s*(?=(?:\*\*)?En l[’']espèce\b)/i,'');
@@ -168,4 +188,4 @@ function extrairePlan(texte){
   if(titres.map(t=>t[1]).join(' ')!=='I A B II A B')return texte;
   return titres.map(([,numero,titre])=>(numero.startsWith('I')?'## ':'### ')+numero+'. '+titre.replace(/\*\*/g,'').trim()).join('\n\n');
 }
-module.exports={reparerCommentaire,formatPlan,rendrePlan,planSeul,extrairePlan,indexer,accroches,etapes,consigne,verifierArret};
+module.exports={decouperTravaux,normaliserPlans,reparerCommentaire,formatPlan,rendrePlan,planSeul,extrairePlan,indexer,accroches,etapes,consigne,verifierArret};
