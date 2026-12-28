@@ -72,6 +72,10 @@
   /* Typo */
   --font-display:"Spectral", "Spectral Fallback", Georgia, "Times New Roman", serif;
   --font-body:"Hanken Grotesk", "Hanken Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --article-text-size:1.125rem;
+  --article-text-width:42.5rem;
+  --article-link:var(--accent-soft);
+  --article-emphasis:var(--navy);
 
   /* Layout */
   --maxw:1200px;
@@ -4450,8 +4454,11 @@ body:has(.sticky-cta-bar--always) { padding-bottom: 80px; }
 .toc a{color:var(--navy); text-decoration:none; font-weight:500; font-size:.95rem}
 .toc a:hover{color:var(--blue-600); text-decoration:underline}
 
-/* Corps d'article : prose lisible */
-.prose{font-size:1.08rem; line-height:1.8; color:var(--ink)}
+/* Corps d'article */
+@media (min-width: 768px) {
+  :root { --article-text-size:1.1875rem; }
+}
+.prose{font-size:var(--article-text-size); line-height:1.8; color:var(--ink)}
 .prose > p{margin:0 0 22px; color:var(--body)}
 .prose h2{
   font-family:"Spectral",Georgia,serif; font-weight:700;
@@ -4472,6 +4479,61 @@ main strong.regle-cle { color: var(--navy); font-weight: 700; }
 .prose a:not(.btn):hover{color:var(--accent)}
 .prose ul,.prose ol{margin:0 0 22px; padding-left:24px; color:var(--body)}
 .prose li{margin-bottom:10px; line-height:1.7}
+
+/* Les sujets et les corrigés ont aussi des paragraphes hors de .prose. */
+:where(html:has(head > meta[property="og:type"][content="article"])) main
+  :is(p:not([class]), li, .case-timeline__text, .article-hero__standfirst):where(:not(
+    nav *, form *, table *, template *, blockquote *, .author-box *, .section--dark *,
+    .conversion-offer *, .article-produit-inline *, .offre-partiels *, .article-pack *,
+    .card--product *, .portalis-article *, .portalis-promo__card *
+  )) {
+  font-size: var(--article-text-size);
+  overflow-wrap: break-word;
+}
+:where(html:has(head > meta[property="og:type"][content="article"])) main [data-questions-memoire] p.reprise-cours {
+  font-size: var(--article-text-size);
+  max-width: var(--article-text-width);
+  margin-inline: auto;
+}
+:where(html:has(head > meta[property="og:type"][content="article"])) main
+  :is(.container, .container--narrow) > .lead:where(:not(.section--dark *, .section--sm *, .article-hero *)) {
+  font-size: var(--article-text-size) !important;
+}
+
+/* Aligner les intertitres et les listes sur la colonne du texte. */
+:where(html:has(head > meta[property="og:type"][content="article"])) main
+  :is(.container--narrow, .prose, .corrige-protege, .card, .reponse-cours, .aide-cours, .enonce-biens)
+  > :is(p:not([class]), .lead, h2:not([class]), .h2, h3, h4, ul, ol):where(:not(
+    .section--dark *, .article-hero *, .article-pack *, .card--product *, .offre-partiels *
+  )) {
+  max-width: var(--article-text-width);
+  margin-inline: auto;
+}
+:where(html:has(head > meta[property="og:type"][content="article"])) main
+  :is(.container--narrow, .prose, .corrige-protege, .card) > h4 {
+  font-size: 1.25rem;
+}
+
+:where(html:has(head > meta[property="og:type"][content="article"])) main
+  :is(p:not([class]), li, .lead, .case-timeline__text, .article-hero__standfirst):where(:not(
+    nav *, form *, table *, template *, .author-box *, .section--dark *,
+    .conversion-offer *, .article-produit-inline *, .offre-partiels *, .article-pack *,
+    .card--product *, .portalis-article *, .portalis-promo__card *
+  )) strong:not(.regle-cle) {
+  color: var(--article-emphasis);
+  font-weight: 700;
+}
+:where(html:has(head > meta[property="og:type"][content="article"])) main
+  :is(p:not([class]), li, .lead, .case-timeline__text, .article-hero__standfirst):where(:not(
+    nav *, form *, table *, template *, .author-box *, .section--dark *,
+    .conversion-offer *, .article-produit-inline *, .offre-partiels *, .article-pack *,
+    .card--product *, .portalis-article *, .portalis-promo__card *
+  )) a:not([class]) {
+  color: var(--article-link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 
 /* Encadré citation / texte d'arrêt (fond chamois + filet or) */
 .citation-box{
@@ -4595,6 +4657,8 @@ html[data-theme="dark"] {
 
   --accent:      #AEC8F5;
   --accent-soft: #B9D2FA;
+  --article-link: var(--blue-600);
+  --article-emphasis: var(--ink);
   --amber:       #AEC8F5;
   --warn:        #334C77;
   --warn-bg:     #263C61;
