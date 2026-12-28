@@ -84,6 +84,15 @@
       ]
     },
     {
+      "source": "/assets/downloads/presentation-parents-trajectoire-droit.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://trajectoiredroit.com/assets/downloads/presentation-parents-trajectoire-droit.pdf>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
       "source": "/assets/data/saison.json",
       "headers": [
         {
@@ -143,6 +152,8 @@
     }
   ],
   "redirects": [
+    {"source": "/galop-d-essai-droit.htmlhinterlegt", "destination": "/galop-d-essai-droit.html", "permanent": true},
+    {"source": "/assets/downloads/resultats-universitaires/master-1-droit-penal-moyenne-15-sur-20.pdf", "destination": "/assets/downloads/releves-universitaires/releve-master-1.pdf", "permanent": true},
     {"source": "/garantie-reussite.html", "destination": "/faq.html#remboursement", "permanent": true},
     {"source": "/garantie-reussite", "destination": "/faq.html#remboursement", "permanent": true},
     {"source": "/majeures", "destination": "/majeures-preparees.html", "permanent": false},
