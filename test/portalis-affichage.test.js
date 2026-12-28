@@ -1,6 +1,6 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {rendreMarkdown,delaiRequete}=require('../assets/js/portalis.js');
+const {rendreMarkdown,delaiRequete,preparerCopie,copierReponse}=require('../assets/js/portalis.js');
 
 class Noeud {
   constructor(tag,texte=''){this.tag=tag;this.texte=texte;this.children=[];this.style={};}
@@ -143,4 +143,23 @@ test('les échappements Markdown restent littéraux avant les autres marqueurs',
   const liens=descendants(p).filter(n=>n.tag==='a');
   assert.equal(liens.length,1);
   assert.equal(liens[0].children[0].tag,'strong');
+});
+
+const REPONSE='## I. La **règle** stricte\n\nUne *idée* & <b>un</b> fait.\nSuite.\n\n2. Condition\n   a. Indice\n3. Autre\n\n> Motif\n\n[Source](https://example.com/a?b=1&c=2)';
+test('la copie met les titres en gras et retire les signes Markdown',()=>{
+  const {html,texte}=preparerCopie(REPONSE);
+  assert.match(html,/<p style="[^"]+"><b>I\. La <strong>règle<\/strong> stricte<\/b><\/p>/);
+  assert.match(html,/<em>idée<\/em> &amp; &lt;b&gt;un&lt;\/b&gt; fait\.<br>Suite\./);
+  assert.match(html,/<ol type="1" start="2"><li>Condition<ol type="a" start="1"><li>Indice<\/li><\/ol><\/li><li>Autre<\/li><\/ol>/);
+  assert.match(html,/href="https:\/\/example\.com\/a\?b=1&amp;c=2"/);
+  assert.equal(texte,'I. La règle stricte\n\nUne idée & <b>un</b> fait.\nSuite.\n\n2. Condition\n   a. Indice\n3. Autre\n\nMotif\n\nSource (https://example.com/a?b=1&c=2)');
+});
+test('la copie fournit le texte simple si le format riche est absent ou refusé',async()=>{
+  class Item{constructor(formats){this.formats=formats;}}
+  let recu,simple;
+  await copierReponse(REPONSE,{write:async([i])=>{recu=i;},writeText:async()=>assert.fail()},Item);
+  assert.deepEqual(Object.keys(recu.formats),['text/html','text/plain']);
+  for(const [presse,type] of [[{write:async()=>{throw Error('refus');},writeText:async t=>{simple=t;}},Item],[{writeText:async t=>{simple=t;}},undefined]]){
+    simple='';await copierReponse(REPONSE,presse,type);assert.match(simple,/^I\. La règle stricte/);
+  }
 });

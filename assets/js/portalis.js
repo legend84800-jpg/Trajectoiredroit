@@ -128,7 +128,54 @@
     }
     finirParagraphe();finirCitation();
   }
-  if(typeof module==='object'&&module.exports){module.exports={rendreMarkdown,delaiRequete,volumeDemande,construireDemande};return;}
+  // Préparer la copie vers Word, Pages ou Google Docs sans les signes Markdown.
+  function preparerCopie(text){
+    const noeud=(tag,contenu='')=>({tag,contenu,enfants:[],style:{},
+      append(...n){this.enfants.push(...n);},replaceChildren(...n){this.enfants=n;},
+      set textContent(t){this.enfants=[noeud('#text',String(t))];}});
+    const racine=noeud('div');
+    rendreMarkdown(racine,text,{createElement:tag=>noeud(tag),createTextNode:t=>noeud('#text',t)});
+    const echapper=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const tailles={h4:16,h5:14,h6:12};
+    function html(n){
+      if(n.tag==='#text')return echapper(n.contenu).replace(/\n/g,'<br>');
+      const dedans=n.enfants.map(html).join('');
+      if(tailles[n.tag])return '<p style="margin:14pt 0 6pt;font-size:'+tailles[n.tag]+'pt"><b>'+dedans+'</b></p>';
+      if(n.tag==='p')return '<p style="margin:0 0 8pt">'+dedans+'</p>';
+      if(n.tag==='blockquote')return '<blockquote style="margin:0 0 8pt 24pt">'+dedans+'</blockquote>';
+      if(n.tag==='a')return '<a href="'+echapper(n.href)+'">'+dedans+'</a>';
+      if(n.tag==='ol')return '<ol type="'+n.type+'" start="'+n.start+'">'+dedans+'</ol>';
+      if(n.tag==='ul')return '<ul'+(n.style.listStyleType?' style="list-style-type:square"':'')+'>'+dedans+'</ul>';
+      return '<'+n.tag+'>'+dedans+'</'+n.tag+'>';
+    }
+    function repere(liste,index){
+      if(liste.tag==='ul')return liste.style.listStyleType?'▪':'-';
+      let rang=liste.start+index;
+      if(liste.type==='a')return String.fromCharCode(96+rang)+'.';
+      if(liste.type!=='i')return rang+'.';
+      let romain='';
+      for(const [valeur,signe] of [[10,'x'],[9,'ix'],[5,'v'],[4,'iv'],[1,'i']])while(rang>=valeur){romain+=signe;rang-=valeur;}
+      return romain+'.';
+    }
+    function brut(n,retrait=''){
+      if(n.tag==='#text')return n.contenu;
+      if(n.tag==='ol'||n.tag==='ul')return n.enfants.map((li,i)=>retrait+repere(n,i)+' '+li.enfants.map(e=>
+        e.tag==='ol'||e.tag==='ul'?'\n'+brut(e,retrait+'   '):brut(e)).join('')).join('\n');
+      const contenu=n.enfants.map(e=>brut(e)).join('');
+      return n.tag==='a'&&contenu!==n.href?contenu+' ('+n.href+')':contenu;
+    }
+    return {html:'<div style="font-family:\'Times New Roman\',serif;font-size:12pt">'+racine.enfants.map(html).join('')+'</div>',
+      texte:racine.enfants.map(n=>brut(n)).join('\n\n')};
+  }
+  async function copierReponse(text,presse,Item){
+    const {html,texte}=preparerCopie(text);
+    if(Item&&presse.write)try{
+      await presse.write([new Item({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([texte],{type:'text/plain'})})]);
+      return;
+    }catch(_){/* Le navigateur peut refuser le texte mis en forme. */}
+    await presse.writeText(texte);
+  }
+  if(typeof module==='object'&&module.exports){module.exports={preparerCopie,copierReponse,rendreMarkdown,delaiRequete,volumeDemande,construireDemande};return;}
   const $=id=>document.getElementById(id);
   const euros=cents=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(cents/100);
   const sessionKey='sb-ksqkhktcdgwrmzfcfjoe-auth-token';
@@ -544,7 +591,7 @@
       else{clearPending();message('travailMessage',error.code==='document_expire'&&volume().expire?MESSAGE_PDF_EXPIRE:error.message,true);}
     }finally{if(current===epoch){working=false;renderState();renderDocuments();volume();}}
   });
-  $('copier').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(answer);$('copier').textContent='Réponse copiée';setTimeout(()=>{$('copier').textContent='Copier la réponse';},2000);}catch(_){message('travailMessage','Sélectionne le texte de la réponse pour le copier.',true);}});
+  $('copier').addEventListener('click',async()=>{try{await copierReponse(answer,navigator.clipboard,window.ClipboardItem);$('copier').textContent='Réponse copiée';setTimeout(()=>{$('copier').textContent='Copier la réponse';},2000);}catch(_){message('travailMessage','Sélectionne le texte de la réponse pour le copier.',true);}});
   api('/api/generer?action=configuration').then(data=>{
     config=data;
     renderConfig();

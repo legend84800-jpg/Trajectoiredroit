@@ -51,6 +51,8 @@ test('la relecture par étapes contrôle le résultat assemblé et reprend inté
 
 test('plan seul du commentaire, sans modifier une correction ni un plan détaillé',()=>{
   const complet=etapes('commentaire',false);
+  assert.match(complet.join(' '),/au moins deux connaissances vérifiées par sous-partie/);
+  assert.match(complet.join(' '),/« dans cet arrêt »/);
   assert.match(etapes('commentaire',false,'Donne uniquement le plan.').at(-1),/six intitulés/);
   assert.deepEqual(etapes('commentaire',false,'Juste le plan détaillé'),complet);
   assert.deepEqual(etapes('commentaire',true,'Juste le plan'),etapes('commentaire',true));
