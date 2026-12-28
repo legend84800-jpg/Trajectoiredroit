@@ -973,7 +973,8 @@ test('le plafond cumulé comprend les lectures et écritures du cache et les rep
       assert.equal(appels.find(a=>a.n==='portalis_terminer').args.p_entree,300000);
       assert.equal(mesures.length,3);
     }else{
-      await assert.rejects(demande,{code:'volume',status:422,message:'Ta demande est trop longue. Raccourcis-la et réessaie. Aucun crédit utilisé.'});
+      const raison=({http:'contexte_http',contexte:'contexte_modele'})[cas]||'plafond_cumule';
+      await assert.rejects(demande,{code:'volume',status:422,raison,message:'Ta demande est trop longue. Raccourcis-la et réessaie. Aucun crédit utilisé.'});
       assert.equal(appels.filter(a=>a.n==='portalis_echouer').length,cas==='avant'?0:1);
       assert.equal(appels.filter(a=>a.n==='portalis_reserver').length,cas==='avant'?0:1);
       assert.ok(!appels.some(a=>a.n==='portalis_terminer'));
@@ -982,9 +983,12 @@ test('le plafond cumulé comprend les lectures et écritures du cache et les rep
   });
 });
 
-test('commentaire Élite volumineux, limiter les relectures du cache pendant les recherches',async()=>{
-  let taille=95000;
-  const actions=[],limites=[];
+test('commentaire Élite, adapter les recherches au volume du dossier complet',async()=>{
+  const texte='Cour de cassation. Il fait grief à l’arrêt de violer l’article 2 du Code civil.'.padEnd(12529,' Le contrat a été conclu avant la loi nouvelle.');
+  const {volumeDemande}=require('../assets/js/portalis');
+  assert.deepEqual(volumeDemande({texte}),{chars:12529,pages:4,complet:true});
+  let taille;
+  const actions=[];
   const gen=charger('api/_portalis-generation.js',{
     './_portalis-skills':{chargerMethode:async()=>({style:'Méthode',system:'Méthode'})},
     './_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async (n,args)=>{
@@ -999,17 +1003,20 @@ test('commentaire Élite volumineux, limiter les relectures du cache pendant les
   },{fetch:async(url,opts)=>{
     const p=JSON.parse(opts.body);
     if(url.endsWith('count_tokens'))return Response.json({input_tokens:p.system?taille:100});
-    limites.push(p.tools[0].max_uses);
-    const recherches=Math.min(3,p.tools[0].max_uses);
+    assert.ok(p.messages[0].content.includes(texte));
+    const recherches=p.tools[0].max_uses;
+    // Chaque recherche relit le dossier et apporte des résultats supplémentaires.
     return Response.json({stop_reason:'end_turn',content:[{type:'text',text:'La Cour répond par la négative et rejette le pourvoi.'}],
-      usage:{input_tokens:taille,cache_read_input_tokens:taille*recherches,output_tokens:100,server_tool_use:{web_search_requests:recherches}}});
+      usage:{input_tokens:taille+4000*recherches,cache_read_input_tokens:taille*recherches,output_tokens:100,server_tool_use:{web_search_requests:recherches}}});
   }});
-  const body={demandeId:ID,exercice:'commentaire',texte:'La Cour de cassation statue sur la rupture du contrat. Il fait grief.'};
-  await gen.generer(body,USER);
-  assert.equal(actions.find(a=>a.n==='portalis_terminer').args.p_entree,190000);
-  taille=30000;
-  await gen.generer({...body,demandeId:USER},USER);
-  assert.deepEqual(limites,[1,5]);
-  assert.equal(actions.filter(a=>a.n==='portalis_terminer').length,2);
+  const cas=[[30000,5],[50000,3],[69000,2],[74999,2],[75000,1],[88701,1],[95000,1]];
+  for(const [estimation,recherches] of cas){
+    taille=estimation;
+    const demandeId=require('node:crypto').randomUUID();
+    await gen.generer({demandeId,exercice:'commentaire',texte},USER);
+    const fin=actions.find(a=>a.n==='portalis_terminer'&&a.args.p_id===demandeId);
+    assert.equal(fin.args.p_entree,taille*(1+recherches)+4000*recherches);
+  }
+  assert.equal(actions.filter(a=>a.n==='portalis_terminer').length,cas.length);
   assert.equal(actions.filter(a=>a.n==='portalis_echouer').length,0);
 });

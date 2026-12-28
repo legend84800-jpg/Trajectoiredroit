@@ -150,13 +150,20 @@ async function preparer(body,user,decisions=[]) {
     mode,creation,arrets,sourcesCopie,sourcesSujet:[...sourcesSujet,question],
     empreinteBase:[methode.chatgpt,createHash('sha256').update(methode.system).digest('hex'),...(mode==='corriger'?[mode,body.exercice,texte,copie,question,docs.map(d=>[d.id,d.texte]),docsCopie.map(d=>[d.id,d.texte])]:[body.exercice,texte,question,docs.map(d=>[d.id,d.texte])]),...(arrets.length?[arrets]:[])]},corpus);
 }
-function tropLong(){
-  return new ErreurPortalis('volume','Ta demande est trop longue. Raccourcis-la et réessaie. Aucun crédit utilisé.',422);
+function tropLong(raison){
+  const erreur=new ErreurPortalis('volume','Ta demande est trop longue. Raccourcis-la et réessaie. Aucun crédit utilisé.',422);
+  erreur.raison=raison;
+  return erreur;
 }
 function verifierEntree(n,total=0){
   if(!Number.isSafeInteger(n)||n<0)throw new ErreurPortalis('mesure_indisponible','ExoDroit IA n’a pas pu mesurer la longueur de ta demande. Réessaie dans un instant.',503);
-  if(n>LIMITES.jetonsEntreeTotal-total)throw tropLong();
+  if(n>LIMITES.jetonsEntreeTotal-total)throw tropLong('plafond_cumule');
   return total+n;
+}
+function recherchesCommentaire(jetons){
+  // Une lecture initiale, une relecture par recherche et une marge pour les résultats.
+  const lectures=Math.floor((LIMITES.jetonsEntreeTotal-1)/Math.max(1,jetons));
+  return Math.max(1,lectures-2);
 }
 async function anthropic(endpoint,payload,timeout,signal,avantReprise) {
   const key=process.env.ANTHROPIC_API_KEY;
@@ -181,10 +188,10 @@ async function anthropic(endpoint,payload,timeout,signal,avantReprise) {
     }
     async function verifierStatut(response){
       if(response.ok)return;
-      if(response.status===413)throw tropLong();
+      if(response.status===413)throw tropLong('taille_http');
       if(response.status===400&&response.json){
         const detail=await Promise.resolve(response.json()).catch(()=>null);
-        if(/prompt is too long|input is too long|exceeds? (?:the )?(?:maximum )?context|too many input tokens/i.test(detail?.error?.message||''))throw tropLong();
+        if(/prompt is too long|input is too long|exceeds? (?:the )?(?:maximum )?context|too many input tokens/i.test(detail?.error?.message||''))throw tropLong('contexte_http');
       }
       throw new Error(`modele_${response.status}`);
     }
@@ -271,17 +278,18 @@ async function generer(body,user) {
       totalEntree=verifierEntree(estimation,totalEntree);
       verifierEntree(estimation,totalEntree);
     });
-    if(resultat?.stop_reason==='model_context_window_exceeded')throw tropLong();
+    if(resultat?.stop_reason==='model_context_window_exceeded')throw tropLong('contexte_modele');
     const u=resultat?.usage;
+    const nombre=n=>Number.isSafeInteger(n)&&n>=0?n:0;
+    // Conserver les compteurs du modèle même si le plafond empêche la livraison.
+    if(u)console.log?.('Portalis consommation',{demandeId:body.demandeId,etape,modele:payload.model,
+        entree:nombre(u.input_tokens),sortie:nombre(u.output_tokens),
+        ecritureCache:nombre(u.cache_creation_input_tokens),lectureCache:nombre(u.cache_read_input_tokens),
+        recherches:nombre(u.server_tool_use?.web_search_requests),lectures:nombre(u.server_tool_use?.web_fetch_requests)});
     totalEntree=verifierEntree(u?.input_tokens,totalEntree);
     for(const cle of ['cache_creation_input_tokens','cache_read_input_tokens']){
       if(u[cle]!==undefined)totalEntree=verifierEntree(u[cle],totalEntree);
     }
-    const nombre=n=>Number.isSafeInteger(n)&&n>=0?n:0;
-    console.log?.('Portalis consommation',{demandeId:body.demandeId,etape,modele:payload.model,
-        entree:nombre(u.input_tokens),sortie:nombre(u.output_tokens),
-        ecritureCache:nombre(u.cache_creation_input_tokens),lectureCache:nombre(u.cache_read_input_tokens),
-        recherches:nombre(u.server_tool_use?.web_search_requests),lectures:nombre(u.server_tool_use?.web_fetch_requests)});
     return resultat;
   };
   const tracer=()=>console.log?.('Portalis étape',{demandeId:body.demandeId,exercice:body.exercice,mode:preparation.mode,formule:reservation.formule,etape,dureeMs:Date.now()-debut});
@@ -329,10 +337,8 @@ async function generer(body,user) {
       timeoutMs: Math.max(1, DELAI_TOTAL - (Date.now() - debut)),
       annexer:true,
       ...recherche(preparation),
-      // Chaque recherche peut faire relire le dossier. Trois relectures en plus
-      // de la première lecture épuiseraient le plafond avant même les résultats.
       maxRecherchesParAppel: pro && !corriger && body.exercice==='commentaire'
-        && compte.input_tokens*4>=LIMITES.jetonsEntreeTotal ? 1 : undefined,
+        ? recherchesCommentaire(compte.input_tokens) : undefined,
       budgetTotal: plafondRedaction,
       reserveReprise,
       signalerReprise: () => { etape='reprise_redaction'; tracer(); },
