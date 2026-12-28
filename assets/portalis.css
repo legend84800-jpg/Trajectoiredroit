@@ -285,3 +285,7 @@
 @media (prefers-color-scheme: dark) {
   .workspace { --condition-ink: #bfdbfe; }
 }
+
+.answer-copy hr { margin: 24px 0; border: 0; border-top: 1px solid var(--line); }
+.answer-copy table { display: block; max-width: 100%; margin: 16px 0; overflow-x: auto; border-collapse: collapse; }
+.answer-copy th, .answer-copy td { padding: 8px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }

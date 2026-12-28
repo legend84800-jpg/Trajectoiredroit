@@ -163,3 +163,14 @@ test('la copie fournit le texte simple si le format riche est absent ou refusé'
     simple='';await copierReponse(REPONSE,presse,type);assert.match(simple,/^I\. La règle stricte/);
   }
 });
+
+test('la copie ne laisse aucun signe Markdown, même dans une mise en forme rare',()=>{
+  for(const [source,attendu] of [
+    ['##Titre collé','Titre collé'],['    ## Titre en retrait','Titre en retrait'],['- ## Titre en puce','- Titre en puce'],['> ### Titre cité','Titre cité'],
+    ['***gras italique***','gras italique'],['**gras *italique* dedans**','gras italique dedans'],['**gras *final***','gras final'],['**gras sur\ndeux lignes**','gras sur\ndeux lignes'],
+    ['__gras__ et _italique_','gras et italique'],['Avant\n\n---\n\nAprès','Avant\n\nAprès'],['| Règle | Effet |\n|:--|---|\n| **Nullité** | Rétroactif |\n\nSuite','Règle\tEffet\nNullité\tRétroactif\n\nSuite'],
+    ['```\nbloc\n```','bloc'],['~~barré~~','barré'],['Un<br>deux','Un\ndeux'],
+    ['5 * 3 * 2','5 * 3 * 2'],['https://example.com/a_b_c','https://example.com/a_b_c'],['**A** puis **B**','A puis B'],
+  ])assert.equal(preparerCopie(source).texte,attendu);
+  assert.match(preparerCopie('| Règle | Effet |\n|---|---|\n| Nullité | Rétroactif |').html,/<table[^>]*><tr><th>Règle<\/th><th>Effet<\/th><\/tr><tr><td>Nullité<\/td><td>Rétroactif<\/td><\/tr><\/table>/);
+});
