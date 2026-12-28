@@ -981,3 +981,35 @@ test('le plafond cumulé comprend les lectures et écritures du cache et les rep
     }
   });
 });
+
+test('commentaire Élite volumineux, limiter les relectures du cache pendant les recherches',async()=>{
+  let taille=95000;
+  const actions=[],limites=[];
+  const gen=charger('api/_portalis-generation.js',{
+    './_portalis-skills':{chargerMethode:async()=>({style:'Méthode',system:'Méthode'})},
+    './_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async (n,args)=>{
+      actions.push({n,args});
+      if(n==='portalis_etat')return {actif:true};
+      if(n==='portalis_reserver')return {code:'reservee',formule:'pro'};
+      return true;
+    }},
+    './_portalis-etapes':{...require('../api/_portalis-etapes'),accroches:async()=>[]},
+    './_portalis-exemples':{exemples:async()=>[]},
+    './_portalis-redaction':{relireEtVerifier:async(_,opt)=>({reponse:opt.reponse,usage:{input_tokens:0,output_tokens:0}})},
+  },{fetch:async(url,opts)=>{
+    const p=JSON.parse(opts.body);
+    if(url.endsWith('count_tokens'))return Response.json({input_tokens:p.system?taille:100});
+    limites.push(p.tools[0].max_uses);
+    const recherches=Math.min(3,p.tools[0].max_uses);
+    return Response.json({stop_reason:'end_turn',content:[{type:'text',text:'La Cour répond par la négative et rejette le pourvoi.'}],
+      usage:{input_tokens:taille,cache_read_input_tokens:taille*recherches,output_tokens:100,server_tool_use:{web_search_requests:recherches}}});
+  }});
+  const body={demandeId:ID,exercice:'commentaire',texte:'La Cour de cassation statue sur la rupture du contrat. Il fait grief.'};
+  await gen.generer(body,USER);
+  assert.equal(actions.find(a=>a.n==='portalis_terminer').args.p_entree,190000);
+  taille=30000;
+  await gen.generer({...body,demandeId:USER},USER);
+  assert.deepEqual(limites,[1,5]);
+  assert.equal(actions.filter(a=>a.n==='portalis_terminer').length,2);
+  assert.equal(actions.filter(a=>a.n==='portalis_echouer').length,0);
+});

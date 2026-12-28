@@ -81,7 +81,7 @@ function outilsRecherche({allowedDomains,lireSources,recherches=OUTIL_WEB.max_us
     const domaine=allowedDomains?.length?{allowed_domains:allowedDomains.slice()}:{};
     return [{...OUTIL_WEB,max_uses:recherches,...domaine},...(lireSources?[{...OUTIL_LECTURE,...domaine}]:[])];
 }
-async function genererAvecRecherche(anthropic,payload,{timeoutMs=DELAI_TOTAL,maintenant=Date.now,allowedDomains,budgetTotal=payload?.max_tokens,lireSources=false,autoriser=true,reserveReprise=0,signalerReprise=()=>{},observerArret=()=>{},annexer=false}={}) {
+async function genererAvecRecherche(anthropic,payload,{timeoutMs=DELAI_TOTAL,maintenant=Date.now,allowedDomains,budgetTotal=payload?.max_tokens,lireSources=false,autoriser=true,maxRecherchesParAppel=OUTIL_WEB.max_uses,reserveReprise=0,signalerReprise=()=>{},observerArret=()=>{},annexer=false}={}) {
   if(typeof anthropic!=='function'||!payload||!Array.isArray(payload.messages)||
     !Number.isSafeInteger(payload.max_tokens)||payload.max_tokens<1||
     !Number.isFinite(timeoutMs)||timeoutMs<=0||!Number.isSafeInteger(budgetTotal)||budgetTotal<payload.max_tokens||
@@ -99,7 +99,7 @@ async function genererAvecRecherche(anthropic,payload,{timeoutMs=DELAI_TOTAL,mai
     const recherches=OUTIL_WEB.max_uses-Math.max(usage.server_tool_use.web_search_requests,termines.size);
     if(jetons<=0||recherches<=0)throw incomplet(jetons<=0?'budget_epuise':'recherches_epuisees');
     // Une conversation reprise garde les mêmes outils, sinon Sonnet 5.6 refuse ses blocs de réflexion (erreur 400).
-    outils??=outilsRecherche({allowedDomains,lireSources,recherches});
+    outils??=outilsRecherche({allowedDomains,lireSources,recherches:Math.min(recherches,maxRecherchesParAppel)});
     const config=secours ? {output_config:{...payload.output_config,
       task_budget:{type:'tokens',total:reserveReprise}}} : {};
     const resultat=await anthropic('',{...payload,...config,messages,max_tokens:jetons,...(autoriser?{tools:outils}:{})},restant);

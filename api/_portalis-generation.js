@@ -329,6 +329,10 @@ async function generer(body,user) {
       timeoutMs: Math.max(1, DELAI_TOTAL - (Date.now() - debut)),
       annexer:true,
       ...recherche(preparation),
+      // Chaque recherche peut faire relire le dossier. Trois relectures en plus
+      // de la première lecture épuiseraient le plafond avant même les résultats.
+      maxRecherchesParAppel: pro && !corriger && body.exercice==='commentaire'
+        && compte.input_tokens*4>=LIMITES.jetonsEntreeTotal ? 1 : undefined,
       budgetTotal: plafondRedaction,
       reserveReprise,
       signalerReprise: () => { etape='reprise_redaction'; tracer(); },
