@@ -33,7 +33,7 @@ const encart = `
           <ul class="portalis-article__usages" role="list">
             <li>Envoie le texte de ton arrêt à ExoDroit IA pour obtenir un <strong>commentaire d’arrêt entièrement rédigé</strong>.</li>
             <li>Elle rédige également <strong>les cas pratiques, les citations et les commentaires de texte</strong>.</li>
-            <li><strong>Entraînée sur plusieurs centaines de copies</strong> que j’ai rédigées moi-même (niveau professeur de droit, ancien major de promo).</li>
+            <li>Julien, professeur de droit et ancien major de promotion, a entraîné cette IA <strong>sur plusieurs centaines de copies qu’il a rédigées</strong>.</li>
           </ul>
         </div>
         <img class="portalis-article__robot" src="/assets/portalis-ia-robot-juriste.webp" width="768" height="1152" alt="" loading="lazy" decoding="async">

@@ -9,7 +9,7 @@ const { MATIERES } = require("./mapping-matieres");
 const ROOT = path.join(__dirname, "..");
 // \s tolère l'espace insécable (U+00A0) placé avant « » en typographie française,
 // qui a fait échouer une comparaison littérale sur 5 des 18 pages au premier essai.
-const REGEX_GENERIQUE = /<p class="lead" style="margin-bottom:24px">Reçois mon <strong>guide «\s*Réviser le droit sans s'épuiser\s*»<\/strong>, <strong>gratuitement<\/strong>\.<\/p>/;
+const REGEX_GENERIQUE = /<p class="lead" style="margin-bottom:24px">Reçois le <strong>guide «\s*Réviser le droit sans s'épuiser\s*»<\/strong>, <strong>gratuitement<\/strong>\.<\/p>/;
 
 let traites = 0;
 for (const [slug, m] of Object.entries(MATIERES)) {
@@ -24,7 +24,7 @@ for (const [slug, m] of Object.entries(MATIERES)) {
     console.log("--  " + fichier + " (déjà personnalisé ou texte différent)");
     continue;
   }
-  const texteNouveau = `<p class="lead" style="margin-bottom:24px">Tu révises ${m.nom} ? Reçois mon <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>, avec ma fiche de dix conseils pour apprendre le droit.</p>`;
+  const texteNouveau = `<p class="lead" style="margin-bottom:24px">Tu révises ${m.nom} ? Reçois le <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>, avec la fiche de dix conseils pour apprendre le droit.</p>`;
   html = html.replace(REGEX_GENERIQUE, texteNouveau);
   fs.writeFileSync(chemin, html, "utf8");
   console.log("OK  " + fichier);

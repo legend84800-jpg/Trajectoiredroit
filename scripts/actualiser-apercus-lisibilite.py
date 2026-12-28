@@ -95,6 +95,14 @@ def actualiser(texte, fichier, catalogue):
             return tag
         p = produits[produit]
         courantes = json.loads(attrs['data-apercu'])
+        # La carte finale peut illustrer le chapitre traité dans l'article.
+        extrait = catalogue.get('extraits_articles', {}).get(fichier)
+        if extrait and produit == extrait['produit'] and courantes == [extrait['image']]:
+            image = ROOT / extrait['image']
+            if hashlib.sha256(image.read_bytes()).hexdigest() != extrait['sha256_image']:
+                raise ValueError((fichier, produit, 'Extrait différent de la page vérifiée'))
+            comptes[produit] = comptes.get(produit, 0) + 1
+            return tag
         candidats = [v for v in p['variantes'] if courantes in [v['avant'], v['images'], *v.get('versions_precedentes', [])]]
         if not candidats or any(c['images'] != candidats[0]['images'] for c in candidats):
             raise ValueError((fichier, produit, 'Galerie inconnue', courantes))

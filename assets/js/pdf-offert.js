@@ -198,7 +198,7 @@
         if (erreur.suggestion) {
           statut.textContent = 'Le domaine de ton adresse ressemble à une faute de frappe. Tu peux choisir l’adresse à utiliser. ';
           var corriger = el('button', { type: 'button' }, 'Utiliser ' + erreur.suggestion);
-          var garder = el('button', { type: 'button' }, 'Garder mon adresse');
+          var garder = el('button', { type: 'button' }, 'Garder cette adresse');
           corriger.addEventListener('click', function () { input.value = erreur.suggestion; domaineConfirme = ''; form.requestSubmit(); });
           garder.addEventListener('click', function () { domaineConfirme = corps.email.toLowerCase(); form.requestSubmit(); });
           statut.appendChild(corriger);

@@ -37,7 +37,7 @@
         }
       }).catch(function () {
         bouton.disabled = false;
-        bouton.textContent = 'Voir mon extrait';
+        bouton.textContent = 'Voir l’extrait';
         if (statut) statut.textContent = 'Impossible d’ouvrir l’extrait pour le moment. Réessaie dans quelques secondes.';
       });
     });

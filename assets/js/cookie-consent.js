@@ -226,7 +226,7 @@
         '<div class="cookie-preferences__header">' +
           '<div>' +
             '<p class="cookie-preferences__eyebrow">Tes données, ton choix</p>' +
-            '<h2 id="cookiePreferencesTitle">Modifier mes préférences</h2>' +
+            '<h2 id="cookiePreferencesTitle">Modifier les préférences</h2>' +
           '</div>' +
           '<button type="button" class="cookie-preferences__close" data-cookie-close aria-label="Fermer les préférences">&times;</button>' +
         '</div>' +
@@ -243,7 +243,7 @@
           '<div class="cookie-preference">' +
             '<div class="cookie-preference__copy">' +
               '<h3>Mesure des visites et des clics</h3>' +
-              '<p>Google Analytics nous aide à comprendre les pages consultées et la manière dont le site est utilisé.</p>' +
+              '<p>Google Analytics indique quelles pages les visiteurs consultent et comment ils utilisent le site.</p>' +
             '</div>' +
             '<button type="button" class="cookie-switch" role="switch" aria-checked="false" data-cookie-switch="analytics" aria-label="Autoriser la mesure des visites et des clics"><span aria-hidden="true"></span></button>' +
           '</div>' +
@@ -257,7 +257,7 @@
           '<div class="cookie-preference">' +
             '<div class="cookie-preference__copy">' +
               '<h3>Publicité personnalisée</h3>' +
-              '<p>Le pixel Meta mesure nos campagnes et permet d’adapter les publicités qui te sont présentées.</p>' +
+              '<p>Le pixel Meta mesure les résultats des campagnes de TrajectoireDroit et permet d’adapter les publicités qui te sont présentées.</p>' +
             '</div>' +
             '<button type="button" class="cookie-switch" role="switch" aria-checked="false" data-cookie-switch="advertising" aria-label="Autoriser le pixel Meta"><span aria-hidden="true"></span></button>' +
           '</div>' +
@@ -265,7 +265,7 @@
         '<p class="cookie-preferences__notice">Matomo produit aussi des statistiques anonymes sans déposer de cookie. <a href="confidentialite.html#cookies">Détails dans la politique de confidentialité</a>.</p>' +
         '<div class="cookie-preferences__actions">' +
           '<button type="button" class="btn btn--secondary btn--sm" data-cookie-essential>Seulement les cookies essentiels</button>' +
-          '<button type="button" class="btn btn--primary btn--sm" data-cookie-save>Enregistrer mes choix</button>' +
+          '<button type="button" class="btn btn--primary btn--sm" data-cookie-save>Enregistrer les choix</button>' +
         '</div>' +
       '</div>';
 
@@ -346,7 +346,7 @@
 
     var manageLink = document.createElement("a");
     manageLink.href = "#gestion-cookies";
-    manageLink.textContent = "Je choisis mes cookies";
+    manageLink.textContent = "Gérer les cookies";
     manageLink.setAttribute("data-cookie-manage", "");
     manageLink.addEventListener("click", function (event) {
       event.preventDefault();
@@ -365,8 +365,8 @@
       '<p class="cookie-banner__text"><strong>Cookies de visite</strong></p>' +
       '<p class="cookie-banner__text" id="cookieBannerDescription">Pour compter les visites et les clics.</p>' +
       '<div class="cookie-banner__actions">' +
-        '<button type="button" class="btn cookie-choice" data-cookie-accept>J’accepte</button>' +
-        '<button type="button" class="btn cookie-choice" data-cookie-preferences>Je choisis</button>' +
+        '<button type="button" class="btn cookie-choice" data-cookie-accept>Accepter</button>' +
+        '<button type="button" class="btn cookie-choice" data-cookie-preferences>Choisir</button>' +
       '</div>';
 
     document.body.appendChild(banner);

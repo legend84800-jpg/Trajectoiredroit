@@ -1643,7 +1643,7 @@ window.tjdDialogues = (function () {
     }
     function echec() {
       if (btn) { btn.disabled = false; btn.innerHTML = btn.dataset.label || 'S’inscrire'; }
-      alert('Ton inscription n’a pas pu être enregistrée. Réessaie dans un instant, ou écris-moi directement à contact@trajectoiredroit.com.');
+      alert('Ton inscription n’a pas pu être enregistrée. Réessaie dans un instant, ou écris directement à contact@trajectoiredroit.com.');
     }
     fetch('/api/lead', {
       method: 'POST',

@@ -95,7 +95,7 @@ function preparerPublication(racine = path.resolve(__dirname, '..')) {
     'assets/js/catalogue.js', 'assets/js/filtre-recherche.js', 'assets/js/portalis.js', 'assets/js/recueil-selectionne.js',
     'assets/js/offre-partiels.js', 'assets/js/apercu-pages.js',
     'assets/js/catalogue-semestres.js', 'assets/css/catalogue-semestres.css',
-    'assets/js/pdf-offert.js', 'assets/js/corrige-exercice.js', 'assets/js/compte.js',
+    'assets/js/pdf-offert.js', 'assets/js/corrige-offert.js', 'assets/js/corrige-exercice.js', 'assets/js/lead-sample.js', 'assets/js/compte.js',
     'assets/js/prix-promotion.js', 'assets/prix-promotion.css',
     pdfParents,
   ]

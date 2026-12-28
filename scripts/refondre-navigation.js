@@ -143,14 +143,14 @@ function menuAPropos(actif) {
             <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <div class="dropdown dropdown--simple" role="menu">
-            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Qui suis-je</strong><small>Julien, 1er sur Superprof</small></span></a>
-            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>Notre approche</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Le professeur</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>La méthode</strong><small>Cours, fiches et majeures</small></span></a>
             <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>168 avis 5/5 vérifiés</small></span></a>
             <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes vos questions</small></span></a>
-            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Mes réseaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Réseaux sociaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
             <a class="dropdown__item" href="ambassadeurs.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-target"/></svg></span><span><strong>Devenir ambassadeur</strong></span></a>
             <div class="dropdown__divider"></div>
-            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Me contacter →</a>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Contacter Julien →</a>
           </div>
         </div>`;
 }
@@ -318,13 +318,13 @@ function menuMobile(fichier) {
     <details class="mobile-nav__group${groupeAPropos}">
       <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
       <div class="mobile-nav__subnav">
-        ${lienMobile('a-propos.html', '<span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Qui suis-je</span>', fichier, 'mobile-nav__illustrated')}
-        ${lienMobile('a-propos.html#methode', '<span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Notre approche</span>', fichier, 'mobile-nav__illustrated')}
+        ${lienMobile('a-propos.html', '<span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Le professeur</span>', fichier, 'mobile-nav__illustrated')}
+        ${lienMobile('a-propos.html#methode', '<span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>La méthode</span>', fichier, 'mobile-nav__illustrated')}
         ${lienMobile('temoignages.html', '<span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span>', fichier, 'mobile-nav__illustrated')}
         ${lienMobile('faq.html', '<span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span>', fichier, 'mobile-nav__illustrated')}
-        ${lienMobile('a-propos.html#mes-reseaux', '<span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Mes réseaux</span>', fichier, 'mobile-nav__illustrated')}
+        ${lienMobile('a-propos.html#mes-reseaux', '<span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Réseaux sociaux</span>', fichier, 'mobile-nav__illustrated')}
         ${lienMobile('ambassadeurs.html', '<span class="mobile-nav__item-icon" aria-hidden="true">🤝</span><span>Devenir ambassadeur</span>', fichier, 'mobile-nav__illustrated')}
-        ${lienMobile('mailto:julien.prof1@gmail.com', '<span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Me contacter</span>', fichier, 'mobile-nav__illustrated')}
+        ${lienMobile('mailto:julien.prof1@gmail.com', '<span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Contacter Julien</span>', fichier, 'mobile-nav__illustrated')}
       </div>
     </details>
     <div class="mobile-nav__cta">

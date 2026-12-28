@@ -1,4 +1,14 @@
 {
+  "extraits_articles": {
+    "commentaire-article-2-code-civil-corrige.html": {
+      "produit": "fiche-intro-droit-l1",
+      "libelle": "Voir un extrait du chapitre 10",
+      "page": 73,
+      "sha256_pdf": "da59d69a4cadde868ddbf808a6bff2c05e35d48aa23d69eaceb6623b920ac46e",
+      "image": "assets/apercus/finition-20261114/fiche-intro-droit-l1/da59d69a4cad-p073.webp",
+      "sha256_image": "a99f7e9aca16bd7a51571265cb2a28fd475dfed3326d20ec585dd95401ea30af"
+    }
+  },
   "produits": {
     "fiche-societes-l3-s2": {
       "sha256": "0d7a4f414cc9ae2e8b8b0b4632ca8b17e26328fab8ef9692c1501ba1dd7e5027",

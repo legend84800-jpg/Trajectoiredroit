@@ -91,7 +91,7 @@ test('Ressources conserve les articles et les quatre méthodes juridiques', () =
     for (const lien of liensAttendus) {
       assert.ok(nav.includes(`href="${lien}"`), `${nom} doit conserver le lien ${lien}`);
     }
-    assert.match(nav, />Notre approche</, `${nom} doit nommer clairement l'approche TrajectoireDroit`);
+    assert.match(nav, /href="a-propos\.html#methode"[^>]*>.*?<strong>La méthode<\/strong>/, `${nom} doit nommer clairement la méthode de TrajectoireDroit`);
   }
 });
 
@@ -148,7 +148,7 @@ test('le menu mobile reprend les quatre familles avec divulgation progressive', 
     assert.match(navMobile, /mobile-nav__quiz-time">3 min<\/span>/, `${nom} doit afficher la durée du quiz`);
     assert.match(navMobile, /href="blog\.html"[^>]*><span[^>]*>📰<\/span><span>Articles de droit<\/span>/, `${nom} doit illustrer les articles de droit`);
     assert.match(navMobile, /href="methode-cas-pratique\.html"[^>]*><span[^>]*>⚖️<\/span><span>Cas pratique<\/span>/, `${nom} doit illustrer le cas pratique`);
-    assert.match(navMobile, /href="a-propos\.html"[^>]*><span[^>]*>🎓<\/span><span>Qui suis-je<\/span>/, `${nom} doit illustrer la présentation`);
+    assert.match(navMobile, /href="a-propos\.html"[^>]*><span[^>]*>🎓<\/span><span>Le professeur<\/span>/, `${nom} doit illustrer la présentation`);
     assert.match(navMobile, /href="temoignages\.html"[^>]*><span[^>]*>⭐<\/span><span>Témoignages<\/span>/, `${nom} doit illustrer les témoignages`);
   }
 });

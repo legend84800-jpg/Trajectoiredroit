@@ -1207,7 +1207,7 @@
         '<button type="button" id="tjdPanierAnnuler" hidden>Annuler le retrait</button></div>' +
         '<div class="tjd-panier-total" id="tjdPanierTotal" hidden><span>Total</span><span id="tjdPanierTotalMontant"></span></div>' +
         '<button type="button" class="tjd-panier-cta" id="tjdPanierCta">Passer au paiement</button>' +
-        '<button type="button" class="tjd-panier-cta" id="tjdPanierContinuer" aria-describedby="tjdPanierEtatVide" data-tjd-panier-fermer hidden>Continuer mes achats</button>' +
+        '<button type="button" class="tjd-panier-cta" id="tjdPanierContinuer" aria-describedby="tjdPanierEtatVide" data-tjd-panier-fermer hidden>Continuer les achats</button>' +
         '<p class="tjd-panier-note" id="tjdPanierEnvoi">Les liens d’accès arrivent par email après le paiement.</p>' +
         '<p class="tjd-panier-note" id="tjdPanierTemporaire" hidden>Ce panier reste disponible tant que tu gardes cette page ouverte.</p>' +
       '</div>';

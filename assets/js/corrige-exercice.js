@@ -41,7 +41,7 @@
           if (r.status === 409 && d.suggestion) {
             status.textContent = 'Le domaine de ton adresse ressemble à une faute de frappe. Tu peux choisir l’adresse à utiliser. ';
             var corriger = el('button', { type: 'button', 'class': 'btn btn--outline' }, 'Utiliser ' + d.suggestion);
-            var garder = el('button', { type: 'button', 'class': 'btn btn--outline' }, 'Garder mon adresse');
+            var garder = el('button', { type: 'button', 'class': 'btn btn--outline' }, 'Garder cette adresse');
             corriger.addEventListener('click', function () { input.value = d.suggestion; confirme = ''; soumettre(); });
             garder.addEventListener('click', function () { confirme = corps.email; soumettre(); });
             status.appendChild(corriger);

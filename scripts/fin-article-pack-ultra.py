@@ -112,7 +112,8 @@ lot("contrats", "l2-s1", "condition-potestative-droit-des-contrats.html", "deche
     "clause-penale-contrat-article-1231-5.html", "force-majeure-contrat-article-1218.html")
 lot("obligations", "l2-s2", "loi-badinter-accident-circulation.html", "prescription-responsabilite-avocat-delai-manque.html",
     "responsabilite-commettants-du-fait-de-leurs-preposes.html", "la-responsabilite-du-fait-des-choses.html",
-    "la-faute-civile-droit-des-obligations.html", "obligation-de-moyen-et-de-resultat.html")
+    "la-faute-civile-droit-des-obligations.html")
+lot("contrats", "l2-s1", "obligation-de-moyen-et-de-resultat.html")
 lot("admin", "l2-s1", "arret-cadot-explique.html", "arret-bac-eloka-explique.html", "arret-benjamin-explique.html",
     "arret-nicolo-explique.html", "arret-blanco-explique.html", "arret-gisti-1978-explique.html", "arret-barel-1954-explique.html",
     "notion-service-public-droit-administratif.html")
@@ -208,6 +209,25 @@ def minuscule(titre):
     return titre[0].lower() + titre[1:]
 
 
+# Le lien suivant la carte d'achat dépend du PDF proposé dans cette carte.
+PACK_PAR_PDF = {
+    "fiche-contrats-l2-s1": ("l2-s1", "la fiche de droit des contrats L2 S1"),
+    "fiche-da-l2-s2": ("l2-s2", "la fiche de droit administratif L2 S2"),
+    "commentaire-arret-obligations-l2-s2": ("l2-s2", "les commentaires d’arrêt de droit des obligations L2 S2"),
+    "fiche-constit-l1-s1": ("l1-s1", "la fiche de droit constitutionnel L1 S1"),
+    "fiche-hist-institutions-l1": ("l1-s2", "la fiche d’histoire des institutions L1 S2"),
+}
+
+
+def ligne_pack(sid, document):
+    p = PACKS[sid]
+    semestre = "premier" if sid.endswith("s1") else "second"
+    pack = f'Pack Ultra L{sid[1]} S{sid[-1]}'
+    return (f'Le {pack} réunit les {p["nb"]} ressources de ton '
+            f'{semestre} semestre de L{sid[1]} pour {p["prix"]}. Tu y retrouves {document}. '
+            f'<a href="pack-ultra.html#pack-ultra-detail-{sid}">Voir le contenu du {pack} →</a>')
+
+
 def carte_pack(cle, sid):
     if cle == "penalgen":
         return '''    <!-- fin-article:pack-ultra -->
@@ -275,6 +295,23 @@ def traiter(f, cle, sid):
     path = ROOT / f
     a = path.read_text()
     avant = a
+    if 'data-emplacement="exemple-surete"' in a or 'id="cas-depot" data-emplacement="fin-article"' in a:
+        return False
+    carte = re.search(r'<aside [^>]*data-emplacement="fin-article".*?</aside>', a, re.S)
+    produits = re.findall(r'data-tjd-produit="([^"]+)"', carte[0]) if carte else []
+    if f == "arret-aprei-2007-explique.html" and produits == ["fiche-arret-administratif"]:
+        # Les deux packs incluent les fiches d'arrêt. Le chapitre sur APREI est dans la fiche du S2.
+        return False
+    if len(produits) == 1 and produits[0] in PACK_PAR_PDF:
+        if f'pack-ultra.html#pack-ultra-detail-{PACK_PAR_PDF[produits[0]][0]}' in a:
+            return False
+        ligne = ligne_pack(*PACK_PAR_PDF[produits[0]])
+        a, n = re.subn(r'(<p class="article-pack-ligne__texte">).*?(</p>)',
+                      lambda m: m[1] + ligne + m[2], a, count=1, flags=re.S)
+        if n:
+            if a != avant:
+                path.write_text(a)
+            return a != avant
     sid = semestre_page(a, cle, sid)
     # 1. Encart du milieu, seulement s'il n'y en a aucun
     if 'class="article-produit-inline"' not in a:

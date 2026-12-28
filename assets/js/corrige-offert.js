@@ -167,13 +167,13 @@
   function aideGmail() {
     var aide = el('details', { 'class': 'tjd-gmail' });
     aide.innerHTML = `
-      <summary>Mon mail est dans Promotions ou Notifications ?</summary>
+      <summary>Le mail est dans Promotions ou Notifications ?</summary>
       <div class="tg-choix">
         <button type="button">Téléphone</button>
         <button type="button">Ordinateur</button>
       </div>
       <ol>
-        <li>Dans l’application <b>Gmail</b>, ouvre mon mail.</li>
+        <li>Dans l’application <b>Gmail</b>, ouvre le mail.</li>
         <li>Tout en haut à droite de l’écran, appuie sur <b>les trois points</b>.
           <div class="tg-exemple" aria-hidden="true">
             <div class="tg-barre"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
@@ -185,9 +185,9 @@
         <li>Appuie sur <b>Déplacer vers</b>, puis sur <b>Principale</b>.</li>
       </ol>
       <ol>
-        <li>Sur ton ordinateur, ouvre Gmail et retrouve mon mail dans Promotions ou Notifications.</li>
-        <li>Place ta souris sur le titre de mon mail. Appuie sur le bouton gauche de ta souris et garde-le enfoncé.</li>
-        <li>Sans lâcher ce bouton, fais glisser mon mail jusqu’à l’onglet <b>Principale</b>, en haut de ta boîte de réception.
+        <li>Sur ton ordinateur, ouvre Gmail et retrouve le mail dans Promotions ou Notifications.</li>
+        <li>Place ta souris sur le titre de le mail. Appuie sur le bouton gauche de ta souris et garde-le enfoncé.</li>
+        <li>Sans lâcher ce bouton, fais glisser le mail jusqu’à l’onglet <b>Principale</b>, en haut de ta boîte de réception.
           <div class="tg-exemple tg-ordi" aria-hidden="true">
             <div class="tg-onglets"><b>Principale</b><span>Promotions</span></div>
             <span class="tg-fin">Relâche ici</span>
@@ -197,7 +197,7 @@
           </div>
         </li>
         <li>Quand ta souris est sur <b>Principale</b>, relâche le bouton.</li>
-        <li>Si Gmail te propose de faire la même chose pour mes prochains mails, clique sur <b>Oui</b>.</li>
+        <li>Si Gmail te propose de faire la même chose pour les prochains mails de TrajectoireDroit, clique sur <b>Oui</b>.</li>
       </ol>`;
     var choix = aide.querySelectorAll('button');
     var listes = aide.querySelectorAll('ol');
@@ -225,7 +225,7 @@
       target: '_blank', rel: 'noopener noreferrer'
     });
     lien.innerHTML = '<svg aria-hidden="true" width="22" height="20" viewBox="0 0 24 20"><path fill="none" stroke="currentColor" stroke-width="1.9" d="M2 3h20v14H2z M2 4l10 7 10-7"/></svg>';
-    lien.appendChild(document.createTextNode('Retrouver mon corrigé dans Gmail'));
+    lien.appendChild(document.createTextNode('Retrouver le corrigé dans Gmail'));
     bloc.appendChild(el('p', null, 'Le PDF part à l’adresse ' + email + '.'));
     bloc.appendChild(lien);
     bloc.appendChild(el('p', { 'class': 'tjd-co__gmail-note' }, 'Si tu as plusieurs comptes Gmail, ouvre celui qui correspond à l’adresse que tu as indiquée pour recevoir le corrigé.'));
@@ -367,7 +367,7 @@
         }
         if (erreur.suggestion) {
           statut.textContent = 'Le domaine de ton adresse ressemble à une faute de frappe. Tu peux choisir l’adresse à utiliser. ';
-          var corriger = el('button', {type:'button'}, 'Utiliser '+erreur.suggestion), garder = el('button', {type:'button'}, 'Garder mon adresse');
+          var corriger = el('button', {type:'button'}, 'Utiliser '+erreur.suggestion), garder = el('button', {type:'button'}, 'Garder cette adresse');
           corriger.addEventListener('click', function(){input.value=erreur.suggestion;domaineConfirme='';form.requestSubmit();});
           garder.addEventListener('click', function(){domaineConfirme=input.value.trim().toLowerCase();form.requestSubmit();});
           statut.appendChild(corriger);statut.appendChild(garder);
