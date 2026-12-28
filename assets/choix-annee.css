@@ -78,6 +78,7 @@ html[data-theme="dark"] :is(.choix-annee__ligne > span, .choix-annee__kit) { col
 .choix-annee__liste li:nth-child(6) .choix-annee__ligne { border-color: #AFC7EE; background: #DDE8FA; color: #1A2650; }
 .choix-annee__liste li:nth-child(7) .choix-annee__ligne { border-color: #C5D7F3; background: #E9F0FC; color: #1A2650; }
 .choix-annee__ligne--ia { margin-top: 10px; border-color: #1A2650; background: #1A2650; color: #fff; }
+.choix-annee .choix-annee__ligne--ia:hover { color: #fff; }
 .choix-annee__ligne--ia small { display: block; margin-top: 2px; color: #D5DFF5; font-size: .9rem; font-weight: 500; line-height: 1.3; }
 html[data-theme="dark"] .choix-annee__liste li:nth-child(1) .choix-annee__ligne { border-color: #5674AE; background: #3F66AE; color: #fff; }
 html[data-theme="dark"] .choix-annee__liste li:nth-child(2) .choix-annee__ligne { border-color: #5674AE; background: #36599B; color: #fff; }
