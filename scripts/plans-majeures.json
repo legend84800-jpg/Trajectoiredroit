@@ -2017,8 +2017,8 @@
   },
   "maj-obligations-l2-s2": {
     "sommaires": [
-      "d5a0504dcd29-p002.webp",
-      "d5a0504dcd29-p003.webp"
+      "62cfd738223e-p002.webp",
+      "62cfd738223e-p003.webp"
     ],
     "groupes": [
       {
@@ -2179,7 +2179,7 @@
         ]
       },
       {
-        "titre": "Les régimes spéciaux de responsabilité",
+        "titre": "Les régimes spéciaux et l’action en réparation",
         "majeures": [
           [
             "28",
@@ -2196,6 +2196,10 @@
           [
             "31",
             "La responsabilité médicale et hospitalière"
+          ],
+          [
+            "32",
+            "L’action en réparation et ses suites"
           ]
         ]
       },
@@ -2203,15 +2207,15 @@
         "titre": "Les quasi-contrats",
         "majeures": [
           [
-            "32",
+            "33",
             "La gestion d’affaires"
           ],
           [
-            "33",
+            "34",
             "Le paiement de l’indu"
           ],
           [
-            "34",
+            "35",
             "L’enrichissement injustifié"
           ]
         ]

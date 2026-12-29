@@ -276,9 +276,9 @@
       "produit": "fiche-obligations-l2-s2",
       "libelle": "Voir un extrait du chapitre 14",
       "page": 77,
-      "sha256_pdf": "9f9a155bc833ec35e08d7f0dcc2e7a572b5b6ddeb7c9290217b9aa7387364e8b",
-      "image": "assets/apercus/articles/fiche-obligations-l2-s2/9f9a155bc833-p077.webp",
-      "sha256_image": "270b40d2474747e4f6db0780a5781450296ca9045536cde900b20f8e83350690"
+      "sha256_pdf": "29dbf878ae38c493e5535e99e664f8f5bef462a9a8e55a1c69f3d820383ee8f4",
+      "image": "assets/apercus/articles/fiche-obligations-l2-s2/29dbf878ae38-p077.webp",
+      "sha256_image": "ebc09e920a2213601ee83ade19771f8ae34197a917c061ec54119c67cb6b1e37"
     },
     "arret-cousinet-1967-explique.html": {
       "produit": "fiche-penal-general-l1",
@@ -308,9 +308,9 @@
       "produit": "fiche-obligations-l2-s2",
       "libelle": "Voir un extrait du chapitre 7",
       "page": 49,
-      "sha256_pdf": "9f9a155bc833ec35e08d7f0dcc2e7a572b5b6ddeb7c9290217b9aa7387364e8b",
-      "image": "assets/apercus/articles/fiche-obligations-l2-s2/9f9a155bc833-p049.webp",
-      "sha256_image": "f0657158c9754e4a63f430953fd19737661ab7709cbc9a7fd93bee4298a2dae2"
+      "sha256_pdf": "29dbf878ae38c493e5535e99e664f8f5bef462a9a8e55a1c69f3d820383ee8f4",
+      "image": "assets/apercus/articles/fiche-obligations-l2-s2/29dbf878ae38-p049.webp",
+      "sha256_image": "d22ca4f6de1d256f7de7ca7022ad85d25dfa7bef9c93fadbdfaebb3ff3b0bd7a"
     },
     "arret-empietement-1990-explique.html": {
       "produit": "commentaire-arret-biens-l2",
@@ -588,9 +588,9 @@
       "produit": "fiche-obligations-l2-s2",
       "libelle": "Voir un extrait du chapitre 20",
       "page": 108,
-      "sha256_pdf": "9f9a155bc833ec35e08d7f0dcc2e7a572b5b6ddeb7c9290217b9aa7387364e8b",
-      "image": "assets/apercus/articles/fiche-obligations-l2-s2/9f9a155bc833-p108.webp",
-      "sha256_image": "e72ed34f6386f44beb39dcfe2f9d532a3aa51816ff0584607cc56813d8cd9381"
+      "sha256_pdf": "29dbf878ae38c493e5535e99e664f8f5bef462a9a8e55a1c69f3d820383ee8f4",
+      "image": "assets/apercus/articles/fiche-obligations-l2-s2/29dbf878ae38-p108.webp",
+      "sha256_image": "709ed090f61111b2df0eb7e9911e9924cdad978f2dcb9681c3abb5d35589f5a9"
     },
     "arret-morsang-sur-orge-1995-explique.html": {
       "produit": "fiche-da-l2-s2",
@@ -796,9 +796,9 @@
       "produit": "fiche-obligations-l2-s2",
       "libelle": "Voir un extrait du chapitre 1",
       "page": 10,
-      "sha256_pdf": "9f9a155bc833ec35e08d7f0dcc2e7a572b5b6ddeb7c9290217b9aa7387364e8b",
-      "image": "assets/apercus/articles/fiche-obligations-l2-s2/9f9a155bc833-p010.webp",
-      "sha256_image": "7f1f63ee30a2849405ddab2e07257eebb1183507000f612eb83a6528cedd4cf9"
+      "sha256_pdf": "29dbf878ae38c493e5535e99e664f8f5bef462a9a8e55a1c69f3d820383ee8f4",
+      "image": "assets/apercus/articles/fiche-obligations-l2-s2/29dbf878ae38-p010.webp",
+      "sha256_image": "dfb0c8624cb8720512c20bbdb8dbc79b90bd2e7cde41d90439c716b620b12cde"
     },
     "arret-terrier-1903-explique.html": {
       "produit": "fiche-da-l2-s1",
@@ -1059,10 +1059,10 @@
     "comment-reviser-le-droit-des-obligations-l2.html": {
       "produit": "cas-pratique-obligations-l2-s2",
       "libelle": "Voir un extrait du cas pratique 6",
-      "page": 46,
-      "sha256_pdf": "02e61bed2229666c9b5ccb6322408b9f51f5c0a39d4f59838113e18f18244545",
-      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/02e61bed2229-p046.webp",
-      "sha256_image": "fd7a4d7b263a1db8e14ed47932f7a3df27d8d6978d57ac7c0fe72089b5c7180c"
+      "page": 45,
+      "sha256_pdf": "2103c40c8b72aa38f24b07cdaf82963cfc457be55fdc558063cac03386ea359c",
+      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/2103c40c8b72-p045.webp",
+      "sha256_image": "de3ba0cb0e2d26b8bd55cf96a206863802f7a044938f1ae2f65fbd55688e343e"
     },
     "comment-reviser-le-droit-des-personnes-l1.html": {
       "produit": "cas-pratique-personnes-l1",
@@ -1075,10 +1075,10 @@
     "commentaire-arret-blieck-1991-corrige.html": {
       "produit": "commentaire-arret-obligations-l2-s2",
       "libelle": "Voir un extrait du commentaire 13",
-      "page": 137,
-      "sha256_pdf": "249c6fb1ddf6cd94268d79bec9d193a0150d7cefa6879af69009542d7150ff54",
-      "image": "assets/apercus/articles/commentaire-arret-obligations-l2-s2/249c6fb1ddf6-p137.webp",
-      "sha256_image": "e1687a2a761410342d4d4b6d72de0d0620c27eed684bc85d94e163adc287c913"
+      "page": 135,
+      "sha256_pdf": "5727e7f09691af48cae82ceebc36664bb22f0113f52d4c6f89a585e3d1c81554",
+      "image": "assets/apercus/articles/commentaire-arret-obligations-l2-s2/5727e7f09691-p135.webp",
+      "sha256_image": "3df8967bd91a7b4fb3e349f6c957a823d3ddec821fae6ab8f9dc39aed9481919"
     },
     "commentaire-arret-clement-bayard-corrige.html": {
       "produit": "commentaire-arret-biens-l2",
@@ -1340,9 +1340,9 @@
       "produit": "fiche-obligations-l2-s2",
       "libelle": "Voir un extrait du chapitre 1",
       "page": 6,
-      "sha256_pdf": "9f9a155bc833ec35e08d7f0dcc2e7a572b5b6ddeb7c9290217b9aa7387364e8b",
-      "image": "assets/apercus/articles/fiche-obligations-l2-s2/9f9a155bc833-p006.webp",
-      "sha256_image": "e3b3705fde59a8e56141adbd0b08d90a0fb7a3736c7665ddd5a53170128586cd"
+      "sha256_pdf": "29dbf878ae38c493e5535e99e664f8f5bef462a9a8e55a1c69f3d820383ee8f4",
+      "image": "assets/apercus/articles/fiche-obligations-l2-s2/29dbf878ae38-p006.webp",
+      "sha256_image": "353f4af095097f844e3c5e3159accc506e64147cb9a9c960cde49be8fc7ab685"
     },
     "dissertations-corrigees-gratuites.html": {
       "produit": "dissertation-intro-droit-l1",
@@ -1403,18 +1403,18 @@
     "exemple-commentaire-arret-corrige.html": {
       "produit": "commentaire-arret-obligations-l2-s2",
       "libelle": "Voir un extrait du commentaire 13",
-      "page": 138,
-      "sha256_pdf": "249c6fb1ddf6cd94268d79bec9d193a0150d7cefa6879af69009542d7150ff54",
-      "image": "assets/apercus/articles/commentaire-arret-obligations-l2-s2/249c6fb1ddf6-p138.webp",
-      "sha256_image": "59f3cb726de56c488e2b2a4642bc8f89ecf5d4b59488e05d1671b7b6513bdcf8"
+      "page": 136,
+      "sha256_pdf": "5727e7f09691af48cae82ceebc36664bb22f0113f52d4c6f89a585e3d1c81554",
+      "image": "assets/apercus/articles/commentaire-arret-obligations-l2-s2/5727e7f09691-p136.webp",
+      "sha256_image": "113b160983afe0a111280f4d7f96c155de2f0ad4c535623d5b97dd2fe7710b0a"
     },
     "exemple-commentaire-arret-droit-des-obligations.html": {
       "produit": "commentaire-arret-obligations-l2-s2",
       "libelle": "Voir un extrait du commentaire 10",
-      "page": 100,
-      "sha256_pdf": "249c6fb1ddf6cd94268d79bec9d193a0150d7cefa6879af69009542d7150ff54",
-      "image": "assets/apercus/articles/commentaire-arret-obligations-l2-s2/249c6fb1ddf6-p100.webp",
-      "sha256_image": "85bf925960ae5fec6756acf9e9dca5d550d1fb2b79742da122faf0d4422ef8e6"
+      "page": 99,
+      "sha256_pdf": "5727e7f09691af48cae82ceebc36664bb22f0113f52d4c6f89a585e3d1c81554",
+      "image": "assets/apercus/articles/commentaire-arret-obligations-l2-s2/5727e7f09691-p099.webp",
+      "sha256_image": "0459a8e2e12bee9d15027b6ec6cf4b9fc1038dbbf1ed60230aa5f8fd59a36346"
     },
     "exemple-dissertation-juridique-corrigee.html": {
       "produit": "dissertation-intro-droit-l1",
@@ -1632,9 +1632,9 @@
       "produit": "maj-contrats-l2-s1",
       "libelle": "Voir un extrait de la majeure 29",
       "page": 77,
-      "sha256_pdf": "6ac7bde9efe0373548d74204dc9d16bc56fd24b8b1a0b4c6867d9d0837191307",
-      "image": "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p077.webp",
-      "sha256_image": "b75f63986a676464cb207172559567e5b9ee42e9eb128625abd1fa97e9e81795"
+      "sha256_pdf": "b669c6dbf7deba8457dda417b2802302c4755fb2883c491886ed509270d29e7f",
+      "image": "assets/apercus/articles/maj-contrats-l2-s1/b669c6dbf7de-p077.webp",
+      "sha256_image": "35ed13ffe7aaeff7929297b0a0f588f5e1bb2c3b60de1f60d8d68050e4820d66"
     },
     "l-autorite-de-la-chose-jugee.html": {
       "produit": "maj-procedure-civile-l3-s1",
@@ -1728,9 +1728,9 @@
       "produit": "cas-pratique-obligations-l2-s2",
       "libelle": "Voir un extrait du cas pratique 1",
       "page": 6,
-      "sha256_pdf": "02e61bed2229666c9b5ccb6322408b9f51f5c0a39d4f59838113e18f18244545",
-      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/02e61bed2229-p006.webp",
-      "sha256_image": "3a6201a2e331cb21beda4fc127c228b405061840b105280f3da94c281398f8cb"
+      "sha256_pdf": "2103c40c8b72aa38f24b07cdaf82963cfc457be55fdc558063cac03386ea359c",
+      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/2103c40c8b72-p006.webp",
+      "sha256_image": "ba96a96a5a6e73c1e41f2709efae469d9e4f6b084d80a1f534ae275409a258c1"
     },
     "la-faute-de-gestion-des-dirigeants-de-societe.html": {
       "produit": "cas-pratique-societes-l3",
@@ -1872,17 +1872,17 @@
       "produit": "cas-pratique-obligations-l2-s2",
       "libelle": "Voir un extrait du cas pratique 8",
       "page": 63,
-      "sha256_pdf": "02e61bed2229666c9b5ccb6322408b9f51f5c0a39d4f59838113e18f18244545",
-      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/02e61bed2229-p063.webp",
-      "sha256_image": "86bd4ccc83b5eca6a6fc81196770c8a4c1df6e44d184b75bbfadac36f0fa6aa5"
+      "sha256_pdf": "2103c40c8b72aa38f24b07cdaf82963cfc457be55fdc558063cac03386ea359c",
+      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/2103c40c8b72-p063.webp",
+      "sha256_image": "d09c1d554ceedfd6a6121cb2f950b9d5f6f18418e4f9fbaaf209e49d4b4a2241"
     },
     "la-responsabilite-du-fait-des-choses.html": {
       "produit": "cas-pratique-obligations-l2-s2",
       "libelle": "Voir un extrait du cas pratique 5",
       "page": 39,
-      "sha256_pdf": "02e61bed2229666c9b5ccb6322408b9f51f5c0a39d4f59838113e18f18244545",
-      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/02e61bed2229-p039.webp",
-      "sha256_image": "13a923285ef805499643502e2720965a2d080fd200adda6d8fcecf578b2d9a51"
+      "sha256_pdf": "2103c40c8b72aa38f24b07cdaf82963cfc457be55fdc558063cac03386ea359c",
+      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/2103c40c8b72-p039.webp",
+      "sha256_image": "5c13882759120afba470de639cde24eabb4997830d8b5f85f02f7f42ad573a3b"
     },
     "la-responsabilite-penale-des-personnes-morales.html": {
       "produit": "fiche-penal-general-l1",
@@ -2039,10 +2039,10 @@
     "les-quasi-contrats-expliques.html": {
       "produit": "maj-obligations-l2-s2",
       "libelle": "Voir un extrait de la majeure 33",
-      "page": 71,
-      "sha256_pdf": "12e9138f4e95cc050379785496d18d65f7429eb0f3d407a05ba2b38a7d3cc912",
-      "image": "assets/apercus/articles/maj-obligations-l2-s2/12e9138f4e95-p071.webp",
-      "sha256_image": "ef86a3407f1626fd6e56e99f9a8afffefc5d23fc29a9b2ca4ea22e85331c4ccf"
+      "page": 74,
+      "sha256_pdf": "62cfd738223e4e96954152bba36b6f34c7fbbd673ba2f4d705fba0290d879e4a",
+      "image": "assets/apercus/articles/maj-obligations-l2-s2/62cfd738223e-p074.webp",
+      "sha256_image": "36318bbcd047e5617a482ce5337da168c1fd2192b1ba46d097df53c36ba7b668"
     },
     "les-sources-du-droit.html": {
       "produit": "dissertation-intro-droit-l1",
@@ -2063,18 +2063,18 @@
     "loi-badinter-accident-circulation.html": {
       "produit": "maj-obligations-l2-s2",
       "libelle": "Voir un extrait de la majeure 28",
-      "page": 59,
-      "sha256_pdf": "12e9138f4e95cc050379785496d18d65f7429eb0f3d407a05ba2b38a7d3cc912",
-      "image": "assets/apercus/articles/maj-obligations-l2-s2/12e9138f4e95-p059.webp",
-      "sha256_image": "2450d6a449c87b628d2c17a975dc97d0db20859f49ffd32c02070f643bdf37f9"
+      "page": 61,
+      "sha256_pdf": "62cfd738223e4e96954152bba36b6f34c7fbbd673ba2f4d705fba0290d879e4a",
+      "image": "assets/apercus/articles/maj-obligations-l2-s2/62cfd738223e-p061.webp",
+      "sha256_image": "ed02ced02c2755e6297027c9ebbd8d636dc715a6157e45d840d9a13a4118830b"
     },
     "methode-cas-pratique.html": {
       "produit": "cas-pratique-obligations-l2-s2",
       "libelle": "Voir un extrait du cas pratique 1",
       "page": 6,
-      "sha256_pdf": "02e61bed2229666c9b5ccb6322408b9f51f5c0a39d4f59838113e18f18244545",
-      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/02e61bed2229-p006.webp",
-      "sha256_image": "3a6201a2e331cb21beda4fc127c228b405061840b105280f3da94c281398f8cb"
+      "sha256_pdf": "2103c40c8b72aa38f24b07cdaf82963cfc457be55fdc558063cac03386ea359c",
+      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/2103c40c8b72-p006.webp",
+      "sha256_image": "ba96a96a5a6e73c1e41f2709efae469d9e4f6b084d80a1f534ae275409a258c1"
     },
     "methode-commentaire-arret-compare.html": {
       "produit": "commentaire-arret-contrats-l2-s1",
@@ -2208,17 +2208,17 @@
       "produit": "cas-pratique-obligations-l2-s2",
       "libelle": "Voir un extrait du cas pratique 5",
       "page": 39,
-      "sha256_pdf": "02e61bed2229666c9b5ccb6322408b9f51f5c0a39d4f59838113e18f18244545",
-      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/02e61bed2229-p039.webp",
-      "sha256_image": "13a923285ef805499643502e2720965a2d080fd200adda6d8fcecf578b2d9a51"
+      "sha256_pdf": "2103c40c8b72aa38f24b07cdaf82963cfc457be55fdc558063cac03386ea359c",
+      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/2103c40c8b72-p039.webp",
+      "sha256_image": "5c13882759120afba470de639cde24eabb4997830d8b5f85f02f7f42ad573a3b"
     },
     "responsabilite-commettants-du-fait-de-leurs-preposes.html": {
       "produit": "cas-pratique-obligations-l2-s2",
       "libelle": "Voir un extrait du cas pratique 9",
       "page": 68,
-      "sha256_pdf": "02e61bed2229666c9b5ccb6322408b9f51f5c0a39d4f59838113e18f18244545",
-      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/02e61bed2229-p068.webp",
-      "sha256_image": "df660a236b5ae7b4ad041e2c4bd787a72e7048864261ebbde39470e406dc1e24"
+      "sha256_pdf": "2103c40c8b72aa38f24b07cdaf82963cfc457be55fdc558063cac03386ea359c",
+      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/2103c40c8b72-p068.webp",
+      "sha256_image": "72cf3f4a6017191efedcfbc12c4a629963dde643140f44ead5a8388e2f106ee8"
     },
     "responsabilite-sans-faute-droit-administratif.html": {
       "produit": "cas-pratique-da-l2-s2",
@@ -2344,9 +2344,9 @@
       "produit": "cas-pratique-obligations-l2-s2",
       "libelle": "Voir un extrait du cas pratique 8",
       "page": 63,
-      "sha256_pdf": "02e61bed2229666c9b5ccb6322408b9f51f5c0a39d4f59838113e18f18244545",
-      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/02e61bed2229-p063.webp",
-      "sha256_image": "86bd4ccc83b5eca6a6fc81196770c8a4c1df6e44d184b75bbfadac36f0fa6aa5"
+      "sha256_pdf": "2103c40c8b72aa38f24b07cdaf82963cfc457be55fdc558063cac03386ea359c",
+      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/2103c40c8b72-p063.webp",
+      "sha256_image": "d09c1d554ceedfd6a6121cb2f950b9d5f6f18418e4f9fbaaf209e49d4b4a2241"
     },
     "syllogisme-juridique.html": {
       "produit": "cas-pratique-intro-droit-l1",
@@ -3880,19 +3880,19 @@
       }
     },
     "fiche-obligations-l2-s2": {
-      "sha256": "46ca3fd8c70daebb06e3a9f7e252d7f25a8b9da83461a20a427a2bb6dfebd73d",
-      "pages_pdf": 123,
+      "sha256": "29dbf878ae38c493e5535e99e664f8f5bef462a9a8e55a1c69f3d820383ee8f4",
+      "pages_pdf": 125,
       "famille": "fiches",
       "fichier_pdf": "fiche-obligations-l2-s2.pdf",
       "images": [
-        "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p012.webp",
-        "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p045.webp",
-        "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p064.webp"
+        "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p016.webp",
+        "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p059.webp",
+        "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p085.webp"
       ],
       "pages_images": [
-        12,
-        45,
-        64
+        16,
+        59,
+        85
       ],
       "variantes": [
         {
@@ -3902,14 +3902,14 @@
             "assets/apercus/obligations-l2-s2-2.webp"
           ],
           "pages": [
-            12,
-            45,
-            64
+            16,
+            59,
+            85
           ],
           "images": [
-            "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p012.webp",
-            "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p045.webp",
-            "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p064.webp"
+            "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p016.webp",
+            "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p059.webp",
+            "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p085.webp"
           ],
           "versions_precedentes": [
             [
@@ -3946,42 +3946,47 @@
               "assets/apercus/typographie-20261113/fiche-obligations-l2-s2/934ad49f5aa8-p012.webp",
               "assets/apercus/typographie-20261113/fiche-obligations-l2-s2/934ad49f5aa8-p045.webp",
               "assets/apercus/typographie-20261113/fiche-obligations-l2-s2/934ad49f5aa8-p065.webp"
+            ],
+            [
+              "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p012.webp",
+              "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p045.webp",
+              "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p064.webp"
             ]
           ]
         }
       ],
       "vignette": {
-        "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-vignette-p012.webp",
-        "page_pdf": 12
+        "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-vignette-p016.webp",
+        "page_pdf": 16
       },
       "preuves_images": {
-        "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p012.webp": {
-          "page_pdf": 12,
-          "sha256_image": "dbe01e0b9fcbeb6c63b3252c12a3f28ec79c9848cec6221a4ca534be0e327e02",
+        "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p016.webp": {
+          "page_pdf": 16,
+          "sha256_image": "42fbad08d78151c81ccc4f43744039d0baf8becd59c94f65ea5010dfcf817805",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p045.webp": {
-          "page_pdf": 45,
-          "sha256_image": "734ea1a85a83d7d49325e3769edb0362c8ed31763c612cce9dc7413c7b7cd968",
+        "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p059.webp": {
+          "page_pdf": 59,
+          "sha256_image": "817873a8405099aacfbf390b2b4ac537714366e7a26b21558221149df2b6b9fa",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p064.webp": {
-          "page_pdf": 64,
-          "sha256_image": "dc6cd11d2d03c91e2368f8b519c6bc348aa79876a57629623c0d60b252703988",
+        "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p085.webp": {
+          "page_pdf": 85,
+          "sha256_image": "2256d8567f76b250ff5ddfb637697c0a68025c35ec6a0dcd205a55aadb119d9d",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-vignette-p012.webp": {
-          "page_pdf": 12,
-          "sha256_image": "a4856cac869729fa0a9210115765064308e6ac9b27a2b464531a27cf2208c972",
+        "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-vignette-p016.webp": {
+          "page_pdf": 16,
+          "sha256_image": "01ba94949c8741ef6f71f357d67c9b2f884004503529d4bfa2667530a8942d38",
           "dimensions": [
             358,
             506
@@ -7181,21 +7186,21 @@
       }
     },
     "maj-obligations-l2-s2": {
-      "sha256": "19313854f7bbf9576126ffd731cffdd01d8108e53a98723ac16affeed33067ca",
-      "pages_pdf": 76,
+      "sha256": "62cfd738223e4e96954152bba36b6f34c7fbbd673ba2f4d705fba0290d879e4a",
+      "pages_pdf": 78,
       "famille": "majeures",
       "fichier_pdf": "maj-obligations-l2-s2.pdf",
       "images": [
-        "assets/apercus/2026-12-28/maj-obligations-l2-s2/19313854f7bb-p002.webp",
-        "assets/apercus/2026-12-28/maj-obligations-l2-s2/19313854f7bb-p003.webp",
-        "assets/apercus/2026-12-28/maj-obligations-l2-s2/19313854f7bb-p004.webp",
-        "assets/apercus/2026-12-28/maj-obligations-l2-s2/19313854f7bb-p045.webp"
+        "assets/apercus/2026-12-29/maj-obligations-l2-s2/62cfd738223e-p002.webp",
+        "assets/apercus/2026-12-29/maj-obligations-l2-s2/62cfd738223e-p003.webp",
+        "assets/apercus/2026-12-29/maj-obligations-l2-s2/62cfd738223e-p004.webp",
+        "assets/apercus/2026-12-29/maj-obligations-l2-s2/62cfd738223e-p047.webp"
       ],
       "pages_images": [
         2,
         3,
         4,
-        45
+        47
       ],
       "variantes": [
         {
@@ -7208,13 +7213,13 @@
             2,
             3,
             4,
-            45
+            47
           ],
           "images": [
-            "assets/apercus/2026-12-28/maj-obligations-l2-s2/19313854f7bb-p002.webp",
-            "assets/apercus/2026-12-28/maj-obligations-l2-s2/19313854f7bb-p003.webp",
-            "assets/apercus/2026-12-28/maj-obligations-l2-s2/19313854f7bb-p004.webp",
-            "assets/apercus/2026-12-28/maj-obligations-l2-s2/19313854f7bb-p045.webp"
+            "assets/apercus/2026-12-29/maj-obligations-l2-s2/62cfd738223e-p002.webp",
+            "assets/apercus/2026-12-29/maj-obligations-l2-s2/62cfd738223e-p003.webp",
+            "assets/apercus/2026-12-29/maj-obligations-l2-s2/62cfd738223e-p004.webp",
+            "assets/apercus/2026-12-29/maj-obligations-l2-s2/62cfd738223e-p047.webp"
           ],
           "versions_precedentes": [
             [
@@ -7303,39 +7308,45 @@
               "assets/apercus/s1-dans-s2-20261223/maj-obligations-l2-s2/d5a0504dcd29-p003.webp",
               "assets/apercus/s1-dans-s2-20261223/maj-obligations-l2-s2/d5a0504dcd29-p004.webp",
               "assets/apercus/s1-dans-s2-20261223/maj-obligations-l2-s2/d5a0504dcd29-p047.webp"
+            ],
+            [
+              "assets/apercus/2026-12-28/maj-obligations-l2-s2/19313854f7bb-p002.webp",
+              "assets/apercus/2026-12-28/maj-obligations-l2-s2/19313854f7bb-p003.webp",
+              "assets/apercus/2026-12-28/maj-obligations-l2-s2/19313854f7bb-p004.webp",
+              "assets/apercus/2026-12-28/maj-obligations-l2-s2/19313854f7bb-p045.webp"
             ]
           ]
         }
       ],
       "majeures": 34,
       "preuves_images": {
-        "assets/apercus/2026-12-28/maj-obligations-l2-s2/19313854f7bb-p002.webp": {
+        "assets/apercus/2026-12-29/maj-obligations-l2-s2/62cfd738223e-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "46130f67e06b0a103fdd000204ef1f62b18c8231196b420c64d8f853d73bf5bf",
+          "sha256_image": "99554968ed3c6a51bf122b23cf946e09a57c3ae15d5bba5e9df1ad227cbf91e3",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/2026-12-28/maj-obligations-l2-s2/19313854f7bb-p003.webp": {
+        "assets/apercus/2026-12-29/maj-obligations-l2-s2/62cfd738223e-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "ae87eeadd261c5bfdf9441d3442ca597dad04a0cf3a1de9ee271aee86d3a30cf",
+          "sha256_image": "e742fcadbb4b8a071884fd1eee678e4f7396d838636265028ccac40be3a442ca",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/2026-12-28/maj-obligations-l2-s2/19313854f7bb-p004.webp": {
+        "assets/apercus/2026-12-29/maj-obligations-l2-s2/62cfd738223e-p004.webp": {
           "page_pdf": 4,
-          "sha256_image": "76ece989ef7f46463eb866980169ffaa90c5f5b0353468ac53ef5b09f641232c",
+          "sha256_image": "ad5266639d8a0b7e940302bec48a5356c2450fe024c45ef5b43ea8c7f16ccd6a",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/2026-12-28/maj-obligations-l2-s2/19313854f7bb-p045.webp": {
-          "page_pdf": 45,
-          "sha256_image": "e649d18deff35f23df673d9f7cf885f96aa27336124d8005232ed221c628d642",
+        "assets/apercus/2026-12-29/maj-obligations-l2-s2/62cfd738223e-p047.webp": {
+          "page_pdf": 47,
+          "sha256_image": "dc3a90138e082e4968cfc4ec3fc30352b55574616380ee2fb5e04d407b096f43",
           "dimensions": [
             1429,
             2021
@@ -10917,21 +10928,21 @@
       }
     },
     "cas-pratique-obligations-l2-s2": {
-      "sha256": "4edbb9f2c9cfe1b022816ae7d5ff44672088ac9f37c7a2557e7e6c51c36a7e20",
-      "pages_pdf": 118,
+      "sha256": "2103c40c8b72aa38f24b07cdaf82963cfc457be55fdc558063cac03386ea359c",
+      "pages_pdf": 125,
       "famille": "recueils",
       "fichier_pdf": "cas-pratique-obligations-l2-s2.pdf",
       "images": [
-        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p001.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p002.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p003.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p005.webp"
+        "assets/apercus/2026-12-29/cas-pratique-obligations-l2-s2/2103c40c8b72-p002.webp",
+        "assets/apercus/2026-12-29/cas-pratique-obligations-l2-s2/2103c40c8b72-p003.webp",
+        "assets/apercus/2026-12-29/cas-pratique-obligations-l2-s2/2103c40c8b72-p004.webp",
+        "assets/apercus/2026-12-29/cas-pratique-obligations-l2-s2/2103c40c8b72-p006.webp"
       ],
       "pages_images": [
-        1,
         2,
         3,
-        5
+        4,
+        6
       ],
       "variantes": [
         {
@@ -10942,47 +10953,55 @@
             "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p005.webp"
           ],
           "pages": [
-            1,
             2,
             3,
-            5
+            4,
+            6
           ],
           "images": [
-            "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p005.webp"
+            "assets/apercus/2026-12-29/cas-pratique-obligations-l2-s2/2103c40c8b72-p002.webp",
+            "assets/apercus/2026-12-29/cas-pratique-obligations-l2-s2/2103c40c8b72-p003.webp",
+            "assets/apercus/2026-12-29/cas-pratique-obligations-l2-s2/2103c40c8b72-p004.webp",
+            "assets/apercus/2026-12-29/cas-pratique-obligations-l2-s2/2103c40c8b72-p006.webp"
+          ],
+          "versions_precedentes": [
+            [
+              "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p001.webp",
+              "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p002.webp",
+              "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p003.webp",
+              "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p005.webp"
+            ]
           ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p001.webp": {
-          "page_pdf": 1,
-          "sha256_image": "f7ba78d0927e2068d999a149beb4ac68fb4d0099e9498d988dc06a9ffded9147",
-          "dimensions": [
-            1429,
-            2021
-          ]
-        },
-        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p002.webp": {
+        "assets/apercus/2026-12-29/cas-pratique-obligations-l2-s2/2103c40c8b72-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "697a041b4669f9d0a6aaafc6ccf9916aa8b79427cf0471cb0b73838af81d5f7d",
+          "sha256_image": "dc98597cdbfdc32d53be746b6e0ddbc6c9d28fcbe0aabcdf26ae51a4aa437226",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p003.webp": {
+        "assets/apercus/2026-12-29/cas-pratique-obligations-l2-s2/2103c40c8b72-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "e33d958189b99881a30cae3cdfa4d01d3c2cbc353921481e3154aef4933eb0e8",
+          "sha256_image": "d6edbfb71f912442de56605107738899de48e8d3d437427c9fca76166fc8623d",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-obligations-l2-s2/4edbb9f2c9cf-p005.webp": {
-          "page_pdf": 5,
-          "sha256_image": "4a11ed1b3ac3f9eeaadadc3f7b7185ddacea247481d8f83a6288d89f1430a411",
+        "assets/apercus/2026-12-29/cas-pratique-obligations-l2-s2/2103c40c8b72-p004.webp": {
+          "page_pdf": 4,
+          "sha256_image": "1a50664a89f73ffd41941b243dbdd8c4e12897ee85847fed0229ee43e4081111",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/2026-12-29/cas-pratique-obligations-l2-s2/2103c40c8b72-p006.webp": {
+          "page_pdf": 6,
+          "sha256_image": "ba96a96a5a6e73c1e41f2709efae469d9e4f6b084d80a1f534ae275409a258c1",
           "dimensions": [
             1429,
             2021
@@ -11953,15 +11972,15 @@
       }
     },
     "commentaire-arret-obligations-l2-s2": {
-      "sha256": "62b9cf8e3cfe25c112bdf5021663fc207153f651dffd5a1b4523c3e3765c812d",
-      "pages_pdf": 192,
+      "sha256": "5727e7f09691af48cae82ceebc36664bb22f0113f52d4c6f89a585e3d1c81554",
+      "pages_pdf": 188,
       "famille": "recueils",
       "fichier_pdf": "commentaire-arret-obligations-l2-s2.pdf",
       "images": [
-        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p002.webp",
-        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p010.webp",
-        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p011.webp",
-        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p012.webp"
+        "assets/apercus/2026-12-29/commentaire-arret-obligations-l2-s2/5727e7f09691-p002.webp",
+        "assets/apercus/2026-12-29/commentaire-arret-obligations-l2-s2/5727e7f09691-p010.webp",
+        "assets/apercus/2026-12-29/commentaire-arret-obligations-l2-s2/5727e7f09691-p011.webp",
+        "assets/apercus/2026-12-29/commentaire-arret-obligations-l2-s2/5727e7f09691-p012.webp"
       ],
       "pages_images": [
         2,
@@ -11984,10 +12003,10 @@
             12
           ],
           "images": [
-            "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p002.webp",
-            "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p010.webp",
-            "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p011.webp",
-            "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p012.webp"
+            "assets/apercus/2026-12-29/commentaire-arret-obligations-l2-s2/5727e7f09691-p002.webp",
+            "assets/apercus/2026-12-29/commentaire-arret-obligations-l2-s2/5727e7f09691-p010.webp",
+            "assets/apercus/2026-12-29/commentaire-arret-obligations-l2-s2/5727e7f09691-p011.webp",
+            "assets/apercus/2026-12-29/commentaire-arret-obligations-l2-s2/5727e7f09691-p012.webp"
           ],
           "versions_precedentes": [
             [
@@ -11995,38 +12014,44 @@
               "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/d96c636b02c4-p009.webp",
               "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/d96c636b02c4-p010.webp",
               "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/d96c636b02c4-p011.webp"
+            ],
+            [
+              "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p002.webp",
+              "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p010.webp",
+              "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p011.webp",
+              "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p012.webp"
             ]
           ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p002.webp": {
+        "assets/apercus/2026-12-29/commentaire-arret-obligations-l2-s2/5727e7f09691-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "671c208b448f6aa2996ae1e5a669871ac09dd28ef792d41546b60686fd0e4d4a",
+          "sha256_image": "461003ee9346c39b8bdb56c6f16a82573449001b7228b1c47ad07a15a2c4db41",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p010.webp": {
+        "assets/apercus/2026-12-29/commentaire-arret-obligations-l2-s2/5727e7f09691-p010.webp": {
           "page_pdf": 10,
-          "sha256_image": "108c1015b9d209d0158f3d34467fb1e5718d962a319ca49fafd6570d9ba9ecf0",
+          "sha256_image": "2d88a17f9d876a1e44b25bda25468fd885b96562b9b60b1220e2f87abf8ecf93",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p011.webp": {
+        "assets/apercus/2026-12-29/commentaire-arret-obligations-l2-s2/5727e7f09691-p011.webp": {
           "page_pdf": 11,
-          "sha256_image": "b88619635acab509453d78aece0836d0332ab2e57766cdcc80cb8523453434a6",
+          "sha256_image": "af1182374648fd472ef49e6d9e31877187e241279a877377fa301693104c3906",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/commentaire-arret-obligations-l2-s2/62b9cf8e3cfe-p012.webp": {
+        "assets/apercus/2026-12-29/commentaire-arret-obligations-l2-s2/5727e7f09691-p012.webp": {
           "page_pdf": 12,
-          "sha256_image": "d9f6f698adb7cd08056b545f8e798fe7d89a70aaf705af7dbaf7e220ac4fde94",
+          "sha256_image": "8aa8faba092969c9c460210e91bb6b49f2180a84eff55202f3d2038fdef17424",
           "dimensions": [
             1429,
             2021
@@ -13757,18 +13782,18 @@
     },
     "assets/apercus/obligations-l2-s2-zoom.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 12,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-vignette-p012.webp"
+      "page": 16,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-vignette-p016.webp"
     },
     "assets/apercus/obligations-l2-s2-1.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 45,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p045.webp"
+      "page": 59,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p059.webp"
     },
     "assets/apercus/obligations-l2-s2-2.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 64,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p064.webp"
+      "page": 85,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p085.webp"
     },
     "assets/apercus/penal-general-l1-zoom.webp": {
       "produit": "fiche-penal-general-l1",
@@ -14520,8 +14545,8 @@
     },
     "assets/apercus/vignettes/obligations-l2-s2.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 12,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-vignette-p012.webp"
+      "page": 16,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-vignette-p016.webp"
     },
     "assets/apercus/vignettes/societes-l3-s1.webp": {
       "produit": "fiche-societes-l3-s1",
@@ -16014,23 +16039,23 @@
     },
     "assets/apercus/lisibilite-20261107/fiche-obligations-l2-s2/dd04ba3e6a43-p046.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 12,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-vignette-p012.webp"
+      "page": 16,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-vignette-p016.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-obligations-l2-s2/dd04ba3e6a43-p045.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 45,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p045.webp"
+      "page": 59,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p059.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-obligations-l2-s2/dd04ba3e6a43-p065.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 64,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p064.webp"
+      "page": 85,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p085.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-obligations-l2-s2/dd04ba3e6a43-p046-vignette.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 12,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-vignette-p012.webp"
+      "page": 16,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-vignette-p016.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-penal-l2-s1/09a147318a80-p058.webp": {
       "produit": "fiche-penal-l2-s1",
@@ -16549,23 +16574,23 @@
     },
     "assets/apercus/lisibilite-20261107/fiche-obligations-l2-s2/4f9a78537f84-p012-vignette.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 12,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-vignette-p012.webp"
+      "page": 16,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-vignette-p016.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-obligations-l2-s2/4f9a78537f84-p012.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 12,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-vignette-p012.webp"
+      "page": 16,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-vignette-p016.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-obligations-l2-s2/4f9a78537f84-p045.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 45,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p045.webp"
+      "page": 59,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p059.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-obligations-l2-s2/4f9a78537f84-p065.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 64,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p064.webp"
+      "page": 85,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p085.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-penal-l2-s1/d20ece7ab121-p058-vignette.webp": {
       "produit": "fiche-penal-l2-s1",
@@ -17859,23 +17884,23 @@
     },
     "assets/apercus/abreviations-20261110/fiche-obligations-l2-s2/39ab5780a42a-p012-vignette.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 12,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-vignette-p012.webp"
+      "page": 16,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-vignette-p016.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-obligations-l2-s2/39ab5780a42a-p012.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 12,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-vignette-p012.webp"
+      "page": 16,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-vignette-p016.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-obligations-l2-s2/39ab5780a42a-p045.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 45,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p045.webp"
+      "page": 59,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p059.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-obligations-l2-s2/39ab5780a42a-p065.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 64,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p064.webp"
+      "page": 85,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p085.webp"
     },
     "assets/apercus/affichage-20261110/maj-commercial-l3-s1/c337d173fe18-p002.webp": {
       "produit": "maj-commercial-l3-s1",
@@ -19089,23 +19114,23 @@
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-obligations-l2-s2/e7e0cf53768e-p012.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 12,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-vignette-p012.webp"
+      "page": 16,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-vignette-p016.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-obligations-l2-s2/e7e0cf53768e-p045.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 45,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p045.webp"
+      "page": 59,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p059.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-obligations-l2-s2/e7e0cf53768e-p065.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 64,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p064.webp"
+      "page": 85,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p085.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-obligations-l2-s2/e7e0cf53768e-p012-vignette.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 12,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-vignette-p012.webp"
+      "page": 16,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-vignette-p016.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-penal-general-l1/856990513587-p013.webp": {
       "produit": "fiche-penal-general-l1",
@@ -20014,23 +20039,23 @@
     },
     "assets/apercus/affichage-20261111/fiche-obligations-l2-s2/a9fa7ceb200f-p012.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 12,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-vignette-p012.webp"
+      "page": 16,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-vignette-p016.webp"
     },
     "assets/apercus/affichage-20261111/fiche-obligations-l2-s2/a9fa7ceb200f-p045.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 45,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p045.webp"
+      "page": 59,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p059.webp"
     },
     "assets/apercus/affichage-20261111/fiche-obligations-l2-s2/a9fa7ceb200f-p065.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 64,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p064.webp"
+      "page": 85,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p085.webp"
     },
     "assets/apercus/affichage-20261111/fiche-obligations-l2-s2/a9fa7ceb200f-miniature-p012.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 12,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-vignette-p012.webp"
+      "page": 16,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-vignette-p016.webp"
     },
     "assets/apercus/affichage-20261111/fiche-contrats-l2-s1/ae54efaf62b6-p002.webp": {
       "produit": "fiche-contrats-l2-s1",
@@ -21299,18 +21324,18 @@
     },
     "assets/apercus/typographie-20261113/fiche-obligations-l2-s2/934ad49f5aa8-p012.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 12,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-vignette-p012.webp"
+      "page": 16,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-vignette-p016.webp"
     },
     "assets/apercus/typographie-20261113/fiche-obligations-l2-s2/934ad49f5aa8-p045.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 45,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p045.webp"
+      "page": 59,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p059.webp"
     },
     "assets/apercus/typographie-20261113/fiche-obligations-l2-s2/934ad49f5aa8-p065.webp": {
       "produit": "fiche-obligations-l2-s2",
-      "page": 64,
-      "image": "assets/apercus/finition-20261114/fiche-obligations-l2-s2/46ca3fd8c70d-p064.webp"
+      "page": 85,
+      "image": "assets/apercus/2026-12-29/fiche-obligations-l2-s2/29dbf878ae38-p085.webp"
     },
     "assets/apercus/typographie-20261113/fiche-constit-l1-s1/43dfcb314284-p009.webp": {
       "produit": "fiche-constit-l1-s1",
@@ -22111,7 +22136,7 @@
         "produits": [
           "fiche-obligations-l2-s2"
         ],
-        "pages": 90
+        "pages": 125
       },
       "292": {
         "produits": [
@@ -22145,7 +22170,7 @@
         "produits": [
           "fiche-obligations-l2-s2"
         ],
-        "pages": 90
+        "pages": 125
       }
     },
     "la-responsabilite-du-fait-d-autrui.html": {
@@ -22153,7 +22178,7 @@
         "produits": [
           "fiche-obligations-l2-s2"
         ],
-        "pages": 90
+        "pages": 125
       }
     },
     "droit-des-obligations-l2.html": {
@@ -22161,7 +22186,7 @@
         "produits": [
           "fiche-obligations-l2-s2"
         ],
-        "pages": 90
+        "pages": 125
       }
     },
     "droit-commercial-l3.html": {
