@@ -2437,6 +2437,15 @@ html[data-theme="dark"] .hero__saison-ligne { color: #D4E0F0 }
 .accordion__item[open] summary::after { content: "+"; background: var(--blue-600); color: #fff; transform: rotate(45deg); }
 .accordion__item[open] summary { border-bottom: 1px solid var(--border) }
 .accordion__body { padding: var(--sp-4) var(--sp-5); color: var(--body) }
+:where(html:has(head > meta[property="og:type"][content="article"])) main .accordion__body {
+  font-size: var(--article-text-size);
+  max-width: calc(var(--article-text-width) + 2 * var(--sp-5));
+  margin-inline: auto;
+  overflow-wrap: break-word;
+}
+:where(html:has(head > meta[property="og:type"][content="article"])) main .accordion__body strong.regle-cle {
+  color: var(--article-emphasis);
+}
 
 /* Vague 5.10 : sommaire en accordéon sous chaque carte produit, replié par
    défaut (compacité de la grille), contenu réel extrait des plans détaillés,
@@ -3607,29 +3616,57 @@ html[data-theme="dark"] .before-after-col--avant .before-after-label { color: #F
 html[data-theme="dark"] .before-after-col--apres .before-after-label { color: #6EE7B7; }
 
 /* ===== 23ter. FRISE CHRONOLOGIQUE (articles grands arrêts / décisions) ===== */
-.case-timeline { display: flex; gap: var(--sp-3); margin: var(--sp-8) 0; }
-.case-timeline__step { flex: 1; position: relative; padding-top: 26px; text-align: center; }
-.case-timeline__step::before {
-  content: ""; position: absolute; top: 6px; left: -50%; width: 100%; height: 2px;
+.case-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  max-width: var(--maxw-narrow);
+  margin: var(--sp-8) auto;
+  padding-left: 26px;
+}
+.case-timeline::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 6px;
+  width: 2px;
   background: var(--gold-line);
 }
-.case-timeline__step:first-child::before { display: none; }
+.case-timeline__step { position: relative; text-align: left; }
 .case-timeline__dot {
-  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  position: absolute; top: 3px; left: -26px; z-index: 1;
   width: 14px; height: 14px; border-radius: 50%;
   background: var(--navy); border: 2px solid var(--gold-line);
 }
 .case-timeline__date { font-weight: 700; font-size: .78rem; color: var(--accent); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
 .case-timeline__label { font-weight: 700; font-size: .98rem; color: var(--navy); margin-bottom: 6px; }
 .case-timeline__text { color: var(--body); font-size: .87rem; line-height: 1.55; margin: 0; }
-@media (max-width: 720px) {
-  .case-timeline { flex-direction: column; gap: var(--sp-6); position: relative; padding-left: 26px; }
-  .case-timeline__step { position: static; text-align: left; padding-top: 0; }
-  .case-timeline__step::before { display: none; }
-  .case-timeline::after { content: ""; position: absolute; top: 6px; bottom: 6px; left: 5px; width: 2px; background: var(--gold-line); }
-  .case-timeline__dot { position: absolute; top: 2px; left: -21px; transform: none; }
+@media (min-width: 721px) {
+  .case-timeline { padding-left: var(--sp-6); }
+  .case-timeline__step {
+    padding-left: 176px;
+    min-height: 3em;
+  }
+  .case-timeline__dot { left: -24px; top: 5px; }
+  .case-timeline__date {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 154px;
+    padding-top: 1px;
+    margin: 0;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  .case-timeline__label { margin-bottom: 4px; line-height: 1.45; }
+  .case-timeline__text { max-width: var(--article-text-width); }
 }
-html[data-theme="dark"] .case-timeline__step::before { background: rgba(123,165,232,.4); }
+@media (min-width: 721px) and (max-width: 800px) {
+  .case-timeline__step { padding-left: 148px; }
+  .case-timeline__date { width: 132px; }
+}
 html[data-theme="dark"] .case-timeline::after { background: rgba(123,165,232,.4); }
 html[data-theme="dark"] .case-timeline__dot { background: #2E6DB4; border-color: #8EAADD; }
 html[data-theme="dark"] .case-timeline__date { color: #AEC8F5; }
@@ -6161,13 +6198,6 @@ html[data-theme="dark"] .article-produit-inline { background: rgba(94,139,218,0.
 }
 
 /* ----- Défauts mineurs, deuxième passe du 15/10/2026 ----- */
-/* Frise des pages d'arrêt, passée en colonne sous 720px : chaque point se calait
-   sur la frise entière (étape en position static), les quatre points
-   s'empilaient donc au même endroit, à moitié hors de l'écran. */
-@media (max-width: 720px) {
-  .case-timeline__step { position: relative; }
-  .case-timeline__dot { left: -26px; top: 3px; }
-}
 @media (max-width: 760px) {
   /* Champs de saisie à 16px : en dessous, Safari iPhone zoome la page au
      moment où l'étudiant touche le champ. */
