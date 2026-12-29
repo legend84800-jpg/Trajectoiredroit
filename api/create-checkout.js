@@ -528,7 +528,7 @@ async function creerPaiement(req, res, corps, { stripe, stripeKey, offre, attemp
         panier: "1",
       },
       payment_intent_data: {
-        metadata: { produitIds: idsAchetesPanier.join(","), internalTest: internalTestPanier ? "1" : "0" },
+        metadata: { produitIds: idsAchetesPanier.join(","), ...(internalTestPanier ? { internalTest: "1" } : {}) },
       },
       branding_settings: {
         display_name: "Trajectoire Droit",
@@ -767,7 +767,7 @@ async function creerPaiement(req, res, corps, { stripe, stripeKey, offre, attemp
       reminderPlan: autoriserRelance ? "h1-h24-v1" : "none",
     },
     payment_intent_data: {
-      metadata: { produitIds: idsAchetes.join(","), internalTest: internalTest ? "1" : "0" },
+      metadata: { produitIds: idsAchetes.join(","), ...(internalTest ? { internalTest: "1" } : {}) },
     },
     branding_settings: {
       display_name: "Trajectoire Droit",

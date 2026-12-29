@@ -444,7 +444,7 @@ h3, .h3 { font-size: clamp(1.25rem, 2vw, 1.6rem) }
 h4, .h4 { font-size: 1.1rem }
 p { margin: 0 0 var(--sp-4); color: var(--body) }
 /* Renforce le contraste des paragraphes sur les fonds clairs du contenu. */
-:where(html:not([data-theme="dark"]) :is(main, [role="main"]) p:not(.section--dark *, .accordion--dark *)) {
+:where(html:not([data-theme="dark"]) :is(main, [role="main"]) p:not(.section--dark *, .accordion--dark *, .portalis-promo__card *)) {
   --body: #000;
 }
 p:last-child { margin-bottom: 0 }
@@ -4571,6 +4571,16 @@ main .product__title .consigne-cas {
 }
 main .reference-texte { color: var(--reference-texte); }
 main .reference-arret { color: var(--reference-arret); }
+main .exemple-annonce { color: #8A4B20; }
+html[data-theme="dark"] main .exemple-annonce { color: #F0B789; }
+main .anecdote { color: var(--reference-arret); }
+main :is(.exemple-annonce, .anecdote) strong:not(.reference-texte, .reference-arret) {
+  color: inherit;
+}
+main :is(.reference-texte, .reference-arret) :is(a, strong, em) { color: inherit; }
+main :is(.reference-texte, .reference-arret) a { text-decoration: underline; }
+main .sujet-offre .btn { min-height: 46px; }
+main .sujet-offre .tjd-panier-lien { color: var(--article-link); }
 html:not([data-theme="dark"]) main :is(
   .key-callout, .citation-box, .card[data-ton-format], [style*="var(--dissertations-fond)"],
   tr[style*="background:var(--slate"], td[style*="background:var(--slate"]
@@ -4585,6 +4595,53 @@ main thead tr[style*="color:#fff" i]:has(.reference-texte, .reference-arret) {
 }
 
 /* Les sujets et les corrigés ont aussi des paragraphes hors de .prose. */
+:where(html:has(head > meta[property="og:type"][content="article"])) main .regle-cle {
+  font-weight: 800;
+  color: var(--article-emphasis);
+}
+:where(html:has(head > meta[property="og:type"][content="article"])) main
+  :is(p:not([class]), li, .lead, .article-hero__standfirst, .case-timeline__text,
+      .reponse-cours, .accordion__body, .aide-cours, .enonce-biens, .corrige-protege):where(:not(
+    nav *, form *, .conversion-offer *, .section--dark *, .accordion--dark *,
+    .article-pack *, .card--product *, .offre-partiels *, .portalis-article *,
+    .article-produit-inline *, .author-box *, .inline-capture *, .sticky-cta-bar *
+  )) {
+  color: var(--body);
+  line-height: 1.75;
+}
+:where(html:has(head > meta[property="og:type"][content="article"])) main
+  :is(.reponse-cours, .accordion__body, .aide-cours, .enonce-biens, .corrige-protege) {
+  font-family: var(--font-body);
+  font-size: var(--article-text-size);
+}
+:where(html:has(head > meta[property="og:type"][content="article"])) main
+  :is(p, li, td, .reponse-cours, .accordion__body) .suite-raisonnement {
+  margin-top: 1em;
+}
+:where(html:has(head > meta[property="og:type"][content="article"])) main
+  :is(.prose, .container--narrow, .article-body) > p:not([class]) + p:not([class]) {
+  margin-top: 1.15em;
+}
+:where(html:has(head > meta[property="og:type"][content="article"])) main
+  :is(.table-sujets-mobile, .table-fiche-mobile, .table-arrets, [data-libelles-mobiles], .article-table-scroll table) tbody td {
+  color: var(--body);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+:where(html:has(head > meta[property="og:type"][content="article"])) main
+  :is(.table-sujets-mobile, .table-fiche-mobile, .table-arrets, [data-libelles-mobiles], .article-table-scroll table) tbody
+  :is(th[scope="row"], [role="rowheader"]) {
+  font-size: 1.125rem;
+  color: var(--article-emphasis);
+  font-weight: 700;
+}
+:where(html:has(head > meta[property="og:type"][content="article"])) main
+  :is(.table-sujets-mobile, .table-fiche-mobile, .table-arrets, [data-libelles-mobiles], .article-table-scroll table) tbody td
+  strong:not(.reference-texte, .reference-arret) {
+  font-weight: 700;
+  color: var(--article-emphasis);
+}
 :where(html:has(head > meta[property="og:type"][content="article"])) main
   :is(p:not([class]), li, .case-timeline__text, .article-hero__standfirst):where(:not(
     nav *, form *, table *, template *, blockquote *, .author-box *, .section--dark *,
@@ -4593,6 +4650,13 @@ main thead tr[style*="color:#fff" i]:has(.reference-texte, .reference-arret) {
   )) {
   font-size: var(--article-text-size);
   overflow-wrap: break-word;
+}
+:where(html:has(head > meta[property="og:type"][content="article"])) main
+  :is(.container--narrow, .prose, .card, .compare-example) > p:not([class])[style*="font-size"]:where(:not(
+    .section--dark *, .article-pack *, .conversion-offer *, .card--product *, .offre-partiels *,
+    .inline-capture *, .article-produit-inline *, .author-box *, .portalis-article *, .portalis-promo__card *
+  )) {
+  font-size: var(--article-text-size) !important;
 }
 :where(html:has(head > meta[property="og:type"][content="article"])) main [data-questions-memoire] p.reprise-cours {
   font-size: var(--article-text-size);
@@ -4764,8 +4828,8 @@ html[data-theme="dark"] {
 
   --accent:      #AEC8F5;
   --accent-soft: #B9D2FA;
-  --article-link: var(--blue-600);
-  --article-emphasis: var(--ink);
+  --article-link: #A7CAFF;
+  --article-emphasis: #BCD8FF;
   --amber:       #AEC8F5;
   --warn:        #334C77;
   --warn-bg:     #263C61;
@@ -4955,11 +5019,12 @@ html[data-theme="dark"] .key-callout { background: #122030; border-color: rgba(9
 html[data-theme="dark"] .key-callout__label { color: #7BA5E8; }
 
 /* 16. Prose */
-html[data-theme="dark"] .prose > p { color: #8FA8CC; }
-html[data-theme="dark"] .prose a:not(.btn) { color: #7BA5E8; }
-html[data-theme="dark"] .prose strong { color: #E2ECF8; }
+html[data-theme="dark"] .prose > p { color: var(--body); }
+html[data-theme="dark"] .prose a:not(.btn) { color: var(--article-link); }
+html[data-theme="dark"] .prose strong { color: var(--article-emphasis); }
 html[data-theme="dark"] .prose ul,
-html[data-theme="dark"] .prose ol { color: #8FA8CC; }
+html[data-theme="dark"] .prose ol { color: var(--body); }
+main .portalis-promo__card p { color: #fff; }
 html[data-theme="dark"] .article-hero { background: linear-gradient(180deg, #0F1A2E 0%, #0F1A2E 100%); }
 html[data-theme="dark"] .article-breadcrumb { color: var(--muted); }
 html[data-theme="dark"] .article-breadcrumb a { color: #7BA5E8; }
