@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { filtrer, integrerCssAccueil } = require('../scripts/css-accueil');
+const { PAGES, filtrer, integrerCssAccueil } = require('../scripts/css-accueil');
 
 const racine = path.resolve(__dirname, '..');
 const accueil = fs.readFileSync(path.join(racine, 'index.html'), 'utf8');
@@ -35,4 +35,15 @@ test('l’accueil ne réserve plus de place au bandeau de saison et charge la vi
 test('le titre de l’accueil est visible sans attendre un script', () => {
   const css = fs.readFileSync(path.join(racine, 'assets/style.css'), 'utf8');
   assert.doesNotMatch(css, /\.fade-in[^{}]*\{[^}]*opacity:\s*0/);
+});
+
+test('le catalogue publié s’affiche sans attendre une feuille de style et garde la place de la recherche', () => {
+  const page = integrerCssAccueil(fs.readFileSync(path.join(racine, 'formations.html'), 'utf8'), racine);
+  const entete = page.slice(0, page.indexOf('</head>')).replace(/<noscript>[\s\S]*?<\/noscript>/g, '');
+  assert.ok(PAGES.has('formations.html'));
+  assert.doesNotMatch(entete, /fonts\.googleapis\.com|<link rel="stylesheet" href="[^"]*">/);
+  assert.match(entete, /#recherche-formations-mobile:empty\{display:block;height:47px/);
+  assert.match(entete, /\.catalogue-semestres__choix\{/);
+  const [, couverture] = entete.match(/<link rel="preload" as="image" href="([^"]+)"/);
+  assert.equal(page.match(/<article id=[\s\S]*?<img src="([^"]+)"/)[1], couverture);
 });

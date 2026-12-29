@@ -61,11 +61,23 @@
   <meta name="twitter:image" content="https://trajectoiredroit.com/assets/formats/og-fiche-complete.jpg?v=bleu-charte">
   <meta name="twitter:image:alt" content="Fiche complète de Droit des contrats L2 S1 imprimée et posée sur un bureau, la couverture devant et l'introduction au droit des contrats derrière">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" as="image" href="assets/covers/fiche-da-l2-s1.webp?v=photo-20261224" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/spectral-700-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hanken-grotesk-latin.woff2" crossorigin>
+  <style>
+    @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:400;font-display:optional;src:url("/assets/fonts/hanken-grotesk-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:500;font-display:optional;src:url("/assets/fonts/hanken-grotesk-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:600;font-display:optional;src:url("/assets/fonts/hanken-grotesk-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:700;font-display:optional;src:url("/assets/fonts/hanken-grotesk-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:800;font-display:optional;src:url("/assets/fonts/hanken-grotesk-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Spectral";font-style:italic;font-weight:400;font-display:optional;src:url("/assets/fonts/spectral-400-italic-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Spectral";font-style:italic;font-weight:600;font-display:optional;src:url("/assets/fonts/spectral-600-italic-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Spectral";font-style:normal;font-weight:400;font-display:optional;src:url("/assets/fonts/spectral-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Spectral";font-style:normal;font-weight:500;font-display:optional;src:url("/assets/fonts/spectral-500-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Spectral";font-style:normal;font-weight:600;font-display:optional;src:url("/assets/fonts/spectral-600-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Spectral";font-style:normal;font-weight:700;font-display:optional;src:url("/assets/fonts/spectral-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Spectral";font-style:normal;font-weight:800;font-display:optional;src:url("/assets/fonts/spectral-800-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  </style>
     <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
   <link rel="stylesheet" href="assets/style.css?v=13c8d35c">
   <link rel="stylesheet" href="assets/css/acces-catalogue.css?v=4530186e">
@@ -75,7 +87,14 @@
   <link rel="stylesheet" href="assets/comparatif-fiche-cours.css?v=20261002">
   <style>.card--product .product__edition{margin:0;color:var(--navy);font-size:.82rem;font-weight:700}
     #a-l-unite .card--product[id], #packs-annee .card--product[id] { scroll-margin-top:96px }
+    /* catalogue-semestres.js range ensuite le semestre 2 dans la carte du semestre 1. */
+    @media (scripting: enabled) { [data-catalogue-grille] > article[data-catalogue-paire][id$="-s2"] { display:none } }
     #recherche-formations-mobile:empty { display:none }
+    /* Sur mobile, un script déplace la recherche en haut. Sa place est réservée dès le premier affichage. */
+    @media (scripting: enabled) and (max-width:768px) {
+      #recherche-formations-mobile:empty { display:block; height:47px; margin:18px auto 16px }
+      .catalogue-toolbar .filtre-recherche { display:none }
+    }
     #recherche-formations-mobile { scroll-margin-top:calc(var(--header-h) + 16px) }
     .catalogue-toolbar [data-catalogue-reset][hidden] { display:none }
     #recherche-formations-mobile .filtre-recherche { margin:18px auto 16px }
@@ -120,7 +139,7 @@
     @media (max-width:768px) {
       .formations-intro p { text-wrap:balance }
       #a-l-unite .catalogue-toolbar { padding:12px 14px 6px }
-      .catalogue-toolbar > .filters:first-child { border-top:0; margin-top:0; padding-top:0 }
+      .catalogue-toolbar > .filters:first-child, .catalogue-toolbar > .filtre-recherche + .filters { border-top:0; margin-top:0; padding-top:0 }
       .catalogue-toolbar .filters__row { gap:6px; flex-wrap:nowrap }
       .catalogue-toolbar .filters__row > strong {
         margin-right:2px;
@@ -684,7 +703,7 @@
         <div class="grid-3" data-catalogue-grille>
 
           <article id="fiche-da-l2-s1" data-catalogue-paire="fiche-da-l2" tabindex="-1" class="card card--product fade-in" data-niveau="L2" data-matiere="public">
-            <div class="product__thumb has-cover"><span class="badge badge--format">Fiche complète</span><span class="badge badge--popular">Populaire</span><img src="assets/covers/fiche-da-l2-s1.webp?v=photo-20261224" alt="Droit administratif , fiche complète, couverture Trajectoire Droit" fetchpriority="high" width="960" height="540" decoding="async"></div>
+            <div class="product__thumb has-cover"><span class="badge badge--format">Fiche complète</span><span class="badge badge--popular">Populaire</span><img src="assets/covers/fiche-da-l2-s1.webp?v=photo-20261224" alt="Droit administratif , fiche complète, couverture Trajectoire Droit" fetchpriority="high" width="960" height="540"></div>
             <div class="product__body">
               <h3 class="product__title">Droit administratif (S1)</h3>
               <div class="product__meta"><span>L2</span><span>·</span><span>PDF · 122 p.</span></div>

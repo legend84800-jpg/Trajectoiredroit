@@ -1,11 +1,12 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-// L'accueil attendait neuf feuilles de style avant de s'afficher. À la publication, les règles dont
-// la page a besoin sont écrites dans la page, puis les feuilles complètes arrivent sans bloquer l'affichage.
+// L'accueil et le catalogue attendaient de sept à neuf feuilles de style avant de s'afficher.
+// À la publication, les règles dont la page a besoin sont écrites dans la page, puis les feuilles complètes arrivent sans bloquer l'affichage.
+const PAGES = new Set(['index.html', 'formations.html']);
 const ETATS = /^(?:is|has|js|no)-|^(?:js|visible|active|open|in-view|sr-only)$/;
-// Éléments que main.js et achat.js ajoutent dès le chargement, absents du HTML de départ.
-const AJOUTS = /^(?:skip-link|appear|fiches-mobile|search-trigger|tjd-panier-.+|tjd-garantie.*)$/;
+// Éléments que main.js, achat.js et catalogue-semestres.js ajoutent dès le chargement, absents du HTML de départ.
+const AJOUTS = /^(?:skip-link|appear|fiches-direct|apercu-.+|fiches-mobile|search-trigger|tjd-panier-.+|tjd-garantie.*|catalogue-(?:semestres|annees).*)$/;
 
 function decouper(css) {
   const blocs = [];
@@ -20,7 +21,7 @@ function decouper(css) {
     } else if (c === '{') {
       if (profondeur++ === 0) ouverture = i;
     } else if (c === '}') {
-      if (--profondeur < 0) throw new Error('Une accolade est en trop dans une feuille de l’accueil.');
+      if (--profondeur < 0) throw new Error('Une accolade est en trop dans une feuille de style.');
       if (profondeur === 0) {
         blocs.push({ entete: css.slice(debut, ouverture).trim(), corps: css.slice(ouverture + 1, i) });
         debut = i + 1;
@@ -30,7 +31,7 @@ function decouper(css) {
       debut = i + 1;
     }
   }
-  if (profondeur) throw new Error('Une accolade manque dans une feuille de l’accueil.');
+  if (profondeur) throw new Error('Une accolade manque dans une feuille de style.');
   return blocs;
 }
 
@@ -96,7 +97,7 @@ function integrerCssAccueil(html, racine) {
     }
     return comprimer(filtrer(css, noms));
   }).join('\n');
-  if (integre.includes('</')) throw new Error('Une balise fermante est présente dans le CSS de l’accueil.');
+  if (integre.includes('</')) throw new Error('Une balise fermante est présente dans le CSS intégré.');
 
   // L'ordre d'origine est conservé, styles de la page compris, pour que la cascade donne le même rendu.
   const completes = feuilles.map(({ lien, style }) => lien
@@ -106,4 +107,4 @@ function integrerCssAccueil(html, racine) {
   return entete + '  <style data-css-accueil>' + integre + '</style>\n' + completes + secours + html.slice(finEntete);
 }
 
-module.exports = { integrerCssAccueil, filtrer, comprimer };
+module.exports = { PAGES, integrerCssAccueil, filtrer, comprimer };

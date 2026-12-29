@@ -6,7 +6,7 @@ const { CHEMIN_INCLUSIONS_PANIER, construireInclusionsPanier } = require('./gene
 const { encartPortalisArticle } = require('./encart-portalis-articles');
 const { ajouterPlansProduits } = require('./plans-produits');
 const { ajouterReperes, releverReperes } = require('./reperes-produits');
-const { integrerCssAccueil } = require('./css-accueil');
+const { PAGES: PAGES_CSS_INTEGRE, integrerCssAccueil } = require('./css-accueil');
 
 const DOSSIERS_PUBLICS = ['assets', 'apercus', 'jeu', '.well-known'];
 const FICHIERS_PUBLICS = ['robots.txt', 'sitemap.xml', 'llms.txt'];
@@ -133,7 +133,7 @@ function preparerPublication(racine = path.resolve(__dirname, '..')) {
         : htmlVersionne;
       const htmlAvecPlans = ajouterPlansProduits(encartPortalisArticle(relatif, htmlAvecPromotion), relatif);
       const htmlFinal = lierPrixBoutons(ajouterReperes(preciserOffres(htmlAvecPlans), reperesConnus));
-      fs.writeFileSync(destination, relatif === 'index.html' ? integrerCssAccueil(htmlFinal, racine) : htmlFinal);
+      fs.writeFileSync(destination, PAGES_CSS_INTEGRE.has(relatif) ? integrerCssAccueil(htmlFinal, racine) : htmlFinal);
     } else if (relatif === 'assets/data/saison.json' && scriptPromotion) {
       const saison = JSON.parse(fs.readFileSync(source, 'utf8'));
       if (saison.offre_partiels) {
