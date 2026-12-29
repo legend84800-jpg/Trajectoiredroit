@@ -5424,23 +5424,23 @@
       }
     },
     "maj-procedure-penale-l3": {
-      "sha256": "274b6ef5dc01f8ba2d0b9da0d0fdf135a05fe161f54478103c1e5ac5f3225aa3",
-      "pages_pdf": 195,
+      "sha256": "92cf897a312de752d6ec0ce639e2d4225821f8235b1e3a3ff63469b8d3b85108",
+      "pages_pdf": 217,
       "famille": "majeures",
       "fichier_pdf": "maj-procedure-penale-l3.pdf",
       "images": [
-        "assets/apercus/finition-20261114/maj-procedure-penale-l3/274b6ef5dc01-p140.webp",
-        "assets/apercus/finition-20261114/maj-procedure-penale-l3/274b6ef5dc01-p002.webp",
-        "assets/apercus/finition-20261114/maj-procedure-penale-l3/274b6ef5dc01-p003.webp",
-        "assets/apercus/finition-20261114/maj-procedure-penale-l3/274b6ef5dc01-p004.webp",
-        "assets/apercus/finition-20261114/maj-procedure-penale-l3/274b6ef5dc01-p017.webp"
+        "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p157.webp",
+        "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p002.webp",
+        "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p003.webp",
+        "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p004.webp",
+        "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p019.webp"
       ],
       "pages_images": [
-        140,
+        157,
         2,
         3,
         4,
-        17
+        19
       ],
       "variantes": [
         {
@@ -5450,18 +5450,18 @@
             "assets/apercus/maj-procedure-penale-l3-2.webp"
           ],
           "pages": [
-            140,
+            157,
             2,
             3,
             4,
-            17
+            19
           ],
           "images": [
-            "assets/apercus/finition-20261114/maj-procedure-penale-l3/274b6ef5dc01-p140.webp",
-            "assets/apercus/finition-20261114/maj-procedure-penale-l3/274b6ef5dc01-p002.webp",
-            "assets/apercus/finition-20261114/maj-procedure-penale-l3/274b6ef5dc01-p003.webp",
-            "assets/apercus/finition-20261114/maj-procedure-penale-l3/274b6ef5dc01-p004.webp",
-            "assets/apercus/finition-20261114/maj-procedure-penale-l3/274b6ef5dc01-p017.webp"
+            "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p157.webp",
+            "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p002.webp",
+            "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p003.webp",
+            "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p004.webp",
+            "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p019.webp"
           ],
           "versions_precedentes": [
             [
@@ -5523,41 +5523,41 @@
       ],
       "majeures": 54,
       "preuves_images": {
-        "assets/apercus/finition-20261114/maj-procedure-penale-l3/274b6ef5dc01-p140.webp": {
-          "page_pdf": 140,
-          "sha256_image": "bd7ab54f7b7352457fb61fb34a4d005f71f138b2f4c13292a5d5a2a9bd6543b1",
+        "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p157.webp": {
+          "page_pdf": 157,
+          "sha256_image": "a58322a61380577b67bc6e4b5b56059394bb74cd1d7bec889972c61e7e6e6b97",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/maj-procedure-penale-l3/274b6ef5dc01-p002.webp": {
+        "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "d45bf7e83cdb334bea0d7dc93c718ad2b2221d7db40629fdacf0894c3e4a7906",
+          "sha256_image": "7c6437289ac0df246ac4b8ddd516fba58781b513cf49276fb3386e52b8b47bd9",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/maj-procedure-penale-l3/274b6ef5dc01-p003.webp": {
+        "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "9104f52e78e5e206495aca98381430cac6dabfc2585f8b16eb63499ce6c367af",
+          "sha256_image": "f08ece653692d18341c3130cdee511f8934883cdc7707374a6bf7f528fe9e5a4",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/maj-procedure-penale-l3/274b6ef5dc01-p004.webp": {
+        "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p004.webp": {
           "page_pdf": 4,
-          "sha256_image": "496ad962d8316738fc6ea2a8854a8df4f6ab650e59e4af5aac6f43a78c920833",
+          "sha256_image": "154507143add4c0468ffae5398a9368045328f2fa1107805b1aa190d6868089a",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/maj-procedure-penale-l3/274b6ef5dc01-p017.webp": {
-          "page_pdf": 17,
-          "sha256_image": "3b1cda8f399c3da8c75388fccff6c1af6855d7c9cb3ba79b8a1baa2580f51b66",
+        "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p019.webp": {
+          "page_pdf": 19,
+          "sha256_image": "2bec137655249b2f2e96135e381f976d821a45c29d368434745ffe8f885af19f",
           "dimensions": [
             1429,
             2021
@@ -7771,14 +7771,14 @@
       }
     },
     "maj-commercial-l3-s1": {
-      "sha256": "6529144d590bdedfbee509ed72c79605bcb64ca63913c5a140d07754440125d9",
-      "pages_pdf": 101,
+      "sha256": "487bc5b419119ba092850071765c630abab1266c46ee397644f2e2d9c4cbb8f5",
+      "pages_pdf": 115,
       "famille": "majeures",
       "fichier_pdf": "maj-commercial-l3-s1.pdf",
       "images": [
-        "assets/apercus/commercial-20261124/maj-commercial-l3-s1/6529144d590b-p004.webp",
-        "assets/apercus/commercial-20261124/maj-commercial-l3-s1/6529144d590b-p002.webp",
-        "assets/apercus/commercial-20261124/maj-commercial-l3-s1/6529144d590b-p003.webp"
+        "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p004.webp",
+        "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p002.webp",
+        "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p003.webp"
       ],
       "pages_images": [
         4,
@@ -7798,9 +7798,9 @@
             3
           ],
           "images": [
-            "assets/apercus/commercial-20261124/maj-commercial-l3-s1/6529144d590b-p004.webp",
-            "assets/apercus/commercial-20261124/maj-commercial-l3-s1/6529144d590b-p002.webp",
-            "assets/apercus/commercial-20261124/maj-commercial-l3-s1/6529144d590b-p003.webp"
+            "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p004.webp",
+            "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p002.webp",
+            "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p003.webp"
           ],
           "versions_precedentes": [
             [
@@ -7858,25 +7858,25 @@
       ],
       "majeures": 41,
       "preuves_images": {
-        "assets/apercus/commercial-20261124/maj-commercial-l3-s1/6529144d590b-p004.webp": {
+        "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p004.webp": {
           "page_pdf": 4,
-          "sha256_image": "e07c8141f34d7bf050dc7863bdc75a1b2148bb4245e4a5dd4ccbc7021aebf6ec",
+          "sha256_image": "4b26b8e9911dff8a627ac73ece1ac6a3dacf47c8007e82147fb219bf3f49434c",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/commercial-20261124/maj-commercial-l3-s1/6529144d590b-p002.webp": {
+        "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "db37dd7e3b3ad6cd1453ff1e2917233c81aaa54260221a050399961224485fcd",
+          "sha256_image": "1c8b66a0aee0a3a29cfeaa701db5fc2bb5caa4b0b4ed9b94bab7f4a90c11e580",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/commercial-20261124/maj-commercial-l3-s1/6529144d590b-p003.webp": {
+        "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "3f7be2a6f36fe68848cadbbdb79dc4d4714f40935ae773579fedcafa52b6c2a7",
+          "sha256_image": "5ba131d359e52da4a9fd788cf19f01d9e12ca20d72ab202df322cc21c76f68cd",
           "dimensions": [
             1429,
             2021
