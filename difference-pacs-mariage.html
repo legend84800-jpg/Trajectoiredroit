@@ -66,7 +66,7 @@
         "description": "Le PACS et le mariage se ressemblent au premier regard, mais un couple pacsé a beaucoup moins de droits sur les biens et la succession qu'un couple marié. La page reprend chaque différence, avec ce qu'il faut vérifier dans un cas pratique.",
         "inLanguage": "fr-FR",
         "datePublished": "2026-08-04",
-        "dateModified": "2026-09-10",
+        "dateModified": "2026-12-29",
         "image": "https://trajectoiredroit.com/assets/cours-contrats-hero.jpg",
         "author": {
           "@type": "Person",
@@ -95,10 +95,10 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
-          { "@type": "Question", "name": "Quelle est la vraie différence entre le PACS et le mariage ?", "acceptedAnswer": { "@type": "Answer", "text": "Le mariage crée un statut complet et protecteur. Les époux ont des devoirs impératifs et vivent par défaut sous un régime de communauté, et la loi protège leur logement familial. De plus, le conjoint survivant hérite de plein droit. Le PACS crée au contraire un cadre plus léger et plus facile à défaire, où la plupart de ces protections existent seulement si les partenaires les prévoient par une clause ou un testament." } },
+          { "@type": "Question", "name": "Quelle est la vraie différence entre le PACS et le mariage ?", "acceptedAnswer": { "@type": "Answer", "text": "Le mariage crée un statut complet et protecteur. Les époux ont des devoirs impératifs et vivent par défaut sous un régime de communauté, et la loi protège leur logement familial. De plus, le conjoint survivant hérite de plein droit. Le PACS crée au contraire un cadre plus léger et plus facile à défaire. Le partenaire survivant n'hérite que si un testament le prévoit, et aucune règle n'empêche le propriétaire du logement de le vendre seul." } },
           { "@type": "Question", "name": "Un partenaire pacsé hérite-t-il automatiquement de l'autre ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Le partenaire de PACS n'a aucune vocation successorale légale, c'est-à-dire aucun droit d'hériter prévu par la loi, contrairement au conjoint marié. Sans testament, il n'hérite donc de rien, même après des années de vie commune. En revanche, il reçoit une part de la succession si le défunt l'a expressément prévu par testament." } },
-          { "@type": "Question", "name": "Le PACS protège-t-il le logement familial comme le mariage ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. L'article 215 du code civil interdit à un époux de vendre ou d'hypothéquer seul le logement de la famille sans l'accord de son conjoint. En revanche, aucune règle équivalente n'existe pour le PACS. Un partenaire propriétaire peut donc en principe vendre ou hypothéquer seul le logement commun." } },
-          { "@type": "Question", "name": "Comment rompre un PACS, et est-ce plus simple qu'un divorce ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui, nettement. Le PACS se rompt par une simple déclaration conjointe, ou par la décision d'un seul partenaire, qu'un commissaire de justice remet officiellement à l'autre, sans juge dans la majorité des cas. Le divorce suit une procédure judiciaire ou notariée bien plus lourde, sauf accord total des époux sur tout." } }
+          { "@type": "Question", "name": "Le PACS protège-t-il le logement familial comme le mariage ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. L'article 215 du code civil interdit à un époux de vendre ou d'hypothéquer seul le logement de la famille sans l'accord de son conjoint. En revanche, aucune règle équivalente n'existe pour le PACS. Un partenaire propriétaire peut donc en principe vendre ou hypothéquer seul le logement du couple." } },
+          { "@type": "Question", "name": "Comment rompre un PACS, et est-ce plus simple qu'un divorce ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui, nettement. Le PACS se rompt par une simple déclaration conjointe, ou par la décision d'un seul partenaire, qu'un commissaire de justice remet officiellement à l'autre. Aucun juge n'intervient pour rompre, mais un juge peut trancher un désaccord sur le partage. Le divorce est en revanche bien plus lourd. En effet, même quand les époux sont d'accord sur tout, chacun doit avoir son avocat et la convention est déposée chez un notaire." } }
         ]
       }
     ]
@@ -111,6 +111,18 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
     <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
   <link rel="stylesheet" href="assets/style.css?v=13c8d35c">
+  <style id="typographie-page">
+    /* Typographie de la page (29/12/2026). Paragraphes en Hanken Grotesk, 18 px sur téléphone et 19 px sur ordinateur, titres en Spectral avec 1 px de plus que le gabarit, notions en bleu lisible dans les deux modes. Le bloc d'offre du haut garde son style d'origine. */
+    main .prose, main .accordion__body { font-family: var(--font-body); font-size: 1.125rem; }
+    main .prose h2 { font-size: clamp(calc(1.5rem + 1px), calc(3vw + 1px), calc(1.95rem + 1px)); }
+    main .prose h3 { font-size: calc(1.3rem + 1px); }
+    main .prose h4 { font-size: calc(1.1rem + 1px); }
+    main .article-hero__title { font-size: clamp(calc(2rem + 1px), calc(4.6vw + 1px), calc(3rem + 1px)); }
+    main strong.notion { color: var(--accent-soft); }
+    @media (min-width: 768px) {
+      main .prose, main .accordion__body { font-size: 1.1875rem; }
+    }
+  </style>
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
   <script>
@@ -411,9 +423,9 @@
         <div class="post-meta">
           <span class="post-meta__cat">Droit de la famille · L1</span>
           <span class="post-meta__dot"></span>
-          <span>9 min de lecture</span>
+          <span>16 min de lecture</span>
           <span class="post-meta__dot"></span>
-          <span>Mis à jour le 10 septembre 2026</span>
+          <span>Mis à jour le 29 décembre 2026</span>
         </div>
         <h1 class="article-hero__title">PACS et mariage, les vraies différences</h1>
         <p class="article-hero__standfirst">Le PACS ressemble à un mariage plus simple, mais il donne beaucoup moins de droits sur la succession, le logement et la rupture. Ces différences reviennent souvent en cas pratique, et elles ont des conséquences lourdes pour un couple dans la vie réelle, surtout au décès de l'un des partenaires.</p>
@@ -442,7 +454,7 @@
             <li><a href="#logement">La protection du logement familial</a></li>
             <li><a href="#deces">La succession, la différence la plus lourde</a></li>
             <li><a href="#rupture">Rompre, le divorce et la dissolution du PACS</a></li>
-            <li><a href="#copie">Utiliser cette distinction en cas pratique</a></li>
+            <li><a href="#copie">Comment utiliser la différence entre PACS et mariage dans une copie</a></li>
             <li><a href="#erreurs">Les erreurs à éviter</a></li>
             <li><a href="#faq">Questions fréquentes</a></li>
           </ol>
@@ -457,7 +469,7 @@
 
           <div class="key-callout">
             <div class="key-callout__label"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg>À retenir</div>
-            <p>La vocation légale à hériter, c'est le droit d'hériter que la loi donne. Un partenaire pacsé n'a <strong>aucune vocation légale à hériter</strong> de l'autre. Un conjoint marié, lui, hérite automatiquement. C'est la différence la plus lourde de conséquences, en copie comme dans la vie, donc il faut la vérifier en premier dans tout cas pratique qui met en scène un couple non marié.</p>
+            <p>La vocation légale à hériter, c'est le droit d'hériter que la loi donne. Un partenaire pacsé n'a <strong>aucune vocation légale à hériter</strong> de l'autre. Un conjoint marié hérite en revanche sans avoir besoin d'un testament. C'est la différence la plus lourde de conséquences, en copie comme dans la vie, donc il faut la vérifier en premier dans tout cas pratique qui met en scène un couple non marié.</p>
           </div>
 
         </div>
@@ -498,14 +510,24 @@
               <td style="padding:12px 14px" role="cell">Communauté réduite aux acquêts, les biens achetés pendant le mariage appartiennent aux deux époux (<span class="reference-texte">art. 1400</span> et s. <span class="reference-texte">C. civ.</span>)</td>
             </tr>
             <tr style="border-top:1px solid var(--border); background:var(--slate-100)" role="row">
-              <td style="padding:12px 14px; font-weight:700" role="rowheader">Héritage sans testament</td>
-              <td style="padding:12px 14px" role="cell">Aucun droit automatique, le partenaire pacsé n'hérite que si un testament le prévoit, avec seulement un an de jouissance gratuite du logement commun (<span class="reference-texte">art. 515-6 C. civ.</span>)</td>
-              <td style="padding:12px 14px" role="cell">Le conjoint est héritier légal, sa part dépend des enfants ou des parents encore en vie (<span class="reference-texte">art. 731</span> et s. <span class="reference-texte">C. civ.</span>)</td>
+              <td style="padding:12px 14px; font-weight:700" role="rowheader">Logement du couple</td>
+              <td style="padding:12px 14px" role="cell">Le partenaire propriétaire peut en principe le vendre seul. Le bail appartient aux deux seulement s'ils le demandent ensemble (<span class="reference-texte">art.&nbsp;1751 C.&nbsp;civ.</span>)</td>
+              <td style="padding:12px 14px" role="cell">Il faut l'accord des deux époux pour vendre le logement de la famille, même s'il appartient à un seul (<span class="reference-texte">art.&nbsp;215, al.&nbsp;3, C.&nbsp;civ.</span>)</td>
             </tr>
             <tr style="border-top:1px solid var(--border)" role="row">
+              <td style="padding:12px 14px; font-weight:700" role="rowheader">Héritage sans testament</td>
+              <td style="padding:12px 14px" role="cell">Aucun droit d'hériter. Le survivant occupe pourtant gratuitement pendant un an le logement qui appartenait aux partenaires ou au seul défunt, sauf testament contraire (<span class="reference-texte">art.&nbsp;515-6 C.&nbsp;civ.</span>)</td>
+              <td style="padding:12px 14px" role="cell">Le conjoint est héritier légal, sa part dépend des enfants ou des parents encore en vie (<span class="reference-texte">art.&nbsp;731</span> et s. <span class="reference-texte">C.&nbsp;civ.</span>)</td>
+            </tr>
+            <tr style="border-top:1px solid var(--border); background:var(--slate-100)" role="row">
               <td style="padding:12px 14px; font-weight:700" role="rowheader">Droits de succession</td>
-              <td style="padding:12px 14px" role="cell">Exonération totale des droits de succession, comme pour le mariage (<span class="reference-texte">art. 796-0 bis</span> CGI)</td>
-              <td style="padding:12px 14px" role="cell">Exonération totale des droits de succession, comme pour le PACS (<span class="reference-texte">art. 796-0 bis</span> CGI)</td>
+              <td style="padding:12px 14px" role="cell">Exonération totale des droits de succession, comme pour le mariage (<span class="reference-texte">art.&nbsp;796-0 bis</span> CGI)</td>
+              <td style="padding:12px 14px" role="cell">Exonération totale des droits de succession, comme pour le PACS (<span class="reference-texte">art.&nbsp;796-0 bis</span> CGI)</td>
+            </tr>
+            <tr style="border-top:1px solid var(--border)" role="row">
+              <td style="padding:12px 14px; font-weight:700" role="rowheader">Pension de réversion</td>
+              <td style="padding:12px 14px" role="cell">Aucun droit (<span class="reference-arret">Cass. 2e civ., 23&nbsp;janv.&nbsp;2014</span>)</td>
+              <td style="padding:12px 14px" role="cell">Le conjoint survivant peut recevoir une partie de la retraite du défunt</td>
             </tr>
             <tr style="border-top:1px solid var(--border); background:var(--slate-100)" role="row">
               <td style="padding:12px 14px; font-weight:700" role="rowheader">Formalités de rupture</td>
@@ -514,8 +536,18 @@
             </tr>
             <tr style="border-top:1px solid var(--border)" role="row">
               <td style="padding:12px 14px; font-weight:700" role="rowheader">Devoir de fidélité</td>
-              <td style="padding:12px 14px" role="cell">Aucun devoir de fidélité dans les textes, la loi impose seulement la vie commune et l'aide mutuelle (<span class="reference-texte">art. 515-4 C. civ.</span>). Des cours d'appel (Montpellier, 2011, Rennes, 5 mai 2015) ont jugé que l'infidélité seule n'ouvre pas droit à des dommages-intérêts entre partenaires pacsés</td>
-              <td style="padding:12px 14px" role="cell">Devoir de fidélité explicite entre les époux (<span class="reference-texte">art. 212 C. civ.</span>)</td>
+              <td style="padding:12px 14px" role="cell">La loi n'en prévoit aucun. Elle impose la vie commune, l'aide matérielle et l'assistance (<span class="reference-texte">art.&nbsp;515-4 C.&nbsp;civ.</span>)</td>
+              <td style="padding:12px 14px" role="cell">Devoir de fidélité explicite entre les époux (<span class="reference-texte">art.&nbsp;212 C.&nbsp;civ.</span>)</td>
+            </tr>
+            <tr style="border-top:1px solid var(--border); background:var(--slate-100)" role="row">
+              <td style="padding:12px 14px; font-weight:700" role="rowheader">Nom</td>
+              <td style="padding:12px 14px" role="cell">Aucun effet sur le nom des partenaires</td>
+              <td style="padding:12px 14px" role="cell">Chaque époux peut porter le nom de l'autre à titre d'usage (<span class="reference-texte">art.&nbsp;225-1 C.&nbsp;civ.</span>)</td>
+            </tr>
+            <tr style="border-top:1px solid var(--border)" role="row">
+              <td style="padding:12px 14px; font-weight:700" role="rowheader">Enfant né pendant l'union</td>
+              <td style="padding:12px 14px" role="cell">La loi ne présume pas que le partenaire est le père, il doit reconnaître l'enfant</td>
+              <td style="padding:12px 14px" role="cell">Le mari est présumé père de l'enfant conçu ou né pendant le mariage (<span class="reference-texte">art.&nbsp;312 C.&nbsp;civ.</span>)</td>
             </tr>
           </tbody>
         </table>
@@ -527,57 +559,57 @@
       <div class="container container--narrow">
         <div class="prose">
 
-          <!-- vague2:encart-produit -->
-<div class="article-produit-inline" data-emplacement="milieu-fiche">
-  <img class="article-produit-inline__thumb" src="assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp" width="60" height="80" alt="Aperçu de la fiche complète Droit de la famille L1" loading="lazy">
-  <div class="article-produit-inline__body">
-    <p class="article-produit-inline__label">Fiche complète</p>
-    <p class="article-produit-inline__title">Droit de la famille L1</p>
-    <p class="article-produit-inline__meta">Tout le cours en PDF, dont les chapitres sur le mariage et le PACS · <strong>14,99 €</strong></p>
-  </div>
-  <div class="article-produit-inline__actions">
-    <a class="btn btn--primary" href="droit-de-la-famille-l1.html#offre">Voir la fiche de droit de la famille →</a>
-  </div>
-</div>
-
           <h2 id="formation">Se marier ou se pacser, une différence de départ</h2>
-          <p>Le mariage se célèbre devant un officier d'état civil, en général le maire ou l'un de ses adjoints. Publier les bans, c'est afficher le projet de mariage. Avant la cérémonie, la mairie publie les bans. Les <span class="reference-texte">articles 143</span> et suivants du <span class="reference-texte">code civil</span> fixent aussi des conditions précises. Les deux époux doivent notamment avoir l'âge requis et donner un consentement libre. L'alliance est le lien créé par un mariage avec la famille de l'époux. De plus, ils ne doivent pas avoir entre eux un lien de parenté ou d'alliance trop proche. Enfin, aucun des deux ne doit être encore engagé dans un mariage antérieur qui n'a pas été dissous.</p>
-          <p>Le mariage est donc un acte solennel, entouré de formalités. Si l'une de ces conditions manque, le mariage peut être annulé selon des règles propres au mariage. C'est le cas d'un mineur qui se marie avant l'âge légal. D'ailleurs, la page sur la <a href="la-capacite-juridique-des-mineurs.html">capacité juridique du mineur</a> détaille cette situation.</p>
-          <p>Le PACS se forme beaucoup plus simplement. Les partenaires signent une convention et la font enregistrer, en mairie depuis la réforme de 2017, ou devant un notaire, sans cérémonie ni délai de réflexion.</p>
-          <p>Les conditions de fond, qui portent sur les partenaires eux-mêmes, restent proches de celles du mariage. Les deux partenaires doivent ainsi être majeurs et sans lien de parenté ou d'alliance trop proche, et aucun ne doit être déjà marié ou pacsé.</p>
-          <p>Mais la procédure se limite à la signature et à l'enregistrement de la convention. On retrouve cet écart dans tout le reste du régime. En effet, le PACS reste un contrat souple, alors que le mariage impose un statut protecteur.</p>
+          <p>Le mariage se célèbre devant un officier de l'état civil, en général le maire ou l'un de ses adjoints. Avant la cérémonie, la mairie affiche le projet de mariage. Cette annonce s'appelle la publication des bans. Les formalités ne suffisent pourtant pas, car les futurs époux doivent aussi remplir des conditions qui portent sur eux-mêmes (<span class="reference-texte">art.&nbsp;143</span> et s. <span class="reference-texte">C.&nbsp;civ.</span>).</p>
+          <ul>
+            <li><strong class="notion">L'âge.</strong> Chacun doit avoir au moins dix-huit ans, sauf <strong>dispense du procureur de la République</strong> pour un motif grave (<span class="reference-texte">art.&nbsp;144 et 145 C.&nbsp;civ.</span>). Le mineur qui obtient cette dispense a aussi besoin du consentement de ses parents (<span class="reference-texte">art.&nbsp;148</span>).</li>
+            <li><strong class="notion">Le consentement.</strong> Chacun doit vouloir le mariage et y consentir librement, sans erreur ni violence (<span class="reference-texte">art.&nbsp;146 et 180 C.&nbsp;civ.</span>).</li>
+            <li><strong class="notion">Le célibat.</strong> Une personne déjà mariée ne peut pas se remarier <strong>tant que ce mariage n'est pas dissous</strong> (<span class="reference-texte">art.&nbsp;147 C.&nbsp;civ.</span>).</li>
+            <li><strong class="notion">La parenté.</strong> Les futurs époux ne doivent pas être de trop proches parents, par exemple frère et sœur (<span class="reference-texte">art.&nbsp;161</span> et s. <span class="reference-texte">C.&nbsp;civ.</span>). L'interdiction vise aussi certains membres de la famille du conjoint, que la loi appelle des alliés. Un homme ne peut donc pas épouser l'ancienne femme de son fils. Le Président de la République peut accorder une dispense, pour des raisons graves, seulement si ce fils est mort (<span class="reference-texte">art.&nbsp;164</span>).</li>
+          </ul>
+          <p>Si l'une de ces conditions manque, le mariage peut être annulé. C'est le cas d'un mineur qui se marie sans dispense. La page sur la <a href="la-capacite-juridique-des-mineurs.html">capacité juridique du mineur</a> détaille cette situation.</p>
+          <p>Le PACS est un contrat que deux personnes majeures, de sexe différent ou de même sexe, concluent pour organiser leur vie commune (<span class="reference-texte">art.&nbsp;515-1 C.&nbsp;civ.</span>). Les partenaires signent une convention, puis la font enregistrer en mairie, depuis la réforme de 2017, ou par un notaire (<span class="reference-texte">art.&nbsp;515-3</span>). Il n'y a ni cérémonie ni bans. Entre les partenaires, le PACS produit effet dès son enregistrement. Une mention est ensuite portée en marge des actes de naissance, et le PACS devient alors <strong>opposable aux tiers</strong>. Les personnes extérieures au couple doivent donc en tenir compte (<span class="reference-texte">art.&nbsp;515-3-1</span>).</p>
+          <p>Les conditions du PACS ressemblent à celles du mariage, mais aucune dispense n'existe, ni pour l'âge ni pour les liens de famille. <strong>Un mineur ne peut donc pas se pacser</strong>, y compris s'il est émancipé. Les partenaires ne doivent pas être proches parents ou alliés, et aucun ne doit déjà être marié ou pacsé (<span class="reference-texte">art.&nbsp;515-2</span>). Des cousins germains peuvent en revanche se pacser, comme ils peuvent se marier.</p>
 
           <h2 id="devoirs">Les devoirs entre partenaires, un écart voulu par la loi</h2>
-          <p>Le mariage impose aux époux une série de devoirs personnels énumérés à l'<span class="reference-texte">article 212 du code civil</span>, à savoir la fidélité et le secours, mais aussi l'assistance et le respect. Ces devoirs sont impératifs. Aucun époux ne peut s'en libérer par une convention, et un manquement grave à ces devoirs peut justifier un divorce pour faute.</p>
-          <p>Le PACS, lui, impose surtout une vie commune, ainsi qu'une aide matérielle et une assistance réciproques (<span class="reference-texte">art. 515-4 du code civil</span>). Certaines décisions ont déduit de cette obligation de vie commune une forme de devoir de fidélité. Les cours d'appel refusent pourtant d'accorder des dommages-intérêts pour la seule infidélité d'un partenaire, comme le rappelle le tableau plus haut.</p>
-          <p>De même, le devoir de secours du mariage reste impératif, alors que les partenaires de PACS peuvent fixer eux-mêmes, dans leur convention, les modalités de leur aide matérielle.</p>
+          <p>Le mariage impose aux époux une série de devoirs personnels énumérés à l'<span class="reference-texte">article&nbsp;212 du code civil</span>, à savoir la fidélité et le secours, mais aussi l'assistance et le respect. Les époux s'obligent en plus à une communauté de vie (<span class="reference-texte">art.&nbsp;215, al.&nbsp;1</span>). Depuis le 25&nbsp;décembre&nbsp;2026, ce même article précise que cette communauté de vie ne crée aucune obligation d'avoir des relations sexuelles (loi du 23&nbsp;décembre&nbsp;2026).</p>
+          <p>Ces devoirs sont impératifs, donc <strong>aucune convention ne permet de s'en libérer</strong>, et un manquement grave peut justifier un divorce pour faute. La Cour de cassation a ainsi approuvé le divorce aux torts d'une épouse dont les messages montraient qu'elle cherchait des relations avec d'autres hommes (<a href="arret-fidelite-divorce-faute-2014-explique.html"><span class="reference-arret">Cass. 1re civ., 30&nbsp;avr.&nbsp;2014</span></a>).</p>
+          <p>Le PACS, lui, impose une vie commune, ainsi qu'une aide matérielle et une assistance réciproques (<span class="reference-texte">art.&nbsp;515-4 du code civil</span>). La vie commune suppose une résidence commune et une vie de couple, comme l'a précisé le Conseil constitutionnel (<span class="reference-arret">C.&nbsp;constit., 9&nbsp;nov.&nbsp;1999</span>). En revanche, <strong>la loi ne mentionne aucun devoir de fidélité</strong>.</p>
+          <p>La question reste pourtant discutée, car le PACS est un contrat et les contractants doivent être loyaux. Certains juges du fond ont ainsi voulu déduire un devoir de fidélité du devoir de vie commune. La majorité des auteurs considèrent cependant que la fidélité reste un devoir propre au mariage.</p>
+          <p>Sur l'aide matérielle, les deux statuts se rapprochent. Aucun époux ne peut renoncer au devoir de secours, et les partenaires doivent eux aussi s'aider matériellement. Ils peuvent fixer la façon de le faire dans leur convention, <strong>sans pouvoir supprimer cette aide</strong>.</p>
 
           <h2 id="biens">Le régime des biens, communauté contre séparation</h2>
-          <p>Un couple qui se marie sans contrat de mariage est automatiquement soumis au régime légal, <a href="le-regime-matrimonial-legal.html">la communauté réduite aux acquêts</a> (<span class="reference-texte">art. 1400</span> et s. du <span class="reference-texte">code civil</span>). Les acquêts sont les biens acquis pendant le mariage. Chaque époux garde donc ses biens antérieurs au mariage. <span class="suite-raisonnement">En revanche, tout ce qu'il acquiert pendant le mariage, y compris ses gains et salaires, devient un bien commun aux deux époux.</span></p>
-          <p>Le PACS fonctionne à l'inverse. Le régime légal est la <strong>séparation de biens</strong> (<span class="reference-texte">art. 515-5 du code civil</span>). Chaque partenaire reste donc propriétaire de ce qu'il achète en son nom pendant le PACS.</p>
-          <p>Les partenaires peuvent choisir, dans leur convention, de placer leurs achats sous le régime de l'indivision (<span class="reference-texte">art. 515-5-1</span>). Dans ce cas, ils en deviennent propriétaires à deux, chacun pour moitié. Ce régime s'applique pourtant seulement s'ils l'ont choisi.</p>
-          <p>Un partenaire pacsé qui achète seul un meuble ou une voiture en reste seul propriétaire, alors que le même achat, fait par un époux, devient le plus souvent un bien commun. C'est une confusion fréquente en cas pratique, surtout quand l'énoncé ne précise pas le régime choisi.</p>
+          <p>Un couple qui se marie sans contrat de mariage est automatiquement soumis au régime légal, <a href="le-regime-matrimonial-legal.html">la communauté réduite aux acquêts</a> (<span class="reference-texte">art.&nbsp;1400</span> et s. du <span class="reference-texte">code civil</span>). Chaque époux garde les biens qu'il avait avant le mariage, <strong>ainsi que ceux qu'il reçoit ensuite par succession ou donation</strong> (<span class="reference-texte">art.&nbsp;1405</span>). En revanche, les salaires des deux époux et les biens achetés pendant le mariage deviennent en principe des biens communs, que l'on appelle les acquêts. Un bien acheté avec l'argent d'un héritage peut toutefois rester propre à un époux, quand l'acte d'achat le déclare (<span class="reference-texte">art.&nbsp;1434</span>).</p>
+          <p>Le PACS fonctionne à l'inverse. Le régime légal est la <strong>séparation de biens</strong> (<span class="reference-texte">art.&nbsp;515-5 du code civil</span>). Chaque partenaire reste donc propriétaire de ce qu'il achète en son nom pendant le PACS. Quand personne ne peut prouver qu'un bien appartient à un seul des deux, la loi considère qu'il appartient à chacun pour moitié.</p>
+          <p>L'indivision est la situation de plusieurs personnes propriétaires d'un même bien. Les partenaires peuvent choisir, dans leur convention, de placer leurs achats sous le régime de l'indivision (<span class="reference-texte">art. 515-5-1</span>). Dans ce cas, chaque bien acheté appartient aux deux pour moitié, <strong>y compris quand l'un a payé davantage</strong>. Certains biens restent toutefois personnels, par exemple ceux payés avec l'argent d'un héritage quand l'acte d'achat le mentionne (<span class="reference-texte">art.&nbsp;515-5-2</span>).</p>
+          <p>Sans choix de l'indivision, un partenaire pacsé qui achète seul un meuble ou une voiture en reste seul propriétaire, alors que le même achat, fait par un époux marié sans contrat, devient le plus souvent un bien commun. C'est une confusion fréquente en cas pratique, surtout quand l'énoncé ne précise pas le régime choisi.</p>
 
-          <h2 id="logement">La protection du logement familial, absente du PACS</h2>
-          <p>L'<span class="reference-texte">article 215, alinéa 3, du code civil</span> interdit à un époux de disposer seul des droits par lesquels est assuré le logement de la famille. Disposer d'un droit, c'est accomplir un acte grave qui peut le faire perdre, comme une vente. Cette interdiction s'applique que le logement appartienne à cet époux seul ou aux deux époux.</p>
-          <p>Si un époux vend le logement familial sans l'accord de l'autre, l'époux qui n'a pas donné son accord peut donc demander l'annulation de la vente. Hypothéquer un logement, c'est le donner en garantie d'un prêt. Il en va de même si le premier l'hypothèque ou s'il résilie le bail. C'est une des protections les plus fortes du droit de la famille, pensée pour empêcher qu'un conjoint mette l'autre à la rue du jour au lendemain.</p>
-          <p>Aucune règle équivalente ne protège le logement d'un couple pacsé. Si l'appartement appartient à un seul partenaire, il peut <strong>en principe le vendre ou l'hypothéquer seul</strong>, sans que l'autre ait un droit de regard comparable à celui d'un époux. La seule protection qui rapproche les deux statuts concerne le bail locatif.</p>
+          <h2 id="logement">La protection du logement familial, plus forte dans le mariage</h2>
+          <p>L'<span class="reference-texte">article&nbsp;215, alinéa&nbsp;3, du code civil</span> interdit à un époux de disposer seul des droits par lesquels est assuré le logement de la famille. Disposer d'un droit, c'est accomplir un acte grave qui peut le faire perdre, comme une vente. Un époux ne peut donc pas vendre ce logement seul, même quand il en est l'unique propriétaire. Cette interdiction s'étend aussi aux meubles qui garnissent le logement, mais <strong>une résidence secondaire n'est pas protégée</strong> (<span class="reference-arret">Cass. 1re&nbsp;civ., 19&nbsp;oct.&nbsp;1999</span>).</p>
+          <p>Hypothéquer un logement, c'est le donner en garantie d'un prêt. Un époux ne peut pas non plus hypothéquer le logement de la famille ni en résilier le bail sans l'accord de l'autre. S'il le fait quand même, <strong>l'autre époux peut alors demander l'annulation</strong> de l'acte. Il dispose toutefois d'un an seulement à partir du jour où il a connu cet acte, et il ne peut plus agir plus d'un an après la fin du régime matrimonial. C'est une des protections les plus fortes du droit de la famille, pensée pour empêcher qu'un conjoint mette l'autre à la rue du jour au lendemain.</p>
+          <p>Aucune règle équivalente ne protège le logement d'un couple pacsé. Si l'appartement appartient à un seul partenaire, il peut <strong>en principe le vendre ou l'hypothéquer seul</strong>, sans que l'autre ait un droit de regard comparable à celui d'un époux. Pendant la vie commune, c'est surtout sur le bail que les deux statuts se rapprochent.</p>
           <p>Être cotitulaire du bail, c'est être locataire au même titre que l'autre. Un partenaire de PACS peut devenir cotitulaire du bail. Mais il faut que les deux partenaires le demandent ensemble. Pour les époux, en revanche, la cotitularité est automatique (<span class="reference-texte">art. 1751 du code civil</span>).</p>
 
           <h2 id="deces">La succession, la différence la plus lourde</h2>
-          <p>Imagine Camille et Nassim, pacsés depuis douze ans et propriétaires ensemble de leur appartement.</p>
-          <p>Nassim meurt soudainement sans avoir rédigé de testament. Nassim avait aussi des biens à son seul nom, un compte d'épargne et une voiture. Camille n'hérite <strong>d'aucun de ces biens</strong>.</p>
-          <p>Ces biens reviennent aux parents de Nassim ou à ses frères et sœurs, selon l'ordre des héritiers fixé par la loi. En effet, le partenaire de PACS n'a aucun droit d'hériter prévu par la loi, alors que le conjoint marié en a un.</p>
-          <p>Un conjoint marié, à l'inverse, hérite automatiquement d'une part de la succession, calculée selon les héritiers en présence. En présence d'enfants communs, il reçoit l'usufruit de la totalité des biens, ou le quart en pleine propriété s'il préfère. L'usufruit est le droit d'utiliser les biens et d'en toucher les revenus, sans en être propriétaire.</p>
-          <p>En l'absence de descendants et d'ascendants, il peut recueillir la totalité de la succession (<span class="reference-texte">art. 756</span> et suivants du <span class="reference-texte">code civil</span>). Un légataire, c'est la personne qu'un testament désigne comme bénéficiaire d'une partie des biens. Pour qu'un partenaire pacsé hérite, il faut donc un testament qui le désigne comme légataire. La quotité disponible, c'est la part des biens dont le défunt peut disposer librement quand il a des enfants. Le testament ne peut pas dépasser la quotité disponible.</p>
-          <p>Le testament est la seule façon de protéger un partenaire de PACS en cas de décès, et beaucoup de couples l'oublient. L’article sur <a href="le-testament-et-la-reserve-hereditaire.html">le testament et la réserve héréditaire</a> détaille ce mécanisme, ainsi que la réserve qui protège les enfants.</p>
-          <p>La loi compense un peu cette absence de vocation légale. Le partenaire survivant bénéficie d'une jouissance gratuite et temporaire, pendant un an, du logement commun (<span class="reference-texte">art. 515-6 du code civil</span>).</p>
-          <p>Le conjoint marié possède aussi ce droit automatiquement (<span class="reference-texte">art. 763</span>), mais avec une option en plus. Il peut le transformer en droit d'habitation viager, qui dure jusqu'à sa propre mort, s'il le réclame dans l'année du décès (<span class="reference-texte">art. 764</span> et suivants).</p>
-          <p>En cas pratique, un partenaire pacsé survivant peut donc rester gratuitement un an dans le logement qui appartenait au défunt, alors qu'un conjoint marié peut y rester jusqu'à sa mort s'il le demande à temps.</p>
-          <p>Sur le plan fiscal, ce que le partenaire reçoit par testament échappe aux droits de succession, exactement comme pour un conjoint (<span class="reference-texte">art. 796-0 bis du code général des impôts</span>). Les droits de succession sont l'impôt payé sur ce qu'on hérite. De plus, les donations faites entre partenaires pendant leur vie commune bénéficient d'un abattement de 80 724 €, renouvelable tous les quinze ans (<span class="reference-texte">art. 790</span> F du CGI). Un abattement est en effet la part de la donation sur laquelle on ne paie pas d'impôt.</p>
+          <p>Imagine Joanna et Merwan, pacsés depuis douze ans. Ils ont acheté leur appartement à deux, chacun pour moitié.</p>
+          <p>Merwan meurt soudainement sans avoir rédigé de testament, et il n'avait pas d'enfant. Il possédait aussi un compte d'épargne et une voiture à son seul nom. Joanna garde sa propre moitié de l'appartement, mais elle n'hérite <strong>d'aucun des biens de Merwan</strong>.</p>
+          <p>En effet, le partenaire de PACS n'a aucun droit d'hériter prévu par la loi, alors que le conjoint marié en a un. Tout ce que possédait Merwan revient donc à sa famille, par exemple à ses parents ou à ses frères et sœurs, y compris sa moitié de l'appartement. La loi fixe l'ordre de ces héritiers.</p>
+          <p>Pour comprendre la part d'un conjoint marié, il faut connaître l'<strong class="notion">usufruit</strong>. C'est le droit d'utiliser un bien et d'en toucher les revenus sans en être propriétaire. La part du conjoint dépend d'abord des enfants. Quand tous les enfants du défunt sont aussi ceux du conjoint, celui-ci choisit entre <strong>l'usufruit de tous les biens et la propriété d'un quart</strong>. En revanche, quand le défunt a eu un enfant avec une autre personne, le conjoint reçoit seulement un quart en propriété (<span class="reference-texte">art.&nbsp;757 C.&nbsp;civ.</span>).</p>
+          <p>Sans enfant ni petit-enfant, la loi donne la moitié de la succession au conjoint et un quart à chacun des deux parents du défunt (<span class="reference-texte">art.&nbsp;757-1</span>). Quand un seul de ces parents est encore vivant, le conjoint reçoit alors les trois quarts. Il reçoit en principe toute la succession quand les deux sont morts (<span class="reference-texte">art.&nbsp;757-2</span>). Les frères et sœurs du défunt peuvent toutefois reprendre la moitié des biens que celui-ci avait reçus de ses parents ou grands-parents par héritage ou donation, quand ces biens sont encore dans la succession (<span class="reference-texte">art.&nbsp;757-3</span>).</p>
+          <p>Un légataire, c'est la personne qu'un testament désigne pour recevoir des biens. Joanna aurait donc reçu des biens de Merwan seulement avec un testament qui la désigne comme légataire. Comme Merwan n'avait pas d'enfant, ce testament aurait en principe pu lui laisser tous ses biens.</p>
+          <p>La quotité disponible, c'est la part des biens dont une personne peut disposer librement quand elle a des enfants. Avec un seul enfant, cette part est de la moitié. Elle tombe au tiers avec deux enfants, puis au quart à partir de trois (<span class="reference-texte">art.&nbsp;913</span>). Quand le testament donne davantage, les enfants peuvent toutefois faire réduire ce que reçoit le partenaire (<span class="reference-texte">art.&nbsp;920</span>). Enfin, le testament le plus simple est écrit en entier, daté et signé de la main de celui qui le fait (<span class="reference-texte">art.&nbsp;970</span>).</p>
+          <p>L’article sur <a href="le-testament-et-la-reserve-hereditaire.html">le testament et la réserve héréditaire</a> explique aussi la réserve, la part que la loi garde d'abord aux enfants.</p>
+          <p>La loi compense un peu cette absence de droit d'hériter. Le partenaire survivant occupe gratuitement pendant un an le logement qui était sa résidence principale au jour du décès, quand ce logement appartenait aux deux partenaires ou au seul défunt (<span class="reference-texte">art.&nbsp;515-6 et 763 C.&nbsp;civ.</span>). <strong>Le défunt peut toutefois lui retirer ce droit par testament.</strong></p>
+          <p>L'indemnité d'occupation est la somme due par une personne qui occupe seule un bien appartenant aussi à d'autres. La succession rembourse au survivant, pendant un an, son loyer quand le logement était loué, ou cette indemnité quand le défunt possédait le logement avec d'autres personnes que son partenaire (<span class="reference-texte">art.&nbsp;763</span>). Joanna n'est pas dans ce cas, car l'appartement appartenait seulement à elle et à Merwan. Elle l'occupe donc gratuitement pendant un an.</p>
+          <p>Le conjoint marié a le même droit d'un an, mais le défunt ne peut pas le lui retirer (<span class="reference-texte">art.&nbsp;763</span>). Le conjoint qui y vivait peut en plus demander à <strong>habiter le logement jusqu'à sa mort</strong>, si ce logement appartenait aux époux ou au seul défunt. Il a un an après le décès pour le demander (<span class="reference-texte">art.&nbsp;764 et 765-1</span>). Le défunt peut cependant écarter ce second droit par un testament reçu par un notaire. Quand le conjoint l'obtient, la valeur de ce droit se retire de sa part d'héritage (<span class="reference-texte">art.&nbsp;765</span>).</p>
+          <p>Quand le couple louait son logement au nom du défunt, le bail continue au profit du partenaire de PACS (<span class="reference-texte">art.&nbsp;14 de la loi du 6&nbsp;juillet&nbsp;1989</span>). L'article sur <a href="bail-deces-locataire-heritiers.html">le bail à la mort du locataire</a> explique cette règle.</p>
+          <p>Comme Joanna possédait déjà une moitié de l'appartement, elle peut aussi demander à le recevoir en entier au moment du partage, en payant aux héritiers la valeur de leur part. Cette demande s'appelle l'<strong class="notion">attribution préférentielle</strong>. Elle est acceptée de droit quand le défunt l'a expressément prévue par testament (<span class="reference-texte">art.&nbsp;515-6 C.&nbsp;civ.</span>).</p>
+          <p>La <strong class="notion">pension de réversion</strong> est une partie de la retraite du défunt versée au survivant. Le partenaire de PACS n'y a pas droit non plus. La Cour de cassation a rejeté la demande d'une femme qui jugeait cette règle discriminatoire, car le couple avait librement choisi le PACS (<span class="reference-arret">Cass. 2e&nbsp;civ., 23&nbsp;janv.&nbsp;2014</span>).</p>
+          <p>Sur le plan fiscal, ce que le partenaire reçoit par testament échappe aux droits de succession, exactement comme pour un conjoint (<span class="reference-texte">art. 796-0 bis du code général des impôts</span>). Les droits de succession sont l'impôt payé sur ce qu'on hérite.</p>
+          <p>De plus, les donations entre partenaires bénéficient du même abattement que les donations entre époux, soit 80&nbsp;724&nbsp;€ renouvelables tous les quinze ans (<span class="reference-texte">art.&nbsp;790&nbsp;E et 790&nbsp;F du CGI</span>). Un abattement est la part de la donation sur laquelle on ne paie pas d'impôt. Le partenaire perd toutefois cet avantage quand le PACS prend fin l'année de sa conclusion ou l'année suivante, sauf si les partenaires se marient ou si l'un d'eux meurt.</p>
           <p>Mais ces deux avantages fiscaux supposent un testament ou une donation faits à l'avance. Ils allègent l'impôt, sans créer de droit d'hériter.</p>
-          <p>Tout ce raisonnement suppose un décès établi sans discussion possible. La question se complique quand un conjoint cesse simplement de donner des nouvelles ou disparaît dans des circonstances qui rendent sa mort incertaine.</p>
-          <p>Le droit prévoit alors deux étapes, la présomption d'absence puis la déclaration d'absence. Le mariage prend fin seulement avec la déclaration d'absence, donc bien après les dernières nouvelles. Tu retrouves ce mécanisme et ses effets sur le mariage dans l’article sur <a href="absence-disparition-droit-des-personnes.html">l'absence et la disparition en droit des personnes</a>.</p>
+          <p>Tout ce raisonnement suppose un décès établi sans discussion possible. La question se complique quand un conjoint cesse de donner des nouvelles, sans qu'on sache s'il est vivant ou mort. C'est <strong class="notion">l'absence</strong>, qui suit deux étapes. D'abord, le juge des tutelles constate une présomption d'absence quand une personne a cessé de paraître chez elle sans donner de nouvelles (<span class="reference-texte">art.&nbsp;112 C.&nbsp;civ.</span>). Ensuite, des années plus tard, le tribunal peut déclarer l'absence.</p>
+          <p>La déclaration intervient au plus tôt dix ans après le jugement qui constate la présomption, ou vingt ans après les dernières nouvelles quand aucun jugement ne l'a constatée (<span class="reference-texte">art.&nbsp;122 C.&nbsp;civ.</span>). Le mariage prend fin seulement à ce moment-là. Quand une personne a disparu dans des circonstances qui mettaient sa vie en danger, par exemple un naufrage, et que son corps n'a pas été retrouvé, le tribunal peut au contraire déclarer son décès (<span class="reference-texte">art.&nbsp;88 C.&nbsp;civ.</span>). Tu retrouves ces deux situations et leurs effets sur le mariage dans l’article sur <a href="absence-disparition-droit-des-personnes.html">l'absence et la disparition en droit des personnes</a>.</p>
 
           <div class="inline-capture">
             <p class="inline-capture__title">Tu révises ton droit de la famille ?</p>
@@ -591,37 +623,110 @@
           </div>
 
           <h2 id="rupture">Rompre, le divorce et la dissolution du PACS</h2>
-          <p>Pour mettre fin à un mariage, il faut divorcer. Le <span class="reference-texte">code civil</span> prévoit quatre cas de divorce, à savoir le divorce par consentement mutuel, le divorce accepté, le divorce pour altération définitive du lien conjugal (qui suppose une séparation d'au moins un an), et le divorce pour faute, en cas de violation grave ou renouvelée des devoirs du mariage.</p>
-          <p>Sauf si les époux sont d'accord sur tout, la procédure passe devant un juge aux affaires familiales. Le divorce peut aussi donner lieu à une prestation compensatoire. C'est une somme qu'un ex-époux verse à l'autre quand le divorce crée une différence importante entre leurs conditions de vie.</p>
+          <p>Du vivant des époux, seul le divorce met fin au mariage (<span class="reference-texte">art.&nbsp;227 C.&nbsp;civ.</span>). Le <span class="reference-texte">code civil</span> prévoit quatre cas de divorce, à savoir le divorce par consentement mutuel, le divorce accepté, le divorce pour altération définitive du lien conjugal (qui suppose une séparation d'au moins un an), et le divorce pour faute, quand un époux commet une violation grave ou renouvelée de ses devoirs qui rend intolérable le maintien de la vie commune (<span class="reference-texte">art.&nbsp;242</span>).</p>
+          <p>Quand les époux sont d'accord sur tout, ils peuvent divorcer sans juge, avec un avocat pour chacun et une convention déposée chez un notaire. La procédure passe devant le juge aux affaires familiales dans les autres cas. Les époux d'accord passent aussi devant le juge quand un enfant mineur demande à être entendu (<span class="reference-texte">art.&nbsp;229-2 et 230</span>). Un époux protégé, par exemple sous tutelle, ne peut en revanche pas divorcer par consentement mutuel (<span class="reference-texte">art.&nbsp;249-4</span>).</p>
+          <p>Le divorce peut aussi donner lieu à une prestation compensatoire. C'est en principe une somme qu'un ex-époux verse à l'autre pour compenser la différence que le divorce crée entre leurs conditions de vie (<span class="reference-texte">art.&nbsp;270</span>).</p>
           <p>Tu retrouves <a href="prestation-compensatoire-divorce.html">les conditions et le calcul de la prestation compensatoire</a> dans un article à part.</p>
-          <p>Quand le couple a un enfant, certains devoirs restent les mêmes quel que soit son statut. Par exemple, chaque parent doit <a href="obligation-information-vacances-enfant-autre-parent.html">informer l'autre des vacances de l'enfant chez un tiers</a>, sur le fondement de l'<span class="reference-texte">article 373-2 du Code civil</span>.</p>
+          <p>Quand le couple a un enfant, les règles de l'autorité parentale restent les mêmes quel que soit son statut. Par exemple, que le couple ait été marié ou non, des juges aux affaires familiales demandent au parent qui envoie l'enfant chez un proche d'<a href="obligation-information-vacances-enfant-autre-parent.html">informer l'autre parent de ces vacances</a>, quand tous les deux exercent ensemble l'autorité parentale. Ils le demandent même si l'<span class="reference-texte">article&nbsp;373-2 du code civil</span> n'impose expressément cette information que pour un déménagement.</p>
           <p>De même, quel que soit le statut du couple, une décision du juge aux affaires familiales sur la garde des enfants reste <a href="peut-on-modifier-une-decision-de-garde-d-un-enfant.html">révisable à tout moment si les circonstances changent</a>.</p>
-          <p>Le PACS se rompt beaucoup plus simplement. Les partenaires qui sont d'accord adressent une déclaration conjointe à l'officier d'état civil ou au notaire qui a enregistré leur pacte.</p>
-          <p>Un seul partenaire peut aussi y mettre fin, sans l'accord de l'autre et sans donner de motif. Il doit alors le lui faire savoir par un acte de commissaire de justice, l'ancien huissier. Aucune prestation compensatoire n'existe pour un PACS rompu.</p>
-          <p>Seule une rupture brutale ou vexatoire, qui cause un préjudice réel, permet d'obtenir des dommages-intérêts. C'est le cas d'un partenaire qui annonce la rupture du jour au lendemain en humiliant l'autre devant leurs amis. Rompre reste libre, mais la manière de rompre peut être fautive. Le partenaire blessé agit alors sur le fondement classique de <a href="la-faute-civile-droit-des-obligations.html">la faute civile de l'<span class="reference-texte">article 1240 du code civil</span></a>, qui oblige l'auteur d'une faute à réparer le dommage qu'il a causé.</p>
-          <p>Le simple concubin, qui vit en couple sans être marié ni pacsé, se trouve dans la même situation. Le partage des biens achetés pendant la vie commune pose en plus une difficulté, car chacun garde ce qui est à son nom. Tu retrouves ce point dans <a href="rupture-du-concubinage-consequences.html">l'article sur la rupture du concubinage</a>.</p>
+          <p>Le PACS se rompt beaucoup plus simplement, sans jugement. Il prend fin quand l'un des partenaires meurt ou se marie, que ce soit avec l'autre ou avec une autre personne (<span class="reference-texte">art.&nbsp;515-7 C.&nbsp;civ.</span>). Les partenaires qui veulent rompre ensemble adressent une déclaration conjointe à l'officier de l'état civil ou au notaire qui a enregistré leur pacte.</p>
+          <p>Un seul partenaire peut aussi y mettre fin, sans l'accord de l'autre et sans donner de motif. Il doit alors le lui faire savoir par un acte de commissaire de justice, l'ancien huissier, puis remettre une copie de cet acte à l'officier de l'état civil ou au notaire. Que la rupture vienne d'un seul ou des deux, elle produit effet entre les partenaires dès son enregistrement. Les tiers doivent en tenir compte seulement quand elle est mentionnée sur les actes de naissance.</p>
+          <p>Les partenaires partagent ensuite leurs biens eux-mêmes, et le juge aux affaires familiales tranche s'ils ne sont pas d'accord. Le juge compétent pour les baux peut aussi attribuer le bail du logement à l'un d'eux (<span class="reference-texte">art.&nbsp;1751-1 C.&nbsp;civ.</span>). Aucune prestation compensatoire n'existe pour un PACS rompu. Un partenaire qui s'est appauvri au profit de l'autre peut toutefois invoquer l'enrichissement injustifié, si ses conditions sont réunies.</p>
+          <p>Le partenaire quitté obtient des dommages-intérêts quand la rupture est fautive et lui cause un préjudice, par exemple quand elle est brutale ou humiliante. C'est le cas d'un partenaire qui annonce la rupture en humiliant l'autre devant leurs amis. Le partenaire blessé agit alors sur le fondement classique de <a href="la-faute-civile-droit-des-obligations.html">la faute civile de l'<span class="reference-texte">article 1240 du code civil</span></a>, qui oblige l'auteur d'une faute à réparer le dommage qu'il a causé.</p>
+          <p>Le concubin, qui vit en couple sans être marié ni pacsé, peut lui aussi partir librement. Cependant, la manière de rompre peut l'obliger à verser des dommages-intérêts. Enfin, au moment du partage, chacun garde ce qui est à son nom, et les biens achetés à deux se partagent selon la part de chacun. Tu retrouves ce point dans <a href="rupture-du-concubinage-consequences.html">l'article sur la rupture du concubinage</a>.</p>
 
-          <h2 id="copie">Utiliser cette distinction en cas pratique</h2>
-          <p>Dès qu'un énoncé met en scène un couple, il faut d'abord identifier son statut. Le couple peut être marié, pacsé ou vivre en simple concubinage, et la réponse change complètement selon le cas.</p>
-          <p>Un cas pratique sur un logement vendu sans l'accord de l'autre membre du couple n'a pas la même solution si le couple est marié (nullité possible sur le fondement de l'<span class="reference-texte">article 215</span>) ou pacsé (aucune protection comparable, sauf clause contraire dans la convention).</p>
-          <p>Un cas pratique sur un décès n'a pas la même solution si le survivant est un conjoint (héritier légal) ou un partenaire pacsé (rien sans testament). La <a href="methode-cas-pratique.html">méthode du cas pratique</a> s'applique ici comme sur n'importe quel autre thème de droit civil. On rédige d'abord la majeure, qui expose la règle de droit, puis la mineure, qui l'applique aux faits, et enfin la conclusion.</p>
-          <p>Le raisonnement complet, avec le programme entier de droit de la famille, les grands arrêts à connaître et les articles à citer par cœur, est repris dans la <a href="droit-de-la-famille-l1.html">fiche de droit de la famille L1</a>.</p>
-          <p>Les <a href="majeures-preparees.html">majeures préparées</a> te donnent en plus ces règles de droit déjà rédigées, que tu peux reprendre directement dans un cas pratique sur le PACS ou le mariage.</p>
+          <aside class="key-callout" data-emplacement="pour-aller-plus-loin">
+            <div class="key-callout__label">Pour aller plus loin</div>
+            <ul>
+              <li><a href="comment-reviser-le-droit-de-la-famille-l1.html">Comment réviser le droit de la famille en L1</a>, qui t'apprend à comparer les statuts de couple et indique les arrêts à connaître</li>
+              <li><a href="sujets-droit-de-la-famille-l1.html">Les sujets de droit de la famille L1</a>, qui proposent douze sujets et un cas pratique corrigé sur la résidence alternée</li>
+            </ul>
+          </aside>
+
+          <div class="article-produit-inline" data-emplacement="milieu-majeures">
+            <img class="article-produit-inline__thumb" src="assets/majeures/famille-l1s2-couleur.webp" width="60" height="80" alt="Couverture des majeures préparées Droit de la famille L1 S2" loading="lazy">
+            <div class="article-produit-inline__body">
+              <p class="article-produit-inline__label">Majeures préparées</p>
+              <p class="article-produit-inline__title">Droit de la famille L1 S2</p>
+              <p class="article-produit-inline__meta">Les majeures sur le PACS vont de sa formation à sa dissolution. D'autres rédigent les conditions du mariage et les devoirs des époux.</p>
+            </div>
+            <div class="article-produit-inline__actions">
+              <button type="button" class="btn btn--primary" data-tjd-produit="maj-famille-l1-s2">Acheter les majeures préparées · 14,99 €</button>
+            </div>
+          </div>
+
+          <h2 id="copie">Comment utiliser la différence entre PACS et mariage dans une copie</h2>
+          <p>Dès qu'un énoncé met en scène un couple, identifie d'abord son statut. Le couple peut être marié, pacsé ou vivre en simple concubinage, et la réponse change complètement selon le cas. La même différence sert aussi quand un sujet te demande de commenter un arrêt ou de rédiger une dissertation.</p>
+
+          <h3>Dans un cas pratique</h3>
+          <p><strong>Les faits.</strong> Candice et Esteban sont pacsés depuis cinq ans. Ils habitent un appartement qu'Esteban a acheté seul avant le PACS. De plus, ils y vivent toute l'année, car ils n'ont pas d'autre logement. Or, Esteban meurt sans avoir rédigé de testament. Il laisse aussi une fille, Nine, née d'une précédente union. Candice te demande donc conseil au sujet de cet appartement.</p>
+          <p><strong>Problématique.</strong> Quels droits le partenaire de PACS a-t-il lorsque l'autre meurt sans testament ?</p>
+          <p><strong>Majeure.</strong> L'<span class="reference-texte">article&nbsp;731 du code civil</span> attribue la succession au conjoint et à la famille du défunt, sans citer le partenaire de PACS. Dans la famille, les enfants héritent d'ailleurs en premier (<span class="reference-texte">art.&nbsp;734</span>). Deux règles concernent toutefois le partenaire.</p>
+          <ol>
+            <li><strong>Il hérite seulement s'il existe un testament.</strong> La loi ne lui donne aucun droit dans la succession.</li>
+            <li><strong>Il occupe gratuitement le logement pendant un an.</strong> Ce droit concerne sa résidence principale au jour du décès, à condition que le logement ait appartenu aux deux partenaires ou au seul défunt (<span class="reference-texte">art.&nbsp;515-6 et 763 C.&nbsp;civ.</span>). Le défunt peut l'en priver par testament, car l'<span class="reference-texte">art.&nbsp;515-6 C.&nbsp;civ.</span> ne reprend pas la règle qui rend ce droit obligatoire entre époux.</li>
+          </ol>
+          <p><strong>Mineure.</strong> <strong>En l'espèce</strong>, d'abord, Candice <strong>n'hérite pas</strong> d'Esteban, puisqu'il n'a rédigé aucun testament.</p>
+          <p>Ensuite, Candice <strong>peut occuper gratuitement le logement pendant un an</strong>, car il était sa résidence principale au jour du décès et il appartenait au seul Esteban. Comme Esteban n'a rien écrit, aucun testament ne la prive de ce droit.</p>
+          <p><strong>Conclusion.</strong> Candice n'hérite pas de l'appartement, qui revient à Nine. Candice peut cependant y habiter gratuitement pendant un an à compter du décès.</p>
+          <p>Si Candice et Esteban avaient été mariés, Candice aurait reçu un quart des biens d'Esteban en propriété, car l'<span class="reference-texte">article&nbsp;757 du code civil</span> fixe cette part lorsqu'un enfant est né d'une autre union. L'<span class="reference-texte">article&nbsp;764</span> lui aurait aussi permis de demander, dans l'année du décès, à habiter l'appartement jusqu'à la fin de sa vie.</p>
+          <p>La page sur la <a href="methode-cas-pratique.html">méthode du cas pratique</a> détaille chaque étape de ce raisonnement.</p>
+
+          <div class="article-produit-inline" data-emplacement="copie-cas-pratique">
+            <img class="article-produit-inline__thumb" src="assets/covers/exercices-20260923/cas-pratique-famille-l1-s2.webp" width="60" height="80" alt="Couverture des cas pratiques corrigés Droit de la famille L1 S2" loading="lazy">
+            <div class="article-produit-inline__body">
+              <p class="article-produit-inline__label">Cas pratiques corrigés</p>
+              <p class="article-produit-inline__title">Droit de la famille L1 S2</p>
+              <p class="article-produit-inline__meta">Le troisième partiel met en scène un couple pacsé dont une partenaire a pris seule un crédit. Il traite aussi la rupture d'un couple de concubins. La compilation réunit <strong>21 cas et 3 sujets de partiel corrigés</strong>.</p>
+            </div>
+            <div class="article-produit-inline__actions">
+              <button type="button" class="btn btn--primary" data-tjd-produit="cas-pratique-famille-l1-s2">Acheter les cas pratiques corrigés · 14,99 €</button>
+            </div>
+          </div>
+
+          <h3>Dans un commentaire d'arrêt</h3>
+          <p>En droit privé, l'introduction d'un commentaire suit six étapes, et la procédure s'y raconte en même temps que les arguments des parties. La dernière étape donne la solution puis annonce le plan. La page sur la <a href="methode-commentaire-arret.html">méthode du commentaire d'arrêt</a> explique ensuite comment construire le plan.</p>
+          <p>Si un sujet te demande de commenter l'arrêt rendu par la troisième chambre civile de la Cour de cassation le <span class="reference-arret">17&nbsp;décembre&nbsp;1997</span>, la différence entre les statuts de couple aide à comprendre sa portée. Le transfert du bail permet au concubin d'un locataire décédé de devenir locataire à son tour. L'arrêt approuve pourtant le refus de ce transfert au compagnon de même sexe d'un locataire. Pour la Cour, le concubinage devait en effet avoir l'apparence du mariage, qui unissait alors un homme et une femme.</p>
+          <p>Moins de deux ans plus tard, la loi du 15&nbsp;novembre&nbsp;1999 a changé la règle. Elle a défini le concubinage à l'<span class="reference-texte">article&nbsp;515-8 du code civil</span> et l'a ouvert aux couples de même sexe. La même loi a aussi créé le PACS, accessible à ces couples.</p>
+          <p><strong>Question de droit.</strong> Le compagnon d'un locataire décédé peut obtenir le transfert du bail s'il était son concubin notoire, et la loi exige seulement une vie commune d'au moins un an. Ce concubinage notoire peut-il exister entre deux personnes de même sexe ?</p>
+          <p>La première partie discute la solution de 1997, et la seconde montre ce que le législateur a changé ensuite.</p>
+          <ul>
+            <li><strong>I. Le refus discutable du transfert du bail au partenaire de même sexe</strong><br>A. La définition étroite du concubinage par comparaison avec le mariage<br>B. L'exclusion sévère des couples de même sexe du concubinage</li>
+            <li><strong>II. La reconnaissance ultérieure du couple de même sexe par le législateur</strong><br>A. L'ouverture légale du concubinage aux couples de même sexe<br>B. La conquête progressive de l'égalité entre tous les couples</li>
+          </ul>
+
+          <div class="article-produit-inline" data-emplacement="copie-commentaire">
+            <img class="article-produit-inline__thumb" src="assets/covers/exercices-20260923/commentaire-arret-famille-l1-s2.webp" width="60" height="80" alt="Couverture des commentaires d'arrêt corrigés Droit de la famille L1 S2" loading="lazy">
+            <div class="article-produit-inline__body">
+              <p class="article-produit-inline__label">Commentaires d'arrêt corrigés</p>
+              <p class="article-produit-inline__title">Droit de la famille L1 S2</p>
+              <p class="article-produit-inline__meta">Le commentaire de l'arrêt du 17 décembre 1997 y est rédigé en entier, à la suite du texte de la décision. La compilation réunit <strong>10 commentaires d'arrêt corrigés</strong>.</p>
+            </div>
+            <div class="article-produit-inline__actions">
+              <button type="button" class="btn btn--primary" data-tjd-produit="commentaire-arret-famille-l1-s2">Acheter les commentaires d'arrêt corrigés · 14,99 €</button>
+            </div>
+          </div>
+
+          <h3>Dans une dissertation</h3>
+          <p>La différence entre PACS et mariage sert notamment dans deux sujets, « Le mariage, le PACS et le concubinage, pourquoi trois statuts pour le couple ? » et « La protection du survivant dans le mariage et dans le PACS ». Pour le premier, une sous-partie sur la logique des trois statuts peut s'ouvrir avec les lignes suivantes.</p>
+          <p><em>« La loi propose trois statuts pour que chaque couple choisisse les obligations qu'il accepte. Les concubins ne se doivent ni fidélité ni secours. Les partenaires de PACS se doivent en revanche une aide matérielle et une assistance. Les époux ont les obligations les plus larges, et le mariage protège aussi la famille quand il prend fin. La pension de réversion est une partie de la retraite du défunt versée au survivant. Dans sa décision du 29&nbsp;juillet&nbsp;2011 (n°&nbsp;2011-155&nbsp;QPC), le Conseil constitutionnel a jugé que la réserver aux époux respecte le principe d'égalité, car les trois statuts soumettent les couples à des droits et à des obligations différents. La protection du survivant dépend donc du statut que le couple a choisi. »</em></p>
+          <p>La sous-partie se poursuit avec l'arrêt de la deuxième chambre civile de la Cour de cassation du <span class="reference-arret">23&nbsp;janvier&nbsp;2014</span>, qui refuse la pension de réversion à une partenaire de PACS, car la protection du mariage justifie cette différence et le couple avait choisi librement son statut. La page sur la <a href="methode-dissertation-juridique.html">méthode de la dissertation juridique</a> aide à construire la suite du plan.</p>
 
           <h2 id="erreurs">Les erreurs à éviter</h2>
           <ul>
-            <li><strong>Le PACS, un statut à part entière.</strong> Les deux statuts partagent quelques règles, par exemple la solidarité pour les dettes de la vie courante, que chaque partenaire doit payer même quand l'autre l'a contractée seul. Ils diffèrent pourtant sur presque tout le reste, à commencer par la succession.</li>
+            <li><strong>Le PACS, un statut à part entière.</strong> Les deux statuts partagent quelques règles, par exemple la solidarité pour les dettes de la vie courante, que chaque partenaire doit payer y compris quand l'autre les a contractées seul. Cette solidarité ne s'applique pas aux dépenses manifestement excessives. Sans l'accord des deux partenaires, elle ne couvre pas non plus les achats payés en plusieurs fois ni les emprunts. Un emprunt d'une petite somme nécessaire à la vie courante reste toutefois couvert, si le total de ces emprunts n'est pas manifestement excessif au regard du train de vie du couple. Les deux statuts diffèrent pourtant sur presque tout le reste, à commencer par la succession.</li>
             <li><strong>Vérifier l'existence d'un testament.</strong> Sans testament, un partenaire pacsé survivant n'a aucun droit légal à la succession, quelle que soit la durée de la vie commune.</li>
             <li><strong>Réserver l'<span class="reference-texte">article 215</span> au mariage.</strong> Cette protection du logement familial est propre au mariage, et le PACS n'a aucune règle équivalente.</li>
             <li><strong>Rupture libre ou rupture fautive.</strong> Rompre un PACS reste libre, mais la manière de rompre, brutale ou vexatoire, peut engager la responsabilité civile de son auteur.</li>
+            <li><strong>Adopter à deux.</strong> Les partenaires de PACS peuvent aussi adopter ensemble un enfant, aux mêmes conditions que les époux (<span class="reference-texte">art.&nbsp;343 C.&nbsp;civ.</span>).</li>
           </ul>
 
           <h2 id="faq">Questions fréquentes sur le PACS et le mariage</h2>
           <div class="accordion">
-            <details class="accordion__item" open><summary><h3>Quelle est la vraie différence entre le PACS et le mariage ?</h3></summary><div class="accordion__body">Le mariage crée un statut complet et protecteur. Les époux ont des devoirs impératifs et vivent par défaut sous un régime de communauté, et la loi protège leur logement familial. De plus, <strong class="regle-cle">le conjoint survivant hérite de plein droit</strong>. Le PACS crée au contraire un cadre plus léger et plus facile à défaire, où la plupart de ces protections existent <strong class="regle-cle">seulement si les partenaires les prévoient par une clause ou un testament</strong>.</div></details>
+            <details class="accordion__item" open><summary><h3>Quelle est la vraie différence entre le PACS et le mariage ?</h3></summary><div class="accordion__body">Le mariage crée un statut complet et protecteur. Les époux ont des devoirs impératifs et vivent par défaut sous un régime de communauté, et la loi protège leur logement familial. De plus, <strong class="regle-cle">le conjoint survivant hérite de plein droit</strong>. Le PACS crée au contraire un cadre plus léger et plus facile à défaire. Le partenaire survivant n'hérite que <strong class="regle-cle">si un testament le prévoit</strong>, et aucune règle n'empêche le propriétaire du logement de le vendre seul.</div></details>
             <details class="accordion__item"><summary><h3>Un partenaire pacsé hérite-t-il automatiquement de l'autre ?</h3></summary><div class="accordion__body">Non. Le partenaire de PACS n'a aucune vocation successorale légale, c'est-à-dire aucun droit d'hériter prévu par la loi, contrairement au conjoint marié. <strong class="regle-cle">Sans testament, il n'hérite donc de rien</strong>, même après des années de vie commune. En revanche, il reçoit une part de la succession <strong class="regle-cle">si le défunt l'a expressément prévu par testament</strong>.</div></details>
-            <details class="accordion__item"><summary><h3>Le PACS protège-t-il le logement familial comme le mariage ?</h3></summary><div class="accordion__body">Non. L'<span class="reference-texte">article 215 du code civil</span> interdit à un époux de vendre ou d'hypothéquer seul le logement de la famille <strong class="regle-cle">sans l'accord de son conjoint</strong>. En revanche, aucune règle équivalente n'existe pour le PACS. <strong class="regle-cle">Un partenaire propriétaire peut donc en principe vendre ou hypothéquer seul le logement commun</strong>.</div></details>
-            <details class="accordion__item"><summary><h3>Comment rompre un PACS, et est-ce plus simple qu'un divorce ?</h3></summary><div class="accordion__body">Oui, nettement. Le PACS se rompt par <strong class="regle-cle">une simple déclaration conjointe, ou par la décision d'un seul partenaire</strong>, qu'un commissaire de justice remet officiellement à l'autre, <strong class="regle-cle">sans juge dans la majorité des cas</strong>. Le divorce suit une procédure judiciaire ou notariée bien plus lourde, sauf accord total des époux sur tout.</div></details>
+            <details class="accordion__item"><summary><h3>Le PACS protège-t-il le logement familial comme le mariage ?</h3></summary><div class="accordion__body">Non. L'<span class="reference-texte">article 215 du code civil</span> interdit à un époux de vendre ou d'hypothéquer seul le logement de la famille <strong class="regle-cle">sans l'accord de son conjoint</strong>. En revanche, aucune règle équivalente n'existe pour le PACS. <strong class="regle-cle">Un partenaire propriétaire peut donc en principe vendre ou hypothéquer seul le logement du couple</strong>.</div></details>
+            <details class="accordion__item"><summary><h3>Comment rompre un PACS, et est-ce plus simple qu'un divorce ?</h3></summary><div class="accordion__body">Oui, nettement. Le PACS se rompt par <strong class="regle-cle">une simple déclaration conjointe, ou par la décision d'un seul partenaire</strong>, qu'un commissaire de justice remet officiellement à l'autre. <strong class="regle-cle">Aucun juge n'intervient pour rompre</strong>, mais un juge peut trancher un désaccord sur le partage. Le divorce est en revanche bien plus lourd. En effet, même quand les époux sont d'accord sur tout, chacun doit avoir son avocat et la convention est déposée chez un notaire.</div></details>
           </div>
 
           <!-- BLOC AUTEUR -->
