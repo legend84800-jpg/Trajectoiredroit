@@ -140,6 +140,35 @@
     }
   </script>
   <!-- End Matomo Code -->
+  <style>
+    #reserver { scroll-margin-top:100px }
+    #contactForm [hidden] { display:none !important }
+    #contactForm :is(input,select,textarea,.cours-avis) { scroll-margin-block:120px 60px }
+    #contactForm :is(.form__row,.grid-2,.cours-reponse) { min-width:0 }
+    #contactForm .form__hint, #contactForm .cours-erreur { font-size:.9rem; line-height:1.45 }
+    #contactForm .cours-erreur { color:#a32326; font-weight:600 }
+    #contactForm [aria-invalid="true"] { border:2px solid #a32326 }
+    #contactForm :focus-visible { outline:3px solid var(--blue-600); outline-offset:3px }
+    .cours-reponse { margin:0; padding:0; border:0 }
+    .cours-reponse label { display:inline-flex; min-height:44px; gap:8px; align-items:center; cursor:pointer; margin-right:18px }
+    .cours-reponse input { width:18px; height:18px; accent-color:var(--blue-600) }
+    .cours-avis { display:grid; gap:12px; border:1px solid #7194bb; padding:clamp(14px, 4vw, 24px); background:var(--blue-50); color:var(--ink); border-radius:var(--r-md); overflow-wrap:anywhere }
+    .cours-avis strong { font-size:1.15rem }
+    .cours-avis a { color:var(--blue-700); text-decoration:underline; text-underline-offset:3px; padding:6px 0 }
+    .cours-actions { display:flex; gap:12px; flex-wrap:wrap }
+    .cours-actions .btn { flex:1 1 auto; white-space:normal; min-height:44px }
+    #etatCopie:empty { display:none }
+    #formSuccess { border-color:#318067; border-left-width:5px }
+    #formError { border-left:5px solid #ad5807 }
+    html[data-theme="dark"] #contactForm .cours-erreur { color:#ffbaba }
+    html[data-theme="dark"] #contactForm [aria-invalid="true"] { border-color:#ffbaba }
+    html[data-theme="dark"] #contactForm :is(textarea,select) { background:var(--white); color:var(--ink) }
+    @media(max-width:520px) {
+      #contactForm .cours-actions { flex-direction:column }
+      #contactForm .cours-reponse label { margin-right:10px }
+      #contactForm { padding:18px }
+    }
+  </style>
 </head>
 <body>
 
@@ -283,7 +312,7 @@
               <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
             </a>
             <div class="dropdown__divider"></div>
-            <a class="dropdown__cta" href="cours-particuliers.html#reserver" data-formule-cours="formule-cours-1">Réserver une séance →</a>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Demander un cours →</a>
           </div>
         </div>
 
@@ -422,7 +451,7 @@
         <h1 class="h1 text-balance">Des cours particuliers adaptés à ton niveau et à tes objectifs.</h1>
         <p class="lead">Avant chaque séance, je regarde ton niveau et les points qui te posent problème dans chaque matière. Ensuite, pendant la séance, on travaille la méthode et on corrige les exercices ensemble. De plus, je montre, sur la copie, ce qui fait perdre des points. Entre deux séances, je reste joignable par message ou par mail pour répondre aux questions.</p>
         <div class="hero__cta flex flex--center" style="margin-top:24px">
-          <a class="btn btn--primary btn--lg" href="#reserver" data-formule-cours="formule-cours-1">Réserver une séance →</a>
+          <a class="btn btn--primary btn--lg" href="#reserver">Demander un cours →</a>
           <a class="btn btn--outline btn--lg" href="#tarifs">Voir les tarifs</a>
         </div>
         <div class="hero__trust" style="justify-content:center; margin-top:24px">
@@ -674,8 +703,8 @@
     <section class="section section--blue" id="reserver">
       <div class="container container--narrow">
         <div class="text-center" style="margin-bottom:32px">
-          <h2 class="h2">Réserve ta séance</h2>
-          <p class="lead">Dès que tu as rempli le formulaire ci-dessous, je te recontacte sous 24 h pour fixer une date.</p>
+          <h2 class="h2">Demande un cours</h2>
+          <p class="lead">Julien te répond sous 24 h. Vous fixerez ensemble la date du cours.</p>
         </div>
 
         <form id="contactForm" class="form card" action="/api/contact" method="POST" novalidate>
@@ -683,19 +712,27 @@
             <label for="site_web">Ne pas remplir ce champ</label>
             <input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off">
           </div>
+          <fieldset class="cours-reponse">
+            <legend class="form__label">Comment veux-tu que Julien te réponde ?</legend>
+            <label><input type="radio" name="canal" value="email" checked> Par mail</label>
+            <label><input type="radio" name="canal" value="whatsapp"> Sur WhatsApp</label>
+          </fieldset>
           <div class="grid-2" style="gap:16px">
             <div class="form__row">
               <label class="form__label" for="nom">Prénom &amp; nom</label>
-              <input class="form__input" type="text" id="nom" name="nom" required>
+              <input class="form__input" type="text" id="nom" name="nom" autocomplete="name" required>
             </div>
             <div class="form__row">
-              <label class="form__label" for="email">Email</label>
-              <input class="form__input" type="email" id="email" name="email" required>
+              <label class="form__label" for="email">Adresse mail <span id="mailOption" hidden>(facultatif)</span></label>
+              <input class="form__input" type="email" id="email" name="email" autocomplete="email" aria-describedby="emailErreur" required>
+              <p class="cours-erreur" id="emailErreur" hidden></p>
             </div>
           </div>
           <div class="form__row">
-            <label class="form__label" for="whatsapp">Numéro WhatsApp <span style="font-weight:400; color:var(--muted)">(facultatif · pour te répondre plus vite)</span></label>
-            <input class="form__input" type="tel" id="whatsapp" name="whatsapp" placeholder="Ex : +33 6 12 34 56 78">
+            <label class="form__label" for="whatsapp">Numéro WhatsApp <span id="telOption">(facultatif)</span></label>
+            <input class="form__input" type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" aria-describedby="telAide whatsappErreur">
+            <p class="form__hint" id="telAide">Pour un numéro hors de France, ajoute l’indicatif du pays, par exemple +32 pour la Belgique.</p>
+            <p class="cours-erreur" id="whatsappErreur" hidden></p>
           </div>
 
           <div class="grid-2" style="gap:16px">
@@ -722,7 +759,9 @@
 
           <div class="form__row">
             <label class="form__label" for="message">Ton objectif / contexte</label>
-            <textarea class="form__textarea" id="message" name="message" placeholder="Ex : Je suis en L1 à Assas, j'ai eu 8/20 en TD de droit civil, j'aimerais progresser sur le commentaire d'arrêt avant les partiels de janvier."></textarea>
+            <textarea class="form__textarea" id="message" name="message" aria-describedby="compteurCours messageErreur" placeholder="Ex : Je suis en L1 à Assas, j'ai eu 8/20 en TD de droit civil, j'aimerais progresser sur le commentaire d'arrêt avant les partiels de janvier."></textarea>
+            <span class="form__hint" id="compteurCours">0 / 4 000 caractères</span>
+            <p class="cours-erreur" id="messageErreur" aria-live="polite" hidden></p>
           </div>
 
           <input type="hidden" name="_subject" value="Nouvelle demande de cours particulier">
@@ -731,8 +770,26 @@
           <button class="btn btn--primary btn--lg btn--full" type="submit">Envoyer ma demande</button>
           <p class="form__hint text-center">Réponse en moins de 24 h · sans engagement</p>
 
-          <div class="form__success" id="formSuccess" hidden>Merci ! Je te recontacte sous 24 h.</div>
-          <div class="form__error" id="formError" hidden>Une erreur est survenue. Réessaie ou écris-moi directement à <a href="mailto:julien.prof1@gmail.com">julien.prof1@gmail.com</a>.</div>
+          <div id="formSuccess" class="cours-avis" tabindex="-1" role="status" hidden>
+            <strong>Demande envoyée.</strong>
+            <p id="modificationsEnCours" hidden>Seule la première version est partie. Tes dernières modifications sont restées dans le formulaire.</p>
+            <p>Julien te répond sous 24 h pour fixer la date avec toi. Aucun créneau n’est encore réservé.</p>
+          </div>
+          <div id="formError" class="cours-avis" tabindex="-1" role="region" aria-labelledby="titreSecours" aria-describedby="aideSecours" hidden>
+            <strong id="titreSecours">Envoi non confirmé</strong>
+            <p id="aideSecours">Tes réponses sont toujours sur cette page. Tu peux réessayer ou copier ta demande pour l’envoyer par mail.</p>
+            <div class="cours-actions">
+              <button type="submit" class="btn btn--primary">Réessayer</button>
+              <button type="button" id="copierDemande" class="btn btn--outline">Copier ma demande</button>
+            </div>
+            <p id="etatCopie" role="status" aria-live="polite"></p>
+            <p id="rappelNumero" hidden>Pour recevoir une réponse sur WhatsApp, pense à ajouter ton numéro dans le mail.</p>
+            <div id="copieManuelle" hidden>
+              <label for="texteCopie" class="form__label">Texte à copier</label>
+              <textarea class="form__textarea" id="texteCopie" readonly rows="6" aria-describedby="etatCopie"></textarea>
+            </div>
+            <a href="mailto:julien.prof1@gmail.com?subject=Demande%20de%20cours">Écrire à julien.prof1@gmail.com</a>
+          </div>
         </form>
       </div>
     </section>
@@ -840,30 +897,159 @@
 
   <script src="assets/js/main.js?v=6710599a" defer></script>
   <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
-  <script>
-    document.querySelectorAll('a[data-formule-cours]').forEach(function(lien) {
-      lien.addEventListener('click', function() {
-        var option = document.getElementById(lien.dataset.formuleCours);
+  <script type="module">
+    import { erreurCours, longueur, limite } from './assets/js/validation-cours.js?v=544e383f';
+
+    const parId = id => document.getElementById(id);
+    const formulaire = parId('contactForm');
+    const succes = parId('formSuccess');
+    const secours = parId('formError');
+    const message = parId('message');
+    const canal = formulaire.elements.canal;
+    const etatCopie = parId('etatCopie');
+    const manuel = parId('copieManuelle');
+    const texte = parId('texteCopie');
+    const compteur = parId('compteurCours');
+    let tentative = 0;
+
+    function effacerCopie() {
+      manuel.hidden = true;
+      parId('rappelNumero').hidden = true;
+      texte.value = '';
+      etatCopie.textContent = '';
+    }
+
+    function afficherErreur(id, explication) {
+      const erreur = parId(id + 'Erreur');
+      erreur.textContent = explication;
+      erreur.hidden = !explication;
+      if (explication) parId(id).setAttribute('aria-invalid', 'true');
+      else parId(id).removeAttribute('aria-invalid');
+    }
+
+    function reglerCanal() {
+      const tel = canal.value === 'whatsapp';
+      parId('mailOption').hidden = !tel;
+      parId('telOption').hidden = tel;
+      parId('email').required = !tel;
+      parId('whatsapp').required = tel;
+      afficherErreur('email', '');
+      afficherErreur('whatsapp', '');
+    }
+
+    function compter() {
+      const n = longueur(message.value);
+      const exces = n - limite;
+      compteur.textContent = n.toLocaleString('fr-FR') + ' / 4 000 caractères';
+      afficherErreur('message', exces > 0
+        ? 'Retire ' + (exces === 1 ? 'un caractère' : exces.toLocaleString('fr-FR') + ' caractères') + ' pour envoyer ta demande.'
+        : '');
+    }
+
+    function corriger(champ) {
+      if (champ === 'email') {
+        const mail = parId('email').value.trim();
+        const aide = mail.endsWith('@') ? 'Il manque la partie après le signe @. ' : '';
+        afficherErreur(champ, aide + 'Indique ton adresse mail complète ou choisis une réponse sur WhatsApp.');
+      } else if (champ === 'whatsapp') {
+        afficherErreur(champ, 'Vérifie ton numéro WhatsApp. Pour un numéro étranger, ajoute l’indicatif du pays. Tu peux aussi choisir une réponse par mail.');
+      } else compter();
+      parId(champ).focus();
+    }
+
+    function donnees() {
+      return { type: 'cours', ...Object.fromEntries(new FormData(formulaire)) };
+    }
+
+    function effacerResultat() {
+      effacerCopie();
+      succes.hidden = true;
+    }
+
+    document.querySelectorAll('a[data-formule-cours]').forEach(lien => {
+      lien.addEventListener('click', e => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        const option = parId(lien.dataset.formuleCours);
         if (option) option.selected = true;
+        effacerResultat();
       });
     });
+    formulaire.addEventListener('input', e => {
+      if (e.target === texte) return;
+      effacerResultat();
+      if (e.target === message) compter();
+      if (e.target.name === 'canal') reglerCanal();
+      if (['email', 'whatsapp'].includes(e.target.id)) afficherErreur(e.target.id, '');
+    });
+    window.addEventListener('pageshow', () => { reglerCanal(); compter(); });
+    reglerCanal();
+    compter();
 
-    var f = document.getElementById('contactForm');
-    if (f) f.addEventListener('submit', function(e) {
+    // Seuls les éléments de travail sont copiés. Aucun enregistrement persistant.
+    parId('copierDemande').addEventListener('click', async () => {
+      const data = donnees();
+      const contenu = [
+        'Niveau · ' + (data.niveau || 'Non précisé'),
+        'Formule envisagée · ' + data.formule,
+        '', data.message
+      ].join('\n');
+      texte.value = contenu;
+      parId('rappelNumero').hidden = data.canal !== 'whatsapp';
+      try {
+        await navigator.clipboard.writeText(contenu);
+        if (texte.value !== contenu) return;
+        manuel.hidden = true;
+        etatCopie.textContent = 'Demande copiée. Colle-la dans ton mail à Julien.';
+      } catch {
+        if (texte.value !== contenu) return;
+        manuel.hidden = false;
+        etatCopie.textContent = 'La copie automatique a échoué. Copie le texte ci-dessous, puis colle-le dans ton mail.';
+        texte.focus();
+        texte.select();
+      }
+    });
+
+    formulaire.addEventListener('submit', async e => {
       e.preventDefault();
-      var ok = document.getElementById('formSuccess'); var ko = document.getElementById('formError');
-      ok.hidden = true; ko.hidden = true;
-      var data = { type: 'cours' };
-      new FormData(f).forEach(function(v, k) { data[k] = v; });
-      fetch('/api/contact', {
-        method: 'POST',
-        body: JSON.stringify(data),
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }
-      })
-        .then(function(r) {
-          if (r.ok) { f.reset(); ok.hidden = false; ok.scrollIntoView({behavior:'smooth', block:'center'}); }
-          else { ko.hidden = false; }
-        }).catch(function() { ko.hidden = false; });
+      const numero = ++tentative;
+      const data = donnees();
+      effacerResultat();
+      secours.hidden = true;
+      const champ = erreurCours(data);
+      if (champ) return corriger(champ);
+
+      const controle = new AbortController();
+      const delai = setTimeout(() => controle.abort(), 20000);
+      try {
+        const reponse = await fetch(formulaire.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+          signal: controle.signal
+        });
+        const resultat = await reponse.json();
+        if (numero !== tentative) return;
+        if (reponse.status === 400 && ['email','whatsapp','message'].includes(resultat.champ)) {
+          return corriger(resultat.champ);
+        }
+        if (!reponse.ok || resultat.ok !== true) throw new Error('Envoi non confirmé');
+        // Une correction saisie pendant l’attente reste disponible.
+        const inchange = JSON.stringify(data) === JSON.stringify(donnees());
+        parId('modificationsEnCours').hidden = inchange;
+        if (inchange) {
+          formulaire.reset();
+          reglerCanal();
+          compter();
+        }
+        succes.hidden = false;
+        succes.focus();
+      } catch {
+        if (numero !== tentative) return;
+        secours.hidden = false;
+        secours.focus();
+      } finally {
+        clearTimeout(delai);
+      }
     });
   </script>
   <script>

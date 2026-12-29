@@ -1,3 +1,5 @@
+import { parsePhoneNumberFromString } from 'libphonenumber-js/min';
+import { adresseCorrecte, erreurCours, texteCours } from '../assets/js/validation-cours.js';
 import produits from './_produits.js';
 
 // Adresse les demandes de cours, les inscriptions au stage et les candidatures
@@ -61,15 +63,25 @@ export default async function handler(req, res) {
   // ou un sujet d'email arbitraire.
   const uneLigneSansSaut = (valeur) => valeur.replace(/[\r\n]+/g, ' ').trim();
 
+  const parWhatsApp = type === 'cours' && body.canal === 'whatsapp';
+  if (type === 'cours') {
+    let champ = erreurCours(body);
+    if (!champ && parWhatsApp) {
+      const tel = parsePhoneNumberFromString(String(body.whatsapp).trim(), { defaultCountry: 'FR', extract: false });
+      if (!tel?.isValid() || tel.ext) champ = 'whatsapp';
+    }
+    if (champ) return res.status(400).json({ ok: false, champ });
+  }
+
   const nomSaisi = tronquer(uneLigneSansSaut(String(body.nom || '')), 200);
   const nom = nomSaisi || '(non renseigné)';
   const emailBrut = tronquer(uneLigneSansSaut(String(body.email   || '')), 200);
   const whatsapp = tronquer(uneLigneSansSaut(String(body.whatsapp || '')), 50) || '(non renseigné)';
   const niveau   = tronquer(uneLigneSansSaut(String(body.niveau   || '')), 100) || '(non renseigné)';
-  const messageSaisi = tronquer(String(body.message || '').trim(), 4000);
+  const messageSaisi = type === 'cours' ? texteCours(body.message) : tronquer(String(body.message || '').trim(), 4000);
   const message = messageSaisi || '(aucun message)';
 
-  const emailValide = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailBrut);
+  const emailValide = type === 'cours' ? adresseCorrecte(body.email) : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailBrut);
   const email = emailValide ? emailBrut : '';
 
   if (type === 'ambassadeur' && (!nomSaisi || !email || !messageSaisi)) {
@@ -89,11 +101,11 @@ export default async function handler(req, res) {
 
   const rows = [
     ['Nom', echapperHtml(nom)],
-    ['Email', email ? `<a href="mailto:${echapperHtml(email)}">${echapperHtml(email)}</a>` : echapperHtml(emailBrut) || '(non renseigné)'],
+    ['Email', email ? `<a href="mailto:${echapperHtml(email)}">${echapperHtml(email)}</a>` : (parWhatsApp ? '' : echapperHtml(emailBrut)) || '(non renseigné)'],
   ];
 
   if (type !== 'ambassadeur') {
-    rows.push(['WhatsApp', echapperHtml(whatsapp)], ['Niveau', echapperHtml(niveau)]);
+    rows.push([parWhatsApp ? 'WhatsApp (choisi)' : 'WhatsApp', echapperHtml(whatsapp)], ['Niveau', echapperHtml(niveau)]);
   }
 
   if (type === 'cours') {
