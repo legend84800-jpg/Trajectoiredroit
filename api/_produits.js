@@ -416,7 +416,7 @@ const PRODUITS = {
   "coma-bowater-1986": { nom: "Commentaire corrigé de l'arrêt Bowater (1986)", prix: 499, blobs: ["r2://tjd/coma-bowater-1986.pdf"] },
   "coma-galopin-2004": { nom: "Commentaire corrigé de l'arrêt Galopin (2004)", prix: 499, blobs: ["r2://tjd/coma-galopin-2004.pdf"] },
   "coma-narcy-1963": { nom: "Commentaire corrigé de l'arrêt Narcy (1963)", prix: 499, blobs: ["r2://tjd/coma-narcy-1963.pdf"] },
-  "coma-maison-de-la-poesie-2012": { nom: "Commentaire corrigé de l'arrêt Maison de la Poésie (2012)", prix: 499, blobs: ["r2://tjd/coma-maison-de-la-poesie-2012.pdf"] },
+  "coma-maison-de-la-poesie-2012": { nom: "Commentaire corrigé de l'arrêt Maison de Poésie (2012)", prix: 499, blobs: ["r2://tjd/coma-maison-de-la-poesie-2012.pdf"] },
   "coma-manoukian-2003": { nom: "Commentaire corrigé de l'arrêt Manoukian (2003)", prix: 499, blobs: ["r2://tjd/coma-manoukian-2003.pdf"] },
 
   // Cours en images, 19,99 €

@@ -1,7 +1,7 @@
 {
   "cas-pratique-biens-l2": {
     "sommaires": [
-      "7e3d63fcde9d-p001.webp"
+      "2c3d294346ab-p002.webp"
     ],
     "groupes": [
       {
@@ -49,6 +49,10 @@
           ],
           [
             "",
+            "Cas pratique 11. La propriété collective"
+          ],
+          [
+            "",
             "Partiel 1. Cas pratique type examen"
           ],
           [
@@ -62,22 +66,23 @@
         ]
       }
     ],
-    "pages": 126,
-    "nombre": 13,
+    "pages": 131,
+    "nombre": 14,
     "debuts": [
       3,
       11,
-      20,
-      28,
-      39,
-      48,
-      56,
-      64,
-      73,
-      81,
-      89,
-      100,
-      114
+      19,
+      27,
+      38,
+      47,
+      55,
+      63,
+      71,
+      78,
+      86,
+      94,
+      105,
+      119
     ]
   },
   "cas-pratique-commercial-l3-s1": {
@@ -1548,7 +1553,7 @@
   },
   "commentaire-arret-biens-l2": {
     "sommaires": [
-      "785d04a4479b-p002.webp"
+      "33216cea447f-p002.webp"
     ],
     "groupes": [
       {
@@ -2954,11 +2959,11 @@
           ],
           [
             "",
-            "Chapitre 14. L’usufruit, notion, constitution, caractères"
+            "Chapitre 14. La notion, la constitution et les caractères de l’usufruit"
           ],
           [
             "",
-            "Chapitre 15. L’usufruit, droits, obligations, extinction"
+            "Chapitre 15. Les droits, les obligations et l’extinction de l’usufruit"
           ],
           [
             "",
@@ -2966,11 +2971,11 @@
           ],
           [
             "",
-            "Chapitre 17. Les servitudes, notion, caractères, classification"
+            "Chapitre 17. La notion, les caractères et la classification des servitudes"
           ],
           [
             "",
-            "Chapitre 18. Les servitudes, constitution, exercice, extinction"
+            "Chapitre 18. La constitution, l’exercice et l’extinction des servitudes"
           ],
           [
             "",
