@@ -533,5 +533,12 @@
     "page": "commentaire-article-2-code-civil-corrige.html",
     "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/commentaire-article-2-code-civil-corrige.pdf",
     "hors_compilation": true
+  },
+  "td-droit-des-societes-l3-corrige-1": {
+    "titre": "TD corrigé de droit des sociétés L3 sur les droits des associés",
+    "produit": "cas-pratique-societes-l3",
+    "page": "td-droit-des-societes-l3-corrige.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/td-droit-des-societes-l3-corrige-1.pdf",
+    "hors_compilation": true
   }
 }
