@@ -608,7 +608,7 @@
   },
   "cas-pratique-famille-l1-s2": {
     "sommaires": [
-      "2aa11885b7a4-p001.webp"
+      "14227777fae5-p002.webp"
     ],
     "groupes": [
       {
@@ -616,15 +616,15 @@
         "titres": [
           [
             "",
-            "Cas pratique 1. Couples non mariés"
+            "Cas pratique 1. La formation du mariage"
           ],
           [
             "",
-            "Cas pratique 2. Couples non mariés"
+            "Cas pratique 2. La formation du mariage"
           ],
           [
             "",
-            "Cas pratique 3. Les effets du mariage"
+            "Cas pratique 3. La formation du mariage"
           ],
           [
             "",
@@ -636,23 +636,23 @@
           ],
           [
             "",
-            "Cas pratique 6. La formation du mariage"
+            "Cas pratique 6. Les effets du mariage"
           ],
           [
             "",
-            "Cas pratique 7. La formation du mariage"
+            "Cas pratique 7. Les effets du mariage"
           ],
           [
             "",
-            "Cas pratique 8. Le divorce"
+            "Cas pratique 8. Couples non mariés"
           ],
           [
             "",
-            "Cas pratique 9. Le divorce"
+            "Cas pratique 9. Couples non mariés"
           ],
           [
             "",
-            "Cas pratique 10. La formation du mariage"
+            "Cas pratique 10. Le divorce"
           ],
           [
             "",
@@ -668,7 +668,7 @@
           ],
           [
             "",
-            "Cas pratique 14. Les effets du mariage"
+            "Cas pratique 14. Le divorce"
           ],
           [
             "",
@@ -718,18 +718,18 @@
     "debuts": [
       3,
       11,
-      19,
-      26,
-      34,
-      40,
-      48,
-      55,
-      63,
-      75,
-      82,
-      91,
+      17,
+      25,
+      32,
+      39,
+      46,
+      52,
+      60,
+      68,
+      76,
+      85,
+      92,
       98,
-      104,
       110,
       116,
       122,
@@ -738,7 +738,7 @@
       141,
       148,
       155,
-      172,
+      171,
       189
     ]
   },
@@ -2510,7 +2510,7 @@
   },
   "dissertation-constit-l1-s2": {
     "sommaires": [
-      "9b9032c55929-p001.webp"
+      "9c14eab6feb1-p002.webp"
     ],
     "groupes": [
       {
@@ -2559,24 +2559,24 @@
         ]
       }
     ],
-    "pages": 73,
+    "pages": 67,
     "nombre": 10,
     "debuts": [
       3,
       11,
       17,
-      25,
-      31,
-      37,
-      45,
-      52,
-      59,
-      66
+      24,
+      30,
+      36,
+      43,
+      49,
+      55,
+      61
     ],
     "extraits": [
-      "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/bcce352f7ee0-p002.webp",
-      "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/bcce352f7ee0-p003.webp",
-      "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/bcce352f7ee0-p004.webp"
+      "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9c14eab6feb1-p003.webp",
+      "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9c14eab6feb1-p004.webp",
+      "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9c14eab6feb1-p005.webp"
     ],
     "planY": 0.617
   },
@@ -3254,7 +3254,7 @@
           ],
           [
             "",
-            "Chapitre 16. Les rapports et la responsabilité gouvernementale"
+            "Chapitre 16. La responsabilité du Gouvernement et la dissolution"
           ],
           [
             "",
@@ -3270,11 +3270,11 @@
           ],
           [
             "",
-            "Chapitre 20. Le contrôle a priori de constitutionnalité (DC)"
+            "Chapitre 20. Le contrôle a priori de constitutionnalité"
           ],
           [
             "",
-            "Chapitre 21. La QPC, procédure, objet et effets"
+            "Chapitre 21. La question prioritaire de constitutionnalité (QPC)"
           ],
           [
             "",
@@ -3878,7 +3878,7 @@
           ],
           [
             "",
-            "Chapitre 19. La gestation pour autrui et la jurisprudence"
+            "Chapitre 19. La gestation pour autrui"
           ],
           [
             "",

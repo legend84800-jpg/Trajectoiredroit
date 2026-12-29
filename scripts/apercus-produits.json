@@ -164,9 +164,9 @@
       "produit": "fiche-famille-l1-s2",
       "libelle": "Voir un extrait du chapitre 1",
       "page": 5,
-      "sha256_pdf": "257f7d728b92f8b9d66ec5b42f0e829f18e9b58b442a43ca995d08f9452b391d",
-      "image": "assets/apercus/articles/fiche-famille-l1-s2/257f7d728b92-p005.webp",
-      "sha256_image": "c2e153fd325575fbd337e9597766ba5e8a5dab34f9739209af8b8c0379ff99bd"
+      "sha256_pdf": "94c2725b39604fc187ac2ad6ec87b81f383095904c82774604d88f091d9f9d23",
+      "image": "assets/apercus/articles/fiche-famille-l1-s2/94c2725b3960-p005.webp",
+      "sha256_image": "f8c22ad57369d1919076ac59404258bca67716e3fff1056e73f638152441ea7c"
     },
     "arret-bowater-1986-explique.html": {
       "produit": "fiche-societes-l3-s1",
@@ -363,10 +363,10 @@
     "arret-fidelite-divorce-faute-2014-explique.html": {
       "produit": "fiche-famille-l1-s2",
       "libelle": "Voir un extrait du chapitre 5",
-      "page": 28,
-      "sha256_pdf": "257f7d728b92f8b9d66ec5b42f0e829f18e9b58b442a43ca995d08f9452b391d",
-      "image": "assets/apercus/articles/fiche-famille-l1-s2/257f7d728b92-p028.webp",
-      "sha256_image": "2a05390e6d62e88ad8cd1488b541aa89c1776306d6909495db1cbbcc3f5ecc9c"
+      "page": 29,
+      "sha256_pdf": "94c2725b39604fc187ac2ad6ec87b81f383095904c82774604d88f091d9f9d23",
+      "image": "assets/apercus/articles/fiche-famille-l1-s2/94c2725b3960-p029.webp",
+      "sha256_image": "eb8e711cfcab04e8461f152094a7d9bfa3e105d981f6e468bff422fd85151996"
     },
     "arret-fixation-prix-1995-explique.html": {
       "produit": "fiche-contrats-speciaux-l3",
@@ -387,10 +387,10 @@
     "arret-fouille-des-vehicules-1977-explique.html": {
       "produit": "fiche-constit-l1-s2",
       "libelle": "Voir un extrait du chapitre 19",
-      "page": 91,
-      "sha256_pdf": "15fe693909410af908ef566d52f6fd0eb829d52cf35e21552e3eb986321c016b",
-      "image": "assets/apercus/articles/fiche-constit-l1-s2/15fe69390941-p091.webp",
-      "sha256_image": "32c928c1553dcfe7395080afc2e69b56dad68da6603c2b736b051926b669e5f0"
+      "page": 92,
+      "sha256_pdf": "3e1aba703aa6a36f77711d04351ca794b3e820539f907fed6173728ad6f3eb36",
+      "image": "assets/apercus/articles/fiche-constit-l1-s2/3e1aba703aa6-p092.webp",
+      "sha256_image": "61ab2d77eb7258a30d39a7034de5a39c5b54bb3772673f1b6e2675f805216467"
     },
     "arret-franck-1941-explique.html": {
       "produit": "fiche-obligations-l2-s2",
@@ -411,10 +411,10 @@
     "arret-galopin-2004-explique.html": {
       "produit": "fiche-famille-l1-s2",
       "libelle": "Voir un extrait du chapitre 5",
-      "page": 27,
-      "sha256_pdf": "257f7d728b92f8b9d66ec5b42f0e829f18e9b58b442a43ca995d08f9452b391d",
-      "image": "assets/apercus/articles/fiche-famille-l1-s2/257f7d728b92-p027.webp",
-      "sha256_image": "62e9d5fcbfd3350805af33fe5ff761a03e8a4dd2717ab2306b93c36e4064d848"
+      "page": 28,
+      "sha256_pdf": "94c2725b39604fc187ac2ad6ec87b81f383095904c82774604d88f091d9f9d23",
+      "image": "assets/apercus/articles/fiche-famille-l1-s2/94c2725b3960-p028.webp",
+      "sha256_image": "2a24b95af02fa47bbb08262912db348274b05e33d3ee03c16b4889b683dfcf60"
     },
     "arret-garde-a-vue-avocat-2011-explique.html": {
       "produit": "fiche-procedure-penale-l3",
@@ -435,10 +435,10 @@
     "arret-gpa-1991-explique.html": {
       "produit": "fiche-famille-l1-s2",
       "libelle": "Voir un extrait du chapitre 19",
-      "page": 108,
-      "sha256_pdf": "257f7d728b92f8b9d66ec5b42f0e829f18e9b58b442a43ca995d08f9452b391d",
-      "image": "assets/apercus/articles/fiche-famille-l1-s2/257f7d728b92-p108.webp",
-      "sha256_image": "bb7d4a00859e78cb9b541f0cfc2a01f22a58c86c77467417a40c18058b1d4dd5"
+      "page": 110,
+      "sha256_pdf": "94c2725b39604fc187ac2ad6ec87b81f383095904c82774604d88f091d9f9d23",
+      "image": "assets/apercus/articles/fiche-famille-l1-s2/94c2725b3960-p110.webp",
+      "sha256_image": "8e3fa2a7031e80eb311fb1e3ea672fc5e4e0d82fbf3f26c58ac49087eae1590e"
     },
     "arret-hadopi-2009-explique.html": {
       "produit": "fiche-constit-l1-s1",
@@ -531,10 +531,10 @@
     "arret-maastricht-1992-explique.html": {
       "produit": "fiche-constit-l1-s2",
       "libelle": "Voir un extrait du chapitre 23",
-      "page": 109,
-      "sha256_pdf": "15fe693909410af908ef566d52f6fd0eb829d52cf35e21552e3eb986321c016b",
-      "image": "assets/apercus/articles/fiche-constit-l1-s2/15fe69390941-p109.webp",
-      "sha256_image": "908e22467d181c0352c8258fa728fbe963c7bda69cd5c5493c0c3b640aa8f11c"
+      "page": 110,
+      "sha256_pdf": "3e1aba703aa6a36f77711d04351ca794b3e820539f907fed6173728ad6f3eb36",
+      "image": "assets/apercus/articles/fiche-constit-l1-s2/3e1aba703aa6-p110.webp",
+      "sha256_image": "296fcbd8c05c54da9149e0e86c78afc270a07caa040ae92119b29717a63dbb68"
     },
     "arret-magnier-1961-explique.html": {
       "produit": "fiche-da-l2-s2",
@@ -747,10 +747,10 @@
     "arret-sarran-1998-explique.html": {
       "produit": "fiche-constit-l1-s2",
       "libelle": "Voir un extrait du chapitre 24",
-      "page": 115,
-      "sha256_pdf": "15fe693909410af908ef566d52f6fd0eb829d52cf35e21552e3eb986321c016b",
-      "image": "assets/apercus/articles/fiche-constit-l1-s2/15fe69390941-p115.webp",
-      "sha256_image": "4cd57702af5c07a737011b835fb6e56c8877606fddcf107c019a3ea20df16fae"
+      "page": 117,
+      "sha256_pdf": "3e1aba703aa6a36f77711d04351ca794b3e820539f907fed6173728ad6f3eb36",
+      "image": "assets/apercus/articles/fiche-constit-l1-s2/3e1aba703aa6-p117.webp",
+      "sha256_image": "12638f41916d04528bd90487514cd4e131fbd7b63ede32bd9e5cfa86231cea3e"
     },
     "arret-securite-routiere-1999-explique.html": {
       "produit": "fiche-penal-general-l1",
@@ -907,10 +907,10 @@
     "bloc-de-constitutionnalite-explique.html": {
       "produit": "fiche-constit-l1-s2",
       "libelle": "Voir un extrait du chapitre 19",
-      "page": 90,
-      "sha256_pdf": "15fe693909410af908ef566d52f6fd0eb829d52cf35e21552e3eb986321c016b",
-      "image": "assets/apercus/articles/fiche-constit-l1-s2/15fe69390941-p090.webp",
-      "sha256_image": "3fc8131720a0b7c562b652f3be19159d6bb7c3bcd66d58815849883d86c022b2"
+      "page": 91,
+      "sha256_pdf": "3e1aba703aa6a36f77711d04351ca794b3e820539f907fed6173728ad6f3eb36",
+      "image": "assets/apercus/articles/fiche-constit-l1-s2/3e1aba703aa6-p091.webp",
+      "sha256_image": "8115218d94c86d27ec834c25ea2b4e4416c6eaf42b821f9ca94e301767cc89a8"
     },
     "caducite-du-contrat-article-1186.html": {
       "produit": "maj-contrats-l2-s1",
@@ -1051,10 +1051,10 @@
     "comment-reviser-le-droit-de-la-famille-l1.html": {
       "produit": "cas-pratique-famille-l1-s2",
       "libelle": "Voir un extrait du cas pratique 11",
-      "page": 85,
-      "sha256_pdf": "287a07a1a7a3a9d0cbfe40c63c90bd715c6b70efb02bf972629018ab6d9ccd7e",
-      "image": "assets/apercus/articles/cas-pratique-famille-l1-s2/287a07a1a7a3-p085.webp",
-      "sha256_image": "4f272d01a314bf8832e4285aadb6f306307a5c41876efc06fd166b2292f49ee5"
+      "page": 79,
+      "sha256_pdf": "14227777fae5d9e52ec6d67fce46af47086a02b18fc90405f90061077f959729",
+      "image": "assets/apercus/articles/cas-pratique-famille-l1-s2/14227777fae5-p079.webp",
+      "sha256_image": "6ddcf71ef77add6297823e3023683dfa12e29909b484cd08c6270a87682fa8f7"
     },
     "comment-reviser-le-droit-des-obligations-l2.html": {
       "produit": "cas-pratique-obligations-l2-s2",
@@ -1210,11 +1210,11 @@
     },
     "difference-pacs-mariage.html": {
       "produit": "cas-pratique-famille-l1-s2",
-      "libelle": "Voir un extrait du cas pratique 2",
-      "page": 15,
-      "sha256_pdf": "287a07a1a7a3a9d0cbfe40c63c90bd715c6b70efb02bf972629018ab6d9ccd7e",
-      "image": "assets/apercus/articles/cas-pratique-famille-l1-s2/287a07a1a7a3-p015.webp",
-      "sha256_image": "ebd82c1b7291a71bdb50b9dda09ee6ba9aa9bf39281831aee610ec5c3a491a19"
+      "libelle": "Voir un extrait du cas pratique 9",
+      "page": 64,
+      "sha256_pdf": "14227777fae5d9e52ec6d67fce46af47086a02b18fc90405f90061077f959729",
+      "image": "assets/apercus/articles/cas-pratique-famille-l1-s2/14227777fae5-p064.webp",
+      "sha256_image": "90746836bbfcfdb8b6fb4684b0c9ecae3839bb207b1b6d79ce7c5b5450521a01"
     },
     "difference-vol-escroquerie-abus-de-confiance.html": {
       "produit": "maj-penal-special-l3",
@@ -1503,10 +1503,10 @@
     "fiche-revision-droit-de-la-famille-l1.html": {
       "produit": "fiche-famille-l1-s2",
       "libelle": "Voir un extrait du chapitre 11",
-      "page": 60,
-      "sha256_pdf": "257f7d728b92f8b9d66ec5b42f0e829f18e9b58b442a43ca995d08f9452b391d",
-      "image": "assets/apercus/articles/fiche-famille-l1-s2/257f7d728b92-p060.webp",
-      "sha256_image": "201789cb52ca0b631d8369228f35bbdbdbcfa227101bfbbbfb89e38a9edc71d2"
+      "page": 61,
+      "sha256_pdf": "94c2725b39604fc187ac2ad6ec87b81f383095904c82774604d88f091d9f9d23",
+      "image": "assets/apercus/articles/fiche-famille-l1-s2/94c2725b3960-p061.webp",
+      "sha256_image": "ac580db17c5408b5b2091c04b037be51eddb38979356e0da2b4efaec7a190ddd"
     },
     "fiche-revision-droit-des-biens-l2.html": {
       "produit": "fiche-biens-l2",
@@ -2032,9 +2032,9 @@
       "produit": "dissertation-constit-l1-s2",
       "libelle": "Voir un extrait du sujet 3",
       "page": 18,
-      "sha256_pdf": "ee9c433aef8f5e63cf272f85f89da68ccc1097ea5addd25428eeaf085f31ead1",
-      "image": "assets/apercus/articles/dissertation-constit-l1-s2/ee9c433aef8f-p018.webp",
-      "sha256_image": "bf2d9def8cd4fbb90a6acc781b41bce63438f3691b88bba6c6a18f5a9f08f728"
+      "sha256_pdf": "9c14eab6feb1ef1794417f68d275d740bd2333b5fb631730ca7b13a1ad0deaae",
+      "image": "assets/apercus/articles/dissertation-constit-l1-s2/9c14eab6feb1-p018.webp",
+      "sha256_image": "5dc7ebd6c15622500dbb1b594a7c814f05db745731a893e550d05dc61b0ca73d"
     },
     "les-quasi-contrats-expliques.html": {
       "produit": "maj-obligations-l2-s2",
@@ -2150,11 +2150,11 @@
     },
     "prestation-compensatoire-divorce.html": {
       "produit": "cas-pratique-famille-l1-s2",
-      "libelle": "Voir un extrait du cas pratique 9",
-      "page": 66,
-      "sha256_pdf": "287a07a1a7a3a9d0cbfe40c63c90bd715c6b70efb02bf972629018ab6d9ccd7e",
-      "image": "assets/apercus/articles/cas-pratique-famille-l1-s2/287a07a1a7a3-p066.webp",
-      "sha256_image": "f0215a8f2ac5b60ce5244b898fb86a548ce41ecd9e9015a6317c70e2746f0a62"
+      "libelle": "Voir un extrait du cas pratique 14",
+      "page": 101,
+      "sha256_pdf": "14227777fae5d9e52ec6d67fce46af47086a02b18fc90405f90061077f959729",
+      "image": "assets/apercus/articles/cas-pratique-famille-l1-s2/14227777fae5-p101.webp",
+      "sha256_image": "a50f642adf91616dd72c8db6fbce431e930acb640634f33b1d0cf3230cf9417a"
     },
     "promesse-unilaterale-de-vente-article-1124.html": {
       "produit": "cas-pratique-contrats-l2-s1",
@@ -2175,10 +2175,10 @@
     "qpc-question-prioritaire-de-constitutionnalite.html": {
       "produit": "fiche-constit-l1-s2",
       "libelle": "Voir un extrait du chapitre 21",
-      "page": 99,
-      "sha256_pdf": "15fe693909410af908ef566d52f6fd0eb829d52cf35e21552e3eb986321c016b",
-      "image": "assets/apercus/articles/fiche-constit-l1-s2/15fe69390941-p099.webp",
-      "sha256_image": "4ba891667ed40f9ebbd3ad749129d265c98dd49c9ae05e0df9114f1f422bd5eb"
+      "page": 100,
+      "sha256_pdf": "3e1aba703aa6a36f77711d04351ca794b3e820539f907fed6173728ad6f3eb36",
+      "image": "assets/apercus/articles/fiche-constit-l1-s2/3e1aba703aa6-p100.webp",
+      "sha256_image": "5340714948ee00569ffc605df7369cdee8aebe3fdc34ad6c628a43626769fadc"
     },
     "question-de-droit-exemple.html": {
       "produit": "fiche-arret-intro-droit-l1",
@@ -2246,11 +2246,11 @@
     },
     "sujets-droit-de-la-famille-l1.html": {
       "produit": "cas-pratique-famille-l1-s2",
-      "libelle": "Voir un extrait du cas pratique 2",
-      "page": 15,
-      "sha256_pdf": "287a07a1a7a3a9d0cbfe40c63c90bd715c6b70efb02bf972629018ab6d9ccd7e",
-      "image": "assets/apercus/articles/cas-pratique-famille-l1-s2/287a07a1a7a3-p015.webp",
-      "sha256_image": "ebd82c1b7291a71bdb50b9dda09ee6ba9aa9bf39281831aee610ec5c3a491a19"
+      "libelle": "Voir un extrait du cas pratique 9",
+      "page": 64,
+      "sha256_pdf": "14227777fae5d9e52ec6d67fce46af47086a02b18fc90405f90061077f959729",
+      "image": "assets/apercus/articles/cas-pratique-famille-l1-s2/14227777fae5-p064.webp",
+      "sha256_image": "90746836bbfcfdb8b6fb4684b0c9ecae3839bb207b1b6d79ce7c5b5450521a01"
     },
     "sujets-droit-des-biens-l2.html": {
       "produit": "cas-pratique-biens-l2",
@@ -2375,10 +2375,10 @@
     "td-droit-constitutionnel-l1-corrige.html": {
       "produit": "dissertation-constit-l1-s2",
       "libelle": "Voir un extrait du sujet 5",
-      "page": 32,
-      "sha256_pdf": "ee9c433aef8f5e63cf272f85f89da68ccc1097ea5addd25428eeaf085f31ead1",
-      "image": "assets/apercus/articles/dissertation-constit-l1-s2/ee9c433aef8f-p032.webp",
-      "sha256_image": "31a559c4e5f9d2cb417b9ff91b0d7665220e534e9c42d17681d88878a2247251"
+      "page": 31,
+      "sha256_pdf": "9c14eab6feb1ef1794417f68d275d740bd2333b5fb631730ca7b13a1ad0deaae",
+      "image": "assets/apercus/articles/dissertation-constit-l1-s2/9c14eab6feb1-p031.webp",
+      "sha256_image": "0c0618ca33a23a2b61e1d1c67eb56eb87d495a96391e6791e8acf63319b48223"
     }
   },
   "produits": {
@@ -3014,21 +3014,21 @@
       }
     },
     "fiche-constit-l1-s2": {
-      "sha256": "ffda66d0a5e5d3aa1ad7bdea04df154aa53e0b7bc5b82ed02392501c18787b79",
-      "pages_pdf": 118,
+      "sha256": "3e1aba703aa6a36f77711d04351ca794b3e820539f907fed6173728ad6f3eb36",
+      "pages_pdf": 120,
       "famille": "fiches",
       "fichier_pdf": "fiche-constit-l1-s2.pdf",
       "images": [
-        "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p028.webp",
-        "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp",
-        "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp",
-        "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p074.webp"
+        "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p029.webp",
+        "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p095.webp",
+        "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p050.webp",
+        "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p078.webp"
       ],
       "pages_images": [
-        28,
-        89,
-        48,
-        74
+        29,
+        95,
+        50,
+        78
       ],
       "variantes": [
         {
@@ -3038,16 +3038,16 @@
             "assets/apercus/constit-l1-s2-2.webp"
           ],
           "pages": [
-            28,
-            89,
-            48,
-            74
+            29,
+            95,
+            50,
+            78
           ],
           "images": [
-            "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p028.webp",
-            "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp",
-            "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp",
-            "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p074.webp"
+            "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p029.webp",
+            "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p095.webp",
+            "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p050.webp",
+            "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p078.webp"
           ],
           "versions_precedentes": [
             [
@@ -3089,50 +3089,56 @@
               "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p085.webp",
               "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p028.webp",
               "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p091.webp"
+            ],
+            [
+              "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p028.webp",
+              "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp",
+              "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp",
+              "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p074.webp"
             ]
           ]
         }
       ],
       "vignette": {
-        "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp",
-        "page_pdf": 28
+        "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-vignette-p029.webp",
+        "page_pdf": 29
       },
       "preuves_images": {
-        "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p028.webp": {
-          "page_pdf": 28,
-          "sha256_image": "e580b4751ef0a6d596d45522df94985cb26663d21aa6f350b788e1a2ce61c23d",
+        "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p029.webp": {
+          "page_pdf": 29,
+          "sha256_image": "0701cfe7b1b87324478b8530025daa2abd5f4232249b45feeffdd60c3fef73a5",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp": {
-          "page_pdf": 89,
-          "sha256_image": "efdf15b8f807e8df0502332937eb228670cdac54b325124b60c1dfafe04f4dfc",
+        "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p095.webp": {
+          "page_pdf": 95,
+          "sha256_image": "763ad90396c1f50b7f36fcfcb86ea409f1b3a64b2708627a6485fc7d7a0546d5",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp": {
-          "page_pdf": 48,
-          "sha256_image": "7e2c808f56b975eb591e30b0d02773839c88b637f203427022573ef475e69444",
+        "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p050.webp": {
+          "page_pdf": 50,
+          "sha256_image": "14b03b19cecb5b226df340cdbf9f93adc4d4480542a0fbdef42e437a942f938f",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p074.webp": {
-          "page_pdf": 74,
-          "sha256_image": "98e8adced3f8153ac84c5894a88764f19800588b1bda7f34c7910da00f356705",
+        "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p078.webp": {
+          "page_pdf": 78,
+          "sha256_image": "e6a766d07786df21fd372183f1fc9724b08ec43af03ee8c91b5b18c09799a3c2",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp": {
-          "page_pdf": 28,
-          "sha256_image": "6da5f899401574055e0f04614a00dfeb673756a3d80e73da856d92c8e9cff8e4",
+        "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-vignette-p029.webp": {
+          "page_pdf": 29,
+          "sha256_image": "b16e6319f9c127f58a51d1644afc4aca317741c3cb21ce0ef77553007bf79d8f",
           "dimensions": [
             358,
             506
@@ -3630,19 +3636,19 @@
       }
     },
     "fiche-famille-l1-s2": {
-      "sha256": "1e0f6dbeadab74d7dc7f36aff4429d35c128eea4a3c5139791fb858d21e06dc1",
-      "pages_pdf": 134,
+      "sha256": "94c2725b39604fc187ac2ad6ec87b81f383095904c82774604d88f091d9f9d23",
+      "pages_pdf": 136,
       "famille": "fiches",
       "fichier_pdf": "fiche-famille-l1-s2.pdf",
       "images": [
-        "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p018.webp",
-        "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp",
-        "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp"
+        "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p018.webp",
+        "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p101.webp",
+        "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p062.webp"
       ],
       "pages_images": [
         18,
-        97,
-        60
+        101,
+        62
       ],
       "variantes": [
         {
@@ -3653,13 +3659,13 @@
           ],
           "pages": [
             18,
-            97,
-            60
+            101,
+            62
           ],
           "images": [
-            "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p018.webp",
-            "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp",
-            "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp"
+            "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p018.webp",
+            "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p101.webp",
+            "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p062.webp"
           ],
           "versions_precedentes": [
             [
@@ -3701,42 +3707,47 @@
               "assets/apercus/typographie-20261113/fiche-famille-l1-s2/7cfa85988d8d-p017.webp",
               "assets/apercus/typographie-20261113/fiche-famille-l1-s2/7cfa85988d8d-p129.webp",
               "assets/apercus/typographie-20261113/fiche-famille-l1-s2/7cfa85988d8d-p130.webp"
+            ],
+            [
+              "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p018.webp",
+              "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp",
+              "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp"
             ]
           ]
         }
       ],
       "vignette": {
-        "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp",
-        "page_pdf": 17
+        "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp",
+        "page_pdf": 18
       },
       "preuves_images": {
-        "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p018.webp": {
-          "page_pdf": 17,
-          "sha256_image": "db43df3740605e1dadd148b34a836cca2222a1c63260dc3d82dd0b37f173498e",
+        "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p018.webp": {
+          "page_pdf": 18,
+          "sha256_image": "0e4667ed14bd812254a636489ce5822c1af645b45c5b059eb940d1005a99d11d",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp": {
-          "page_pdf": 128,
-          "sha256_image": "4b65799a84828eec1432816ba8c4b8cb84e84da7e23625fa4206df0d90219f28",
+        "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p101.webp": {
+          "page_pdf": 101,
+          "sha256_image": "ce887f3e0a8b844f8063f55a3e1b29cda918f8ffd77ce40d27d6c18e6e3dab55",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp": {
-          "page_pdf": 129,
-          "sha256_image": "cd1edb30fb9303b101afd3d439c8b975a9362c945bf47f25754e29599fcf8955",
+        "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p062.webp": {
+          "page_pdf": 62,
+          "sha256_image": "a626af18a90f25b480c4c789b46e7e18af4102d5ab18f4c74065cb02d3c13bb9",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp": {
-          "page_pdf": 17,
-          "sha256_image": "1d6ff7d8f2c73d1670095a7ebbd8bfd3abe017cb18b0fe9691c44eae2479ec0e",
+        "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp": {
+          "page_pdf": 18,
+          "sha256_image": "176caf7bbd61e5e1095bb5b73df0ba531825792c5986308546e6dfa9217e417e",
           "dimensions": [
             358,
             506
@@ -6516,21 +6527,21 @@
       }
     },
     "maj-famille-l1-s2": {
-      "sha256": "e82120740381f278a26cfd59fa102c70d607e87e4fd6febc20514fcff1f5b2f5",
-      "pages_pdf": 59,
+      "sha256": "33fd4d9a2e565eb44ee65b468e79dc76810a20c066befff0e4a65472a0fdab5d",
+      "pages_pdf": 60,
       "famille": "majeures",
       "fichier_pdf": "maj-famille-l1-s2.pdf",
       "images": [
-        "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p047.webp",
-        "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p048.webp",
-        "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p049.webp",
-        "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p002.webp",
-        "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p003.webp"
+        "assets/apercus/2026-12-28/maj-famille-l1-s2/33fd4d9a2e56-p049.webp",
+        "assets/apercus/2026-12-28/maj-famille-l1-s2/33fd4d9a2e56-p050.webp",
+        "assets/apercus/2026-12-28/maj-famille-l1-s2/33fd4d9a2e56-p052.webp",
+        "assets/apercus/2026-12-28/maj-famille-l1-s2/33fd4d9a2e56-p002.webp",
+        "assets/apercus/2026-12-28/maj-famille-l1-s2/33fd4d9a2e56-p003.webp"
       ],
       "pages_images": [
-        47,
-        48,
         49,
+        50,
+        52,
         2,
         3
       ],
@@ -6542,18 +6553,18 @@
             "assets/apercus/maj-famille-l1-s2-2.webp"
           ],
           "pages": [
-            47,
-            48,
             49,
+            50,
+            52,
             2,
             3
           ],
           "images": [
-            "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p047.webp",
-            "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p048.webp",
-            "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p049.webp",
-            "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p002.webp",
-            "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p003.webp"
+            "assets/apercus/2026-12-28/maj-famille-l1-s2/33fd4d9a2e56-p049.webp",
+            "assets/apercus/2026-12-28/maj-famille-l1-s2/33fd4d9a2e56-p050.webp",
+            "assets/apercus/2026-12-28/maj-famille-l1-s2/33fd4d9a2e56-p052.webp",
+            "assets/apercus/2026-12-28/maj-famille-l1-s2/33fd4d9a2e56-p002.webp",
+            "assets/apercus/2026-12-28/maj-famille-l1-s2/33fd4d9a2e56-p003.webp"
           ],
           "versions_precedentes": [
             [
@@ -6622,47 +6633,54 @@
               "assets/apercus/typographie-20261113/maj-famille-l1-s2/26b23f1dbf6b-p060.webp",
               "assets/apercus/typographie-20261113/maj-famille-l1-s2/26b23f1dbf6b-p002.webp",
               "assets/apercus/typographie-20261113/maj-famille-l1-s2/26b23f1dbf6b-p003.webp"
+            ],
+            [
+              "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p047.webp",
+              "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p048.webp",
+              "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p049.webp",
+              "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p002.webp",
+              "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p003.webp"
             ]
           ]
         }
       ],
       "majeures": 39,
       "preuves_images": {
-        "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p047.webp": {
-          "page_pdf": 47,
-          "sha256_image": "d14e9658c9e3cc727297155eafbe16702590d4765a53ef82211a76bed0b3719c",
-          "dimensions": [
-            1429,
-            2021
-          ]
-        },
-        "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p048.webp": {
-          "page_pdf": 48,
-          "sha256_image": "98fa2dad16cefc4b4e6ea0912b0469aceaa27ac9d5180923b933c841dc8adcb2",
-          "dimensions": [
-            1429,
-            2021
-          ]
-        },
-        "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p049.webp": {
+        "assets/apercus/2026-12-28/maj-famille-l1-s2/33fd4d9a2e56-p049.webp": {
           "page_pdf": 49,
-          "sha256_image": "b9d32b0102f0401921f3990914a0c84524d1e249aecb5d5996bed3884db98c99",
+          "sha256_image": "c4b6fe29b9dab89b8b27efca744a9472477976f9105efbad1d26ebedb98348b1",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p002.webp": {
+        "assets/apercus/2026-12-28/maj-famille-l1-s2/33fd4d9a2e56-p050.webp": {
+          "page_pdf": 50,
+          "sha256_image": "7e4047921a25039b537f4ca3442151390efcfc1cb78f43a0a86ee0d125755672",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/2026-12-28/maj-famille-l1-s2/33fd4d9a2e56-p052.webp": {
+          "page_pdf": 52,
+          "sha256_image": "4c1bf03bceec3c573071dacac76b9eaf8254974300f528f7adf20032daea4b61",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/2026-12-28/maj-famille-l1-s2/33fd4d9a2e56-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "59a4245349381f87170fd0051cf83e84cb791d6866a4d3e22876956f70cf15c1",
+          "sha256_image": "07cfebf67e7781ab186aa5d10c36850377dfb335810848b612bc71456999825d",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p003.webp": {
+        "assets/apercus/2026-12-28/maj-famille-l1-s2/33fd4d9a2e56-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "062b61fb8d8da846b1b488667c03af8d0dadbb948316d771f102f2350317d2b8",
+          "sha256_image": "18a4fd44c20e2c503ebf9a06bd372c05b3d6bd4faa4dd9b3d1bd7878e9bbdad1",
           "dimensions": [
             1429,
             2021
@@ -10751,72 +10769,72 @@
       }
     },
     "cas-pratique-famille-l1-s2": {
-      "sha256": "2aa11885b7a460655357d6ce5f951b10611a62c71e3f20af25e0af88e8470d20",
+      "sha256": "14227777fae5d9e52ec6d67fce46af47086a02b18fc90405f90061077f959729",
       "pages_pdf": 206,
       "famille": "recueils",
       "fichier_pdf": "cas-pratique-famille-l1-s2.pdf",
       "images": [
-        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/2aa11885b7a4-p001.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/2aa11885b7a4-p002.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/2aa11885b7a4-p003.webp",
-        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/2aa11885b7a4-p006.webp"
+        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/14227777fae5-p002.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/14227777fae5-p003.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/14227777fae5-p004.webp",
+        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/14227777fae5-p006.webp"
       ],
       "pages_images": [
-        1,
         2,
         3,
+        4,
         6
       ],
       "variantes": [
         {
           "avant": [
-            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/2aa11885b7a4-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/2aa11885b7a4-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/2aa11885b7a4-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/2aa11885b7a4-p006.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/14227777fae5-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/14227777fae5-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/14227777fae5-p004.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/14227777fae5-p006.webp"
           ],
           "pages": [
-            1,
             2,
             3,
+            4,
             6
           ],
           "images": [
-            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/2aa11885b7a4-p001.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/2aa11885b7a4-p002.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/2aa11885b7a4-p003.webp",
-            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/2aa11885b7a4-p006.webp"
+            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/14227777fae5-p002.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/14227777fae5-p003.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/14227777fae5-p004.webp",
+            "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/14227777fae5-p006.webp"
           ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/2aa11885b7a4-p001.webp": {
-          "page_pdf": 1,
-          "sha256_image": "778d547f6d88659410b5efbf31bf798cab2e2d9e60487dd6ed68dd2b6a0e71fe",
-          "dimensions": [
-            1429,
-            2021
-          ]
-        },
-        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/2aa11885b7a4-p002.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/14227777fae5-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "501561bace344bfc02003773a93276e6e2c2207ea1501b8846039bcf649e71d9",
+          "sha256_image": "16fdc67fa2ca1b74ab860a25adfbae977417e5c1a1ae7a68ff1d2bc3d3a2fb1f",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/2aa11885b7a4-p003.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/14227777fae5-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "13560a097945f8864b9c49b994677db35a03748b3949b87be7f3991c8052135b",
+          "sha256_image": "611f5117a4d64bcf16a0e23e28e06d818d7617f3ddffc619d6d3158dd137eba6",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/2aa11885b7a4-p006.webp": {
+        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/14227777fae5-p004.webp": {
+          "page_pdf": 4,
+          "sha256_image": "094770229af3de4cf28a0d1cd038b0547943eff8bf99cce01cd9e1d4640ad783",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/recueils-20261115/cas-pratique-famille-l1-s2/14227777fae5-p006.webp": {
           "page_pdf": 6,
-          "sha256_image": "222a2ec94e199bc8ec30a34105a3c87f82374a9e9c84a09985e80865205fe1f1",
+          "sha256_image": "8c6182d1fd0500ec749274f95e2cb1288ba4028b7c37a0ea78b098cb87f4af36",
           "dimensions": [
             1429,
             2021
@@ -12387,72 +12405,72 @@
       }
     },
     "dissertation-constit-l1-s2": {
-      "sha256": "9b9032c5592993c895a771af96d44590c4055b262dcafb8d16573fc2ba83d74a",
-      "pages_pdf": 61,
+      "sha256": "9c14eab6feb1ef1794417f68d275d740bd2333b5fb631730ca7b13a1ad0deaae",
+      "pages_pdf": 67,
       "famille": "recueils",
       "fichier_pdf": "dissertation-constit-l1-s2.pdf",
       "images": [
-        "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9b9032c55929-p001.webp",
-        "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9b9032c55929-p002.webp",
-        "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9b9032c55929-p003.webp",
-        "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9b9032c55929-p004.webp"
+        "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9c14eab6feb1-p002.webp",
+        "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9c14eab6feb1-p003.webp",
+        "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9c14eab6feb1-p004.webp",
+        "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9c14eab6feb1-p005.webp"
       ],
       "pages_images": [
-        1,
         2,
         3,
-        4
+        4,
+        5
       ],
       "variantes": [
         {
           "avant": [
-            "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9b9032c55929-p001.webp",
-            "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9b9032c55929-p002.webp",
-            "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9b9032c55929-p003.webp",
-            "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9b9032c55929-p004.webp"
+            "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9c14eab6feb1-p002.webp",
+            "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9c14eab6feb1-p003.webp",
+            "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9c14eab6feb1-p004.webp",
+            "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9c14eab6feb1-p005.webp"
           ],
           "pages": [
-            1,
             2,
             3,
-            4
+            4,
+            5
           ],
           "images": [
-            "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9b9032c55929-p001.webp",
-            "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9b9032c55929-p002.webp",
-            "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9b9032c55929-p003.webp",
-            "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9b9032c55929-p004.webp"
+            "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9c14eab6feb1-p002.webp",
+            "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9c14eab6feb1-p003.webp",
+            "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9c14eab6feb1-p004.webp",
+            "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9c14eab6feb1-p005.webp"
           ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9b9032c55929-p001.webp": {
-          "page_pdf": 1,
-          "sha256_image": "24e4acf5805b10461d3b932ca16eb91f2f9954438a294f64e97464fc73ec449f",
-          "dimensions": [
-            1429,
-            2021
-          ]
-        },
-        "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9b9032c55929-p002.webp": {
+        "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9c14eab6feb1-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "86cd1d2324b371f9dd9af3c9b25efb57df49cc077eae65f06940e0c60c0852e4",
+          "sha256_image": "8afd75534b99988548ddac2fbf5045473fb8c6cc60969828c1d88b458beed415",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9b9032c55929-p003.webp": {
+        "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9c14eab6feb1-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "9b3e0f0416cefda95b9fc55548cad18968ad7a97ecc6eac7b4024542eaff75c1",
+          "sha256_image": "2efbaae3d35c4d8a05916aea58a670b24cbd468876358aa88efbb550883cab80",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9b9032c55929-p004.webp": {
+        "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9c14eab6feb1-p004.webp": {
           "page_pdf": 4,
-          "sha256_image": "386ddd83f66526f48198c6119116f335d6adc70b6e7a95c63a99aaa89c4b100a",
+          "sha256_image": "c8a4ee7f87434cb47eaff5f73379c592d87bab5978d156d42922a8076121bdf9",
+          "dimensions": [
+            1429,
+            2021
+          ]
+        },
+        "assets/apercus/recueils-20261115/dissertation-constit-l1-s2/9c14eab6feb1-p005.webp": {
+          "page_pdf": 5,
+          "sha256_image": "3d72420d9b8c159f89273eaf0522f1a44489a520b3f7c1acafe6cb794de36af9",
           "dimensions": [
             1429,
             2021
@@ -13639,18 +13657,18 @@
     },
     "assets/apercus/constit-l1-s2-zoom.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 28,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
+      "page": 29,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-vignette-p029.webp"
     },
     "assets/apercus/constit-l1-s2-1.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 89,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp"
+      "page": 95,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p095.webp"
     },
     "assets/apercus/constit-l1-s2-2.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 48,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp"
+      "page": 50,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p050.webp"
     },
     "assets/apercus/intro-droit-l1-zoom.webp": {
       "produit": "fiche-intro-droit-l1",
@@ -13712,17 +13730,17 @@
     "assets/apercus/famille-l1-s2-zoom.webp": {
       "produit": "fiche-famille-l1-s2",
       "page": 18,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp"
     },
     "assets/apercus/famille-l1-s2-1.webp": {
       "produit": "fiche-famille-l1-s2",
       "page": 18,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp"
     },
     "assets/apercus/famille-l1-s2-2.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 97,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp"
+      "page": 101,
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p101.webp"
     },
     "assets/apercus/contrats-l2-s1-zoom.webp": {
       "produit": "fiche-contrats-l2-s1",
@@ -14497,8 +14515,8 @@
     },
     "assets/apercus/vignettes/constit-l1-s2.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 28,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
+      "page": 29,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-vignette-p029.webp"
     },
     "assets/apercus/vignettes/obligations-l2-s2.webp": {
       "produit": "fiche-obligations-l2-s2",
@@ -14553,7 +14571,7 @@
     "assets/apercus/vignettes/famille-l1-s2.webp": {
       "produit": "fiche-famille-l1-s2",
       "page": 18,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp"
     },
     "assets/apercus/vignettes/procedure-penale-l3.webp": {
       "produit": "fiche-procedure-penale-l3",
@@ -14573,7 +14591,7 @@
     "assets/apercus/famille-l1-s2-1.jpg": {
       "produit": "fiche-famille-l1-s2",
       "page": 18,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp"
     },
     "assets/apercus/contrats-l2-s1-1.jpg": {
       "produit": "fiche-contrats-l2-s1",
@@ -15571,23 +15589,23 @@
     },
     "assets/apercus/lisibilite-20261107/fiche-constit-l1-s2/946d6d8cc416-p087.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 28,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
+      "page": 29,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-vignette-p029.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-constit-l1-s2/946d6d8cc416-p086.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 89,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp"
+      "page": 95,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p095.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-constit-l1-s2/946d6d8cc416-p028.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 48,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp"
+      "page": 50,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p050.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-constit-l1-s2/946d6d8cc416-p087-vignette.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 28,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
+      "page": 29,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-vignette-p029.webp"
     },
     "assets/apercus/lisibilite-20261107/cours-fiche-constit-l1-s2/cf622028e9a1-p110.webp": {
       "produit": "cours-fiche-constit-l1-s2",
@@ -15977,22 +15995,22 @@
     "assets/apercus/lisibilite-20261107/fiche-famille-l1-s2/50c23114dea4-p017.webp": {
       "produit": "fiche-famille-l1-s2",
       "page": 18,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-famille-l1-s2/50c23114dea4-p131.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 97,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp"
+      "page": 101,
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p101.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-famille-l1-s2/50c23114dea4-p132.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 60,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp"
+      "page": 62,
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p062.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-famille-l1-s2/50c23114dea4-p017-vignette.webp": {
       "produit": "fiche-famille-l1-s2",
       "page": 18,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-obligations-l2-s2/dd04ba3e6a43-p046.webp": {
       "produit": "fiche-obligations-l2-s2",
@@ -16346,28 +16364,28 @@
     },
     "assets/apercus/lisibilite-20261107/fiche-constit-l1-s2/45026d9b2d00-p028.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 48,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp"
+      "page": 50,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p050.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-constit-l1-s2/45026d9b2d00-p086.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 89,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp"
+      "page": 95,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p095.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-constit-l1-s2/45026d9b2d00-p087-vignette.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 28,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
+      "page": 29,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-vignette-p029.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-constit-l1-s2/45026d9b2d00-p087.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 28,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
+      "page": 29,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-vignette-p029.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-constit-l1-s2/45026d9b2d00-p092.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 74,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p074.webp"
+      "page": 78,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p078.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-constit-l1-s1/e830a2ad9ef4-p009.webp": {
       "produit": "fiche-constit-l1-s1",
@@ -16422,22 +16440,22 @@
     "assets/apercus/lisibilite-20261107/fiche-famille-l1-s2/122d3c5f29b7-p017-vignette.webp": {
       "produit": "fiche-famille-l1-s2",
       "page": 18,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-famille-l1-s2/122d3c5f29b7-p017.webp": {
       "produit": "fiche-famille-l1-s2",
       "page": 18,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-famille-l1-s2/122d3c5f29b7-p129.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 97,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp"
+      "page": 101,
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p101.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-famille-l1-s2/122d3c5f29b7-p130.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 60,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp"
+      "page": 62,
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p062.webp"
     },
     "assets/apercus/lisibilite-20261107/fiche-personnes-l1/e2214c3efeb8-p046-vignette.webp": {
       "produit": "fiche-personnes-l1",
@@ -17822,22 +17840,22 @@
     "assets/apercus/abreviations-20261110/fiche-famille-l1-s2/93b0130aa4e6-p017-vignette.webp": {
       "produit": "fiche-famille-l1-s2",
       "page": 18,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-famille-l1-s2/93b0130aa4e6-p017.webp": {
       "produit": "fiche-famille-l1-s2",
       "page": 18,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-famille-l1-s2/93b0130aa4e6-p129.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 97,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp"
+      "page": 101,
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p101.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-famille-l1-s2/93b0130aa4e6-p130.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 60,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp"
+      "page": 62,
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p062.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-obligations-l2-s2/39ab5780a42a-p012-vignette.webp": {
       "produit": "fiche-obligations-l2-s2",
@@ -18512,22 +18530,22 @@
     "assets/apercus/abreviations-tjd-20261110/fiche-famille-l1-s2/6b53a09ecfe2-p017-vignette.webp": {
       "produit": "fiche-famille-l1-s2",
       "page": 18,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-famille-l1-s2/6b53a09ecfe2-p017.webp": {
       "produit": "fiche-famille-l1-s2",
       "page": 18,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-famille-l1-s2/6b53a09ecfe2-p129.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 97,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp"
+      "page": 101,
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p101.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-famille-l1-s2/6b53a09ecfe2-p130.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 60,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp"
+      "page": 62,
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p062.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-biens-l2/9657610f7664-p041-vignette.webp": {
       "produit": "fiche-biens-l2",
@@ -18866,28 +18884,28 @@
     },
     "assets/apercus/abreviations-20261110/fiche-constit-l1-s2/1c8f79d8ee8a-p087.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 28,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
+      "page": 29,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-vignette-p029.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-constit-l1-s2/1c8f79d8ee8a-p086.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 89,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp"
+      "page": 95,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p095.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-constit-l1-s2/1c8f79d8ee8a-p028.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 48,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp"
+      "page": 50,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p050.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-constit-l1-s2/1c8f79d8ee8a-p092.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 74,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p074.webp"
+      "page": 78,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p078.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-constit-l1-s2/1c8f79d8ee8a-p087-vignette.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 28,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
+      "page": 29,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-vignette-p029.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-contrats-l2-s1/6b17232af2a0-p002.webp": {
       "produit": "fiche-contrats-l2-s1",
@@ -18987,22 +19005,22 @@
     "assets/apercus/abreviations-tjd-20261110/fiche-famille-l1-s2/b9b6a3b5c01a-p017.webp": {
       "produit": "fiche-famille-l1-s2",
       "page": 18,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-famille-l1-s2/b9b6a3b5c01a-p129.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 97,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp"
+      "page": 101,
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p101.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-famille-l1-s2/b9b6a3b5c01a-p130.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 60,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp"
+      "page": 62,
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p062.webp"
     },
     "assets/apercus/abreviations-tjd-20261110/fiche-famille-l1-s2/b9b6a3b5c01a-p017-vignette.webp": {
       "produit": "fiche-famille-l1-s2",
       "page": 18,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp"
     },
     "assets/apercus/abreviations-20261110/fiche-hist-droit-l1/e4fa7c73865f-p029.webp": {
       "produit": "fiche-hist-droit-l1",
@@ -19781,28 +19799,28 @@
     },
     "assets/apercus/affichage-20261111/fiche-constit-l1-s2/ef33a7dc3b9b-p087.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 28,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
+      "page": 29,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-vignette-p029.webp"
     },
     "assets/apercus/affichage-20261111/fiche-constit-l1-s2/ef33a7dc3b9b-p086.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 89,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp"
+      "page": 95,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p095.webp"
     },
     "assets/apercus/affichage-20261111/fiche-constit-l1-s2/ef33a7dc3b9b-p028.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 48,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp"
+      "page": 50,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p050.webp"
     },
     "assets/apercus/affichage-20261111/fiche-constit-l1-s2/ef33a7dc3b9b-p092.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 74,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p074.webp"
+      "page": 78,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p078.webp"
     },
     "assets/apercus/affichage-20261111/fiche-constit-l1-s2/ef33a7dc3b9b-miniature-p087.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 28,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
+      "page": 29,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-vignette-p029.webp"
     },
     "assets/apercus/affichage-20261111/fiche-societes-l3-s2/51415931a9af-p160.webp": {
       "produit": "fiche-societes-l3-s2",
@@ -19977,22 +19995,22 @@
     "assets/apercus/affichage-20261111/fiche-famille-l1-s2/4538141c38f1-p017.webp": {
       "produit": "fiche-famille-l1-s2",
       "page": 18,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp"
     },
     "assets/apercus/affichage-20261111/fiche-famille-l1-s2/4538141c38f1-p129.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 97,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp"
+      "page": 101,
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p101.webp"
     },
     "assets/apercus/affichage-20261111/fiche-famille-l1-s2/4538141c38f1-p130.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 60,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp"
+      "page": 62,
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p062.webp"
     },
     "assets/apercus/affichage-20261111/fiche-famille-l1-s2/4538141c38f1-miniature-p017.webp": {
       "produit": "fiche-famille-l1-s2",
       "page": 18,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp"
     },
     "assets/apercus/affichage-20261111/fiche-obligations-l2-s2/a9fa7ceb200f-p012.webp": {
       "produit": "fiche-obligations-l2-s2",
@@ -21362,17 +21380,17 @@
     "assets/apercus/typographie-20261113/fiche-famille-l1-s2/7cfa85988d8d-p017.webp": {
       "produit": "fiche-famille-l1-s2",
       "page": 18,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp"
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp"
     },
     "assets/apercus/typographie-20261113/fiche-famille-l1-s2/7cfa85988d8d-p129.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 97,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp"
+      "page": 101,
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p101.webp"
     },
     "assets/apercus/typographie-20261113/fiche-famille-l1-s2/7cfa85988d8d-p130.webp": {
       "produit": "fiche-famille-l1-s2",
-      "page": 60,
-      "image": "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp"
+      "page": 62,
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p062.webp"
     },
     "assets/apercus/typographie-20261113/fiche-biens-l2/e282783ffe3e-p041.webp": {
       "produit": "fiche-biens-l2",
@@ -21566,23 +21584,23 @@
     },
     "assets/apercus/typographie-20261113/fiche-constit-l1-s2/f851216be90a-p087.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 28,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
+      "page": 29,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-vignette-p029.webp"
     },
     "assets/apercus/typographie-20261113/fiche-constit-l1-s2/f851216be90a-p086.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 89,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp"
+      "page": 95,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p095.webp"
     },
     "assets/apercus/typographie-20261113/fiche-constit-l1-s2/f851216be90a-p028.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 48,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp"
+      "page": 50,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p050.webp"
     },
     "assets/apercus/typographie-20261113/fiche-constit-l1-s2/f851216be90a-p092.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 74,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p074.webp"
+      "page": 78,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p078.webp"
     },
     "assets/apercus/typographie-20261113/fiche-penal-general-l1/1b9cab1398c1-p013.webp": {
       "produit": "fiche-penal-general-l1",
@@ -21756,28 +21774,28 @@
     },
     "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p086.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 28,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p028.webp"
+      "page": 29,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p029.webp"
     },
     "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p085.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 89,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp"
+      "page": 95,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p095.webp"
     },
     "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p028.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 48,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp"
+      "page": 50,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p050.webp"
     },
     "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-p091.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 74,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p074.webp"
+      "page": 78,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p078.webp"
     },
     "assets/apercus/finition-20261114/fiche-constit-l1-s2/d93dec353d7c-vignette-p086.webp": {
       "produit": "fiche-constit-l1-s2",
-      "page": 28,
-      "image": "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp"
+      "page": 29,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-vignette-p029.webp"
     },
     "assets/apercus/penal-general-l2-unique/298d3726cc46-p002.webp": {
       "produit": "fiche-penal-general-l1",
@@ -21943,6 +21961,76 @@
       "produit": "fiche-societes-l3-s2",
       "page": 24,
       "image": "assets/apercus/finition-20261114/fiche-societes-l3-s2/0d7a4f414cc9-p024.webp"
+    },
+    "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p028.webp": {
+      "produit": "fiche-constit-l1-s2",
+      "page": 29,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p029.webp"
+    },
+    "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p089.webp": {
+      "produit": "fiche-constit-l1-s2",
+      "page": 95,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p095.webp"
+    },
+    "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p048.webp": {
+      "produit": "fiche-constit-l1-s2",
+      "page": 50,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p050.webp"
+    },
+    "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-p074.webp": {
+      "produit": "fiche-constit-l1-s2",
+      "page": 78,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-p078.webp"
+    },
+    "assets/apercus/fiches-s2-20261223/fiche-constit-l1-s2/ffda66d0a5e5-vignette-p028.webp": {
+      "produit": "fiche-constit-l1-s2",
+      "page": 29,
+      "image": "assets/apercus/2026-12-28/fiche-constit-l1-s2/3e1aba703aa6-vignette-p029.webp"
+    },
+    "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p018.webp": {
+      "produit": "fiche-famille-l1-s2",
+      "page": 18,
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p018.webp"
+    },
+    "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p097.webp": {
+      "produit": "fiche-famille-l1-s2",
+      "page": 101,
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p101.webp"
+    },
+    "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-p060.webp": {
+      "produit": "fiche-famille-l1-s2",
+      "page": 62,
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-p062.webp"
+    },
+    "assets/apercus/fiche-famille-20261223/fiche-famille-l1-s2/1e0f6dbeadab-vignette-p018.webp": {
+      "produit": "fiche-famille-l1-s2",
+      "page": 18,
+      "image": "assets/apercus/2026-12-28/fiche-famille-l1-s2/94c2725b3960-vignette-p018.webp"
+    },
+    "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p047.webp": {
+      "produit": "maj-famille-l1-s2",
+      "page": 49,
+      "image": "assets/apercus/2026-12-28/maj-famille-l1-s2/33fd4d9a2e56-p049.webp"
+    },
+    "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p048.webp": {
+      "produit": "maj-famille-l1-s2",
+      "page": 50,
+      "image": "assets/apercus/2026-12-28/maj-famille-l1-s2/33fd4d9a2e56-p050.webp"
+    },
+    "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p049.webp": {
+      "produit": "maj-famille-l1-s2",
+      "page": 52,
+      "image": "assets/apercus/2026-12-28/maj-famille-l1-s2/33fd4d9a2e56-p052.webp"
+    },
+    "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p002.webp": {
+      "produit": "maj-famille-l1-s2",
+      "page": 2,
+      "image": "assets/apercus/2026-12-28/maj-famille-l1-s2/33fd4d9a2e56-p002.webp"
+    },
+    "assets/apercus/finition-20261114/maj-famille-l1-s2/e82120740381-p003.webp": {
+      "produit": "maj-famille-l1-s2",
+      "page": 3,
+      "image": "assets/apercus/2026-12-28/maj-famille-l1-s2/33fd4d9a2e56-p003.webp"
     }
   },
   "decomptes": {
@@ -22119,7 +22207,7 @@
         "produits": [
           "fiche-constit-l1-s2"
         ],
-        "pages": 113
+        "pages": 120
       },
       "206": {
         "produits": [
@@ -22151,7 +22239,7 @@
         "produits": [
           "fiche-constit-l1-s2"
         ],
-        "pages": 113
+        "pages": 120
       },
       "206": {
         "produits": [
@@ -22177,7 +22265,7 @@
         "produits": [
           "fiche-constit-l1-s2"
         ],
-        "pages": 113
+        "pages": 120
       }
     },
     "arret-rubin-de-servens-1962-explique.html": {
@@ -22185,7 +22273,7 @@
         "produits": [
           "fiche-constit-l1-s2"
         ],
-        "pages": 113
+        "pages": 120
       }
     },
     "droit-administratif-l2.html": {
@@ -22631,7 +22719,7 @@
         "produits": [
           "fiche-famille-l1-s2"
         ],
-        "pages": 131
+        "pages": 136
       },
       "200": {
         "produits": [
@@ -22657,7 +22745,7 @@
         "produits": [
           "fiche-famille-l1-s2"
         ],
-        "pages": 131
+        "pages": 136
       },
       "200": {
         "produits": [
@@ -22683,7 +22771,7 @@
         "produits": [
           "fiche-famille-l1-s2"
         ],
-        "pages": 131
+        "pages": 136
       },
       "200": {
         "produits": [
