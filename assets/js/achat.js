@@ -827,7 +827,9 @@
 
   function initGarantie() {
     if (/(^|\/)(portalis|stage-methode|merci-stage)[^/]*\.html$/.test(window.location.pathname)) return;
-    var styleInjecte = false;
+    // Les styles sont lus pour tous les blocs avant la première insertion. Sinon le navigateur
+    // recalcule la page entière à chaque carte, ce qui retarde l'affichage du catalogue.
+    var insertions = [];
     document.querySelectorAll('[data-tjd-produit]').forEach(function (btn) {
       if (!produitAvecGarantie(btn.getAttribute('data-tjd-produit'))) return;
       if (btn.id === 'apercuCta' || btn.closest('.sticky-cta-bar, [data-tjd-sans-garantie], #tjdPanierBackdrop')) return;
@@ -837,8 +839,6 @@
       var note = apres && bloc.parentElement?.querySelector(':scope > .conversion-offer__note');
       if (note && /satisfait\s+ou\s+remboursé\s+(?:sous|dure)\s+7\s+jours/i.test(note.textContent)) return;
       bloc.setAttribute('data-tjd-garantie', '1');
-      if (!styleInjecte) { injecterStyleGarantie(); styleInjecte = true; }
-      var ligne = creerLigneGarantie();
       // Les choix en ligne (boutons côte à côte) reçoivent la mention juste après la
       // rangée. Les cartes la reçoivent tout en bas, sous le dernier bouton.
       // L'encart d'article est une rangée flex (vignette, texte, boutons) : la mention
@@ -847,11 +847,17 @@
         ? bloc.querySelector('.article-produit-inline__body') : null;
       if (corpsEncart) bloc = corpsEncart;
       var conteneur = apres ? bloc.parentElement : bloc;
-      try {
-        if (conteneur && window.getComputedStyle(conteneur).textAlign === 'center') ligne.classList.add('tjd-garantie--centre');
-      } catch (_) {}
-      if (apres) bloc.insertAdjacentElement('afterend', ligne);
-      else bloc.appendChild(ligne);
+      var centre = false;
+      try { centre = !!conteneur && window.getComputedStyle(conteneur).textAlign === 'center'; } catch (_) {}
+      insertions.push({ bloc: bloc, apres: apres, centre: centre });
+    });
+    if (!insertions.length) return;
+    injecterStyleGarantie();
+    insertions.forEach(function (insertion) {
+      var ligne = creerLigneGarantie();
+      if (insertion.centre) ligne.classList.add('tjd-garantie--centre');
+      if (insertion.apres) insertion.bloc.insertAdjacentElement('afterend', ligne);
+      else insertion.bloc.appendChild(ligne);
     });
   }
   if (document.readyState === 'loading') {
