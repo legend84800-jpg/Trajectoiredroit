@@ -61,6 +61,8 @@
   <meta name="twitter:image" content="https://trajectoiredroit.com/assets/formats/og-fiche-complete.jpg?v=bleu-charte">
   <meta name="twitter:image:alt" content="Fiche complète de Droit des contrats L2 S1 imprimée et posée sur un bureau, la couverture devant et l'introduction au droit des contrats derrière">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- Le titre et la première couverture s'affichent ensemble. -->
+  <link rel="expect" href="#fiche-da-l2-s1" blocking="render">
   <link rel="preload" as="image" href="assets/covers/fiche-da-l2-s1.webp?v=photo-20261224" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/spectral-700-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hanken-grotesk-latin.woff2" crossorigin>
@@ -207,7 +209,17 @@
   <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
   <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
   <!-- Google Analytics (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    /* La balise Google (200 Ko) arrive après la page. Ses événements attendent dans dataLayer. */
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var balise = document.createElement('script');
+        balise.src = 'https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF';
+        balise.async = true;
+        document.head.appendChild(balise);
+      });
+    });
+  </script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}

@@ -44,6 +44,9 @@ test('le catalogue publié s’affiche sans attendre une feuille de style et gar
   assert.doesNotMatch(entete, /fonts\.googleapis\.com|<link rel="stylesheet" href="[^"]*">/);
   assert.match(entete, /#recherche-formations-mobile:empty\{display:block;height:47px/);
   assert.match(entete, /\.catalogue-semestres__choix\{/);
+  const [, premiere] = entete.match(/<link rel="expect" href="#([^"]+)" blocking="render"/);
+  assert.equal(page.match(/<article id="([^"]+)"/)[1], premiere);
+  assert.doesNotMatch(entete, /<script[^>]*src="https:\/\/www\.googletagmanager/);
   const [, couverture] = entete.match(/<link rel="preload" as="image" href="([^"]+)"/);
   assert.equal(page.match(/<article id=[\s\S]*?<img src="([^"]+)"/)[1], couverture);
 });
