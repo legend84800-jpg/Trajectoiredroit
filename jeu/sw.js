@@ -1,6 +1,6 @@
 /* Service worker du jeu Cassation. Coquille en cache, données réseau d'abord. */
-var CACHE = "cassation-v3";
-var COQUILLE = ["./", "jeu.css?v=cb164917", "jeu.js?v=a7bc7228", "manifest.webmanifest"];
+var CACHE = "cassation-v4";
+var COQUILLE = ["./", "jeu.css?v=cb164917", "jeu.js?v=f5d9d4c9", "manifest.webmanifest"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(COQUILLE); }).then(function () { return self.skipWaiting(); }));

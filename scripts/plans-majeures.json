@@ -850,12 +850,9 @@
   },
   "maj-da-l2-s1": {
     "sommaires": [
-      "5426b80d767e-p003.webp",
-      "5426b80d767e-p004.webp",
-      "085bc5bddc27-p002.webp",
-      "de85d02a4f5c-p002.webp",
-      "de85d02a4f5c-p003.webp",
-      "de85d02a4f5c-p004.webp"
+      "3f413b9fd337-p002.webp",
+      "3f413b9fd337-p003.webp",
+      "3f413b9fd337-p004.webp"
     ],
     "groupes": [
       {
@@ -1197,9 +1194,9 @@
   },
   "maj-da-l2-s2": {
     "sommaires": [
-      "3405d8ffb8f8-p002.webp",
-      "3405d8ffb8f8-p003.webp",
-      "3405d8ffb8f8-p004.webp"
+      "ec8265fca55e-p002.webp",
+      "ec8265fca55e-p003.webp",
+      "ec8265fca55e-p004.webp"
     ],
     "groupes": [
       {
@@ -1506,6 +1503,19 @@
           [
             "58",
             "Le référé-liberté"
+          ]
+        ]
+      },
+      {
+        "titre": "La voie de fait et l’emprise irrégulière",
+        "majeures": [
+          [
+            "59",
+            "La voie de fait, qui rend le JJ compétent contre l’administration"
+          ],
+          [
+            "60",
+            "L’emprise irrégulière, quand l’administration occupe sans droit un immeuble privé"
           ]
         ]
       }
@@ -2224,7 +2234,7 @@
   },
   "maj-penal-l2-s1": {
     "sommaires": [
-      "a51fa3e93e1d-p002.webp"
+      "abe06e75f48a-p002.webp"
     ],
     "groupes": [
       {
@@ -2334,8 +2344,8 @@
   },
   "maj-penal-l2-s2": {
     "sommaires": [
-      "35296a0b31ee-p002.webp",
-      "35296a0b31ee-p003.webp"
+      "bdb80c26f609-p002.webp",
+      "bdb80c26f609-p003.webp"
     ],
     "groupes": [
       {

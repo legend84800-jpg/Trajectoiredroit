@@ -152,13 +152,18 @@
       if (data.fiches[i].num === num) return data.fiches[i].titre.replace(/^Fiche n°\d+\s*[·:]\s*/, "");
     return "";
   }
+  /* q.a liste les réponses justes quand une question en admet plusieurs */
+  function placesJustes(ordre, q) {
+    return q.a ? q.a.map(function (i) { return ordre.indexOf(i); }) : null;
+  }
+  function estJuste(q, i) { return q.justes ? q.justes.indexOf(i) !== -1 : i === q.bonne; }
   function faitQCM(q, format) {
     var ordre = melange([0, 1, 2, 3].slice(0, q.o ? q.o.length : q.options.length), Math.random.bind(Math));
     var opts = q.o || q.options, bonne = (q.c !== undefined ? q.c : q.correct);
     return {
       id: q.id || null, fiche: q.f, format: format || "QCM",
       texte: q.q, options: ordre.map(function (i) { return opts[i]; }),
-      bonne: ordre.indexOf(bonne), justif: q.j || q.justif || ""
+      bonne: ordre.indexOf(bonne), justes: placesJustes(ordre, q), justif: q.j || q.justif || ""
     };
   }
   function faitTrous(c, data, rnd) {
@@ -247,7 +252,7 @@
     return {
       id: q.id, fiche: q.f, format: "QCM",
       texte: q.q, options: ordre.map(function (i) { return q.o[i]; }),
-      bonne: ordre.indexOf(q.c), justif: q.j || ""
+      bonne: ordre.indexOf(q.c), justes: placesJustes(ordre, q), justif: q.j || ""
     };
   }
 
@@ -335,7 +340,7 @@
     $("compteur").textContent = (session.index + 1) + "/" + session.questions.length;
     $("barre-prog").style.width = (session.index / session.questions.length * 100) + "%";
     var badge = $("badge-format");
-    badge.textContent = q.format;
+    badge.textContent = q.format + (q.justes ? ", plusieurs réponses justes, une seule suffit" : "");
     badge.classList.toggle("piege", !!q.piege);
     var qt = $("texte-question");
     if (q.remplir) {
@@ -395,11 +400,11 @@
   function repond(i) {
     arreteChrono();
     var q = session.questions[session.index];
-    var juste = i === q.bonne;
+    var juste = estJuste(q, i);
     var boutons = $("zone-options").querySelectorAll("button");
     boutons.forEach(function (b, k) {
       b.disabled = true;
-      if (k === q.bonne) b.classList.add("bonne");
+      if (estJuste(q, k)) b.classList.add("bonne");
       else if (k === i) b.classList.add("mauvaise");
     });
     /* points */

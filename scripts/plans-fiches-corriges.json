@@ -926,7 +926,7 @@
   },
   "cas-pratique-penal-general-l1": {
     "sommaires": [
-      "d806fb13a942-p002.webp"
+      "d7dbd4e88a14-p002.webp"
     ],
     "groupes": [
       {
@@ -974,6 +974,10 @@
           ],
           [
             "",
+            "Cas pratique 11. L’application de la loi pénale dans l’espace"
+          ],
+          [
+            "",
             "Partiel 1. Cas pratique type examen"
           ],
           [
@@ -987,27 +991,28 @@
         ]
       }
     ],
-    "pages": 170,
-    "nombre": 13,
+    "pages": 177,
+    "nombre": 14,
     "debuts": [
       3,
-      14,
-      24,
-      35,
-      47,
-      56,
-      65,
-      80,
-      91,
-      102,
-      111,
-      133,
-      152
+      13,
+      23,
+      33,
+      45,
+      54,
+      63,
+      79,
+      90,
+      101,
+      110,
+      118,
+      140,
+      159
     ]
   },
   "cas-pratique-penal-l2-s1": {
     "sommaires": [
-      "fd6e56c36afe-p002.webp"
+      "b26c84633220-p002.webp"
     ],
     "groupes": [
       {
@@ -4339,7 +4344,7 @@
   },
   "fiche-penal-general-l1": {
     "sommaires": [
-      "298d3726cc46-p002.webp"
+      "22935e4a2cbe-p002.webp"
     ],
     "groupes": [
       {

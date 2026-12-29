@@ -503,6 +503,6 @@ test('une demande de QCM gratuit donne accès à l’exercice libre uniquement',
   assert.equal(rechercher(index, 'QCM droit constitutionnel L1 S1 La Constitution')[0].numero, 9);
   assert.equal(gratuits[0].u, '/qcm-droit-penal-general-l2-corrige.html');
   assert.equal(gratuits[0].libres, 12);
-  assert.deepEqual(gratuits[0].serie, { questions: 390, centimes: 999 });
+  assert.deepEqual(gratuits[0].serie, { questions: 391, centimes: 999 });
   assert.equal(rechercher(index, 'QCM contrats L2 gratuit').length, 0);
 });

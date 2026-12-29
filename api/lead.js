@@ -51,7 +51,7 @@ const CORRIGES_OFFERTS = {
   "cas-pratique-intro-droit-l1": { cas: 11, partiels: 3, titre: "La loi dans le temps" },
   "cas-pratique-personnes-l1": { cas: 10, partiels: 3, titre: "La personnalité juridique" },
   "cas-pratique-famille-l1-s2": { cas: 21, partiels: 3, titre: "Les couples non mariés" },
-  "cas-pratique-penal-general-l1": { cas: 10, partiels: 3, titre: "Le principe de légalité criminelle" },
+  "cas-pratique-penal-general-l1": { cas: 11, partiels: 3, titre: "Le principe de légalité criminelle" },
   "cas-pratique-da-l2-s1": { cas: 9, partiels: 3, titre: "La compétence de la juridiction administrative" },
   "cas-pratique-da-l2-s2": { cas: 12, partiels: 3, titre: "Les types de contrats administratifs" },
   "cas-pratique-contrats-l2-s1": { cas: 10, partiels: 3, titre: "La formation du contrat et les avant-contrats" },

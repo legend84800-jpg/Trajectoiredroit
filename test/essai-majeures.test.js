@@ -70,7 +70,7 @@ test("les demandes d’essai envoient le même PDF à chaque adresse", async t =
     assert.equal(email.htmlContent, undefined);
     assert.equal(email.params.ESSAI_KIT, essai.KIT_URL);
     assert.equal(email.params.ESSAI_MAJ_A, "Le dol");
-    assert.equal(email.params.ESSAI_MAJ_B, "La distinction entre service public administratif et service public industriel et commercial");
+    assert.equal(email.params.ESSAI_MAJ_B, "La création d’un service public par une personne publique et son intervention dans l’économie");
     assert.equal(email.params.ESSAI_CODE, "");
     const rendu = essai.construireEmailEssai(email.params);
     assert.equal(rendu.sujet, "Tes deux majeures offertes");

@@ -5,7 +5,7 @@ const KIT = "/assets/downloads/deux-majeures-offertes.pdf";
 const KIT_URL = SITE + "/api/kit-essai";
 const TITRES = Object.freeze([
   "Le dol",
-  "La distinction entre service public administratif et service public industriel et commercial",
+  "La création d’un service public par une personne publique et son intervention dans l’économie",
 ]);
 
 const LISTE_BREVO = 9;
