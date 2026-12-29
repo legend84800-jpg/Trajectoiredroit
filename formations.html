@@ -89,6 +89,10 @@
     #a-l-unite .card--product[id], #packs-annee .card--product[id] { scroll-margin-top:96px }
     /* catalogue-semestres.js range ensuite le semestre 2 dans la carte du semestre 1. */
     @media (scripting: enabled) { [data-catalogue-grille] > article[data-catalogue-paire][id$="-s2"] { display:none } }
+    /* Sur mobile, les autres couvertures attendent que la première soit affichée. */
+    @media (scripting: enabled) and (max-width:768px) {
+      html:not(.couvertures-suivantes) .product__thumb img[loading="lazy"] { display:none }
+    }
     #recherche-formations-mobile:empty { display:none }
     /* Sur mobile, un script déplace la recherche en haut. Sa place est réservée dès le premier affichage. */
     @media (scripting: enabled) and (max-width:768px) {
@@ -703,7 +707,7 @@
         <div class="grid-3" data-catalogue-grille>
 
           <article id="fiche-da-l2-s1" data-catalogue-paire="fiche-da-l2" tabindex="-1" class="card card--product fade-in" data-niveau="L2" data-matiere="public">
-            <div class="product__thumb has-cover"><span class="badge badge--format">Fiche complète</span><span class="badge badge--popular">Populaire</span><img src="assets/covers/fiche-da-l2-s1.webp?v=photo-20261224" alt="Droit administratif , fiche complète, couverture Trajectoire Droit" fetchpriority="high" width="960" height="540"></div>
+            <div class="product__thumb has-cover"><span class="badge badge--format">Fiche complète</span><span class="badge badge--popular">Populaire</span><img src="assets/covers/fiche-da-l2-s1.webp?v=photo-20261224" alt="Droit administratif , fiche complète, couverture Trajectoire Droit" fetchpriority="high" width="960" height="540" onload="requestAnimationFrame(function(){setTimeout(function(){document.documentElement.classList.add('couvertures-suivantes')})})" onerror="requestAnimationFrame(function(){setTimeout(function(){document.documentElement.classList.add('couvertures-suivantes')})})"></div>
             <div class="product__body">
               <h3 class="product__title">Droit administratif (S1)</h3>
               <div class="product__meta"><span>L2</span><span>·</span><span>PDF · 122 p.</span></div>
