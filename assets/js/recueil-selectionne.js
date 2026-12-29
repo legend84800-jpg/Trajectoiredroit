@@ -7,8 +7,15 @@
     var libelleAchat = 'Acheter les commentaires corrigés';
     var contenu = x.nombre + ' commentaires d’arrêt rédigés en entier';
     if (id.startsWith('cas-pratique-')) {
+      var consigne = document.createElement('strong');
+      consigne.className = 'consigne-cas';
+      consigne.textContent = 'Compare ta réponse au corrigé de chaque cas';
+      title.appendChild(consigne);
       libelleAchat = 'Acheter les cas pratiques corrigés';
       contenu = x.nombre + ' exercices corrigés en entier, dont des cas pratiques et des sujets de partiel';
+      if (id === 'cas-pratique-contrats-l2-s1') {
+        contenu = '10 cas pratiques corrigés et 3 sujets de partiel';
+      }
     } else if (id.startsWith('dissertation-')) {
       libelleAchat = 'Acheter les dissertations corrigées';
       contenu = x.nombre + ' dissertations corrigées en entier';

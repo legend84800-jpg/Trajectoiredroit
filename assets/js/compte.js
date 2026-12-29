@@ -86,6 +86,8 @@
     var achatsElargir      = document.getElementById("achatsElargir");
     var achatsResultat     = document.getElementById("achatsResultat");
     var achatsCourants = [];
+    var essaisVus = new Set();
+    var observateurEssais = null;
     var filtresSuggeres = null;
     var relancerAchats = null;
     var titulaireVerifie = null;
@@ -117,6 +119,8 @@
       });
       achatsListe.innerHTML = "";
       achatsCourants = [];
+      observateurEssais?.disconnect();
+      essaisVus.clear();
       filtresSuggeres = null;
       lecteursSuspendus = null;
       jetonAchats = null;
@@ -540,7 +544,7 @@
             var document = referenceDocument(commande, produit, fichier);
             if (!document) throw new Error("Document non reconnu");
             documents.push(document);
-            return document.identite;
+            return [document.identite, fichier.essaiMajeure];
           });
           return [produit.id, produit.nom, fichiers];
         });
@@ -664,7 +668,34 @@
       }
     }
 
+    function mesurerEssai(action, recueil){
+      if (!window.tjdTestInterne && window._paq) {
+        window._paq.push(["trackEvent", "Mon compte", action, recueil]);
+      }
+    }
+
+    function observerEssais(){
+      if (window.tjdTestInterne || !window.IntersectionObserver) return;
+      observateurEssais = new window.IntersectionObserver(function(entrees, observateur){
+        entrees.forEach(function(entree){
+          if (!entree.isIntersecting || !achatsListe.contains(entree.target)) return;
+          var recueil = entree.target.dataset.essaiMajeure;
+          if (!essaisVus.has(recueil)) mesurerEssai("AffichageMajeure", recueil);
+          essaisVus.add(recueil);
+          observateur.unobserve(entree.target);
+        });
+      });
+      achatsListe.querySelectorAll("[data-essai-majeure]").forEach(function(essai){
+        observateurEssais.observe(essai);
+      });
+    }
+
     achatsListe.addEventListener("click", function(evenement){
+      var essai = evenement.target.closest?.("a[data-action-majeure]");
+      if (essai?.dataset.actionMajeure && achatsListe.contains(essai)) {
+        mesurerEssai(essai.dataset.actionMajeure, essai.closest("[data-essai-majeure]").dataset.essaiMajeure);
+        return;
+      }
       var lien = evenement.target.closest?.("a[data-pdf-compte]");
       if (!lien || !achatsListe.contains(lien) || evenement.defaultPrevented
           || evenement.ctrlKey || evenement.metaKey || evenement.shiftKey || evenement.altKey) return;
@@ -676,6 +707,7 @@
     });
 
     function afficherAchats(achats, ouvrirVolet){
+      observateurEssais?.disconnect();
       pdfAffiches = [];
       afficherEtatDesAchats(!achats.length);
       if (!achats.length){
@@ -686,6 +718,21 @@
         return String(valeur).replace(/[&<>"']/g, function(c){
           return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
         });
+      }
+      function rendreEssai(essai){
+        var id = essai.recueil;
+        if (!/^maj-[a-z0-9-]+$/.test(id) || !Number.isInteger(essai.nombre) || !Number.isInteger(essai.prix)) return "";
+        if (!/^\/api\/kit-essai\?matiere=[a-z]+$/.test(essai.url)
+          && !/^https:\/\/pub-45b53167be7548aca62650d34a771b47\.r2\.dev\/tjd\/essai\/majeure\/maj-[a-z0-9-]+\/\d+\.pdf$/.test(essai.url)) return "";
+        var prix = (essai.prix / 100).toFixed(2).replace(".", ",") + " €";
+        var recueil = "majeures-preparees.html?produit=" + id + "#" + id;
+        return '<div class="compte-essai" data-essai-majeure="' + id + '">' +
+          (essai.situation ? '<p>' + echapperCompte(essai.situation) + '</p>' : '') +
+          '<p><strong>' + echapperCompte(essai.question) + '</strong></p>' +
+          '<a href="' + echapperCompte(essai.url) + '" data-action-majeure="ClicExtrait" target="_blank" rel="noopener noreferrer">' +
+            echapperCompte(essai.extrait) + ' <span>(PDF gratuit)</span></a>' +
+          '<a href="' + recueil + '" data-action-majeure="ClicRecueil">Voir les ' + essai.nombre + ' majeures · ' + prix + '</a>' +
+        '</div>';
       }
       function rendreFichier(f, commande, produit){
         if (f.type === "video") {
@@ -720,6 +767,7 @@
         var reference = referenceTelechargement(commande, produit, f);
         var marquePdf = reference ? ' data-pdf-compte="' + (pdfAffiches.push(reference) - 1) + '"' : "";
         var telechargement = "<a class=\"btn btn--outline btn--sm\" href=\"" + echapperCompte(f.url) + "\"" + marquePdf + " style=\"margin:4px 6px 0 0\">Télécharger " + echapperCompte(f.nom) + "</a>";
+        if (f.essaiMajeure) return telechargement + rendreEssai(f.essaiMajeure);
         if (f.format !== "apkg") return telechargement;
         return "<span style=\"display:inline-flex; flex-wrap:wrap; align-items:center\">" +
           telechargement +
@@ -769,6 +817,7 @@
           "<div class=\"compte-row\" style=\"width:100%\"><span>" + nom + "</span><span class=\"achat-date\">" + date + "</span></div>" +
           "<div>" + rendreFichiers(a, produit) + "</div></li>";
       }).join("");
+      observerEssais();
     }
 
     function actualiserSession(session, evenement){

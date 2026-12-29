@@ -19,6 +19,30 @@ const MODELE_ESSAI_BREVO = 71;
 // Kits propres à une matière (A3 de l'audit commercial, 10/12/2026). La page qui porte
 // le formulaire choisit la variante. Sans variante, le kit commun reste envoyé.
 const VARIANTES = Object.freeze({
+  personnes: Object.freeze({
+    kit: "/assets/downloads/deux-majeures-personnes.pdf",
+    titres: ["Le prénom", TITRES[1]],
+    recueil: "maj-personnes-l1",
+    matiere: "Droit des personnes L1",
+    nomMatiere: "droit des personnes",
+    semestre: "de L1",
+  }),
+  penal: Object.freeze({
+    kit: "/assets/downloads/deux-majeures-penal.pdf",
+    titres: ["L’application de la loi pénale dans l’espace", TITRES[1]],
+    recueil: "maj-penal-l2-s1",
+    matiere: "Droit pénal général L2 S1",
+    nomMatiere: "droit pénal général",
+    semestre: "du semestre 1 de L2",
+  }),
+  intro: Object.freeze({
+    kit: "/assets/downloads/deux-majeures-intro.pdf",
+    titres: ["L’entrée en vigueur et l’abrogation de la loi", TITRES[1]],
+    recueil: "maj-intro-droit-l1",
+    matiere: "Introduction au droit L1",
+    nomMatiere: "introduction au droit",
+    semestre: "de L1",
+  }),
   societes: Object.freeze({
     kit: "/assets/downloads/deux-majeures-societes.pdf",
     titres: ["L’abus de majorité", "L’abus de minorité"],
@@ -99,7 +123,7 @@ function attributsEssai(remise, variante = "") {
       ESSAI_CODE: code,
       ESSAI_FIN: remise ? dateFin(remise.expire) : "",
       ESSAI_URL: lienMajeures(conf.recueil, code),
-      ESSAI_URL_DA: "",
+      ESSAI_URL_DA: conf.titres[1] === TITRES[1] ? lienMajeures(MAJEURES_DROIT_ADMINISTRATIF, code) : "",
       ESSAI_URL_TOUTES: lienMajeures("", code),
     };
   }
@@ -126,17 +150,20 @@ function attributsEssai(remise, variante = "") {
 function paragraphesEssaiVariante(a, salutation) {
   const conf = VARIANTES[a.ESSAI_VARIANTE];
   const communs = paragraphesEssai(a, salutation);
+  const matiere = conf.nomMatiere === "introduction au droit" ? "d’introduction au droit" : "de " + conf.nomMatiere;
   return {
     debut: [
       salutation,
       "Tu as demandé les deux majeures offertes, les voici.",
-      `Dans le PDF, tu trouveras **« ${a.ESSAI_MAJ_A} »** et **« ${a.ESSAI_MAJ_B} »** en ${conf.nomMatiere}. Les conditions et les exceptions sont présentées une par une.`,
+      a.ESSAI_URL_DA
+        ? `Dans le PDF, tu trouveras **« ${a.ESSAI_MAJ_A} »** en ${conf.nomMatiere} et **« ${a.ESSAI_MAJ_B} »** en droit administratif.`
+        : `Dans le PDF, tu trouveras **« ${a.ESSAI_MAJ_A} »** et **« ${a.ESSAI_MAJ_B} »** en ${conf.nomMatiere}. Les conditions et les exceptions sont présentées une par une.`,
       ...communs.debut.slice(3),
     ],
     offres: [
-      `Si tu veux obtenir les **majeures préparées complètes de ${conf.nomMatiere} ${conf.semestre}**, ton code **${a.ESSAI_CODE}** te donne **15 % de réduction** jusqu’au ${a.ESSAI_FIN}.`,
-      { lien: a.ESSAI_URL, texte: `Voir les majeures préparées de ${conf.nomMatiere} avec mes 15 % de réduction`, offre: true },
-      ...communs.offres.slice(4),
+      `Si tu veux obtenir les **majeures préparées complètes ${matiere} ${conf.semestre}**, ton code **${a.ESSAI_CODE}** te donne **15 % de réduction** jusqu’au ${a.ESSAI_FIN}.`,
+      { lien: a.ESSAI_URL, texte: `Voir les majeures préparées ${matiere} avec mes 15 % de réduction`, offre: true },
+      ...communs.offres.slice(a.ESSAI_URL_DA ? 2 : 4),
     ],
     fin: communs.fin,
   };

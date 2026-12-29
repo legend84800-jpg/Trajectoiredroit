@@ -11,7 +11,7 @@ function response() {
     status(n) { this.statusCode=n; return this; },
     json(body) { this.body=body; return this; }, end() {} };
 }
-async function avecServeur(user, fn) {
+async function avecServeur(user, fn, lignes = [{produit_ids:['fiche-da-l2-s1'],cree_le:'2026-10-01',session_id:'cs_test_titulaire'}]) {
   const oldFetch=global.fetch;
   const vars=['SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY','DOWNLOAD_SECRET'];
   const old=Object.fromEntries(vars.map(k=>[k,process.env[k]]));
@@ -22,7 +22,7 @@ async function avecServeur(user, fn) {
   global.fetch=async (url,options)=>{
     calls.push({url,options});
     if(url.endsWith('/auth/v1/user')) return {ok:!!user,json:async()=>user};
-    return {ok:true,json:async()=>[{produit_ids:['fiche-da-l2-s1'],cree_le:'2026-10-01',session_id:'cs_test_titulaire'}]};
+    return {ok:true,json:async()=>lignes};
   };
   try { await fn(calls); } finally {
     global.fetch=oldFetch;
@@ -30,6 +30,74 @@ async function avecServeur(user, fn) {
   }
 }
 const verified={id:'titulaire',email:'titulaire@example.invalid',email_confirmed_at:'2026-10-01',is_anonymous:false};
+
+async function achatsDuCompte(...commandes) {
+  const lignes = commandes.map((produit_ids, index) => ({
+    produit_ids, cree_le: '2026-10-01', session_id: 'cs_test_commande_' + index,
+  }));
+  const res = response();
+  await avecServeur(verified, () => handler({method:'POST',body:{accessToken:'jeton-valide-factice'}},res), lignes);
+  assert.equal(res.statusCode, 200);
+  return res.body;
+}
+
+function essaisDuCompte(compte) {
+  return compte.achats.flatMap(a => a.produits.flatMap(p => p.fichiers))
+    .map(f => f.essaiMajeure).filter(Boolean);
+}
+
+test('le dol apparaît une fois sous la fiche de contrats, y compris dans les packs de fiches', async () => {
+  const catalogue = require('../api/_produits');
+  for (const id of ['fiche-contrats-l2-s1', 'pack-l2', 'pack-l2-revision', 'pack-complet', 'pack-complet-revision']) {
+    const compte = await achatsDuCompte([id], ['fiche-contrats-l2-s1']);
+    const produit = compte.achats[0].produits[0];
+    const index = catalogue[id].blobs.indexOf(catalogue['fiche-contrats-l2-s1'].blobs[0]);
+    const fichier = produit.fichiers[index];
+    assert.equal(new URL(fichier.url).searchParams.get('b'), String(index));
+    assert.equal(fichier.essaiMajeure.recueil, 'maj-contrats-l2-s1');
+    assert.equal(fichier.essaiMajeure.nombre, 34);
+    assert.equal(fichier.essaiMajeure.prix, 1499);
+    assert.match(fichier.essaiMajeure.url, /\/maj-contrats-l2-s1\/7\.pdf$/);
+    assert.equal(essaisDuCompte(compte).filter(e => e.recueil === 'maj-contrats-l2-s1').length, 1);
+    assert.ok(!compte.suggestions.some(s => s.id === 'maj-contrats-l2-s1'));
+  }
+});
+
+test('les majeures déjà livrées, même dans un ancien pack, suppriment la proposition', async () => {
+  const fiche = 'fiche-contrats-l2-s1';
+  for (const commandes of [
+    [[fiche, 'maj-contrats-l2-s1']], [[fiche], ['pack-majeures-l2']], [['pack-majeures-l2'], [fiche]],
+    [['pack-matiere-contrats-l2']], [['pack-ultra-l2-s1']], [['pack-ultra-l2-s1-revision-2']],
+    [['pack-partiel-l2-s1']], [['pack-kit-partiels-l2--administratif-s1--contrats--responsabilite']],
+    [['maj-contrats-l2-s1']], [['fiche-obligations-l2-s2']], [['fiche-arret-contrats']],
+  ]) {
+    const compte = await achatsDuCompte(...commandes);
+    assert.ok(!essaisDuCompte(compte).some(e => e.recueil === 'maj-contrats-l2-s1'), commandes.join(','));
+  }
+  const autreEdition = await achatsDuCompte(['fiche-penal-general-l2-s1'], ['maj-penal-l1-s2-infraction']);
+  assert.deepEqual(essaisDuCompte(autreEdition), []);
+});
+
+test('chaque essai mène au recueil de la même matière, avec le prix et le nombre du catalogue', async () => {
+  const page = fs.readFileSync(path.join(__dirname,'../majeures-preparees.html'),'utf8');
+  const { VARIANTES, cheminKit } = require('../api/_essai-majeures');
+  const fiches = ['fiche-contrats-l2-s1', 'fiche-intro-droit-l1', 'fiche-personnes-l1',
+    'fiche-penal-general-l2-s1', 'fiche-da-l2-s1', 'fiche-contrats-speciaux-l3', 'fiche-societes-l3-s1'];
+  const essais = essaisDuCompte(await achatsDuCompte(fiches));
+  assert.equal(essais.length, 7);
+  for (const essai of essais) {
+    const carte = page.split('id="' + essai.recueil + '"')[1].split('</article>')[0];
+    assert.ok(carte.includes(essai.nombre + ' majeures</span>'), essai.recueil);
+    assert.ok(carte.includes((essai.prix / 100).toFixed(2).replace('.', ',') + ' €'), essai.recueil);
+    const variante = new URL(essai.url, 'https://trajectoiredroit.com').searchParams.get('matiere');
+    if (variante) {
+      assert.equal(VARIANTES[variante].recueil, essai.recueil);
+      assert.equal(cheminKit(variante), '/assets/downloads/deux-majeures-' + variante + '.pdf');
+    } else {
+      assert.ok(page.includes(essai.recueil + '/' + essai.url.split('/').pop().split('.')[0]));
+    }
+  }
+});
 
 test('une adresse seule ne donne aucun accès aux achats',async()=>{
   await avecServeur(verified,async calls=>{

@@ -116,6 +116,33 @@ test('le compte garde les achats datés, les groupes et les lecteurs existants',
   assert.equal(b.elements.achatsOutils.hidden, false);
 });
 
+test('le compte laisse le téléchargement de la fiche avant l’essai et retire celui-ci avec les filtres', async () => {
+  const id = 'fiche-contrats-l2-s1';
+  const fichiers = construireLiensTelechargement(id, produits[id], 'secret-de-test',
+    'https://trajectoiredroit.com', 900, { sessionId: 'cs_test_contrats' });
+  fichiers[0].essaiMajeure = {
+    recueil: 'maj-contrats-l2-s1', prix: 1499, nombre: 34,
+    question: 'Comment rédiger la règle sur le dol dans ton cas pratique ?',
+    extrait: 'Lire la majeure sur le dol',
+    url: 'https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/essai/majeure/maj-contrats-l2-s1/7.pdf',
+  };
+  const achats = [{date: '2026-12-28', sessionId: 'cs_test_contrats', produits: [{id, nom: produits[id].nom, fichiers}]}];
+  const b = navigateur({ achats });
+  await b.flush();
+  const liste = b.elements.achatsListe;
+  assert.match(liste.innerHTML, /data-pdf-compte="0"[^>]*>Télécharger la fiche complète<\/a><div class="compte-essai"/);
+  assert.match(liste.innerHTML, /Lire la majeure sur le dol/);
+  assert.match(liste.innerHTML, /majeures-preparees\.html\?produit=maj-contrats-l2-s1#maj-contrats-l2-s1/);
+  assert.match(liste.innerHTML, /Voir les 34 majeures · 14,99 €/);
+  b.chercher('plan');
+  assert.doesNotMatch(liste.innerHTML, /Lire la majeure/);
+  assert.match(liste.innerHTML, /Télécharger le plan/);
+  b.effacer();
+  assert.match(liste.innerHTML, /Lire la majeure/);
+  await b.elements.deconnexionBtn.listeners.click();
+  assert.equal(liste.innerHTML, '');
+});
+
 test('la copie du lien de parrainage confirme après écriture et conserve les bons', async () => {
   const attente = differe();
   const liensCopies = [];

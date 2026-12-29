@@ -635,6 +635,7 @@
     corps.viewport = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0)
       + 'x' + Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
     corps.internalTest = estTestInterne();
+    if (!corps.internalTest) corps.essaiDol = lireStockage('sessionStorage', 'tjd_dol_vu');
     var boutonPack = !bumpActif && !corps.echeances && produitId.startsWith('pack-') ? btnEl : null;
     ajouterCodePromo(corps, btnEl.getAttribute('data-tjd-code'), boutonPack, reprise);
     var referrerSession = lireStockage('sessionStorage', 'tjd_referrer');
@@ -1555,6 +1556,7 @@
     corps.viewport = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0)
       + 'x' + Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
     corps.internalTest = estTestInterne();
+    if (!corps.internalTest) corps.essaiDol = lireStockage('sessionStorage', 'tjd_dol_vu');
     var totalPack = liste.length === 1 && liste[0].id.startsWith('pack-')
       ? document.getElementById('tjdPanierTotalMontant') : null;
     ajouterCodePromo(corps, null, totalPack, reprise);

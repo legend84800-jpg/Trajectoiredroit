@@ -41,7 +41,7 @@
 
   /* Texte */
   --ink:#0F172A;       /* (legacy) noir slate */
-  --body:#475569;      /* paragraphes */
+  --body:#172033;      /* paragraphes */
   --muted:#5B6B84;     /* secondaire, contraste AA 5,4:1 sur blanc */
   --reference-texte:#2E7D32;
   --reference-arret:#6B3F8C;
@@ -4544,7 +4544,31 @@ main .liste-conditions li > p:last-child { margin-bottom: 0; }
 html:not([data-theme="dark"]) main .liste-conditions { color: #000; }
 
 /* Le code couleur des fiches s'applique aussi aux références des articles. */
-main .reference-texte, main .reference-arret { font-weight: 700; }
+main .reference-texte, main .reference-arret { font-weight: 800; }
+main .sujet-offre {
+  display: block;
+  margin: 1rem 0 .5rem;
+}
+main .sujet-offre .btn {
+  white-space: normal;
+  max-width: 100%;
+  text-align: center;
+  line-height: 1.4;
+}
+main .prose :is(p, li) strong.regle-cle { font-weight: 800; }
+main .prose :is(ul, ol) > li + li { margin-top: .75em; }
+main .prose :is(p, li) .suite-raisonnement { margin-top: 1.1em; }
+main .prose :is(ul, ol) { line-height: 1.8; }
+main .prose .table-sujets-mobile td { line-height: 1.65; }
+main .product__title .consigne-cas {
+  display: block;
+  margin-top: .4rem;
+  font-family: var(--font-body, sans-serif);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--body);
+}
 main .reference-texte { color: var(--reference-texte); }
 main .reference-arret { color: var(--reference-arret); }
 html:not([data-theme="dark"]) main :is(
@@ -4715,7 +4739,7 @@ html[data-theme="dark"] {
   --slate-200:   #1A2740;
 
   --ink:         #E2ECF8;
-  --body:        #8FA8CC;
+  --body:        #D6E3F5;
   --muted:       #93A7C2;   /* relevé le 15/11/2026, contraste AA sur les fonds sombres */
   --reference-texte: #93E0A3;
   --reference-arret: #D8B4FE;

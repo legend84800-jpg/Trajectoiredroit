@@ -99,6 +99,7 @@ test('Mon compte propose les nouveaux fichiers sur deux anciens achats fictifs',
       selectionner: async () => lignes,
     },
     './_liens-telechargement': { construireLiensTelechargement },
+    './_essai-majeures': require('../api/_essai-majeures'),
     './_suggestions-post-achat': { suggererComplements: () => [], suggererSuiteSemestre: () => null },
     './_deduction-pack': { offresDeduction: () => [] },
   };

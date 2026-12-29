@@ -55,7 +55,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
-  <link rel="stylesheet" href="assets/style.css?v=13c8d35c">
+  <link rel="stylesheet" href="assets/style.css?v=b1e9847a">
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
   <script>
@@ -85,12 +85,21 @@
     .achats-liste{list-style:none;margin:0;padding:0}
     .achats-liste li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #F1F5F9;font-size:.92rem}
     .achats-liste li:last-child{border-bottom:none}
-    .achats-liste .achat-date{color:#94A3B8;font-size:.82rem}
+    .achats-liste .achat-date{color:#475569;font-size:.82rem}
+    html[data-theme="dark"] .achats-liste .achat-date{color:#c6d6eb}
     .achats-liste>li>.achat-date{align-self:flex-end}
     .achat-produits{display:grid;gap:12px;width:100%;min-width:0}
     .achat-produit{min-width:0}
     .achat-produit+.achat-produit{border-top:1px solid var(--border);padding-top:12px}
     .achat-produit__titre{margin:0;font-size:1rem;color:var(--ink);overflow-wrap:anywhere}
+    .compte-essai{margin:14px 0 8px;padding:14px 16px;border-left:4px solid #1f5a92;background:#eff6ff;border-radius:8px;font-size:1rem;line-height:1.5}
+    .compte-essai p{color:#0f172a;margin:0 0 6px}
+    .compte-essai a{display:block;width:fit-content;min-height:44px;padding:10px 0;color:#174c82;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .compte-essai a span{font-weight:400;white-space:nowrap}
+    .compte-essai a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+    html[data-theme="dark"] .compte-essai{background:#152a46;border-color:#a2c8ff}
+    html[data-theme="dark"] .compte-essai p{color:#fff}
+    html[data-theme="dark"] .compte-essai a{color:#c6e0ff}
     .achats-vide{color:#94A3B8;font-size:.92rem;text-align:center;padding:20px 0}
     .compte-achats-etat{text-align:center}
     .compte-achats-etat .achats-vide{color:var(--body)}
@@ -606,8 +615,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="assets/js/main.js?v=6710599a" defer></script>
   <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
-  <script src="assets/js/compte.js?v=bdf43ba5" defer></script>
-  <script src="assets/js/achat.js?v=b10944b9" defer></script>
+  <script src="assets/js/compte.js?v=bfbedb80" defer></script>
+  <script src="assets/js/achat.js?v=bdfc3c56" defer></script>
   <script src="assets/js/cookie-consent.js?v=7ca36d16" defer></script>
 </body>
 </html>

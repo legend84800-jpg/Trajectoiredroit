@@ -53,6 +53,38 @@
     window._paq.push(['trackEvent', 'Lead', action, nom]);
   }
 
+  function testerOffreContrats() {
+    var bouton = document.querySelector('[data-essai-contrats]');
+    if (!bouton) return;
+    var cle = 'tjd_ab_dol';
+    var choix;
+    try {
+      choix = localStorage.getItem(cle);
+      if (choix !== 'fiche' && choix !== 'majeures') {
+        choix = Math.random() < 0.5 ? 'fiche' : 'majeures';
+        localStorage.setItem(cle, choix);
+      }
+    } catch (_) { return; }
+    if (choix === 'majeures') {
+      bouton.dataset.tjdProduit = 'maj-contrats-l2-s1';
+      bouton.textContent = 'Acheter les 34 majeures · 14,99 €';
+    }
+    if (estTestInterne()) return;
+    function mesurerOffre(action) {
+      if (window._paq) window._paq.push(['trackEvent', 'AB', action, choix]);
+    }
+    if ('IntersectionObserver' in window) {
+      var observateur = new IntersectionObserver(function (entrees) {
+        if (!entrees.some(function (e) { return e.intersectionRatio >= 0.5; })) return;
+        observateur.disconnect();
+        try { sessionStorage.setItem('tjd_dol_vu', choix); } catch (_) {}
+        mesurerOffre('dol-affichage');
+      }, { threshold: 0.5 });
+      observateur.observe(bouton);
+    }
+    bouton.addEventListener('click', function () { mesurerOffre('dol-clic'); });
+  }
+
   function monter(bloc) {
     if (bloc.getAttribute('data-tjd-ek-pret') === '1') return;
     bloc.setAttribute('data-tjd-ek-pret', '1');
@@ -60,7 +92,19 @@
     var page = window.location.pathname.split('/').pop().replace('.html', '') || 'accueil';
     var carte = el('div', { 'class': 'tjd-ek' });
     carte.appendChild(el('h2', { 'class': 'tjd-ek__titre' }, 'Deux majeures offertes'));
-    var intro = el('p', { 'class': 'tjd-ek__texte' }, 'Laisse ton adresse email pour recevoir les deux majeures.');
+    var variante = bloc.getAttribute('data-variante');
+    var questions = {
+      personnes: 'Les parents choisissent un prénom qui risque de nuire à leur enfant. L’officier d’état civil peut-il refuser de l’inscrire ?',
+      penal: 'Un voleur prend un vélo en France puis le revend à l’étranger. Quel fait permet d’appliquer la loi pénale française au vol ?',
+      intro: 'Une loi est publiée le 10 mai 2024. Elle ne fixe aucune date et peut s’appliquer sans autre texte. À partir de quel jour s’applique-t-elle ?'
+    };
+    if (questions[variante]) {
+      carte.appendChild(el('p', { 'class': 'tjd-ek__texte' }, questions[variante]));
+    }
+    var texte = questions[variante]
+      ? 'Reçois par email la règle qui te permet de répondre et une seconde règle sur la création d’un service public.'
+      : 'Laisse ton adresse email pour recevoir les deux majeures.';
+    var intro = el('p', { 'class': 'tjd-ek__texte' }, texte);
     carte.appendChild(intro);
 
     var form = el('form', { 'class': 'tjd-ek__form' });
@@ -143,6 +187,7 @@
   }
 
   function demarrer() {
+    testerOffreContrats();
     var blocs = document.querySelectorAll('[data-tjd-essai]');
     if (!blocs.length) return;
     var style = el('style', { id: 'tjd-ek-styles' }, CSS);

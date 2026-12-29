@@ -523,10 +523,13 @@ async function creerPaiement(req, res, corps, { stripe, stripeKey, offre, attemp
         deviceType: deviceTypePanier,
         viewport: viewportPanier,
         internalTest: internalTestPanier ? "1" : "0",
+        ...(!internalTestPanier && ["fiche", "majeures"].includes(corps.essaiDol) ? { essaiDol: corps.essaiDol } : {}),
         reminderPlan: internalTestPanier || appelDirectPanier ? "none" : "h1-h24-v1",
         panier: "1",
       },
-      payment_intent_data: { metadata: { produitIds: idsAchetesPanier.join(",") } },
+      payment_intent_data: {
+        metadata: { produitIds: idsAchetesPanier.join(","), internalTest: internalTestPanier ? "1" : "0" },
+      },
       branding_settings: {
         display_name: "Trajectoire Droit",
         icon: { type: "url", url: `${origin}/assets/logo-tjd-mark.png` },
@@ -760,9 +763,12 @@ async function creerPaiement(req, res, corps, { stripe, stripeKey, offre, attemp
       viewport,
       emplacement,
       internalTest: internalTest ? "1" : "0",
+      ...(!internalTest && ["fiche", "majeures"].includes(corps.essaiDol) ? { essaiDol: corps.essaiDol } : {}),
       reminderPlan: autoriserRelance ? "h1-h24-v1" : "none",
     },
-    payment_intent_data: { metadata: { produitIds: idsAchetes.join(",") } },
+    payment_intent_data: {
+      metadata: { produitIds: idsAchetes.join(","), internalTest: internalTest ? "1" : "0" },
+    },
     branding_settings: {
       display_name: "Trajectoire Droit",
       icon: { type: "url", url: `${origin}/assets/logo-tjd-mark.png` },
