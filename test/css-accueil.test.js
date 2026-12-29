@@ -31,3 +31,8 @@ test('l’accueil ne réserve plus de place au bandeau de saison et charge la vi
   assert.match(accueil, /<video[^>]*preload="none"/);
   assert.match(accueil, /exodroit\.webp"[^>]*fetchpriority="high"/);
 });
+
+test('le titre de l’accueil est visible sans attendre un script', () => {
+  const css = fs.readFileSync(path.join(racine, 'assets/style.css'), 'utf8');
+  assert.doesNotMatch(css, /\.fade-in[^{}]*\{[^}]*opacity:\s*0/);
+});

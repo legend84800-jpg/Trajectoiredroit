@@ -2681,14 +2681,7 @@ html[data-theme="dark"] .product__sommaire summary { color: #7BA5E8; }
    coincé à opacity 0 si l'IntersectionObserver ne se déclenche pas, par exemple
    en arrivant directement par une ancre). L'effet ne reste que dans le hero. */
 .fade-in { opacity: 1; transform: none; transition: none }
-.hero__grid .fade-in {
-  opacity: 0; transform: translateY(20px);
-  transition: opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1);
-}
-.hero__grid .fade-in.appear { opacity: 1; transform: translateY(0) }
-.hero__grid .fade-in--delay-1 { transition-delay: .1s }
-.hero__grid .fade-in--delay-2 { transition-delay: .2s }
-.hero__grid .fade-in--delay-3 { transition-delay: .3s }
+/* Le haut de page s'affiche tout de suite, il n'attend plus main.js pour apparaître. */
 
 /* Apparition progressive de la pyramide Kelsen */
 .edu-illu__pyramid polygon {
