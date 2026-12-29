@@ -769,19 +769,28 @@ window.tjdDialogues = (function () {
 /* Les fiches empilées sur téléphone reprennent les titres des colonnes du tableau. */
 (function () {
   function initialiser() {
-    document.querySelectorAll('.article-table-scroll table:has(th[scope="row"])').forEach(function (table) {
+    document.querySelectorAll('main .article-table-scroll table, main table[data-tableau-lecture], main table.table-arrets, main table.table-sujets-mobile').forEach(function (table) {
       if (!table.tHead || table.tHead.rows.length !== 1) return;
-      var titres = Array.from(table.tHead.rows[0].cells, function (cellule) {
+      var entetes = Array.from(table.tHead.rows[0].cells);
+      var titres = entetes.map(function (cellule) {
         return cellule.textContent.trim().replace(/\s+/g, ' ');
       });
+      if (titres.length < 2 || titres.slice(1).some(function (titre) { return !titre; })) return;
       var cellules = Array.from(table.querySelectorAll('tbody td'));
       if (!cellules.length || cellules.some(function (cellule) {
-        return cellule.colSpan !== 1 || cellule.rowSpan !== 1 || !titres[cellule.cellIndex];
+        return cellule.rowSpan !== 1 || cellule.cellIndex + cellule.colSpan > titres.length;
       })) return;
       cellules.forEach(function (cellule) {
-        cellule.dataset.label = titres[cellule.cellIndex];
+        if (cellule.getAttribute('role') === 'rowheader' || cellule.colSpan > 1) return;
+        var titre = titres[cellule.cellIndex];
+        if (!titre) return;
+        cellule.dataset.label = titre;
+        var reference = entetes[cellule.cellIndex].querySelector('.reference-texte, .reference-arret');
+        if (reference) cellule.dataset.referenceLibelle = reference.className;
       });
-      table.setAttribute('data-libelles-mobiles', '');
+      if (!table.matches('.table-arrets, .table-sujets-mobile')) {
+        table.setAttribute('data-libelles-mobiles', '');
+      }
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialiser);

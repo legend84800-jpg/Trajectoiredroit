@@ -43,6 +43,8 @@
   --ink:#0F172A;       /* (legacy) noir slate */
   --body:#475569;      /* paragraphes */
   --muted:#5B6B84;     /* secondaire, contraste AA 5,4:1 sur blanc */
+  --reference-texte:#2E7D32;
+  --reference-arret:#6B3F8C;
 
   /* Accents fonctionnels */
   --warn:#BFDBFE;   --warn-bg:#E6EEF9;   --warn-ink:#1F3E75;
@@ -4316,7 +4318,7 @@ body:has(.sticky-cta-bar--always) { padding-bottom: 80px; }
   font-weight:700; font-size:clamp(1.5rem,2.6vw,2rem); line-height:1.15;
   color:var(--navy); margin:12px 0 14px; letter-spacing:-.01em;
 }
-.post-feature__excerpt{color:var(--body); line-height:1.7; margin-bottom:22px}
+.post-feature__excerpt{color:var(--body); margin-bottom:22px}
 
 /* --- Grille de cartes d'articles --- */
 .post-grid{
@@ -4370,7 +4372,19 @@ body:has(.sticky-cta-bar--always) { padding-bottom: 80px; }
 .post-card__title > a, .article-produit-inline__title > a {
   color: inherit; text-decoration: underline; text-underline-offset: .15em;
 }
-.post-card__excerpt{color:var(--body); font-size:.92rem; line-height:1.6; margin:0 0 16px; flex:1}
+.post-card__excerpt{color:var(--body); margin:0 0 16px; flex:1}
+.post-feature__excerpt, .post-card__excerpt,
+main a.card:is([href^="arret-"], [href$="#programme"]) > p {
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+@media (max-width: 600px) {
+  .post-card__body, .post-feature__body { padding: 18px 16px 20px; }
+  main a.card:is([href^="arret-"], [href$="#programme"]) { padding: 16px; }
+  .post-feature__excerpt, .post-card__excerpt,
+  main a.card:is([href^="arret-"], [href$="#programme"]) > p { font-size: 1.0625rem; }
+}
 .post-card:not(.post-card--soon) .post-card__excerpt { margin-bottom: 0 }
 .post-card__link{
   font-weight:700; font-size:.9rem; color:var(--blue-600); text-decoration:none;
@@ -4468,6 +4482,47 @@ main strong.regle-cle { color: var(--navy); font-weight: 700; }
 .prose ul,.prose ol{margin:0 0 22px; padding-left:24px; color:var(--body)}
 .prose li{margin-bottom:10px; line-height:1.7}
 
+/* La règle et son exception gardent la même mise en forme. */
+main .suite-raisonnement { display: block; margin-top: 1em; }
+.prose .suite-raisonnement { margin-top: 22px; }
+
+/* Les conditions se lisent dans l'ordre de la règle. */
+main p:has(+ .liste-conditions) { margin-bottom: .6em; }
+main .liste-conditions {
+  display: block;
+  margin: 0 0 1em;
+  padding-left: 1.2em;
+  text-align: left;
+  font-size: var(--article-text-size);
+  line-height: 1.7;
+  color: var(--body);
+}
+main .liste-conditions[role="list"] { margin: .6em 0 0; }
+main .liste-conditions [role="listitem"] { display: list-item; list-style: disc outside; }
+main .liste-conditions :is(li, [role="listitem"]) { line-height: 1.7; margin-bottom: .4em; }
+main .liste-conditions :is(li, [role="listitem"]):last-child { margin-bottom: 0; }
+main .liste-conditions :is(li, [role="listitem"])::marker { color: var(--navy); }
+main .liste-conditions li > p { margin: 0 0 .6em; }
+main .liste-conditions li > p:last-child { margin-bottom: 0; }
+html:not([data-theme="dark"]) main .liste-conditions { color: #000; }
+
+/* Le code couleur des fiches s'applique aussi aux références des articles. */
+main .reference-texte, main .reference-arret { font-weight: 700; }
+main .reference-texte { color: var(--reference-texte); }
+main .reference-arret { color: var(--reference-arret); }
+html:not([data-theme="dark"]) main :is(
+  .key-callout, .citation-box, .card[data-ton-format], [style*="var(--dissertations-fond)"],
+  tr[style*="background:var(--slate"], td[style*="background:var(--slate"]
+) {
+  --reference-texte: #276E2B;
+}
+main :is(.article-table-scroll, .table-wrap, .compare-table-wrap) thead th:has(.reference-texte, .reference-arret),
+main thead tr[style*="color:#fff" i]:has(.reference-texte, .reference-arret) {
+  background: #1A2851;
+  --reference-texte: #93E0A3;
+  --reference-arret: #D8B4FE;
+}
+
 /* Les sujets et les corrigés ont aussi des paragraphes hors de .prose. */
 :where(html:has(head > meta[property="og:type"][content="article"])) main
   :is(p:not([class]), li, .case-timeline__text, .article-hero__standfirst):where(:not(
@@ -4539,6 +4594,7 @@ main strong.regle-cle { color: var(--navy); font-weight: 700; }
   margin:0; font-family:"Spectral",Georgia,serif; font-style:italic;
   font-size:1.12rem; line-height:1.65; color:var(--navy-deep);
 }
+main blockquote.citation-longue { font-style: normal; }
 .citation-box cite{
   display:block; margin-top:12px; font-style:normal; font-size:.86rem;
   font-weight:600; color:var(--body);
@@ -4624,6 +4680,8 @@ html[data-theme="dark"] {
   --ink:         #E2ECF8;
   --body:        #8FA8CC;
   --muted:       #93A7C2;   /* relevé le 15/11/2026, contraste AA sur les fonds sombres */
+  --reference-texte: #93E0A3;
+  --reference-arret: #D8B4FE;
   --rating-star: #34D399;  /* étoiles de notation (vert), contraste AA 9:1 sur les fonds sombres */
   --success:     #34D399;
   --price-violet: #A78BFA;  /* prix Portalis, contraste AA 6,4:1 sur les fonds sombres */
@@ -6150,23 +6208,40 @@ html[data-theme="dark"] .article-produit-inline { background: rgba(94,139,218,0.
 .article-table-scroll tbody tr:last-child > *, .table-wrap tbody tr:last-child > * { border-bottom: 0; }
 @media (max-width: 700px) {
   /* Sur téléphone, chaque sujet devient une fiche empilée, sans défilement de côté. */
-  .article-table-scroll table[data-libelles-mobiles] { min-width: 0 !important; }
-  .article-table-scroll table[data-libelles-mobiles],
-  .article-table-scroll table[data-libelles-mobiles] :is(tbody, tr, th, td) {
-    display: block; width: auto; overflow-wrap: anywhere;
+  main table[data-libelles-mobiles] {
+    min-width: 0 !important;
+    font-size: 1.0625rem !important;
+    line-height: 1.55;
   }
-  .article-table-scroll table[data-libelles-mobiles] thead {
+  main table[data-libelles-mobiles],
+  main table[data-libelles-mobiles] :is(tbody, tr, th, td) {
+    display: block; width: auto; overflow-wrap: anywhere; white-space: normal;
+  }
+  main table[data-libelles-mobiles] thead {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
   }
-  .article-table-scroll table[data-libelles-mobiles] tr { border-bottom: 1px solid var(--border-strong); }
-  .article-table-scroll table[data-libelles-mobiles] tr > * { border-bottom: 0; padding: 10px 14px 0; }
-  .article-table-scroll table[data-libelles-mobiles] tr > *:last-child { padding-bottom: 14px; }
-  .article-table-scroll table[data-libelles-mobiles] tbody th[scope="row"] { width: auto; padding-top: 14px; }
-  .article-table-scroll table[data-libelles-mobiles] td[data-label]::before {
-    content: attr(data-label); display: block; margin-bottom: 4px;
-    font-size: .74rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--navy);
+  main table[data-libelles-mobiles] tbody tr { border-bottom: 1px solid var(--border-strong); }
+  main table[data-libelles-mobiles] tbody tr:last-child { border-bottom: 0; }
+  main table[data-libelles-mobiles] tbody tr > * { border-bottom: 0; padding: 14px 14px 0 !important; }
+  main table[data-libelles-mobiles] tbody tr > *:last-child { padding-bottom: 14px !important; }
+  main table[data-libelles-mobiles] tbody :is(th[scope="row"], [role="rowheader"]) {
+    width: auto; font-size: 1.125rem; font-weight: 700; line-height: 1.4;
   }
-  .article-table-scroll table[data-libelles-mobiles] th[scope="colgroup"] { padding: 12px 14px; }
+  main :is(table[data-libelles-mobiles], .table-sujets-mobile, .table-arrets) td[data-label]::before,
+  main .table-fiche-mobile td[data-colonne]::before {
+    display: block; margin-bottom: 3px;
+    font-size: .9375rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--navy);
+  }
+  main :is(table[data-libelles-mobiles], .table-sujets-mobile, .table-arrets) td[data-label]::before {
+    content: attr(data-label);
+    content: attr(data-label) / "";
+  }
+  main table[data-libelles-mobiles] td[data-reference-libelle="reference-texte"]::before { color: var(--reference-texte); }
+  main table[data-libelles-mobiles] td[data-reference-libelle="reference-arret"]::before { color: var(--reference-arret); }
+  main .table-fiche-mobile td[data-colonne]::before {
+    content: attr(data-colonne);
+    content: attr(data-colonne) / "";
+  }
 }
 
 
@@ -6189,6 +6264,10 @@ html[data-theme="dark"] [style*="background:var(--navy)"],
 html[data-theme="dark"] [style*="background: var(--navy)"],
 html[data-theme="dark"] [style*="background:var(--blue-700)"],
 html[data-theme="dark"] [style*="background: var(--blue-700)"] { background: #2E6DB4 !important; color: #fff !important; }
+html[data-theme="dark"] main thead :is(tr, th):has(.reference-texte, .reference-arret)[style*="color:#fff" i],
+html[data-theme="dark"] main :is(.article-table-scroll, .table-wrap, .compare-table-wrap) thead th:has(.reference-texte, .reference-arret) {
+  background: #1A2851 !important;
+}
 /* Le gris des paragraphes du mode clair (#475569) écrit en dur reste lisible en sombre. */
 html[data-theme="dark"] [style*="color:#475569"],
 html[data-theme="dark"] [style*="color: #475569"],
@@ -6343,12 +6422,14 @@ html[data-theme="dark"] .apercu-backdrop--avec-plan #apercuCta {
 #video-des-formats { scroll-margin-top: 88px; }
 #video-des-formats a.fiche-preview__caption-sub { text-decoration: underline; text-underline-offset: 3px; }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   :is(.table-arrets, .table-regimes, .table-fiche-mobile, .table-sujets-mobile) {
     display: block;
     border-radius: var(--r-md);
     background: var(--white);
     box-shadow: none !important;
+    font-size: 1.0625rem !important;
+    line-height: 1.55;
   }
   :is(.table-regimes, .table-fiche-mobile, .table-sujets-mobile) { min-width: 0 !important; }
   :is(.table-arrets, .table-fiche-mobile, .table-sujets-mobile) > thead,
@@ -6375,15 +6456,18 @@ html[data-theme="dark"] .apercu-backdrop--avec-plan #apercuCta {
     white-space: normal !important;
     overflow-wrap: anywhere;
   }
+  :is(.table-arrets, .table-fiche-mobile, .table-sujets-mobile) > tbody > tr > :is(th, td) {
+    grid-column: 1;
+    min-width: 0;
+  }
   :is(.table-arrets, .table-regimes, .table-fiche-mobile, .table-sujets-mobile) > tbody > tr > [role="rowheader"] {
     grid-row: 1;
-    font-size: 1rem;
+    font-size: 1.125rem;
     line-height: 1.35;
     color: var(--text);
   }
   .table-arrets--dates-separees > tbody > tr > td:first-child {
     grid-row: 2;
-    font-size: .85rem;
     color: var(--muted);
   }
   .table-arrets > tbody > tr > td:last-child {
@@ -6409,18 +6493,10 @@ html[data-theme="dark"] .apercu-backdrop--avec-plan #apercuCta {
   .table-regimes > tbody > tr > [role="rowheader"] { grid-column: 1 / -1; }
   .table-fiche-mobile > tbody > tr:not(:last-child) { border-bottom: 1px solid var(--border); }
   .table-fiche-mobile > tbody > tr > td { margin-top: 6px; }
-  .table-fiche-mobile td[data-colonne]:not(:first-of-type:last-child)::before {
-    content: attr(data-colonne);
-    content: attr(data-colonne) / "";
-    display: block;
-    font-size: .85rem;
-    font-weight: 700;
-    color: var(--navy);
-  }
   .table-sujets-mobile > tbody > tr { gap: 4px; border-bottom: 0 !important; }
   .table-sujets-mobile > tbody > tr + tr { border-top: 1px solid var(--border); }
   .table-sujets-mobile > tbody > tr > [role="rowheader"] { color: var(--ink); font-weight: 650; line-height: 1.45; }
-  .table-sujets-mobile > tbody > tr > td:nth-child(2) { color: var(--muted); font-size: .84rem; line-height: 1.4; }
+  .table-sujets-mobile > tbody > tr > td:nth-child(2) { color: var(--muted); line-height: 1.55; }
 }
 
 @media (max-width: 600px) {
@@ -6429,6 +6505,8 @@ html[data-theme="dark"] .apercu-backdrop--avec-plan #apercuCta {
   }
   :is(.comparatif-franchise, .comparatif-criteres-fixes) > table {
     overflow: visible !important;
+    font-size: 1.0625rem !important;
+    line-height: 1.55;
   }
   :is(.comparatif-franchise, .comparatif-criteres-fixes) > table > :is(thead, tbody) > tr > :first-child {
     position: sticky;
