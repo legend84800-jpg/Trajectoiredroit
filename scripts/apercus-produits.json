@@ -6347,13 +6347,13 @@
       }
     },
     "maj-intro-droit-l1": {
-      "sha256": "d2d33da43bef8ff9f8cc7c7a626dd4a1ca97aece15f6f0ed8ebc881cbfbe13f5",
-      "pages_pdf": 52,
+      "sha256": "b2c6d4ebe9a0b649870923a793a5cb3b82e00bf1bc71624ca190075c1e8de751",
+      "pages_pdf": 53,
       "famille": "majeures",
       "fichier_pdf": "maj-intro-droit-l1.pdf",
       "images": [
-        "assets/apercus/2026-12-28/maj-intro-droit-l1/d2d33da43bef-p003.webp",
-        "assets/apercus/2026-12-28/maj-intro-droit-l1/d2d33da43bef-p002.webp"
+        "assets/apercus/2026-12-29/maj-intro-droit-l1/b2c6d4ebe9a0-p003.webp",
+        "assets/apercus/2026-12-29/maj-intro-droit-l1/b2c6d4ebe9a0-p002.webp"
       ],
       "pages_images": [
         3,
@@ -6371,8 +6371,8 @@
             2
           ],
           "images": [
-            "assets/apercus/2026-12-28/maj-intro-droit-l1/d2d33da43bef-p003.webp",
-            "assets/apercus/2026-12-28/maj-intro-droit-l1/d2d33da43bef-p002.webp"
+            "assets/apercus/2026-12-29/maj-intro-droit-l1/b2c6d4ebe9a0-p003.webp",
+            "assets/apercus/2026-12-29/maj-intro-droit-l1/b2c6d4ebe9a0-p002.webp"
           ],
           "versions_precedentes": [
             [
@@ -6414,23 +6414,27 @@
             [
               "assets/apercus/finition-20261114/maj-intro-droit-l1/fe3eff2f2338-p003.webp",
               "assets/apercus/finition-20261114/maj-intro-droit-l1/fe3eff2f2338-p002.webp"
+            ],
+            [
+              "assets/apercus/2026-12-28/maj-intro-droit-l1/d2d33da43bef-p003.webp",
+              "assets/apercus/2026-12-28/maj-intro-droit-l1/d2d33da43bef-p002.webp"
             ]
           ]
         }
       ],
-      "majeures": 19,
+      "majeures": 21,
       "preuves_images": {
-        "assets/apercus/2026-12-28/maj-intro-droit-l1/d2d33da43bef-p003.webp": {
+        "assets/apercus/2026-12-29/maj-intro-droit-l1/b2c6d4ebe9a0-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "e46b908d5e9283c2594fa42be1ca8a7da250abcc8e222b5420c4d12c434f70e6",
+          "sha256_image": "b52c170d2cbcd2603c90a56851c41b807b3ed9d0fe6c0ee5d8584abdc0666a1a",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/2026-12-28/maj-intro-droit-l1/d2d33da43bef-p002.webp": {
+        "assets/apercus/2026-12-29/maj-intro-droit-l1/b2c6d4ebe9a0-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "2907f2dd76665e62914ff2de8c86b76f80c3f45c448dc8ecdf488e12bff5168f",
+          "sha256_image": "19c5a35251b2afe27971abab7562a18d227786c0300d6244df634f9de519637e",
           "dimensions": [
             1429,
             2021
