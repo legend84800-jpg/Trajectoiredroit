@@ -152,6 +152,9 @@
 .conversion-offer__choices .btn {
   flex: 1 1 150px;
 }
+.conversion-offer__choices .btn[data-tjd-produit^="maj-"] {
+  flex-basis: 280px;
+}
 .conversion-offer__choices .btn--recommended {
   outline: 3px solid rgba(26, 40, 81, .14);
 }
@@ -5796,6 +5799,9 @@ html[data-theme="dark"] :is(.search-panel__example strong, .search-year, .search
 .article-produit-inline__meta a { color: var(--accent-soft); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .article-produit-inline__actions {
   display: flex; flex-direction: column; gap: 6px; align-items: flex-end; flex-shrink: 0;
+}
+@media (min-width: 641px) {
+  .article-produit-inline__actions:has(.btn[data-tjd-produit^="maj-"]) { max-width: 48%; }
 }
 .article-produit-inline__actions .apercu-link {
   font-size: .78rem; background: none; border: none; color: var(--blue-600);

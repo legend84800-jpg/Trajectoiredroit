@@ -1,6 +1,13 @@
 const PRODUITS = require("../api/_produits");
+const { reperesIdentifiant } = require("./reperes-produits");
 
 const APERCUS_L2_ET_L3 = new Set(["fiche-commercial-l3-s1", "maj-commercial-l3-s1"]);
+
+function niveauMajeures(id) {
+  if (!id.startsWith('maj-')) return '';
+  const { niveau, periode } = reperesIdentifiant(id);
+  return [niveau, /^S[12]$/.test(periode) ? periode : null].filter(Boolean).join(' ');
+}
 
 // Libellés de présentation uniquement, sans modifier les identifiants ni les achats.
 function libelleApercu(id) {
@@ -37,4 +44,4 @@ function presentationPackMatiere(matiere) {
   return { titre, description };
 }
 
-module.exports = { libelleApercu, presentationPackMatiere };
+module.exports = { libelleApercu, niveauMajeures, presentationPackMatiere };

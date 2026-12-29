@@ -151,12 +151,15 @@ def id_produit(cle, sid):
     return ID_PRODUIT.get(cle)
 
 
-def actions(cle, sid, classe_btn="btn btn--primary", libelle="Acheter"):
+def actions(cle, sid, classe_btn="btn btn--primary", libelle="Acheter", barre=False):
     """Bouton d'achat direct de la fiche, ou lien quand le produit n'a pas d'achat direct (pack L1)."""
     label, titre, lien, img, meta, prix, bouton = produit(cle)
     pid = id_produit(cle, sid)
     if not pid:
         return f'<a class="{classe_btn}" href="{lien}">{bouton}</a>'
+    if pid.startswith("maj-"):
+        niveau = sid.upper().replace("-", " ")
+        libelle = f"Majeures {niveau}" if barre else f"Acheter les majeures préparées {niveau}"
     return f'<button type="button" class="{classe_btn}" data-tjd-produit="{pid}">{libelle} · {prix}</button>'
 
 
@@ -269,7 +272,7 @@ def barre(cle, sid):
       <strong>{titre_barre}</strong>
       <small>{label} · accès à vie</small>
     </div>
-    {actions(cle, sid)}
+    {actions(cle, sid, barre=True)}
   </div>
 '''
 

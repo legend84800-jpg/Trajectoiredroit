@@ -442,7 +442,11 @@ window.tjdDialogues = (function () {
         'maj-': 'les majeures préparées'
       };
       var format = Object.keys(libelles).find(function (prefixe) { return ctaVal.startsWith(prefixe); });
-      cta.textContent = 'Acheter ' + (libelles[format] || 'le PDF') + (price ? ' · ' + price : '');
+      var niveau = format === 'maj-' ? btn.getAttribute('data-apercu-niveau') : '';
+      var detail = (niveau || '') + (price ? ' · ' + price : '');
+      if (niveau) detail = detail.replace(/ /g, '\u00a0');
+      var libelle = btn.getAttribute('data-apercu-libelle-achat') || libelles[format] || 'le PDF';
+      cta.textContent = 'Acheter ' + libelle + (niveau ? ' ' : '') + detail;
       return Boolean(price) && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(ctaVal);
     }
     function open(btn) {

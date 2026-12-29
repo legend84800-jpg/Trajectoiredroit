@@ -1,5 +1,6 @@
 const majeures = require('./plans-majeures.json');
 const fichesEtCorriges = require('./plans-fiches-corriges.json');
+const { niveauMajeures } = require('./libelles-offres');
 // Les éditions d'un même support ont le même plan.
 for (const [id, { editionDe, sansCarte }] of Object.entries(require('../api/_produits'))) {
   for (const liste of [majeures, fichesEtCorriges]) {
@@ -75,13 +76,18 @@ function ajouterPlansProduits(html, fichier = '') {
     if (!extraits.length) throw new Error(`Aucun extrait rédigé pour ${id}.`);
     const titre = bouton.match(/\bdata-apercu-title="([^"]*)"/)?.[0] ?? '';
     const prix = bouton.match(/\bdata-apercu-price="([^"]*)"/)?.[0] ?? '';
+    const niveau = niveauMajeures(id);
+    // Deux matières du même semestre peuvent figurer sur une seule page.
+    const achat = niveau && html.match(new RegExp(`data-tjd-produit="${id}"[^>]*>Acheter (les majeures de [^<]+?) ${niveau} · `));
+    const precisionAchat = achat ? ` data-apercu-libelle-achat="${echapper(achat[1])}"` : '';
+    const repere = niveau ? ` data-apercu-niveau="${niveau}"` + precisionAchat : '';
     const semestre = bouton.match(/\(S([12])(?: · [^<]*)?\)\s*<\/button>$/)?.[1];
     const precision = semestre ? ` (S${semestre})` : '';
     const recueil = plan.nombre && extraits.length === 3 && extraits.every(({ page }) => page.includes('/' + id + '/'));
     const dissertation = recueil && plan.extraits;
     const pages = dissertation || extraits.map(({ page }) => page);
     let extrait = bouton
-      .replace(`data-apercu='${source}'`, `data-apercu='${echapper(JSON.stringify(pages))}' aria-haspopup="dialog"`)
+      .replace(`data-apercu='${source}'`, `data-apercu='${echapper(JSON.stringify(pages))}' aria-haspopup="dialog"${repere}`)
       .replace(/\sdata-apercu-sub="[^"]*\b(?:sommaire|plan du cours)\b[^"]*"/gi, '')
       .replace(/(?:Voir un aperçu (?:de la |des )[^<]+|Aperçu du PDF)(?=\s*<\/button>)/, 'Voir un aperçu');
     if (pages.length !== originales.length) {
@@ -117,7 +123,7 @@ function ajouterPlansProduits(html, fichier = '') {
       return page >= plan.debuts[0] && page < plan.debuts[1];
     });
     const accesCas = premierCas ? ` data-extraits-cas='${echapper(JSON.stringify(pages))}'` : '';
-    const lienPlan = `<button type="button" class="apercu-link"${ancre} aria-haspopup="dialog" data-apercu="[]" data-apercu-plan="apercu-plan-${id}"${accesCas}${titreListe} ${titreProduit} ${prix} data-apercu-cta="${id}">${ICONE_PLAN}${textePlan}</button>`;
+    const lienPlan = `<button type="button" class="apercu-link"${ancre} aria-haspopup="dialog" data-apercu="[]" data-apercu-plan="apercu-plan-${id}"${accesCas}${titreListe}${repere} ${titreProduit} ${prix} data-apercu-cta="${id}">${ICONE_PLAN}${textePlan}</button>`;
     presents.add(id);
     return `<span class="apercu-choix-plan"${liste ? ' data-recueil' : ''}>${extrait}${lienPlan}</span>`;
   });

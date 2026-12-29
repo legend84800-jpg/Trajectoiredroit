@@ -7,6 +7,7 @@ import hashlib
 import html
 import json
 import re
+import subprocess
 import fitz
 from PIL import Image
 
@@ -91,18 +92,22 @@ def actualiser(texte, fichier, catalogue):
         tag = match[0]
         attrs = attributs(tag)
         produit = attrs.get('data-apercu-cta')
-        if produit not in produits:
-            return tag
-        p = produits[produit]
+        # Un article peut montrer la page qui traite sa question, même si le catalogue
+        # ne propose pas de galerie pour le produit.
+        article = catalogue.get('extraits_articles', {}).get(fichier, {})
         courantes = json.loads(attrs['data-apercu'])
-        # La carte finale peut illustrer le chapitre traité dans l'article.
-        extrait = catalogue.get('extraits_articles', {}).get(fichier)
-        if extrait and produit == extrait['produit'] and courantes == [extrait['image']]:
+        extrait = next((e for e in [article, *article.get('complements', [])]
+                        if e.get('produit') == produit and courantes == [e['image']]), None)
+        if extrait:
             image = ROOT / extrait['image']
             if hashlib.sha256(image.read_bytes()).hexdigest() != extrait['sha256_image']:
                 raise ValueError((fichier, produit, 'Extrait différent de la page vérifiée'))
-            comptes[produit] = comptes.get(produit, 0) + 1
+            if produit in produits:
+                comptes[produit] = comptes.get(produit, 0) + 1
             return tag
+        if produit not in produits:
+            return tag
+        p = produits[produit]
         candidats = [v for v in p['variantes'] if courantes in [v['avant'], v['images'], *v.get('versions_precedentes', [])]]
         if not candidats or any(c['images'] != candidats[0]['images'] for c in candidats):
             raise ValueError((fichier, produit, 'Galerie inconnue', courantes))
@@ -170,7 +175,7 @@ def actualiser(texte, fichier, catalogue):
             if len(ids) == 1:
                 p = produits[ids[0]]
                 contenu, n = re.subn(r'\d+ pages</span>', f"{p['pages_pdf']} pages</span>", contenu)
-                assert n == 1
+                assert n == 1 or (n == 0 and 'PDF et plan</span>' in contenu), (fichier, ids[0])
                 contenu, n = re.subn(r'\d+ majeures</span>', f"{p['majeures']} majeures</span>", contenu)
                 assert n == 1
             return contenu
@@ -226,7 +231,14 @@ def main():
             changes[f.name] = hashlib.sha256(apres.encode()).hexdigest()
             if args.write:
                 f.write_text(apres)
-    assert set(catalogue['produits']) == set(totaux), set(catalogue['produits']) - set(totaux)
+    # Les anciens PDF restent dans le catalogue pour leurs acheteurs.
+    suspendus = set(json.loads(subprocess.check_output([
+        'node', '-e',
+        "const p = require('./api/_produits'); "
+        "console.log(JSON.stringify(Object.keys(p).filter(id => p[id].venteSuspendue)))"
+    ], cwd=ROOT)))
+    actifs = set(catalogue['produits']) - suspendus
+    assert actifs == set(totaux), actifs.symmetric_difference(totaux)
     if args.write:
         CATALOGUE.write_text(json.dumps(catalogue, ensure_ascii=False, indent=2) + '\n')
     resultat = {'produits': len(totaux), 'galeries': sum(totaux.values()), 'par_produit': totaux, 'fichiers': changes, 'ecriture': args.write}

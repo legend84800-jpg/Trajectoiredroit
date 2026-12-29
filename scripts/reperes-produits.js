@@ -19,6 +19,7 @@ const PERIODES = {
   'fiche-arret-administratif': 'Année', 'fiche-arret-contrats': 'S1', 'fiche-arret-obligations': 'S2',
   'fiche-arret-famille': 'S2', 'fiche-arret-intro-droit-l1': 'S1', 'citations-intro-droit-l1': 'S1',
   'maj-intro-droit-l1': 'S1', 'cas-pratique-intro-droit-l1': 'S1', 'dissertation-intro-droit-l1': 'S1',
+  'maj-contrats-speciaux-l3': 'S1', 'maj-procedure-penale-l3': 'S1',
   // Leur sommaire suit le programme du semestre 1 ; celui du travail ajoute les relations collectives du semestre 2.
   'fiche-arret-societes': 'S1', 'citations-societes-l3': 'S1', 'citations-travail-l3': 'Année',
   // Semestre le plus fréquent dans les maquettes des facultés, relevé du 25/12/2026.
@@ -138,4 +139,4 @@ function ajouterReperes(html, connus = {}) {
     .replace(TITRE_SEUL, bloc => marquerOffre(bloc, connus));
 }
 
-module.exports = { ajouterReperes, releverReperes };
+module.exports = { ajouterReperes, releverReperes, reperesIdentifiant };

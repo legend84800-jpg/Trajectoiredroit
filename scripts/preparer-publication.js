@@ -19,10 +19,14 @@ const IDENTIFIANTS_COURS_RETIRES = Object.entries(PRODUITS)
 const APERCUS_COURS_RETIRES = new RegExp(`(?:^|[/_-])(?:${IDENTIFIANTS_COURS_RETIRES.join('|')})(?:[/_.-]|$)`, 'i');
 const VISUELS_COURS_RETIRES = /(?:comparatif-dol-cours-|photo-cours-complet-|og-cours-complet\.|hero-video-produits-poster\.jpg$)/;
 
-// Le symbole € reste sur la même ligne que le prix dans les boutons.
+// Le symbole € reste avec le prix. Pour les majeures, le semestre et le prix se lisent ensemble.
 function lierPrixBoutons(html) {
   return html.replace(/<(button|a)\b[^>]*\bclass="[^"]*\bbtn\b[^"]*"[^>]*>[\s\S]*?<\/\1>/g, bouton =>
-    bouton.replace(/>[^<]+/g, texte => texte.replace(/(\d) €/g, '$1\u00a0€')));
+    bouton.replace(/>[^<]+/g, texte => {
+      const avecPrix = texte.replace(/(\d) €/g, '$1\u00a0€');
+      if (!bouton.includes('data-tjd-produit="maj-')) return avecPrix;
+      return avecPrix.replace(/\bL[123](?: S[12])? · \d+,\d{2}\u00a0€/g, mention => mention.replaceAll(' ', '\u00a0'));
+    }));
 }
 
 function preciserOffres(html) {

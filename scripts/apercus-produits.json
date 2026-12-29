@@ -1,12 +1,2384 @@
 {
   "extraits_articles": {
+    "absence-disparition-droit-des-personnes.html": {
+      "produit": "fiche-personnes-l1",
+      "libelle": "Voir un extrait du chapitre 4",
+      "page": 19,
+      "sha256_pdf": "bcc657fb97bcde680002046204c410c739744e5034afccc51befebf7ecad3ad8",
+      "image": "assets/apercus/articles/fiche-personnes-l1/bcc657fb97bc-p019.webp",
+      "sha256_image": "9e228dd9c74b2097d655c743a9aa0120cc354b39c3e403081bea4513b09f0705"
+    },
+    "accession-construction-terrain-autrui.html": {
+      "produit": "fiche-biens-l2",
+      "libelle": "Voir un extrait du chapitre 11",
+      "page": 68,
+      "sha256_pdf": "76d89550f604733a552cfc04b5e31e42ad50dfd6d18089835510c4ac6dcad58a",
+      "image": "assets/apercus/articles/fiche-biens-l2/76d89550f604-p068.webp",
+      "sha256_image": "214539cde2b78a44674db58190bc77ad79db2649a46528804d4cd01681cdbbdd"
+    },
+    "affectio-societatis-explique.html": {
+      "produit": "fiche-societes-l3-s1",
+      "libelle": "Voir un extrait du chapitre 10",
+      "page": 44,
+      "sha256_pdf": "e1305baca01afda99cd9ab6acfecb7d072e0bcf447486646b143440eb2b32471",
+      "image": "assets/apercus/articles/fiche-societes-l3-s1/e1305baca01a-p044.webp",
+      "sha256_image": "2da10b22b34a06ac0a66ab746a167b15650c1a24c73686487b107e23b96781f9"
+    },
+    "annales-corrigees-droit-civil-l1.html": {
+      "produit": "cas-pratique-intro-droit-l1",
+      "libelle": "Voir un extrait du cas pratique 3",
+      "page": 31,
+      "sha256_pdf": "59c1afcc61df37a18e304da8c7e8c0f7e04e0b4c8e1d08e1c3f7ac9faf5e6b6b",
+      "image": "assets/apercus/articles/cas-pratique-intro-droit-l1/59c1afcc61df-p031.webp",
+      "sha256_image": "8baad6e2beea6b6ef33613885b1ebb1edc8aab3c0c7c750ccc8ab743b410511f"
+    },
+    "arret-abus-majorite-1961-explique.html": {
+      "produit": "fiche-societes-l3-s1",
+      "libelle": "Voir un extrait du chapitre 21",
+      "page": 86,
+      "sha256_pdf": "e1305baca01afda99cd9ab6acfecb7d072e0bcf447486646b143440eb2b32471",
+      "image": "assets/apercus/articles/fiche-societes-l3-s1/e1305baca01a-p086.webp",
+      "sha256_image": "167d413eb8cd1ee4c65ce88493d0e0e346739e1fee4f20f5ceeab7288c5edb9c"
+    },
+    "arret-action-directe-fabricant-1986-explique.html": {
+      "produit": "fiche-contrats-speciaux-l3",
+      "libelle": "Voir un extrait du chapitre 6",
+      "page": 44,
+      "sha256_pdf": "ae67ca3c02d168b17e84d8d1d8be87b35436fe809d5c51589fdd3dd577986eac",
+      "image": "assets/apercus/articles/fiche-contrats-speciaux-l3/ae67ca3c02d1-p044.webp",
+      "sha256_image": "a510258464cb967f684b501f41d56d039ee8ea6b12d3a1627b4d209de33324b7"
+    },
+    "arret-agent-commercial-2020-explique.html": {
+      "produit": "fiche-commercial-l3-s1",
+      "libelle": "Voir un extrait du chapitre 9",
+      "page": 51,
+      "sha256_pdf": "86d581088da50f1e1348d464b58cf73ab6d9e5efeb42f51d0a9884433d2b406b",
+      "image": "assets/apercus/articles/fiche-commercial-l3-s1/86d581088da5-p051.webp",
+      "sha256_image": "ea3baad8cc80f92c316b771723a268a1e268d3d0157d8113e7680913af26afdd"
+    },
+    "arret-agent-forestier-faute-caracterisee-2002-explique.html": {
+      "produit": "fiche-penal-general-l1",
+      "libelle": "Voir un extrait du chapitre 11",
+      "page": 56,
+      "sha256_pdf": "fa9f84f3907afc12a6659f80145c6a0923500640fed4992282f3d196e6d2215d",
+      "image": "assets/apercus/articles/fiche-penal-general-l1/fa9f84f3907a-p056.webp",
+      "sha256_image": "30a5ef8640e76fbf4c7590c69e310b2b482f093db7407f456defa5d2969fb551"
+    },
+    "arret-appietto-1963-explique.html": {
+      "produit": "commentaire-arret-famille-l1-s2",
+      "libelle": "Voir un extrait du commentaire 2",
+      "page": 18,
+      "sha256_pdf": "fb6c48190b3eba68d3bf10bbd5074e84ccd046f995326a217fdab6b59a23b708",
+      "image": "assets/apercus/articles/commentaire-arret-famille-l1-s2/fb6c48190b3e-p018.webp",
+      "sha256_image": "4fbd269b21f8889486d1d19e61f9ccc3af1f39952319c6c43a00b85660e8003a"
+    },
+    "arret-aprei-2007-explique.html": {
+      "produit": "fiche-arret-administratif",
+      "libelle": "Voir un extrait de la fiche d’arrêt APREI",
+      "page": 49,
+      "sha256_pdf": "8e79ac3bd27f8add2f7e68c976602a630234a7fa35a833fb3baaa4143364f0c0",
+      "image": "assets/apercus/articles/fiche-arret-administratif/8e79ac3bd27f-p049.webp",
+      "sha256_image": "62a023682d5225dc125104249fcf42ef170dd58d907d8542aefd08b53842e382"
+    },
+    "arret-arrighi-1936-explique.html": {
+      "produit": "fiche-da-l2-s1",
+      "libelle": "Voir un extrait du chapitre 11",
+      "page": 71,
+      "sha256_pdf": "f099909a6e642404887237e83679bbeca7684ff5a24ea33b6c31e8d5e222ca6b",
+      "image": "assets/apercus/articles/fiche-da-l2-s1/f099909a6e64-p071.webp",
+      "sha256_image": "f4dbef3fbb1583c5b74199c4fb4063373f76cfb1268dd687804d307baba9ec41"
+    },
+    "arret-baby-loup-2014-explique.html": {
+      "produit": "fiche-travail-l3-s1",
+      "libelle": "Voir un extrait du chapitre 9",
+      "page": 60,
+      "sha256_pdf": "b49e49f2800cd3089d272ffc2cf8fce223673dbeff128d11675e1708592ac170",
+      "image": "assets/apercus/articles/fiche-travail-l3-s1/b49e49f2800c-p060.webp",
+      "sha256_image": "fe28cde4385f48a85b59e037996178d06664fc1a809fc44f0649a6760e125ab2"
+    },
+    "arret-bac-eloka-explique.html": {
+      "produit": "fiche-da-l2-s1",
+      "libelle": "Voir un extrait du chapitre 2",
+      "page": 14,
+      "sha256_pdf": "f099909a6e642404887237e83679bbeca7684ff5a24ea33b6c31e8d5e222ca6b",
+      "image": "assets/apercus/articles/fiche-da-l2-s1/f099909a6e64-p014.webp",
+      "sha256_image": "eef454030ad6dedfecf94603cc8ff5cbe4943425152170b45ab069e61f0ee643"
+    },
+    "arret-baldus-explique.html": {
+      "produit": "fiche-contrats-l2-s1",
+      "libelle": "Voir un extrait du chapitre 13",
+      "page": 83,
+      "sha256_pdf": "d9c547668b6f3a9198d128555174733a664ee55557a4c6c5670a1e3a1971c795",
+      "image": "assets/apercus/articles/fiche-contrats-l2-s1/d9c547668b6f-p083.webp",
+      "sha256_image": "c9982ce228b037e8ad02de382a5086d1080c5054ba2a3cf8bf6ab6546f43dae7"
+    },
+    "arret-bardou-1931-explique.html": {
+      "produit": "fiche-travail-l3-s1",
+      "libelle": "Voir un extrait du chapitre 3",
+      "page": 19,
+      "sha256_pdf": "b49e49f2800cd3089d272ffc2cf8fce223673dbeff128d11675e1708592ac170",
+      "image": "assets/apercus/articles/fiche-travail-l3-s1/b49e49f2800c-p019.webp",
+      "sha256_image": "2db20be99243ba12dd732875803ab6d7eaf54143fcec0badfb5a8c32b6bdfb52"
+    },
+    "arret-barel-1954-explique.html": {
+      "produit": "fiche-da-l2-s1",
+      "libelle": "Voir un extrait du chapitre 9",
+      "page": 54,
+      "sha256_pdf": "f099909a6e642404887237e83679bbeca7684ff5a24ea33b6c31e8d5e222ca6b",
+      "image": "assets/apercus/articles/fiche-da-l2-s1/f099909a6e64-p054.webp",
+      "sha256_image": "41f8e2c23315253c95bb22b96d2e7c65cd15645d1357d6d4fe95718d1688a96a"
+    },
+    "arret-begles-2007-explique.html": {
+      "produit": "commentaire-arret-famille-l1-s2",
+      "libelle": "Voir un extrait du commentaire 3",
+      "page": 29,
+      "sha256_pdf": "fb6c48190b3eba68d3bf10bbd5074e84ccd046f995326a217fdab6b59a23b708",
+      "image": "assets/apercus/articles/commentaire-arret-famille-l1-s2/fb6c48190b3e-p029.webp",
+      "sha256_image": "09bd7f33e0fec0e365f7aea96a6ced80ef743edbf962a2ee20a1148960719b6b"
+    },
+    "arret-benjamin-explique.html": {
+      "produit": "fiche-da-l2-s2",
+      "libelle": "Voir un extrait du chapitre 9",
+      "page": 45,
+      "sha256_pdf": "b4d973af76cf0434f4e473c75c773ace372e1a9cbb48beb3b185ad4885bb16c7",
+      "image": "assets/apercus/articles/fiche-da-l2-s2/b4d973af76cf-p045.webp",
+      "sha256_image": "47003d082449b566181150a03598e8f4463c0a99b3a027315efbe3f2651e226f"
+    },
+    "arret-bertrand-1997-explique.html": {
+      "produit": "fiche-obligations-l2-s2",
+      "libelle": "Voir un extrait du chapitre 13",
+      "page": 73,
+      "sha256_pdf": "9f9a155bc833ec35e08d7f0dcc2e7a572b5b6ddeb7c9290217b9aa7387364e8b",
+      "image": "assets/apercus/articles/fiche-obligations-l2-s2/9f9a155bc833-p073.webp",
+      "sha256_image": "3c9d6e207cca6216913ba913bc396bba57288e7565aa844eca219c0233d935bc"
+    },
+    "arret-blanco-explique.html": {
+      "produit": "fiche-da-l2-s1",
+      "libelle": "Voir un extrait du chapitre 2",
+      "page": 11,
+      "sha256_pdf": "f099909a6e642404887237e83679bbeca7684ff5a24ea33b6c31e8d5e222ca6b",
+      "image": "assets/apercus/articles/fiche-da-l2-s1/f099909a6e64-p011.webp",
+      "sha256_image": "7ab88e08e83331dcdb20898a15786b7c9c9fd5cb1d6f5220bc78011e524a355a"
+    },
+    "arret-bouvier-1838-explique.html": {
+      "produit": "fiche-famille-l1-s2",
+      "libelle": "Voir un extrait du chapitre 1",
+      "page": 5,
+      "sha256_pdf": "257f7d728b92f8b9d66ec5b42f0e829f18e9b58b442a43ca995d08f9452b391d",
+      "image": "assets/apercus/articles/fiche-famille-l1-s2/257f7d728b92-p005.webp",
+      "sha256_image": "c2e153fd325575fbd337e9597766ba5e8a5dab34f9739209af8b8c0379ff99bd"
+    },
+    "arret-bowater-1986-explique.html": {
+      "produit": "fiche-societes-l3-s1",
+      "libelle": "Voir un extrait du chapitre 9",
+      "page": 43,
+      "sha256_pdf": "e1305baca01afda99cd9ab6acfecb7d072e0bcf447486646b143440eb2b32471",
+      "image": "assets/apercus/articles/fiche-societes-l3-s1/e1305baca01a-p043.webp",
+      "sha256_image": "ee7f547df818c7edece50d4ca096aec69c218fcb6193e8eaee8320800b2a9c2a"
+    },
+    "arret-brusco-2010-explique.html": {
+      "produit": "fiche-procedure-penale-l3",
+      "libelle": "Voir un extrait du chapitre 5",
+      "page": 25,
+      "sha256_pdf": "75e4ebcb612f10e772957f2d8deb5eb729604214e8d438880670c987f2724741",
+      "image": "assets/apercus/articles/fiche-procedure-penale-l3/75e4ebcb612f-p025.webp",
+      "sha256_image": "56f80f64b13d0653125cbd05d0d96140204dfe5b4f6f1d151e526beeb42a6129"
+    },
+    "arret-cadot-explique.html": {
+      "produit": "fiche-da-l2-s1",
+      "libelle": "Voir un extrait du chapitre 1",
+      "page": 8,
+      "sha256_pdf": "f099909a6e642404887237e83679bbeca7684ff5a24ea33b6c31e8d5e222ca6b",
+      "image": "assets/apercus/articles/fiche-da-l2-s1/f099909a6e64-p008.webp",
+      "sha256_image": "b7c63076730d0c754c4e660e9f3fb2dbe1d2d9dc6c9be0a1f0ec5a7d5d161b19"
+    },
+    "arret-canal-de-craponne-explique.html": {
+      "produit": "fiche-contrats-l2-s1",
+      "libelle": "Voir un extrait du chapitre 21",
+      "page": 135,
+      "sha256_pdf": "d9c547668b6f3a9198d128555174733a664ee55557a4c6c5670a1e3a1971c795",
+      "image": "assets/apercus/articles/fiche-contrats-l2-s1/d9c547668b6f-p135.webp",
+      "sha256_image": "b7caacac958ce2442e13c00c32700d2b99bfde79d2f0f37b630f79d18db81f6a"
+    },
+    "arret-cesareo-2006-explique.html": {
+      "produit": "maj-procedure-civile-l3-s1",
+      "libelle": "Voir un extrait de la majeure 18",
+      "page": 80,
+      "sha256_pdf": "d4e862aa6b1ab8bb6ed00f3659f619a22e5b3f8e18e6c9786f9f4e1ee58c668d",
+      "image": "assets/apercus/articles/maj-procedure-civile-l3-s1/d4e862aa6b1a-p080.webp",
+      "sha256_image": "79228340dd494a6a51d0779a1683cef3b3d165cbe22ce8a709ed2b297e5aad78"
+    },
+    "arret-chose-jugee-dispositif-2009-explique.html": {
+      "produit": "maj-procedure-civile-l3-s1",
+      "libelle": "Voir un extrait de la majeure 18",
+      "page": 81,
+      "sha256_pdf": "d4e862aa6b1ab8bb6ed00f3659f619a22e5b3f8e18e6c9786f9f4e1ee58c668d",
+      "image": "assets/apercus/articles/maj-procedure-civile-l3-s1/d4e862aa6b1a-p081.webp",
+      "sha256_image": "751c2a1de4e50cff67e605bde546699b9eb2cf4e1d3bcd0812f88b5a3445a28b"
+    },
+    "arret-chronopost-explique.html": {
+      "produit": "cas-pratique-contrats-l2-s1",
+      "libelle": "Voir un extrait du cas pratique 10",
+      "page": 96,
+      "sha256_pdf": "75dda603053822ee1b55b9ad034423db3963fa5c03af7fa7e3c533c0f9e8e32e",
+      "image": "assets/apercus/articles/cas-pratique-contrats-l2-s1/75dda6030538-p096.webp",
+      "sha256_image": "89d8c6377e30886016dca84ad892e3b11bcf93e42253364417cf5a0884822842"
+    },
+    "arret-clause-conciliation-2003-explique.html": {
+      "produit": "maj-procedure-civile-l3-s1",
+      "libelle": "Voir un extrait de la majeure 4",
+      "page": 14,
+      "sha256_pdf": "d4e862aa6b1ab8bb6ed00f3659f619a22e5b3f8e18e6c9786f9f4e1ee58c668d",
+      "image": "assets/apercus/articles/maj-procedure-civile-l3-s1/d4e862aa6b1a-p014.webp",
+      "sha256_image": "c8aec684bfe1da04afcf98a4ee2083142cb581849cdc07b5ee077e7bc5c5e892"
+    },
+    "arret-clement-bayard-1915-explique.html": {
+      "produit": "fiche-biens-l2",
+      "libelle": "Voir un extrait du chapitre 9",
+      "page": 53,
+      "sha256_pdf": "76d89550f604733a552cfc04b5e31e42ad50dfd6d18089835510c4ac6dcad58a",
+      "image": "assets/apercus/articles/fiche-biens-l2/76d89550f604-p053.webp",
+      "sha256_image": "7e85f51c0782134fab565a92a3a7b7b35032272da025a2e8baa0d3c4994acf8a"
+    },
+    "arret-clientele-fonds-de-commerce-1963-explique.html": {
+      "produit": "fiche-commercial-l3-s1",
+      "libelle": "Voir un extrait du chapitre 15",
+      "page": 77,
+      "sha256_pdf": "86d581088da50f1e1348d464b58cf73ab6d9e5efeb42f51d0a9884433d2b406b",
+      "image": "assets/apercus/articles/fiche-commercial-l3-s1/86d581088da5-p077.webp",
+      "sha256_image": "b2c7ddea4fe9c459b8d148c8a01d549a4e98a52b39fa5a34e9c3cb4227fc1684"
+    },
+    "arret-complicite-indirecte-2004-explique.html": {
+      "produit": "fiche-penal-general-l1",
+      "libelle": "Voir un extrait du chapitre 13",
+      "page": 66,
+      "sha256_pdf": "fa9f84f3907afc12a6659f80145c6a0923500640fed4992282f3d196e6d2215d",
+      "image": "assets/apercus/articles/fiche-penal-general-l1/fa9f84f3907a-p066.webp",
+      "sha256_image": "699c18aefa3f0b8feba58d3a4ed913320d28e01c80d91dda5638dcdd63a2eac2"
+    },
+    "arret-concurrence-deloyale-1985-explique.html": {
+      "produit": "fiche-commercial-l3-s1",
+      "libelle": "Voir un extrait du chapitre 22",
+      "page": 113,
+      "sha256_pdf": "86d581088da50f1e1348d464b58cf73ab6d9e5efeb42f51d0a9884433d2b406b",
+      "image": "assets/apercus/articles/fiche-commercial-l3-s1/86d581088da5-p113.webp",
+      "sha256_image": "40de6ca3555c7aff000d684656778881a32f931797a3d8c40ff777b4587d2744"
+    },
+    "arret-costa-enel-1964-explique.html": {
+      "produit": "fiche-constit-l1-s1",
+      "libelle": "Voir un extrait du chapitre 10",
+      "page": 82,
+      "sha256_pdf": "9bb0687d6e28d73bff3f09353b1b1f93f6a710b4b8198a7bf50b8a1590114695",
+      "image": "assets/apercus/articles/fiche-constit-l1-s1/9bb0687d6e28-p082.webp",
+      "sha256_image": "df7264cb74ea62e948678252af2600221b196ffb406ccda489a59ad7d9374ab8"
+    },
+    "arret-costedoat-2000-explique.html": {
+      "produit": "fiche-obligations-l2-s2",
+      "libelle": "Voir un extrait du chapitre 14",
+      "page": 77,
+      "sha256_pdf": "9f9a155bc833ec35e08d7f0dcc2e7a572b5b6ddeb7c9290217b9aa7387364e8b",
+      "image": "assets/apercus/articles/fiche-obligations-l2-s2/9f9a155bc833-p077.webp",
+      "sha256_image": "270b40d2474747e4f6db0780a5781450296ca9045536cde900b20f8e83350690"
+    },
+    "arret-cousinet-1967-explique.html": {
+      "produit": "fiche-penal-general-l1",
+      "libelle": "Voir un extrait du chapitre 15",
+      "page": 73,
+      "sha256_pdf": "fa9f84f3907afc12a6659f80145c6a0923500640fed4992282f3d196e6d2215d",
+      "image": "assets/apercus/articles/fiche-penal-general-l1/fa9f84f3907a-p073.webp",
+      "sha256_image": "aabd09d8aeaf38af8f67bc4740fd6413b5349f90bf5d58130cf9d6b4ba1a366f"
+    },
+    "arret-dame-lamotte-explique.html": {
+      "produit": "fiche-da-l2-s1",
+      "libelle": "Voir un extrait du chapitre 3",
+      "page": 19,
+      "sha256_pdf": "f099909a6e642404887237e83679bbeca7684ff5a24ea33b6c31e8d5e222ca6b",
+      "image": "assets/apercus/articles/fiche-da-l2-s1/f099909a6e64-p019.webp",
+      "sha256_image": "808398368ec8ed706df086560194c9787fdf3e4be439e807d320639540bde69e"
+    },
+    "arret-dauvin-2007-explique.html": {
+      "produit": "maj-procedure-civile-l3-s1",
+      "libelle": "Voir un extrait de la majeure 7",
+      "page": 26,
+      "sha256_pdf": "d4e862aa6b1ab8bb6ed00f3659f619a22e5b3f8e18e6c9786f9f4e1ee58c668d",
+      "image": "assets/apercus/articles/maj-procedure-civile-l3-s1/d4e862aa6b1a-p026.webp",
+      "sha256_image": "47f82dc96a5b43776f89fd518022ca65220e1b5c83d7808595dc108e3929451c"
+    },
+    "arret-desmares-1982-explique.html": {
+      "produit": "fiche-obligations-l2-s2",
+      "libelle": "Voir un extrait du chapitre 7",
+      "page": 49,
+      "sha256_pdf": "9f9a155bc833ec35e08d7f0dcc2e7a572b5b6ddeb7c9290217b9aa7387364e8b",
+      "image": "assets/apercus/articles/fiche-obligations-l2-s2/9f9a155bc833-p049.webp",
+      "sha256_image": "f0657158c9754e4a63f430953fd19737661ab7709cbc9a7fd93bee4298a2dae2"
+    },
+    "arret-empietement-1990-explique.html": {
+      "produit": "commentaire-arret-biens-l2",
+      "libelle": "Voir un extrait du commentaire 5",
+      "page": 40,
+      "sha256_pdf": "a9e613657cb651d847d3347ec916bfb1cf8237bfc09d619d25859ccc0a99b4e5",
+      "image": "assets/apercus/articles/commentaire-arret-biens-l2/a9e613657cb6-p040.webp",
+      "sha256_image": "baab784b806506ecf2c18cda0c5f3f442627679baa9f4b3e4c82e2042988e6db"
+    },
+    "arret-escroquerie-assurance-2008-explique.html": {
+      "produit": "fiche-penal-general-l1",
+      "libelle": "Voir un extrait du chapitre 10",
+      "page": 51,
+      "sha256_pdf": "fa9f84f3907afc12a6659f80145c6a0923500640fed4992282f3d196e6d2215d",
+      "image": "assets/apercus/articles/fiche-penal-general-l1/fa9f84f3907a-p051.webp",
+      "sha256_image": "8e786c8b1d140ea33ecdfb3d4ffe498e39977ae4e2e6172ed508e44702dfb9cb"
+    },
+    "arret-estoppel-2009-explique.html": {
+      "produit": "maj-procedure-civile-l3-s1",
+      "libelle": "Voir un extrait de la majeure 9",
+      "page": 32,
+      "sha256_pdf": "d4e862aa6b1ab8bb6ed00f3659f619a22e5b3f8e18e6c9786f9f4e1ee58c668d",
+      "image": "assets/apercus/articles/maj-procedure-civile-l3-s1/d4e862aa6b1a-p032.webp",
+      "sha256_image": "c42d5e66a2a9349c661dafc9b71d60302d0c67fdd0b19cd61255c9ddd6cd91c9"
+    },
+    "arret-eviction-fait-personnel-2021-explique.html": {
+      "produit": "commentaire-arret-contrats-speciaux-l3",
+      "libelle": "Voir un extrait du commentaire 7",
+      "page": 60,
+      "sha256_pdf": "b06060189994d6efaf5df2b0e9b5fd5c9a699180c3dd8bdf4cdacf2a6df05bca",
+      "image": "assets/apercus/articles/commentaire-arret-contrats-speciaux-l3/b06060189994-p060.webp",
+      "sha256_image": "c6d0304e18cf460ca0abb42d66cc658f5a9fc9036b7ee66885d3ecb4fc305eda"
+    },
+    "arret-expertise-biologique-2000-explique.html": {
+      "produit": "commentaire-arret-famille-l1-s2",
+      "libelle": "Voir un extrait du commentaire 10",
+      "page": 113,
+      "sha256_pdf": "fb6c48190b3eba68d3bf10bbd5074e84ccd046f995326a217fdab6b59a23b708",
+      "image": "assets/apercus/articles/commentaire-arret-famille-l1-s2/fb6c48190b3e-p113.webp",
+      "sha256_image": "5d7b2edc56c66376712fbc29cd086200a788a1fc2b140180c83560406dba4ff9"
+    },
+    "arret-faute-separable-dirigeant-2003-explique.html": {
+      "produit": "fiche-societes-l3-s1",
+      "libelle": "Voir un extrait du chapitre 18",
+      "page": 76,
+      "sha256_pdf": "e1305baca01afda99cd9ab6acfecb7d072e0bcf447486646b143440eb2b32471",
+      "image": "assets/apercus/articles/fiche-societes-l3-s1/e1305baca01a-p076.webp",
+      "sha256_image": "9be5482164009a29d5b682799bc3a5e27ec52d38547267ee94d3fbf22289790f"
+    },
+    "arret-fidelite-divorce-faute-2014-explique.html": {
+      "produit": "fiche-famille-l1-s2",
+      "libelle": "Voir un extrait du chapitre 5",
+      "page": 28,
+      "sha256_pdf": "257f7d728b92f8b9d66ec5b42f0e829f18e9b58b442a43ca995d08f9452b391d",
+      "image": "assets/apercus/articles/fiche-famille-l1-s2/257f7d728b92-p028.webp",
+      "sha256_image": "2a05390e6d62e88ad8cd1488b541aa89c1776306d6909495db1cbbcc3f5ecc9c"
+    },
+    "arret-fixation-prix-1995-explique.html": {
+      "produit": "fiche-contrats-speciaux-l3",
+      "libelle": "Voir un extrait du chapitre 5",
+      "page": 35,
+      "sha256_pdf": "ae67ca3c02d168b17e84d8d1d8be87b35436fe809d5c51589fdd3dd577986eac",
+      "image": "assets/apercus/articles/fiche-contrats-speciaux-l3/ae67ca3c02d1-p035.webp",
+      "sha256_image": "6a2219f35ad5ab52dc91470d2380592d1b29bf23850b29258e878ae0592fc60c"
+    },
+    "arret-foucauld-1872-explique.html": {
+      "produit": "maj-procedure-civile-l3-s1",
+      "libelle": "Voir un extrait de la majeure 24",
+      "page": 110,
+      "sha256_pdf": "d4e862aa6b1ab8bb6ed00f3659f619a22e5b3f8e18e6c9786f9f4e1ee58c668d",
+      "image": "assets/apercus/articles/maj-procedure-civile-l3-s1/d4e862aa6b1a-p110.webp",
+      "sha256_image": "f23cf5502edeafef319cd6b4e0df911c0919f3db9a0e8224e3563ecfb06891f3"
+    },
+    "arret-fouille-des-vehicules-1977-explique.html": {
+      "produit": "fiche-constit-l1-s2",
+      "libelle": "Voir un extrait du chapitre 19",
+      "page": 91,
+      "sha256_pdf": "15fe693909410af908ef566d52f6fd0eb829d52cf35e21552e3eb986321c016b",
+      "image": "assets/apercus/articles/fiche-constit-l1-s2/15fe69390941-p091.webp",
+      "sha256_image": "32c928c1553dcfe7395080afc2e69b56dad68da6603c2b736b051926b669e5f0"
+    },
+    "arret-franck-1941-explique.html": {
+      "produit": "fiche-obligations-l2-s2",
+      "libelle": "Voir un extrait du chapitre 11",
+      "page": 63,
+      "sha256_pdf": "9f9a155bc833ec35e08d7f0dcc2e7a572b5b6ddeb7c9290217b9aa7387364e8b",
+      "image": "assets/apercus/articles/fiche-obligations-l2-s2/9f9a155bc833-p063.webp",
+      "sha256_image": "b81da8d9574fc38e7adf57dd03d50cd31def4f2bd14f40303d5ffd0c3c4e4b57"
+    },
+    "arret-fruehauf-explique.html": {
+      "produit": "fiche-societes-l3-s1",
+      "libelle": "Voir un extrait du chapitre 7",
+      "page": 31,
+      "sha256_pdf": "e1305baca01afda99cd9ab6acfecb7d072e0bcf447486646b143440eb2b32471",
+      "image": "assets/apercus/articles/fiche-societes-l3-s1/e1305baca01a-p031.webp",
+      "sha256_image": "9b6f14ca2a82d8a412da3e373dea14ee5c2424bc6ac49f36a5a70d291dc7415e"
+    },
+    "arret-galopin-2004-explique.html": {
+      "produit": "fiche-famille-l1-s2",
+      "libelle": "Voir un extrait du chapitre 5",
+      "page": 27,
+      "sha256_pdf": "257f7d728b92f8b9d66ec5b42f0e829f18e9b58b442a43ca995d08f9452b391d",
+      "image": "assets/apercus/articles/fiche-famille-l1-s2/257f7d728b92-p027.webp",
+      "sha256_image": "62e9d5fcbfd3350805af33fe5ff761a03e8a4dd2717ab2306b93c36e4064d848"
+    },
+    "arret-garde-a-vue-avocat-2011-explique.html": {
+      "produit": "fiche-procedure-penale-l3",
+      "libelle": "Voir un extrait du chapitre 14",
+      "page": 68,
+      "sha256_pdf": "75e4ebcb612f10e772957f2d8deb5eb729604214e8d438880670c987f2724741",
+      "image": "assets/apercus/articles/fiche-procedure-penale-l3/75e4ebcb612f-p068.webp",
+      "sha256_image": "ffd6473bb162f50d0c66139792a798bd0d07151e034369379c64aa61f40edf67"
+    },
+    "arret-gisti-1978-explique.html": {
+      "produit": "fiche-da-l2-s1",
+      "libelle": "Voir un extrait du chapitre 13",
+      "page": 81,
+      "sha256_pdf": "f099909a6e642404887237e83679bbeca7684ff5a24ea33b6c31e8d5e222ca6b",
+      "image": "assets/apercus/articles/fiche-da-l2-s1/f099909a6e64-p081.webp",
+      "sha256_image": "3ca044cb48760f0db1d46ad286be38edddf98fb6232912076346114bd9a20d70"
+    },
+    "arret-gpa-1991-explique.html": {
+      "produit": "fiche-famille-l1-s2",
+      "libelle": "Voir un extrait du chapitre 19",
+      "page": 108,
+      "sha256_pdf": "257f7d728b92f8b9d66ec5b42f0e829f18e9b58b442a43ca995d08f9452b391d",
+      "image": "assets/apercus/articles/fiche-famille-l1-s2/257f7d728b92-p108.webp",
+      "sha256_image": "bb7d4a00859e78cb9b541f0cfc2a01f22a58c86c77467417a40c18058b1d4dd5"
+    },
+    "arret-hadopi-2009-explique.html": {
+      "produit": "fiche-constit-l1-s1",
+      "libelle": "Voir un extrait du chapitre 10",
+      "page": 76,
+      "sha256_pdf": "9bb0687d6e28d73bff3f09353b1b1f93f6a710b4b8198a7bf50b8a1590114695",
+      "image": "assets/apercus/articles/fiche-constit-l1-s1/9bb0687d6e28-p076.webp",
+      "sha256_image": "341e96a9987289c50bbdb548d564d7e70f8a5f791d261fa8126c418c97a2af64"
+    },
+    "arret-halimi-2021-explique.html": {
+      "produit": "fiche-penal-general-l1",
+      "libelle": "Voir un extrait du chapitre 16",
+      "page": 80,
+      "sha256_pdf": "fa9f84f3907afc12a6659f80145c6a0923500640fed4992282f3d196e6d2215d",
+      "image": "assets/apercus/articles/fiche-penal-general-l1/fa9f84f3907a-p080.webp",
+      "sha256_image": "77db3694704a4efede08327f75d13d48c9ce26079c2130278b2c427b23bf3f73"
+    },
+    "arret-homicide-foetus-2001-explique.html": {
+      "produit": "fiche-personnes-l1",
+      "libelle": "Voir un extrait du chapitre 2",
+      "page": 11,
+      "sha256_pdf": "bcc657fb97bcde680002046204c410c739744e5034afccc51befebf7ecad3ad8",
+      "image": "assets/apercus/articles/fiche-personnes-l1/bcc657fb97bc-p011.webp",
+      "sha256_image": "a82df35512f1e3676a15ad3a814203dcefc008852a6b3ed02d9b343a4eac1929"
+    },
+    "arret-interversion-titre-2007-explique.html": {
+      "produit": "fiche-biens-l2",
+      "libelle": "Voir un extrait du chapitre 5",
+      "page": 29,
+      "sha256_pdf": "76d89550f604733a552cfc04b5e31e42ad50dfd6d18089835510c4ac6dcad58a",
+      "image": "assets/apercus/articles/fiche-biens-l2/76d89550f604-p029.webp",
+      "sha256_image": "cbbcca79370da8d98cc7d1cd87f7a5270f316707d39f21cefbefe9f52a969b3b"
+    },
+    "arret-iron-mountain-2020-explique.html": {
+      "produit": "commentaire-arret-societes-l3-s1",
+      "libelle": "Voir un extrait du commentaire 8",
+      "page": 104,
+      "sha256_pdf": "a37ae44bf5d86d47cf89c76128d702eeca6fcc80fadbf2ee9da12c546adf74b8",
+      "image": "assets/apercus/articles/commentaire-arret-societes-l3-s1/a37ae44bf5d8-p104.webp",
+      "sha256_image": "980d55348b777c2261e83b60cb890c811146ab65f389577b7cad7506f7e84529"
+    },
+    "arret-jacques-vabre-explique.html": {
+      "produit": "fiche-constit-l1-s1",
+      "libelle": "Voir un extrait du chapitre 10",
+      "page": 74,
+      "sha256_pdf": "9bb0687d6e28d73bff3f09353b1b1f93f6a710b4b8198a7bf50b8a1590114695",
+      "image": "assets/apercus/articles/fiche-constit-l1-s1/9bb0687d6e28-p074.webp",
+      "sha256_image": "9c0184d054324437f4ffdd1315e5bd347b63935c1b1603a4dda821ace0e3c692"
+    },
+    "arret-jandheur-1930-explique.html": {
+      "produit": "fiche-obligations-l2-s2",
+      "libelle": "Voir un extrait du chapitre 10",
+      "page": 61,
+      "sha256_pdf": "9f9a155bc833ec35e08d7f0dcc2e7a572b5b6ddeb7c9290217b9aa7387364e8b",
+      "image": "assets/apercus/articles/fiche-obligations-l2-s2/9f9a155bc833-p061.webp",
+      "sha256_image": "22dce57f5250b9c4412005508caa219854944ee9b3634597e74e0080a0c061e1"
+    },
+    "arret-kpmg-2006-explique.html": {
+      "produit": "fiche-da-l2-s2",
+      "libelle": "Voir un extrait du chapitre 13",
+      "page": 64,
+      "sha256_pdf": "b4d973af76cf0434f4e473c75c773ace372e1a9cbb48beb3b185ad4885bb16c7",
+      "image": "assets/apercus/articles/fiche-da-l2-s2/b4d973af76cf-p064.webp",
+      "sha256_image": "7256323c3fd9652c753b0b2dc72240cf80725f0a7fffa482670dc48b02355af5"
+    },
+    "arret-laboube-1956-explique.html": {
+      "produit": "fiche-penal-general-l1",
+      "libelle": "Voir un extrait du chapitre 16",
+      "page": 84,
+      "sha256_pdf": "fa9f84f3907afc12a6659f80145c6a0923500640fed4992282f3d196e6d2215d",
+      "image": "assets/apercus/articles/fiche-penal-general-l1/fa9f84f3907a-p084.webp",
+      "sha256_image": "4f1c38d011b2b95f851e2b68a12f3f6bcd167d9c5c105b81f0a6016d9c5300f7"
+    },
+    "arret-lacour-1962-explique.html": {
+      "produit": "fiche-penal-general-l1",
+      "libelle": "Voir un extrait du chapitre 10",
+      "page": 49,
+      "sha256_pdf": "fa9f84f3907afc12a6659f80145c6a0923500640fed4992282f3d196e6d2215d",
+      "image": "assets/apercus/articles/fiche-penal-general-l1/fa9f84f3907a-p049.webp",
+      "sha256_image": "63f2fbffbd24b2b77f838608c619f70818624ee2e15675af70e6d27e4397dcde"
+    },
+    "arret-les-marechaux-2007-explique.html": {
+      "produit": "fiche-contrats-l2-s1",
+      "libelle": "Voir un extrait du chapitre 3",
+      "page": 24,
+      "sha256_pdf": "d9c547668b6f3a9198d128555174733a664ee55557a4c6c5670a1e3a1971c795",
+      "image": "assets/apercus/articles/fiche-contrats-l2-s1/d9c547668b6f-p024.webp",
+      "sha256_image": "2868cc77d5133b4dfd42f2291b38ac7a5369b960ad29f3a649b4ace02142745c"
+    },
+    "arret-maastricht-1992-explique.html": {
+      "produit": "fiche-constit-l1-s2",
+      "libelle": "Voir un extrait du chapitre 23",
+      "page": 109,
+      "sha256_pdf": "15fe693909410af908ef566d52f6fd0eb829d52cf35e21552e3eb986321c016b",
+      "image": "assets/apercus/articles/fiche-constit-l1-s2/15fe69390941-p109.webp",
+      "sha256_image": "908e22467d181c0352c8258fa728fbe963c7bda69cd5c5493c0c3b640aa8f11c"
+    },
+    "arret-magnier-1961-explique.html": {
+      "produit": "fiche-da-l2-s2",
+      "libelle": "Voir un extrait du chapitre 1",
+      "page": 8,
+      "sha256_pdf": "b4d973af76cf0434f4e473c75c773ace372e1a9cbb48beb3b185ad4885bb16c7",
+      "image": "assets/apercus/articles/fiche-da-l2-s2/b4d973af76cf-p008.webp",
+      "sha256_image": "5a7b113817c5a04c7f368559233f0ef4cfa733c946e72f825f2d0714b308d357"
+    },
+    "arret-maison-de-la-poesie-2012-explique.html": {
+      "produit": "fiche-biens-l2",
+      "libelle": "Voir un extrait du chapitre 3",
+      "page": 18,
+      "sha256_pdf": "76d89550f604733a552cfc04b5e31e42ad50dfd6d18089835510c4ac6dcad58a",
+      "image": "assets/apercus/articles/fiche-biens-l2/76d89550f604-p018.webp",
+      "sha256_image": "724b412b6378831e649da6490b4f6180ce967f4c0bd03ff72646ee4ab1de657d"
+    },
+    "arret-mandat-apparent-1962-explique.html": {
+      "produit": "commentaire-arret-contrats-speciaux-l3",
+      "libelle": "Voir un extrait du commentaire 9",
+      "page": 80,
+      "sha256_pdf": "b06060189994d6efaf5df2b0e9b5fd5c9a699180c3dd8bdf4cdacf2a6df05bca",
+      "image": "assets/apercus/articles/commentaire-arret-contrats-speciaux-l3/b06060189994-p080.webp",
+      "sha256_image": "6882d76a652da9834cb2f3b3e3a55f201291dc8784268f9626cba3883346be5b"
+    },
+    "arret-manoukian-explique.html": {
+      "produit": "cas-pratique-contrats-l2-s1",
+      "libelle": "Voir un extrait du cas pratique 2",
+      "page": 15,
+      "sha256_pdf": "75dda603053822ee1b55b9ad034423db3963fa5c03af7fa7e3c533c0f9e8e32e",
+      "image": "assets/apercus/articles/cas-pratique-contrats-l2-s1/75dda6030538-p015.webp",
+      "sha256_image": "edc2b2fdb3b1ce55976ebdf395aa410834cf780b958f827e86a478b5ec47c8ea"
+    },
+    "arret-menard-1898-explique.html": {
+      "produit": "fiche-penal-general-l1",
+      "libelle": "Voir un extrait du chapitre 15",
+      "page": 77,
+      "sha256_pdf": "fa9f84f3907afc12a6659f80145c6a0923500640fed4992282f3d196e6d2215d",
+      "image": "assets/apercus/articles/fiche-penal-general-l1/fa9f84f3907a-p077.webp",
+      "sha256_image": "3bbca25df0db70f7506b86d63fd0632a6f8924eee575028741ed7ef69e056e21"
+    },
+    "arret-mennesson-2019-explique.html": {
+      "produit": "fiche-personnes-l1",
+      "libelle": "Voir un extrait du chapitre 12",
+      "page": 50,
+      "sha256_pdf": "bcc657fb97bcde680002046204c410c739744e5034afccc51befebf7ecad3ad8",
+      "image": "assets/apercus/articles/fiche-personnes-l1/bcc657fb97bc-p050.webp",
+      "sha256_image": "25825fbbc621022e1fb445103503673a85ef06e277352ee3fe5698bf5867219a"
+    },
+    "arret-mercier-1936-explique.html": {
+      "produit": "fiche-obligations-l2-s2",
+      "libelle": "Voir un extrait du chapitre 20",
+      "page": 108,
+      "sha256_pdf": "9f9a155bc833ec35e08d7f0dcc2e7a572b5b6ddeb7c9290217b9aa7387364e8b",
+      "image": "assets/apercus/articles/fiche-obligations-l2-s2/9f9a155bc833-p108.webp",
+      "sha256_image": "e72ed34f6386f44beb39dcfe2f9d532a3aa51816ff0584607cc56813d8cd9381"
+    },
+    "arret-morsang-sur-orge-1995-explique.html": {
+      "produit": "fiche-da-l2-s2",
+      "libelle": "Voir un extrait du chapitre 7",
+      "page": 35,
+      "sha256_pdf": "b4d973af76cf0434f4e473c75c773ace372e1a9cbb48beb3b185ad4885bb16c7",
+      "image": "assets/apercus/articles/fiche-da-l2-s2/b4d973af76cf-p035.webp",
+      "sha256_image": "eaacb87473419bd245ce0b10a7ffec426e136e0f00dde4e6916b58e3945653f4"
+    },
+    "arret-narcy-1963-explique.html": {
+      "produit": "fiche-da-l2-s2",
+      "libelle": "Voir un extrait du chapitre 1",
+      "page": 6,
+      "sha256_pdf": "b4d973af76cf0434f4e473c75c773ace372e1a9cbb48beb3b185ad4885bb16c7",
+      "image": "assets/apercus/articles/fiche-da-l2-s2/b4d973af76cf-p006.webp",
+      "sha256_image": "041539cc33929b2046e5453d4030f04de6957a70eb261678b2f4130dcd9fe2d1"
+    },
+    "arret-nationalisations-1982-explique.html": {
+      "produit": "fiche-commercial-l3-s1",
+      "libelle": "Voir un extrait du chapitre 10",
+      "page": 53,
+      "sha256_pdf": "86d581088da50f1e1348d464b58cf73ab6d9e5efeb42f51d0a9884433d2b406b",
+      "image": "assets/apercus/articles/fiche-commercial-l3-s1/86d581088da5-p053.webp",
+      "sha256_image": "a3db34df6c2ba348f4a8e0b3017c9f7416a79a1b7499b8d52316d5ffbfc78412"
+    },
+    "arret-nicolo-explique.html": {
+      "produit": "fiche-da-l2-s1",
+      "libelle": "Voir un extrait du chapitre 14",
+      "page": 87,
+      "sha256_pdf": "f099909a6e642404887237e83679bbeca7684ff5a24ea33b6c31e8d5e222ca6b",
+      "image": "assets/apercus/articles/fiche-da-l2-s1/f099909a6e64-p087.webp",
+      "sha256_image": "584f70fcf50e3149bc01aa210044b21f07207569e25ebe5c0c6e6b83c193e661"
+    },
+    "arret-nikon.html": {
+      "produit": "commentaire-arret-travail-l3-s1",
+      "libelle": "Voir un extrait du commentaire 3",
+      "page": 33,
+      "sha256_pdf": "c1a7c3fe651a8228172aa28c38fd5728b27a3d9fe785ed3113eb0657d92e1b2e",
+      "image": "assets/apercus/articles/commentaire-arret-travail-l3-s1/c1a7c3fe651a-p033.webp",
+      "sha256_image": "a5ef5caf1c061389837072deb3df1634b670dd6186c912e7b8244c509fd8f916"
+    },
+    "arret-non-concurrence-2002-explique.html": {
+      "produit": "commentaire-arret-travail-l3-s1",
+      "libelle": "Voir un extrait du commentaire 2",
+      "page": 22,
+      "sha256_pdf": "c1a7c3fe651a8228172aa28c38fd5728b27a3d9fe785ed3113eb0657d92e1b2e",
+      "image": "assets/apercus/articles/commentaire-arret-travail-l3-s1/c1a7c3fe651a-p022.webp",
+      "sha256_image": "0191e061cfa97f1230a1e348c6cf02461573fb0083ee8f6eddf3e1e034a33471"
+    },
+    "arret-opera-paris-discrimination-indirecte-2013-explique.html": {
+      "produit": "fiche-travail-l3-s1",
+      "libelle": "Voir un extrait du chapitre 4",
+      "page": 26,
+      "sha256_pdf": "b49e49f2800cd3089d272ffc2cf8fce223673dbeff128d11675e1708592ac170",
+      "image": "assets/apercus/articles/fiche-travail-l3-s1/b49e49f2800c-p026.webp",
+      "sha256_image": "6dd15c971f74c5eab6d686c92d6d8ce432cf42b9fa546024f86cdef8f51491b4"
+    },
+    "arret-pacte-de-preference-2006-explique.html": {
+      "produit": "commentaire-arret-contrats-l2-s1",
+      "libelle": "Voir un extrait du commentaire 2",
+      "page": 21,
+      "sha256_pdf": "850b1f3be048f945ba816279d10f1a23c13be83b69fcbc71f974e19652919f9e",
+      "image": "assets/apercus/articles/commentaire-arret-contrats-l2-s1/850b1f3be048-p021.webp",
+      "sha256_image": "d9f8bda17a7eb9ceafadb451e6a30a24f261aade5043a4729438baf4aa0ad438"
+    },
+    "arret-papon-1997-explique.html": {
+      "produit": "fiche-penal-general-l1",
+      "libelle": "Voir un extrait du chapitre 13",
+      "page": 64,
+      "sha256_pdf": "fa9f84f3907afc12a6659f80145c6a0923500640fed4992282f3d196e6d2215d",
+      "image": "assets/apercus/articles/fiche-penal-general-l1/fa9f84f3907a-p064.webp",
+      "sha256_image": "3d390ab14bb1fb5e34266dbc00f0e9db1c365a6c01cf6352b6c2cc566f2aadc8"
+    },
+    "arret-parasitisme-1999-explique.html": {
+      "produit": "fiche-commercial-l3-s1",
+      "libelle": "Voir un extrait du chapitre 22",
+      "page": 116,
+      "sha256_pdf": "86d581088da50f1e1348d464b58cf73ab6d9e5efeb42f51d0a9884433d2b406b",
+      "image": "assets/apercus/articles/fiche-commercial-l3-s1/86d581088da5-p116.webp",
+      "sha256_image": "b09aa342aa045b2e82dbee8da2b3e52d88d577e4c414315672a251dda23a6ef3"
+    },
+    "arret-perdereau-1986-explique.html": {
+      "produit": "fiche-penal-general-l1",
+      "libelle": "Voir un extrait du chapitre 10",
+      "page": 51,
+      "sha256_pdf": "fa9f84f3907afc12a6659f80145c6a0923500640fed4992282f3d196e6d2215d",
+      "image": "assets/apercus/articles/fiche-penal-general-l1/fa9f84f3907a-p051.webp",
+      "sha256_image": "8e786c8b1d140ea33ecdfb3d4ffe498e39977ae4e2e6172ed508e44702dfb9cb"
+    },
+    "arret-perruche-2000-explique.html": {
+      "produit": "fiche-personnes-l1",
+      "libelle": "Voir un extrait du chapitre 13",
+      "page": 54,
+      "sha256_pdf": "bcc657fb97bcde680002046204c410c739744e5034afccc51befebf7ecad3ad8",
+      "image": "assets/apercus/articles/fiche-personnes-l1/bcc657fb97bc-p054.webp",
+      "sha256_image": "abe740ea6f258458a3c5571ec9e33316cd100d30178bc3017de0302c7cc6cee1"
+    },
+    "arret-poussin-1978-explique.html": {
+      "produit": "fiche-contrats-l2-s1",
+      "libelle": "Voir un extrait du chapitre 12",
+      "page": 78,
+      "sha256_pdf": "d9c547668b6f3a9198d128555174733a664ee55557a4c6c5670a1e3a1971c795",
+      "image": "assets/apercus/articles/fiche-contrats-l2-s1/d9c547668b6f-p078.webp",
+      "sha256_image": "81ff6ef190e7fcc46e39343c7c3c15a5d453782555e2ad4992e5b5efc56e1083"
+    },
+    "arret-prescription-obstacle-insurmontable-2014-explique.html": {
+      "produit": "fiche-procedure-penale-l3",
+      "libelle": "Voir un extrait du chapitre 15",
+      "page": 76,
+      "sha256_pdf": "75e4ebcb612f10e772957f2d8deb5eb729604214e8d438880670c987f2724741",
+      "image": "assets/apercus/articles/fiche-procedure-penale-l3/75e4ebcb612f-p076.webp",
+      "sha256_image": "688e7999aa8525f48be003658120d3da7b627afde7029a28d43ac544b733337f"
+    },
+    "arret-pret-professionnel-2000-explique.html": {
+      "produit": "fiche-contrats-speciaux-l3",
+      "libelle": "Voir un extrait du chapitre 14",
+      "page": 97,
+      "sha256_pdf": "ae67ca3c02d168b17e84d8d1d8be87b35436fe809d5c51589fdd3dd577986eac",
+      "image": "assets/apercus/articles/fiche-contrats-speciaux-l3/ae67ca3c02d1-p097.webp",
+      "sha256_image": "b8bd2fb0d7730480b36e632d90775b8e4eace62cf2df2b8eb21d71c42d491650"
+    },
+    "arret-qpc-garde-a-vue-2010-explique.html": {
+      "produit": "fiche-procedure-penale-l3",
+      "libelle": "Voir un extrait du chapitre 14",
+      "page": 68,
+      "sha256_pdf": "75e4ebcb612f10e772957f2d8deb5eb729604214e8d438880670c987f2724741",
+      "image": "assets/apercus/articles/fiche-procedure-penale-l3/75e4ebcb612f-p068.webp",
+      "sha256_image": "ffd6473bb162f50d0c66139792a798bd0d07151e034369379c64aa61f40edf67"
+    },
+    "arret-raquin-1987-explique.html": {
+      "produit": "fiche-travail-l3-s1",
+      "libelle": "Voir un extrait du chapitre 13",
+      "page": 96,
+      "sha256_pdf": "b49e49f2800cd3089d272ffc2cf8fce223673dbeff128d11675e1708592ac170",
+      "image": "assets/apercus/articles/fiche-travail-l3-s1/b49e49f2800c-p096.webp",
+      "sha256_image": "18df45eb3f2b4969a5fa0ce541c2e8e05957fb6db77baece7eca75d0fefca486"
+    },
+    "arret-rubin-de-servens-1962-explique.html": {
+      "produit": "fiche-da-l2-s1",
+      "libelle": "Voir un extrait du chapitre 10",
+      "page": 64,
+      "sha256_pdf": "f099909a6e642404887237e83679bbeca7684ff5a24ea33b6c31e8d5e222ca6b",
+      "image": "assets/apercus/articles/fiche-da-l2-s1/f099909a6e64-p064.webp",
+      "sha256_image": "32b72f1f78650483fd16c71075554835d22340a0e93c14336856c62b7d2b69ae"
+    },
+    "arret-salduz-2008-explique.html": {
+      "produit": "fiche-procedure-penale-l3",
+      "libelle": "Voir un extrait du chapitre 14",
+      "page": 68,
+      "sha256_pdf": "75e4ebcb612f10e772957f2d8deb5eb729604214e8d438880670c987f2724741",
+      "image": "assets/apercus/articles/fiche-procedure-penale-l3/75e4ebcb612f-p068.webp",
+      "sha256_image": "ffd6473bb162f50d0c66139792a798bd0d07151e034369379c64aa61f40edf67"
+    },
+    "arret-sarran-1998-explique.html": {
+      "produit": "fiche-constit-l1-s2",
+      "libelle": "Voir un extrait du chapitre 24",
+      "page": 115,
+      "sha256_pdf": "15fe693909410af908ef566d52f6fd0eb829d52cf35e21552e3eb986321c016b",
+      "image": "assets/apercus/articles/fiche-constit-l1-s2/15fe69390941-p115.webp",
+      "sha256_image": "4cd57702af5c07a737011b835fb6e56c8877606fddcf107c019a3ea20df16fae"
+    },
+    "arret-securite-routiere-1999-explique.html": {
+      "produit": "fiche-penal-general-l1",
+      "libelle": "Voir un extrait du chapitre 11",
+      "page": 53,
+      "sha256_pdf": "fa9f84f3907afc12a6659f80145c6a0923500640fed4992282f3d196e6d2215d",
+      "image": "assets/apercus/articles/fiche-penal-general-l1/fa9f84f3907a-p053.webp",
+      "sha256_image": "4a38e5a165e8bcfcf813cefb39bafe4e7a4fad26ee66d659c486dbb0a3d591c9"
+    },
+    "arret-sexe-neutre-2017-explique.html": {
+      "produit": "commentaire-arret-personnes-l1",
+      "libelle": "Voir un extrait du commentaire 4",
+      "page": 42,
+      "sha256_pdf": "10c6ab51db0f815225b5aba30443180476f4f020f9c3539ba3e91b0e19bed4b8",
+      "image": "assets/apercus/articles/commentaire-arret-personnes-l1/10c6ab51db0f-p042.webp",
+      "sha256_image": "6900299e9bd0460a6126b06b2f693064f6cbd881b61f00beae8e11d85cf0d945"
+    },
+    "arret-societe-generale-1996-explique.html": {
+      "produit": "fiche-travail-l3-s1",
+      "libelle": "Voir un extrait du chapitre 3",
+      "page": 19,
+      "sha256_pdf": "b49e49f2800cd3089d272ffc2cf8fce223673dbeff128d11675e1708592ac170",
+      "image": "assets/apercus/articles/fiche-travail-l3-s1/b49e49f2800c-p019.webp",
+      "sha256_image": "2db20be99243ba12dd732875803ab6d7eaf54143fcec0badfb5a8c32b6bdfb52"
+    },
+    "arret-solidarite-commerciale-1920-explique.html": {
+      "produit": "fiche-commercial-l3-s1",
+      "libelle": "Voir un extrait du chapitre 6",
+      "page": 30,
+      "sha256_pdf": "86d581088da50f1e1348d464b58cf73ab6d9e5efeb42f51d0a9884433d2b406b",
+      "image": "assets/apercus/articles/fiche-commercial-l3-s1/86d581088da5-p030.webp",
+      "sha256_image": "7556d4f5b14e1437f67cd9dd998b01672c02d93338db534a42ee058cf8492ead"
+    },
+    "arret-sollac-2006-explique.html": {
+      "produit": "fiche-penal-general-l1",
+      "libelle": "Voir un extrait du chapitre 14",
+      "page": 69,
+      "sha256_pdf": "fa9f84f3907afc12a6659f80145c6a0923500640fed4992282f3d196e6d2215d",
+      "image": "assets/apercus/articles/fiche-penal-general-l1/fa9f84f3907a-p069.webp",
+      "sha256_image": "bbd9cff0ef140c8223ff2349367f17e0095c786f05e4d77c55c3bbf199fa10aa"
+    },
+    "arret-teffaine-1896-explique.html": {
+      "produit": "fiche-obligations-l2-s2",
+      "libelle": "Voir un extrait du chapitre 1",
+      "page": 10,
+      "sha256_pdf": "9f9a155bc833ec35e08d7f0dcc2e7a572b5b6ddeb7c9290217b9aa7387364e8b",
+      "image": "assets/apercus/articles/fiche-obligations-l2-s2/9f9a155bc833-p010.webp",
+      "sha256_image": "7f1f63ee30a2849405ddab2e07257eebb1183507000f612eb83a6528cedd4cf9"
+    },
+    "arret-terrier-1903-explique.html": {
+      "produit": "fiche-da-l2-s1",
+      "libelle": "Voir un extrait du chapitre 2",
+      "page": 13,
+      "sha256_pdf": "f099909a6e642404887237e83679bbeca7684ff5a24ea33b6c31e8d5e222ca6b",
+      "image": "assets/apercus/articles/fiche-da-l2-s1/f099909a6e64-p013.webp",
+      "sha256_image": "b76f49dfd9d9ed4a23b217f28836e3a569779ea0c5958d55358f7bc029f8cd8a"
+    },
+    "arret-tocqueville-1998-explique.html": {
+      "produit": "fiche-contrats-l2-s1",
+      "libelle": "Voir un extrait du chapitre 25",
+      "page": 163,
+      "sha256_pdf": "d9c547668b6f3a9198d128555174733a664ee55557a4c6c5670a1e3a1971c795",
+      "image": "assets/apercus/articles/fiche-contrats-l2-s1/d9c547668b6f-p163.webp",
+      "sha256_image": "50570f5067c5db1cd4a2971f41cc21da2778708ecf32b515e4747efc7ad6e1fe"
+    },
+    "arret-transsexualisme-1992-explique.html": {
+      "produit": "fiche-personnes-l1",
+      "libelle": "Voir un extrait du chapitre 8",
+      "page": 34,
+      "sha256_pdf": "bcc657fb97bcde680002046204c410c739744e5034afccc51befebf7ecad3ad8",
+      "image": "assets/apercus/articles/fiche-personnes-l1/bcc657fb97bc-p034.webp",
+      "sha256_image": "864a66cecd2f8abd6a8e6dbd9f04c65e60cd76876653e2898219cc55cc804c9a"
+    },
+    "arret-tresor-2002-explique.html": {
+      "produit": "commentaire-arret-biens-l2",
+      "libelle": "Voir un extrait du commentaire 7",
+      "page": 56,
+      "sha256_pdf": "a9e613657cb651d847d3347ec916bfb1cf8237bfc09d619d25859ccc0a99b4e5",
+      "image": "assets/apercus/articles/commentaire-arret-biens-l2/a9e613657cb6-p056.webp",
+      "sha256_image": "67fcb3ae5d4c841f9a71e8000dacb5709016e006f42229005ae536f86b90fafc"
+    },
+    "arret-troubles-voisinage-1986-explique.html": {
+      "produit": "commentaire-arret-biens-l2",
+      "libelle": "Voir un extrait du commentaire 4",
+      "page": 32,
+      "sha256_pdf": "a9e613657cb651d847d3347ec916bfb1cf8237bfc09d619d25859ccc0a99b4e5",
+      "image": "assets/apercus/articles/commentaire-arret-biens-l2/a9e613657cb6-p032.webp",
+      "sha256_image": "523d9d889fdf16b3d4a3e885e1d2de5927f7ce2fe4a44967f0d9379ccab3fe6b"
+    },
+    "arret-uber-2020-explique.html": {
+      "produit": "fiche-travail-l3-s1",
+      "libelle": "Voir un extrait du chapitre 3",
+      "page": 22,
+      "sha256_pdf": "b49e49f2800cd3089d272ffc2cf8fce223673dbeff128d11675e1708592ac170",
+      "image": "assets/apercus/articles/fiche-travail-l3-s1/b49e49f2800c-p022.webp",
+      "sha256_image": "891e28e2ad8d0d94c3ba7c03983d58bf747122c4f0a005bc948ce376e57da750"
+    },
+    "arret-vices-caches-delai-2023-explique.html": {
+      "produit": "fiche-contrats-speciaux-l3",
+      "libelle": "Voir un extrait du chapitre 8",
+      "page": 57,
+      "sha256_pdf": "ae67ca3c02d168b17e84d8d1d8be87b35436fe809d5c51589fdd3dd577986eac",
+      "image": "assets/apercus/articles/fiche-contrats-speciaux-l3/ae67ca3c02d1-p057.webp",
+      "sha256_image": "a7191ea796ddc1d9af049cdda72442080df20a973bb1c6e5d286595571b5e6ac"
+    },
+    "arret-vie-privee-prince-1990-explique.html": {
+      "produit": "fiche-personnes-l1",
+      "libelle": "Voir un extrait du chapitre 14",
+      "page": 58,
+      "sha256_pdf": "bcc657fb97bcde680002046204c410c739744e5034afccc51befebf7ecad3ad8",
+      "image": "assets/apercus/articles/fiche-personnes-l1/bcc657fb97bc-p058.webp",
+      "sha256_image": "e3cb9a8be61349efdfad9aa0f35a9b61f5d55422ba60c25ee5829d2b6390b6b8"
+    },
+    "arret-vilgrain-1996-explique.html": {
+      "produit": "commentaire-arret-societes-l3-s1",
+      "libelle": "Voir un extrait du commentaire 10",
+      "page": 129,
+      "sha256_pdf": "a37ae44bf5d86d47cf89c76128d702eeca6fcc80fadbf2ee9da12c546adf74b8",
+      "image": "assets/apercus/articles/commentaire-arret-societes-l3-s1/a37ae44bf5d8-p129.webp",
+      "sha256_image": "438e8d58594fb78a6def303a00a00c0ab2ea880ff1e712e50f28fab5cf8bebf4"
+    },
+    "arret-ville-nouvelle-est-explique.html": {
+      "produit": "fiche-da-l2-s1",
+      "libelle": "Voir un extrait du chapitre 9",
+      "page": 56,
+      "sha256_pdf": "f099909a6e642404887237e83679bbeca7684ff5a24ea33b6c31e8d5e222ca6b",
+      "image": "assets/apercus/articles/fiche-da-l2-s1/f099909a6e64-p056.webp",
+      "sha256_image": "6cce2464890ca1772574552cbe75d44d8341bb7189cfe79d180fbd55eff4bc3a"
+    },
+    "arret-vollard-1993-explique.html": {
+      "produit": "commentaire-arret-biens-l2",
+      "libelle": "Voir un extrait du commentaire 2",
+      "page": 16,
+      "sha256_pdf": "a9e613657cb651d847d3347ec916bfb1cf8237bfc09d619d25859ccc0a99b4e5",
+      "image": "assets/apercus/articles/commentaire-arret-biens-l2/a9e613657cb6-p016.webp",
+      "sha256_image": "35bb84af665386da408aad07ed335cc9e17ce0ac21b8c94aea79794d94272390"
+    },
+    "arret-wilson-1888-explique.html": {
+      "produit": "fiche-procedure-penale-l3",
+      "libelle": "Voir un extrait du chapitre 7",
+      "page": 34,
+      "sha256_pdf": "75e4ebcb612f10e772957f2d8deb5eb729604214e8d438880670c987f2724741",
+      "image": "assets/apercus/articles/fiche-procedure-penale-l3/75e4ebcb612f-p034.webp",
+      "sha256_image": "7637f751c6e124ab569ef55806c749f188c7721aa9447de7692ca4064088550e"
+    },
+    "article-1112-code-civil.html": {
+      "produit": "fiche-contrats-l2-s1",
+      "libelle": "Voir un extrait du chapitre 5",
+      "page": 36,
+      "sha256_pdf": "d9c547668b6f3a9198d128555174733a664ee55557a4c6c5670a1e3a1971c795",
+      "image": "assets/apercus/articles/fiche-contrats-l2-s1/d9c547668b6f-p036.webp",
+      "sha256_image": "8b448e16dec4183039dea4903c1af5522f255563169ab43fbab210ca98f0de23"
+    },
+    "bloc-de-constitutionnalite-explique.html": {
+      "produit": "fiche-constit-l1-s2",
+      "libelle": "Voir un extrait du chapitre 19",
+      "page": 90,
+      "sha256_pdf": "15fe693909410af908ef566d52f6fd0eb829d52cf35e21552e3eb986321c016b",
+      "image": "assets/apercus/articles/fiche-constit-l1-s2/15fe69390941-p090.webp",
+      "sha256_image": "3fc8131720a0b7c562b652f3be19159d6bb7c3bcd66d58815849883d86c022b2"
+    },
+    "caducite-du-contrat-article-1186.html": {
+      "produit": "maj-contrats-l2-s1",
+      "libelle": "Voir un extrait de la majeure 21",
+      "page": 61,
+      "sha256_pdf": "6ac7bde9efe0373548d74204dc9d16bc56fd24b8b1a0b4c6867d9d0837191307",
+      "image": "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p061.webp",
+      "sha256_image": "7639a89e9b6daecfca4a1307740e03d937c04230c0e813a7dceda6f44fc0a3f9"
+    },
+    "cas-pratique-bail-commercial-corrige.html": {
+      "produit": "cas-pratique-commercial-l3-s1",
+      "libelle": "Voir un extrait du cas pratique 10",
+      "page": 90,
+      "sha256_pdf": "b95a900bde0c1b0beeddc20a89462fd21830fcb7f369aaf22016bcbb54243a89",
+      "image": "assets/apercus/articles/cas-pratique-commercial-l3-s1/b95a900bde0c-p090.webp",
+      "sha256_image": "ff55a206a80316bd6ea4ddc33918bf0a93e380733c060ea4cbebf7b3a06580b2"
+    },
+    "cas-pratique-cdd-requalification-corrige.html": {
+      "produit": "cas-pratique-travail-l3",
+      "libelle": "Voir un extrait du cas pratique 2",
+      "page": 20,
+      "sha256_pdf": "c5f136e67af20333585e3a5fe95387d0080f04c681fd62802f28503c0ddc2fcb",
+      "image": "assets/apercus/articles/cas-pratique-travail-l3/c5f136e67af2-p020.webp",
+      "sha256_image": "95d5dc8d1e2288938385b61bdddc786dca5b7e3c1c5c5a4472f9613f7fa49170"
+    },
+    "cas-pratique-complicite-droit-penal-corrige.html": {
+      "produit": "cas-pratique-penal-general-l1",
+      "libelle": "Voir un extrait du cas pratique 4",
+      "page": 39,
+      "sha256_pdf": "d806fb13a9425d18b5ce869e36e82b4683a9b324975fed406329d1a4140c0b86",
+      "image": "assets/apercus/articles/cas-pratique-penal-general-l1/d806fb13a942-p039.webp",
+      "sha256_image": "537926e8df3606554a22352a6c65e07897ad1bd84ef0dfb684f46ec21d7942c9"
+    },
+    "cas-pratique-corrige-abandon-de-poste.html": {
+      "produit": "cas-pratique-travail-l3",
+      "libelle": "Voir un extrait du cas pratique 6",
+      "page": 56,
+      "sha256_pdf": "c5f136e67af20333585e3a5fe95387d0080f04c681fd62802f28503c0ddc2fcb",
+      "image": "assets/apercus/articles/cas-pratique-travail-l3/c5f136e67af2-p056.webp",
+      "sha256_image": "3f5cc9db94b6b048b25f61e936f2dc20dd35a17fbd39b0b55f6f0ff39b59c648"
+    },
+    "cas-pratique-corrige-droit-civil-l1.html": {
+      "produit": "cas-pratique-intro-droit-l1",
+      "libelle": "Voir un extrait du cas pratique 1",
+      "page": 7,
+      "sha256_pdf": "59c1afcc61df37a18e304da8c7e8c0f7e04e0b4c8e1d08e1c3f7ac9faf5e6b6b",
+      "image": "assets/apercus/articles/cas-pratique-intro-droit-l1/59c1afcc61df-p007.webp",
+      "sha256_image": "1b69257b13decd428e7cb3e3bb945a1a1a8844286b48750f92c5c2ec87dce819"
+    },
+    "cas-pratique-corrige-droit-des-societes-l3.html": {
+      "produit": "cas-pratique-societes-l3",
+      "libelle": "Voir un extrait du cas pratique 7",
+      "page": 75,
+      "sha256_pdf": "5631082c37044e4a55e72560d12d9d0e8d2e7cea8ec0f13638e32368df0a7e84",
+      "image": "assets/apercus/articles/cas-pratique-societes-l3/5631082c3704-p075.webp",
+      "sha256_image": "dc3b0e7f287fb05236023bc5ac1aabce3d2791ba364d37084fecafa029eea323"
+    },
+    "cas-pratique-corrige-preuve-droit-civil.html": {
+      "produit": "cas-pratique-intro-droit-l1",
+      "libelle": "Voir un extrait du cas pratique 2",
+      "page": 16,
+      "sha256_pdf": "59c1afcc61df37a18e304da8c7e8c0f7e04e0b4c8e1d08e1c3f7ac9faf5e6b6b",
+      "image": "assets/apercus/articles/cas-pratique-intro-droit-l1/59c1afcc61df-p016.webp",
+      "sha256_image": "0d856216b7107eccf15d177198834c2038abffa115a198a42b7e786efd5a3074"
+    },
+    "cas-pratique-corrige-procedure-penale.html": {
+      "produit": "cas-pratique-procedure-penale-l3",
+      "libelle": "Voir un extrait du cas pratique 4",
+      "page": 35,
+      "sha256_pdf": "07d8c48defef3ee02ff94ef3f460799e89ed444626bdbbde5845a6c687cc143e",
+      "image": "assets/apercus/articles/cas-pratique-procedure-penale-l3/07d8c48defef-p035.webp",
+      "sha256_image": "8760986100330b33741afa9a7d1f3dd33a03a1fd05132a95185ac99b3e641a57"
+    },
+    "cas-pratique-dol-reticence-dolosive-corrige.html": {
+      "produit": "cas-pratique-contrats-l2-s1",
+      "libelle": "Voir un extrait du cas pratique 6",
+      "page": 55,
+      "sha256_pdf": "75dda603053822ee1b55b9ad034423db3963fa5c03af7fa7e3c533c0f9e8e32e",
+      "image": "assets/apercus/articles/cas-pratique-contrats-l2-s1/75dda6030538-p055.webp",
+      "sha256_image": "ee2d1e748d042c3c58ce01aa0b52c9d4c70af2ed2d22cc4472f4521e3e321277"
+    },
+    "cas-pratique-legitime-defense-corrige.html": {
+      "produit": "cas-pratique-penal-l2-s1",
+      "libelle": "Voir un extrait du cas pratique 5",
+      "page": 43,
+      "sha256_pdf": "fd6e56c36afe3e0e1b395652b49d1aed14d3441544ecd9234ba84e55cd6f5c7f",
+      "image": "assets/apercus/articles/cas-pratique-penal-l2-s1/fd6e56c36afe-p043.webp",
+      "sha256_image": "94106540914c2553ec085714fdb68bbc9c98d8da80a9b109dffb5ac1763d3174"
+    },
+    "cas-pratique-responsabilite-sans-faute-corrige.html": {
+      "produit": "cas-pratique-da-l2-s2",
+      "libelle": "Voir un extrait du cas pratique 2",
+      "page": 14,
+      "sha256_pdf": "dcccd7b5abd26c4f5cb418e8bed34d33fb2a227a10e0dc298458d09c5ce88706",
+      "image": "assets/apercus/articles/cas-pratique-da-l2-s2/dcccd7b5abd2-p014.webp",
+      "sha256_image": "9a8ecf6555710d52f994669be0c1e6c7830a2123c2c8638585d4369613230859"
+    },
+    "cas-pratique-retrait-acte-administratif-corrige.html": {
+      "produit": "cas-pratique-da-l2-s1",
+      "libelle": "Voir un extrait du cas pratique 6",
+      "page": 70,
+      "sha256_pdf": "14224f912c2f98ff5dc9161ec39ef5bc17e8b6cb06490f46bac5fef1f3a00178",
+      "image": "assets/apercus/articles/cas-pratique-da-l2-s1/14224f912c2f-p070.webp",
+      "sha256_image": "bd32d6079cc09a9e15a2fdc92546b468aa1f4d568cc2b562de900eaf0c9a94f7"
+    },
+    "clause-penale-contrat-article-1231-5.html": {
+      "produit": "maj-contrats-l2-s1",
+      "libelle": "Voir un extrait de la majeure 34",
+      "page": 88,
+      "sha256_pdf": "6ac7bde9efe0373548d74204dc9d16bc56fd24b8b1a0b4c6867d9d0837191307",
+      "image": "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p088.webp",
+      "sha256_image": "47953454e69ae2dcb91d679a275a614bd8b56742e2cf7b4366c2b93d096b8495"
+    },
+    "comment-reviser-l-histoire-du-droit-l1.html": {
+      "produit": "dissertation-hist-droit-l1",
+      "libelle": "Voir un extrait du sujet 3",
+      "page": 16,
+      "sha256_pdf": "d7774bb0176a5f0b3e7f5b613f41484c01b23e3147547616d856a9d4fff9642f",
+      "image": "assets/apercus/articles/dissertation-hist-droit-l1/d7774bb0176a-p016.webp",
+      "sha256_image": "e52969d4fdb837b8b5a7726e369c4fffd8c850ba72be8602d2d68d1d9fc08a66"
+    },
+    "comment-reviser-le-droit-administratif-l2.html": {
+      "produit": "cas-pratique-da-l2-s1",
+      "libelle": "Voir un extrait du cas pratique 8",
+      "page": 95,
+      "sha256_pdf": "14224f912c2f98ff5dc9161ec39ef5bc17e8b6cb06490f46bac5fef1f3a00178",
+      "image": "assets/apercus/articles/cas-pratique-da-l2-s1/14224f912c2f-p095.webp",
+      "sha256_image": "7dc99f6b44aebbe79aa5dd4802bd447118a9a67deaadb575536639efc13cd78d"
+    },
+    "comment-reviser-le-droit-constitutionnel-l1.html": {
+      "produit": "dissertation-constit-l1-s1",
+      "libelle": "Voir un extrait du sujet 1",
+      "page": 4,
+      "sha256_pdf": "fb83b086dfc0c1cb69679a75159a5129b64bc6a878c6dc2c3c985dfa75f009f6",
+      "image": "assets/apercus/articles/dissertation-constit-l1-s1/fb83b086dfc0-p004.webp",
+      "sha256_image": "9e6bac1b0bc3660d8a3311277e4efe16713080f11bd5f87ccd0ae26ff2caf799"
+    },
+    "comment-reviser-le-droit-de-la-famille-l1.html": {
+      "produit": "cas-pratique-famille-l1-s2",
+      "libelle": "Voir un extrait du cas pratique 11",
+      "page": 85,
+      "sha256_pdf": "287a07a1a7a3a9d0cbfe40c63c90bd715c6b70efb02bf972629018ab6d9ccd7e",
+      "image": "assets/apercus/articles/cas-pratique-famille-l1-s2/287a07a1a7a3-p085.webp",
+      "sha256_image": "4f272d01a314bf8832e4285aadb6f306307a5c41876efc06fd166b2292f49ee5"
+    },
+    "comment-reviser-le-droit-des-obligations-l2.html": {
+      "produit": "cas-pratique-obligations-l2-s2",
+      "libelle": "Voir un extrait du cas pratique 6",
+      "page": 46,
+      "sha256_pdf": "02e61bed2229666c9b5ccb6322408b9f51f5c0a39d4f59838113e18f18244545",
+      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/02e61bed2229-p046.webp",
+      "sha256_image": "fd7a4d7b263a1db8e14ed47932f7a3df27d8d6978d57ac7c0fe72089b5c7180c"
+    },
+    "comment-reviser-le-droit-des-personnes-l1.html": {
+      "produit": "cas-pratique-personnes-l1",
+      "libelle": "Voir un extrait du cas pratique 9",
+      "page": 86,
+      "sha256_pdf": "40ebddd7ab6ca2c8c4c439691e5af730edae5f419e19a79be7068f05482f1fff",
+      "image": "assets/apercus/articles/cas-pratique-personnes-l1/40ebddd7ab6c-p086.webp",
+      "sha256_image": "ce3a421be279c205244fcfda867f616eea5c01bef76977ecbc1aedd793573d3f"
+    },
+    "commentaire-arret-blieck-1991-corrige.html": {
+      "produit": "commentaire-arret-obligations-l2-s2",
+      "libelle": "Voir un extrait du commentaire 13",
+      "page": 137,
+      "sha256_pdf": "249c6fb1ddf6cd94268d79bec9d193a0150d7cefa6879af69009542d7150ff54",
+      "image": "assets/apercus/articles/commentaire-arret-obligations-l2-s2/249c6fb1ddf6-p137.webp",
+      "sha256_image": "e1687a2a761410342d4d4b6d72de0d0620c27eed684bc85d94e163adc287c913"
+    },
+    "commentaire-arret-clement-bayard-corrige.html": {
+      "produit": "commentaire-arret-biens-l2",
+      "libelle": "Voir un extrait du commentaire 3",
+      "page": 23,
+      "sha256_pdf": "a9e613657cb651d847d3347ec916bfb1cf8237bfc09d619d25859ccc0a99b4e5",
+      "image": "assets/apercus/articles/commentaire-arret-biens-l2/a9e613657cb6-p023.webp",
+      "sha256_image": "43910f419d93af6469cfcf44e07e613577a6bcf935c97b7925bcb772d9aee74b"
+    },
+    "commentaire-arret-odievre-2003-corrige.html": {
+      "produit": "commentaire-arret-famille-l1-s2",
+      "libelle": "Voir un extrait du commentaire 9",
+      "page": 102,
+      "sha256_pdf": "fb6c48190b3eba68d3bf10bbd5074e84ccd046f995326a217fdab6b59a23b708",
+      "image": "assets/apercus/articles/commentaire-arret-famille-l1-s2/fb6c48190b3e-p102.webp",
+      "sha256_image": "9ebc16318a275f490d4972be00a2146f8c94474188ce98c0c77ab9ac1c2a372e"
+    },
+    "commentaire-arret-uber-2020-corrige.html": {
+      "produit": "commentaire-arret-travail-l3-s1",
+      "libelle": "Voir un extrait du commentaire 1",
+      "page": 7,
+      "sha256_pdf": "c1a7c3fe651a8228172aa28c38fd5728b27a3d9fe785ed3113eb0657d92e1b2e",
+      "image": "assets/apercus/articles/commentaire-arret-travail-l3-s1/c1a7c3fe651a-p007.webp",
+      "sha256_image": "0ece1c3fa6fe98246d428c011ed6e3d20157521e60e8f2bd26c41168ad786b2a"
+    },
+    "commentaire-article-1124-code-civil-corrige.html": {
+      "produit": "fiche-contrats-l2-s1",
+      "libelle": "Voir un extrait du chapitre 10",
+      "page": 62,
+      "sha256_pdf": "d9c547668b6f3a9198d128555174733a664ee55557a4c6c5670a1e3a1971c795",
+      "image": "assets/apercus/articles/fiche-contrats-l2-s1/d9c547668b6f-p062.webp",
+      "sha256_image": "a63d71d0199c6b1de3ad6c866042160aadb9e0ce2e6a26c87ff3b149163dbca0"
+    },
     "commentaire-article-2-code-civil-corrige.html": {
       "produit": "fiche-intro-droit-l1",
       "libelle": "Voir un extrait du chapitre 10",
       "page": 73,
-      "sha256_pdf": "da59d69a4cadde868ddbf808a6bff2c05e35d48aa23d69eaceb6623b920ac46e",
-      "image": "assets/apercus/finition-20261114/fiche-intro-droit-l1/da59d69a4cad-p073.webp",
-      "sha256_image": "a99f7e9aca16bd7a51571265cb2a28fd475dfed3326d20ec585dd95401ea30af"
+      "sha256_pdf": "b5785ae56796349e7804681061af7318bb733b9dfa1eae8fe1dd19da9eb86433",
+      "image": "assets/apercus/articles/fiche-intro-droit-l1/b5785ae56796-p073.webp",
+      "sha256_image": "a912000399ef3c25055f24c39db85446429d6a4008893a53d3e53f16ee56655b"
+    },
+    "commentaire-texte-histoire-du-droit-philippe-le-bel-corrige.html": {
+      "produit": "fiche-hist-droit-l1",
+      "libelle": "Voir un extrait du chapitre 12",
+      "page": 77,
+      "sha256_pdf": "ffe7e11bf7eab881838bc36ec6b03c396ac8826373472e06be0cc040c2b4a12c",
+      "image": "assets/apercus/articles/fiche-hist-droit-l1/ffe7e11bf7ea-p077.webp",
+      "sha256_image": "77c78113ef792a0506c1735f17bcdd2e40828b2ccab8f8c6c97918d62f078ab7"
+    },
+    "contravention-delit-crime.html": {
+      "produit": "cas-pratique-penal-general-l1",
+      "libelle": "Voir un extrait du cas pratique 9",
+      "page": 96,
+      "sha256_pdf": "d806fb13a9425d18b5ce869e36e82b4683a9b324975fed406329d1a4140c0b86",
+      "image": "assets/apercus/articles/cas-pratique-penal-general-l1/d806fb13a942-p096.webp",
+      "sha256_image": "bdcf141f21d232b07c14fa7a342f46f8ab5bd106348818d89218dfd0a7092070"
+    },
+    "decision-ivg-1975-expliquee.html": {
+      "produit": "fiche-constit-l1-s1",
+      "libelle": "Voir un extrait du chapitre 13",
+      "page": 100,
+      "sha256_pdf": "9bb0687d6e28d73bff3f09353b1b1f93f6a710b4b8198a7bf50b8a1590114695",
+      "image": "assets/apercus/articles/fiche-constit-l1-s1/9bb0687d6e28-p100.webp",
+      "sha256_image": "c78f9b5ae010e0a6c7fa13075ca550b17ab241501e11eb8805f166e1a3e1cc92"
+    },
+    "decision-liberte-association-1971-expliquee.html": {
+      "produit": "fiche-constit-l1-s1",
+      "libelle": "Voir un extrait du chapitre 10",
+      "page": 78,
+      "sha256_pdf": "9bb0687d6e28d73bff3f09353b1b1f93f6a710b4b8198a7bf50b8a1590114695",
+      "image": "assets/apercus/articles/fiche-constit-l1-s1/9bb0687d6e28-p078.webp",
+      "sha256_image": "5b5e77d7cd73a8615c9566432500430357d8da9060a27edfc7da1466e5920ed3"
+    },
+    "decision-loi-referendaire-1962-expliquee.html": {
+      "produit": "fiche-constit-l1-s1",
+      "libelle": "Voir un extrait du chapitre 8",
+      "page": 62,
+      "sha256_pdf": "9bb0687d6e28d73bff3f09353b1b1f93f6a710b4b8198a7bf50b8a1590114695",
+      "image": "assets/apercus/articles/fiche-constit-l1-s1/9bb0687d6e28-p062.webp",
+      "sha256_image": "a312ebad941a0ccdf2cd31f0d9565f867fa6daf35d3b24830d31c2849d4dacb9"
+    },
+    "decision-nuremberg-1946-expliquee.html": {
+      "produit": "fiche-penal-general-l1",
+      "libelle": "Voir un extrait du chapitre 15",
+      "page": 74,
+      "sha256_pdf": "fa9f84f3907afc12a6659f80145c6a0923500640fed4992282f3d196e6d2215d",
+      "image": "assets/apercus/articles/fiche-penal-general-l1/fa9f84f3907a-p074.webp",
+      "sha256_image": "c0231906f5c85f4ff48be48d557e58e9148c06fec2c8d509ca0d04eb7fc97bdd"
+    },
+    "delimiter-le-sujet-dissertation-juridique.html": {
+      "produit": "dissertation-intro-droit-l1",
+      "libelle": "Voir un extrait du sujet 4",
+      "page": 21,
+      "sha256_pdf": "1dac9fc9ea167340ca24d39fdf2093c753ae0cb27afccf9e00b75a89f4e9df82",
+      "image": "assets/apercus/articles/dissertation-intro-droit-l1/1dac9fc9ea16-p021.webp",
+      "sha256_image": "a0022ab55f14a0ffef8d5763f8a2ae976919b52f97438f8bc79a401db459a116"
+    },
+    "difference-acte-unilateral-contrat-administratif.html": {
+      "produit": "cas-pratique-da-l2-s2",
+      "libelle": "Voir un extrait du cas pratique 1",
+      "page": 6,
+      "sha256_pdf": "dcccd7b5abd26c4f5cb418e8bed34d33fb2a227a10e0dc298458d09c5ce88706",
+      "image": "assets/apercus/articles/cas-pratique-da-l2-s2/dcccd7b5abd2-p006.webp",
+      "sha256_image": "d380895b01616bcba13f91f673ef5042a4076f65d4e20c629a0b34fe74fb1eda"
+    },
+    "difference-action-publique-action-civile.html": {
+      "produit": "cas-pratique-procedure-penale-l3",
+      "libelle": "Voir un extrait du cas pratique 6",
+      "page": 53,
+      "sha256_pdf": "07d8c48defef3ee02ff94ef3f460799e89ed444626bdbbde5845a6c687cc143e",
+      "image": "assets/apercus/articles/cas-pratique-procedure-penale-l3/07d8c48defef-p053.webp",
+      "sha256_image": "e2659840fa414e5655667e47f17005dba33e634bfa65cb8f35003aed5a159bb5"
+    },
+    "difference-cassation-appel.html": {
+      "produit": "fiche-intro-droit-l1",
+      "libelle": "Voir un extrait du chapitre 4",
+      "page": 36,
+      "sha256_pdf": "b5785ae56796349e7804681061af7318bb733b9dfa1eae8fe1dd19da9eb86433",
+      "image": "assets/apercus/articles/fiche-intro-droit-l1/b5785ae56796-p036.webp",
+      "sha256_image": "99e838fce336c55ffb760e243a176c5f8a542c87d46546a33250aa31eaddcc74"
+    },
+    "difference-droit-civil-droit-penal.html": {
+      "produit": "fiche-intro-droit-l1",
+      "libelle": "Voir un extrait du chapitre 3",
+      "page": 26,
+      "sha256_pdf": "b5785ae56796349e7804681061af7318bb733b9dfa1eae8fe1dd19da9eb86433",
+      "image": "assets/apercus/articles/fiche-intro-droit-l1/b5785ae56796-p026.webp",
+      "sha256_image": "dfc1bfc6babfece2b8a8d04daa33c7e9718fc41b2c20e43e1c9dc97c5164d797"
+    },
+    "difference-pacs-mariage.html": {
+      "produit": "cas-pratique-famille-l1-s2",
+      "libelle": "Voir un extrait du cas pratique 2",
+      "page": 15,
+      "sha256_pdf": "287a07a1a7a3a9d0cbfe40c63c90bd715c6b70efb02bf972629018ab6d9ccd7e",
+      "image": "assets/apercus/articles/cas-pratique-famille-l1-s2/287a07a1a7a3-p015.webp",
+      "sha256_image": "ebd82c1b7291a71bdb50b9dda09ee6ba9aa9bf39281831aee610ec5c3a491a19"
+    },
+    "difference-vol-escroquerie-abus-de-confiance.html": {
+      "produit": "maj-penal-special-l3",
+      "libelle": "Voir un extrait de la majeure 11",
+      "page": 61,
+      "sha256_pdf": "ccbcf14aa03566a61a6469daef760e9c13eaa472fed78353fa3485f5f2a59a72",
+      "image": "assets/apercus/articles/maj-penal-special-l3/ccbcf14aa035-p061.webp",
+      "sha256_image": "93097c318ec4a26847caed3ddfdd7c42fd28fe19ac10db79ea005af10097f500"
+    },
+    "dissertation-cession-de-dette-corrigee.html": {
+      "produit": "citations-rgo-l3",
+      "libelle": "Voir un extrait du thème 8",
+      "page": 8,
+      "sha256_pdf": "cf22550cc938b465f312002f8b60be9e9202dce95cf324d7aebc7d366c9f59dc",
+      "image": "assets/apercus/articles/citations-rgo-l3/cf22550cc938-p008.webp",
+      "sha256_image": "f7a484ebf0e6aab54c97ae374f3b2dc221674fa3e6a0c3dba3192c2659576ec7"
+    },
+    "dissertation-conseil-etat-et-la-loi-corrigee.html": {
+      "produit": "fiche-da-l2-s1",
+      "libelle": "Voir un extrait du chapitre 11",
+      "page": 70,
+      "sha256_pdf": "f099909a6e642404887237e83679bbeca7684ff5a24ea33b6c31e8d5e222ca6b",
+      "image": "assets/apercus/articles/fiche-da-l2-s1/f099909a6e64-p070.webp",
+      "sha256_image": "3207ce617fc01ed20c604820198d9378d4ee6c4b57e9e0a4b9ff064a203f8189"
+    },
+    "dissertation-controle-juge-administratif-corrige.html": {
+      "produit": "fiche-da-l2-s1",
+      "libelle": "Voir un extrait du chapitre 9",
+      "page": 52,
+      "sha256_pdf": "f099909a6e642404887237e83679bbeca7684ff5a24ea33b6c31e8d5e222ca6b",
+      "image": "assets/apercus/articles/fiche-da-l2-s1/f099909a6e64-p052.webp",
+      "sha256_image": "39d91724294215595d9a5cef91381ffb335c29913d61d8e7f50bb4e1c69a5dd8"
+    },
+    "dissertation-distinction-meuble-immeuble-corrigee.html": {
+      "produit": "fiche-biens-l2",
+      "libelle": "Voir un extrait du chapitre 2",
+      "page": 11,
+      "sha256_pdf": "76d89550f604733a552cfc04b5e31e42ad50dfd6d18089835510c4ac6dcad58a",
+      "image": "assets/apercus/articles/fiche-biens-l2/76d89550f604-p011.webp",
+      "sha256_image": "2703b2783238ffefc3c4b33b6cb4f1d3a92b36dbe39dd40c23f5b5f215f1ecbd"
+    },
+    "dissertation-droit-et-morale-corrige.html": {
+      "produit": "dissertation-intro-droit-l1",
+      "libelle": "Voir un extrait du sujet 1",
+      "page": 4,
+      "sha256_pdf": "1dac9fc9ea167340ca24d39fdf2093c753ae0cb27afccf9e00b75a89f4e9df82",
+      "image": "assets/apercus/articles/dissertation-intro-droit-l1/1dac9fc9ea16-p004.webp",
+      "sha256_image": "cd3e914079bfb2acd391643e214d0f70de0c85362b930856233f8760e632742d"
+    },
+    "dissertation-faute-lourde-franchise-responsabilite-corrigee.html": {
+      "produit": "citations-da-l2-s2",
+      "libelle": "Voir un extrait du thème 20",
+      "page": 17,
+      "sha256_pdf": "aab354abf55a27359356273aa875337e57b6cf2f5eacbf96378b3e12e1e5e4c0",
+      "image": "assets/apercus/articles/citations-da-l2-s2/aab354abf55a-p017.webp",
+      "sha256_image": "de59e4953be7d93c29b55cd42d91cd63b626e7f94f01cb14b14594c958991dbc"
+    },
+    "dissertation-fonctions-responsabilite-civile-corrige.html": {
+      "produit": "dissertation-obligations-l2-s2",
+      "libelle": "Voir un extrait du sujet 1",
+      "page": 5,
+      "sha256_pdf": "74f94c1d4b17075362bf10607105824c21b5c27b38f607f65d32f42fd4525ced",
+      "image": "assets/apercus/articles/dissertation-obligations-l2-s2/74f94c1d4b17-p005.webp",
+      "sha256_image": "4f347fdc89290f8a0fcf8c3792e06ebb75404bf87682f4c92d28c536df96ac2d"
+    },
+    "dissertation-force-obligatoire-du-contrat-corrigee.html": {
+      "produit": "fiche-contrats-l2-s1",
+      "libelle": "Voir un extrait du chapitre 21",
+      "page": 136,
+      "sha256_pdf": "d9c547668b6f3a9198d128555174733a664ee55557a4c6c5670a1e3a1971c795",
+      "image": "assets/apercus/articles/fiche-contrats-l2-s1/d9c547668b6f-p136.webp",
+      "sha256_image": "906b36b4f46a1c91c5a0d9ab99da76496088e8bdb1a17e0e9e1138df47ea87d0"
+    },
+    "dissertation-heritage-droit-romain-corrigee.html": {
+      "produit": "dissertation-hist-droit-l1",
+      "libelle": "Voir un extrait du sujet 7",
+      "page": 39,
+      "sha256_pdf": "d7774bb0176a5f0b3e7f5b613f41484c01b23e3147547616d856a9d4fff9642f",
+      "image": "assets/apercus/articles/dissertation-hist-droit-l1/d7774bb0176a-p039.webp",
+      "sha256_image": "55f612d5c53e20676ea2aedf3ca9a54c9895acdbea80547c45d52913383cea3d"
+    },
+    "dissertation-possession-droit-des-biens-corrigee.html": {
+      "produit": "cas-pratique-biens-l2",
+      "libelle": "Voir un extrait du cas pratique 2",
+      "page": 18,
+      "sha256_pdf": "7e3d63fcde9ddaee00fa911d8d3891a1c6c6d9bbc02e2e5ca451b03a5bf2b47f",
+      "image": "assets/apercus/articles/cas-pratique-biens-l2/7e3d63fcde9d-p018.webp",
+      "sha256_image": "76d2c39cac4837bcc1a3e77c53258ac34d72f313abc503389d902b624d546ede"
+    },
+    "dissertation-realisme-liberalisme-relations-internationales-corrigee.html": {
+      "produit": "fiche-relations-internationales-l1",
+      "libelle": "Voir un extrait du chapitre 2",
+      "page": 13,
+      "sha256_pdf": "c75b452b407ae3a652e2ac898ff591bdbc512c5d6740c68c1d35d45f1dcb793d",
+      "image": "assets/apercus/articles/fiche-relations-internationales-l1/c75b452b407a-p013.webp",
+      "sha256_image": "fe959d09c5cb74b7941554d213be6265af84f752d29212d3365678e6e35d9b48"
+    },
+    "dissertation-separation-des-pouvoirs-corrige.html": {
+      "produit": "dissertation-constit-l1-s1",
+      "libelle": "Voir un extrait du sujet 1",
+      "page": 4,
+      "sha256_pdf": "fb83b086dfc0c1cb69679a75159a5129b64bc6a878c6dc2c3c985dfa75f009f6",
+      "image": "assets/apercus/articles/dissertation-constit-l1-s1/fb83b086dfc0-p004.webp",
+      "sha256_image": "9e6bac1b0bc3660d8a3311277e4efe16713080f11bd5f87ccd0ae26ff2caf799"
+    },
+    "dissertations-corrigees-droit-administratif-l2.html": {
+      "produit": "fiche-da-l2-s1",
+      "libelle": "Voir un extrait du chapitre 8",
+      "page": 47,
+      "sha256_pdf": "f099909a6e642404887237e83679bbeca7684ff5a24ea33b6c31e8d5e222ca6b",
+      "image": "assets/apercus/articles/fiche-da-l2-s1/f099909a6e64-p047.webp",
+      "sha256_image": "099eb92e2510a4e3e60ebd0ece89c91b534d8127b52d3711dce0d68963fbd795"
+    },
+    "dissertations-corrigees-droit-civil-l1.html": {
+      "produit": "dissertation-intro-droit-l1",
+      "libelle": "Voir un extrait du sujet 1",
+      "page": 5,
+      "sha256_pdf": "1dac9fc9ea167340ca24d39fdf2093c753ae0cb27afccf9e00b75a89f4e9df82",
+      "image": "assets/apercus/articles/dissertation-intro-droit-l1/1dac9fc9ea16-p005.webp",
+      "sha256_image": "0e6309f12d718181269cb50d2c56924f77d0d8ef10434fd615440ef380fb3937"
+    },
+    "dissertations-corrigees-droit-des-obligations-l2.html": {
+      "produit": "fiche-obligations-l2-s2",
+      "libelle": "Voir un extrait du chapitre 1",
+      "page": 6,
+      "sha256_pdf": "9f9a155bc833ec35e08d7f0dcc2e7a572b5b6ddeb7c9290217b9aa7387364e8b",
+      "image": "assets/apercus/articles/fiche-obligations-l2-s2/9f9a155bc833-p006.webp",
+      "sha256_image": "e3b3705fde59a8e56141adbd0b08d90a0fb7a3736c7665ddd5a53170128586cd"
+    },
+    "dissertations-corrigees-gratuites.html": {
+      "produit": "dissertation-intro-droit-l1",
+      "libelle": "Voir un extrait du sujet 3",
+      "page": 15,
+      "sha256_pdf": "1dac9fc9ea167340ca24d39fdf2093c753ae0cb27afccf9e00b75a89f4e9df82",
+      "image": "assets/apercus/articles/dissertation-intro-droit-l1/1dac9fc9ea16-p015.webp",
+      "sha256_image": "8f29f8833b706e0c249e1f6167b7e58811d2d5659c1615c68c06c0bec7f25131"
+    },
+    "distinction-bien-meuble-bien-immeuble.html": {
+      "produit": "fiche-biens-l2",
+      "libelle": "Voir un extrait du chapitre 2",
+      "page": 9,
+      "sha256_pdf": "76d89550f604733a552cfc04b5e31e42ad50dfd6d18089835510c4ac6dcad58a",
+      "image": "assets/apercus/articles/fiche-biens-l2/76d89550f604-p009.webp",
+      "sha256_image": "e13fa012abb40ef6fba16a1b607df6a6708ee63ff45f08dcaff94f17346e304e"
+    },
+    "execution-forcee-en-nature-droit-des-contrats.html": {
+      "produit": "fiche-contrats-l2-s1",
+      "libelle": "Voir un extrait du chapitre 24",
+      "page": 153,
+      "sha256_pdf": "d9c547668b6f3a9198d128555174733a664ee55557a4c6c5670a1e3a1971c795",
+      "image": "assets/apercus/articles/fiche-contrats-l2-s1/d9c547668b6f-p153.webp",
+      "sha256_image": "aae29d45bea17da76c361c730f441632f50f71dc8366d0202bcd2a555cc7551d"
+    },
+    "exemple-cas-pratique-corrige-contrats.html": {
+      "produit": "cas-pratique-contrats-l2-s1",
+      "libelle": "Voir un extrait du cas pratique 1",
+      "page": 7,
+      "sha256_pdf": "75dda603053822ee1b55b9ad034423db3963fa5c03af7fa7e3c533c0f9e8e32e",
+      "image": "assets/apercus/articles/cas-pratique-contrats-l2-s1/75dda6030538-p007.webp",
+      "sha256_image": "2a3de05463c538983abdfe5b3496bffe41277fc0c3a620365cf2fd74e6c59eeb"
+    },
+    "exemple-cas-pratique-corrige-droit-administratif.html": {
+      "produit": "cas-pratique-da-l2-s1",
+      "libelle": "Voir un extrait du cas pratique 7",
+      "page": 78,
+      "sha256_pdf": "14224f912c2f98ff5dc9161ec39ef5bc17e8b6cb06490f46bac5fef1f3a00178",
+      "image": "assets/apercus/articles/cas-pratique-da-l2-s1/14224f912c2f-p078.webp",
+      "sha256_image": "d64fee5dc5947381540e4ec294d37899691357e052e929d8b6e24a8eed9a2690"
+    },
+    "exemple-cas-pratique-corrige-droit-penal.html": {
+      "produit": "cas-pratique-penal-general-l1",
+      "libelle": "Voir un extrait du cas pratique 2",
+      "page": 16,
+      "sha256_pdf": "d806fb13a9425d18b5ce869e36e82b4683a9b324975fed406329d1a4140c0b86",
+      "image": "assets/apercus/articles/cas-pratique-penal-general-l1/d806fb13a942-p016.webp",
+      "sha256_image": "6e17f2f2beac30d0616af43fca272bc639b2554fcda2c4254e3132c08972509c"
+    },
+    "exemple-cas-pratique-corrige-plusieurs-questions.html": {
+      "produit": "cas-pratique-biens-l2",
+      "libelle": "Voir un extrait du cas pratique 1",
+      "page": 5,
+      "sha256_pdf": "7e3d63fcde9ddaee00fa911d8d3891a1c6c6d9bbc02e2e5ca451b03a5bf2b47f",
+      "image": "assets/apercus/articles/cas-pratique-biens-l2/7e3d63fcde9d-p005.webp",
+      "sha256_image": "d668f2646209d6003efb74dd5a742f45847bb3d1b5b8f4e530e6b139f5ab661e"
+    },
+    "exemple-commentaire-arret-corrige.html": {
+      "produit": "commentaire-arret-obligations-l2-s2",
+      "libelle": "Voir un extrait du commentaire 13",
+      "page": 138,
+      "sha256_pdf": "249c6fb1ddf6cd94268d79bec9d193a0150d7cefa6879af69009542d7150ff54",
+      "image": "assets/apercus/articles/commentaire-arret-obligations-l2-s2/249c6fb1ddf6-p138.webp",
+      "sha256_image": "59f3cb726de56c488e2b2a4642bc8f89ecf5d4b59488e05d1671b7b6513bdcf8"
+    },
+    "exemple-commentaire-arret-droit-des-obligations.html": {
+      "produit": "commentaire-arret-obligations-l2-s2",
+      "libelle": "Voir un extrait du commentaire 10",
+      "page": 100,
+      "sha256_pdf": "249c6fb1ddf6cd94268d79bec9d193a0150d7cefa6879af69009542d7150ff54",
+      "image": "assets/apercus/articles/commentaire-arret-obligations-l2-s2/249c6fb1ddf6-p100.webp",
+      "sha256_image": "85bf925960ae5fec6756acf9e9dca5d550d1fb2b79742da122faf0d4422ef8e6"
+    },
+    "exemple-dissertation-juridique-corrigee.html": {
+      "produit": "dissertation-intro-droit-l1",
+      "libelle": "Voir un extrait du sujet 5",
+      "page": 27,
+      "sha256_pdf": "1dac9fc9ea167340ca24d39fdf2093c753ae0cb27afccf9e00b75a89f4e9df82",
+      "image": "assets/apercus/articles/dissertation-intro-droit-l1/1dac9fc9ea16-p027.webp",
+      "sha256_image": "bc36859507522cdfae8a0267b244dbf0063472fadb5c0c19df9cdcc9b862c181",
+      "complements": [
+        {
+          "image": "assets/apercus/articles/dissertation-intro-droit-l1/1dac9fc9ea16-p029.webp",
+          "sha256_image": "aea53fcaace81d8dc619b3b577b5e86e2074ef0de367444a3038a231558275af",
+          "sha256_pdf": "1dac9fc9ea167340ca24d39fdf2093c753ae0cb27afccf9e00b75a89f4e9df82",
+          "page": 29,
+          "produit": "dissertation-intro-droit-l1",
+          "libelle": "Lire une page de la suite dans le PDF"
+        }
+      ]
+    },
+    "exercices-corriges-droit-des-contrats-l2.html": {
+      "produit": "cas-pratique-contrats-l2-s1",
+      "libelle": "Voir un extrait du cas pratique 5",
+      "page": 39,
+      "sha256_pdf": "75dda603053822ee1b55b9ad034423db3963fa5c03af7fa7e3c533c0f9e8e32e",
+      "image": "assets/apercus/articles/cas-pratique-contrats-l2-s1/75dda6030538-p039.webp",
+      "sha256_image": "887e969ac7f2c8bded349ca84af4bc74717ebb14ec0d629b67520fbacbb12a87",
+      "complements": [
+        {
+          "image": "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p036.webp",
+          "sha256_image": "709ca048ef615bc6fdea647e960e2b9b9e3918761f7aacfd37145b97091bcb89",
+          "sha256_pdf": "6ac7bde9efe0373548d74204dc9d16bc56fd24b8b1a0b4c6867d9d0837191307",
+          "page": 36,
+          "produit": "maj-contrats-l2-s1",
+          "libelle": "Voir un extrait de la majeure 11"
+        }
+      ]
+    },
+    "exercices-corriges-introduction-au-droit-l1.html": {
+      "produit": "cas-pratique-intro-droit-l1",
+      "libelle": "Voir un extrait du cas pratique 3",
+      "page": 31,
+      "sha256_pdf": "59c1afcc61df37a18e304da8c7e8c0f7e04e0b4c8e1d08e1c3f7ac9faf5e6b6b",
+      "image": "assets/apercus/articles/cas-pratique-intro-droit-l1/59c1afcc61df-p031.webp",
+      "sha256_image": "8baad6e2beea6b6ef33613885b1ebb1edc8aab3c0c7c750ccc8ab743b410511f"
+    },
+    "fiche-revision-contrats-speciaux-l3.html": {
+      "produit": "fiche-contrats-speciaux-l3",
+      "libelle": "Voir un extrait du chapitre 8",
+      "page": 52,
+      "sha256_pdf": "ae67ca3c02d168b17e84d8d1d8be87b35436fe809d5c51589fdd3dd577986eac",
+      "image": "assets/apercus/articles/fiche-contrats-speciaux-l3/ae67ca3c02d1-p052.webp",
+      "sha256_image": "f29184a480e9a37c340e8c57143eecafb95cc3903a108d8cd6bade026ac2b80f"
+    },
+    "fiche-revision-droit-administratif-l2.html": {
+      "produit": "fiche-da-l2-s1",
+      "libelle": "Voir un extrait du chapitre 6",
+      "page": 34,
+      "sha256_pdf": "f099909a6e642404887237e83679bbeca7684ff5a24ea33b6c31e8d5e222ca6b",
+      "image": "assets/apercus/articles/fiche-da-l2-s1/f099909a6e64-p034.webp",
+      "sha256_image": "23e295cc221030ee8776f03f029ed8515c6efdb136cb46106fd78838e5e25710"
+    },
+    "fiche-revision-droit-civil-l1.html": {
+      "produit": "fiche-intro-droit-l1",
+      "libelle": "Voir un extrait du chapitre 10",
+      "page": 70,
+      "sha256_pdf": "b5785ae56796349e7804681061af7318bb733b9dfa1eae8fe1dd19da9eb86433",
+      "image": "assets/apercus/articles/fiche-intro-droit-l1/b5785ae56796-p070.webp",
+      "sha256_image": "cf9e20686fa35abeafda5dbced68578c523d31bd4db188b1c72466e88c830526"
+    },
+    "fiche-revision-droit-commercial-l3.html": {
+      "produit": "fiche-commercial-l3-s1",
+      "libelle": "Voir un extrait du chapitre 14",
+      "page": 71,
+      "sha256_pdf": "86d581088da50f1e1348d464b58cf73ab6d9e5efeb42f51d0a9884433d2b406b",
+      "image": "assets/apercus/articles/fiche-commercial-l3-s1/86d581088da5-p071.webp",
+      "sha256_image": "1404a07d9d07a01d9a9eaf6b2b9be0daf6f87be68f1f2c2384a82d41801474e5"
+    },
+    "fiche-revision-droit-constitutionnel-l1.html": {
+      "produit": "fiche-constit-l1-s1",
+      "libelle": "Voir un extrait du chapitre 3",
+      "page": 22,
+      "sha256_pdf": "9bb0687d6e28d73bff3f09353b1b1f93f6a710b4b8198a7bf50b8a1590114695",
+      "image": "assets/apercus/articles/fiche-constit-l1-s1/9bb0687d6e28-p022.webp",
+      "sha256_image": "e7aa5d2089e5a4da0d72ec3db889513865ca5b18787a92806d86d3459f003621"
+    },
+    "fiche-revision-droit-de-la-famille-l1.html": {
+      "produit": "fiche-famille-l1-s2",
+      "libelle": "Voir un extrait du chapitre 11",
+      "page": 60,
+      "sha256_pdf": "257f7d728b92f8b9d66ec5b42f0e829f18e9b58b442a43ca995d08f9452b391d",
+      "image": "assets/apercus/articles/fiche-famille-l1-s2/257f7d728b92-p060.webp",
+      "sha256_image": "201789cb52ca0b631d8369228f35bbdbdbcfa227101bfbbbfb89e38a9edc71d2"
+    },
+    "fiche-revision-droit-des-biens-l2.html": {
+      "produit": "fiche-biens-l2",
+      "libelle": "Voir un extrait du chapitre 7",
+      "page": 39,
+      "sha256_pdf": "76d89550f604733a552cfc04b5e31e42ad50dfd6d18089835510c4ac6dcad58a",
+      "image": "assets/apercus/articles/fiche-biens-l2/76d89550f604-p039.webp",
+      "sha256_image": "1d9d3c4adc798128dde4c3d6bb594e6cf98d9d859869427680ac615763ca3056"
+    },
+    "fiche-revision-droit-des-obligations-l2.html": {
+      "produit": "fiche-obligations-l2-s2",
+      "libelle": "Voir un extrait du chapitre 1",
+      "page": 4,
+      "sha256_pdf": "9f9a155bc833ec35e08d7f0dcc2e7a572b5b6ddeb7c9290217b9aa7387364e8b",
+      "image": "assets/apercus/articles/fiche-obligations-l2-s2/9f9a155bc833-p004.webp",
+      "sha256_image": "9a6d55c1de9801f992c654735fdb64479a7cb28b8c9675b0631affa1a55109d3"
+    },
+    "fiche-revision-droit-des-societes-l3.html": {
+      "produit": "fiche-societes-l3-s1",
+      "libelle": "Voir un extrait du chapitre 1",
+      "page": 5,
+      "sha256_pdf": "e1305baca01afda99cd9ab6acfecb7d072e0bcf447486646b143440eb2b32471",
+      "image": "assets/apercus/articles/fiche-societes-l3-s1/e1305baca01a-p005.webp",
+      "sha256_image": "37f864e71bc49e34301cebf8e006302959428ddb792029dc33c8c2c76ee81a96"
+    },
+    "fiche-revision-droit-du-travail-l3.html": {
+      "produit": "fiche-travail-l3-s1",
+      "libelle": "Voir un extrait du chapitre 18",
+      "page": 123,
+      "sha256_pdf": "b49e49f2800cd3089d272ffc2cf8fce223673dbeff128d11675e1708592ac170",
+      "image": "assets/apercus/articles/fiche-travail-l3-s1/b49e49f2800c-p123.webp",
+      "sha256_image": "2c14d85616377436eab7ed9fc317e24d0177680f196ec81c6f5a92949cc84843"
+    },
+    "fiche-revision-droit-penal-general-l2.html": {
+      "produit": "fiche-penal-general-l1",
+      "libelle": "Voir un extrait du chapitre 9",
+      "page": 43,
+      "sha256_pdf": "fa9f84f3907afc12a6659f80145c6a0923500640fed4992282f3d196e6d2215d",
+      "image": "assets/apercus/articles/fiche-penal-general-l1/fa9f84f3907a-p043.webp",
+      "sha256_image": "71ce2b2f6417ec558d18f5e03bfea47356a51295c95f6aeb3d9b36fa12a2f2eb"
+    },
+    "fiche-revision-finances-publiques-l2.html": {
+      "produit": "cours-fiche-finances-publiques-l2-s1",
+      "libelle": "Voir un extrait du chapitre 4",
+      "page": 43,
+      "sha256_pdf": "c344c98181ff2ce07ac92f64c7df665d2db0e5d6b0e642cc483b59f4c9373102",
+      "image": "assets/apercus/articles/cours-fiche-finances-publiques-l2-s1/c344c98181ff-p043.webp",
+      "sha256_image": "23215aeddb7dfb5dab7d5bdc3da2e8750b9ce827af7146e1228c394433fded00"
+    },
+    "fiche-revision-histoire-des-institutions-l1.html": {
+      "produit": "fiche-hist-institutions-l1",
+      "libelle": "Voir un extrait du chapitre 5",
+      "page": 40,
+      "sha256_pdf": "ac29714c737aa74699c2e329b0201f9cab344ae9d84335a5c4d96f9cee77a917",
+      "image": "assets/apercus/articles/fiche-hist-institutions-l1/ac29714c737a-p040.webp",
+      "sha256_image": "be0b8d9cb940a1564ada9fd8ad85a922c99d28e31ae2787004e4afec41442047"
+    },
+    "fiche-revision-histoire-du-droit-l1.html": {
+      "produit": "fiche-hist-droit-l1",
+      "libelle": "Voir un extrait du chapitre 8",
+      "page": 52,
+      "sha256_pdf": "ffe7e11bf7eab881838bc36ec6b03c396ac8826373472e06be0cc040c2b4a12c",
+      "image": "assets/apercus/articles/fiche-hist-droit-l1/ffe7e11bf7ea-p052.webp",
+      "sha256_image": "e0fce4d30c8c328b0dba3975fd69e02779d5d831461872b7fc57a61e5fbd686d"
+    },
+    "fiche-revision-introduction-au-droit-l1.html": {
+      "produit": "fiche-intro-droit-l1",
+      "libelle": "Voir un extrait du chapitre 10",
+      "page": 75,
+      "sha256_pdf": "b5785ae56796349e7804681061af7318bb733b9dfa1eae8fe1dd19da9eb86433",
+      "image": "assets/apercus/articles/fiche-intro-droit-l1/b5785ae56796-p075.webp",
+      "sha256_image": "54f055303c4c8083a7296f855b138bf35d77d64fe2933ab384e1eaa75fd64f15"
+    },
+    "fiche-revision-philosophie-du-droit-l2.html": {
+      "produit": "cours-fiche-philo-droit-l2-s1",
+      "libelle": "Voir un extrait de la fiche 2",
+      "page": 15,
+      "sha256_pdf": "f5088ab3d349fe79139d22cffc13fa099b32a8ddb76d8cacfe1802feb7000dbd",
+      "image": "assets/apercus/articles/cours-fiche-philo-droit-l2-s1/f5088ab3d349-p015.webp",
+      "sha256_image": "8bd8b99c537567db22f21089028c3ce6d0ba5924be70f9a294c276fb5aa318e6"
+    },
+    "fiche-revision-procedure-penale-l3.html": {
+      "produit": "fiche-procedure-penale-l3",
+      "libelle": "Voir un extrait du chapitre 11",
+      "page": 52,
+      "sha256_pdf": "75e4ebcb612f10e772957f2d8deb5eb729604214e8d438880670c987f2724741",
+      "image": "assets/apercus/articles/fiche-procedure-penale-l3/75e4ebcb612f-p052.webp",
+      "sha256_image": "d5eefc45da3b8cb0d52f59a7368b0dfdd7838a83d0b7d94264b2d8a07aa243eb"
+    },
+    "force-majeure-contrat-article-1218.html": {
+      "produit": "cas-pratique-contrats-l2-s1",
+      "libelle": "Voir un extrait du cas pratique 8",
+      "page": 75,
+      "sha256_pdf": "75dda603053822ee1b55b9ad034423db3963fa5c03af7fa7e3c533c0f9e8e32e",
+      "image": "assets/apercus/articles/cas-pratique-contrats-l2-s1/75dda6030538-p075.webp",
+      "sha256_image": "69ed4785510352580b32745a5d96b264011e72ecdeac753f102085ad1ad17be2"
+    },
+    "gaja-droit-administratif.html": {
+      "produit": "fiche-arret-administratif",
+      "libelle": "Voir un extrait de la fiche d’arrêt Benjamin",
+      "page": 15,
+      "sha256_pdf": "8e79ac3bd27f8add2f7e68c976602a630234a7fa35a833fb3baaa4143364f0c0",
+      "image": "assets/apercus/articles/fiche-arret-administratif/8e79ac3bd27f-p015.webp",
+      "sha256_image": "015d601c45f41eab43e5ef59855f760bd33af2fa5830aa92c2240214872bdb3d"
+    },
+    "galop-d-essai-droit.html": {
+      "produit": "cas-pratique-intro-droit-l1",
+      "libelle": "Voir un extrait du cas pratique 3",
+      "page": 31,
+      "sha256_pdf": "59c1afcc61df37a18e304da8c7e8c0f7e04e0b4c8e1d08e1c3f7ac9faf5e6b6b",
+      "image": "assets/apercus/articles/cas-pratique-intro-droit-l1/59c1afcc61df-p031.webp",
+      "sha256_image": "8baad6e2beea6b6ef33613885b1ebb1edc8aab3c0c7c750ccc8ab743b410511f"
+    },
+    "l-apport-en-societe.html": {
+      "produit": "cas-pratique-societes-l3",
+      "libelle": "Voir un extrait du cas pratique 1",
+      "page": 6,
+      "sha256_pdf": "5631082c37044e4a55e72560d12d9d0e8d2e7cea8ec0f13638e32368df0a7e84",
+      "image": "assets/apercus/articles/cas-pratique-societes-l3/5631082c3704-p006.webp",
+      "sha256_image": "808986b8895109c183f942636a4173019787160adfa89b331e722825f2c5749f"
+    },
+    "l-astreinte-en-droit-des-obligations.html": {
+      "produit": "maj-contrats-l2-s1",
+      "libelle": "Voir un extrait de la majeure 29",
+      "page": 77,
+      "sha256_pdf": "6ac7bde9efe0373548d74204dc9d16bc56fd24b8b1a0b4c6867d9d0837191307",
+      "image": "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p077.webp",
+      "sha256_image": "b75f63986a676464cb207172559567e5b9ee42e9eb128625abd1fa97e9e81795"
+    },
+    "l-autorite-de-la-chose-jugee.html": {
+      "produit": "maj-procedure-civile-l3-s1",
+      "libelle": "Voir un extrait de la majeure 18",
+      "page": 79,
+      "sha256_pdf": "d4e862aa6b1ab8bb6ed00f3659f619a22e5b3f8e18e6c9786f9f4e1ee58c668d",
+      "image": "assets/apercus/articles/maj-procedure-civile-l3-s1/d4e862aa6b1a-p079.webp",
+      "sha256_image": "c109a43052d331bf317df1128f7a1313c7ef24fa67a9e8f44e6ebf20962c513e"
+    },
+    "l-exception-d-illegalite-et-la-theorie-de-l-ecran.html": {
+      "produit": "cas-pratique-da-l2-s1",
+      "libelle": "Voir un extrait du cas pratique 2",
+      "page": 21,
+      "sha256_pdf": "14224f912c2f98ff5dc9161ec39ef5bc17e8b6cb06490f46bac5fef1f3a00178",
+      "image": "assets/apercus/articles/cas-pratique-da-l2-s1/14224f912c2f-p021.webp",
+      "sha256_image": "3297bb43add9d81a3cb135e23ab72d032b74e1d24b63c6d917385d5b2eac9ba5"
+    },
+    "l-exception-d-inexecution.html": {
+      "produit": "maj-contrats-l2-s1",
+      "libelle": "Voir un extrait de la majeure 28",
+      "page": 73,
+      "sha256_pdf": "6ac7bde9efe0373548d74204dc9d16bc56fd24b8b1a0b4c6867d9d0837191307",
+      "image": "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p073.webp",
+      "sha256_image": "b89ceaa416af4f5f0c4d0270ec8074758da2e9ce5b00b2a21d7ec9047b3d5922"
+    },
+    "la-capacite-juridique-des-mineurs.html": {
+      "produit": "maj-personnes-l1",
+      "libelle": "Voir un extrait de la majeure 21",
+      "page": 35,
+      "sha256_pdf": "0beecd9bd848ad3336496a868041fc505937a27e3b0fe1908737a59abafa3c58",
+      "image": "assets/apercus/articles/maj-personnes-l1/0beecd9bd848-p035.webp",
+      "sha256_image": "2001130e6ec7f531bcd71a66be2fa5a1be93c3043da5006b636b37e92a43505d"
+    },
+    "la-cause-en-droit.html": {
+      "produit": "fiche-contrats-l2-s1",
+      "libelle": "Voir un extrait du chapitre 16",
+      "page": 101,
+      "sha256_pdf": "d9c547668b6f3a9198d128555174733a664ee55557a4c6c5670a1e3a1971c795",
+      "image": "assets/apercus/articles/fiche-contrats-l2-s1/d9c547668b6f-p101.webp",
+      "sha256_image": "20fdb15aea9d2c6389a8640184f81a2999563ec89e33496c62a036413392ae8d"
+    },
+    "la-cession-de-creance-et-la-subrogation.html": {
+      "produit": "citations-rgo-l3",
+      "libelle": "Voir un extrait du thème 7",
+      "page": 7,
+      "sha256_pdf": "cf22550cc938b465f312002f8b60be9e9202dce95cf324d7aebc7d366c9f59dc",
+      "image": "assets/apercus/articles/citations-rgo-l3/cf22550cc938-p007.webp",
+      "sha256_image": "9f618a7bcadd3bdab4a69cde32955fa40d0c84e0da211e68756026b6b6447fe3"
+    },
+    "la-comparution-immediate.html": {
+      "produit": "maj-procedure-penale-l3",
+      "libelle": "Voir un extrait de la majeure 33",
+      "page": 132,
+      "sha256_pdf": "a9f01d27ebcaf506afb306251200ad810de2c837cfe6b2b528e38c7429f9e1e0",
+      "image": "assets/apercus/articles/maj-procedure-penale-l3/a9f01d27ebca-p132.webp",
+      "sha256_image": "be7d7b76be1fe9b287eb117b5b70b8cd138d01b79aa410461391206744a7e341"
+    },
+    "la-compensation-extinction-des-obligations.html": {
+      "produit": "citations-rgo-l3",
+      "libelle": "Voir un extrait du thème 12",
+      "page": 11,
+      "sha256_pdf": "cf22550cc938b465f312002f8b60be9e9202dce95cf324d7aebc7d366c9f59dc",
+      "image": "assets/apercus/articles/citations-rgo-l3/cf22550cc938-p011.webp",
+      "sha256_image": "4209c8af1f986b8f2350c335d42e6dc5d192cacbd2f18c24e2114c39dc1198f8"
+    },
+    "la-delegation-de-service-public.html": {
+      "produit": "cas-pratique-da-l2-s2",
+      "libelle": "Voir un extrait du cas pratique 11",
+      "page": 98,
+      "sha256_pdf": "dcccd7b5abd26c4f5cb418e8bed34d33fb2a227a10e0dc298458d09c5ce88706",
+      "image": "assets/apercus/articles/cas-pratique-da-l2-s2/dcccd7b5abd2-p098.webp",
+      "sha256_image": "bba81e0322fa9d9926151a6de9120099f1c903ce7fbe1e41c9a2240e02d02275"
+    },
+    "la-detention-provisoire.html": {
+      "produit": "cas-pratique-procedure-penale-l3",
+      "libelle": "Voir un extrait du cas pratique 4",
+      "page": 35,
+      "sha256_pdf": "07d8c48defef3ee02ff94ef3f460799e89ed444626bdbbde5845a6c687cc143e",
+      "image": "assets/apercus/articles/cas-pratique-procedure-penale-l3/07d8c48defef-p035.webp",
+      "sha256_image": "8760986100330b33741afa9a7d1f3dd33a03a1fd05132a95185ac99b3e641a57"
+    },
+    "la-dissolution-de-la-societe.html": {
+      "produit": "cas-pratique-societes-l3",
+      "libelle": "Voir un extrait du cas pratique 9",
+      "page": 101,
+      "sha256_pdf": "5631082c37044e4a55e72560d12d9d0e8d2e7cea8ec0f13638e32368df0a7e84",
+      "image": "assets/apercus/articles/cas-pratique-societes-l3/5631082c3704-p101.webp",
+      "sha256_image": "f7e22057e170237ccb0303e2907dbee2bad1c2fc717318adac4c6994df7c8d4a"
+    },
+    "la-faute-civile-droit-des-obligations.html": {
+      "produit": "cas-pratique-obligations-l2-s2",
+      "libelle": "Voir un extrait du cas pratique 1",
+      "page": 6,
+      "sha256_pdf": "02e61bed2229666c9b5ccb6322408b9f51f5c0a39d4f59838113e18f18244545",
+      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/02e61bed2229-p006.webp",
+      "sha256_image": "3a6201a2e331cb21beda4fc127c228b405061840b105280f3da94c281398f8cb"
+    },
+    "la-faute-de-gestion-des-dirigeants-de-societe.html": {
+      "produit": "cas-pratique-societes-l3",
+      "libelle": "Voir un extrait du cas pratique 6",
+      "page": 64,
+      "sha256_pdf": "5631082c37044e4a55e72560d12d9d0e8d2e7cea8ec0f13638e32368df0a7e84",
+      "image": "assets/apercus/articles/cas-pratique-societes-l3/5631082c3704-p064.webp",
+      "sha256_image": "ce5e667632afcc7deec988279613114b03e92df995ed8c57166f02f944d23db2"
+    },
+    "la-formation-du-contrat-offre-et-acceptation.html": {
+      "produit": "cas-pratique-contrats-l2-s1",
+      "libelle": "Voir un extrait du cas pratique 1",
+      "page": 7,
+      "sha256_pdf": "75dda603053822ee1b55b9ad034423db3963fa5c03af7fa7e3c533c0f9e8e32e",
+      "image": "assets/apercus/articles/cas-pratique-contrats-l2-s1/75dda6030538-p007.webp",
+      "sha256_image": "2a3de05463c538983abdfe5b3496bffe41277fc0c3a620365cf2fd74e6c59eeb"
+    },
+    "la-franchise-commerciale.html": {
+      "produit": "cas-pratique-contrats-speciaux-l3-s2",
+      "libelle": "Voir un extrait du cas pratique 14",
+      "page": 175,
+      "sha256_pdf": "07dac43a2480305156891a80fd4f96cc8d36f80b9a7ae6d2cc70457699be48f7",
+      "image": "assets/apercus/articles/cas-pratique-contrats-speciaux-l3-s2/07dac43a2480-p175.webp",
+      "sha256_image": "e518c8d436cfe90caa7eef7e9348a9c242fffe76c92fab812f90afeb13827781"
+    },
+    "la-garantie-des-vices-caches.html": {
+      "produit": "cas-pratique-contrats-speciaux-l3",
+      "libelle": "Voir un extrait du cas pratique 2",
+      "page": 21,
+      "sha256_pdf": "d7879367f743e3d31baf4993c8db60e384eee1e88d954e61467de88ea72529aa",
+      "image": "assets/apercus/articles/cas-pratique-contrats-speciaux-l3/d7879367f743-p021.webp",
+      "sha256_image": "640d3f8db0a9cc4d9c34dc20f10222e044aedc1495c9fb03b2aa297364d24d5b"
+    },
+    "la-garde-a-vue-duree-et-droits.html": {
+      "produit": "fiche-procedure-penale-l3",
+      "libelle": "Voir un extrait du chapitre 14",
+      "page": 64,
+      "sha256_pdf": "75e4ebcb612f10e772957f2d8deb5eb729604214e8d438880670c987f2724741",
+      "image": "assets/apercus/articles/fiche-procedure-penale-l3/75e4ebcb612f-p064.webp",
+      "sha256_image": "d275279ece2fa2b1c05be1ba0a2408a2a41f484617f2c520635bb34d629bf7aa"
+    },
+    "la-hierarchie-des-normes.html": {
+      "produit": "dissertation-intro-droit-l1",
+      "libelle": "Voir un extrait du sujet 6",
+      "page": 33,
+      "sha256_pdf": "1dac9fc9ea167340ca24d39fdf2093c753ae0cb27afccf9e00b75a89f4e9df82",
+      "image": "assets/apercus/articles/dissertation-intro-droit-l1/1dac9fc9ea16-p033.webp",
+      "sha256_image": "92307577e18194b41b0b188c8a8ea95ad7ef5e7f14e94e940a1384d5b9ff4fdc"
+    },
+    "la-legitime-defense-en-droit-penal.html": {
+      "produit": "fiche-penal-general-l1",
+      "libelle": "Voir un extrait du chapitre 15",
+      "page": 73,
+      "sha256_pdf": "fa9f84f3907afc12a6659f80145c6a0923500640fed4992282f3d196e6d2215d",
+      "image": "assets/apercus/articles/fiche-penal-general-l1/fa9f84f3907a-p073.webp",
+      "sha256_image": "aabd09d8aeaf38af8f67bc4740fd6413b5349f90bf5d58130cf9d6b4ba1a366f"
+    },
+    "la-lesion-en-droit-des-contrats.html": {
+      "produit": "maj-contrats-l2-s1",
+      "libelle": "Voir un extrait de la majeure 16",
+      "page": 48,
+      "sha256_pdf": "6ac7bde9efe0373548d74204dc9d16bc56fd24b8b1a0b4c6867d9d0837191307",
+      "image": "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p048.webp",
+      "sha256_image": "0b78a9a686e5b8cdd9b168b67241504bf842a9d9e148d2f9981b69cf9d06261f"
+    },
+    "la-mise-en-examen-et-l-instruction-penale.html": {
+      "produit": "cas-pratique-procedure-penale-l3",
+      "libelle": "Voir un extrait du cas pratique 8",
+      "page": 69,
+      "sha256_pdf": "07d8c48defef3ee02ff94ef3f460799e89ed444626bdbbde5845a6c687cc143e",
+      "image": "assets/apercus/articles/cas-pratique-procedure-penale-l3/07d8c48defef-p069.webp",
+      "sha256_image": "3c6cbe6e2c4bae25e7813bbbda2d5cec5ab3d21ed0fcbe7aa365749c805a8a20"
+    },
+    "la-mitoyennete-en-droit-des-biens.html": {
+      "produit": "fiche-biens-l2",
+      "libelle": "Voir un extrait du chapitre 21",
+      "page": 119,
+      "sha256_pdf": "76d89550f604733a552cfc04b5e31e42ad50dfd6d18089835510c4ac6dcad58a",
+      "image": "assets/apercus/articles/fiche-biens-l2/76d89550f604-p119.webp",
+      "sha256_image": "bc6712efab691fdbfeff3cef76bdb78a1305ea1a86997df64168ab44dd879d37"
+    },
+    "la-nullite-du-contrat.html": {
+      "produit": "fiche-contrats-l2-s1",
+      "libelle": "Voir un extrait du chapitre 19",
+      "page": 120,
+      "sha256_pdf": "d9c547668b6f3a9198d128555174733a664ee55557a4c6c5670a1e3a1971c795",
+      "image": "assets/apercus/articles/fiche-contrats-l2-s1/d9c547668b6f-p120.webp",
+      "sha256_image": "09d63f0990433e0a4f8e67f96717360da5cf11ae86456c88d04a4be3290ac7a2"
+    },
+    "la-personnalite-morale-de-la-societe.html": {
+      "produit": "fiche-societes-l3-s1",
+      "libelle": "Voir un extrait du chapitre 12",
+      "page": 52,
+      "sha256_pdf": "e1305baca01afda99cd9ab6acfecb7d072e0bcf447486646b143440eb2b32471",
+      "image": "assets/apercus/articles/fiche-societes-l3-s1/e1305baca01a-p052.webp",
+      "sha256_image": "1c0cf1cf5c226dee5812ad3ba873c8e21bcfca863e97772886e57b2f1309e16c"
+    },
+    "la-prescription-en-droit.html": {
+      "produit": "citations-rgo-l3",
+      "libelle": "Voir un extrait du thème 16",
+      "page": 13,
+      "sha256_pdf": "cf22550cc938b465f312002f8b60be9e9202dce95cf324d7aebc7d366c9f59dc",
+      "image": "assets/apercus/articles/citations-rgo-l3/cf22550cc938-p013.webp",
+      "sha256_image": "692ae3ee3a010cb8fb5e597fb0262c219d19372d836622abc3328d8118b0caaa"
+    },
+    "la-promesse-synallagmatique-de-vente.html": {
+      "produit": "fiche-contrats-l2-s1",
+      "libelle": "Voir un extrait du chapitre 10",
+      "page": 64,
+      "sha256_pdf": "d9c547668b6f3a9198d128555174733a664ee55557a4c6c5670a1e3a1971c795",
+      "image": "assets/apercus/articles/fiche-contrats-l2-s1/d9c547668b6f-p064.webp",
+      "sha256_image": "91cc2f63ebd7fb43f0b6df3ef66cd08152ccb8f10ab927363715101574894597"
+    },
+    "la-recidive-en-droit-penal.html": {
+      "produit": "maj-penal-l2-s2",
+      "libelle": "Voir un extrait de la majeure 23",
+      "page": 79,
+      "sha256_pdf": "a81e6be77fa1645d856dfeb1828a28447f02c8295a70d88f96c1b1cc83604768",
+      "image": "assets/apercus/articles/maj-penal-l2-s2/a81e6be77fa1-p079.webp",
+      "sha256_image": "16b2bed9c1e28e0084cd71b7625f035417b52213b7893d1fa3c32df8700166b7"
+    },
+    "la-representation-en-droit-des-contrats.html": {
+      "produit": "maj-contrats-l2-s1",
+      "libelle": "Voir un extrait de la majeure 12",
+      "page": 37,
+      "sha256_pdf": "6ac7bde9efe0373548d74204dc9d16bc56fd24b8b1a0b4c6867d9d0837191307",
+      "image": "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p037.webp",
+      "sha256_image": "921d8e40c656df9cf51ac6c555cd5c49151668e36dcf7906eff82cac343e32f7"
+    },
+    "la-resolution-du-contrat.html": {
+      "produit": "cas-pratique-contrats-l2-s1",
+      "libelle": "Voir un extrait du cas pratique 10",
+      "page": 90,
+      "sha256_pdf": "75dda603053822ee1b55b9ad034423db3963fa5c03af7fa7e3c533c0f9e8e32e",
+      "image": "assets/apercus/articles/cas-pratique-contrats-l2-s1/75dda6030538-p090.webp",
+      "sha256_image": "26a8deb351568532c0cd80adba66d9dba941966852ad9c8ddaeafdbb9096748c"
+    },
+    "la-responsabilite-du-fait-d-autrui.html": {
+      "produit": "cas-pratique-obligations-l2-s2",
+      "libelle": "Voir un extrait du cas pratique 8",
+      "page": 63,
+      "sha256_pdf": "02e61bed2229666c9b5ccb6322408b9f51f5c0a39d4f59838113e18f18244545",
+      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/02e61bed2229-p063.webp",
+      "sha256_image": "86bd4ccc83b5eca6a6fc81196770c8a4c1df6e44d184b75bbfadac36f0fa6aa5"
+    },
+    "la-responsabilite-du-fait-des-choses.html": {
+      "produit": "cas-pratique-obligations-l2-s2",
+      "libelle": "Voir un extrait du cas pratique 5",
+      "page": 39,
+      "sha256_pdf": "02e61bed2229666c9b5ccb6322408b9f51f5c0a39d4f59838113e18f18244545",
+      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/02e61bed2229-p039.webp",
+      "sha256_image": "13a923285ef805499643502e2720965a2d080fd200adda6d8fcecf578b2d9a51"
+    },
+    "la-responsabilite-penale-des-personnes-morales.html": {
+      "produit": "fiche-penal-general-l1",
+      "libelle": "Voir un extrait du chapitre 14",
+      "page": 68,
+      "sha256_pdf": "fa9f84f3907afc12a6659f80145c6a0923500640fed4992282f3d196e6d2215d",
+      "image": "assets/apercus/articles/fiche-penal-general-l1/fa9f84f3907a-p068.webp",
+      "sha256_image": "67fca012a13b17f7e120c252b96d1a1602a6cbd8efb4b1f398c7c36086da2515"
+    },
+    "la-revision-de-la-constitution.html": {
+      "produit": "fiche-constit-l1-s1",
+      "libelle": "Voir un extrait du chapitre 12",
+      "page": 87,
+      "sha256_pdf": "9bb0687d6e28d73bff3f09353b1b1f93f6a710b4b8198a7bf50b8a1590114695",
+      "image": "assets/apercus/articles/fiche-constit-l1-s1/9bb0687d6e28-p087.webp",
+      "sha256_image": "d66d76f0ae321cb2215686f9e09baf3522a46c7adb95207130b714f255a07664"
+    },
+    "la-separation-des-pouvoirs.html": {
+      "produit": "dissertation-constit-l1-s1",
+      "libelle": "Voir un extrait du sujet 1",
+      "page": 4,
+      "sha256_pdf": "fb83b086dfc0c1cb69679a75159a5129b64bc6a878c6dc2c3c985dfa75f009f6",
+      "image": "assets/apercus/articles/dissertation-constit-l1-s1/fb83b086dfc0-p004.webp",
+      "sha256_image": "9e6bac1b0bc3660d8a3311277e4efe16713080f11bd5f87ccd0ae26ff2caf799"
+    },
+    "la-solidarite-entre-debiteurs.html": {
+      "produit": "citations-rgo-l3",
+      "libelle": "Voir un extrait du thème 6",
+      "page": 6,
+      "sha256_pdf": "cf22550cc938b465f312002f8b60be9e9202dce95cf324d7aebc7d366c9f59dc",
+      "image": "assets/apercus/articles/citations-rgo-l3/cf22550cc938-p006.webp",
+      "sha256_image": "0b131ae80c03f8b051771fd465e7d06ae1d5dd690abd8f8b187876ed4877c0c7"
+    },
+    "la-stipulation-pour-autrui.html": {
+      "produit": "maj-contrats-l2-s1",
+      "libelle": "Voir un extrait de la majeure 25",
+      "page": 67,
+      "sha256_pdf": "6ac7bde9efe0373548d74204dc9d16bc56fd24b8b1a0b4c6867d9d0837191307",
+      "image": "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p067.webp",
+      "sha256_image": "787de79231fb2b40adf09a4817ee6c4a4e638c5b0f10f7467725e7f9f40ba804"
+    },
+    "le-code-civil-de-1804.html": {
+      "produit": "fiche-hist-institutions-l1",
+      "libelle": "Voir un extrait du chapitre 6",
+      "page": 49,
+      "sha256_pdf": "ac29714c737aa74699c2e329b0201f9cab344ae9d84335a5c4d96f9cee77a917",
+      "image": "assets/apercus/articles/fiche-hist-institutions-l1/ac29714c737a-p049.webp",
+      "sha256_image": "d13d967b41710ee1e6e4b85f8a855ca35ec9c7cc27b7cb800698c686a8af0cdf"
+    },
+    "le-contrat-a-duree-determinee-les-cas-de-recours.html": {
+      "produit": "maj-travail-l3-s1",
+      "libelle": "Voir un extrait de la majeure 10",
+      "page": 28,
+      "sha256_pdf": "258c265d0313283dc3be3c921c8d88738ff3e3a00b58bff8cc4abd4301d2ba3b",
+      "image": "assets/apercus/articles/maj-travail-l3-s1/258c265d0313-p028.webp",
+      "sha256_image": "666850c7ef9bc71395abe9b60982f1de6fb3512b15fd3d78afab7bd6180bbb3a"
+    },
+    "le-controle-d-identite-en-procedure-penale.html": {
+      "produit": "fiche-procedure-penale-l3",
+      "libelle": "Voir un extrait du chapitre 14",
+      "page": 64,
+      "sha256_pdf": "75e4ebcb612f10e772957f2d8deb5eb729604214e8d438880670c987f2724741",
+      "image": "assets/apercus/articles/fiche-procedure-penale-l3/75e4ebcb612f-p064.webp",
+      "sha256_image": "d275279ece2fa2b1c05be1ba0a2408a2a41f484617f2c520635bb34d629bf7aa"
+    },
+    "le-droit-de-retention.html": {
+      "produit": "cas-pratique-contrats-speciaux-l3",
+      "libelle": "Voir un extrait du cas pratique 9",
+      "page": 104,
+      "sha256_pdf": "d7879367f743e3d31baf4993c8db60e384eee1e88d954e61467de88ea72529aa",
+      "image": "assets/apercus/articles/cas-pratique-contrats-speciaux-l3/d7879367f743-p104.webp",
+      "sha256_image": "ebc6cadec00b3a2f580728bb488f66be2cddcd34efb19b5ab3a13b8cfa52b498"
+    },
+    "le-harcelement-moral-au-travail.html": {
+      "produit": "cas-pratique-travail-l3",
+      "libelle": "Voir un extrait du cas pratique 10",
+      "page": 101,
+      "sha256_pdf": "c5f136e67af20333585e3a5fe95387d0080f04c681fd62802f28503c0ddc2fcb",
+      "image": "assets/apercus/articles/cas-pratique-travail-l3/c5f136e67af2-p101.webp",
+      "sha256_image": "a6dcb2c4e040992dd41d1446939de45849609d67e03eb3832b4252ce9b2ed5e9"
+    },
+    "le-principe-de-legalite-des-delits-et-des-peines.html": {
+      "produit": "cas-pratique-penal-general-l1",
+      "libelle": "Voir un extrait du cas pratique 1",
+      "page": 12,
+      "sha256_pdf": "d806fb13a9425d18b5ce869e36e82b4683a9b324975fed406329d1a4140c0b86",
+      "image": "assets/apercus/articles/cas-pratique-penal-general-l1/d806fb13a942-p012.webp",
+      "sha256_image": "5d69c4deb9beb3524d8033b58ccced802d8af278559fe60f8259a7578b052fb4"
+    },
+    "le-privilege-du-vendeur-de-fonds-de-commerce.html": {
+      "produit": "cas-pratique-commercial-l3-s1",
+      "libelle": "Voir un extrait du cas pratique 3",
+      "page": 28,
+      "sha256_pdf": "b95a900bde0c1b0beeddc20a89462fd21830fcb7f369aaf22016bcbb54243a89",
+      "image": "assets/apercus/articles/cas-pratique-commercial-l3-s1/b95a900bde0c-p028.webp",
+      "sha256_image": "12658fa5f7f150fced5806cc7152888fc740089dc0eb5ffa54e02a38b1693ecb"
+    },
+    "le-recel-en-droit-penal.html": {
+      "produit": "maj-penal-special-l3",
+      "libelle": "Voir un extrait de la majeure 14",
+      "page": 77,
+      "sha256_pdf": "ccbcf14aa03566a61a6469daef760e9c13eaa472fed78353fa3485f5f2a59a72",
+      "image": "assets/apercus/articles/maj-penal-special-l3/ccbcf14aa035-p077.webp",
+      "sha256_image": "076e420393ace1fefacd30cb214d0b1409748c08b837e87201420a2fbad27653"
+    },
+    "le-refere-administratif.html": {
+      "produit": "cas-pratique-da-l2-s2",
+      "libelle": "Voir un extrait du cas pratique 10",
+      "page": 87,
+      "sha256_pdf": "dcccd7b5abd26c4f5cb418e8bed34d33fb2a227a10e0dc298458d09c5ce88706",
+      "image": "assets/apercus/articles/cas-pratique-da-l2-s2/dcccd7b5abd2-p087.webp",
+      "sha256_image": "1a6ab80164ea39c83c3e3538971f0a66ae75fc59ea1460469d1db869c4213e55"
+    },
+    "les-clauses-abusives-dans-le-contrat.html": {
+      "produit": "cas-pratique-contrats-l2-s1",
+      "libelle": "Voir un extrait du cas pratique 10",
+      "page": 96,
+      "sha256_pdf": "75dda603053822ee1b55b9ad034423db3963fa5c03af7fa7e3c533c0f9e8e32e",
+      "image": "assets/apercus/articles/cas-pratique-contrats-l2-s1/75dda6030538-p096.webp",
+      "sha256_image": "89d8c6377e30886016dca84ad892e3b11bcf93e42253364417cf5a0884822842"
+    },
+    "les-conventions-reglementees-en-droit-des-societes.html": {
+      "produit": "fiche-societes-l3-s1",
+      "libelle": "Voir un extrait du chapitre 22",
+      "page": 89,
+      "sha256_pdf": "e1305baca01afda99cd9ab6acfecb7d072e0bcf447486646b143440eb2b32471",
+      "image": "assets/apercus/articles/fiche-societes-l3-s1/e1305baca01a-p089.webp",
+      "sha256_image": "a3f6560b929c1c437de883bfc7630ab60e70a55f391634917921b26708465e61"
+    },
+    "les-grands-principes-du-droit-budgetaire-et-la-lolf.html": {
+      "produit": "cours-fiche-finances-publiques-l2-s1",
+      "libelle": "Voir un extrait du chapitre 3",
+      "page": 26,
+      "sha256_pdf": "c344c98181ff2ce07ac92f64c7df665d2db0e5d6b0e642cc483b59f4c9373102",
+      "image": "assets/apercus/articles/cours-fiche-finances-publiques-l2-s1/c344c98181ff-p026.webp",
+      "sha256_image": "532cff58d2e950fd5a4dac5447cc47f8f6b28b27d09cad726c212b94b1fcdba7"
+    },
+    "les-modes-de-preuve-en-droit-civil.html": {
+      "produit": "cas-pratique-intro-droit-l1",
+      "libelle": "Voir un extrait du cas pratique 3",
+      "page": 31,
+      "sha256_pdf": "59c1afcc61df37a18e304da8c7e8c0f7e04e0b4c8e1d08e1c3f7ac9faf5e6b6b",
+      "image": "assets/apercus/articles/cas-pratique-intro-droit-l1/59c1afcc61df-p031.webp",
+      "sha256_image": "8baad6e2beea6b6ef33613885b1ebb1edc8aab3c0c7c750ccc8ab743b410511f"
+    },
+    "les-pouvoirs-du-president-de-la-republique.html": {
+      "produit": "dissertation-constit-l1-s2",
+      "libelle": "Voir un extrait du sujet 3",
+      "page": 18,
+      "sha256_pdf": "ee9c433aef8f5e63cf272f85f89da68ccc1097ea5addd25428eeaf085f31ead1",
+      "image": "assets/apercus/articles/dissertation-constit-l1-s2/ee9c433aef8f-p018.webp",
+      "sha256_image": "bf2d9def8cd4fbb90a6acc781b41bce63438f3691b88bba6c6a18f5a9f08f728"
+    },
+    "les-quasi-contrats-expliques.html": {
+      "produit": "maj-obligations-l2-s2",
+      "libelle": "Voir un extrait de la majeure 33",
+      "page": 71,
+      "sha256_pdf": "12e9138f4e95cc050379785496d18d65f7429eb0f3d407a05ba2b38a7d3cc912",
+      "image": "assets/apercus/articles/maj-obligations-l2-s2/12e9138f4e95-p071.webp",
+      "sha256_image": "ef86a3407f1626fd6e56e99f9a8afffefc5d23fc29a9b2ca4ea22e85331c4ccf"
+    },
+    "les-sources-du-droit.html": {
+      "produit": "dissertation-intro-droit-l1",
+      "libelle": "Voir un extrait du sujet 5",
+      "page": 27,
+      "sha256_pdf": "1dac9fc9ea167340ca24d39fdf2093c753ae0cb27afccf9e00b75a89f4e9df82",
+      "image": "assets/apercus/articles/dissertation-intro-droit-l1/1dac9fc9ea16-p027.webp",
+      "sha256_image": "bc36859507522cdfae8a0267b244dbf0063472fadb5c0c19df9cdcc9b862c181"
+    },
+    "les-vices-du-consentement.html": {
+      "produit": "cas-pratique-contrats-l2-s1",
+      "libelle": "Voir un extrait du cas pratique 6",
+      "page": 58,
+      "sha256_pdf": "75dda603053822ee1b55b9ad034423db3963fa5c03af7fa7e3c533c0f9e8e32e",
+      "image": "assets/apercus/articles/cas-pratique-contrats-l2-s1/75dda6030538-p058.webp",
+      "sha256_image": "1973c4df77ae440169feef365e6a6271c95da6d58803c5f6d09d7e35f2527e38"
+    },
+    "loi-badinter-accident-circulation.html": {
+      "produit": "maj-obligations-l2-s2",
+      "libelle": "Voir un extrait de la majeure 28",
+      "page": 59,
+      "sha256_pdf": "12e9138f4e95cc050379785496d18d65f7429eb0f3d407a05ba2b38a7d3cc912",
+      "image": "assets/apercus/articles/maj-obligations-l2-s2/12e9138f4e95-p059.webp",
+      "sha256_image": "2450d6a449c87b628d2c17a975dc97d0db20859f49ffd32c02070f643bdf37f9"
+    },
+    "methode-cas-pratique.html": {
+      "produit": "cas-pratique-obligations-l2-s2",
+      "libelle": "Voir un extrait du cas pratique 1",
+      "page": 6,
+      "sha256_pdf": "02e61bed2229666c9b5ccb6322408b9f51f5c0a39d4f59838113e18f18244545",
+      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/02e61bed2229-p006.webp",
+      "sha256_image": "3a6201a2e331cb21beda4fc127c228b405061840b105280f3da94c281398f8cb"
+    },
+    "methode-commentaire-arret-compare.html": {
+      "produit": "commentaire-arret-contrats-l2-s1",
+      "libelle": "Voir un extrait du commentaire 3",
+      "page": 32,
+      "sha256_pdf": "850b1f3be048f945ba816279d10f1a23c13be83b69fcbc71f974e19652919f9e",
+      "image": "assets/apercus/articles/commentaire-arret-contrats-l2-s1/850b1f3be048-p032.webp",
+      "sha256_image": "efa56d917a8995eadffed50c9763ca57c6ac3996b7469e70f36f34ccb90bd93f"
+    },
+    "methode-commentaire-arret.html": {
+      "produit": "commentaire-arret-contrats-l2-s1",
+      "libelle": "Voir un extrait du commentaire 1",
+      "page": 9,
+      "sha256_pdf": "850b1f3be048f945ba816279d10f1a23c13be83b69fcbc71f974e19652919f9e",
+      "image": "assets/apercus/articles/commentaire-arret-contrats-l2-s1/850b1f3be048-p009.webp",
+      "sha256_image": "a7758b6be2a1de1b4737bae859c701cad219894e45cf825c2c357ef4752d16b7"
+    },
+    "methode-dissertation-juridique.html": {
+      "produit": "dissertation-intro-droit-l1",
+      "libelle": "Voir un extrait du sujet 5",
+      "page": 27,
+      "sha256_pdf": "1dac9fc9ea167340ca24d39fdf2093c753ae0cb27afccf9e00b75a89f4e9df82",
+      "image": "assets/apercus/articles/dissertation-intro-droit-l1/1dac9fc9ea16-p027.webp",
+      "sha256_image": "bc36859507522cdfae8a0267b244dbf0063472fadb5c0c19df9cdcc9b862c181"
+    },
+    "methode-fiche-arret.html": {
+      "produit": "fiche-arret-intro-droit-l1",
+      "libelle": "Voir un extrait de la fiche d’arrêt Clément-Bayard",
+      "page": 9,
+      "sha256_pdf": "1139f065f06327a1f7cf98fa556a17eaa0ef4f28c267484b715e002fd7b20b81",
+      "image": "assets/apercus/articles/fiche-arret-intro-droit-l1/1139f065f063-p009.webp",
+      "sha256_image": "79d593ae72f9032276a6eb6b6f8bf5fad021303254d3bcdbeebbe3414d872a2a"
+    },
+    "methode-fiche-de-revision-droit.html": {
+      "produit": "fiche-contrats-l2-s1",
+      "libelle": "Voir un extrait du chapitre 1",
+      "page": 8,
+      "sha256_pdf": "d9c547668b6f3a9198d128555174733a664ee55557a4c6c5670a1e3a1971c795",
+      "image": "assets/apercus/articles/fiche-contrats-l2-s1/d9c547668b6f-p008.webp",
+      "sha256_image": "ae6bc597765e854fb630eead8d41f1531b2f379dc5c04fc3dc198b7e24254b1f"
+    },
+    "notion-service-public-droit-administratif.html": {
+      "produit": "cas-pratique-da-l2-s1",
+      "libelle": "Voir un extrait du cas pratique 8",
+      "page": 95,
+      "sha256_pdf": "14224f912c2f98ff5dc9161ec39ef5bc17e8b6cb06490f46bac5fef1f3a00178",
+      "image": "assets/apercus/articles/cas-pratique-da-l2-s1/14224f912c2f-p095.webp",
+      "sha256_image": "7dc99f6b44aebbe79aa5dd4802bd447118a9a67deaadb575536639efc13cd78d"
+    },
+    "obligation-de-moyen-et-de-resultat.html": {
+      "produit": "fiche-contrats-l2-s1",
+      "libelle": "Voir un extrait du chapitre 26",
+      "page": 168,
+      "sha256_pdf": "d9c547668b6f3a9198d128555174733a664ee55557a4c6c5670a1e3a1971c795",
+      "image": "assets/apercus/articles/fiche-contrats-l2-s1/d9c547668b6f-p168.webp",
+      "sha256_image": "fafc5c771878ba6be895b0b1c1c47ad18a0983f4e903212ffd6d33b6826a0fad"
+    },
+    "phrase-d-accroche-en-droit.html": {
+      "produit": "dissertation-intro-droit-l1",
+      "libelle": "Voir un extrait du sujet 2",
+      "page": 11,
+      "sha256_pdf": "1dac9fc9ea167340ca24d39fdf2093c753ae0cb27afccf9e00b75a89f4e9df82",
+      "image": "assets/apercus/articles/dissertation-intro-droit-l1/1dac9fc9ea16-p011.webp",
+      "sha256_image": "aad863adf0a09617a92a28c0d533e3750c38c962c56d6e13d601aab583d46023"
+    },
+    "possession-detention-precaire-droit-des-biens.html": {
+      "produit": "fiche-biens-l2",
+      "libelle": "Voir un extrait du chapitre 5",
+      "page": 28,
+      "sha256_pdf": "76d89550f604733a552cfc04b5e31e42ad50dfd6d18089835510c4ac6dcad58a",
+      "image": "assets/apercus/articles/fiche-biens-l2/76d89550f604-p028.webp",
+      "sha256_image": "7ac2a610897a4f01ffcb717df6c7cd06dc645aa4a5f7b0cb0a178a81c053f63c"
+    },
+    "prestation-compensatoire-divorce.html": {
+      "produit": "cas-pratique-famille-l1-s2",
+      "libelle": "Voir un extrait du cas pratique 9",
+      "page": 66,
+      "sha256_pdf": "287a07a1a7a3a9d0cbfe40c63c90bd715c6b70efb02bf972629018ab6d9ccd7e",
+      "image": "assets/apercus/articles/cas-pratique-famille-l1-s2/287a07a1a7a3-p066.webp",
+      "sha256_image": "f0215a8f2ac5b60ce5244b898fb86a548ce41ecd9e9015a6317c70e2746f0a62"
+    },
+    "promesse-unilaterale-de-vente-article-1124.html": {
+      "produit": "cas-pratique-contrats-l2-s1",
+      "libelle": "Voir un extrait du cas pratique 3",
+      "page": 24,
+      "sha256_pdf": "75dda603053822ee1b55b9ad034423db3963fa5c03af7fa7e3c533c0f9e8e32e",
+      "image": "assets/apercus/articles/cas-pratique-contrats-l2-s1/75dda6030538-p024.webp",
+      "sha256_image": "9fae75a1d7fef12d8e72cd2efd6791e5c9a74ff5e9905e1482a02ce279899c3f"
+    },
+    "qcm-droit-penal-general-l2-corrige.html": {
+      "produit": "cas-pratique-penal-general-l1",
+      "libelle": "Voir un extrait du cas pratique 5",
+      "page": 50,
+      "sha256_pdf": "d806fb13a9425d18b5ce869e36e82b4683a9b324975fed406329d1a4140c0b86",
+      "image": "assets/apercus/articles/cas-pratique-penal-general-l1/d806fb13a942-p050.webp",
+      "sha256_image": "91729835103b2c4eb6501adb4f5cab7ff50b79e26d11895691a723296bd4ca06"
+    },
+    "qpc-question-prioritaire-de-constitutionnalite.html": {
+      "produit": "fiche-constit-l1-s2",
+      "libelle": "Voir un extrait du chapitre 21",
+      "page": 99,
+      "sha256_pdf": "15fe693909410af908ef566d52f6fd0eb829d52cf35e21552e3eb986321c016b",
+      "image": "assets/apercus/articles/fiche-constit-l1-s2/15fe69390941-p099.webp",
+      "sha256_image": "4ba891667ed40f9ebbd3ad749129d265c98dd49c9ae05e0df9114f1f422bd5eb"
+    },
+    "question-de-droit-exemple.html": {
+      "produit": "fiche-arret-intro-droit-l1",
+      "libelle": "Voir un extrait de la fiche d’arrêt Café Jacques Vabre",
+      "page": 14,
+      "sha256_pdf": "1139f065f06327a1f7cf98fa556a17eaa0ef4f28c267484b715e002fd7b20b81",
+      "image": "assets/apercus/articles/fiche-arret-intro-droit-l1/1139f065f063-p014.webp",
+      "sha256_image": "89692c74df985eae054dc6cde24b7aba2fd26d7e89acfea7f5a705c694ed56a1"
+    },
+    "recours-exces-de-pouvoir-droit-administratif.html": {
+      "produit": "fiche-da-l2-s2",
+      "libelle": "Voir un extrait du chapitre 22",
+      "page": 98,
+      "sha256_pdf": "b4d973af76cf0434f4e473c75c773ace372e1a9cbb48beb3b185ad4885bb16c7",
+      "image": "assets/apercus/articles/fiche-da-l2-s2/b4d973af76cf-p098.webp",
+      "sha256_image": "cf46076bd4069001a8387d522bfbdca3ecb09c8b8162123d5a84f4a3c86082ee"
+    },
+    "reforme-droit-contrats-2016.html": {
+      "produit": "fiche-contrats-l2-s1",
+      "libelle": "Voir un extrait du chapitre 4",
+      "page": 26,
+      "sha256_pdf": "d9c547668b6f3a9198d128555174733a664ee55557a4c6c5670a1e3a1971c795",
+      "image": "assets/apercus/articles/fiche-contrats-l2-s1/d9c547668b6f-p026.webp",
+      "sha256_image": "706c9be23098815405dec8911e2b88824ad9e6ace4b7c324e0bc6a7a568dbba9"
+    },
+    "responsabilite-civile-l2.html": {
+      "produit": "cas-pratique-obligations-l2-s2",
+      "libelle": "Voir un extrait du cas pratique 5",
+      "page": 39,
+      "sha256_pdf": "02e61bed2229666c9b5ccb6322408b9f51f5c0a39d4f59838113e18f18244545",
+      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/02e61bed2229-p039.webp",
+      "sha256_image": "13a923285ef805499643502e2720965a2d080fd200adda6d8fcecf578b2d9a51"
+    },
+    "responsabilite-commettants-du-fait-de-leurs-preposes.html": {
+      "produit": "cas-pratique-obligations-l2-s2",
+      "libelle": "Voir un extrait du cas pratique 9",
+      "page": 68,
+      "sha256_pdf": "02e61bed2229666c9b5ccb6322408b9f51f5c0a39d4f59838113e18f18244545",
+      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/02e61bed2229-p068.webp",
+      "sha256_image": "df660a236b5ae7b4ad041e2c4bd787a72e7048864261ebbde39470e406dc1e24"
+    },
+    "responsabilite-sans-faute-droit-administratif.html": {
+      "produit": "cas-pratique-da-l2-s2",
+      "libelle": "Voir un extrait du cas pratique 2",
+      "page": 16,
+      "sha256_pdf": "dcccd7b5abd26c4f5cb418e8bed34d33fb2a227a10e0dc298458d09c5ce88706",
+      "image": "assets/apercus/articles/cas-pratique-da-l2-s2/dcccd7b5abd2-p016.webp",
+      "sha256_image": "a68d4b24f6958094e533d329aacb39111a1ba70665731fcef538ac2f05e751f1"
+    },
+    "servitude-continue-discontinue-apparente.html": {
+      "produit": "fiche-biens-l2",
+      "libelle": "Voir un extrait du chapitre 17",
+      "page": 100,
+      "sha256_pdf": "76d89550f604733a552cfc04b5e31e42ad50dfd6d18089835510c4ac6dcad58a",
+      "image": "assets/apercus/articles/fiche-biens-l2/76d89550f604-p100.webp",
+      "sha256_image": "b108223afabdc1efe7c97552e18babfc2dec15d86edf8606b4a7441bd7de4e50"
+    },
+    "sujets-droit-constitutionnel-l1.html": {
+      "produit": "dissertation-constit-l1-s1",
+      "libelle": "Voir un extrait du sujet 5",
+      "page": 34,
+      "sha256_pdf": "fb83b086dfc0c1cb69679a75159a5129b64bc6a878c6dc2c3c985dfa75f009f6",
+      "image": "assets/apercus/articles/dissertation-constit-l1-s1/fb83b086dfc0-p034.webp",
+      "sha256_image": "59505480964df55d2a73c9b2bbe1702bd5c621f33f176b8e8bda4bbf13422e38"
+    },
+    "sujets-droit-de-la-famille-l1.html": {
+      "produit": "cas-pratique-famille-l1-s2",
+      "libelle": "Voir un extrait du cas pratique 2",
+      "page": 15,
+      "sha256_pdf": "287a07a1a7a3a9d0cbfe40c63c90bd715c6b70efb02bf972629018ab6d9ccd7e",
+      "image": "assets/apercus/articles/cas-pratique-famille-l1-s2/287a07a1a7a3-p015.webp",
+      "sha256_image": "ebd82c1b7291a71bdb50b9dda09ee6ba9aa9bf39281831aee610ec5c3a491a19"
+    },
+    "sujets-droit-des-biens-l2.html": {
+      "produit": "cas-pratique-biens-l2",
+      "libelle": "Voir un extrait du cas pratique 1",
+      "page": 7,
+      "sha256_pdf": "7e3d63fcde9ddaee00fa911d8d3891a1c6c6d9bbc02e2e5ca451b03a5bf2b47f",
+      "image": "assets/apercus/articles/cas-pratique-biens-l2/7e3d63fcde9d-p007.webp",
+      "sha256_image": "dda295343167a71ce54a2243bc63912f3eccd40a8c98c2cb5b9813c2dc612f5d"
+    },
+    "sujets-droit-des-contrats-l2.html": {
+      "produit": "cas-pratique-contrats-l2-s1",
+      "libelle": "Voir un extrait du cas pratique 7",
+      "page": 64,
+      "sha256_pdf": "75dda603053822ee1b55b9ad034423db3963fa5c03af7fa7e3c533c0f9e8e32e",
+      "image": "assets/apercus/articles/cas-pratique-contrats-l2-s1/75dda6030538-p064.webp",
+      "sha256_image": "6e245b88314e2328fc89a6dae6a090c7252381bb6dd3887d1bf5c3d05ed65c02"
+    },
+    "sujets-droit-des-personnes-l1.html": {
+      "produit": "cas-pratique-personnes-l1",
+      "libelle": "Voir un extrait du cas pratique 9",
+      "page": 86,
+      "sha256_pdf": "40ebddd7ab6ca2c8c4c439691e5af730edae5f419e19a79be7068f05482f1fff",
+      "image": "assets/apercus/articles/cas-pratique-personnes-l1/40ebddd7ab6c-p086.webp",
+      "sha256_image": "ce3a421be279c205244fcfda867f616eea5c01bef76977ecbc1aedd793573d3f"
+    },
+    "sujets-droit-des-societes-l3.html": {
+      "produit": "cas-pratique-societes-l3",
+      "libelle": "Voir un extrait du cas pratique 3",
+      "page": 26,
+      "sha256_pdf": "5631082c37044e4a55e72560d12d9d0e8d2e7cea8ec0f13638e32368df0a7e84",
+      "image": "assets/apercus/articles/cas-pratique-societes-l3/5631082c3704-p026.webp",
+      "sha256_image": "af64ee244ce2b9745df78b3b4f3c2a4c90c9f86510d727bf56d9ad48cc9a2634"
+    },
+    "sujets-droit-du-travail-l3.html": {
+      "produit": "cas-pratique-travail-l3",
+      "libelle": "Voir un extrait du cas pratique 1",
+      "page": 6,
+      "sha256_pdf": "c5f136e67af20333585e3a5fe95387d0080f04c681fd62802f28503c0ddc2fcb",
+      "image": "assets/apercus/articles/cas-pratique-travail-l3/c5f136e67af2-p006.webp",
+      "sha256_image": "a2da32fbaa2f9bfb7474fe79ab7dd6834b6c205c9f497b3e5017ba6eaf939f76"
+    },
+    "sujets-droit-penal-general-l2.html": {
+      "produit": "cas-pratique-penal-general-l1",
+      "libelle": "Voir un extrait du cas pratique 5",
+      "page": 50,
+      "sha256_pdf": "d806fb13a9425d18b5ce869e36e82b4683a9b324975fed406329d1a4140c0b86",
+      "image": "assets/apercus/articles/cas-pratique-penal-general-l1/d806fb13a942-p050.webp",
+      "sha256_image": "91729835103b2c4eb6501adb4f5cab7ff50b79e26d11895691a723296bd4ca06"
+    },
+    "sujets-droit-penal-l2.html": {
+      "produit": "cas-pratique-penal-l2-s1",
+      "libelle": "Voir un extrait du cas pratique 8",
+      "page": 83,
+      "sha256_pdf": "fd6e56c36afe3e0e1b395652b49d1aed14d3441544ecd9234ba84e55cd6f5c7f",
+      "image": "assets/apercus/articles/cas-pratique-penal-l2-s1/fd6e56c36afe-p083.webp",
+      "sha256_image": "e75ce1776fe8c21b43d1d740ff355b07b59912d87283cf524b3799d1c7bcae3b"
+    },
+    "sujets-histoire-des-institutions-l1.html": {
+      "produit": "dissertation-hist-institutions-l1",
+      "libelle": "Voir un extrait du sujet 5",
+      "page": 36,
+      "sha256_pdf": "e251dc7bd08537abfc54ae10b38f885e50369497c17f40abdba40ee4d6a2333b",
+      "image": "assets/apercus/articles/dissertation-hist-institutions-l1/e251dc7bd085-p036.webp",
+      "sha256_image": "4ce1305310fc5c3111fde837c5a02704c66af35beb9145d39e21d8bee23ffc49"
+    },
+    "sujets-histoire-du-droit-l1.html": {
+      "produit": "dissertation-hist-droit-l1",
+      "libelle": "Voir un extrait du sujet 1",
+      "page": 4,
+      "sha256_pdf": "d7774bb0176a5f0b3e7f5b613f41484c01b23e3147547616d856a9d4fff9642f",
+      "image": "assets/apercus/articles/dissertation-hist-droit-l1/d7774bb0176a-p004.webp",
+      "sha256_image": "f05d51d2678373f62bafdb7d9fe1fbaf2addd6a74f0dae1ef86abfa958ba3086"
+    },
+    "sujets-introduction-au-droit-l1.html": {
+      "produit": "dissertation-intro-droit-l1",
+      "libelle": "Voir un extrait du sujet 10",
+      "page": 56,
+      "sha256_pdf": "1dac9fc9ea167340ca24d39fdf2093c753ae0cb27afccf9e00b75a89f4e9df82",
+      "image": "assets/apercus/articles/dissertation-intro-droit-l1/1dac9fc9ea16-p056.webp",
+      "sha256_image": "e27a64441d0d3c73738576b85da0aad4f48a5f71259cd6d8198c769d8dd8c3d4"
+    },
+    "sujets-relations-internationales-l1.html": {
+      "produit": "fiche-relations-internationales-l1",
+      "libelle": "Voir un extrait du chapitre 10",
+      "page": 70,
+      "sha256_pdf": "c75b452b407ae3a652e2ac898ff591bdbc512c5d6740c68c1d35d45f1dcb793d",
+      "image": "assets/apercus/articles/fiche-relations-internationales-l1/c75b452b407a-p070.webp",
+      "sha256_image": "d8e0ccaf94976583beab37f54737009a49b8853bcbed546a1f78f8ab4869b854"
+    },
+    "sujets-responsabilite-civile-l2.html": {
+      "produit": "cas-pratique-obligations-l2-s2",
+      "libelle": "Voir un extrait du cas pratique 8",
+      "page": 63,
+      "sha256_pdf": "02e61bed2229666c9b5ccb6322408b9f51f5c0a39d4f59838113e18f18244545",
+      "image": "assets/apercus/articles/cas-pratique-obligations-l2-s2/02e61bed2229-p063.webp",
+      "sha256_image": "86bd4ccc83b5eca6a6fc81196770c8a4c1df6e44d184b75bbfadac36f0fa6aa5"
+    },
+    "syllogisme-juridique.html": {
+      "produit": "cas-pratique-intro-droit-l1",
+      "libelle": "Voir un extrait du cas pratique 2",
+      "page": 16,
+      "sha256_pdf": "59c1afcc61df37a18e304da8c7e8c0f7e04e0b4c8e1d08e1c3f7ac9faf5e6b6b",
+      "image": "assets/apercus/articles/cas-pratique-intro-droit-l1/59c1afcc61df-p016.webp",
+      "sha256_image": "0d856216b7107eccf15d177198834c2038abffa115a198a42b7e786efd5a3074"
+    },
+    "tableau-grands-arrets-droit-administratif-l2.html": {
+      "produit": "fiche-arret-administratif",
+      "libelle": "Voir un extrait de la fiche d’arrêt Blanco",
+      "page": 4,
+      "sha256_pdf": "8e79ac3bd27f8add2f7e68c976602a630234a7fa35a833fb3baaa4143364f0c0",
+      "image": "assets/apercus/articles/fiche-arret-administratif/8e79ac3bd27f-p004.webp",
+      "sha256_image": "9ce3a0d541bc8101390504986923e51c57269923ea07c94bff0b9105595dda07"
+    },
+    "td-droit-administratif-l2-corrige.html": {
+      "produit": "commentaire-arret-da-l2-s2",
+      "libelle": "Voir un extrait du commentaire 1",
+      "page": 9,
+      "sha256_pdf": "91e0356c1fdb043ea5e45b505a772d2f400a77b214e6e6aebfd801f4e2163e5e",
+      "image": "assets/apercus/articles/commentaire-arret-da-l2-s2/91e0356c1fdb-p009.webp",
+      "sha256_image": "610f2316b55ff029c9681b936b02174a1b453d61f9b6febeed5a4ad00f4a3242"
+    },
+    "td-droit-constitutionnel-l1-corrige.html": {
+      "produit": "dissertation-constit-l1-s2",
+      "libelle": "Voir un extrait du sujet 5",
+      "page": 32,
+      "sha256_pdf": "ee9c433aef8f5e63cf272f85f89da68ccc1097ea5addd25428eeaf085f31ead1",
+      "image": "assets/apercus/articles/dissertation-constit-l1-s2/ee9c433aef8f-p032.webp",
+      "sha256_image": "31a559c4e5f9d2cb417b9ff91b0d7665220e534e9c42d17681d88878a2247251"
     }
   },
   "produits": {
@@ -4299,21 +6671,21 @@
       }
     },
     "maj-da-l2-s1": {
-      "sha256": "08f49d05ba0b6591e2648e88adfccf293553fbc48e4a4f8a43ffd44757931d0a",
+      "sha256": "de85d02a4f5c56af5fa63cf8a942622eef3f18d69af6433836bf978feaf343de",
       "pages_pdf": 263,
       "famille": "majeures",
       "fichier_pdf": "maj-da-l2-s1.pdf",
       "images": [
-        "assets/apercus/2026-12-12/maj-da-l2-s1/08f49d05ba0b-p002.webp",
-        "assets/apercus/2026-12-12/maj-da-l2-s1/08f49d05ba0b-p003.webp",
-        "assets/apercus/2026-12-12/maj-da-l2-s1/08f49d05ba0b-p004.webp",
-        "assets/apercus/2026-12-12/maj-da-l2-s1/08f49d05ba0b-p026.webp"
+        "assets/apercus/articles/maj-da-l2-s1/de85d02a4f5c-p002.webp",
+        "assets/apercus/articles/maj-da-l2-s1/de85d02a4f5c-p003.webp",
+        "assets/apercus/articles/maj-da-l2-s1/de85d02a4f5c-p004.webp",
+        "assets/apercus/articles/maj-da-l2-s1/de85d02a4f5c-p070.webp"
       ],
       "pages_images": [
         2,
         3,
         4,
-        26
+        70
       ],
       "variantes": [
         {
@@ -4326,13 +6698,13 @@
             2,
             3,
             4,
-            66
+            70
           ],
           "images": [
-            "assets/apercus/2026-11-28/maj-da-l2-s1/5426b80d767e-p002.webp",
-            "assets/apercus/2026-11-28/maj-da-l2-s1/5426b80d767e-p003.webp",
-            "assets/apercus/2026-11-28/maj-da-l2-s1/5426b80d767e-p004.webp",
-            "assets/apercus/2026-11-28/maj-da-l2-s1/5426b80d767e-p066.webp"
+            "assets/apercus/articles/maj-da-l2-s1/de85d02a4f5c-p002.webp",
+            "assets/apercus/articles/maj-da-l2-s1/de85d02a4f5c-p003.webp",
+            "assets/apercus/articles/maj-da-l2-s1/de85d02a4f5c-p004.webp",
+            "assets/apercus/articles/maj-da-l2-s1/de85d02a4f5c-p070.webp"
           ],
           "versions_precedentes": [
             [
@@ -4401,39 +6773,51 @@
               "assets/apercus/finition-20261120/maj-da-l2-s1/69eba682a15d-p003.webp",
               "assets/apercus/finition-20261120/maj-da-l2-s1/69eba682a15d-p004.webp",
               "assets/apercus/finition-20261120/maj-da-l2-s1/69eba682a15d-p012.webp"
+            ],
+            [
+              "assets/apercus/2026-11-28/maj-da-l2-s1/5426b80d767e-p002.webp",
+              "assets/apercus/2026-11-28/maj-da-l2-s1/5426b80d767e-p003.webp",
+              "assets/apercus/2026-11-28/maj-da-l2-s1/5426b80d767e-p004.webp",
+              "assets/apercus/2026-11-28/maj-da-l2-s1/5426b80d767e-p066.webp"
+            ],
+            [
+              "assets/apercus/2026-12-12/maj-da-l2-s1/08f49d05ba0b-p002.webp",
+              "assets/apercus/2026-12-12/maj-da-l2-s1/08f49d05ba0b-p003.webp",
+              "assets/apercus/2026-12-12/maj-da-l2-s1/08f49d05ba0b-p004.webp",
+              "assets/apercus/2026-12-12/maj-da-l2-s1/08f49d05ba0b-p026.webp"
             ]
           ]
         }
       ],
       "majeures": 70,
       "preuves_images": {
-        "assets/apercus/2026-11-28/maj-da-l2-s1/5426b80d767e-p002.webp": {
+        "assets/apercus/articles/maj-da-l2-s1/de85d02a4f5c-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "b4d346b78335550307b00d2187e9aba3740aa20ced3fd14ed96edd9a03ee54ed",
+          "sha256_image": "4e7ae2763580955e7f11444ed935a4574473c950c806c1d260220e1cd0ad56fe",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/2026-11-28/maj-da-l2-s1/5426b80d767e-p003.webp": {
+        "assets/apercus/articles/maj-da-l2-s1/de85d02a4f5c-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "9e61dc6281e4a909c1cf57911304ce7f71d435d05247c91ffb8dab22e4d24bec",
+          "sha256_image": "f39af34142e62de502a39d612aa10d73cf2be7c5978663a1c9b1e74b6e4ba94c",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/2026-11-28/maj-da-l2-s1/5426b80d767e-p004.webp": {
+        "assets/apercus/articles/maj-da-l2-s1/de85d02a4f5c-p004.webp": {
           "page_pdf": 4,
-          "sha256_image": "4c33c05668d614559a43f8837fb840fd02d903a284e7f6ead26effa4f62a5f3c",
+          "sha256_image": "1fc4cd5554cc839fbf4015b9e507666370f006b2349273e93a00569c1d4be4c2",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/2026-11-28/maj-da-l2-s1/5426b80d767e-p066.webp": {
-          "page_pdf": 66,
-          "sha256_image": "04ec4d869de4f26200cb4aa4a589609b0dd8a603bba8baa5262dbebb167868ab",
+        "assets/apercus/articles/maj-da-l2-s1/de85d02a4f5c-p070.webp": {
+          "page_pdf": 70,
+          "sha256_image": "3727c3f7eb5266adc7a2f337d4085d7d0d0d9097fb3a246c2992d95606a9b444",
           "dimensions": [
             1429,
             2021
@@ -4592,15 +6976,15 @@
       }
     },
     "maj-contrats-l2-s1": {
-      "sha256": "4f8db6519cec970a0975bd88dac6b0e7bf948c3faf344b09eef8c6f17af96c18",
+      "sha256": "6ac7bde9efe0373548d74204dc9d16bc56fd24b8b1a0b4c6867d9d0837191307",
       "pages_pdf": 91,
       "famille": "majeures",
       "fichier_pdf": "maj-contrats-l2-s1.pdf",
       "images": [
-        "assets/apercus/2026-12-28/maj-contrats-l2-s1/4f8db6519cec-p002.webp",
-        "assets/apercus/2026-12-28/maj-contrats-l2-s1/4f8db6519cec-p003.webp",
-        "assets/apercus/2026-12-28/maj-contrats-l2-s1/4f8db6519cec-p018.webp",
-        "assets/apercus/2026-12-28/maj-contrats-l2-s1/4f8db6519cec-p011.webp"
+        "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p002.webp",
+        "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p003.webp",
+        "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p018.webp",
+        "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p011.webp"
       ],
       "pages_images": [
         2,
@@ -4622,10 +7006,10 @@
             11
           ],
           "images": [
-            "assets/apercus/2026-12-28/maj-contrats-l2-s1/4f8db6519cec-p002.webp",
-            "assets/apercus/2026-12-28/maj-contrats-l2-s1/4f8db6519cec-p003.webp",
-            "assets/apercus/2026-12-28/maj-contrats-l2-s1/4f8db6519cec-p018.webp",
-            "assets/apercus/2026-12-28/maj-contrats-l2-s1/4f8db6519cec-p011.webp"
+            "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p002.webp",
+            "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p003.webp",
+            "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p018.webp",
+            "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p011.webp"
           ],
           "versions_precedentes": [
             [
@@ -4726,39 +7110,51 @@
               "assets/apercus/2026-12-15/maj-contrats-l2-s1/878ef438f6ba-p003.webp",
               "assets/apercus/2026-12-15/maj-contrats-l2-s1/878ef438f6ba-p018.webp",
               "assets/apercus/2026-12-15/maj-contrats-l2-s1/878ef438f6ba-p011.webp"
+            ],
+            [
+              "assets/apercus/2026-12-28/maj-contrats-l2-s1/4f8db6519cec-p002.webp",
+              "assets/apercus/2026-12-28/maj-contrats-l2-s1/4f8db6519cec-p003.webp",
+              "assets/apercus/2026-12-28/maj-contrats-l2-s1/4f8db6519cec-p018.webp",
+              "assets/apercus/2026-12-28/maj-contrats-l2-s1/4f8db6519cec-p011.webp"
+            ],
+            [
+              "assets/apercus/2026-12-10/maj-contrats-l2-s1/143640bffe04-p002.webp",
+              "assets/apercus/2026-11-27/maj-contrats-l2-s1/dbc1ada59b04-p003.webp",
+              "assets/apercus/2026-11-27/maj-contrats-l2-s1/dbc1ada59b04-p018.webp",
+              "assets/apercus/2026-11-27/maj-contrats-l2-s1/dbc1ada59b04-p011.webp"
             ]
           ]
         }
       ],
-      "majeures": 26,
+      "majeures": 34,
       "preuves_images": {
-        "assets/apercus/2026-12-28/maj-contrats-l2-s1/4f8db6519cec-p002.webp": {
+        "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "1c7d09d2d3d788171580c13271f112e9797ea239381b0a84026be743ba1b52d8",
+          "sha256_image": "47b0c8cd750bbb253aa1f237299bbae65e1c5cca62d7b9b316d7aaa5a32b251d",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/2026-12-28/maj-contrats-l2-s1/4f8db6519cec-p003.webp": {
+        "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "fe11d860bc7b4cf4238b5805455815a590b914e284a7121be8e70f62a5944822",
+          "sha256_image": "c82235a54ccb265c0a39adc687f60b2874d29c0f08cdb7296f70cb54b09380ec",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/2026-12-28/maj-contrats-l2-s1/4f8db6519cec-p018.webp": {
+        "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p018.webp": {
           "page_pdf": 18,
-          "sha256_image": "b29dda9263a7ae615b68e4787dc3f9a095e7621a634c78bae756d79f059eb6b6",
+          "sha256_image": "3ffad6fb5e6f9781998a95a2b35d49391e94196c9e44ba3700bf248639308e4a",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/2026-12-28/maj-contrats-l2-s1/4f8db6519cec-p011.webp": {
+        "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p011.webp": {
           "page_pdf": 11,
-          "sha256_image": "e8fb890ad4ff8994b1ce59563a6d62e00f52ed46f534547e53472f4850ab8386",
+          "sha256_image": "e0f10dcc52e7baca6f8490716c47e30fa31ae2d83dae62917d556f9e88466dda",
           "dimensions": [
             1429,
             2021
