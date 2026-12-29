@@ -19,7 +19,8 @@ test('l’accueil publié s’affiche sans attendre une feuille de style ni une 
   const entete = page.slice(0, page.indexOf('</head>')).replace(/<noscript>[\s\S]*?<\/noscript>/g, '');
   const liens = entete.match(/<link rel="stylesheet"[^>]*>/g);
   assert.ok(liens.length >= 8);
-  assert.ok(liens.every(lien => lien.includes('media="print" onload=')));
+  assert.ok(liens.every(lien => /data-css-suite="[^"]+" media="print" onload=/.test(lien) && !/\shref=/.test(lien)));
+  assert.match(entete, /l\.href=l\.dataset\.cssSuite/);
   assert.doesNotMatch(entete, /fonts\.googleapis\.com/);
   assert.match(entete, /<style data-css-accueil>[^<]*\.choix-annee__ligne/);
   assert.equal(page.slice(page.indexOf('</head>')), accueil.slice(accueil.indexOf('</head>')));

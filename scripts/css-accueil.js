@@ -101,10 +101,13 @@ function integrerCssAccueil(html, racine) {
 
   // L'ordre d'origine est conservé, styles de la page compris, pour que la cascade donne le même rendu.
   const completes = feuilles.map(({ lien, style }) => lien
-    ? '  <link rel="stylesheet" href="' + lien + '" media="print" onload="this.media=\'all\'">\n'
+    ? '  <link rel="stylesheet" data-css-suite="' + lien + '" media="print" onload="this.media=\'all\'">\n'
     : '  <style>' + style + '</style>\n').join('');
   const secours = '  <noscript>' + feuilles.filter(f => f.lien).map(f => '<link rel="stylesheet" href="' + f.lien + '">').join('') + '</noscript>\n';
-  return entete + '  <style data-css-accueil>' + integre + '</style>\n' + completes + secours + html.slice(finEntete);
+  // Les feuilles complètes partent après l'affichage, pour laisser le réseau au titre et à l'image principale.
+  const suite = "  <script>document.addEventListener('DOMContentLoaded',function(){requestAnimationFrame(function(){setTimeout(function(){"
+    + "document.querySelectorAll('link[data-css-suite]').forEach(function(l){l.href=l.dataset.cssSuite})})})})</script>\n";
+  return entete + '  <style data-css-accueil>' + integre + '</style>\n' + completes + suite + secours + html.slice(finEntete);
 }
 
 module.exports = { PAGES, integrerCssAccueil, filtrer, comprimer };
