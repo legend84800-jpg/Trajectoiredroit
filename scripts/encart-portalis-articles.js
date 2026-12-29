@@ -1,4 +1,4 @@
-const { FORMULES, LIMITES } = require('../api/_portalis-config');
+const { FORMULES } = require('../api/_portalis-config');
 
 const formatEuro = new Intl.NumberFormat('fr-FR', {
   style: 'currency',
@@ -41,7 +41,6 @@ const encart = `
       <div class="portalis-article__offres">${cartes}
       </div>
       <div class="portalis-article__bas">
-        <p><strong>${LIMITES.reponses} réponses</strong> par mois dans chaque formule</p>
         <a class="portalis-article__abonnement" href="/exodroit.html?formule=pro#choix" data-tjd-portalis-formule="pro">S’abonner à ExoDroit IA · ${prixMensuel('pro')} par mois</a>
       </div>
     </section>

@@ -251,7 +251,6 @@
 .plans .plan .price span { color: #e2ebfa; }
 .plans .plan .plan-description { min-height: 0; margin: 0 0 16px; color: #eef4fe; }
 .plans .plan-description strong { color: var(--plan-accent); white-space: nowrap; }
-.formules-volume { margin: 12px 0 0; color: var(--muted); }
 
 .plans .plan .button { position: static; border-color: #f9dfa8; background: #f9dfa8; color: #18294b; }
 .plans .plan .button:not(:disabled)::after { position: absolute; inset: 0; border-radius: 9px; content: ""; }

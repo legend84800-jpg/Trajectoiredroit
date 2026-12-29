@@ -235,7 +235,6 @@
   const retraitsEnCours=new Set();
   const exercices=[...document.querySelectorAll('input[name="exercice"]')];
   const exerciceCourant=()=>exercices.find(choix=>choix.checked);
-  const quotaMensuel=()=>config?.limites?.reponses??60;
   const compterReponses=n=>`${n} réponse${n>1?'s':''}`;
   const modes={rediger:'modeRediger',corriger:'modeCorriger','creer-fiche':'modeFiche','creer-sujets':'modeSujets'};
   const modeCourant=()=>Object.keys(modes).find(mode=>$(modes[mode]).checked)||'rediger';
@@ -284,7 +283,7 @@
     if(state?.formule){
       const plan=config?.formules?.[state.formule];
       $('formuleActive').textContent=nomsFormules[state.formule]||'ExoDroit IA';
-      $('quota').textContent=compteurEnAttente?'Le compteur doit être actualisé. Recharge la page pour le vérifier.':actif?`Il te reste ${compterReponses(state.restant)} sur ${Number.isInteger(state.utilise)?state.utilise+state.restant:quotaMensuel()} dans ton abonnement et ${compterReponses(state.recharges)} dans tes recharges.`:'Abonnement inactif';
+      $('quota').textContent=compteurEnAttente?'Le compteur doit être actualisé. Recharge la page pour le vérifier.':actif?`Il te reste ${compterReponses(state.restant)} dans ton abonnement et ${compterReponses(state.recharges)} dans tes recharges.`:'Abonnement inactif';
       const date=state.renouvellement?new Date(state.renouvellement).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
       $('renouvellement').textContent=date?(state.resilieFin?'Accès jusqu’au ':'Prochain renouvellement le ')+date:'';
       document.querySelectorAll('[data-recharge]').forEach(button=>{
@@ -309,7 +308,7 @@
     choix.hidden=false;$('choixNom').textContent=nomsFormules[code];
     const difference=plan.prix-active.prix;
     const date=state?.renouvellement?new Date(state.renouvellement).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
-    $('choixDetail').textContent=difference>0?`${euros(difference)} à payer pour la période en cours. La formule coûte ensuite ${euros(plan.prix)} par mois.`:`${euros(plan.prix)} par mois · ${quotaMensuel()} réponses par période mensuelle`;
+    $('choixDetail').textContent=difference>0?`${euros(difference)} à payer pour la période en cours. La formule coûte ensuite ${euros(plan.prix)} par mois.`:`${euros(plan.prix)} par mois`;
     $('choixCompte').textContent=difference>0?`Tes réponses restantes sont conservées. ${state.resilieFin?'Ton accès se termine toujours le ': 'Ton prochain renouvellement reste fixé au '}${date}.`:difference===0?'Cette formule est déjà active sur ton compte.':'Contacte Julien pour passer à une formule moins chère.';
     $('payer').textContent=difference>0?`Payer ${euros(difference)} et changer de formule`:'Continuer vers le paiement';
     $('payer').disabled=!config.abonnementsOuverts||!plan.prix||difference<=0||!!boutonPaiement;

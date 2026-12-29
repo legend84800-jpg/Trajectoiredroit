@@ -10,7 +10,7 @@
 const INDEX_RECHERCHE = require("../assets/data/search-index.json");
 const PRODUITS = require("./_produits");
 const { CATALOGUE_ANALYSE } = require("./_suggestions-post-achat");
-const { ABONNEMENTS_OUVERTS, FORMULES, LIMITES } = require("./_portalis-config");
+const { ABONNEMENTS_OUVERTS, FORMULES } = require("./_portalis-config");
 
 function euros(centimes) {
   return (centimes / 100).toFixed(2).replace(/\.00$/, "").replace(".", ",") + " €";
@@ -35,7 +35,7 @@ function liensCatalogue(format) {
     .join("\n");
 }
 
-// Noms, prix et quota lus dans la configuration d'ExoDroit IA : un changement de
+// Noms et prix lus dans la configuration d'ExoDroit IA : un changement de
 // tarif arrive ainsi dans le chat sans retouche.
 function genererExoDroit() {
   if (!ABONNEMENTS_OUVERTS) return "";
@@ -45,7 +45,7 @@ function genererExoDroit() {
 EXODROIT IA (abonnement mensuel, à proposer à l'étudiant qui a un exercice à rendre, un sujet à travailler ou une copie à faire corriger) :
 exodroit.html : l'outil d'intelligence artificielle de Trajectoire Droit. L'étudiant ajoute son sujet, et ExoDroit IA rédige une copie modèle selon les méthodes de Julien. S'il a déjà rédigé sa copie, il l'envoie avec le sujet et ExoDroit IA lui indique les passages à reprendre.
 Exercices : commentaire d'arrêt, fiche d'arrêt, cas pratique et dissertation. ExoDroit IA crée aussi des fiches de révision et des sujets d'entraînement.
-Formules : ${formules}. Elles donnent toutes accès aux mêmes exercices et à ${LIMITES.reponses} réponses par mois. Le niveau d'intelligence augmente d'une formule à l'autre.
+Formules : ${formules}. Elles donnent toutes accès aux mêmes exercices. Le niveau d'intelligence augmente d'une formule à l'autre.
 L'abonnement se résilie depuis l'espace de l'étudiant, qui garde son accès jusqu'à la fin de la période payée.
 Lien pour comparer les formules et s'abonner : exodroit.html#formules`;
 }

@@ -561,6 +561,7 @@ test('le paiement utilise le tarif mensuel serveur et le propriétaire confirmé
     assert.equal(priceData.recurring.interval,'month');assert.equal(sessionData.mode,'subscription');
     assert.equal(sessionData.metadata.supabase_user_id,USER);assert.equal(sessionData.locale,'fr');
     assert.equal(sessionData.wallet_options.link.display,'never');
+    assert.doesNotMatch(sessionData.custom_text.submit.message,/\d+\s+réponses?/);
   }
 });
 

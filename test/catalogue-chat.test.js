@@ -14,6 +14,7 @@ test("le chatbot reçoit les liens des supports de droit pénal général en L1 
 test("le chatbot connaît ExoDroit IA et les prix de ses formules", () => {
   const catalogue = genererProduitsEtServices();
   assert.ok(catalogue.includes("exodroit.html#formules"));
+  assert.doesNotMatch(catalogue, /\d+\s+réponses? par mois/);
   for (const { nom, prix } of Object.values(FORMULES)) {
     assert.ok(catalogue.includes(`${nom} à ${prix / 100} € par mois`), nom);
   }

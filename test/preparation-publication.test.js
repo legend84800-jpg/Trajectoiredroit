@@ -142,6 +142,7 @@ test('les articles d’arrêt et de décision affichent chacun les trois cartes 
       ['portalis', 'classique', 'pro'],
     );
     assert.match(rendu, /<a class="portalis-article__abonnement" [^>]*data-tjd-portalis-formule="pro"/);
+    assert.doesNotMatch(rendu, /\d+\s+réponses?\s*<\/strong> par mois/);
     assert.equal(fs.readFileSync(path.join(p.racine, page), 'utf8'), contenu);
   }
   assert.equal(fs.readFileSync(path.join(sortie, 'blog.html'), 'utf8'), contenu);
