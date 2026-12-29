@@ -46,14 +46,14 @@ function urlRecueil(matiere) {
 
 // Liste blanche des matières, avec le contenu de chaque recueil compté dans le PDF
 // vendu le 10/10/2026 (signets « Cas pratique n » et « Partiel n »), droit administratif S1 et S2
-// alignés le 23/11/2026 sur les fiches produit du site (9 et 11 cas pratiques).
+// alignés le 23/11/2026 sur les fiches produit du site (9 cas pratiques au S1, 12 au S2 depuis le 29/12/2026).
 const CORRIGES_OFFERTS = {
   "cas-pratique-intro-droit-l1": { cas: 11, partiels: 3, titre: "La loi dans le temps" },
   "cas-pratique-personnes-l1": { cas: 10, partiels: 3, titre: "La personnalité juridique" },
   "cas-pratique-famille-l1-s2": { cas: 21, partiels: 3, titre: "Les couples non mariés" },
   "cas-pratique-penal-general-l1": { cas: 10, partiels: 3, titre: "Le principe de légalité criminelle" },
   "cas-pratique-da-l2-s1": { cas: 9, partiels: 3, titre: "La compétence de la juridiction administrative" },
-  "cas-pratique-da-l2-s2": { cas: 11, partiels: 3, titre: "Les types de contrats administratifs" },
+  "cas-pratique-da-l2-s2": { cas: 12, partiels: 3, titre: "Les types de contrats administratifs" },
   "cas-pratique-contrats-l2-s1": { cas: 10, partiels: 3, titre: "La formation du contrat et les avant-contrats" },
   "cas-pratique-obligations-l2-s2": { cas: 11, partiels: 3, titre: "La responsabilité du fait personnel" },
   "cas-pratique-penal-l2-s1": { cas: 14, partiels: 3, titre: "Le cadre légal en droit pénal" },

@@ -522,7 +522,7 @@
   },
   "cas-pratique-da-l2-s2": {
     "sommaires": [
-      "dcccd7b5abd2-p002.webp"
+      "f8430a6b8691-p002.webp"
     ],
     "groupes": [
       {
@@ -554,7 +554,7 @@
           ],
           [
             "",
-            "Cas pratique 7. La responsabilité pour faute, gardien de prison et policier en civil"
+            "Cas pratique 7. La responsabilité pour faute, gardien de prison et policier"
           ],
           [
             "",
@@ -574,6 +574,10 @@
           ],
           [
             "",
+            "Cas pratique 12. La police administrative"
+          ],
+          [
+            "",
             "Partiel 1. Cas pratique type examen"
           ],
           [
@@ -587,8 +591,8 @@
         ]
       }
     ],
-    "pages": 138,
-    "nombre": 14,
+    "pages": 146,
+    "nombre": 15,
     "debuts": [
       3,
       12,
@@ -597,13 +601,14 @@
       38,
       48,
       57,
-      65,
-      74,
-      84,
-      92,
-      102,
-      114,
-      125
+      64,
+      73,
+      83,
+      91,
+      101,
+      110,
+      122,
+      133
     ]
   },
   "cas-pratique-famille-l1-s2": {
@@ -1812,7 +1817,7 @@
   },
   "commentaire-arret-da-l2-s2": {
     "sommaires": [
-      "104accdd792e-p002.webp"
+      "31e5d605eb33-p002.webp"
     ],
     "groupes": [
       {
@@ -1836,11 +1841,11 @@
           ],
           [
             "",
-            "Conseil d’État, 5e et 6e chambres réunies, 24 juillet 2019, Mme B... c/ CHRU de Lille · La responsabilité hospitalière et la perte d’une chance"
+            "CE, 5e et 6e ch. réunies, 24 juillet 2019, CHRU de Lille · La responsabilité hospitalière et la perte d’une chance"
           ],
           [
             "",
-            "CAA Marseille, 11 juillet 2016, Mme C. c/ SDIS de la Haute-Corse · La faute des secours et les causes d’exonération"
+            "CAA Marseille, 5e ch., 11 juillet 2016, Mme C. c/ SDIS de la Haute-Corse · La faute des secours et les causes d’exonération"
           ],
           [
             "",
@@ -1856,7 +1861,7 @@
           ],
           [
             "",
-            "CE, 16 février 2015, Commune de Saint-Dié-des-Vosges · Le contrôle du juge sur les sanctions disciplinaires"
+            "CE, 8e et 3e SSR, 16 février 2015, Commune de Saint-Dié-des-Vosges · Le contrôle du juge sur les sanctions disciplinaires"
           ],
           [
             "",
@@ -1885,10 +1890,10 @@
       90,
       103,
       113,
-      122,
-      132,
-      143,
-      156
+      123,
+      133,
+      144,
+      157
     ]
   },
   "commentaire-arret-famille-l1-s2": {
