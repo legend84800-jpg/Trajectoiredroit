@@ -65,11 +65,23 @@
   <meta property="og:locale" content="fr_FR">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+  <!-- Polices hébergées sur le site : un titre s'affiche sans attendre Google, et sans décaler la page. -->
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/spectral-700-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hanken-grotesk-latin.woff2" crossorigin>
+  <style>
+    @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:400;font-display:optional;src:url("/assets/fonts/hanken-grotesk-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:500;font-display:optional;src:url("/assets/fonts/hanken-grotesk-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:600;font-display:optional;src:url("/assets/fonts/hanken-grotesk-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:700;font-display:optional;src:url("/assets/fonts/hanken-grotesk-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:800;font-display:optional;src:url("/assets/fonts/hanken-grotesk-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Spectral";font-style:italic;font-weight:400;font-display:optional;src:url("/assets/fonts/spectral-400-italic-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Spectral";font-style:italic;font-weight:600;font-display:optional;src:url("/assets/fonts/spectral-600-italic-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Spectral";font-style:normal;font-weight:400;font-display:optional;src:url("/assets/fonts/spectral-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Spectral";font-style:normal;font-weight:500;font-display:optional;src:url("/assets/fonts/spectral-500-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Spectral";font-style:normal;font-weight:600;font-display:optional;src:url("/assets/fonts/spectral-600-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Spectral";font-style:normal;font-weight:700;font-display:optional;src:url("/assets/fonts/spectral-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Spectral";font-style:normal;font-weight:800;font-display:optional;src:url("/assets/fonts/spectral-800-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  </style>
     <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
   <link rel="stylesheet" href="assets/style.css?v=13c8d35c">
   <link rel="stylesheet" href="assets/compare-podcasts.css?v=266ecdde">
@@ -154,7 +166,6 @@
 <body>
 
   <!-- ===== HEADER (simplifié : 4 items + 1 CTA dominant) ===== -->
-  <div class="urgency-reserve" id="urgencyReserve" aria-hidden="true"></div><script>try{for(var i=0;i<sessionStorage.length;i++){if(sessionStorage.key(i).indexOf("saisonBandeauFerme:")===0){document.getElementById("urgencyReserve").remove();break}}}catch(e){}</script>
 <header class="site-header" role="banner">
     <div class="site-header__inner container">
       <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
@@ -477,7 +488,7 @@
               <li><a class="choix-annee__ligne" href="corriges.html?niveau=l3#commentaires-arret"><img src="assets/accueil/commentaires-l3.webp" alt="" width="300" height="190" loading="lazy" decoding="async"><strong><span>Commentaires d’arrêt</span></strong><span>14,99&nbsp;€ <span aria-hidden="true">→</span></span></a></li>
               <li><a class="choix-annee__ligne" href="flashcards-qcm.html?niveau=l3#l3"><img src="assets/accueil/flashcards-l3.webp" alt="" width="300" height="190" loading="lazy" decoding="async"><strong><span>Flashcards et QCM</span></strong><span>9,99&nbsp;€ <span aria-hidden="true">→</span></span></a></li>
             </ul>
-            <a class="choix-annee__ligne choix-annee__ligne--ia" href="exodroit.html"><img src="assets/accueil/exodroit.webp" alt="" width="300" height="190" decoding="async"><strong><span>ExoDroit IA</span> <small>Corrige ta copie</small></strong><span>dès 8&nbsp;€/mois <span aria-hidden="true">→</span></span></a>
+            <a class="choix-annee__ligne choix-annee__ligne--ia" href="exodroit.html"><img src="assets/accueil/exodroit.webp" alt="" width="300" height="190" fetchpriority="high"><strong><span>ExoDroit IA</span> <small>Corrige ta copie</small></strong><span>dès 8&nbsp;€/mois <span aria-hidden="true">→</span></span></a>
             <a class="choix-annee__kit" href="kit-partiels.html" data-saison="hero-bouton">Composer mon Kit Partiels →</a>
           </div>
 
@@ -504,8 +515,8 @@
                 <div class="fiche-preview__viewport">
                   <video class="fiche-preview__video"
                          controls playsinline
-                         preload="metadata"
-                         poster="assets/hero-video-produits-poster.webp?v=46426dcd">
+                         preload="none"
+                         poster="assets/hero-video-produits-poster-960.webp">
                     <source src="https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/video/vue-ensemble-produits.mp4" type="video/mp4">
                   </video>
                 </div>

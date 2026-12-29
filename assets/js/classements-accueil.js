@@ -108,8 +108,6 @@
     const observer = new ResizeObserver(placeChat);
     observer.observe(ranking);
     observer.observe(document.querySelector('.hero__intro'));
-    const banner = document.getElementById('urgencyReserve');
-    if (banner) observer.observe(banner);
   }
   window.addEventListener('resize', placeChat);
   let atTop = window.scrollY === 0;

@@ -1039,9 +1039,9 @@ window.tjdDialogues = (function () {
   }
 
   // ----- 4. Bascule saisonnière : bandeau, zone haute de l'accueil, bouton collant -----
-  // Tout le contenu vient d'un seul fichier, assets/data/saison.json, mis à jour
-  // chaque lundi par la routine bascule-saisonniere-tjd selon la période de
-  // l'année universitaire. Règle de sécurité : si le fichier manque, est mal
+  // Tout le contenu vient d'un seul fichier, assets/data/saison.json. La routine qui
+  // le mettait à jour est abandonnée (décision de Julien du 28/12/2026), et les pages
+  // ne réservent plus de place au bandeau. Le fichier ne sert plus qu'à une offre datée. Règle de sécurité : si le fichier manque, est mal
   // formé ou si sa période est terminée (date "fin" passée), rien ne change et
   // chaque page garde exactement son affichage codé en dur. Le compte à rebours
   // n'apparaît que si le fichier donne une vraie échéance ("compte_a_rebours_fin"),
@@ -1144,9 +1144,7 @@ window.tjdDialogues = (function () {
       fermer.type = 'button';
       fermer.setAttribute('aria-label', 'Fermer ce message');
       banner.appendChild(fermer);
-      var reserve = document.getElementById('urgencyReserve');
-      if (reserve) reserve.parentNode.replaceChild(banner, reserve);
-      else header.parentNode.insertBefore(banner, header);
+      header.parentNode.insertBefore(banner, header);
 
       // Le bandeau s'insère après coup et décale tout le contenu vers le bas.
       // Si la page vient d'atterrir sur une ancre (ex : #fiches depuis un
@@ -1281,12 +1279,7 @@ window.tjdDialogues = (function () {
         try { zoneAccueil(choix.accueil); } catch (e) {}
         try { boutonCollant(choix.bouton_collant, id); } catch (e) {}
       })
-      .catch(function () {})
-      .then(function () {
-        // Pas de bandeau à afficher : on rend la place réservée dans la page.
-        var reserve = document.getElementById('urgencyReserve');
-        if (reserve) reserve.remove();
-      });
+      .catch(function () {});
   })();
 
   // ----- 5. Exit-intent modal (desktop + mobile, 1× par session, après engagement) -----
