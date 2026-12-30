@@ -435,7 +435,7 @@
     <section class="tool-hero" style="padding:54px 0 22px;text-align:center">
       <div class="container">
         <h1 style="font-family:'Spectral',Georgia,serif;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.12;margin:0 0 14px">Mon compte</h1>
-        <p class="lead compte-introduction" style="max-width:560px;margin:0 auto;font-size:1.08rem">Tu retrouves ici l'historique de tes achats et tes liens de téléchargement.</p>
+        <p id="compteIntroduction" class="lead compte-introduction" style="max-width:560px;margin:0 auto;font-size:1.08rem">Tu retrouves ici l'historique de tes achats et tes liens de téléchargement.</p>
       </div>
     </section>
 
@@ -452,9 +452,9 @@
           <div class="compte-etat" id="etatConnexion">
             <div class="compte-box">
               <h2>Connecte-toi</h2>
-              <p>Tu saisis l'adresse email utilisée pour ton achat. Tu reçois ensuite un code dans cette boîte mail, puis tu le recopies ici pour accéder à tes achats.</p>
+              <p id="connexionIntroduction">Tu saisis l'adresse email utilisée pour ton achat. Tu reçois ensuite un code dans cette boîte mail, puis tu le recopies ici pour accéder à tes achats.</p>
               <form id="connexionForm" class="compte-form">
-                <label for="connexionEmail">Adresse email utilisée pour ton achat</label>
+                <label id="connexionLibelle" for="connexionEmail">Adresse email utilisée pour ton achat</label>
                 <input type="email" id="connexionEmail" required autocomplete="email" placeholder="ton@email.com" class="form__input">
                 <label class="compte-rester-connecte"><input type="checkbox" id="resterConnecte" aria-describedby="aideResterConnecte"><span>Rester connecté sur cet appareil</span></label>
                 <p class="compte-aide" id="aideResterConnecte">Si tu coches cette case, ta connexion est conservée pour tes prochaines visites. Tu peux la cocher sur ton appareil personnel. Sur un ordinateur partagé, laisse-la décochée.</p>
@@ -616,7 +616,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="assets/js/main.js?v=6710599a" defer></script>
   <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
-  <script src="assets/js/compte.js?v=dc964194" defer></script>
+  <script src="assets/js/compte.js?v=f03d0f0f" defer></script>
   <script src="assets/js/achat.js?v=bdfc3c56" defer></script>
   <script src="assets/js/cookie-consent.js?v=7ca36d16" defer></script>
 </body>

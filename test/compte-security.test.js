@@ -150,7 +150,7 @@ function browser(options={}) {
     values,getItem:key=>values[key]||null,setItem:(key,value)=>{values[key]=value;},removeItem:key=>{delete values[key];}
   };}
   const local=storage(options.localStorage);const temporary=storage(options.sessionStorage);
-  for(const id of ['etatChargement','etatConnexion','etatConnecte','connexionForm','connexionEmail','connexionSubmit','connexionError','connexionSuccess','compteEmail','deconnexionBtn','achatsListe','achatsVide','achatsReessayer','achatsAide','achatsChangerAdresse','resterConnecte','codeForm','connexionCode','codeSubmit','codeDestinataire','renvoyerCode','changerEmail']) {
+  for(const id of ['compteIntroduction','connexionIntroduction','connexionLibelle','etatChargement','etatConnexion','etatConnecte','connexionForm','connexionEmail','connexionSubmit','connexionError','connexionSuccess','compteEmail','deconnexionBtn','achatsListe','achatsVide','achatsReessayer','achatsAide','achatsChangerAdresse','resterConnecte','codeForm','connexionCode','codeSubmit','codeDestinataire','renvoyerCode','changerEmail']) {
     const classes=new Set();
     elements[id]={style:{},textContent:'',innerHTML:'',value:'',disabled:false,checked:false,hidden:id==='codeForm',listeners:{},focus(){this.focused=true;},
       classList:{add:x=>classes.add(x),remove:x=>classes.delete(x),contains:x=>classes.has(x)},
@@ -180,7 +180,8 @@ function browser(options={}) {
       return id;
     },
     clearTimeout(id) { timers.delete(id); },
-    location:{href:'https://trajectoiredroit.com/mon-compte.html?injection=1#injection'}
+    location:{href:'https://trajectoiredroit.com/mon-compte.html?injection=1#injection',search:options.search,
+      assign:url=>requests.push({destination:url})}
   };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../assets/js/compte.js'),'utf8'),{
     window,document:{getElementById:id=>elements[id]},Date:DateSimulee,URLSearchParams,
@@ -276,6 +277,16 @@ async function saisirCode(b,code='12345678') {
   await b.elements.codeForm.listeners.submit({preventDefault(){}});await b.flush();
 }
 
+test('la connexion avant un essai ExoDroit IA accepte un nouveau compte et conserve la formule',async()=>{
+  const b=browser({search:'?retour=portalis&formule=classique'});
+  await b.flush();
+  assert.equal(b.elements.compteIntroduction.textContent,'ExoDroit IA · Expert');
+  assert.equal(b.elements.connexionLibelle.textContent,'Adresse email');
+  assert.match(b.elements.connexionIntroduction.textContent,/créer ton compte/);
+  await demanderCode(b);
+  await saisirCode(b);
+  assert.ok(b.requests.some(r=>r.destination==='exodroit.html?formule=classique#choix'));
+});
 test('la case est décochée au départ, même sur un appareil avec une préférence précédente',async()=>{
   const b=browser({localStorage:{[rememberKey]:'1'}});await b.flush();assert.equal(b.elements.resterConnecte.checked,false);
 });

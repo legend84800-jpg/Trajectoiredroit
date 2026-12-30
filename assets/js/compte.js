@@ -50,6 +50,17 @@
 
     var connexionForm    = document.getElementById("connexionForm");
     var connexionEmail   = document.getElementById("connexionEmail");
+    var retour = new URLSearchParams(window.location.search);
+    if (retour.get("retour") === "portalis" && !retour.has("session_id")) {
+      var nomsFormules = {portalis:"Classique", classique:"Expert", pro:"Élite"};
+      var formule = retour.get("formule");
+      var nom = Object.hasOwn(nomsFormules, formule) ? nomsFormules[formule] : "";
+      document.getElementById("compteIntroduction").textContent = nom ? "ExoDroit IA · " + nom : "ExoDroit IA";
+      document.getElementById("connexionIntroduction").textContent = nom
+        ? "Tu reçois un code à 8 chiffres par email. Recopie-le ici pour te connecter ou créer ton compte. Tu pourras ensuite enregistrer ta carte chez Stripe."
+        : "Saisis l’adresse email de ton compte ExoDroit IA. Tu recevras un code à 8 chiffres pour te connecter.";
+      document.getElementById("connexionLibelle").textContent = "Adresse email";
+    }
     var connexionSubmit  = document.getElementById("connexionSubmit");
     var connexionError   = document.getElementById("connexionError");
     var connexionSuccess = document.getElementById("connexionSuccess");
@@ -870,7 +881,6 @@
           connexionError.style.display = "none";
           connexionSuccess.style.display = "none";
           if (!reprise) afficherEtat("etatConnecte");
-          var retour = new URLSearchParams(window.location.search);
           if (retour.get("retour") === "portalis") {
             var gestion = retour.get("gestion");
             if (["resilier", "retractation"].includes(gestion)) {
@@ -887,7 +897,6 @@
               window.location.assign("exodroit.html?session_id=" + encodeURIComponent(paiement) + "#espace");
               return;
             }
-            var formule = retour.get("formule");
             var choix = ["portalis", "classique", "pro"].includes(formule)
               ? "?formule=" + encodeURIComponent(formule) : "";
             window.location.assign(choix ? "exodroit.html" + choix + "#choix" : "exodroit.html#espace");
