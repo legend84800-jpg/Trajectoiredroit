@@ -13003,12 +13003,12 @@
       }
     },
     "maj-societes-l3-s2": {
-      "sha256": "a06c1effc8102fc579ac2b4e3a648f81d76ef65787f4c334a7c1f305902667c5",
+      "sha256": "2ca99d60587b820965c7e35513b027f15a99a2a1eda7227cf270aed201b675e6",
       "pages_pdf": 163,
       "famille": "majeures",
       "fichier_pdf": "maj-societes-l3-s2.pdf",
       "images": [
-        "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p002.webp",
+        "assets/apercus/2026-12-30/maj-societes-l3-s2/2ca99d60587b-p002.webp",
         "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p003.webp",
         "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p004.webp",
         "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p005.webp"
@@ -13035,7 +13035,7 @@
             5
           ],
           "images": [
-            "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p002.webp",
+            "assets/apercus/2026-12-30/maj-societes-l3-s2/2ca99d60587b-p002.webp",
             "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p003.webp",
             "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p004.webp",
             "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p005.webp"
@@ -13046,14 +13046,20 @@
               "assets/apercus/nouveautes-20261223/maj-societes-l3-s2/604ce8ec9526-p003.webp",
               "assets/apercus/nouveautes-20261223/maj-societes-l3-s2/604ce8ec9526-p004.webp",
               "assets/apercus/nouveautes-20261223/maj-societes-l3-s2/604ce8ec9526-p005.webp"
+            ],
+            [
+              "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p002.webp",
+              "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p003.webp",
+              "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p004.webp",
+              "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p005.webp"
             ]
           ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p002.webp": {
+        "assets/apercus/2026-12-30/maj-societes-l3-s2/2ca99d60587b-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "d73f097573a530fe78b3435e3cb01df19edd4c1639ec9321924487d1a83f8ce5",
+          "sha256_image": "56f3298f7767b758f1fd9922e155ba18b7c54a8b63105967396a0647b842e1e7",
           "dimensions": [
             1429,
             2021
