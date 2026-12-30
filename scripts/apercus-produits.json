@@ -12997,15 +12997,15 @@
       }
     },
     "maj-societes-l3-s2": {
-      "sha256": "604ce8ec95266ea63099a2b3c77bb122f9a3f04efe097ee4ec399daa1845d6de",
-      "pages_pdf": 157,
+      "sha256": "a06c1effc8102fc579ac2b4e3a648f81d76ef65787f4c334a7c1f305902667c5",
+      "pages_pdf": 163,
       "famille": "majeures",
       "fichier_pdf": "maj-societes-l3-s2.pdf",
       "images": [
-        "assets/apercus/nouveautes-20261223/maj-societes-l3-s2/604ce8ec9526-p002.webp",
-        "assets/apercus/nouveautes-20261223/maj-societes-l3-s2/604ce8ec9526-p003.webp",
-        "assets/apercus/nouveautes-20261223/maj-societes-l3-s2/604ce8ec9526-p004.webp",
-        "assets/apercus/nouveautes-20261223/maj-societes-l3-s2/604ce8ec9526-p005.webp"
+        "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p002.webp",
+        "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p003.webp",
+        "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p004.webp",
+        "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p005.webp"
       ],
       "pages_images": [
         2,
@@ -13029,42 +13029,49 @@
             5
           ],
           "images": [
-            "assets/apercus/nouveautes-20261223/maj-societes-l3-s2/604ce8ec9526-p002.webp",
-            "assets/apercus/nouveautes-20261223/maj-societes-l3-s2/604ce8ec9526-p003.webp",
-            "assets/apercus/nouveautes-20261223/maj-societes-l3-s2/604ce8ec9526-p004.webp",
-            "assets/apercus/nouveautes-20261223/maj-societes-l3-s2/604ce8ec9526-p005.webp"
+            "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p002.webp",
+            "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p003.webp",
+            "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p004.webp",
+            "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p005.webp"
           ],
-          "versions_precedentes": []
+          "versions_precedentes": [
+            [
+              "assets/apercus/nouveautes-20261223/maj-societes-l3-s2/604ce8ec9526-p002.webp",
+              "assets/apercus/nouveautes-20261223/maj-societes-l3-s2/604ce8ec9526-p003.webp",
+              "assets/apercus/nouveautes-20261223/maj-societes-l3-s2/604ce8ec9526-p004.webp",
+              "assets/apercus/nouveautes-20261223/maj-societes-l3-s2/604ce8ec9526-p005.webp"
+            ]
+          ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/nouveautes-20261223/maj-societes-l3-s2/604ce8ec9526-p002.webp": {
+        "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "1a33d95a4f02d0f419ab8d47fc5610f4e367df33510f0f9fe6dfdd6d4cdcfff1",
+          "sha256_image": "d73f097573a530fe78b3435e3cb01df19edd4c1639ec9321924487d1a83f8ce5",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/nouveautes-20261223/maj-societes-l3-s2/604ce8ec9526-p003.webp": {
+        "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "7bbb102c09d59f4748f79478df77515c18cfc3c23345b8aa97a2ca966c7abbd2",
+          "sha256_image": "07476140e673ae309b18ddb5950f55c7282821647e77b806975cc3b24c4ae9ac",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/nouveautes-20261223/maj-societes-l3-s2/604ce8ec9526-p004.webp": {
+        "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p004.webp": {
           "page_pdf": 4,
-          "sha256_image": "a6b6374d61fc06b9793ad739d4226e0466c8b1e3235ee2f002ddad98c55518dd",
+          "sha256_image": "475e8d6b61f16a08d1e41af30ba0d28a6176336f8d9a5df0e8737b0a28f0b5b8",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/nouveautes-20261223/maj-societes-l3-s2/604ce8ec9526-p005.webp": {
+        "assets/apercus/2026-12-30/maj-societes-l3-s2/a06c1effc810-p005.webp": {
           "page_pdf": 5,
-          "sha256_image": "d75624eb38556d71ad70e5ed74164fa1f3057944c7c00dd1f44f29255a62080a",
+          "sha256_image": "147e7e2ba15d5e48babd1d6a742e816812ee87c2467059449898095a9c4a0389",
           "dimensions": [
             1429,
             2021
