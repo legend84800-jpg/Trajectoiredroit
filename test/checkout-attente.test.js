@@ -50,12 +50,13 @@ function environnement({ panier = null, jeton, catalogue = true, search = '' } =
   if (catalogue) vm.runInNewContext(sourceTest, contexte);
   vm.runInNewContext(sourcePortalis, contexte);
   return { window, document, bouton, retraits, demandes, entetes, redirections, messages, evenements, timers, elements,
-    choisirPortalis(formule, accueil = true) {
-      const lien = { dataset: { tjdPortalisFormule: formule }, closest: () => accueil, href: 'exodroit.html?formule=' + formule + '#choix' };
+    choisirPortalis(formule, accueil = true, essai = false) {
+      const lien = { dataset: { tjdPortalisFormule: formule }, closest: () => accueil, href: 'exodroit.html?formule=' + formule + '#choix',
+        hasAttribute: nom => essai && nom==='data-tjd-portalis-essai' };
       const clic = { target: { closest: selecteur => selecteur === 'a[data-tjd-portalis-formule]' ? lien : null },
         preventDefault() { this.defaultPrevented = true; } };
       clics.forEach(fn => fn(clic));
-      assert.equal(clic.defaultPrevented, true);
+      assert.equal(!!clic.defaultPrevented, !essai);
     },
     repondre(mode) { comportement = mode; },
     remplacerPanier(produits) { panier = produits; },
@@ -63,17 +64,20 @@ function environnement({ panier = null, jeton, catalogue = true, search = '' } =
   };
 }
 
-test('les cartes ExoDroit IA ouvrent Stripe et le bouton de comparaison ouvre les formules', async () => {
+test('les cartes d’essai laissent le navigateur ouvrir ExoDroit IA et les liens de paiement direct ouvrent Stripe', async () => {
   const accueil = fs.readFileSync(require.resolve('../index.html'), 'utf8');
   const portalis = fs.readFileSync(require.resolve('../exodroit.html'), 'utf8');
   assert.match(accueil, /<a class="ph-button" href="exodroit\.html#formules">Comparer les modèles<\/a>/);
   assert.match(portalis, /<section id="formules" class="plans-section"/);
 
   for (const formule of ['portalis', 'classique', 'pro']) {
-    const carte = new RegExp(`<a class="ph-plan-link"[^>]*data-tjd-portalis-formule="${formule}"`);
+    const carte = new RegExp(`<a class="ph-plan-link" data-tjd-portalis-essai[^>]*data-tjd-portalis-formule="${formule}"`);
     assert.match(accueil, carte);
     const e = environnement();
     e.repondre('succes');
+    e.choisirPortalis(formule, true, true);
+    await flush();
+    assert.equal(e.demandes.length, 0);
     e.choisirPortalis(formule);
     e.choisirPortalis(formule);
     await flush();

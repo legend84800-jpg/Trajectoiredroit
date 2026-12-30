@@ -214,6 +214,7 @@
   if(typeof module==='object'&&module.exports){module.exports={preparerCopie,copierReponse,rendreMarkdown,delaiRequete,volumeDemande,construireDemande};return;}
   const $=id=>document.getElementById(id);
   const euros=cents=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(cents/100);
+  const tarifMensuel=cents=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:0}).format(cents/100);
   const sessionKey='sb-ksqkhktcdgwrmzfcfjoe-auth-token';
   const memory={};
   function storage(){try{return localStorage.getItem('tjd-compte-rester-connecte')==='1'?localStorage:sessionStorage;}catch(_){return null;}}
@@ -230,6 +231,9 @@
   const paramsInitiaux=new URLSearchParams(location.search);
   const sessionStripe=paramsInitiaux.get('session_id');
   let paiementEnRetour=/^cs_(live|test)_[a-zA-Z0-9]+$/.test(sessionStripe||'')?sessionStripe:null;
+  let carteEnRetour=/^cs_(live|test)_[a-zA-Z0-9]+$/.test(paramsInitiaux.get('carte')||'')?paramsInitiaux.get('carte'):null;
+  let recapEssai=null,contrat=null,gestion=null,verification=false,gestionEnCours=false,actualisation;
+  const dateEssai=valeur=>new Date(valeur).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short',timeZone:'Europe/Paris'});
   let formuleInitiale=paramsInitiaux.get('formule'),compteCharge=false,boutonPaiement=null;
   let pdfARemplacer=null,alerteExpiration;
   const retraitsEnCours=new Set();
@@ -257,28 +261,42 @@
       return data;
     }finally{clearTimeout(timer);controllers.delete(controller);}
   }
+  const essaiDisponible=()=>!!config?.essai && !state?.actif && (!session||state?.essaiPossible===true) && !codeEnqueteActif();
+  const peutGenerer=()=>state?.actif && (!state.essai||state.restant>0);
   function renderState(){
     const actif=!!state?.actif;
+    const essai=essaiDisponible();
+    const enEssai=actif&&!!state.essai;
+    $('offreEssai').textContent=essai?'0 € aujourd’hui · Carte bancaire requise':enEssai?'Ton essai est en cours.':'Les abonnements mensuels';
+    $('promoDirecte').hidden=actif||!codeEnqueteActif();
+    document.querySelectorAll('[data-essai]').forEach(element=>element.hidden=!essai);
     $('formules')?.toggleAttribute?.('data-tjd-portalis-abonne', actif);
     const connexion=$('connexion');
     connexion.hidden=!!session;
-    connexion.href='mon-compte.html?retour=portalis'+(paiementEnRetour?`&session_id=${encodeURIComponent(paiementEnRetour)}`:'');
+    connexion.href='mon-compte.html?retour=portalis'+(paiementEnRetour?`&session_id=${encodeURIComponent(paiementEnRetour)}`:carteEnRetour?`&carte=${encodeURIComponent(carteEnRetour)}`:'');
     connexion.textContent=paiementEnRetour?'Activer mon abonnement':'Me connecter';
-    $('retrouverAbonnement').hidden=!session||!state||actif||state.statut==='impaye';
+    $('retrouverAbonnement').hidden=!session||!state||actif||state.statut==='impaye'||!!carteEnRetour||!!state.commandeEnCours;
     $('abonnement').hidden=!state?.formule;
-    $('champs').disabled=!actif||working||importing;
+    $('champs').disabled=!peutGenerer()||working||importing;
     $('choixMode').disabled=working||importing;
     $('choixExercices').disabled=working||importing;
     $('choixFiche').disabled=working||importing;
-    $('recharges').hidden=!actif;
+    $('recharges').hidden=!actif||enEssai;
+    $('gerer').hidden=enEssai;
+    $('resilierLien').hidden=!!state?.resilieFin;
     $('etat').textContent=!session?(paiementEnRetour?'Connecte-toi avec l’adresse email du paiement. Ton compte sera créé à cette étape si tu n’en as pas encore.':'Choisis une formule pour commencer. Si tu es déjà abonné, connecte-toi à ton espace.'):
       actif?'Ton espace est prêt. Choisis ce que tu veux préparer.':
       state?.statut==='impaye'?'Ton paiement doit être régularisé. Ouvre la gestion de ton abonnement.':'Choisis une formule pour commencer à travailler ton exercice.';
+    if(enEssai&&!state.restant)$('etat').textContent=state.resilieFin?'Tu as utilisé tes 5 réponses gratuites.':'Tu as utilisé tes 5 réponses gratuites. Tu pourras continuer dès le premier paiement.';
+    if(state?.commandeEnCours)$('etat').textContent='Ton abonnement est en cours de vérification. Actualise ton espace dans un instant.';
+    if(!actif&&['essai','actif'].includes(state?.statut))$('etat').textContent='Ton paiement est en cours de vérification. Actualise ton espace dans un instant.';
+    if(carteEnRetour&&!session)$('etat').textContent='Connecte-toi pour confirmer ton abonnement.';
     document.querySelectorAll('[data-choisir]').forEach(button=>{
       const code=button.dataset.choisir,plan=config?.formules?.[code],actuelle=actif&&state.formule===code;
-      button.disabled=!compteCharge||!!(session&&!state)||!config?.abonnementsOuverts||!plan?.prix||actuelle||button===boutonPaiement;
+      button.disabled=!compteCharge||!!(session&&!state)||!config?.abonnementsOuverts||!plan?.prix||actuelle||button===boutonPaiement||enEssai||!!state?.commandeEnCours||!!recapEssai;
       const action=actif&&plan?.prix>config?.formules?.[state.formule]?.prix?'Passer à':'Choisir';
-      button.textContent=actuelle?'Ta formule actuelle':`${action} ${nomsFormules[code]}`;
+      button.textContent=actuelle?'Ta formule actuelle':essai?'Essayer gratuitement':`${action} ${nomsFormules[code]}`;
+      button.setAttribute?.('aria-label',essai?`Essayer gratuitement ${nomsFormules[code]}`:button.textContent);
     });
     if(state?.formule){
       const plan=config?.formules?.[state.formule];
@@ -286,6 +304,12 @@
       $('quota').textContent=compteurEnAttente?'Le compteur doit être actualisé. Recharge la page pour le vérifier.':actif?`Il te reste ${compterReponses(state.restant)} dans ton abonnement et ${compterReponses(state.recharges)} dans tes recharges.`:'Abonnement inactif';
       const date=state.renouvellement?new Date(state.renouvellement).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
       $('renouvellement').textContent=date?(state.resilieFin?'Accès jusqu’au ':'Prochain renouvellement le ')+date:'';
+      if(enEssai){
+        $('formuleActive').textContent=`Essai gratuit · ${nomsFormules[state.formule]}`;
+        $('quota').textContent=state.restant?`Il te reste ${compterReponses(state.restant)} sur 5.`:'Tes 5 réponses gratuites ont été utilisées.';
+        const fin=dateEssai(state.renouvellement);
+        $('renouvellement').textContent=state.resilieFin?`Accès jusqu’au ${fin} · Aucun paiement prévu`:`Premier paiement de ${tarifMensuel(plan?.prix)} prévu le ${fin} (heure de Paris).`;
+      }
       document.querySelectorAll('[data-recharge]').forEach(button=>{
         const n=Number(button.dataset.recharge),price=plan?.recharges?.[n];
         button.textContent=price?`${n} réponses · ${euros(price)}`:`${n} réponses · tarif à confirmer`;
@@ -293,17 +317,30 @@
       });
     }
     if(selected)afficherChangement(selected,false);
+    clearTimeout(actualisation);
+    if(enEssai){
+      const attente=Date.parse(state.renouvellement)-Date.now();
+      if(attente>0)actualisation=setTimeout(actualiserEspace,attente+1000);
+    }
+  }
+  async function actualiserEspace(){
+    const current=epoch;
+    try{
+      const etat=await api('/api/generer');
+      if(current!==epoch)return;
+      state=etat;renderState();volume();
+    }catch(error){if(current===epoch)message('travailMessage',error.message,true);}
   }
   function renderConfig(){
     document.querySelectorAll('[data-price]').forEach(el=>{
       const price=config.formules[el.dataset.price].prix;
-      el.textContent=price?euros(price):'Tarif à confirmer';el.classList.toggle('awaiting',!price);
+      el.textContent=price?tarifMensuel(price):'Tarif à confirmer';el.classList.toggle('awaiting',!price);
     });
     renderState();
   }
   function afficherChangement(code,scroll=true){
     const choix=$('choix'),active=config?.formules?.[state?.formule];
-    if(!state?.actif||!active){choix.hidden=true;selected=null;return;}
+    if(!state?.actif||!active||state.essai){choix.hidden=true;selected=null;return;}
     selected=code;const plan=config.formules[code];
     choix.hidden=false;$('choixNom').textContent=nomsFormules[code];
     const difference=plan.prix-active.prix;
@@ -322,12 +359,18 @@
     if(!button||button.disabled||boutonPaiement)return;
     const code=button.dataset.choisir;
     if(state?.actif)afficherChangement(code);
-    else payment({mode:'subscription',formule:code},button);
+    else if(essaiDisponible()&&!session)location.assign(`mon-compte.html?retour=portalis&formule=${code}`);
+    else payment({mode:'subscription',formule:code,...(essaiDisponible()?{essai:true}:{})},button);
   }
   function ouvrirFormuleInitiale(){
     if(!formuleInitiale||!compteCharge||!config||(session&&!state))return;
     const code=formuleInitiale;formuleInitiale=null;
     if(!Object.hasOwn(nomsFormules,code))return;
+    if(state?.essai){$('espace').scrollIntoView({block:'start'});return;}
+    if(config.essai&&!essaiDisponible()&&!state?.actif){
+      $('formules').scrollIntoView({block:'start'});
+      return;
+    }
     if(state?.actif&&state.formule===code){afficherChangement(code);return;}
     ouvrirFormule(Array.from(document.querySelectorAll('[data-choisir]')).find(button=>button.dataset.choisir===code));
   }
@@ -351,7 +394,7 @@
       alerte.replaceChildren();
       alerte.append(titre,document.createElement('br'),document.createTextNode(limite.slice(fin+1)));
     }
-    $('generer').disabled=!!limite||!complet||expire||working||importing||!state?.actif;
+    $('generer').disabled=!!limite||!complet||expire||working||importing||!peutGenerer();
     return {chars,pages,complet,expire,limite};
   }
   function renderDocuments(){
@@ -420,19 +463,78 @@
     }
     message('travailMessage','La réponse n’a pas encore pu être récupérée. Actualise ton espace dans un instant.',true);return false;
   }
+  function afficherEssai(recap) {
+    selected=null;recapEssai=recap;
+    $('choixNom').textContent='ExoDroit IA · '+nomsFormules[recap.formule];
+    $('choixDetail').textContent='0 € aujourd’hui · 5 réponses gratuites pendant 8 jours';
+    $('choixCompte').textContent='Après la cinquième réponse, tu attends le premier paiement pour continuer.';
+    $('debitEssai').textContent=`Premier paiement automatique de ${tarifMensuel(recap.prix)} le ${recap.date}. Puis ${tarifMensuel(recap.prix)} par mois.`;
+    $('debitEssai').hidden=false;
+    $('finEssai').hidden=false;
+    $('accordsEssai').hidden=false;
+    for(const id of ['conditions','accesImmediat','accordRetractation']) {
+      $(id).checked=false;$(id).required=true;
+    }
+    $('payer').textContent=`S’abonner et payer ${tarifMensuel(recap.prix)} par mois dès le ${recap.date}`;
+    $('payer').disabled=false;
+    $('choix').hidden=false;renderState();
+    $('choix').focus({preventScroll:true});$('choix').scrollIntoView({block:'center'});
+  }
+  function terminerEssai(etat){
+    state=etat;recapEssai=null;carteEnRetour=null;
+    $('choix').hidden=true;$('accordsEssai').hidden=true;$('debitEssai').hidden=true;
+    $('finEssai').hidden=true;
+    $('accesImmediat').required=false;$('accordRetractation').required=false;
+    history.replaceState(null,'',location.pathname+'#espace');
+    renderState();volume();
+    message('travailMessage',state.essai?'Ton essai gratuit est activé.':'Ton abonnement a été vérifié.');
+    $('espace').scrollIntoView({block:'start'});
+  }
+  async function retourCarte(){
+    const current=epoch;
+    try{
+      const resultat=await api('/api/generer',{action:'recapitulatif_essai',sessionId:carteEnRetour});
+      if(current!==epoch)return;
+      if(resultat.etat)terminerEssai(resultat.etat);
+      else afficherEssai(resultat);
+    }catch(error){
+      if(current===epoch)message('paiementMessage',error.message,true);
+    }
+  }
+  async function confirmerEssai(){
+    const current=epoch, bouton=$('payer');
+    bouton.disabled=true;
+    message('confirmationMessage','Vérification de ton abonnement…');
+    try{
+      const resultat=await api('/api/generer',{action:'confirmer_essai',sessionId:carteEnRetour,...recapEssai,
+        accordConditions:$('conditions').checked,accesImmediat:$('accesImmediat').checked,accordRetractation:$('accordRetractation').checked});
+      if(current===epoch)terminerEssai(resultat.etat);
+    }catch(error){
+      if(current===epoch)message('confirmationMessage',error.message,true);
+    }finally{if(current===epoch)bouton.disabled=false;}
+  }
   async function changeSession(next){
     const prochainId=next?.user?.id||null;
     if(compteCharge&&prochainId===userId){session=next;return;}
     const current=++epoch;
     controllers.forEach(c=>c.abort());controllers.clear();
     compteCharge=true;boutonPaiement=null;
+    contrat=null;recapEssai=null;gestion=null;gestionEnCours=false;verification=false;selected=null;
+    $('choix').hidden=true;$('gestion').hidden=true;$('accordsEssai').hidden=true;$('debitEssai').hidden=true;
+    $('finEssai').hidden=true;
+    $('accesImmediat').required=false;$('accordRetractation').required=false;
+    $('gestionNom').value='';$('gestionEmail').value='';$('gestionContrat').textContent='';
+    message('confirmationMessage','');
     refusVolume=null;session=next;userId=prochainId;state=null;documents=[];pdfARemplacer=null;retraitsEnCours.clear();answer='';working=false;importing=false;compteurEnAttente=false;
     $('texte').value='';$('copie').value='';$('question').value='';$('resultat').hidden=true;$('reponse').replaceChildren();renderDocuments();renderState();volume();message('travailMessage','');
-    if(!session){ouvrirFormuleInitiale();return;}
+    if(!session){ouvrirFormuleInitiale();ouvrirGestionInitiale();return;}
     try{
       const fresh=await api('/api/generer');if(current!==epoch)return;state=fresh;renderState();volume();
       if(paiementEnRetour)await activerAbonnement({action:'synchroniser',sessionId:paiementEnRetour});
       if(current!==epoch)return;
+      if(carteEnRetour)await retourCarte();
+      if(current!==epoch)return;
+      ouvrirGestionInitiale();
       ouvrirFormuleInitiale();
       let pending;try{pending=sessionStorage.getItem(pendingKey());}catch(_){}
       if(pending){working=true;renderState();message('travailMessage','Récupération de ta dernière demande…');await recover(pending,current);if(current===epoch){working=false;renderState();volume();}}
@@ -464,7 +566,7 @@
 
   async function payment(body,button){
     if(boutonPaiement)return;
-    const current=epoch;boutonPaiement=button;button.disabled=true;message('paiementMessage','Ouverture du paiement…');
+    const current=epoch;boutonPaiement=button;button.disabled=true;message('paiementMessage',body.essai?'Ouverture de Stripe…':'Ouverture du paiement…');
     try{
       const result=await api('/api/create-checkout',{...body,code:codeEnqueteActif(),attemptId:crypto.randomUUID()});
       if(current!==epoch)return;
@@ -485,10 +587,112 @@
   document.querySelectorAll('[data-choisir]').forEach(button=>button.addEventListener('click',()=>ouvrirFormule(button)));
   $('choix').addEventListener('submit',event=>{
     event.preventDefault();
+    if(recapEssai){
+      if(!$('payer').disabled)confirmerEssai();
+      return;
+    }
     if(!selected||!state?.actif||$('payer').disabled)return;
     if(!$('conditions').checked){message('paiementMessage','Accepte les conditions de vente pour continuer.',true);$('conditions').focus();return;}
     payment({mode:'subscription',formule:selected,accordConditions:true,
       montantChangement:config.formules[selected].prix-config.formules[state.formule].prix},$('payer'));
+  });
+  function afficherGestion(){
+    const retrait=gestion==='retractation';
+    const bouton=$('gestionValider');
+    $('gestionTitre').textContent=retrait?'Se rétracter ici':'Résilier mon abonnement';
+    $('gestionForm').hidden=!contrat;
+    $('gestionConnexion').hidden=!!session;
+    if(!session){
+      $('gestionConnexion').href=`mon-compte.html?retour=portalis&gestion=${gestion}`;
+      message('gestionMessage','Connecte-toi pour retrouver ton abonnement.');
+      return;
+    }
+    if(!contrat)return;
+    const formule=nomsFormules[contrat.formule];
+    const date=dateEssai(contrat.fin);
+    const recu=contrat.retire||(!retrait&&contrat.resilie);
+    $('gestionForm').hidden=recu;
+    $('gestionContrat').textContent=`ExoDroit IA ${formule} · ${contrat.reference}`;
+    if(recu){
+      const confirmation=contrat.retire?'Ta rétractation est enregistrée. Ton abonnement a pris fin.':
+        `Ta résiliation est confirmée. Ton accès prend fin le ${date} (heure de Paris). Aucun nouveau paiement n’est prévu.`;
+      message('gestionMessage',confirmation);
+      return;
+    }
+    if(retrait&&contrat.retractable===false){
+      $('gestionForm').hidden=true;
+      message('gestionMessage','Pour une demande après les 14 jours, écris à Julien à l’adresse julien.prof1@gmail.com.');
+      return;
+    }
+    $('gestionEffet').textContent=retrait?'La rétractation met fin à ton accès dès la confirmation.':
+      contrat.essai?`Si tu confirmes, tu paieras 0 €. Tu gardes tes réponses gratuites jusqu’au ${date} (heure de Paris).`:
+      `Ton abonnement prend fin le ${date} (heure de Paris). Tu gardes l’accès jusque-là.`;
+    $('gestionNom').readOnly=verification;
+    $('gestionModifier').hidden=!verification;
+    bouton.disabled=gestionEnCours;
+    bouton.textContent=retrait?'Confirmer la rétractation':verification?'Confirmer ma résiliation':'Vérifier ma résiliation';
+    message('gestionMessage','');
+  }
+  async function ouvrirGestion(action){
+    if(gestionEnCours)return;
+    const current=epoch;
+    gestion=action;contrat=null;verification=false;
+    $('gestion').hidden=false;afficherGestion();
+    $('gestion').focus({preventScroll:true});$('gestion').scrollIntoView({block:'center'});
+    if(!session)return;
+    message('gestionMessage','Recherche de ton abonnement…');
+    try{
+      const resultat=await api('/api/generer',{action:'contrat'});
+      if(current!==epoch||gestion!==action)return;
+      contrat=resultat.contrat;
+      $('gestionNom').value=contrat.nom;$('gestionEmail').value=contrat.email;
+      afficherGestion();
+    }catch(error){if(current===epoch&&gestion===action)message('gestionMessage',error.message,true);}
+  }
+  function ouvrirGestionInitiale(){
+    const action=location.hash?.slice(1);
+    if(['resilier','retractation'].includes(action))ouvrirGestion(action);
+  }
+  document.querySelectorAll('[data-gestion]').forEach(lien=>lien.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    if(gestionEnCours)return;
+    history.replaceState(null,'',location.pathname+'#'+lien.dataset.gestion);
+    ouvrirGestion(lien.dataset.gestion);
+  }));
+  $('gestionFermer').addEventListener('click',()=>{
+    if(gestionEnCours)return;
+    gestion=null;contrat=null;$('gestion').hidden=true;
+    history.replaceState(null,'',location.pathname+'#espace');
+    $('espace').scrollIntoView({block:'start'});
+  });
+  $('gestionModifier').addEventListener('click',()=>{
+    verification=false;afficherGestion();$('gestionNom').focus();
+  });
+  $('gestionForm').addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(!contrat||gestionEnCours)return;
+    const nom=$('gestionNom').value.trim();
+    if(!nom){$('gestionNom').focus();return;}
+    if(!verification&&gestion==='resilier'){
+      verification=true;afficherGestion();$('gestionValider').focus();return;
+    }
+    const current=epoch;
+    gestionEnCours=true;
+    $('gestionValider').disabled=true;$('gestionModifier').disabled=true;
+    message('gestionMessage','Enregistrement de ta demande…');
+    try{
+      const resultat=await api('/api/generer',{action:gestion==='resilier'?'resilier':'retracter',confirmer:true,
+        reference:contrat.reference,fin:contrat.fin,nom,email:contrat.email});
+      if(current!==epoch)return;
+      state=resultat.etat;contrat=resultat.contrat;
+      renderState();volume();afficherGestion();
+    }catch(error){if(current===epoch)message('gestionMessage',error.message,true);}
+    finally{
+      if(current===epoch){
+        gestionEnCours=false;$('gestionValider').disabled=false;$('gestionModifier').disabled=false;
+      }
+    }
   });
   $('retrouverAbonnement').addEventListener('click',()=>activerAbonnement({action:'retrouver_abonnement'}));
   $('gerer').addEventListener('click',()=>payment({type:'portal'},$('gerer')));
@@ -552,7 +756,7 @@
   $('texte').addEventListener('input',volume);$('copie').addEventListener('input',volume);$('question').addEventListener('input',volume);
   async function importerPDF(input,role,remplacement){
     const fichiers=Array.from(input.files||[]);
-    if(!fichiers.length||working||importing||!state?.actif)return;
+    if(!fichiers.length||working||importing||!peutGenerer())return;
     input.value='';
     const current=epoch;
     const selection=remplacement?fichiers.slice(0,1):fichiers;
@@ -601,7 +805,7 @@
     if(doc&&!retraitsEnCours.has(doc.id)&&documents.some(d=>d.id===doc.id))return importerPDF($('pdfRemplacement'),doc.role,doc);
   });
   $('exerciceForm').addEventListener('submit',async event=>{
-    event.preventDefault();const v=volume();if(!state?.actif||working||importing)return;
+    event.preventDefault();const v=volume();if(!peutGenerer()||working||importing)return;
     if(v.expire){renderDocuments();message('travailMessage',MESSAGE_PDF_EXPIRE,true);return;}
     if(!v.complet||v.limite)return;
     const demande=demandeCourante();
@@ -612,7 +816,8 @@
       'ExoDroit IA travaille sur ton exercice. Garde cette page ouverte pendant la préparation de la réponse.');
     try{
       const result=await api('/api/generer',{...demande,demandeId:id});
-      if(current!==epoch)return;clearPending();if(result.etat)state=result.etat;compteurEnAttente=!result.etat;renderAnswer(result.reponse);message('travailMessage','Ta réponse est prête. Un crédit a été utilisé.');
+      if(current!==epoch)return;clearPending();if(result.etat)state=result.etat;compteurEnAttente=!result.etat;renderAnswer(result.reponse);
+      message('travailMessage',state.essai?'Ta réponse est prête.':'Ta réponse est prête. Un crédit a été utilisé.');
     }catch(error){
       if(current!==epoch)return;
       if(!error.code){message('travailMessage','La connexion a été interrompue. Recherche de ta réponse…');await recover(id,current);}

@@ -1,4 +1,4 @@
-const {FORMULES,formuleValide,UUID}=require('./_portalis-config');
+const {ESSAI,FORMULES,formuleValide,UUID}=require('./_portalis-config');
 const {rpc,service,ErreurPortalis}=require('./_portalis-store');
 const id=value=>typeof value==='string'?value:value?.id;
 const iso=value=>Number.isFinite(value)?new Date(value*1000).toISOString():null;
@@ -89,6 +89,21 @@ async function synchroniser(stripe,subscription) {
   const formule=formuleStripe(current);
   if(!formuleValide(formule)) return null;
   current.metadata={...current.metadata,formule};
+  if (current.metadata.essai===ESSAI.version) {
+    const {supabase_user_id,session_carte}=current.metadata;
+    if (!session_carte || !item.price || !current.trial_start || current.trial_end-current.trial_start!==ESSAI.jours*86400)
+      throw new Error('essai_portalis_invalide');
+    const finEssai=current.status==='canceled' && Number.isInteger(current.ended_at) && current.ended_at<=current.trial_end;
+    const essai=await rpc('portalis_activer_essai',{
+      p_user:supabase_user_id,p_customer:id(current.customer),p_session:session_carte,
+      p_subscription:current.id,p_formule:formule,p_debut:iso(current.trial_start),p_fin:iso(current.trial_end),
+      p_creation:current.created,p_resilie:finEssai || (current.status==='trialing' && !!current.cancel_at_period_end)
+    });
+    if (!essai) throw new Error('essai_portalis_proprietaire');
+    if (current.status==='trialing'||(finEssai&&current.trial_end*1000>Date.now())) return current;
+  } else if (current.status==='trialing') {
+    return null;
+  }
   const debut=iso(item?.current_period_start||current.current_period_start);
   const fin=iso(item?.current_period_end||current.current_period_end);
   const statut=current.status==='active'?'actif':['past_due','unpaid'].includes(current.status)?'impaye':'annule';
@@ -107,10 +122,14 @@ async function crediterFacture(stripe,invoice,subscription) {
   const plan=FORMULES[current.metadata.formule];
   // Une facture de prorata ou de régularisation n'ouvre pas une seconde période.
   if (!['subscription_create','subscription_cycle'].includes(facture.billing_reason)) return true;
+  if (current.metadata.essai===ESSAI.version && facture.billing_reason==='subscription_create'
+      && facture.amount_paid===0 && facture.total===0) return true;
+  if (current.metadata.essai===ESSAI.version && (current.status!=='active'||facture.amount_paid<=0)) return true;
   const remise=(facture.total_discount_amounts||[]).reduce((total,discount)=>total+(discount.amount||0),0);
   if (!plan.prix || facture.amount_paid+remise<plan.prix) throw new Error('facture_portalis_montant');
   const line=facture.lines.data.find(l=>l.period && l.amount>=plan.prix);
   if (!line) throw new Error('facture_portalis_periode');
+  if (current.metadata.essai===ESSAI.version && line.period.start<current.trial_end) return true;
   await rpc('portalis_crediter_periode',{p_user:current.metadata.supabase_user_id,p_subscription:current.id,
     p_facture:facture.id,p_formule:current.metadata.formule,p_debut:iso(line.period.start),p_fin:iso(line.period.end)});
   return true;
@@ -151,6 +170,8 @@ async function evenementPortalis(stripe,event) {
     return true;
   }
   if (event.type.startsWith('checkout.session.')&&object.metadata?.portalis) {
+    // Une carte enregistrée ne vaut pas commande. Seul le titulaire peut la confirmer.
+    if (object.metadata.portalis==='essai') return true;
     if (['checkout.session.completed','checkout.session.async_payment_succeeded'].includes(event.type))
       await synchroniserSession(stripe,object.id);
     return true;
@@ -165,4 +186,4 @@ async function evenementPortalis(stripe,event) {
   }
   return false;
 }
-module.exports={evenementPortalis,synchroniserSession,crediterFacture,synchroniser,formuleStripe,adressePaiement,sessionsPortalis,abonnementAGerer,retrouverAbonnementInvite};
+module.exports={evenementPortalis,synchroniserSession,crediterFacture,synchroniser,formuleStripe,adressePaiement,sessionsPortalis,abonnementAGerer,retrouverAbonnementInvite,id,iso};

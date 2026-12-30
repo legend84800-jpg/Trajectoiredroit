@@ -11,7 +11,7 @@ test('le volume et le contenu envoyé suivent les rôles actifs sans perdre les 
   assert.equal(volumeDemande({mode:'corriger',texte:'',copie:'x'.repeat(30),question:'Un sujet dans le mauvais champ'}).complet,false);
   assert.equal(delaiRequete({action:'generer',mode:'corriger',exercice:'fiche'}),775000);
 });
-function navigateur({refus=false,search='?mode=corriger',connecte=true,abonnement,horlogeSimulee=false}={}){
+function navigateur({refus=false,search='?mode=corriger',connecte=true,abonnement,horlogeSimulee=false,essai=false}={}){
   const nodes=new Map(),posts=[],destinations=[],historique=[],stockage=new Map(),minuteries=new Map();
   let changementSession,instant=0,numeroPDF=0,echecImport=false;
   class DateSimulee extends Date{static now(){return instant;}}
@@ -62,7 +62,7 @@ function navigateur({refus=false,search='?mode=corriger',connecte=true,abonnemen
       return {ok:true,json:async()=>({url:'https://checkout.stripe.com/c/pay/fixture'})};
     if(['synchroniser','retrouver_abonnement'].includes(body?.action))
       return {ok:true,json:async()=>({...state,actif:true,formule:'pro'})};
-    const data=url.includes('configuration')?{abonnementsOuverts:true,formules:{portalis:{nom:'ExoDroit IA',prix:800,recharges:{}},classique:{nom:'Classique',prix:1200,recharges:{}},pro:{nom:'Pro',prix:1800,recharges:{}}}}:url==='/api/create-checkout'?{termine:true,etat:{...state,formule:'pro'}}:body?{reponse:'Une correction complète.\n\n## Estimation indicative · 14/20',etat:{...state,restant:59}}:state;
+    const data=url.includes('configuration')?{abonnementsOuverts:true,essai:essai?{jours:8,reponses:5}:null,formules:{portalis:{nom:'ExoDroit IA',prix:800,recharges:{}},classique:{nom:'Classique',prix:1200,recharges:{}},pro:{nom:'Pro',prix:1800,recharges:{}}}}:url==='/api/create-checkout'?{termine:true,etat:{...state,formule:'pro'}}:body?{reponse:'Une correction complète.\n\n## Estimation indicative · 14/20',etat:{...state,restant:59}}:state;
     return {ok:true,json:async()=>data};
   }});
   return {node,posts,destinations,historique,avancer,choisirExercice,echouerProchainImport:()=>{echecImport=true;},deconnecter:()=>changementSession('SIGNED_OUT',null)};
@@ -187,21 +187,31 @@ test('un abonné voit les 10 euros de différence avant de payer et retrouve ses
   assert.equal(node('paiementMessage').textContent,'Ta nouvelle formule est disponible.');
 });
 
-test('les liens de repli de l’accueil ouvrent Stripe pour la bonne formule',async()=>{
+test('les liens de l’accueil préparent la carte pour la bonne formule après la connexion',async()=>{
   const accueil=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-  const liens=[...accueil.matchAll(/class="ph-plan-link" href="exodroit\.html\?formule=([a-z]+)#choix" aria-label="Choisir ([^"]+)" data-tjd-portalis-formule="\1">/g)];
+  const liens=[...accueil.matchAll(/class="ph-plan-link" data-tjd-portalis-essai href="exodroit\.html\?formule=([a-z]+)#choix" aria-label="Essayer ([^"]+) gratuitement" data-tjd-portalis-formule="\1">/g)];
   assert.deepEqual(liens.map(([,code,nom])=>[code,nom]),[['portalis','Classique'],['classique','Expert'],['pro','Élite']]);
   for(const [,code] of liens){
-    const {node,posts,destinations}=navigateur({search:`?formule=${code}`,abonnement:{actif:false}});
+    const {node,posts,destinations}=navigateur({search:`?formule=${code}`,abonnement:{actif:false,essaiPossible:true},essai:true});
     await attendre();
     assert.equal(node('choix').hidden,true);
     assert.deepEqual(destinations,['https://checkout.stripe.com/c/pay/fixture']);
     assert.equal(posts.length,1);
     assert.equal(posts[0].formule,code);
+    assert.equal(posts[0].essai,true);
   }
 });
 
-test('un clic sur une carte ExoDroit IA ouvre Stripe sans formulaire intermédiaire',async()=>{
+test('l’essai conserve la formule choisie pendant la connexion et ne crée aucune commande',async()=>{
+  const {node,posts,destinations}=navigateur({search:'',connecte:false,essai:true});
+  await attendre();
+  assert.equal(node('choisir-pro').textContent,'Essayer gratuitement');
+  node('choisir-pro').click();
+  assert.deepEqual(destinations,['mon-compte.html?retour=portalis&formule=pro']);
+  assert.equal(posts.length,0);
+});
+
+test('le paiement direct hors essai ouvre toujours Stripe sans formulaire intermédiaire',async()=>{
   const {node,posts,destinations}=navigateur({search:'',connecte:false});
   await attendre();
   node('choisir-pro').click();

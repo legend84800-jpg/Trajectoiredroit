@@ -81,6 +81,7 @@
 
   document.addEventListener('click', (event) => {
     const lien = event.target.closest('a[data-tjd-portalis-formule]');
+    if (lien?.hasAttribute?.('data-tjd-portalis-essai')) return;
     const formule = lien?.dataset.tjdPortalisFormule;
     if (!formules.has(formule) || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

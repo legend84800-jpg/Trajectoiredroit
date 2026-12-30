@@ -231,7 +231,7 @@
 .intro-usages li::marker { color: #f9dfa8; font-weight: 700; }
 .usage-card strong { color: var(--ink); }
 
-.plan-intro { margin: 6px 0 16px; color: var(--muted); }
+.plan-intro { margin: 6px 0 16px; color: var(--ink); font-weight: 600; text-wrap: balance; }
 .plans .plan {
   position: relative;
   min-width: 0;
@@ -246,11 +246,21 @@
 .plan-classique { --plan-color: #60263e; --plan-accent: #f4bed1; }
 .plan-pro { --plan-color: #192642; --plan-accent: #ffdda2; }
 .plans .plan h3 { margin: 0; font-size: clamp(1.3rem, 2.3vw, 1.9rem); color: #fff; }
-.plans .plan .price { margin: 10px 0 9px; }
+.plans .plan .plan-essai {
+  color: var(--plan-accent);
+  margin: 9px 0 0;
+  font-size: clamp(15px, 1.55vw, 16.5px);
+  font-weight: 700;
+  letter-spacing: -.012em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.plans .plan .price { margin: 8px 0 9px; }
+.plans .plan .price span { font-size: 1rem; }
 .plans .plan .price strong { color: #fff; }
 .plans .plan .price span { color: #e2ebfa; }
 .plans .plan .plan-description { min-height: 0; margin: 0 0 16px; color: #eef4fe; }
-.plans .plan-description strong { color: var(--plan-accent); white-space: nowrap; }
+.plans .plan-description strong { color: #fff; white-space: nowrap; }
 
 .plans .plan .button { position: static; border-color: #f9dfa8; background: #f9dfa8; color: #18294b; }
 .plans .plan .button:not(:disabled)::after { position: absolute; inset: 0; border-radius: 9px; content: ""; }
@@ -269,6 +279,33 @@
 .portalis-offre .plans-section { margin: 0; padding: clamp(16px, 3vw, 32px); }
 .portalis-offre .usage-section { border-top: 0; }
 .choice-copy { flex: 1; min-width: 0; }
+.choice .terms-check { flex-wrap: nowrap; align-items: flex-start; min-height: 0; line-height: 1.45; }
+.choice .terms-check input { flex-shrink: 0; margin-top: 2px; }
+.choice .terms-check label { cursor: pointer; }
+.choice #debitEssai { font-weight: 700; color: var(--ink); }
+.choice:has(#accordsEssai:not([hidden])) { display: grid; gap: 18px; }
+.choice:has(#accordsEssai:not([hidden])) .button { justify-self: start; text-wrap: balance; }
+.gestion-liens { display: grid; justify-items: start; align-content: center; gap: 6px; }
+.gestion-liens a { font-weight: 600; text-underline-offset: 4px; padding-block: 8px; }
+.gestion {
+  max-width: 740px;
+  margin: 22px 0;
+  padding: clamp(16px, 3vw, 26px);
+  background: var(--white);
+  border: 1px solid var(--control);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 20px;
+}
+.gestion h3 { margin: 0 0 12px; color: var(--ink); }
+.gestion p { margin: 0 0 12px; }
+.gestion-identite { display: grid; gap: 6px; max-width: 430px; }
+.gestion-identite label { margin-top: 10px; font-weight: 600; }
+.gestion-identite input { padding: 12px; font-size: 1rem; background: var(--white); color: var(--ink); border: 1px solid var(--control); border-radius: 6px; min-width: 0; }
+.gestion-identite input[readonly] { background: var(--paper); }
+.gestion-actions { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 22px; }
+.gestion .button { border-radius: 8px; }
+.gestion #gestionFermer { margin-top: 12px; }
 
 @media (max-width: 760px) {
   .intro { gap: 14px; margin: 14px 0 26px; padding-block: 18px; }
@@ -276,6 +313,19 @@
   .intro-visual img { width: 108px; max-height: 162px; }
   .portalis-offre { margin-top: 14px; }
   .choice-copy { width: 100%; }
+  .plans .plan .plan-essai { font-size: 1rem; }
+  .choice { padding: 16px; }
+  .gestion-actions .button { width: 100%; }
+  .gestion-liens { width: 100%; }
+}
+@media (max-width: 420px) {
+  .header { gap: 10px; padding-inline: 14px; }
+  .header-product { display: none; }
+  main { padding-inline: 14px; }
+  .plan-intro { font-size: .96rem; }
+  .plans .plan .plan-essai { font-size: clamp(.925rem, 4.2vw, 1rem); }
+  .plans .plan .button { padding-inline: 10px; }
+  .choice .button { padding-inline: 10px; }
 }
 
 .answer-copy .conditions-fiche > li::marker,

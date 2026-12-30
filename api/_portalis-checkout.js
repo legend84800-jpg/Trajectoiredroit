@@ -3,6 +3,7 @@ const {ABONNEMENTS_OUVERTS,FORMULES,formuleValide,UUID}=require('./_portalis-con
 const {authentifier,ErreurPortalis,service,rpc}=require('./_portalis-store');
 const {creerClientStripe}=require('./_stripe');
 const {synchroniser,formuleStripe,adressePaiement,sessionsPortalis,abonnementAGerer}=require('./_portalis-billing');
+const {preparerCarte}=require('./_portalis-essai');
 const ORIGIN='https://trajectoiredroit.com';
 const { offrePartielsActive, avecCouponOffrePartiels } = require("./_offre-partiels");
 
@@ -78,7 +79,8 @@ async function checkout(req,res,body) {
   try {
     const recharge=body.type==='portalis_recharge';
     const portail=body.type==='portal';
-    const user=req.headers.authorization||recharge||portail?await authentifier(req):null;
+    const essai=body.mode==='subscription'&&body.essai===true&&!portail&&!recharge;
+    const user=req.headers.authorization||recharge||portail||essai?await authentifier(req):null;
     if(!ABONNEMENTS_OUVERTS&&body.type!=='portal') throw new ErreurPortalis('offre_en_preparation','Les abonnements ExoDroit IA seront disponibles prochainement.',503);
     const emailInvite=user?'':adressePaiement(body.emailAchat);
     const formule=body.formule;
@@ -98,6 +100,10 @@ async function checkout(req,res,body) {
     if(!plan.prix||(recharge&&![20,60].includes(nombre))||(recharge&&!plan.recharges[nombre]))
       throw new ErreurPortalis('tarif_en_attente','Les tarifs de cette offre sont en cours de validation.',503);
     const state=user?await rpc('portalis_etat',{p_user:user.id}):{actif:false};
+    if(state.commandeEnCours) throw new ErreurPortalis('commande_en_cours','Ton abonnement est en cours de vérification. Actualise ton espace.',409);
+    if(state.essai) throw new ErreurPortalis('essai_en_cours','Ta formule reste la même pendant l’essai. Ouvre ton espace pour voir les réponses restantes.',409);
+    if(essai&&(!state.essaiPossible||current?.stripe_subscription_id))
+      throw new ErreurPortalis('essai_indisponible','L’essai est réservé aux nouveaux abonnés.',409);
     if(recharge&&(!state.actif||state.formule!==formule)) throw new ErreurPortalis('abonnement_requis','La recharge doit correspondre à ton abonnement actif.',403);
     if(!recharge&&state.actif) {
       if(body.accordConditions!==true) throw new ErreurPortalis('confirmation_changement','Vérifie le montant du changement de formule avant de payer.',409);
@@ -108,18 +114,22 @@ async function checkout(req,res,body) {
       const c=await stripe.customers.create({email:user.email,metadata:{supabase_user_id:user.id}},
         {idempotencyKey:`portalis-customer-${user.id}`});
       customer=c.id;
-      await service('/rest/v1/abonnements?on_conflict=user_id',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},
+      await service('/rest/v1/abonnements?on_conflict=user_id',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'resolution=ignore-duplicates'},
         body:JSON.stringify({user_id:user.id,stripe_customer_id:customer,statut:'annule'})});
+      if(essai){
+        const [compte]=await (await service(`/rest/v1/abonnements?user_id=eq.${user.id}&select=stripe_customer_id&limit=1`)).json();
+        if(compte?.stripe_customer_id!==customer) throw new ErreurPortalis('compte','Actualise ton espace pour continuer.',409);
+      }
     }
     if(user&&!recharge){
       const subscriptions=await stripe.subscriptions.list({customer,status:'all',limit:100});
-      if(subscriptions.data.some(s=>s.metadata?.portalis==='abonnement'&&['active','past_due','trialing'].includes(s.status)))
+      if(subscriptions.data.some(s=>s.metadata?.portalis==='abonnement'&&(essai||abonnementAGerer(s))))
         throw new ErreurPortalis('abonnement_existant','Un abonnement existe déjà. Actualise ton espace ou gère ton abonnement.',409);
     }
     const email=emailInvite||adressePaiement(user?.email);
     if(!recharge&&email){
       const sessions=await sessionsPortalis(stripe,email);
-      if(sessions.some(session=>abonnementAGerer(session.subscription)))
+      if(sessions.some(session=>abonnementAGerer(session.subscription)||(essai&&session.payment_status==='paid')))
         throw new ErreurPortalis('abonnement_existant','Cette adresse est déjà liée à un abonnement ExoDroit IA. Ouvre ton espace pour gérer ta formule.',409);
     }
     const metadata={portalis:recharge?'recharge':'abonnement',...(user?{supabase_user_id:user.id}:{invite:'1'}),formule,
@@ -130,6 +140,10 @@ async function checkout(req,res,body) {
     const age=Number.isSafeInteger(body.attemptCreatedAt)?maintenant-body.attemptCreatedAt:Infinity;
     const debut=age>=-60000&&age<=600000?body.attemptCreatedAt:maintenant;
     const offre = offrePartielsActive();
+    if(essai){
+      res.status(200).json(await preparerCarte(stripe,user,customer,formule,key,debut));
+      return;
+    }
     const params = {mode:recharge?'payment':'subscription',...(customer?{customer}:emailInvite?{customer_email:emailInvite}:{}),
       locale:'fr',payment_method_types:['card'],wallet_options:{link:{display:'never'}},
       line_items:[{price:await prixStripe(stripe,formule,nombre),quantity:1}],metadata,

@@ -6,6 +6,7 @@ const FORMULES = Object.freeze({
   pro: Object.freeze({ nom: "ExoDroit IA Élite", effort: "high", prix: 1800, recharges: {20:600,60:1600} }),
 });
 const ABONNEMENTS_OUVERTS = true;
+const ESSAI = Object.freeze({ jours:8, reponses:5, version:'8j5' });
 const MODELE = "claude-sonnet-5-6";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 function formuleValide(v) { return typeof v === "string" && Object.hasOwn(FORMULES, v); }
@@ -21,7 +22,8 @@ function budgetSortie(exercice,formule,mode='rediger') {
   return (mode === 'corriger' ? PLAFONDS_CORRECTION : PLAFONDS_REDACTION)[formule];
 }
 function configurationPublique() {
-  return {abonnementsOuverts:ABONNEMENTS_OUVERTS,limites:{jetonsEleve:LIMITES.jetonsEleve,jetonsEntreeTotal:LIMITES.jetonsEntreeTotal,documents:LIMITES.documents,reponses:LIMITES.reponses,caracteres:LIMITES.caracteres,pages:LIMITES.pages,octetsPDF:LIMITES.octetsPDF},
+  return {abonnementsOuverts:ABONNEMENTS_OUVERTS,essai:ABONNEMENTS_OUVERTS ? {jours:ESSAI.jours,reponses:ESSAI.reponses} : null,
+    limites:{jetonsEleve:LIMITES.jetonsEleve,jetonsEntreeTotal:LIMITES.jetonsEntreeTotal,documents:LIMITES.documents,reponses:LIMITES.reponses,caracteres:LIMITES.caracteres,pages:LIMITES.pages,octetsPDF:LIMITES.octetsPDF},
     formules:Object.fromEntries(Object.entries(FORMULES).map(([code,p])=>[code,{nom:p.nom,prix:p.prix,recharges:p.recharges}]))};
 }
-module.exports = { ABONNEMENTS_OUVERTS, LIMITES, FORMULES, MODELE, UUID, EXERCICES_CREATION, formuleValide, budgetSortie, configurationPublique };
+module.exports = { ABONNEMENTS_OUVERTS, ESSAI, LIMITES, FORMULES, MODELE, UUID, EXERCICES_CREATION, formuleValide, budgetSortie, configurationPublique };

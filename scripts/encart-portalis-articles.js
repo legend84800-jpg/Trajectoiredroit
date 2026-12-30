@@ -15,10 +15,10 @@ const formules = [
 ];
 
 const cartes = formules.map(({ code, nom, note }) => `
-          <a class="portalis-article__offre" href="/exodroit.html?formule=${code}#choix" data-tjd-portalis-formule="${code}">
+          <a class="portalis-article__offre" data-tjd-portalis-essai href="/exodroit.html?formule=${code}#choix" data-tjd-portalis-formule="${code}">
             <span class="portalis-article__offre-entete">
               <strong class="portalis-article__nom">${nom}</strong>
-              <span class="portalis-article__prix"><strong>${prixMensuel(code)}</strong> par mois</span>
+              <span class="portalis-article__prix">Puis <strong>${prixMensuel(code)}</strong> par mois</span>
               <span class="portalis-article__fleche" aria-hidden="true">→</span>
             </span>
             <span class="portalis-article__note">Copie modèle pour viser <strong>${note}/20</strong></span>
@@ -38,10 +38,11 @@ const encart = `
         </div>
         <img class="portalis-article__robot" src="/assets/portalis-ia-robot-juriste.webp" width="768" height="1152" alt="" loading="lazy" decoding="async">
       </div>
+      <p>5 réponses gratuites pendant 8 jours · Carte bancaire requise</p>
       <div class="portalis-article__offres">${cartes}
       </div>
       <div class="portalis-article__bas">
-        <a class="portalis-article__abonnement" href="/exodroit.html?formule=pro#choix" data-tjd-portalis-formule="pro">S’abonner à ExoDroit IA · ${prixMensuel('pro')} par mois</a>
+        <a class="portalis-article__abonnement" href="/exodroit.html#formules">Essayer gratuitement</a>
       </div>
     </section>
 `;

@@ -30,9 +30,30 @@ module.exports=async function handler(req,res){
         delete rows[0].termine_le;
         res.status(200).json({...rows[0],etat:await rpc('portalis_etat',{p_user:user.id})});return;
       }
-      res.status(200).json(await rpc('portalis_etat',{p_user:user.id}));return;
+      let etat=await rpc('portalis_etat',{p_user:user.id});
+      if(etat.commandeEnCours||(!etat.actif && ['essai','actif','impaye'].includes(etat.statut))){
+        const {creerClientStripe}=require('./_stripe');
+        const stripe=creerClientStripe(process.env.STRIPE_SECRET_KEY);
+        etat=etat.commandeEnCours?await require('./_portalis-essai').retrouverCommande(stripe,user,etat)
+          :await require('./_portalis-contrat').resynchroniser(stripe,user,etat);
+      }
+      res.status(200).json(etat);return;
     }
     const body=typeof req.body==='string'?JSON.parse(req.body):req.body||{};
+    if(['recapitulatif_essai','confirmer_essai','contrat','resilier','retracter'].includes(body.action)){
+      const {creerClientStripe}=require('./_stripe');
+      const stripe=creerClientStripe(process.env.STRIPE_SECRET_KEY);
+      if(body.action==='recapitulatif_essai'){
+        res.status(200).json(await require('./_portalis-essai').recapitulatif(stripe,user,body.sessionId));return;
+      }
+      if(body.action==='confirmer_essai'){
+        const {prixStripe}=require('./_portalis-checkout');
+        res.status(200).json(await require('./_portalis-essai').confirmerEssai(stripe,user,body,prixStripe));return;
+      }
+      const gestion=require('./_portalis-contrat');
+      const resultat=body.action==='contrat'?{contrat:(await gestion.abonnement(stripe,user)).contrat}:await gestion.terminer(stripe,user,body);
+      res.status(200).json(resultat);return;
+    }
     if(body.action==='upload'){
       if(!body.nom||typeof body.nom!=='string'||!body.nom.toLowerCase().endsWith('.pdf')||!Number.isInteger(body.taille)||body.taille<1||body.taille>LIMITES.octetsPDF)
         throw new ErreurPortalis('pdf','Choisis un PDF de 10 Mo maximum.');

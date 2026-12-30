@@ -8,6 +8,7 @@ function autoriser(req){
   return a.length===b.length&&timingSafeEqual(a,b);
 }
 async function nettoyer(){
+  await require('./_portalis-courriels').notifier();
   const date=new Date(Date.now()-10800000).toISOString();
   const params=new URLSearchParams({cree_le:`lt.${date}`,supprime_le:'is.null',select:'id,chemin',order:'cree_le.asc',limit:'1000'});
   const docs=await (await service(`/rest/v1/portalis_documents?${params}`)).json();

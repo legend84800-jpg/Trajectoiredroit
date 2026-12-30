@@ -214,6 +214,7 @@ async function generer(body,user) {
   const [initiale,state]=await Promise.all([preparer(body,user),rpc('portalis_etat',{p_user:user})]);
   let preparation=initiale;
   if (!state.actif) throw new ErreurPortalis('abonnement_requis','Choisis une formule pour utiliser ExoDroit IA.',403);
+  if (state.essai && !state.restant) throw new ErreurPortalis('essai_epuise','Tu as utilisé tes 5 réponses gratuites.',409);
   const recherche=p=>({
     lireSources:body.exercice==='commentaire-compare'||(body.exercice.startsWith('fiche-')&&p.sourcesSujet.some(t=>REFERENCE_ARRET.test(t))),
     autoriser:!p.autonome&&!p.planCible,
@@ -240,7 +241,7 @@ async function generer(body,user) {
   if(compte.input_tokens>limiteEntree)throw tropLong();
   const reservation=await rpc('portalis_reserver',{p_user:user,p_id:body.demandeId,p_empreinte:preparation.empreinte});
   if (reservation.code==='deja_terminee') return {reponse:reservation.reponse,etat:await rpc('portalis_etat',{p_user:user})};
-  const messages={en_cours:'Une réponse est déjà en cours. Attends sa fin.',quota_epuise:'Tes réponses sont utilisées. Tu peux ajouter une recharge.',pause_temporaire:'Plusieurs demandes ont échoué. Réessaie dans une heure.',demande_expiree:'Cette demande a expiré. Relance-la avec un nouvel identifiant.',abonnement_requis:'Ton abonnement doit être actif.',demande_invalide:'Cet identifiant de demande est déjà utilisé.'};
+  const messages={en_cours:'Une réponse est déjà en cours. Attends sa fin.',quota_epuise:'Tes réponses sont utilisées. Tu peux ajouter une recharge.',essai_epuise:'Tu as utilisé tes 5 réponses gratuites.',pause_temporaire:'Plusieurs demandes ont échoué. Réessaie dans une heure.',demande_expiree:'Cette demande a expiré. Relance-la avec un nouvel identifiant.',abonnement_requis:'Ton abonnement doit être actif.',demande_invalide:'Cet identifiant de demande est déjà utilisé.'};
   if (reservation.code!=='reservee') throw new ErreurPortalis(reservation.code,messages[reservation.code]||'La demande ne peut pas être traitée.',409);
   const garde=maintenirReservation(()=>rpc('portalis_prolonger_relecture',{p_user:user,p_id:body.demandeId}),{
     signaler:()=>console.error('Portalis réservation à prolonger',{demandeId:body.demandeId})});
@@ -282,7 +283,7 @@ async function generer(body,user) {
     const u=resultat?.usage;
     const nombre=n=>Number.isSafeInteger(n)&&n>=0?n:0;
     // Conserver les compteurs du modèle même si le plafond empêche la livraison.
-    if(u)console.log?.('Portalis consommation',{demandeId:body.demandeId,etape,modele:payload.model,
+    if(u)console.log?.('Portalis consommation',{demandeId:body.demandeId,etape,modele:payload.model,essai:reservation.essai===true,
         entree:nombre(u.input_tokens),sortie:nombre(u.output_tokens),
         ecritureCache:nombre(u.cache_creation_input_tokens),lectureCache:nombre(u.cache_read_input_tokens),
         recherches:nombre(u.server_tool_use?.web_search_requests),lectures:nombre(u.server_tool_use?.web_fetch_requests)});

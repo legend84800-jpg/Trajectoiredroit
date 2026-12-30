@@ -872,6 +872,16 @@
           if (!reprise) afficherEtat("etatConnecte");
           var retour = new URLSearchParams(window.location.search);
           if (retour.get("retour") === "portalis") {
+            var gestion = retour.get("gestion");
+            if (["resilier", "retractation"].includes(gestion)) {
+              window.location.assign("exodroit.html#" + gestion);
+              return;
+            }
+            var carte = retour.get("carte");
+            if (/^cs_(live|test)_[a-zA-Z0-9]+$/.test(carte || "")) {
+              window.location.assign("exodroit.html?carte=" + encodeURIComponent(carte) + "#choix");
+              return;
+            }
             var paiement = retour.get("session_id");
             if (/^cs_(live|test)_[a-zA-Z0-9]+$/.test(paiement || "")) {
               window.location.assign("exodroit.html?session_id=" + encodeURIComponent(paiement) + "#espace");

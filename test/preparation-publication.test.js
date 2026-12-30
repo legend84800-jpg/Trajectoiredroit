@@ -138,10 +138,11 @@ test('les articles d’arrêt et de décision affichent chacun les trois cartes 
     assert.equal([...rendu.matchAll(/id="portalis-article"/g)].length, 1);
     assert.match(rendu, /<section class="portalis-article"[\s\S]*?<\/section>\s*<\/main>/);
     assert.deepEqual(
-      [...rendu.matchAll(/<a class="portalis-article__offre" href="\/exodroit\.html\?formule=([a-z]+)#choix" data-tjd-portalis-formule="\1">/g)].map((m) => m[1]),
+      [...rendu.matchAll(/<a class="portalis-article__offre" data-tjd-portalis-essai href="\/exodroit\.html\?formule=([a-z]+)#choix" data-tjd-portalis-formule="\1">/g)].map((m) => m[1]),
       ['portalis', 'classique', 'pro'],
     );
-    assert.match(rendu, /<a class="portalis-article__abonnement" [^>]*data-tjd-portalis-formule="pro"/);
+    assert.match(rendu, /<a class="portalis-article__abonnement" href="\/exodroit\.html#formules">Essayer gratuitement<\/a>/);
+    assert.match(rendu, /5 réponses gratuites pendant 8 jours · Carte bancaire requise/);
     assert.doesNotMatch(rendu, /\d+\s+réponses?\s*<\/strong> par mois/);
     assert.equal(fs.readFileSync(path.join(p.racine, page), 'utf8'), contenu);
   }
