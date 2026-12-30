@@ -2379,6 +2379,14 @@
       "sha256_pdf": "9c14eab6feb1ef1794417f68d275d740bd2333b5fb631730ca7b13a1ad0deaae",
       "image": "assets/apercus/articles/dissertation-constit-l1-s2/9c14eab6feb1-p031.webp",
       "sha256_image": "0c0618ca33a23a2b61e1d1c67eb56eb87d495a96391e6791e8acf63319b48223"
+    },
+    "td-droit-penal-general-l2-corrige.html": {
+      "produit": "cas-pratique-penal-general-l1",
+      "libelle": "Voir un extrait du cas pratique 10",
+      "page": 102,
+      "sha256_pdf": "54744d59c27c3fb979e1600bf6203ff5ea9637ef7d7032c297fee6ceb21a8d13",
+      "image": "assets/apercus/articles/cas-pratique-penal-general-l1/54744d59c27c-p102.webp",
+      "sha256_image": "a66ccca5df5484ce127bf508fb54b6382f72839f93c0b4a79b81c4ddf40babda"
     }
   },
   "produits": {

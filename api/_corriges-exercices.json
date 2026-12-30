@@ -540,5 +540,12 @@
     "page": "td-droit-des-societes-l3-corrige.html",
     "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/td-droit-des-societes-l3-corrige-1.pdf",
     "hors_compilation": true
+  },
+  "td-droit-penal-general-l2-corrige-1": {
+    "titre": "TD corrigé de droit pénal général L2 sur la faute non intentionnelle",
+    "produit": "cas-pratique-penal-general-l1",
+    "page": "td-droit-penal-general-l2-corrige.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/td-droit-penal-general-l2-corrige-1.pdf",
+    "hors_compilation": true
   }
 }
