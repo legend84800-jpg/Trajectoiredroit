@@ -5445,8 +5445,8 @@
   },
   "fiche-contrats-speciaux-l3-s2": {
     "sommaires": [
-      "7cb0a3faf7ba-p002.webp",
-      "7cb0a3faf7ba-p003.webp"
+      "22c9af45cdd0-p002.webp",
+      "22c9af45cdd0-p003.webp"
     ],
     "groupes": [
       {
@@ -5668,7 +5668,7 @@
   },
   "cas-pratique-contrats-speciaux-l3-s2": {
     "sommaires": [
-      "708154224014-p002.webp"
+      "83688becbb06-p002.webp"
     ],
     "groupes": [
       {
@@ -5736,6 +5736,10 @@
           ],
           [
             "",
+            "Cas pratique 16. Le transport de marchandises : deux caisses"
+          ],
+          [
+            "",
             "Partiel 1. Cas pratique type examen"
           ],
           [
@@ -5753,8 +5757,8 @@
         ]
       }
     ],
-    "pages": 247,
-    "nombre": 19,
+    "pages": 257,
+    "nombre": 20,
     "debuts": [
       3,
       15,
@@ -5772,14 +5776,15 @@
       171,
       184,
       196,
-      210,
-      222,
-      233
+      206,
+      220,
+      232,
+      243
     ]
   },
   "commentaire-arret-contrats-speciaux-l3-s2": {
     "sommaires": [
-      "c94907630da5-p002.webp"
+      "8805a1ae5475-p002.webp"
     ],
     "groupes": [
       {
@@ -5828,7 +5833,7 @@
         ]
       }
     ],
-    "pages": 98,
+    "pages": 96,
     "nombre": 10,
     "debuts": [
       4,
@@ -5836,11 +5841,11 @@
       22,
       31,
       41,
-      52,
-      61,
-      70,
-      79,
-      89
+      51,
+      60,
+      69,
+      78,
+      88
     ]
   }
 }
