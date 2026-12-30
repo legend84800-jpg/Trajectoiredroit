@@ -1371,7 +1371,7 @@
   },
   "cas-pratique-societes-l3-s2": {
     "sommaires": [
-      "3486a66a4114-p002.webp"
+      "822b7aa14c17-p002.webp"
     ],
     "groupes": [
       {
@@ -1403,27 +1403,31 @@
           ],
           [
             "",
-            "Cas pratique 7. L’EURL et la SASU : la confusion des patrimoines"
+            "Cas pratique 7. La SARL : la vente des parts et la garantie de passif"
           ],
           [
             "",
-            "Cas pratique 8. Les valeurs mobilières : les mêmes actions vendues deux fois"
+            "Cas pratique 8. L’EURL et la SASU : la confusion des patrimoines"
           ],
           [
             "",
-            "Cas pratique 9. Les valeurs mobilières : les actions de préférence"
+            "Cas pratique 9. Les valeurs mobilières : les mêmes actions vendues deux fois"
           ],
           [
             "",
-            "Cas pratique 10. La SA : la clause d’agrément"
+            "Cas pratique 10. Les valeurs mobilières : les actions de préférence"
           ],
           [
             "",
-            "Cas pratique 11. La SAS : les décisions collectives et l’exclusion"
+            "Cas pratique 11. La SA : la clause d’agrément"
           ],
           [
             "",
-            "Cas pratique 12. La fusion : le passif de la société absorbée"
+            "Cas pratique 12. La SAS : les décisions collectives et l’exclusion"
+          ],
+          [
+            "",
+            "Cas pratique 13. La fusion : le passif de la société absorbée"
           ],
           [
             "",
@@ -1444,8 +1448,8 @@
         ]
       }
     ],
-    "pages": 220,
-    "nombre": 16,
+    "pages": 230,
+    "nombre": 17,
     "debuts": [
       3,
       17,
@@ -1454,15 +1458,16 @@
       51,
       66,
       80,
-      99,
-      112,
-      124,
-      135,
-      143,
+      90,
+      109,
+      122,
+      134,
+      145,
       153,
-      173,
-      192,
-      208
+      163,
+      183,
+      202,
+      218
     ]
   },
   "cas-pratique-travail-l3": {
@@ -5374,7 +5379,7 @@
   },
   "commentaire-arret-travail-l3-s2": {
     "sommaires": [
-      "0ba9ce24f5c6-p002.webp"
+      "44d13ce95d54-p002.webp"
     ],
     "groupes": [
       {

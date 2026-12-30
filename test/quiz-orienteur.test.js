@@ -238,7 +238,7 @@ test("le quiz propose les cas pratiques corrigés du S2 pour réviser", () => {
   for (const objectif of ["Réviser vite en testant ce que je retiens"]) {
     const resultat = quiz().repondre("L3", societesS2, objectif);
     assert.equal(resultat.titre, "Les cas pratiques corrigés du S2");
-    assert.equal(resultat.conseil, "Les 12 cas pratiques et les 4 sujets de partiel sont tous corrigés. Traite d’abord un énoncé. Ensuite, compare ton raisonnement avec le corrigé.");
+    assert.equal(resultat.conseil, "Les 13 cas pratiques et les 4 sujets de partiel sont tous corrigés. Traite d’abord un énoncé. Ensuite, compare ton raisonnement avec le corrigé.");
     assert.ok(resultat.cta.includes(`href="${lienCasSocietesS2}"`));
     assert.match(resultat.cta, /Voir les cas pratiques corrigés/);
     assert.doesNotMatch(resultat.cta, /data-tjd-produit|Acheter/);
