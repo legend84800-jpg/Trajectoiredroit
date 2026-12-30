@@ -12915,15 +12915,15 @@
       }
     },
     "fiche-travail-l3-s2": {
-      "sha256": "751404d3e4e385179c3cebbfd80ef54fb7222c9c055be63dfe4a1f818aaed144",
-      "pages_pdf": 164,
+      "sha256": "2eb759bcedd4cb9f04b45b34cb049ef332508fb4fd0f8e39f44ad83725f91eea",
+      "pages_pdf": 165,
       "famille": "fiches",
       "fichier_pdf": "fiche-travail-l3-s2.pdf",
       "images": [
-        "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p002.webp",
-        "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p003.webp",
-        "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p140.webp",
-        "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p060.webp"
+        "assets/apercus/2026-12-30/fiche-travail-l3-s2/2eb759bcedd4-p002.webp",
+        "assets/apercus/2026-12-30/fiche-travail-l3-s2/2eb759bcedd4-p003.webp",
+        "assets/apercus/2026-12-30/fiche-travail-l3-s2/2eb759bcedd4-p140.webp",
+        "assets/apercus/2026-12-30/fiche-travail-l3-s2/2eb759bcedd4-p060.webp"
       ],
       "pages_images": [
         2,
@@ -12946,16 +12946,23 @@
             60
           ],
           "images": [
-            "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p002.webp",
-            "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p003.webp",
-            "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p140.webp",
-            "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p060.webp"
+            "assets/apercus/2026-12-30/fiche-travail-l3-s2/2eb759bcedd4-p002.webp",
+            "assets/apercus/2026-12-30/fiche-travail-l3-s2/2eb759bcedd4-p003.webp",
+            "assets/apercus/2026-12-30/fiche-travail-l3-s2/2eb759bcedd4-p140.webp",
+            "assets/apercus/2026-12-30/fiche-travail-l3-s2/2eb759bcedd4-p060.webp"
           ],
-          "versions_precedentes": []
+          "versions_precedentes": [
+            [
+              "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p002.webp",
+              "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p003.webp",
+              "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p140.webp",
+              "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p060.webp"
+            ]
+          ]
         }
       ],
       "preuves_images": {
-        "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p002.webp": {
+        "assets/apercus/2026-12-30/fiche-travail-l3-s2/2eb759bcedd4-p002.webp": {
           "page_pdf": 2,
           "sha256_image": "09fff2b55f6f6c794c9eee0d92567dfdbb4d7ae778d5e99452b9f0a79bcf5cd1",
           "dimensions": [
@@ -12963,25 +12970,25 @@
             2021
           ]
         },
-        "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p003.webp": {
+        "assets/apercus/2026-12-30/fiche-travail-l3-s2/2eb759bcedd4-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "2cf12ed53dddc05f1464c80ab33699c62da996d7e4e4dc0ed6fd57592c0a9092",
+          "sha256_image": "b47c8196ff0613e2d5c013d70102cf1b2527d41f3a9fea3a96944df4289e2811",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p140.webp": {
+        "assets/apercus/2026-12-30/fiche-travail-l3-s2/2eb759bcedd4-p140.webp": {
           "page_pdf": 140,
-          "sha256_image": "a0c3a6347cb7d3e3149fc26d10b60c093b1eeb651b934234bfe01cd4e9347dbe",
+          "sha256_image": "e6c513e0e6404b2a5a23025c661a4ef1b3d594026d9ff0d9ff96b980257522bd",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p060.webp": {
+        "assets/apercus/2026-12-30/fiche-travail-l3-s2/2eb759bcedd4-p060.webp": {
           "page_pdf": 60,
-          "sha256_image": "51fc2adfd7e32e11f368984d55cdd8ece4f7faf165fc8cbb4bc576da30e416b5",
+          "sha256_image": "00bde1b6e5771072bac1ed609de891d89b5921e9d772355930cfd5bde75ebcfe",
           "dimensions": [
             1429,
             2021

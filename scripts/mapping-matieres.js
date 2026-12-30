@@ -96,7 +96,7 @@ const MATIERES = {
     nom: "Droit du travail L3",
     semestres: [
       { label: "Semestre 1 · les relations individuelles", id: "fiche-travail-l3-s1", prix: "14,99 €", apercus: ["assets/apercus/travail-l3-s1-zoom.webp", "assets/apercus/travail-l3-s1-1.webp", "assets/apercus/travail-l3-s1-2.webp"] },
-      { label: "Semestre 2 · les relations collectives", id: "fiche-travail-l3-s2", prix: "14,99 €", apercus: ["assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p002.webp", "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p003.webp", "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p140.webp", "assets/apercus/nouveautes-20261223/fiche-travail-l3-s2/751404d3e4e3-p060.webp"] },
+      { label: "Semestre 2 · les relations collectives", id: "fiche-travail-l3-s2", prix: "14,99 €", apercus: ["assets/apercus/2026-12-30/fiche-travail-l3-s2/2eb759bcedd4-p002.webp", "assets/apercus/2026-12-30/fiche-travail-l3-s2/2eb759bcedd4-p003.webp", "assets/apercus/2026-12-30/fiche-travail-l3-s2/2eb759bcedd4-p140.webp", "assets/apercus/2026-12-30/fiche-travail-l3-s2/2eb759bcedd4-p060.webp"] },
     ],
     // Bloc vide corrigé le 12/09/2026 (audit qualité, proposition 7.7) : le
     // produit existait déjà en vente, invisible sur cette page à trafic SEO.
