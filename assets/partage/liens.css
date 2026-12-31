@@ -1,0 +1,8 @@
+.tjd-partage { margin: .65rem 0 1.15rem; font: inherit; color: inherit; }
+.tjd-partage button { min-height:44px; font:inherit; font-size:1rem; font-weight:600; background:transparent; color:inherit; cursor:pointer; border:1px solid currentColor; padding:.45rem .9rem; border-radius:.65rem; }
+.tjd-partage button:hover,.tjd-suite-lien a:hover { text-decoration:underline; }
+.tjd-partage output:not(:empty) {display:block; margin-top:.6rem;}
+.tjd-partage textarea {display:block; width:100%; box-sizing:border-box; padding:.6rem; margin-top:.4rem; font:inherit; font-size:1rem; color:inherit; background:transparent; border:1px solid currentColor; user-select:text; -webkit-user-select:text;}
+.tjd-reperes {padding:.75rem 1rem; margin:1rem 0; border-left:3px solid currentColor; line-height:1.55;}
+.tjd-suite-lien a {color:inherit; font-weight:600; text-decoration:underline; text-underline-offset:.15em;}
+#debut-corrige,[data-tjd-corrige-offert][id],#corrige {scroll-margin-top:100px;}
