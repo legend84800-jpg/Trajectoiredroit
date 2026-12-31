@@ -370,7 +370,7 @@ const PRODUITS = {
       "r2://tjd/stage-methode-replay-sept2026-seance-2.mp4",
       "r2://tjd/stage-methode-replay-sept2026-seance-3.mp4"] },
 
-  // Commentaires d'arrêt unitaires, 4,99 € (test des pages d'arrêts du 20/10/2026)
+  // Commentaires d'arrêt seuls, retirés de la vente (suspendus en bas du fichier). Vente en compilation uniquement.
   "coma-eviction-2021": { nom: "Commentaire corrigé de l'arrêt du 10 novembre 2021 (Linagora)", prix: 499, blobs: ["r2://tjd/coma-eviction-2021.pdf"] },
   "coma-iron-mountain-2020": { nom: "Commentaire corrigé de l'arrêt Iron Mountain (2020)", prix: 499, blobs: ["r2://tjd/coma-iron-mountain-2020.pdf"] },
   "coma-transsexualisme-1992": { nom: "Commentaire corrigé de l'arrêt du 11 décembre 1992 (changement de sexe)", prix: 499, blobs: ["r2://tjd/coma-transsexualisme-1992.pdf"] },
@@ -1185,8 +1185,9 @@ for (const [fin, annee] of [PENAL_GENERAL[0], PENAL_GENERAL[3]]) {
 Object.assign(PRODUITS, require("./_audio-video").construireProduits(PRODUITS));
 Object.assign(PRODUITS, require("./_packs-citations").construireProduits(PRODUITS));
 // Les cours complets et leurs packs annuels restent lisibles par la livraison historique.
+// Les commentaires d'arrêt ne se vendent plus seuls (Julien, 03/12/2026, rappel du 31/12/2026).
 for (const [id, produit] of Object.entries(PRODUITS)) {
-  if (produit.nom.startsWith("Cours complet ") || id.startsWith("pack-cours-complets-")) {
+  if (produit.nom.startsWith("Cours complet ") || id.startsWith("pack-cours-complets-") || id.startsWith("coma-")) {
     produit.venteSuspendue = true;
   }
 }
