@@ -5024,7 +5024,7 @@ html[data-theme="dark"] .prose a:not(.btn) { color: var(--article-link); }
 html[data-theme="dark"] .prose strong { color: var(--article-emphasis); }
 html[data-theme="dark"] .prose ul,
 html[data-theme="dark"] .prose ol { color: var(--body); }
-main .portalis-promo__card p { color: #fff; }
+main .portalis-promo__card :is(p, li) { color: #fff; }
 html[data-theme="dark"] .article-hero { background: linear-gradient(180deg, #0F1A2E 0%, #0F1A2E 100%); }
 html[data-theme="dark"] .article-breadcrumb { color: var(--muted); }
 html[data-theme="dark"] .article-breadcrumb a { color: #7BA5E8; }
@@ -6082,6 +6082,17 @@ html[data-theme="dark"] .article-produit-inline { background: rgba(94,139,218,0.
 }
 .portalis-article__usages li::marker { color: #f9dfa8; }
 .portalis-article__usages strong { color: #fff; }
+.portalis-article__essai {
+  margin: 1rem 0 0;
+  color: #fff;
+  line-height: 1.45;
+}
+.portalis-article__essai strong {
+  display: block;
+  color: #f9dfa8;
+  font-size: 1.125rem;
+  text-wrap: balance;
+}
 .portalis-article__offres {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -6139,7 +6150,6 @@ html[data-theme="dark"] .article-produit-inline { background: rgba(94,139,218,0.
   gap: 8px;
   margin-top: 11px;
 }
-.portalis-article__bas p { margin: 0; color: #e2ebfa; font-size: .84rem; }
 .portalis-article__abonnement {
   display: inline-flex;
   align-items: center;
@@ -6160,6 +6170,10 @@ html[data-theme="dark"] .article-produit-inline { background: rgba(94,139,218,0.
   text-decoration: none;
 }
 .portalis-article a:focus-visible { outline: 2px solid #f9dfa8; outline-offset: 2px; }
+@media (min-width: 671px) {
+  .portalis-article__prix { flex-basis: 100%; order: 1; font-size: .9rem; }
+  .portalis-article__prix strong { font-size: 1.125rem; }
+}
 @media (max-width: 670px) {
   .portalis-article__offres { grid-template-columns: 1fr; gap: 6px; }
 }

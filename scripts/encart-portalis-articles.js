@@ -1,4 +1,4 @@
-const { FORMULES } = require('../api/_portalis-config');
+const { ESSAI, FORMULES } = require('../api/_portalis-config');
 
 const formatEuro = new Intl.NumberFormat('fr-FR', {
   style: 'currency',
@@ -24,6 +24,14 @@ const cartes = formules.map(({ code, nom, note }) => `
             <span class="portalis-article__note">Copie modèle pour viser <strong>${note}/20</strong></span>
           </a>`).join('');
 
+const offres = `
+      <p class="portalis-article__essai">
+        <strong>${ESSAI.reponses} réponses gratuites pendant ${ESSAI.jours} jours</strong>
+        0&nbsp;€ aujourd’hui · Carte bancaire requise
+      </p>
+      <div class="portalis-article__offres">${cartes}
+      </div>`;
+
 const encart = `
     <section class="portalis-article" id="portalis-article" aria-labelledby="portalis-article-titre" data-emplacement="article-portalis">
       <div class="portalis-article__entete">
@@ -32,15 +40,12 @@ const encart = `
           <h2 id="portalis-article-titre">L’IA qui te permet de viser 20/20 en droit</h2>
           <ul class="portalis-article__usages" role="list">
             <li>Envoie le texte de ton arrêt à ExoDroit IA pour obtenir un <strong>commentaire d’arrêt entièrement rédigé</strong>.</li>
-            <li>Elle rédige également <strong>les cas pratiques, les citations et les commentaires de texte</strong>.</li>
+            <li>Elle rédige également <strong>les cas pratiques et les dissertations</strong>.</li>
             <li>Julien, professeur de droit et ancien major de promotion, a entraîné cette IA <strong>sur plusieurs centaines de copies qu’il a rédigées</strong>.</li>
           </ul>
         </div>
         <img class="portalis-article__robot" src="/assets/portalis-ia-robot-juriste.webp" width="768" height="1152" alt="" loading="lazy" decoding="async">
-      </div>
-      <p>5 réponses gratuites pendant 8 jours · Carte bancaire requise</p>
-      <div class="portalis-article__offres">${cartes}
-      </div>
+      </div>${offres}
       <div class="portalis-article__bas">
         <a class="portalis-article__abonnement" href="/exodroit.html#formules">Essayer gratuitement</a>
       </div>
@@ -48,6 +53,9 @@ const encart = `
 `;
 
 function encartPortalisArticle(fichier, html) {
+  if (fichier === 'methode-fiche-arret.html') {
+    return html.replace('<!-- exodroit:formules -->', offres);
+  }
   if (!/^(?:arret|decision)-[a-z0-9-]+\.html$/.test(fichier)) return html;
   return html.replace(/<\/main\s*>/i, (fin) => encart + '  ' + fin);
 }

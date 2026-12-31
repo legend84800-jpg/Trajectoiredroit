@@ -43,24 +43,8 @@
 .portalis-promo__exercices li::marker { color: var(--promo-gold); }
 
 .portalis-promo__bas { grid-area: bas; padding: 16px var(--promo-inset) 22px; }
-.portalis-promo__offre, .portalis-promo__liens { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 13px; }
-.portalis-promo__offre p, .portalis-promo__liens a { color: var(--promo-muted); font-size: .88rem; }
-.portalis-promo__liens { margin-top: 13px; }
-.portalis-promo__liens a { text-decoration: underline; text-underline-offset: 3px; }
-.portalis-promo__bouton {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  padding: 9px 14px;
-  border-radius: 8px;
-  background: var(--promo-gold);
-  color: #18294b;
-  font-weight: 700;
-  text-align: center;
-  text-decoration: none;
-}
-.portalis-promo__bouton:hover { background: #ffe9bd; color: #18294b; }
+.portalis-promo__liens { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 13px; margin-top: 13px; }
+.portalis-promo__liens a { color: var(--promo-muted); font-size: .88rem; text-decoration: underline; text-underline-offset: 3px; }
 .portalis-promo__card a:focus-visible { outline: 2px solid #b4d4ff; outline-offset: 3px; }
 
 @media (max-width: 540px) {

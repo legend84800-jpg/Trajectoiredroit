@@ -98,6 +98,7 @@ function preparerPublication(racine = path.resolve(__dirname, '..')) {
   const versionsRessources = new Map([
     'assets/style.css', 'assets/js/cookie-consent.js', 'assets/js/main.js', 'assets/js/achat.js',
     'assets/js/catalogue.js', 'assets/js/filtre-recherche.js', 'assets/js/portalis.js', 'assets/js/recueil-selectionne.js',
+    'assets/js/portalis-achat.js', 'assets/portalis-encart-article.css',
     'assets/js/offre-partiels.js', 'assets/js/apercu-pages.js',
     'assets/js/catalogue-semestres.js', 'assets/css/catalogue-semestres.css',
     'assets/js/pdf-offert.js', 'assets/js/corrige-offert.js', 'assets/js/corrige-exercice.js', 'assets/js/lead-sample.js', 'assets/js/compte.js',
@@ -116,7 +117,7 @@ function preparerPublication(racine = path.resolve(__dirname, '..')) {
     const source = path.join(racine, relatif);
     if (versionsRessources.size && relatif.endsWith('.html')) {
       const html = fs.readFileSync(source, 'utf8');
-      const htmlVersionne = html.replace(/(assets\/style\.css|assets\/css\/[a-z0-9-]+\.css|assets\/js\/[a-z0-9-]+\.js)\?v=[a-f0-9]+/g, (reference, ressource) => {
+      const htmlVersionne = html.replace(/(assets\/(?:css\/)?[a-z0-9-]+\.css|assets\/js\/[a-z0-9-]+\.js)\?v=[a-f0-9]+/g, (reference, ressource) => {
         const version = versionsRessources.get(ressource);
         return version ? `${ressource}?v=${version}` : reference;
       }).replaceAll(`href="${pdfParents}"`, (reference) => {

@@ -87,12 +87,16 @@ test('la sortie actualise les versions des ressources partagées sans modifier l
   const achat = 'window.achat = true;';
   const extrait = 'window.apercuPages = true;';
   const avant = '<script src="/assets/js/cookie-consent.js?v=00000000"></script>'
+    + '<script src="assets/js/portalis-achat.js?v=55550000"></script>'
+    + '<link rel="stylesheet" href="assets/portalis-encart-article.css?v=55551111">'
     + '<script src="assets/js/main.js?v=11111111"></script>'
     + '<script src="assets/js/autre.js?v=22222222"></script>'
     + '<script src="assets/js/achat.js?v=44444444"></script>'
     + '<script src="/assets/js/apercu-pages.js?v=55555555"></script>'
     + '<link rel="stylesheet" href="/assets/style.css?v=33333333">';
   p.ecrire('assets/js/cookie-consent.js', consentement);
+  p.ecrire('assets/js/portalis-achat.js', achat);
+  p.ecrire('assets/portalis-encart-article.css', style);
   p.ecrire('assets/js/main.js', principal);
   p.ecrire('assets/js/achat.js', achat);
   p.ecrire('assets/js/apercu-pages.js', extrait);
@@ -101,6 +105,7 @@ test('la sortie actualise les versions des ressources partagées sans modifier l
   const { sortie } = preparerPublication(p.racine);
   const coursPublie = fs.readFileSync(path.join(sortie, 'cours.html'), 'utf8');
   assert.equal(coursPublie, avant.replace('00000000', versionScript(consentement))
+    .replace('55550000', versionScript(achat)).replace('55551111', versionScript(style))
     .replace('11111111', versionScript(principal)).replace('33333333', versionScript(style))
     .replace('44444444', versionScript(achat)).replace('55555555', versionScript(extrait)));
   assert.equal(fs.readFileSync(path.join(p.racine, 'cours.html'), 'utf8'), avant);
@@ -126,25 +131,34 @@ test('les inclusions du panier sont publiées sans les références des fichiers
   assert.ok(enTetes.some(({ key, value }) => key === 'Cache-Control' && value.includes('must-revalidate')));
 });
 
-test('les articles d’arrêt et de décision affichent chacun les trois cartes ExoDroit IA', (t) => {
+test('les arrêts, les décisions et la méthode de la fiche d’arrêt proposent le même essai ExoDroit IA', (t) => {
   const p = projet(t);
   const contenu = '<main><article>Le contenu de l’article</article></main>';
   for (const page of ['arret-exemple.html', 'decision-exemple.html', 'blog.html']) {
     p.ecrire(page, contenu);
   }
+  const methode = 'methode-fiche-arret.html';
+  p.ecrire(methode, fs.readFileSync(path.join(__dirname, '..', methode), 'utf8'));
   const { sortie } = preparerPublication(p.racine);
-  for (const page of ['arret-exemple.html', 'decision-exemple.html']) {
+  for (const page of ['arret-exemple.html', 'decision-exemple.html', methode]) {
     const rendu = fs.readFileSync(path.join(sortie, page), 'utf8');
-    assert.equal([...rendu.matchAll(/id="portalis-article"/g)].length, 1);
-    assert.match(rendu, /<section class="portalis-article"[\s\S]*?<\/section>\s*<\/main>/);
+    if (page === methode) {
+      assert.match(rendu, /id="encart-portalis"[\s\S]*?class="portalis-article__offres"/);
+    } else {
+      assert.equal([...rendu.matchAll(/id="portalis-article"/g)].length, 1);
+      assert.match(rendu, /<section class="portalis-article"[\s\S]*?<\/section>\s*<\/main>/);
+      assert.match(rendu, /les cas pratiques et les dissertations/);
+      assert.equal(fs.readFileSync(path.join(p.racine, page), 'utf8'), contenu);
+    }
     assert.deepEqual(
       [...rendu.matchAll(/<a class="portalis-article__offre" data-tjd-portalis-essai href="\/exodroit\.html\?formule=([a-z]+)#choix" data-tjd-portalis-formule="\1">/g)].map((m) => m[1]),
       ['portalis', 'classique', 'pro'],
     );
     assert.match(rendu, /<a class="portalis-article__abonnement" href="\/exodroit\.html#formules">Essayer gratuitement<\/a>/);
-    assert.match(rendu, /5 réponses gratuites pendant 8 jours · Carte bancaire requise/);
+    assert.equal([...rendu.matchAll(/class="portalis-article__essai"/g)].length, 1);
+    assert.match(rendu, /<strong>5 réponses gratuites pendant 8 jours<\/strong>\s+0&nbsp;€ aujourd’hui · Carte bancaire requise/);
+    assert.deepEqual([...rendu.matchAll(/Puis <strong>(\d+)\s€<\/strong> par mois/g)].map(m => m[1]), ['8', '12', '18']);
     assert.doesNotMatch(rendu, /\d+\s+réponses?\s*<\/strong> par mois/);
-    assert.equal(fs.readFileSync(path.join(p.racine, page), 'utf8'), contenu);
   }
   assert.equal(fs.readFileSync(path.join(sortie, 'blog.html'), 'utf8'), contenu);
 });
