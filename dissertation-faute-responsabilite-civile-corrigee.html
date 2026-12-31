@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>Dissertation sur la faute en responsabilité civile, corrigée</title>
+  <meta name="author" content="Julien">
+  <meta name="description" content="Dissertation corrigée sur la faute dans la responsabilité civile, en L2. Tu lis l’analyse du sujet, l’introduction, le plan et la partie I entièrement rédigée.">
+  <link rel="canonical" href="https://trajectoiredroit.com/dissertation-faute-responsabilite-civile-corrigee.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dissertation sur la faute en responsabilité civile, corrigée">
+  <meta property="og:description" content="Dissertation corrigée sur la faute dans la responsabilité civile, en L2. Tu lis l’analyse du sujet, l’introduction, le plan et la partie I entièrement rédigée.">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/dissertation-faute-responsabilite-civile-corrigee.webp">
+  <meta property="og:url" content="https://trajectoiredroit.com/dissertation-faute-responsabilite-civile-corrigee.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dissertation sur la faute en responsabilité civile, corrigée">
+  <meta name="twitter:description" content="Dissertation corrigée sur la faute dans la responsabilité civile, en L2. Tu lis l’analyse du sujet, l’introduction, le plan et la partie I entièrement rédigée.">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/dissertation-faute-responsabilite-civile-corrigee.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Dissertation sur la faute dans la responsabilité civile, corrigée",
+      "description": "Dissertation corrigée sur la faute dans la responsabilité civile, en L2. Tu lis l’analyse du sujet, l’introduction, le plan et la partie I entièrement rédigée.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Dissertation corrigée de droit des obligations L2 sur la faute dans la responsabilité civile"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/dissertation-faute-responsabilite-civile-corrigee.html"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/dissertation-faute-responsabilite-civile-corrigee.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "La faute dans la responsabilité civile",
+          "item": "https://trajectoiredroit.com/dissertation-faute-responsabilite-civile-corrigee.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "La faute est-elle encore le fondement de la responsabilité civile ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, pour les actes personnels, mais elle n’est plus la seule raison de réparer. En effet, la faute reste inscrite aux articles 1240 et 1241 du Code civil. Des responsabilités sans faute permettent toutefois d’obtenir réparation dans de nombreuses situations. La faute conserve aussi des fonctions propres, par exemple le partage de l’indemnité entre plusieurs responsables."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle différence entre l’objectivation de la faute et la responsabilité sans faute ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dans l’objectivation, la faute existe toujours, mais le juge ne cherche plus si son auteur comprenait son acte. Dans la responsabilité sans faute, la victime n’a aucune faute à prouver. Un enfant qui casse une vitre peut ainsi être fautif, et ses parents doivent réparer même sans rien avoir à se reprocher."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un enfant peut-il commettre une faute civile ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. L’Assemblée plénière l’a jugé le 9 mai 1984, dans les arrêts Derguini et Lemaire. Le juge peut retenir sa faute sans vérifier s’il pouvait comprendre les conséquences de son acte."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=b9402b72">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="exodroit.html" role="menuitem"><span aria-hidden="true">🤖</span> ExoDroit IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 129 € au lieu de 209,83 €, 39 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-39 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">129 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 32 ressources, 199 € au lieu de 394,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">394,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 39 ressources, 229 € au lieu de 489,61 €, 53 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-53 %</span></span>
+                    <span class="megamenu__pack-tile-meta">39 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">489,61 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 2, 18 ressources, 199 € au lieu de 249,82 €, 20 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S2</span><span class="badge badge--success">-20 %</span></span>
+                    <span class="megamenu__pack-tile-meta">18 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">249,82 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#une-seance" role="menuitem" data-formule-cours="formule-cours-1">
+              <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span>
+              <span><strong>1 séance</strong> <small>104 €</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Demander un cours →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Le professeur</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>La méthode</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>168 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Réseaux sociaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
+            <a class="dropdown__item" href="ambassadeurs.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-target"/></svg></span><span><strong>Devenir ambassadeur</strong></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Contacter Julien →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="exodroit.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>ExoDroit IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Le professeur</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>La méthode</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Réseaux sociaux</span></a>
+        <a class="mobile-nav__illustrated" href="ambassadeurs.html"><span class="mobile-nav__item-icon" aria-hidden="true">🤝</span><span>Devenir ambassadeur</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Contacter Julien</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">Dissertation sur la faute dans la responsabilité civile, corrigée</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">La dissertation sur la faute dans la responsabilité civile demande si la faute reste la raison qui oblige son auteur à réparer. La réponse tient en deux parties. La première montre que la faute a changé de contenu, puisqu’un très jeune enfant peut désormais en commettre une. La seconde montre ensuite qu’une réparation peut désormais être due sans faute, même si la faute garde des fonctions propres. Tu lis d’abord l’analyse et le plan, puis la copie jusqu’à la fin de la partie I.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--primary btn--lg" href="#sujet">L’analyse du sujet →</a>
+<a class="btn btn--outline btn--lg" href="#plan">Le plan détaillé</a>
+</div>
+<div data-tjd-pdf-offert="exercice" data-id="dissertation-faute-responsabilite-civile-corrigee" data-titre="Le sujet et son corrigé en PDF" data-texte="Tu reçois par e-mail « Dissertation corrigée sur la faute dans la responsabilité civile ». Le PDF contient le sujet et sa correction complète. Tu peux donc traiter l’exercice sur papier, puis comparer ta copie avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-revision-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/exercices-20260923/dissertation-obligations-l2-s2.webp" alt="Couverture du PDF de dix dissertations corrigées de droit des obligations L2 S2, Trajectoire Droit" loading="lazy" width="960" height="540" decoding="async">
+</div>
+<div>
+<h2 class="conversion-offer__title" id="offre-revision-titre">Droit des obligations L2 S2, dix dissertations corrigées</h2>
+<p class="conversion-offer__summary">Le PDF réunit dix sujets de droit des obligations du second semestre de L2, corrigés en entier. Chaque sujet commence par une page de brouillon, appelée le décorticage. On y analyse les mots du sujet, puis on y pose la problématique et le plan. Vient ensuite la copie modèle, rédigée en entier. La dissertation sur la faute en est le deuxième sujet, et la copie de cette page en suit le plan.</p>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/dissertation-obligations-l2-s2/74f94c1d4b17-p002.webp","assets/apercus/recueils-20261115/dissertation-obligations-l2-s2/74f94c1d4b17-p003.webp","assets/apercus/recueils-20261115/dissertation-obligations-l2-s2/74f94c1d4b17-p004.webp","assets/apercus/recueils-20261115/dissertation-obligations-l2-s2/74f94c1d4b17-p005.webp"]' data-apercu-title="Dissertations corrigées Droit des obligations L2 S2" data-apercu-price="14,99 €" data-apercu-cta="dissertation-obligations-l2-s2" data-apercu-sub="Le sommaire, puis le brouillon du premier sujet et le début de sa copie modèle."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des dissertations corrigées</button>
+<div class="conversion-offer__choices">
+<div class="conversion-offer__option"><button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="dissertation-obligations-l2-s2">Dissertations corrigées · 14,99 €</button><p class="conversion-offer__objectif">Pour t’entraîner à rédiger tes copies</p></div>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="fiche-obligations-l2-s2">Fiche complète · 14,99 €</button><p class="conversion-offer__objectif">Pour revoir tout le cours de responsabilité civile</p></div>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="pack-l2-revision">Les 8 fiches de L2 · 79 €</button><p class="conversion-offer__objectif">Pour réviser tes matières de L2 avec des fiches</p></div>
+</div>
+<p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+<p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+<div data-tjd-avis data-matiere="obligations-l2"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="sujet">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#sujet-titre">L’analyse du sujet</a></li>
+<li><a href="#introduction">L’introduction rédigée en sept étapes</a></li>
+<li><a href="#plan">Le plan détaillé</a></li>
+<li><a href="#arrets">Les textes et les décisions à citer, avec leur place</a></li>
+<li><a href="#copie">La première partie de la copie rédigée</a></li>
+<li><a href="#erreurs">Les erreurs qui font perdre des points</a></li>
+<li><a href="#autres">Adapter ce plan à un autre sujet</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/dissertation-faute-responsabilite-civile-corrigee.webp" srcset="assets/blog/dissertation-faute-responsabilite-civile-corrigee-640.webp 640w, assets/blog/dissertation-faute-responsabilite-civile-corrigee.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Un vieux ballon en cuir dans l’herbe, sous la fenêtre d’une maison dont la vitre est étoilée." width="1200" height="675" decoding="async" style="width:100%;height:auto;border-radius:12px"></figure>
+<h2 id="sujet-titre">Comment analyser le sujet « La faute dans la responsabilité civile »</h2>
+<p>Le sujet te donne une notion, la <a href="la-faute-civile-droit-des-obligations.html">faute civile</a>, et le domaine où tu l’étudies, la responsabilité civile. Il te demande donc <strong class="regle-cle">quelle place la faute garde parmi les raisons d’obliger quelqu’un à réparer</strong>. Avant d’écrire, définis les mots, puis cherche l’opposition qu’il contient.</p>
+<h3>Les termes du sujet</h3>
+<p>Une <strong>faute</strong> est un comportement contraire à une règle ou au devoir général de prudence. La faute peut être voulue, mais elle peut aussi venir d’une simple négligence. <span class="exemple-annonce">Par exemple, le conducteur qui grille un feu rouge viole une règle écrite du Code de la route. Le jardinier qui laisse un râteau, les dents en l’air, dans un parc où jouent des enfants manque à la prudence.</span></p>
+<p>La <strong>responsabilité civile</strong> est l’obligation de réparer le dommage causé à une autre personne. La faute désigne un comportement, alors que la responsabilité désigne la dette qui peut naître de ce comportement.</p>
+<p>Le <strong>discernement</strong> est la capacité de comprendre la portée de ses actes. Un très jeune enfant ou une personne atteinte d’un trouble mental peut en être privé.</p>
+<p>Une <strong>responsabilité de plein droit</strong>, ou responsabilité objective, oblige à réparer sans que la victime ait à prouver une faute. La personne qui doit payer ne se libère pas en montrant qu’elle a été prudente. Enfin, le <strong>fondement</strong> d’une obligation est la raison qui explique pourquoi quelqu’un doit payer.</p>
+<h3>L’opposition qui structure le sujet</h3>
+<p>La faute permet de reprocher un comportement à son auteur. La victime a pourtant besoin d’être indemnisée, <strong class="regle-cle">y compris quand personne ne mérite un reproche</strong>. <span class="suite-raisonnement">Pense par exemple à un enfant de cinq ans qui casse une vitre avec son ballon. Il ne mesure pas le risque, mais la vitre est bien cassée. Faut-il alors que quelqu’un la paie ?</span></p>
+<h3>Le piège du plan en deux listes</h3>
+<p>Beaucoup d’étudiants rédigent une première partie sur la faute, puis une seconde sur les responsabilités sans faute. La seconde partie devient alors un catalogue de règles, où le mot faute disparaît pendant des pages. Garde la faute au centre de chaque sous-partie. Quand tu parles d’une responsabilité sans faute, <strong class="regle-cle">dis dans quels cas elle rend la faute inutile</strong>.</p>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="introduction">
+<div class="container container--narrow">
+<div class="prose">
+<h2>L’introduction rédigée en sept étapes</h2>
+<h3>1. L’accroche</h3>
+<p>Alors qu’une voiture arrive, une fillette de cinq ans s’élance sur un passage protégé, puis revient vers le trottoir. La voiture la renverse. A-t-elle commis une faute, alors qu’un enfant de cet âge mesure mal le danger ? La Cour de cassation a répondu oui en 1984, dans une affaire où la fillette est morte de ses blessures. La faute civile a donc beaucoup changé depuis le Code civil de 1804, puisqu’un enfant à qui l’on ne ferait aucun reproche peut désormais la commettre.</p>
+<h3>2. La présentation du sujet et les définitions</h3>
+<p>La faute est un comportement contraire à une règle ou au devoir général de prudence. L’<span class="reference-texte">article 1240 du Code civil</span> vise la faute en général, puis l’<span class="reference-texte">article 1241</span> ajoute que chacun répond aussi de sa négligence et de son imprudence. La responsabilité civile est, elle, l’obligation de réparer le dommage causé à une autre personne. La faute n’en est toutefois le fondement que si elle est la raison pour laquelle son auteur doit payer. Le discernement, enfin, est la capacité de comprendre la portée de ses actes.</p>
+<h3>3. La délimitation du sujet</h3>
+<p>L’étude porte sur la faute commise en dehors de tout contrat. La personne qui manque à sa promesse dans un contrat obéit à d’autres règles. Quelques solutions rendues entre contractants seront toutefois citées quand elles éclairent la place de la faute. La faute pénale reste, de son côté, en dehors du sujet, car elle conduit à une peine. À partir d’un arrêt du <span class="reference-arret">18 décembre 1912</span>, le juge civil ne pouvait plus retenir une imprudence que le juge pénal avait écartée. La <span class="reference-texte">loi du 10 juillet 2000</span> a supprimé cette règle (<span class="reference-texte">article 4-1 du Code de procédure pénale</span>). La relaxe est la décision du juge pénal qui déclare une personne non coupable. <strong class="regle-cle">Une personne relaxée peut donc désormais être condamnée par le juge civil</strong> à réparer la même imprudence.</p>
+<h3>4. L’état de la question</h3>
+<p>Pour les rédacteurs du Code civil, chacun doit réparer le mal qu’il a commis. La règle de la faute s’applique alors quand aucune règle spéciale n’existe. Elle est le droit commun pour les actes personnels. Le Code prévoit dès 1804 d’autres responsabilités, comme celle du propriétaire d’un animal ou celle du propriétaire d’un bâtiment dont la ruine cause un dommage, mais elles restent limitées à quelques situations. Au XIXe siècle, les machines causent des accidents dont la victime ne parvient pas à prouver l’origine. Les juges et le législateur développent alors des responsabilités sans faute.</p>
+<p>Pour les jeunes enfants, l’Allemagne a fait un autre choix que la France. Selon le <span class="reference-texte">paragraphe 828 du Code civil allemand</span>, un enfant de moins de sept ans n’est pas responsable du dommage qu’il cause. Entre sept et dix-huit ans, le mineur n’est pas non plus responsable s’il ne pouvait pas comprendre qu’il aurait des comptes à rendre. Le juge allemand peut toutefois accorder une indemnité si la situation de chacun le justifie. Pour le même geste, un enfant de cinq ans peut donc être fautif à Strasbourg, alors qu’il serait en principe irresponsable à Kehl, de l’autre côté du Rhin.</p>
+<h3>5. La difficulté</h3>
+<p>Deux changements se sont produits, et il faut les distinguer. D’abord, le juge peut retenir la faute d’une personne qui ne comprenait pas son acte. On parle alors d’<strong>objectivation</strong> de la faute. Ensuite, certaines règles permettent d’obtenir réparation sans aucune faute. <span class="exemple-annonce">Le jeune enfant qui casse une vitre avec son ballon montre les deux changements. Il peut être fautif, même s’il n’a pas mesuré le risque. Ses <a href="la-responsabilite-du-fait-d-autrui.html">parents</a> doivent de leur côté réparer le dommage, y compris quand ils n’ont rien à se reprocher.</span> Les deux changements ont une cause commune, car une victime innocente accepte mal de rester sans indemnité. Le droit doit donc choisir entre condamner une personne sans reproche et laisser une victime sans indemnité.</p>
+<h3>6. La problématique</h3>
+<p>La faute reste-t-elle le fondement de la responsabilité civile, alors que le droit l’a détachée du discernement et a multiplié les responsabilités sans faute ?</p>
+<h3>7. L’annonce du plan</h3>
+<p>La faute a d’abord changé de contenu, car elle ne suppose plus que son auteur comprenne son acte (I). Elle a ensuite perdu sa place exclusive, tout en gardant des fonctions qu’aucun autre régime ne remplit (II).</p>
+</div>
+</div>
+</section>
+<section class="section" id="plan">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quel plan détaillé pour la dissertation sur la faute dans la responsabilité civile ?</h2>
+
+<h3>I. La transformation de la notion de faute</h3>
+<h4>A. La conception traditionnelle de la faute</h4>
+<ul>
+<li>La faute réunissait à l’origine un comportement contraire au droit et un auteur capable d’en comprendre la portée.</li>
+<li>Elle peut venir d’un texte violé ou d’un manque de prudence.</li>
+<li>Elle peut consister dans une abstention (Branly, 1951) ou dans l’abus d’un droit (Clément-Bayard, 1915).</li>
+<li>Un comportement condamné par la morale peut pourtant rester sans sanction civile (5 juillet 2001).</li>
+</ul>
+<h4>B. L’objectivation progressive de la faute</h4>
+<ul>
+<li>La loi du 3 janvier 1968 oblige la personne atteinte d’un trouble mental à réparer le dommage qu’elle cause.</li>
+<li>Les arrêts Derguini et Lemaire retiennent la faute d’un enfant sans rechercher son discernement (1984).</li>
+<li>La faute de l’enfant victime, même sans discernement, peut réduire son indemnité.</li>
+<li>Pour les atteintes à la personne causées par un accident de la circulation, la loi de 1985 écarte en principe cette réduction quand la victime a moins de seize ans et ne conduisait pas un véhicule à moteur.</li>
+</ul>
+<h3>II. Le déclin partiel de la faute</h3>
+<h4>A. La concurrence des responsabilités objectives</h4>
+<h4>B. La persistance des fonctions de la faute</h4>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="arrets">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quels textes et quelles décisions citer dans la dissertation, et où les placer ?</h2>
+<p>Ce tableau réunit les principales références de l’introduction et de la partie I, et celles de la partie II figurent dans le corrigé envoyé par e-mail. Cite une référence seulement quand tu peux dire en une phrase ce qu’elle apporte à ton raisonnement.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Les textes et les décisions à citer sur la faute dans la responsabilité civile, avec leur place dans le plan" style="overflow-x:auto">
+<table style="width:100%;min-width:760px;border-collapse:collapse">
+<thead><tr><th scope="col">Décision ou texte</th><th scope="col">Ce qu’elle juge ou ce qu’il dit</th><th scope="col">Où la placer</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="reference-texte">Articles 1240 et 1241 du Code civil</span></th><td>La faute, la négligence et l’imprudence obligent à réparer le dommage causé.</td><td>Introduction</td></tr>
+<tr><th scope="row"><span class="reference-arret">Chambre civile, 27 février 1951, Branly</span></th><td>L’abstention peut être fautive, même sans intention de nuire.</td><td>I.A</td></tr>
+<tr><th scope="row"><span class="reference-arret">Chambre des requêtes, 3 août 1915, Clément-Bayard</span></th><td>Un propriétaire abuse de son droit quand son installation sert seulement à nuire.</td><td>I.A</td></tr>
+<tr><th scope="row"><span class="reference-arret">Deuxième chambre civile, 5 juillet 2001, n° 99-21.445</span></th><td>Le seul fait d’entretenir une liaison avec un homme marié ne constitue pas une faute envers son épouse.</td><td>I.A</td></tr>
+<tr><th scope="row"><span class="reference-texte">Article 414-3 du Code civil (loi du 3 janvier 1968)</span></th><td>La personne qui cause un dommage sous l’empire d’un trouble mental doit le réparer.</td><td>I.B</td></tr>
+<tr><th scope="row"><span class="reference-arret">Assemblée plénière, 9 mai 1984, Derguini et Lemaire</span></th><td>Le juge retient la faute d’un enfant sans rechercher s’il comprenait la portée de son acte.</td><td>I.B</td></tr>
+<tr><th scope="row"><span class="reference-arret">Deuxième chambre civile, 12 décembre 1984, n° 82-12.627</span></th><td>L’enfant de sept ans qui pousse un camarade contre un banc commet une faute, sans que le juge ait à vérifier s’il comprenait son geste.</td><td>I.B</td></tr>
+<tr><th scope="row"><span class="reference-texte">Article 3 de la loi du 5 juillet 1985</span></th><td>La faute d’une victime de moins de seize ans qui ne conduisait pas un véhicule à moteur ne réduit plus l’indemnité due pour les atteintes à sa personne, sauf recherche volontaire du dommage.</td><td>I.B</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="container container--narrow">
+<div class="article-produit-inline" data-emplacement="milieu-fiche">
+<img class="article-produit-inline__thumb" src="assets/covers/fiche-obligations-l2-s2.webp?v=f303e7ec" width="60" height="80" alt="Couverture de la fiche complète de droit des obligations L2 S2" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Fiche complète</p>
+<p class="article-produit-inline__title">Droit des obligations L2 S2</p>
+<p class="article-produit-inline__meta">Dans la fiche complète, le chapitre 8 étudie les éléments de la faute civile et le chapitre 9 ses formes. Tu y retrouves les arrêts Derguini et Lemaire.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="fiche-obligations-l2-s2">Acheter la fiche complète · 14,99 €</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="copie">
+<div class="container container--narrow">
+<div class="prose">
+<h2>La première partie de la copie rédigée</h2>
+<h3>I. La transformation de la notion de faute</h3>
+<p>La faute exprimait à l’origine un reproche adressé à une personne capable de comprendre ses actes (A). Le droit a ensuite abandonné cette exigence de discernement (B).</p>
+<h4>A. La conception traditionnelle de la faute</h4>
+<p><strong class="regle-cle">La faute réunissait alors deux éléments.</strong> Il fallait un comportement contraire au droit et un auteur capable d’en comprendre la portée. Ce second élément s’appelle l’<strong>imputabilité</strong>. Pour le comportement, le juge regardait l’acte, alors que pour l’imputabilité il devait regarder la personne. Quand cette capacité manquait, il pouvait critiquer le geste, mais il ne pouvait pas condamner son auteur.</p>
+<p>Le Code civil ne définit pas la faute. Le juriste Marcel Planiol y voyait le manquement à une obligation qui existait avant l’acte. Cette obligation peut venir d’un texte précis. <span class="exemple-annonce">Par exemple, l’automobiliste qui grille un feu rouge viole le Code de la route, et le juge n’a pas besoin d’en chercher davantage.</span> <span class="suite-raisonnement">L’obligation peut aussi venir du devoir général de prudence, que chacun doit respecter y compris quand aucun texte ne décrit la situation. Le jardinier qui laisse un râteau, les dents en l’air, dans un parc fréquenté par des enfants ne viole peut-être aucun règlement, et sa conduite est pourtant fautive.</span></p>
+<p>Dans ce second cas, le juge compare la conduite de l’auteur à celle d’une <strong class="regle-cle">personne raisonnable placée dans la même situation</strong>. Cette personne modèle s’appelait autrefois le « bon père de famille », une expression que la <span class="reference-texte">loi du 4 août 2014</span> a retirée du Code civil. <span class="exemple-annonce">Par exemple, un jeune conducteur double dans un virage sans visibilité, une nuit de pluie.</span> Le juge tient compte de la nuit et de la pluie, qui sont des circonstances extérieures. Il ignore en revanche l’inexpérience du conducteur, qui lui est personnelle. La comparaison se fait en effet avec un automobiliste prudent, qui aurait attendu une ligne droite. La gravité de la faute de l’auteur reste en principe sans effet sur la somme due à la victime, si bien qu’une simple imprudence oblige à réparer tout le dommage.</p>
+<p>L’auteur peut vouloir le dommage, ou seulement manquer d’attention. <strong class="regle-cle">De plus, la faute peut consister à ne pas agir.</strong> L’arrêt <span class="reference-arret">Branly, rendu par la chambre civile de la Cour de cassation le 27 février 1951</span>, en donne un exemple. Un professeur de physique avait raconté l’invention de la télégraphie sans fil sans citer les travaux d’Édouard Branly. Or la Cour juge que la faute « peut consister aussi bien dans une abstention que dans un acte positif », même sans intention de nuire. Elle annule donc l’arrêt de la cour d’appel, qui n’avait pas recherché si l’auteur s’était comporté comme un historien prudent.</p>
+<p>Une personne peut aussi commettre une faute en se servant d’un droit. Le constructeur de ballons dirigeables <a href="arret-clement-bayard-1915-explique.html">Clément-Bayard</a> avait installé ses hangars près de la propriété d’un voisin. Ce voisin avait dressé chez lui de hautes carcasses de bois surmontées de pointes de fer, qui avaient abîmé un dirigeable. Le voisin répondait qu’il était chez lui et qu’un propriétaire construit ce qu’il veut. Le 3 août 1915, la chambre des requêtes de la Cour de cassation confirme pourtant sa condamnation, car ces pointes ne lui servaient à rien et visaient seulement à nuire. C’est un <strong class="regle-cle">abus de droit</strong>. L’intention de l’auteur transforme alors en faute un acte normalement permis.</p>
+<p>Un comportement qui fait souffrir peut cependant rester permis. Une épouse réclamait 300 000 francs à la femme avec qui son mari avait entretenu une liaison et eu un enfant. <span class="reference-arret">Le 5 juillet 2001, la deuxième chambre civile</span> approuve le rejet de sa demande, car le seul fait d’entretenir une liaison avec un homme marié ne constitue pas une faute envers son épouse. La solution aurait pu être différente si cette femme avait cherché à nuire à l’épouse. Le juge civil laisse donc sans réparation certaines souffrances causées par une conduite que la morale condamne.</p>
+<p>L’imputabilité obligeait aussi le juge à se demander si l’auteur comprenait son acte. <strong class="regle-cle">Ainsi, un très jeune enfant ou une personne atteinte d’un trouble mental ne pouvait pas commettre de faute</strong>. Cette règle paraissait juste pour l’auteur, mais elle laissait une victime innocente sans indemnité. La conception traditionnelle jugeait donc la personne autant que son acte, ce qui limitait le nombre de victimes indemnisées.</p>
+<h4>B. L’objectivation progressive de la faute</h4>
+<p>L’<strong>objectivation</strong> de la faute signifie que le juge regarde l’acte sans rechercher si son auteur pouvait en comprendre la portée. La personne qui se conduit anormalement est donc fautive, quel que soit son discernement. L’imputabilité disparaît, et le comportement suffit. Le mot faute reste le même, mais il peut désormais désigner un acte que personne ne reproche à son auteur.</p>
+<p>La <span class="reference-texte">loi du 3 janvier 1968</span> fait le premier pas pour les personnes atteintes d’un trouble mental. Sa règle figure d’ailleurs aujourd’hui à l’<span class="reference-texte">article 414-3 du Code civil</span>. <strong class="regle-cle">Selon ce texte, celui qui cause un dommage sous l’empire d’un trouble mental « n’en est pas moins obligé à réparation »</strong>. La victime n’a donc plus à supporter seule les conséquences de cette maladie.</p>
+<p>Cette règle peut surprendre, car la même personne peut faire annuler un contrat qu’elle a conclu sous l’empire d’un tel trouble. L’<span class="reference-texte">article 414-1</span> exige en effet d’être sain d’esprit pour qu’un acte, comme une vente, soit valable. Un homme en pleine crise qui vend sa maison peut donc faire annuler la vente, mais il doit payer la vitrine qu’il a brisée le même jour chez un commerçant. La différence tient à la personne que le droit protège. Pour la vente, la volonté du malade n’était pas libre, et il ne doit pas perdre sa maison. Le commerçant, lui, n’a rien choisi, et il n’a aucune raison de payer les réparations à la place de l’auteur.</p>
+<p>La Cour de cassation abandonne ensuite, elle aussi, l’exigence de discernement, dans deux affaires où des enfants étaient les victimes. Dans les arrêts <span class="reference-arret">Lemaire et Derguini, rendus par l’Assemblée plénière le 9 mai 1984</span>, elle juge en effet que les tribunaux et les cours d’appel n’ont pas à vérifier si l’enfant pouvait discerner les conséquences de son acte. Dans l’affaire Derguini, Fatiha, âgée de cinq ans, s’était élancée sur la chaussée malgré l’arrivée d’une voiture. Cette voiture l’avait mortellement blessée. De même, dans l’affaire Lemaire, un garçon de treize ans, Dominique, était mort électrocuté en vissant une ampoule sans couper le courant, après un branchement mal fait par l’électricien Lemaire.</p>
+<p>La faute de ces deux enfants sert alors à réduire l’indemnité due par le responsable. Leurs proches ont ainsi perdu la moitié de la réparation. La même règle s’applique aussi à l’enfant qui cause le dommage. Par exemple, un garçon de sept ans avait poussé un camarade contre un banc, dans une cour d’école, et le choc avait fait éclater la rate de ce camarade. <span class="reference-arret">Le 12 décembre 1984, la deuxième chambre civile</span> confirme que le garçon est responsable, sans que les juges aient à vérifier s’il comprenait les conséquences de son geste.</p>
+<p><strong class="regle-cle">L’objectivation peut donc aider la victime comme la desservir.</strong> Elle permet d’obtenir réparation d’un enfant ou d’un malade, mais elle permet aussi d’opposer à un enfant blessé sa propre imprudence. Ce résultat paraît sévère, puisque l’enfant paie une erreur dont il ne mesurait peut-être pas le danger. Il reste cohérent, car la même définition de la faute s’applique à celui qui cause un dommage et à celui qui le subit.</p>
+<p>Le législateur a corrigé ce résultat pour les accidents de la circulation. En effet, selon l’<span class="reference-texte">article 3 de la loi du 5 juillet 1985</span>, appelée <a href="loi-badinter-accident-circulation.html">loi Badinter</a>, la faute d’une victime de moins de seize ans <strong class="regle-cle">qui ne conduisait pas un véhicule à moteur</strong> ne réduit plus l’indemnité due pour les atteintes à sa personne, même mortelles. Cette victime ne perd son indemnité que si elle a volontairement recherché son dommage. Les proches de Fatiha seraient donc entièrement indemnisés aujourd’hui, même si sa traversée resterait une faute. En dehors des accidents de la circulation, en revanche, la solution de 1984 s’applique toujours. En 2020, des sénateurs ont proposé que la faute d’une victime privée de discernement ne réduise plus son indemnité. Ils réservaient un seul cas, celui où le responsable ne pouvait ni prévoir ni empêcher cette faute, qui a alors les caractères de la force majeure. Leur proposition n’a cependant pas été adoptée.</p>
+<p>Il reste toutefois une condition, car le juge doit encore constater un écart entre l’acte et la conduite attendue. La légitime défense, ou un ordre donné par la loi, peut ainsi justifier un acte qui serait normalement fautif. De même, celui qui brise une fenêtre pour sortir une personne d’une pièce en feu ne commet pas de faute. Dans un sport, un contact conforme aux règles du jeu ne suffit pas non plus à engager la responsabilité personnelle du joueur. <strong class="regle-cle">L’objectivation supprime donc la question du discernement, mais il faut toujours prouver un comportement anormal.</strong></p>
+<p>Le droit va plus loin avec les responsabilités sans faute, car la victime est alors indemnisée sans prouver le moindre écart de conduite.</p>
+</div>
+<!-- 31/12/2026 : partie II retirée, corrigé complet par email et dissertations corrigées de la matière -->
+<div data-exercice="dissertation-faute-responsabilite-civile-corrigee" data-titre="Dissertation corrigée sur la faute dans la responsabilité civile" data-accroche="La partie II rédigée, offerte par email" data-texte="Tu reçois par e-mail le corrigé complet en PDF, avec la **partie II** sur les responsabilités sans faute et les fonctions que la faute garde." data-bouton="Recevoir la partie II par email" data-tjd-corrige-offert=""></div>
+<aside class="conversion-offer" aria-label="Dissertations corrigées Droit des obligations L2 S2">
+  <div class="conversion-offer__card">
+    <div class="conversion-offer__visual">
+      <img src="assets/covers/exercices-20260923/dissertation-obligations-l2-s2.webp" alt="Couverture du PDF Dissertations corrigées Droit des obligations L2 S2" loading="lazy" width="960" height="540" decoding="async">
+    </div>
+    <div>
+      <p class="conversion-offer__eyebrow">Pour t’entraîner sur dix sujets du semestre</p>
+      <p class="conversion-offer__title">Dissertations corrigées Droit des obligations L2 S2</p>
+      <p class="conversion-offer__summary">Le PDF réunit dix dissertations de droit des obligations L2 S2 corrigées en entier, dont la dissertation sur la faute, avec sa partie II.</p>
+      <button type="button" class="apercu-link" data-apercu='["assets/apercus/recueils-20261115/dissertation-obligations-l2-s2/74f94c1d4b17-p002.webp","assets/apercus/recueils-20261115/dissertation-obligations-l2-s2/74f94c1d4b17-p003.webp","assets/apercus/recueils-20261115/dissertation-obligations-l2-s2/74f94c1d4b17-p004.webp","assets/apercus/recueils-20261115/dissertation-obligations-l2-s2/74f94c1d4b17-p005.webp"]' data-apercu-title="Dissertations corrigées Droit des obligations L2 S2" data-apercu-price="14,99 €" data-apercu-cta="dissertation-obligations-l2-s2" data-apercu-sub="Le sommaire, puis le brouillon du premier sujet et le début de sa copie modèle."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Voir un aperçu des dissertations corrigées</button>
+      <div class="conversion-offer__choices">
+        <button type="button" class="btn btn--primary" data-tjd-produit="dissertation-obligations-l2-s2">Acheter les dissertations corrigées · 14,99 €</button>
+      </div>
+      <p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+      <p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+    </div>
+  </div>
+</aside>
+</div>
+</section>
+<section class="section section--alt" id="erreurs">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quelles erreurs font perdre des points sur ce sujet ?</h2>
+<h3>Confondre l’objectivation de la faute et la responsabilité sans faute</h3>
+<p>Dans l’objectivation, il faut toujours une faute, mais le juge ne cherche plus si son auteur comprenait son acte. Dans la responsabilité sans faute, au contraire, la victime n’a aucune faute à prouver. C’est en principe le cas quand <a href="la-responsabilite-du-fait-des-choses.html">une chose qu’on garde</a> cause le dommage.</p>
+<h3>Écrire que la faute a disparu</h3>
+<p>Écris plutôt que la faute n’est plus la seule raison de réparer, puis montre dans ta seconde partie ce qu’elle garde.</p>
+<h3>Laisser la délimitation sans explication</h3>
+<p>Dis en introduction pourquoi tu laisses de côté la faute commise dans un contrat, sinon le correcteur croira que tu l’as oubliée.</p>
+</div>
+</div>
+</section>
+<section class="section" id="autres">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Comment adapter ce plan à un autre sujet ?</h2>
+<p>Si ton sujet d’examen est voisin, garde les sous-parties qui répondent à la nouvelle problématique.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Trois sujets voisins et les parties du plan à reprendre" style="overflow-x:auto">
+<table style="width:100%;min-width:560px;border-collapse:collapse">
+<thead><tr><th scope="col">Sujet</th><th scope="col">Problématique possible</th><th scope="col">Parties à reprendre</th></tr></thead>
+<tbody>
+<tr><th scope="row">La faute est-elle encore le fondement de la responsabilité civile ?</th><td>La faute reste-t-elle la raison de réparer un dommage, alors que certaines règles n’en exigent aucune ?</td><td>II.A et II.B, avec I.B pour le recul du discernement</td></tr>
+<tr><th scope="row">La faute de la victime</th><td>La faute de la victime doit-elle réduire son indemnité ?</td><td>Les passages de I.B et de II.B sur la faute de la victime</td></tr>
+<tr><th scope="row">L’objectivation de la responsabilité civile</th><td>En responsabilité civile, reproche-t-on encore son comportement à celui qui doit payer ?</td><td>I.B et II.A</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Pour aller plus loin</h3>
+<ul>
+<li><a href="la-faute-civile-droit-des-obligations.html">La faute civile, définition et typologies</a> pour revoir le cours avant de rédiger.</li>
+<li><a href="dissertation-fonctions-responsabilite-civile-corrige.html">La dissertation corrigée sur les fonctions de la responsabilité civile</a> pour comparer deux plans voisins.</li>
+<li><a href="sujets-responsabilite-civile-l2.html">Les sujets d’examen de responsabilité civile en L2</a> pour t’entraîner sur d’autres énoncés.</li>
+<li><a href="droit-des-obligations-l2.html">La page de droit des obligations L2</a> pour les supports de la matière.</li>
+<li><a href="methode-dissertation-juridique.html">La méthode de la dissertation juridique</a> pour les étapes de l’introduction.</li>
+</ul>
+<div class="author-box">
+<img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">168 avis 5/5</a>. Julien aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, il leur apprend une méthode qu'ils réutilisent ensuite seuls, à chaque copie. TrajectoireDroit réunit les fiches complètes et les majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir le profil LinkedIn de Julien &#8594;</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur la faute dans la responsabilité civile</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">La faute est-elle encore le fondement de la responsabilité civile ?</summary><div class="accordion__body"><p>Oui, pour les actes personnels, mais elle n’est plus la seule raison de réparer. En effet, la faute reste inscrite aux articles 1240 et 1241 du Code civil. Des responsabilités sans faute permettent toutefois d’obtenir réparation dans de nombreuses situations. La faute conserve aussi des fonctions propres, par exemple le partage de l’indemnité entre plusieurs responsables.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Quelle différence entre l’objectivation de la faute et la responsabilité sans faute ?</summary><div class="accordion__body"><p>Dans l’objectivation, la faute existe toujours, mais le juge ne cherche plus si son auteur comprenait son acte. Dans la responsabilité sans faute, la victime n’a aucune faute à prouver. Un enfant qui casse une vitre peut ainsi être fautif, et ses parents doivent réparer même sans rien avoir à se reprocher.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Un enfant peut-il commettre une faute civile ?</summary><div class="accordion__body"><p>Oui. L’Assemblée plénière l’a jugé le 9 mai 1984, dans les arrêts Derguini et Lemaire. Le juge peut retenir sa faute sans vérifier s’il pouvait comprendre les conséquences de son acte.</p></div></details>
+</div>
+</div>
+</section>
+<!-- fin-article:pack-ultra -->
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L2 S2 réunit les 32 ressources de ton second semestre de L2 pour 199 €. On y trouve la fiche de droit des obligations L2 et les dissertations corrigées de la matière. <a href="pack-ultra.html#pack-ultra-l2-s2">Voir le contenu du pack →</a></p></div></section>
+</main>
+
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">Plus de 4 500 élèves utilisent les fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Droit des obligations L2, dissertation sur la faute dans la responsabilité civile">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois le <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Droit des obligations L2, dissertation sur la faute dans la responsabilité civile">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir le guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Droit des obligations L2 · 14,99 €</strong>
+      <small>Dix dissertations corrigées · accès à vie</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="dissertation-obligations-l2-s2" aria-label="Acheter les dissertations corrigées · 14,99 €">Acheter · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=bdfc3c56" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=6710599a" defer></script>
+  <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=281f9b53" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=7ca36d16" defer></script>
+<script src="assets/js/corrige-offert.js?v=1b201f9e" defer></script>
+<script src="assets/js/corrige-exercice.js?v=e1c6cae4" defer></script>
+</body>
+</html>

@@ -547,5 +547,13 @@
     "page": "td-droit-penal-general-l2-corrige.html",
     "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/td-droit-penal-general-l2-corrige-1.pdf",
     "hors_compilation": true
+  },
+  "dissertation-faute-responsabilite-civile-corrigee": {
+    "titre": "Dissertation corrigée sur la faute dans la responsabilité civile",
+    "produit": "dissertation-obligations-l2-s2",
+    "titreCourt": "La faute dans la responsabilité civile",
+    "dansCompilation": true,
+    "page": "dissertation-faute-responsabilite-civile-corrigee.html",
+    "pdf": "https://pub-45b53167be7548aca62650d34a771b47.r2.dev/tjd/corrige-exercice/dissertation-faute-responsabilite-civile-corrigee.pdf"
   }
 }
