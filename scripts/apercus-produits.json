@@ -5443,16 +5443,16 @@
       }
     },
     "maj-procedure-penale-l3": {
-      "sha256": "92cf897a312de752d6ec0ce639e2d4225821f8235b1e3a3ff63469b8d3b85108",
+      "sha256": "3e43c74143c4a290ef191075d2f565fdb3cae668c7a48295c15444302c356ed4",
       "pages_pdf": 217,
       "famille": "majeures",
       "fichier_pdf": "maj-procedure-penale-l3.pdf",
       "images": [
-        "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p157.webp",
-        "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p002.webp",
-        "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p003.webp",
-        "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p004.webp",
-        "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p019.webp"
+        "assets/apercus/2026-12-31/maj-procedure-penale-l3/3e43c74143c4-p157.webp",
+        "assets/apercus/2026-12-31/maj-procedure-penale-l3/3e43c74143c4-p002.webp",
+        "assets/apercus/2026-12-31/maj-procedure-penale-l3/3e43c74143c4-p003.webp",
+        "assets/apercus/2026-12-31/maj-procedure-penale-l3/3e43c74143c4-p004.webp",
+        "assets/apercus/2026-12-31/maj-procedure-penale-l3/3e43c74143c4-p019.webp"
       ],
       "pages_images": [
         157,
@@ -5476,11 +5476,11 @@
             19
           ],
           "images": [
-            "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p157.webp",
-            "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p002.webp",
-            "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p003.webp",
-            "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p004.webp",
-            "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p019.webp"
+            "assets/apercus/2026-12-31/maj-procedure-penale-l3/3e43c74143c4-p157.webp",
+            "assets/apercus/2026-12-31/maj-procedure-penale-l3/3e43c74143c4-p002.webp",
+            "assets/apercus/2026-12-31/maj-procedure-penale-l3/3e43c74143c4-p003.webp",
+            "assets/apercus/2026-12-31/maj-procedure-penale-l3/3e43c74143c4-p004.webp",
+            "assets/apercus/2026-12-31/maj-procedure-penale-l3/3e43c74143c4-p019.webp"
           ],
           "versions_precedentes": [
             [
@@ -5536,13 +5536,20 @@
               "assets/apercus/typographie-20261113/maj-procedure-penale-l3/7778740c64fd-p003.webp",
               "assets/apercus/typographie-20261113/maj-procedure-penale-l3/7778740c64fd-p004.webp",
               "assets/apercus/typographie-20261113/maj-procedure-penale-l3/7778740c64fd-p017.webp"
+            ],
+            [
+              "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p157.webp",
+              "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p002.webp",
+              "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p003.webp",
+              "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p004.webp",
+              "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p019.webp"
             ]
           ]
         }
       ],
       "majeures": 54,
       "preuves_images": {
-        "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p157.webp": {
+        "assets/apercus/2026-12-31/maj-procedure-penale-l3/3e43c74143c4-p157.webp": {
           "page_pdf": 157,
           "sha256_image": "a58322a61380577b67bc6e4b5b56059394bb74cd1d7bec889972c61e7e6e6b97",
           "dimensions": [
@@ -5550,7 +5557,7 @@
             2021
           ]
         },
-        "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p002.webp": {
+        "assets/apercus/2026-12-31/maj-procedure-penale-l3/3e43c74143c4-p002.webp": {
           "page_pdf": 2,
           "sha256_image": "7c6437289ac0df246ac4b8ddd516fba58781b513cf49276fb3386e52b8b47bd9",
           "dimensions": [
@@ -5558,7 +5565,7 @@
             2021
           ]
         },
-        "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p003.webp": {
+        "assets/apercus/2026-12-31/maj-procedure-penale-l3/3e43c74143c4-p003.webp": {
           "page_pdf": 3,
           "sha256_image": "f08ece653692d18341c3130cdee511f8934883cdc7707374a6bf7f528fe9e5a4",
           "dimensions": [
@@ -5566,7 +5573,7 @@
             2021
           ]
         },
-        "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p004.webp": {
+        "assets/apercus/2026-12-31/maj-procedure-penale-l3/3e43c74143c4-p004.webp": {
           "page_pdf": 4,
           "sha256_image": "154507143add4c0468ffae5398a9368045328f2fa1107805b1aa190d6868089a",
           "dimensions": [
@@ -5574,7 +5581,7 @@
             2021
           ]
         },
-        "assets/apercus/2026-12-29/maj-procedure-penale-l3/92cf897a312d-p019.webp": {
+        "assets/apercus/2026-12-31/maj-procedure-penale-l3/3e43c74143c4-p019.webp": {
           "page_pdf": 19,
           "sha256_image": "2bec137655249b2f2e96135e381f976d821a45c29d368434745ffe8f885af19f",
           "dimensions": [
@@ -5585,15 +5592,15 @@
       }
     },
     "maj-procedure-civile-l3-s1": {
-      "sha256": "66c43f93f2eec6e13a58d04ccf00cbbaa0d763c47e38cc8c3b46c0588a889330",
+      "sha256": "c3cf2bc3fef0428f1dfd5bf7a399cc44f7c7ad0d4d81a8f3680e1e93f76a06c2",
       "pages_pdf": 125,
       "famille": "majeures",
       "fichier_pdf": "maj-procedure-civile-l3-s1.pdf",
       "images": [
-        "assets/apercus/2026-12-29/maj-procedure-civile-l3-s1/66c43f93f2ee-p053.webp",
-        "assets/apercus/2026-12-29/maj-procedure-civile-l3-s1/66c43f93f2ee-p002.webp",
-        "assets/apercus/2026-12-29/maj-procedure-civile-l3-s1/66c43f93f2ee-p003.webp",
-        "assets/apercus/2026-12-29/maj-procedure-civile-l3-s1/66c43f93f2ee-p050.webp"
+        "assets/apercus/2026-12-31/maj-procedure-civile-l3-s1/c3cf2bc3fef0-p053.webp",
+        "assets/apercus/2026-12-31/maj-procedure-civile-l3-s1/c3cf2bc3fef0-p002.webp",
+        "assets/apercus/2026-12-31/maj-procedure-civile-l3-s1/c3cf2bc3fef0-p003.webp",
+        "assets/apercus/2026-12-31/maj-procedure-civile-l3-s1/c3cf2bc3fef0-p050.webp"
       ],
       "pages_images": [
         53,
@@ -5615,10 +5622,10 @@
             50
           ],
           "images": [
-            "assets/apercus/2026-12-29/maj-procedure-civile-l3-s1/66c43f93f2ee-p053.webp",
-            "assets/apercus/2026-12-29/maj-procedure-civile-l3-s1/66c43f93f2ee-p002.webp",
-            "assets/apercus/2026-12-29/maj-procedure-civile-l3-s1/66c43f93f2ee-p003.webp",
-            "assets/apercus/2026-12-29/maj-procedure-civile-l3-s1/66c43f93f2ee-p050.webp"
+            "assets/apercus/2026-12-31/maj-procedure-civile-l3-s1/c3cf2bc3fef0-p053.webp",
+            "assets/apercus/2026-12-31/maj-procedure-civile-l3-s1/c3cf2bc3fef0-p002.webp",
+            "assets/apercus/2026-12-31/maj-procedure-civile-l3-s1/c3cf2bc3fef0-p003.webp",
+            "assets/apercus/2026-12-31/maj-procedure-civile-l3-s1/c3cf2bc3fef0-p050.webp"
           ],
           "versions_precedentes": [
             [
@@ -5671,13 +5678,19 @@
               "assets/apercus/typographie-20261113/maj-procedure-civile-l3-s1/6f5b02bb3fc7-p002.webp",
               "assets/apercus/typographie-20261113/maj-procedure-civile-l3-s1/6f5b02bb3fc7-p003.webp",
               "assets/apercus/typographie-20261113/maj-procedure-civile-l3-s1/6f5b02bb3fc7-p047.webp"
+            ],
+            [
+              "assets/apercus/2026-12-29/maj-procedure-civile-l3-s1/66c43f93f2ee-p053.webp",
+              "assets/apercus/2026-12-29/maj-procedure-civile-l3-s1/66c43f93f2ee-p002.webp",
+              "assets/apercus/2026-12-29/maj-procedure-civile-l3-s1/66c43f93f2ee-p003.webp",
+              "assets/apercus/2026-12-29/maj-procedure-civile-l3-s1/66c43f93f2ee-p050.webp"
             ]
           ]
         }
       ],
       "majeures": 36,
       "preuves_images": {
-        "assets/apercus/2026-12-29/maj-procedure-civile-l3-s1/66c43f93f2ee-p053.webp": {
+        "assets/apercus/2026-12-31/maj-procedure-civile-l3-s1/c3cf2bc3fef0-p053.webp": {
           "page_pdf": 53,
           "sha256_image": "782d46b3fcb1d28a14ec0b95d67da7e50092fbd9a45c081ef02c3be2fe9fa8f8",
           "dimensions": [
@@ -5685,7 +5698,7 @@
             2021
           ]
         },
-        "assets/apercus/2026-12-29/maj-procedure-civile-l3-s1/66c43f93f2ee-p002.webp": {
+        "assets/apercus/2026-12-31/maj-procedure-civile-l3-s1/c3cf2bc3fef0-p002.webp": {
           "page_pdf": 2,
           "sha256_image": "e7f2fdde074c5605eab84c6a8c35f137f5258933d6475b0b3bb17865149e5024",
           "dimensions": [
@@ -5693,7 +5706,7 @@
             2021
           ]
         },
-        "assets/apercus/2026-12-29/maj-procedure-civile-l3-s1/66c43f93f2ee-p003.webp": {
+        "assets/apercus/2026-12-31/maj-procedure-civile-l3-s1/c3cf2bc3fef0-p003.webp": {
           "page_pdf": 3,
           "sha256_image": "c9273f67e783da3c8e732a8919aca2f4601ddb1bb29b4781ff290e4635e89ab8",
           "dimensions": [
@@ -5701,9 +5714,9 @@
             2021
           ]
         },
-        "assets/apercus/2026-12-29/maj-procedure-civile-l3-s1/66c43f93f2ee-p050.webp": {
+        "assets/apercus/2026-12-31/maj-procedure-civile-l3-s1/c3cf2bc3fef0-p050.webp": {
           "page_pdf": 50,
-          "sha256_image": "84c44674b6cd24c7c1c3b080a5ec8513e1f712fe426147aa9ae34e90f723df84",
+          "sha256_image": "bccdc4bc3908886fad9431965e642e972738abd1b15e0f7d3e0c06201c7832d2",
           "dimensions": [
             1429,
             2021
@@ -5712,23 +5725,23 @@
       }
     },
     "maj-societes-l3-s1": {
-      "sha256": "752217a4aeebfb9511508bcfb91d7d201d1e4dd0acde32d118551fa5ac276b91",
-      "pages_pdf": 164,
+      "sha256": "1afb6e316073923408ff43960bc90aa886ed3897427ee5df7f5a8f02c0add738",
+      "pages_pdf": 190,
       "famille": "majeures",
       "fichier_pdf": "maj-societes-l3-s1.pdf",
       "images": [
-        "assets/apercus/20261120-cours-audio/maj-societes-l3-s1/752217a4aeeb-p002.webp",
-        "assets/apercus/20261120-cours-audio/maj-societes-l3-s1/752217a4aeeb-p003.webp",
-        "assets/apercus/20261120-cours-audio/maj-societes-l3-s1/752217a4aeeb-p004.webp",
-        "assets/apercus/20261120-cours-audio/maj-societes-l3-s1/752217a4aeeb-p152.webp",
-        "assets/apercus/20261120-cours-audio/maj-societes-l3-s1/752217a4aeeb-p153.webp"
+        "assets/apercus/2026-12-31/maj-societes-l3-s1/1afb6e316073-p002.webp",
+        "assets/apercus/2026-12-31/maj-societes-l3-s1/1afb6e316073-p003.webp",
+        "assets/apercus/2026-12-31/maj-societes-l3-s1/1afb6e316073-p004.webp",
+        "assets/apercus/2026-12-31/maj-societes-l3-s1/1afb6e316073-p160.webp",
+        "assets/apercus/2026-12-31/maj-societes-l3-s1/1afb6e316073-p161.webp"
       ],
       "pages_images": [
         2,
         3,
         4,
-        152,
-        153
+        160,
+        161
       ],
       "variantes": [
         {
@@ -5742,15 +5755,15 @@
             2,
             3,
             4,
-            152,
-            153
+            160,
+            161
           ],
           "images": [
-            "assets/apercus/20261120-cours-audio/maj-societes-l3-s1/752217a4aeeb-p002.webp",
-            "assets/apercus/20261120-cours-audio/maj-societes-l3-s1/752217a4aeeb-p003.webp",
-            "assets/apercus/20261120-cours-audio/maj-societes-l3-s1/752217a4aeeb-p004.webp",
-            "assets/apercus/20261120-cours-audio/maj-societes-l3-s1/752217a4aeeb-p152.webp",
-            "assets/apercus/20261120-cours-audio/maj-societes-l3-s1/752217a4aeeb-p153.webp"
+            "assets/apercus/2026-12-31/maj-societes-l3-s1/1afb6e316073-p002.webp",
+            "assets/apercus/2026-12-31/maj-societes-l3-s1/1afb6e316073-p003.webp",
+            "assets/apercus/2026-12-31/maj-societes-l3-s1/1afb6e316073-p004.webp",
+            "assets/apercus/2026-12-31/maj-societes-l3-s1/1afb6e316073-p160.webp",
+            "assets/apercus/2026-12-31/maj-societes-l3-s1/1afb6e316073-p161.webp"
           ],
           "versions_precedentes": [
             [
@@ -5829,47 +5842,54 @@
               "assets/apercus/finition-20261114/maj-societes-l3-s1/63e0f21187f1-p004.webp",
               "assets/apercus/finition-20261114/maj-societes-l3-s1/63e0f21187f1-p148.webp",
               "assets/apercus/finition-20261114/maj-societes-l3-s1/63e0f21187f1-p149.webp"
+            ],
+            [
+              "assets/apercus/20261120-cours-audio/maj-societes-l3-s1/752217a4aeeb-p002.webp",
+              "assets/apercus/20261120-cours-audio/maj-societes-l3-s1/752217a4aeeb-p003.webp",
+              "assets/apercus/20261120-cours-audio/maj-societes-l3-s1/752217a4aeeb-p004.webp",
+              "assets/apercus/20261120-cours-audio/maj-societes-l3-s1/752217a4aeeb-p152.webp",
+              "assets/apercus/20261120-cours-audio/maj-societes-l3-s1/752217a4aeeb-p153.webp"
             ]
           ]
         }
       ],
       "majeures": 65,
       "preuves_images": {
-        "assets/apercus/20261120-cours-audio/maj-societes-l3-s1/752217a4aeeb-p002.webp": {
+        "assets/apercus/2026-12-31/maj-societes-l3-s1/1afb6e316073-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "9948e623faf070f1b055c7800d7d495acdca5f9dd9a7a1176be0e5a746bb6739",
+          "sha256_image": "b1f9c859850139d1ce022ea29eab66c5f2e46b364dbf49c4253dea6a835f401d",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/20261120-cours-audio/maj-societes-l3-s1/752217a4aeeb-p003.webp": {
+        "assets/apercus/2026-12-31/maj-societes-l3-s1/1afb6e316073-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "31b3ca00512dc82b34540a90ce22fe4c34f5be5b97c5f6f3e73ae1196f998c06",
+          "sha256_image": "6eb068fcba4460e33c774a243f876f016bb2b994014027ab41a096c07063dfbe",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/20261120-cours-audio/maj-societes-l3-s1/752217a4aeeb-p004.webp": {
+        "assets/apercus/2026-12-31/maj-societes-l3-s1/1afb6e316073-p004.webp": {
           "page_pdf": 4,
-          "sha256_image": "cafcefc8787690109bfa5f85c8a00fcc115b8d1dfdfb955e323f28ebb9d755ee",
+          "sha256_image": "76daaca8ea1cb4b80636ba9ed158cefe1e8dfd451fe19cfeeef9365869171460",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/20261120-cours-audio/maj-societes-l3-s1/752217a4aeeb-p152.webp": {
-          "page_pdf": 152,
-          "sha256_image": "7a1764274c2ace26c73366884cdc786c0604b33f37029a3761a4cf202d5fcbf4",
+        "assets/apercus/2026-12-31/maj-societes-l3-s1/1afb6e316073-p160.webp": {
+          "page_pdf": 160,
+          "sha256_image": "5350d396e0b83057145a0a735f2b0d31f32f45253b706ff71f4746632cb5bdc9",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/20261120-cours-audio/maj-societes-l3-s1/752217a4aeeb-p153.webp": {
-          "page_pdf": 153,
-          "sha256_image": "6e9cba461d7d193267c95204f3ddf0acb33bfd3cdfce7d6c74bda7c2855454c3",
+        "assets/apercus/2026-12-31/maj-societes-l3-s1/1afb6e316073-p161.webp": {
+          "page_pdf": 161,
+          "sha256_image": "3d793ede710309aef9e029d300ee188d5535f8da507d5e8835aafd8520529f37",
           "dimensions": [
             1429,
             2021
@@ -6387,13 +6407,13 @@
       }
     },
     "maj-intro-droit-l1": {
-      "sha256": "b2c6d4ebe9a0b649870923a793a5cb3b82e00bf1bc71624ca190075c1e8de751",
+      "sha256": "90ad29982ca386fc4a6baf3fb26759cd9a5144f698239a6a86316f531abb97e1",
       "pages_pdf": 53,
       "famille": "majeures",
       "fichier_pdf": "maj-intro-droit-l1.pdf",
       "images": [
-        "assets/apercus/2026-12-29/maj-intro-droit-l1/b2c6d4ebe9a0-p003.webp",
-        "assets/apercus/2026-12-29/maj-intro-droit-l1/b2c6d4ebe9a0-p002.webp"
+        "assets/apercus/2026-12-31/maj-intro-droit-l1/90ad29982ca3-p003.webp",
+        "assets/apercus/2026-12-31/maj-intro-droit-l1/90ad29982ca3-p002.webp"
       ],
       "pages_images": [
         3,
@@ -6411,8 +6431,8 @@
             2
           ],
           "images": [
-            "assets/apercus/2026-12-29/maj-intro-droit-l1/b2c6d4ebe9a0-p003.webp",
-            "assets/apercus/2026-12-29/maj-intro-droit-l1/b2c6d4ebe9a0-p002.webp"
+            "assets/apercus/2026-12-31/maj-intro-droit-l1/90ad29982ca3-p003.webp",
+            "assets/apercus/2026-12-31/maj-intro-droit-l1/90ad29982ca3-p002.webp"
           ],
           "versions_precedentes": [
             [
@@ -6458,13 +6478,17 @@
             [
               "assets/apercus/2026-12-28/maj-intro-droit-l1/d2d33da43bef-p003.webp",
               "assets/apercus/2026-12-28/maj-intro-droit-l1/d2d33da43bef-p002.webp"
+            ],
+            [
+              "assets/apercus/2026-12-29/maj-intro-droit-l1/b2c6d4ebe9a0-p003.webp",
+              "assets/apercus/2026-12-29/maj-intro-droit-l1/b2c6d4ebe9a0-p002.webp"
             ]
           ]
         }
       ],
       "majeures": 21,
       "preuves_images": {
-        "assets/apercus/2026-12-29/maj-intro-droit-l1/b2c6d4ebe9a0-p003.webp": {
+        "assets/apercus/2026-12-31/maj-intro-droit-l1/90ad29982ca3-p003.webp": {
           "page_pdf": 3,
           "sha256_image": "b52c170d2cbcd2603c90a56851c41b807b3ed9d0fe6c0ee5d8584abdc0666a1a",
           "dimensions": [
@@ -6472,7 +6496,7 @@
             2021
           ]
         },
-        "assets/apercus/2026-12-29/maj-intro-droit-l1/b2c6d4ebe9a0-p002.webp": {
+        "assets/apercus/2026-12-31/maj-intro-droit-l1/90ad29982ca3-p002.webp": {
           "page_pdf": 2,
           "sha256_image": "19c5a35251b2afe27971abab7562a18d227786c0300d6244df634f9de519637e",
           "dimensions": [
@@ -6483,13 +6507,13 @@
       }
     },
     "maj-personnes-l1": {
-      "sha256": "a56b9b71f5c7a7e7d82d8001a4431194fb9df3f1ea5eef75d113ca872d789935",
+      "sha256": "42840c6a690ca916e5c22ed0e1d901bead5ffa1047b292e72e89bfd61c9deaee",
       "pages_pdf": 44,
       "famille": "majeures",
       "fichier_pdf": "maj-personnes-l1.pdf",
       "images": [
-        "assets/apercus/2026-12-28/maj-personnes-l1/a56b9b71f5c7-p003.webp",
-        "assets/apercus/2026-12-28/maj-personnes-l1/a56b9b71f5c7-p002.webp"
+        "assets/apercus/2026-12-31/maj-personnes-l1/42840c6a690c-p003.webp",
+        "assets/apercus/2026-12-31/maj-personnes-l1/42840c6a690c-p002.webp"
       ],
       "pages_images": [
         3,
@@ -6507,8 +6531,8 @@
             2
           ],
           "images": [
-            "assets/apercus/2026-12-28/maj-personnes-l1/a56b9b71f5c7-p003.webp",
-            "assets/apercus/2026-12-28/maj-personnes-l1/a56b9b71f5c7-p002.webp"
+            "assets/apercus/2026-12-31/maj-personnes-l1/42840c6a690c-p003.webp",
+            "assets/apercus/2026-12-31/maj-personnes-l1/42840c6a690c-p002.webp"
           ],
           "versions_precedentes": [
             [
@@ -6550,23 +6574,27 @@
             [
               "assets/apercus/finition-20261114/maj-personnes-l1/b51bb50241b8-p003.webp",
               "assets/apercus/finition-20261114/maj-personnes-l1/b51bb50241b8-p002.webp"
+            ],
+            [
+              "assets/apercus/2026-12-28/maj-personnes-l1/a56b9b71f5c7-p003.webp",
+              "assets/apercus/2026-12-28/maj-personnes-l1/a56b9b71f5c7-p002.webp"
             ]
           ]
         }
       ],
       "majeures": 25,
       "preuves_images": {
-        "assets/apercus/2026-12-28/maj-personnes-l1/a56b9b71f5c7-p003.webp": {
+        "assets/apercus/2026-12-31/maj-personnes-l1/42840c6a690c-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "7c07c39c29a71d2fa297acd23d8fcfade890b048830c5ddf3f9d6f00a883cb77",
+          "sha256_image": "b17add54ac344eb35b063fcbdfebb52bbd73bb7beedafa91243a360b3389f501",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/2026-12-28/maj-personnes-l1/a56b9b71f5c7-p002.webp": {
+        "assets/apercus/2026-12-31/maj-personnes-l1/42840c6a690c-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "8edd2c08edbea8a05d6f7f7e283b1ec1226174b2da81c58814dcbcb79fc585b0",
+          "sha256_image": "db2c157f1bfe1f19a3ed26f0aeefb9c3a39a327abff5df03a99e2afe5d69976b",
           "dimensions": [
             1429,
             2021
@@ -7055,15 +7083,15 @@
       }
     },
     "maj-contrats-l2-s1": {
-      "sha256": "6ac7bde9efe0373548d74204dc9d16bc56fd24b8b1a0b4c6867d9d0837191307",
+      "sha256": "d8354506982ce34e4bb5f1f2f1a9a8b53be7b6301a2357749fa747311c2073fb",
       "pages_pdf": 91,
       "famille": "majeures",
       "fichier_pdf": "maj-contrats-l2-s1.pdf",
       "images": [
-        "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p002.webp",
-        "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p003.webp",
-        "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p018.webp",
-        "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p011.webp"
+        "assets/apercus/articles/maj-contrats-l2-s1/d8354506982c-p002.webp",
+        "assets/apercus/articles/maj-contrats-l2-s1/d8354506982c-p003.webp",
+        "assets/apercus/articles/maj-contrats-l2-s1/d8354506982c-p018.webp",
+        "assets/apercus/articles/maj-contrats-l2-s1/d8354506982c-p011.webp"
       ],
       "pages_images": [
         2,
@@ -7085,10 +7113,10 @@
             11
           ],
           "images": [
-            "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p002.webp",
-            "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p003.webp",
-            "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p018.webp",
-            "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p011.webp"
+            "assets/apercus/articles/maj-contrats-l2-s1/d8354506982c-p002.webp",
+            "assets/apercus/articles/maj-contrats-l2-s1/d8354506982c-p003.webp",
+            "assets/apercus/articles/maj-contrats-l2-s1/d8354506982c-p018.webp",
+            "assets/apercus/articles/maj-contrats-l2-s1/d8354506982c-p011.webp"
           ],
           "versions_precedentes": [
             [
@@ -7201,39 +7229,45 @@
               "assets/apercus/2026-11-27/maj-contrats-l2-s1/dbc1ada59b04-p003.webp",
               "assets/apercus/2026-11-27/maj-contrats-l2-s1/dbc1ada59b04-p018.webp",
               "assets/apercus/2026-11-27/maj-contrats-l2-s1/dbc1ada59b04-p011.webp"
+            ],
+            [
+              "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p002.webp",
+              "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p003.webp",
+              "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p018.webp",
+              "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p011.webp"
             ]
           ]
         }
       ],
       "majeures": 34,
       "preuves_images": {
-        "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p002.webp": {
+        "assets/apercus/articles/maj-contrats-l2-s1/d8354506982c-p002.webp": {
           "page_pdf": 2,
-          "sha256_image": "47b0c8cd750bbb253aa1f237299bbae65e1c5cca62d7b9b316d7aaa5a32b251d",
+          "sha256_image": "771184eea1284c49971e0d838527d30f7d33eeacd1de52345c0c684fce419675",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p003.webp": {
+        "assets/apercus/articles/maj-contrats-l2-s1/d8354506982c-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "c82235a54ccb265c0a39adc687f60b2874d29c0f08cdb7296f70cb54b09380ec",
+          "sha256_image": "baa2c004b6ee3218945ae12d732c81419fb8c9312ac22525573f1c39f9f97334",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p018.webp": {
+        "assets/apercus/articles/maj-contrats-l2-s1/d8354506982c-p018.webp": {
           "page_pdf": 18,
-          "sha256_image": "3ffad6fb5e6f9781998a95a2b35d49391e94196c9e44ba3700bf248639308e4a",
+          "sha256_image": "a88ae8ff9d43654c3036681c5b1045982ec013bd3ff3d96a6594bda84dd0ccf7",
           "dimensions": [
             1429,
             2021
           ]
         },
-        "assets/apercus/articles/maj-contrats-l2-s1/6ac7bde9efe0-p011.webp": {
+        "assets/apercus/articles/maj-contrats-l2-s1/d8354506982c-p011.webp": {
           "page_pdf": 11,
-          "sha256_image": "e0f10dcc52e7baca6f8490716c47e30fa31ae2d83dae62917d556f9e88466dda",
+          "sha256_image": "b642cf25f537544f1b0fc19c552d0189774df59d23833fcad73f8b47e9767b1c",
           "dimensions": [
             1429,
             2021
@@ -7805,14 +7839,14 @@
       }
     },
     "maj-commercial-l3-s1": {
-      "sha256": "487bc5b419119ba092850071765c630abab1266c46ee397644f2e2d9c4cbb8f5",
+      "sha256": "7d7dee666bde6788844b6728c8b27d41e6c6ba5c0abd75341a95aad4fe12c031",
       "pages_pdf": 115,
       "famille": "majeures",
       "fichier_pdf": "maj-commercial-l3-s1.pdf",
       "images": [
-        "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p004.webp",
-        "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p002.webp",
-        "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p003.webp"
+        "assets/apercus/2026-12-31/maj-commercial-l3-s1/7d7dee666bde-p004.webp",
+        "assets/apercus/2026-12-31/maj-commercial-l3-s1/7d7dee666bde-p002.webp",
+        "assets/apercus/2026-12-31/maj-commercial-l3-s1/7d7dee666bde-p003.webp"
       ],
       "pages_images": [
         4,
@@ -7832,9 +7866,9 @@
             3
           ],
           "images": [
-            "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p004.webp",
-            "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p002.webp",
-            "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p003.webp"
+            "assets/apercus/2026-12-31/maj-commercial-l3-s1/7d7dee666bde-p004.webp",
+            "assets/apercus/2026-12-31/maj-commercial-l3-s1/7d7dee666bde-p002.webp",
+            "assets/apercus/2026-12-31/maj-commercial-l3-s1/7d7dee666bde-p003.webp"
           ],
           "versions_precedentes": [
             [
@@ -7886,13 +7920,18 @@
               "assets/apercus/holtz13-20261115/maj-commercial-l3-s1/e9a9b747063f-p004.webp",
               "assets/apercus/holtz13-20261115/maj-commercial-l3-s1/e9a9b747063f-p002.webp",
               "assets/apercus/holtz13-20261115/maj-commercial-l3-s1/e9a9b747063f-p003.webp"
+            ],
+            [
+              "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p004.webp",
+              "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p002.webp",
+              "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p003.webp"
             ]
           ]
         }
       ],
       "majeures": 41,
       "preuves_images": {
-        "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p004.webp": {
+        "assets/apercus/2026-12-31/maj-commercial-l3-s1/7d7dee666bde-p004.webp": {
           "page_pdf": 4,
           "sha256_image": "4b26b8e9911dff8a627ac73ece1ac6a3dacf47c8007e82147fb219bf3f49434c",
           "dimensions": [
@@ -7900,7 +7939,7 @@
             2021
           ]
         },
-        "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p002.webp": {
+        "assets/apercus/2026-12-31/maj-commercial-l3-s1/7d7dee666bde-p002.webp": {
           "page_pdf": 2,
           "sha256_image": "1c8b66a0aee0a3a29cfeaa701db5fc2bb5caa4b0b4ed9b94bab7f4a90c11e580",
           "dimensions": [
@@ -7908,9 +7947,9 @@
             2021
           ]
         },
-        "assets/apercus/2026-12-29/maj-commercial-l3-s1/487bc5b41911-p003.webp": {
+        "assets/apercus/2026-12-31/maj-commercial-l3-s1/7d7dee666bde-p003.webp": {
           "page_pdf": 3,
-          "sha256_image": "5ba131d359e52da4a9fd788cf19f01d9e12ca20d72ab202df322cc21c76f68cd",
+          "sha256_image": "0f8beb0ec4fbe309e5603b591e8afd119a74cf4db7903e87b6e241c95a6a4bf4",
           "dimensions": [
             1429,
             2021
