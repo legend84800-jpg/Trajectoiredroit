@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- tjd-consent-default -->
+  <script>
+/* Isole les tests internes des statistiques commerciales du site. */
+(function () {
+  var interne = false;
+  try {
+    var valeur = new URLSearchParams(window.location.search).get('tjd_test');
+    if (valeur === '1') localStorage.setItem('tjd_internal_test', '1');
+    if (valeur === '0') localStorage.removeItem('tjd_internal_test');
+    interne = localStorage.getItem('tjd_internal_test') === '1'
+      || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  } catch (_) {
+    interne = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+      || window.location.protocol === 'file:';
+  }
+  window.tjdTestInterne = interne;
+})();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* Choix déjà enregistré appliqué avant la première page vue, refus par défaut, choix valable six mois. */
+    (function () {
+      var mesure = false, pub = false;
+      try {
+        var choix = JSON.parse(localStorage.getItem('tjd_consent_v2') || 'null');
+        if (choix && choix.version === 2 && typeof choix.analytics === 'boolean') {
+          var date = Date.parse(choix.updatedAt);
+          if (isNaN(date) || Date.now() - date <= 15811200000) { mesure = choix.analytics; pub = choix.advertising === true; }
+        } else if (!choix) {
+          mesure = pub = localStorage.getItem('tjd_consent') === 'granted';
+        }
+      } catch (_) {}
+      gtag('consent', 'default', { 'analytics_storage': mesure ? 'granted' : 'denied', 'ad_storage': pub ? 'granted' : 'denied', 'ad_user_data': pub ? 'granted' : 'denied', 'ad_personalization': pub ? 'granted' : 'denied' });
+      gtag('set', { 'cookie_expires': 33696000 });
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#2563EB">
+  <title>Critères du droit administratif, dissertation corrigée</title>
+  <meta property="og:title" content="Critères du droit administratif, dissertation corrigée">
+  <meta property="og:site_name" content="Trajectoire Droit">
+  <meta property="og:image" content="https://trajectoiredroit.com/assets/blog/dissertation-criteres-droit-administratif-corrigee.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Deux portes en bois côte à côte dans un vieux couloir, l’une fermée et l’autre entrouverte.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Critères du droit administratif, dissertation corrigée">
+  <meta name="twitter:image" content="https://trajectoiredroit.com/assets/blog/dissertation-criteres-droit-administratif-corrigee.webp">
+  <meta name="twitter:image:alt" content="Deux portes en bois côte à côte dans un vieux couloir, l’une fermée et l’autre entrouverte.">
+  <meta name="author" content="Julien">
+  <meta name="description" content="Dissertation corrigée sur les critères du droit administratif, en L2. L’analyse du sujet et le plan détaillé précèdent l’introduction et la partie I rédigées.">
+  <link rel="canonical" href="https://trajectoiredroit.com/dissertation-criteres-droit-administratif-corrigee.html">
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="Dissertation corrigée sur les critères du droit administratif, en L2. L’analyse du sujet et le plan détaillé précèdent l’introduction et la partie I rédigées.">
+  <meta property="og:url" content="https://trajectoiredroit.com/dissertation-criteres-droit-administratif-corrigee.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:description" content="Dissertation corrigée sur les critères du droit administratif, en L2. L’analyse du sujet et le plan détaillé précèdent l’introduction et la partie I rédigées.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Dissertation sur les critères du droit administratif, corrigée",
+      "description": "Dissertation corrigée sur les critères du droit administratif, en L2. L’analyse du sujet et le plan détaillé précèdent l’introduction et la partie I rédigées.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "author": {
+        "@type": "Person",
+        "name": "Julien",
+        "jobTitle": "Professeur de droit",
+        "description": "Diplômé d'un Master II de droit à l'Université Panthéon-Assas. Major puis vice-major de promotion. #1 prof de droit sur Superprof.",
+        "url": "https://trajectoiredroit.com/a-propos.html",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "TrajectoireDroit"
+        }
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TrajectoireDroit",
+        "url": "https://trajectoiredroit.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://trajectoiredroit.com/assets/logo-tjd.svg"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Dissertation corrigée de droit administratif L2 sur les critères du droit administratif"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://trajectoiredroit.com/dissertation-criteres-droit-administratif-corrigee.html"
+      },
+      "image": "https://trajectoiredroit.com/assets/blog/dissertation-criteres-droit-administratif-corrigee.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://trajectoiredroit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Les critères du droit administratif",
+          "item": "https://trajectoiredroit.com/dissertation-criteres-droit-administratif-corrigee.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quel est le critère du droit administratif ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Aucun critère ne suffit à lui seul. Le juge regarde d’abord qui agit, puis il examine la mission exercée et les pouvoirs utilisés. Pour un contrat, il vérifie en principe qu’une personne publique y est partie, puis il examine son objet et ses clauses."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle différence entre le critère organique et le critère matériel ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le critère organique répond à la question « qui exerce l’activité ? ». Le critère matériel regarde la nature de l’activité exercée, notamment sa mission d’intérêt général."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "L’arrêt Blanco suffit-il pour traiter le sujet ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Blanco lie des règles spéciales au service public en 1873. Le Tribunal des conflits a pourtant confié au juge judiciaire, dès 1921, un litige né d’un service public exploité comme une entreprise. Cite donc l’arrêt Blanco avec l’arrêt du bac d’Eloka."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>/* anti-flash dark mode, clair par défaut (vague 4.9) */(function(){var t='light';try{t=localStorage.getItem('tjd-theme')||'light';}catch(_){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
+  <link rel="stylesheet" href="assets/style.css?v=b9402b72">
+  <!-- Plausible Analytics : décommente la ligne ci-dessous une fois ton compte créé sur plausible.io -->
+  <!-- <script defer data-domain="trajectoiredroit.com" src="https://plausible.io/js/script.js"></script> -->
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SGBDDYMHMF', window.tjdTestInterne ? { 'send_page_view': false } : {});
+  </script>
+  <!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    if (!window.tjdTestInterne) {
+    _paq.push(['disableCookies']); // cookieless, dispense légitimement du bandeau de consentement
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="//stats.trajectoiredroit.com/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '1']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+    }
+  </script>
+  <!-- End Matomo Code -->
+<style id="exemples-pedagogiques-page">
+  .biens-hero { padding-top:48px; }
+  .biens-hero .hero__cta { margin-top:24px; }
+  @media (max-width:700px) {
+    .biens-hero { padding-top:24px; }
+    .biens-hero .hero__cta { gap:10px; }
+    .biens-hero .hero__cta .btn {
+      flex:1 1 132px;
+      width:auto;
+      min-height:44px;
+      font-size:.875rem;
+      padding:10px 12px;
+    }
+  }
+  @media (max-width:420px) {
+    .biens-hero { padding-top:12px; }
+    .biens-hero .hero__cta { margin-top:12px; }
+    .biens-hero .tjd-po { margin-top:12px; }
+  }
+</style>
+  <link rel="stylesheet" href="/assets/partage/liens.css">
+  <script src="/assets/partage/liens.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner container">
+      <a class="logo" href="/" aria-label="TrajectoireDroit, la nouvelle école du droit">
+        <img class="logo__img" src="assets/logo-tjd.svg" alt="TrajectoireDroit" width="180" height="38">
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <!-- Item : Fiches (méga-menu 3 axes : niveau, format, matière) -->
+        <div class="nav-item has-dropdown has-megamenu">
+          <a href="formations.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg>Fiches
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <!-- vague5.2:megamenu-format-avant -->
+          <div class="megamenu megamenu--fiches" role="menu">
+            <div class="megamenu__niveaux-cols">
+            <div class="megamenu__niveau-col megamenu__niveau-col--formats">
+              <div class="megamenu__niveau-head"><strong>Par format</strong></div>
+              <a href="formations.html" role="menuitem" class="megamenu__format--featured">📄 Fiches complètes</a>
+              <a href="kit-partiels.html" role="menuitem">📚 Kit Partiels</a>
+              <a href="majeures-preparees.html" role="menuitem">⚖️ Majeures préparées</a>
+              <a href="revisions.html" role="menuitem">📜 Fiches d'arrêt et citations</a>
+              <a href="corriges.html" role="menuitem">✍️ Exercices corrigés</a>
+              <a href="exodroit.html" role="menuitem"><span aria-hidden="true">🤖</span> ExoDroit IA</a>
+
+              <a href="flashcards-qcm.html" role="menuitem">🗂️ Flashcards et QCM</a>
+              <a href="podcasts-videos.html" role="menuitem"><span aria-hidden="true">🎬</span> Vidéos et podcasts</a>
+              <a href="droit-des-contrats-en-images.html" role="menuitem">🖼️ Cours en images</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L1</strong><span>7 matières</span></div>
+              <a href="introduction-au-droit-l1.html" role="menuitem">Introduction au droit</a>
+              <a href="droit-constitutionnel-l1.html" role="menuitem">Droit constitutionnel</a>
+              <a href="histoire-du-droit-l1.html" role="menuitem">Histoire du droit</a>
+              <a href="histoire-des-institutions-l1.html" role="menuitem">Histoire des institutions</a>
+              <a href="relations-internationales-l1.html" role="menuitem">Relations internationales</a>
+              <a href="droit-des-personnes-l1.html" role="menuitem">Droit des personnes</a>
+              <a href="droit-de-la-famille-l1.html" role="menuitem">Droit de la famille</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l1.html">Réussir sa L1 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L2</strong><span>7 matières</span></div>
+              <a href="droit-administratif-l2.html" role="menuitem">Droit administratif</a>
+              <a href="droit-des-contrats-l2.html" role="menuitem">Droit des contrats (S1)</a>
+              <a href="droit-des-obligations-l2.html" role="menuitem">Droit des obligations (S2)</a>
+              <a href="droit-penal-l2.html" role="menuitem">Droit pénal général (S1 et S2)</a>
+              <a href="droit-des-biens-l2.html" role="menuitem">Droit des biens</a>
+              <a href="responsabilite-civile-l2.html" role="menuitem">Responsabilité civile</a>
+              <a href="droit-commercial-l2.html" role="menuitem">Droit commercial</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l2.html">Réussir sa L2 →</a>
+            </div>
+            <div class="megamenu__niveau-col">
+              <div class="megamenu__niveau-head"><strong>L3</strong><span>5 matières</span></div>
+              <a href="droit-commercial-l3.html" role="menuitem">Droit commercial</a>
+              <a href="droit-des-societes-l3.html" role="menuitem">Droit des sociétés</a>
+              <a href="contrats-speciaux-l3.html" role="menuitem">Contrats spéciaux</a>
+              <a href="droit-du-travail-l3.html" role="menuitem">Droit du travail</a>
+              <a href="procedure-penale-l3.html" role="menuitem">Procédure pénale</a>
+              <a class="megamenu__niveau-cta" href="reussir-sa-l3.html">Réussir sa L3 →</a>
+            </div>
+            </div>
+            <div class="megamenu__packs">
+              <div class="megamenu__packs-head"><strong>Le Pack Ultra</strong><span>Choisis ton semestre</span><small>Payable en 3 fois · accès à vie</small></div>
+              <div class="megamenu__packs-grid">
+                <a href="pack-ultra.html#pack-ultra-l1-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 1, 31 ressources, 199 € au lieu de 374,69 €, 47 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S1</span><span class="badge badge--success">-47 %</span></span>
+                    <span class="megamenu__pack-tile-meta">31 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">374,69 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l1-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L1 semestre 2, 17 ressources, 129 € au lieu de 209,83 €, 39 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l1-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L1 · S2</span><span class="badge badge--success">-39 %</span></span>
+                    <span class="megamenu__pack-tile-meta">17 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">209,83 €</span><span class="megamenu__pack-tile-price">129 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 1, 32 ressources, 199 € au lieu de 394,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S1</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">394,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l2-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L2 semestre 2, 32 ressources, 199 € au lieu de 399,68 €, 50 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l2-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L2 · S2</span><span class="badge badge--success">-50 %</span></span>
+                    <span class="megamenu__pack-tile-meta">32 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">399,68 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s1" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 1, 39 ressources, 229 € au lieu de 489,61 €, 53 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s1.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S1</span><span class="badge badge--success">-53 %</span></span>
+                    <span class="megamenu__pack-tile-meta">39 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">489,61 €</span><span class="megamenu__pack-tile-price">229 €</span></span>
+                  </span>
+                </a>
+                <a href="pack-ultra.html#pack-ultra-l3-s2" role="menuitem" class="megamenu__pack-tile" aria-label="Le Pack Ultra L3 semestre 2, 18 ressources, 199 € au lieu de 249,82 €, 20 % d’économie">
+                  <span class="megamenu__pack-tile-cover"><img src="assets/covers/pack-ultra-l3-s2.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+                  <span class="megamenu__pack-tile-body">
+                    <span class="megamenu__pack-tile-top"><span class="megamenu__pack-tile-title">L3 · S2</span><span class="badge badge--success">-20 %</span></span>
+                    <span class="megamenu__pack-tile-meta">18 ressources</span>
+                    <span class="megamenu__pack-tile-prices"><span class="megamenu__pack-tile-price-old">249,82 €</span><span class="megamenu__pack-tile-price">199 €</span></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-item has-dropdown">
+          <a href="cours-particuliers.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Cours particuliers
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="cours-particuliers.html#une-seance" role="menuitem" data-formule-cours="formule-cours-1">
+              <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span>
+              <span><strong>1 séance</strong> <small>104 €</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item" href="cours-particuliers.html#pack-5-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+              <span><strong>Pack 5 séances <em style="color:var(--success)">· −8 %</em></strong><small>480 € · 96 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__item dropdown__item--featured" href="cours-particuliers.html#pack-10-seances" role="menuitem">
+              <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span>
+              <span><strong>Pack 10 séances <em style="color:var(--success)">· −12 %</em></strong><small>920 € · 92 €/h</small></span>
+            </a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="cours-particuliers.html#reserver">Demander un cours →</a>
+          </div>
+        </div>
+
+        <!-- Item : À propos (dropdown simple) -->
+
+        <!-- Item : Ressources (articles + méthodes juridiques) -->
+        <div class="nav-item has-dropdown nav-item--resources">
+          <a href="blog.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg>Ressources
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--resources" role="menu">
+            <div class="resources-menu__articles">
+              <span class="resources-menu__title">Le blog pour apprendre le droit</span>
+              <span class="resources-menu__desc">Grands arrêts, notions et conseils pour progresser.</span>
+              <a class="resources-menu__articles-link" href="blog.html" role="menuitem">Découvrir le blog →</a>
+            </div>
+            <div class="resources-menu__methods">
+              <span class="resources-menu__heading">Méthodes juridiques</span>
+              <div class="resources-menu__grid">
+                <a class="resources-menu__method" href="methode-fiche-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-note"/></svg></span>
+                  <span><strong>Fiche d'arrêt</strong><small>Comprendre une décision</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-commentaire-arret.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg></span>
+                  <span><strong>Commentaire d'arrêt</strong><small>Construire le devoir</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-cas-pratique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-scale"/></svg></span>
+                  <span><strong>Cas pratique</strong><small>Appliquer la règle aux faits</small></span>
+                </a>
+                <a class="resources-menu__method" href="methode-dissertation-juridique.html" role="menuitem">
+                  <span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-ruler"/></svg></span>
+                  <span><strong>Dissertation juridique</strong><small>Trouver la problématique et le plan</small></span>
+                </a>
+              </div>
+              <a class="resources-menu__quiz" href="quiz-methode.html" role="menuitem">
+                <span class="resources-menu__quiz-icon" aria-hidden="true">?</span>
+                <span class="resources-menu__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+                <span class="resources-menu__quiz-time">3 min <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="resources-menu__all-methods" href="methodologie-juridique.html" role="menuitem">Voir toutes les méthodes →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="a-propos.html" class="nav-item__link" aria-haspopup="true" aria-expanded="false">
+            <svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg>À propos
+            <svg class="nav-item__chevron" width="10" height="10" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown dropdown--simple" role="menu">
+            <a class="dropdown__item" href="a-propos.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg></span><span><strong>Le professeur</strong><small>Julien, 1er sur Superprof</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#methode" role="menuitem"><span class="dropdown__icon dropdown__icon--violet"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg></span><span><strong>La méthode</strong><small>Cours, fiches et majeures</small></span></a>
+            <a class="dropdown__item" href="temoignages.html" role="menuitem"><span class="dropdown__icon dropdown__icon--emerald"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-star"/></svg></span><span><strong>Témoignages</strong><small>168 avis 5/5 vérifiés</small></span></a>
+            <a class="dropdown__item" href="faq.html" role="menuitem"><span class="dropdown__icon dropdown__icon--amber"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-help"/></svg></span><span><strong>FAQ</strong><small>Toutes tes questions</small></span></a>
+            <a class="dropdown__item" href="a-propos.html#mes-reseaux" role="menuitem"><span class="dropdown__icon dropdown__icon--rose"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-youtube"/></svg></span><span><strong>Réseaux sociaux</strong><small>YouTube, TikTok, LinkedIn</small></span></a>
+            <a class="dropdown__item" href="ambassadeurs.html" role="menuitem"><span class="dropdown__icon dropdown__icon--blue"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-target"/></svg></span><span><strong>Devenir ambassadeur</strong></span></a>
+            <div class="dropdown__divider"></div>
+            <a class="dropdown__cta" href="mailto:julien.prof1@gmail.com">Contacter Julien →</a>
+          </div>
+        </div>
+
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn btn--primary btn--sm" href="formations.html">Voir les fiches</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+    <div class="mobile-nav__quick">
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Rechercher</button>
+      <button type="button" class="mobile-nav__quick-btn" data-mobile-theme><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-mobile-theme-label>Mode sombre</span></button>
+    </div>
+    <details class="mobile-nav__group" open>
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-book"/></svg><span>Choisir un format</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__format mobile-nav__format--featured" href="pack-ultra.html#pack-ultra"><span class="mobile-nav__format-icon" aria-hidden="true">📦</span><span>Le Pack Ultra · par semestre</span></a>
+        <a class="mobile-nav__compare" href="formations.html#comparatif">Comparer tous les formats</a>
+        <a class="mobile-nav__format" href="formations.html"><span class="mobile-nav__format-icon" aria-hidden="true">📄</span><span>Fiches complètes</span></a>
+        <a class="mobile-nav__format" href="kit-partiels.html"><span class="mobile-nav__format-icon" aria-hidden="true">📚</span><span>Kit Partiels</span></a>
+        <a class="mobile-nav__format" href="majeures-preparees.html"><span class="mobile-nav__format-icon" aria-hidden="true">⚖️</span><span>Majeures préparées</span></a>
+        <a class="mobile-nav__format" href="revisions.html"><span class="mobile-nav__format-icon" aria-hidden="true">📜</span><span>Fiches d’arrêt et citations</span></a>
+        <a class="mobile-nav__format" href="corriges.html"><span class="mobile-nav__format-icon" aria-hidden="true">✍️</span><span>Exercices corrigés</span></a>
+        <a class="mobile-nav__format" href="exodroit.html"><span class="mobile-nav__format-icon" aria-hidden="true">🤖</span><span>ExoDroit IA</span></a>
+
+        <a class="mobile-nav__format" href="flashcards-qcm.html"><span class="mobile-nav__format-icon" aria-hidden="true">🗂️</span><span>Flashcards et QCM</span></a>
+        <a class="mobile-nav__format" href="podcasts-videos.html"><span class="mobile-nav__format-icon" aria-hidden="true">🎬</span><span>Vidéos et podcasts</span></a>
+        <a class="mobile-nav__format" href="droit-des-contrats-en-images.html"><span class="mobile-nav__format-icon" aria-hidden="true">🖼️</span><span>Cours en images</span></a>
+      </div>
+    </details>
+    <a class="mobile-nav__top-link" href="cours-particuliers.html"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg><span>Cours particuliers</span></a>
+
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-pen"/></svg><span>Ressources</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="blog.html"><span class="mobile-nav__item-icon" aria-hidden="true">📰</span><span>Articles de droit</span></a>
+        <a class="mobile-nav__illustrated" href="methodologie-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>Toutes les méthodes</span></a>
+        <a class="mobile-nav__illustrated mobile-nav__quiz" href="quiz-methode.html">
+          <span class="mobile-nav__item-icon" aria-hidden="true">?</span>
+          <span class="mobile-nav__quiz-copy"><strong>Teste ta méthode</strong><small>10 questions pour voir où tu perds des points</small></span>
+          <span class="mobile-nav__quiz-time">3 min</span>
+        </a>
+        <a class="mobile-nav__illustrated" href="methode-fiche-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">📄</span><span>Fiche d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-commentaire-arret.html"><span class="mobile-nav__item-icon" aria-hidden="true">✍️</span><span>Commentaire d’arrêt</span></a>
+        <a class="mobile-nav__illustrated" href="methode-cas-pratique.html"><span class="mobile-nav__item-icon" aria-hidden="true">⚖️</span><span>Cas pratique</span></a>
+        <a class="mobile-nav__illustrated" href="methode-dissertation-juridique.html"><span class="mobile-nav__item-icon" aria-hidden="true">📐</span><span>Dissertation juridique</span></a>
+      </div>
+    </details>
+    <details class="mobile-nav__group">
+      <summary><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-compass"/></svg><span>À propos</span></summary>
+      <div class="mobile-nav__subnav">
+        <a class="mobile-nav__illustrated" href="a-propos.html"><span class="mobile-nav__item-icon" aria-hidden="true">🎓</span><span>Le professeur</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#methode"><span class="mobile-nav__item-icon" aria-hidden="true">🧭</span><span>La méthode</span></a>
+        <a class="mobile-nav__illustrated" href="temoignages.html"><span class="mobile-nav__item-icon" aria-hidden="true">⭐</span><span>Témoignages</span></a>
+        <a class="mobile-nav__illustrated" href="faq.html"><span class="mobile-nav__item-icon" aria-hidden="true">❓</span><span>FAQ</span></a>
+        <a class="mobile-nav__illustrated" href="a-propos.html#mes-reseaux"><span class="mobile-nav__item-icon" aria-hidden="true">▶️</span><span>Réseaux sociaux</span></a>
+        <a class="mobile-nav__illustrated" href="ambassadeurs.html"><span class="mobile-nav__item-icon" aria-hidden="true">🤝</span><span>Devenir ambassadeur</span></a>
+        <a class="mobile-nav__illustrated" href="mailto:julien.prof1@gmail.com"><span class="mobile-nav__item-icon" aria-hidden="true">✉️</span><span>Contacter Julien</span></a>
+      </div>
+    </details>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary btn--full" href="mon-compte.html">Mon compte</a>
+    </div>
+  </nav>
+
+    <main>
+<section class="section--sm biens-hero">
+<div class="container container--narrow text-center">
+<h1 class="h1">Dissertation sur les critères du droit administratif, corrigée</h1>
+<p class="lead" style="max-width:720px;margin-left:auto;margin-right:auto">La dissertation sur les critères du droit administratif demande comment on reconnaît les affaires qui relèvent de ce droit. Aucun critère ne suffit à lui seul. Le service public et la puissance publique ont chacun servi de critère sans tout expliquer. Le juge utilise donc plusieurs critères, selon la question qu’il doit trancher. Tu lis d’abord l’analyse et le plan, puis la copie jusqu’à la fin de la partie I.</p>
+<div class="hero__cta flex flex--center">
+<a class="btn btn--primary btn--lg" href="#sujet">L’analyse du sujet →</a>
+<a class="btn btn--outline btn--lg" href="#plan">Le plan détaillé</a>
+</div>
+<div data-tjd-pdf-offert="exercice" data-id="dissertation-criteres-droit-administratif-corrigee" data-titre="Le sujet et son corrigé en PDF" data-texte="Tu reçois par e-mail « Dissertation corrigée sur les critères du droit administratif ». Le PDF contient le sujet et sa correction complète. Tu peux donc traiter l’exercice sur papier, puis comparer ta copie avec le corrigé." data-bouton="Recevoir le corrigé"></div>
+</div>
+</section>
+<!-- offre du PDF correspondant -->
+<section class="conversion-offer" aria-labelledby="offre-revision-titre">
+<div class="container container--narrow">
+<div class="conversion-offer__card">
+<div class="conversion-offer__visual">
+<img src="assets/covers/fiche-da-l2-s1.webp?v=ecb929e6" alt="Couverture de la fiche complète de droit administratif L2 S1, Trajectoire Droit" loading="lazy" decoding="async">
+</div>
+<div>
+<h2 class="conversion-offer__title" id="offre-revision-titre">Droit administratif L2 S1, la fiche complète</h2>
+<p class="conversion-offer__summary">La fiche complète réunit tout le premier semestre dans un PDF de 122 pages. Son chapitre 2 explique la notion et les critères du droit administratif, avec des arrêts comme Blanco et le bac d’Eloka. Tu y révises aussi le reste du programme, comme le principe de légalité ou l’organisation de l’administration.</p>
+<button type="button" class="apercu-link" data-apercu='["assets/apercus/finition-20261114/fiche-da-l2-s1/507acea54720-p012.webp","assets/apercus/finition-20261114/fiche-da-l2-s1/507acea54720-p089.webp","assets/apercus/finition-20261114/fiche-da-l2-s1/507acea54720-p119.webp"]' data-apercu-title="Droit administratif · L2 S1 · Fiche complète" data-apercu-price="14,99 €" data-apercu-cta="fiche-da-l2-s1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Voir un extrait de la fiche complète</button>
+<div class="conversion-offer__choices">
+<div class="conversion-offer__option"><button type="button" class="btn btn--primary btn--recommended" data-tjd-produit="fiche-da-l2-s1">Fiche complète · 14,99 €</button><p class="conversion-offer__objectif">Pour revoir tout le cours du semestre</p></div>
+<div class="conversion-offer__option"><button type="button" class="btn btn--outline" data-tjd-produit="cas-pratique-da-l2-s1">Cas pratiques corrigés · 14,99 €</button><p class="conversion-offer__objectif">Pour t’entraîner à qualifier une situation</p></div>
+</div>
+<p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+<p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+<div data-tjd-avis data-matiere="da-l2"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="sujet">
+<div class="container container--narrow">
+<nav class="toc" aria-label="Sommaire">
+<p class="toc__title">Dans cet article</p>
+<ol>
+<li><a href="#sujet-titre">L’analyse du sujet</a></li>
+<li><a href="#introduction">L’introduction rédigée en sept étapes</a></li>
+<li><a href="#plan">Le plan détaillé</a></li>
+<li><a href="#arrets">Les textes et les décisions à citer, avec leur place</a></li>
+<li><a href="#copie">La première partie de la copie rédigée</a></li>
+<li><a href="#erreurs">Les erreurs qui font perdre des points</a></li>
+<li><a href="#autres">Adapter ce plan à un autre sujet</a></li>
+<li><a href="#faq">Questions fréquentes</a></li>
+</ol>
+</nav>
+<div class="prose">
+<figure style="margin:0 0 32px"><img src="assets/blog/dissertation-criteres-droit-administratif-corrigee.webp" srcset="assets/blog/dissertation-criteres-droit-administratif-corrigee-640.webp 640w, assets/blog/dissertation-criteres-droit-administratif-corrigee.webp 1200w" sizes="(max-width:700px) 100vw, 800px" alt="Deux portes en bois côte à côte dans un vieux couloir, l’une fermée et l’autre entrouverte." width="1200" height="675" decoding="async" style="width:100%;height:auto;border-radius:12px"></figure>
+<h2 id="sujet-titre">Comment analyser le sujet « Les critères du droit administratif »</h2>
+<h3>Les mots du sujet</h3>
+<p>Le <strong>droit administratif</strong> est un ensemble de règles différentes de celles qui s’appliquent entre particuliers. Un juge spécial, le juge administratif, veille en principe à leur respect. Tu dois donc dire quand ces règles s’appliquent.</p>
+<p>Un <strong>critère</strong> est le signe qui permet de répondre à cette question. <span class="exemple-annonce">Par exemple, tu peux regarder qui agit, ou ce que fait la personne qui agit.</span></p>
+<p><strong class="regle-cle">Le critère organique s’intéresse à l’identité de celui qui exerce l’activité.</strong> Il répond à la question « qui exerce l’activité ? ». S’agit-il d’une personne publique, comme l’État, la commune ou un établissement public, ou alors d’une personne privée, comme une société ou une association ?</p>
+<p><strong class="regle-cle">Le critère matériel s’intéresse, lui, à la nature de l’activité exercée</strong>, notamment à sa mission d’intérêt général. L’action de l’administration prend surtout deux formes. Le service public fournit des prestations d’intérêt général, alors que la police administrative préserve l’ordre public. Or le critère organique et le critère matériel peuvent conduire à des réponses opposées. En effet, une entreprise privée peut gérer un service public, et une personne publique peut exercer une activité soumise en grande partie au droit privé.</p>
+<p>Deux notions reviennent dans tout le sujet. Un <strong>service public</strong> est une activité d’intérêt général que l’administration assure elle-même ou fait assurer sous son contrôle. Les <strong>prérogatives de puissance publique</strong> sont des pouvoirs que les particuliers n’ont pas entre eux, comme celui d’imposer une décision à quelqu’un sans son accord. La doctrine a d’ailleurs opposé ces deux notions. Ainsi, certains auteurs regardent le but de l’activité et retiennent la mission de service public. À l’inverse, d’autres regardent les moyens employés et retiennent les pouvoirs de puissance publique.</p>
+<h3>Quatre situations qui montrent les limites du critère organique</h3>
+<p>Avant de chercher le bon critère, observe quatre situations. Chacune associe une personne qui agit à une activité.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Quatre situations qui croisent la personne qui agit et son activité" style="overflow-x:auto">
+<table style="width:100%;min-width:620px;border-collapse:collapse">
+<thead><tr><th scope="col">Situation</th><th scope="col">Qui agit ?</th><th scope="col">Ce qui s’applique</th></tr></thead>
+<tbody>
+<tr><th scope="row">Un maire délivre un permis de construire.</th><td>Une personne publique</td><td>Le droit administratif, car le maire prend une décision qui s’impose au demandeur.</td></tr>
+<tr><th scope="row">Le service d’assainissement d’une communauté de communes contrôle mal l’installation d’assainissement d’une maison.</th><td>Une personne publique</td><td>Le droit privé, car ce service est industriel et commercial et son contrôle ne comporte aucune prérogative de puissance publique.</td></tr>
+<tr><th scope="row">Une fédération sportive refuse de renouveler l’affiliation d’une association, qui perd l’accès à ses compétitions.</th><td>Une personne privée</td><td>Le droit administratif, car le refus vient d’une prérogative de puissance publique liée à un service public.</td></tr>
+<tr><th scope="row">Un particulier achète une gomme dans un magasin.</th><td>Une personne privée</td><td>Le droit privé, car l’achat ne relève d’aucune mission de l’administration.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Regarde la deuxième et la troisième ligne. Une personne publique peut relever du droit privé, alors qu’une personne privée peut relever du droit administratif. <strong class="regle-cle">Le critère organique ne suffit donc pas à désigner le droit applicable.</strong></p>
+<h3>Le piège du sujet</h3>
+<p>Le pluriel du mot « critères » t’oblige à en comparer plusieurs, puis à dire comment ils s’articulent. Une copie qui retrace seulement la querelle entre le service public et la puissance publique ne dit pas comment le juge raisonne aujourd’hui. Demande-toi donc, à chaque paragraphe, quel problème le critère permet de résoudre.</p>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="introduction">
+<div class="container container--narrow">
+<div class="prose">
+<h2>L’introduction rédigée en sept étapes</h2>
+<h3>1. L’accroche</h3>
+<p>En juin 2019, deux personnes achètent une maison dans la Nièvre. Le service public d’assainissement avait contrôlé l’installation d’assainissement de la maison et l’avait déclarée conforme. Trois mois plus tard, un entretien révèle que cette installation est bouchée et qu’il faut faire des travaux. Les acheteurs demandent alors réparation à la communauté de communes. Des juges judiciaires se déclarent d’abord incompétents, puis un tribunal administratif refuse l’affaire à son tour. Le <span class="reference-arret">Tribunal des conflits désigne finalement le juge judiciaire le 2 novembre 2026</span>, car le service d’assainissement est un service public industriel et commercial, géré comme une entreprise, et son contrôle ne comportait aucune prérogative de puissance publique.</p>
+<h3>2. La présentation du sujet et les définitions</h3>
+<p>Le droit administratif est un ensemble de règles différentes du droit privé, et le juge administratif est en principe chargé de les appliquer. Pour savoir quand ces règles s’appliquent, il faut donc un signe, qu’on appelle un critère. Les juristes distinguent d’ailleurs deux grandes sortes de critères. Le critère organique regarde la personne qui agit, tandis que le critère matériel regarde la nature de son activité.</p>
+<h3>3. La délimitation du sujet</h3>
+<p>L’étude porte sur le droit français et sur les critères dégagés par le juge ainsi que par la doctrine. Quand une loi tranche elle-même la question, les critères dégagés par le juge ne servent plus. <span class="exemple-annonce">Par exemple, selon l’<span class="reference-texte">article L. 6 du Code de la commande publique</span>, les marchés conclus par une personne publique sont en principe des contrats administratifs.</span> <span class="suite-raisonnement">Les textes de ce type seront donc cités seulement pour marquer cette limite.</span></p>
+<h3>4. L’état de la question</h3>
+<p>Depuis la <span class="reference-texte">loi des 16 et 24 août 1790</span>, les juges judiciaires ne peuvent pas troubler les opérations des administrations. Il faut donc savoir quelles affaires ces juges ne peuvent pas juger. En <span class="reference-arret">1873, le Tribunal des conflits relie</span> des règles spéciales aux besoins du service public. Léon Duguit fait ensuite de ce service le fondement de la matière, alors que Maurice Hauriou place la puissance publique au centre. Au XXe siècle, les services publics gérés comme des entreprises ou confiés à des personnes privées rendent pourtant les réponses de Duguit et de Hauriou insuffisantes. Le Conseil constitutionnel protège enfin, depuis 1987, une partie de la compétence du juge administratif.</p>
+<h3>5. La difficulté</h3>
+<p>Le service public et la puissance publique expliquent chacun une partie du droit administratif, sans expliquer le reste. Un service public peut en effet obéir au droit privé, comme le montre l’affaire d’assainissement de la Nièvre. À l’inverse, la responsabilité d’un hôpital public pour la faute d’un chirurgien relève du juge administratif, alors que le patient n’a reçu aucun ordre. Aucun des deux ne permet donc, à lui seul, de savoir à l’avance quel juge sera compétent.</p>
+<h3>6. La problématique</h3>
+<p>Un seul critère permet-il encore de reconnaître les situations qui relèvent du droit administratif ?</p>
+<h3>7. L’annonce du plan</h3>
+<p>La doctrine et le juge ont d’abord cherché un critère unique, mais ni le service public ni la puissance publique n’ont suffi (I). Le droit positif réunit désormais plusieurs critères, dont le choix dépend de la question posée (II).</p>
+</div>
+</div>
+</section>
+<section class="section" id="plan">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quel plan détaillé pour la dissertation sur les critères du droit administratif ?</h2>
+
+<h3>I. La recherche d’un critère unique</h3>
+<h4>A. Le service public, un critère fondateur devenu insuffisant</h4>
+<ul>
+<li>Blanco (1873) lie des règles spéciales aux besoins du service.</li>
+<li>Terrier (1903) et Thérond (1910) appliquent ce raisonnement aux collectivités locales.</li>
+<li>Duguit et Jèze font du service public le fondement de la matière.</li>
+<li>Dans l’affaire du bac d’Eloka (1921), le juge soumet un service public au droit privé.</li>
+</ul>
+<h4>B. La puissance publique, un critère concurrent et incomplet</h4>
+<ul>
+<li>Hauriou place la puissance publique au centre du droit administratif.</li>
+<li>La puissance publique explique les décisions imposées aux particuliers.</li>
+<li>La responsabilité d’un hôpital public relève du juge administratif, y compris sans ordre donné au patient.</li>
+<li>Rivero (1953) montre que les règles spéciales imposent aussi des obligations à l’administration.</li>
+<li>Un contrat peut être administratif sans clause exorbitante, comme dans l’arrêt Époux Bertin (1956).</li>
+</ul>
+<h3>II. La combinaison de plusieurs critères</h3>
+<h4>A. La mission et les pouvoirs, critères pour les personnes privées comme publiques</h4>
+<h4>B. D’autres critères pour les contrats, et des litiges réservés au juge administratif par la Constitution</h4>
+</div>
+</div>
+</section>
+<section class="section section--alt" id="arrets">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quels textes et quelles décisions citer dans la dissertation, et où les placer ?</h2>
+<p>Ce tableau réunit les principales références de l’introduction et de la partie I, et celles de la partie II figurent dans le corrigé envoyé par e-mail. Cite une référence seulement quand tu peux dire en une phrase ce qu’elle apporte à ton raisonnement.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Les textes et les décisions à citer sur les critères du droit administratif, avec leur place dans le plan" style="overflow-x:auto">
+<table style="width:100%;min-width:760px;border-collapse:collapse">
+<thead><tr><th scope="col">Décision ou texte</th><th scope="col">Ce qu’elle juge ou ce qu’il dit</th><th scope="col">Où la placer</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="reference-texte">Loi des 16 et 24 août 1790</span></th><td>Les juges judiciaires ne peuvent pas troubler les opérations des administrations.</td><td>Introduction</td></tr>
+<tr><th scope="row"><span class="reference-arret">Tribunal des conflits, 2 novembre 2026, n° C4390</span></th><td>Le litige sur le contrôle d’une installation privée par le service d’assainissement, industriel et commercial, relève du juge judiciaire, faute de prérogative de puissance publique.</td><td>Introduction</td></tr>
+<tr><th scope="row"><span class="reference-arret">Tribunal des conflits, 8 février 1873, Blanco</span></th><td>La responsabilité de l’État pour les dommages causés par un service public obéit à des règles spéciales.</td><td>I.A</td></tr>
+<tr><th scope="row"><span class="reference-arret">Conseil d’État, 6 février 1903, Terrier</span></th><td>Le litige sur des primes promises par un département relève du juge administratif.</td><td>I.A</td></tr>
+<tr><th scope="row"><span class="reference-arret">Conseil d’État, 4 mars 1910, Thérond</span></th><td>Le contrat par lequel une ville confie à un particulier la capture des chiens errants porte sur un service public.</td><td>I.A</td></tr>
+<tr><th scope="row"><span class="reference-arret">Tribunal des conflits, 22 janvier 1921, Société commerciale de l’Ouest africain</span></th><td>Un service public exploité comme une entreprise relève en principe du juge judiciaire.</td><td>I.A</td></tr>
+<tr><th scope="row"><span class="reference-arret">Conseil d’État, 13 mai 1938, Caisse primaire Aide et protection</span></th><td>Des organismes privés peuvent gérer un service public.</td><td>I.A</td></tr>
+<tr><th scope="row"><span class="reference-arret">Conseil d’État, 20 avril 1956, Époux Bertin</span></th><td>Un contrat qui confie l’exécution même d’un service public est administratif, y compris sans clause exorbitante.</td><td>I.B et II.B</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="container container--narrow">
+<div class="article-produit-inline" data-emplacement="milieu-fiche">
+<img class="article-produit-inline__thumb" src="assets/covers/fiche-da-l2-s1.webp?v=ecb929e6" width="60" height="80" alt="Couverture de la fiche complète de droit administratif L2 S1" loading="lazy">
+<div class="article-produit-inline__body">
+<p class="article-produit-inline__label">Fiche complète</p>
+<p class="article-produit-inline__title">Droit administratif L2 S1</p>
+<p class="article-produit-inline__meta">Dans la fiche complète, le chapitre 2 étudie la notion et les critères du droit administratif, et le chapitre 6 présente le Tribunal des conflits.</p>
+</div>
+<div class="article-produit-inline__actions">
+<button type="button" class="btn btn--primary" data-tjd-produit="fiche-da-l2-s1">Acheter la fiche complète · 14,99 €</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="copie">
+<div class="container container--narrow">
+<div class="prose">
+<h2>La première partie de la copie rédigée</h2>
+<h3>I. La recherche d’un critère unique</h3>
+<p>Le service public a été un grand critère du droit administratif, mais il ne suffit plus à lui seul (A). La puissance publique, qu’une partie de la doctrine lui oppose, ne suffit pas non plus (B).</p>
+<h4>A. Le service public, un critère fondateur devenu insuffisant</h4>
+<p>Le 3 novembre 1871, à Bordeaux, Agnès Blanco, âgée de cinq ans et demi, est renversée par un wagon poussé depuis l’entrepôt d’une manufacture de tabac de l’État. Comme le wagon lui passe sur la cuisse, il faut l’amputer. Son père poursuit alors l’État devant le juge judiciaire, sur le fondement du Code civil. La question du juge compétent arrive ensuite devant le <span class="reference-arret">Tribunal des conflits, qui tranche le 8 février 1873 dans l’arrêt Blanco</span>.</p>
+<p>Le Tribunal juge en effet que la responsabilité de l’État pour les dommages causés par les personnes qu’il emploie dans le service public « ne peut être régie par les principes qui sont établis dans le Code civil, pour les rapports de particulier à particulier ». <strong class="regle-cle">Elle a au contraire « ses règles spéciales qui varient suivant les besoins du service ».</strong> Le litige relève donc de « l’autorité administrative », une expression qui désigne ici le juge administratif. Les besoins du service justifient ainsi des règles spéciales, et ces règles justifient à leur tour la compétence d’un juge spécial.</p>
+<p>Le juge étend ensuite ce raisonnement aux collectivités locales. Ainsi, M. Terrier réclame au département de Saône-et-Loire le paiement de primes promises pour la destruction des vipères. Le <span class="reference-arret">6 février 1903</span>, le Conseil d’État juge que ce litige relève du juge administratif. Cette compétence tient à la mission de service public, comme l’expliquait le commissaire du gouvernement Romieu. Ce magistrat proposait une solution aux juges avant leur décision.</p>
+<p>De même, la ville de Montpellier avait confié à M. Thérond la capture des chiens errants et l’enlèvement des bêtes mortes. <span class="reference-arret">Dans l’arrêt Thérond du 4 mars 1910</span>, le Conseil d’État juge en effet que la ville a voulu protéger l’hygiène et la sécurité des habitants. Ce contrat assurait donc un service public, et le juge administratif était compétent.</p>
+<p>Léon Duguit, professeur à Bordeaux, fait alors du service public le fondement du droit administratif. Gaston Jèze défend ensuite la même idée. Selon eux, il suffirait donc qu’une activité soit un service public pour que le droit administratif s’applique.</p>
+<p><span class="reference-arret">Le 22 janvier 1921, dans l’arrêt Société commerciale de l’Ouest africain</span>, appelé arrêt du bac d’Eloka, le Tribunal des conflits juge pourtant qu’un service public peut relever du droit privé. Un bac est un bateau qui fait traverser l’eau. Celui d’une lagune de Côte-d’Ivoire, alors colonie française, a un accident. La colonie exploitait ce transport « dans les mêmes conditions qu’un industriel ordinaire ». En l’absence de texte contraire, les demandes de réparation relèvent donc du juge judiciaire. <span class="suite-raisonnement">Le bac rendait bien un service au public, et le droit privé s’appliquait pourtant.</span></p>
+<p>On appelle aujourd’hui <strong>service public industriel et commercial</strong> un service qui fonctionne comme une entreprise. Pour le reconnaître, le juge vérifie d’abord si la loi a déjà dit qu’il est administratif ou industriel et commercial. Quand la loi ne dit rien, il le considère en principe comme administratif. Depuis l’arrêt <span class="reference-arret">Union syndicale des industries aéronautiques du 16 novembre 1956</span>, il n’écarte cette présomption qu’après avoir examiné ensemble l’objet du service, l’origine de ses ressources et la manière dont il fonctionne. Ainsi, quand ces trois éléments ressemblent à ceux d’une entreprise privée, le service est industriel et commercial.</p>
+<p>Le critère du service public s’affaiblit aussi quand la loi confie un service public à des organismes privés. <span class="reference-arret">Le 13 mai 1938, dans l’arrêt Caisse primaire Aide et protection</span>, le Conseil d’État juge que les assurances sociales sont un service public, géré notamment par des caisses primaires. Ces caisses sont pourtant des organismes privés. <strong class="regle-cle">Une personne privée peut ainsi gérer un service public y compris sans contrat passé avec l’administration.</strong> Un service public ne signale donc plus forcément une personne publique.</p>
+<p>Le service public laisse donc des questions ouvertes. Une autre partie de la doctrine cherche la réponse dans les pouvoirs de l’administration.</p>
+<h4>B. La puissance publique, un critère concurrent et incomplet</h4>
+<p>Maurice Hauriou, professeur à Toulouse, donne une autre réponse. Pour lui, le droit administratif est d’abord le droit de la <strong>puissance publique</strong>. L’administration obéit à des règles spéciales parce qu’elle dispose de pouvoirs que les particuliers n’ont pas. <span class="exemple-annonce">Par exemple, un maire qui interdit un rassemblement impose sa décision sans attendre l’accord des organisateurs.</span></p>
+<p>Avant Hauriou, la doctrine du XIXe siècle raisonnait déjà à partir du pouvoir de commander. Elle séparait en effet les <strong>actes d’autorité</strong>, par lesquels l’administration commande, et les actes de gestion, par lesquels elle agit comme un particulier. Les premiers relevaient donc en principe du juge administratif, et les seconds du juge judiciaire. Cette séparation a été abandonnée au début du XXe siècle, mais elle montre pourquoi le pouvoir de commander a longtemps servi de critère.</p>
+<p>Le critère de la puissance publique explique bien les décisions que l’administration impose. En revanche, il explique moins bien d’autres situations. Un patient qui se plaint de la faute d’un chirurgien dans un hôpital public saisit ainsi le juge administratif, alors que l’hôpital ne lui a donné aucun ordre. <strong class="regle-cle">Le droit administratif s’applique donc aussi à des situations sans contrainte.</strong></p>
+<p>Les contrats le montrent encore mieux. En 1944, un contrat verbal charge les époux Bertin de nourrir des ressortissants soviétiques hébergés au centre de rapatriement de Meaux. <span class="reference-arret">Le 20 avril 1956, dans l’arrêt Époux Bertin</span>, le Conseil d’État juge ce contrat administratif, car il leur confiait « l’exécution même du service public » chargé de rapatrier les réfugiés étrangers présents en France. Certains contrats contiennent une clause inhabituelle entre particuliers, qu’on appelle une <strong>clause exorbitante du droit commun</strong>. Le Conseil d’État ajoute qu’il est inutile d’en chercher une dans cette affaire. La mission de service public a donc suffi à rendre le contrat administratif.</p>
+<p>Dès 1953, dans un article intitulé « Existe-t-il un critère du droit administratif ? », Jean Rivero observe que les règles spéciales donnent à l’administration des pouvoirs que les particuliers n’ont pas. Il ajoute pourtant qu’elles lui imposent aussi des obligations que les particuliers ne connaissent pas. Un critère réduit aux pouvoirs de l’administration laisse donc de côté ces obligations.</p>
+<p>Quand elle est présente, la puissance publique reste pourtant un critère fort. Son absence, en revanche, ne suffit pas à écarter le droit administratif. Ni le service public ni la puissance publique ne donnent à eux seuls la réponse, et le droit positif doit les combiner.</p>
+</div>
+<!-- 01/01/2027 : partie II retirée, corrigé complet par email et fiche complète de la matière -->
+<div data-exercice="dissertation-criteres-droit-administratif-corrigee" data-titre="Dissertation corrigée sur les critères du droit administratif" data-accroche="La partie II rédigée, offerte par email" data-texte="Tu reçois par e-mail le corrigé complet en PDF, avec la **partie II** sur les actes des personnes privées et les contrats." data-bouton="Recevoir la partie II par email" data-tjd-corrige-offert=""></div>
+<aside class="conversion-offer" aria-label="Fiche complète Droit administratif L2 S1">
+  <div class="conversion-offer__card">
+    <div class="conversion-offer__visual">
+      <img src="assets/covers/fiche-da-l2-s1.webp?v=ecb929e6" alt="Couverture de la fiche complète Droit administratif L2 S1" loading="lazy" decoding="async">
+    </div>
+    <div>
+      <p class="conversion-offer__eyebrow">Pour revoir tout le semestre avant l’examen</p>
+      <p class="conversion-offer__title">Droit administratif L2 S1, la fiche complète</p>
+      <p class="conversion-offer__summary">La fiche complète reprend le premier semestre de droit administratif, avec le chapitre 2 sur les critères de la matière.</p>
+      <button type="button" class="apercu-link" data-apercu='["assets/apercus/finition-20261114/fiche-da-l2-s1/507acea54720-p012.webp","assets/apercus/finition-20261114/fiche-da-l2-s1/507acea54720-p089.webp","assets/apercus/finition-20261114/fiche-da-l2-s1/507acea54720-p119.webp"]' data-apercu-title="Droit administratif · L2 S1 · Fiche complète" data-apercu-price="14,99 €" data-apercu-cta="fiche-da-l2-s1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Voir un extrait de la fiche complète</button>
+      <div class="conversion-offer__choices">
+        <button type="button" class="btn btn--primary" data-tjd-produit="fiche-da-l2-s1">Acheter la fiche complète · 14,99 €</button>
+      </div>
+      <p class="conversion-offer__note">Paiement Stripe · accès à vie · mises à jour incluses · garantie satisfait ou remboursé sous 7 jours</p>
+      <p class="conversion-offer__note">Après le paiement, tu reçois un e-mail pour accéder à tes documents. Tu les retrouves aussi dans <a href="mon-compte.html">Mon compte</a>.</p>
+    </div>
+  </div>
+</aside>
+</div>
+</section>
+<section class="section section--alt" id="erreurs">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Quelles erreurs font perdre des points sur ce sujet ?</h2>
+<h3>Croire que la présence d’une personne publique suffit à rendre le droit administratif applicable</h3>
+<p>Une commune gère certains de ses biens, par exemple des logements, comme le ferait un propriétaire ordinaire. On parle alors de son domaine privé. Le bail d’un tel logement est en principe un contrat de droit privé, y compris quand la commune le signe.</p>
+<h3>Confondre le service public et la puissance publique</h3>
+<p>Le service public désigne une mission d’intérêt général, alors que la puissance publique désigne des pouvoirs. Une activité peut donc présenter l’un sans l’autre. Ta copie doit dire lequel des deux le juge recherche.</p>
+<h3>Oublier les textes qui désignent le juge</h3>
+<p>Avant d’appliquer un critère dégagé par le juge, vérifie si une loi a déjà tranché. L’<span class="reference-texte">article L. 6 du Code de la commande publique</span> tranche ainsi la question pour beaucoup de contrats des personnes publiques.</p>
+</div>
+</div>
+</section>
+<section class="section" id="autres">
+<div class="container container--narrow">
+<div class="prose">
+<h2>Comment adapter ce plan à un autre sujet ?</h2>
+<p>Si ton sujet d’examen est voisin, garde les sous-parties qui répondent à la nouvelle problématique.</p>
+<div class="article-table-scroll" tabindex="0" role="region" aria-label="Trois sujets voisins et les parties du plan à reprendre" style="overflow-x:auto">
+<table style="width:100%;min-width:560px;border-collapse:collapse">
+<thead><tr><th scope="col">Sujet</th><th scope="col">Problématique possible</th><th scope="col">Parties à reprendre</th></tr></thead>
+<tbody>
+<tr><th scope="row">Le service public est-il encore le critère du droit administratif ?</th><td>Un service public suffit-il encore à désigner le juge administratif ?</td><td>I.A puis II.A</td></tr>
+<tr><th scope="row">Les personnes privées et le droit administratif</th><td>Quand une personne privée relève-t-elle du juge administratif ?</td><td>II.A, avec I.A pour le service public</td></tr>
+<tr><th scope="row">Les critères du contrat administratif</th><td>À quels critères reconnaît-on un contrat administratif ?</td><td>I.B pour l’arrêt Époux Bertin, puis II.B</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Pour aller plus loin</h3>
+<ul>
+<li><a href="notion-service-public-droit-administratif.html">La notion de service public en droit administratif</a> pour revoir le cours avant de rédiger.</li>
+<li><a href="dissertation-service-public-corrigee.html">La dissertation corrigée sur le service public</a> pour comparer deux plans voisins.</li>
+<li><a href="droit-administratif-l2.html">La page de droit administratif L2</a> pour les supports de la matière.</li>
+<li><a href="dissertations-corrigees-droit-administratif-l2.html">Les dissertations de droit administratif en L2</a> pour t’entraîner sur d’autres sujets.</li>
+<li><a href="methode-dissertation-juridique.html">La méthode de la dissertation juridique</a> pour les étapes de l’introduction.</li>
+</ul>
+<div class="author-box">
+<img class="author-box__avatar" src="assets/julien-md.webp" alt="Julien, professeur de droit">
+<div>
+<p class="author-box__name">Julien</p>
+<p class="author-box__role">Professeur de droit · Master II Panthéon-Assas</p>
+<p class="author-box__bio">Major puis vice-major de promo, #1 prof de droit sur Superprof avec <a href="temoignages.html">168 avis 5/5</a>. Julien aide les étudiants en droit à passer de la moyenne à la mention. Pour cela, il leur apprend une méthode qu'ils réutilisent ensuite seuls, à chaque copie. TrajectoireDroit réunit les fiches complètes et les majeures préparées. Une majeure préparée donne la règle de droit déjà rédigée, prête pour le cas pratique.</p>
+<p style="margin-top:8px"><a href="https://www.linkedin.com/in/julien-fl-67984b384" target="_blank" rel="noopener" style="font-size:.85rem; font-weight:600">Voir le profil LinkedIn de Julien &#8594;</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container container--narrow"><h2 class="h2">Questions fréquentes sur les critères du droit administratif</h2>
+<div class="accordion">
+<details class="accordion__item"><summary class="accordion__trigger">Quel est le critère du droit administratif ?</summary><div class="accordion__body"><p>Aucun critère ne suffit à lui seul. Le juge regarde d’abord qui agit, puis il examine la mission exercée et les pouvoirs utilisés. Pour un contrat, il vérifie en principe qu’une personne publique y est partie, puis il examine son objet et ses clauses.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">Quelle différence entre le critère organique et le critère matériel ?</summary><div class="accordion__body"><p>Le critère organique répond à la question « qui exerce l’activité ? ». Le critère matériel regarde la nature de l’activité exercée, notamment sa mission d’intérêt général.</p></div></details>
+<details class="accordion__item"><summary class="accordion__trigger">L’arrêt Blanco suffit-il pour traiter le sujet ?</summary><div class="accordion__body"><p>Non. Blanco lie des règles spéciales au service public en 1873. Le Tribunal des conflits a pourtant confié au juge judiciaire, dès 1921, un litige né d’un service public exploité comme une entreprise. Cite donc l’arrêt Blanco avec l’arrêt du bac d’Eloka.</p></div></details>
+</div>
+</div>
+</section>
+<!-- fin-article:pack-ultra -->
+<section class="article-pack-ligne"><div class="container container--narrow"><p class="article-pack-ligne__texte">Le Pack Ultra L2 S1 réunit les 32 ressources de ton premier semestre de L2 pour 199 €. La fiche de droit administratif L2 en fait partie. <a href="pack-ultra.html#pack-ultra-l2-s1">Voir le contenu du pack →</a></p></div></section>
+</main>
+
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" style="color:#fff"><img class="logo__img" src="assets/logo-tjd-light.svg" alt="TrajectoireDroit" width="180" height="38"></a>
+          <p>La nouvelle école du droit. Fiches complètes, majeures préparées et cours particuliers. <a href="temoignages.html">Plus de 4 500 élèves utilisent les fiches</a>.</p>
+          <p style="margin-top:10px; font-size:.82rem; color:rgba(255,255,255,.55)"><svg class="nav-icon" aria-hidden="true"><use href="assets/nav-icons.svg?v=288f81da#icon-graduate"/></svg>Site personnel de Julien, diplômé d'un Master II de droit pénal à Panthéon-Assas. Major puis vice-major de promo, #1 prof de droit sur Superprof.</p>
+                  <div class="footer-socials" style="margin-top:16px">
+            <a href="https://www.youtube.com/@TrajectoireDroit" aria-label="YouTube" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg></a>
+            <a href="https://www.tiktok.com/@trajectoiredroit" aria-label="TikTok" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.43 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/julien-fl-67984b384" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+          </div>
+</div>
+        <div><h4>Produits</h4><a href="formations.html">Fiches complètes</a><a href="cours-particuliers.html">Cours particuliers</a><a href="ambassadeurs.html">Programme ambassadeurs</a></div>
+        <div><h4>Ressources</h4><a href="ressources-gratuites.html">Toutes les ressources gratuites</a><a href="methodologie-juridique.html">Méthodologie juridique</a></div>
+        <div class="footer-legal-mini"><h4 style="opacity:.6">Légal</h4><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGV / CGU</a><a href="confidentialite.html">Confidentialité</a></div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="color:rgba(255,255,255,.65); font-size:.9rem; margin-bottom:12px">Le kit de survie avant tes partiels, offert tout de suite.</p>
+          <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+            <input type="email" name="email" required placeholder="ton@email.com" class="form__input" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff" aria-label="Email">
+            <input type="hidden" name="_subject" value="Droit administratif L2, dissertation sur les critères du droit administratif">
+            <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci-kit-survie.html">
+            <button class="btn btn--primary btn--full" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="footerYear">2026</span> TrajectoireDroit. Tous droits réservés.</div></div>
+    </div>
+  </footer>
+
+  <!-- ===== EXIT-INTENT MODAL ===== -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="exitModalTitle" style="margin-top:16px">Avant de partir…</h2>
+      <p class="lead" style="margin-bottom:24px">Reçois le <strong>guide « Réviser le droit sans s'épuiser »</strong>, <strong>gratuitement</strong>.</p>
+      <form action="https://70e8de88.sibforms.com/serve/MUIFAAzh2VGBFy_yNhMy1bxQ-GlGi60jI4nJWPJsRuL-YSALofNbm6iQW7cM7-Ke4EZJXcOIByqYeJNOy7JDDNtPZsBawO7LQ4yjlzpM0km-EZEQ84ywQ6wAbgBwzeGcXGhuJXbc996n96lqcXcRIxxHPaf3X_00EnoAtxH-zW6OWz9wxIzwK6MNyNxxW7PX9961aEp-qrv-GDYGCA==" method="POST" style="display:flex; gap:8px; flex-direction:column">
+        <input type="email" name="email" required placeholder="ton@email.com" class="form__input" aria-label="Email">
+        <input type="hidden" name="_subject" value="Droit administratif L2, dissertation sur les critères du droit administratif">
+        <input type="hidden" name="_next" value="https://trajectoiredroit.com/merci.html">
+        <button class="btn btn--primary btn--lg btn--full" type="submit">Recevoir le guide gratuit →</button>
+      </form>
+      <p class="text-muted" style="font-size:.82rem; margin-top:14px">Désinscription en 1 clic · Aucune carte bancaire</p>
+    </div>
+  </div>
+  <!-- fin-article:sticky -->
+  <div class="sticky-cta-bar sticky-cta-bar--always" id="stickyCta">
+    <div class="sticky-cta-bar__text">
+      <strong>Droit administratif L2 S1 · 14,99 €</strong>
+      <small>Fiche complète · accès à vie</small>
+    </div>
+    <button type="button" class="btn btn--primary" data-tjd-produit="fiche-da-l2-s1" aria-label="Acheter la fiche complète · 14,99 €">Acheter · 14,99 €</button>
+  </div>
+
+
+  <script src="assets/js/achat.js?v=bdfc3c56" defer></script>
+  <script src="assets/js/offre-couverture.js?v=d1e8749e" defer></script>
+  <script src="assets/js/avis.js?v=dab2b9a7" defer></script>
+
+
+  <script src="assets/js/main.js?v=6710599a" defer></script>
+  <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
+  <script src="/assets/js/pdf-offert.js?v=281f9b53" defer></script>
+  <script>
+  /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */
+  (function(){
+    var loaded = false;
+    var events = ['scroll','mousemove','touchstart','keydown','click'];
+    function loadChatbot(){
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'assets/js/chatbot.js?v=7aba7f6e';
+      s.defer = true;
+      document.body.appendChild(s);
+      events.forEach(function(e){ window.removeEventListener(e, loadChatbot); });
+      clearTimeout(fallback);
+    }
+    events.forEach(function(e){ window.addEventListener(e, loadChatbot, {passive:true, once:true}); });
+    var fallback = setTimeout(loadChatbot, 4000);
+  })();
+  </script>
+  <script src="assets/js/cookie-consent.js?v=7ca36d16" defer></script>
+<script src="assets/js/corrige-offert.js?v=1b201f9e" defer></script>
+<script src="assets/js/corrige-exercice.js?v=e1c6cae4" defer></script>
+</body>
+</html>
