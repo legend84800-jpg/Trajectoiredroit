@@ -1,8 +1,21 @@
 /* Un lien « ?niveau=l2 » affiche seulement les documents de cette année dans les grilles de la page.
    À charger après catalogue-semestres.js, qui regroupe les éditions d'une même matière. */
 (function () {
-  var annee = (new URLSearchParams(window.location.search).get('niveau') || '').toUpperCase();
+  var params = new URLSearchParams(window.location.search);
+  var annee = (params.get('niveau') || '').toUpperCase();
   if (['L1', 'L2', 'L3'].indexOf(annee) === -1) return;
+
+  // L'accueil ouvre le haut de la page. Le bouton du format mène ensuite à la bonne rubrique.
+  var format = params.get('format');
+  document.querySelectorAll('.corriges-formats [data-ton-format]').forEach(function (lien) {
+    if (lien.dataset.tonFormat === format) lien.classList.replace('btn--outline', 'btn--primary');
+  });
+  var section = annee.toLowerCase();
+  if (document.getElementById(section)) {
+    document.querySelectorAll('.catalogue-acces a[href="#l1"], #stickyCta a[href="#l1"]').forEach(function (lien) {
+      lien.hash = section;
+    });
+  }
 
   function convient(article) {
     return (article.getAttribute('data-niveau') || '').split(',').indexOf(annee) !== -1;

@@ -74,6 +74,7 @@
     :is(#commentaires-arret, #cas-pratiques, #dissertations) .badge--format { display: none; }
   </style>
   <link rel="stylesheet" href="assets/css/catalogue-semestres.css?v=fd629e92">
+  <link rel="stylesheet" href="assets/css/acces-catalogue.css?v=4530186e">
   <style>
     .corriges-formats {
       display: grid;
@@ -82,7 +83,8 @@
       max-width: 30rem;
       margin-inline: auto;
     }
-    .corriges-formats .btn { min-height: 44px; padding-inline: 3px; }
+    .corriges-formats .btn { min-height: 44px; padding-inline: 3px; white-space: normal; }
+    .corriges-formats .catalogue-acces__packs { grid-column: 1 / -1; justify-self: center; padding-inline: 16px; }
   </style>
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGBDDYMHMF"></script>
@@ -401,10 +403,11 @@
         <span class="eyebrow">Le format copie modèle, comme un correcteur exigeant l'attend.</span>
         <h1 class="h1" style="margin-top:12px">Exercices corrigés · Commentaires, cas pratiques, dissertations.</h1>
         <p class="lead">Les trois exercices sont rédigés en entier, comme une vraie copie. Dans le <strong>commentaire d'arrêt</strong>, chaque partie commence par un chapô. C'est le court paragraphe qui annonce les sous-parties, avant le développement. Dans le <strong>cas pratique</strong>, la règle de droit est écrite en premier. Elle est ensuite appliquée aux faits, condition par condition, jusqu'à la solution. Enfin, la <strong>dissertation</strong> suit une introduction en 7 étapes et un plan en deux parties. On a ainsi une copie modèle complète pour chaque sujet.</p>
-        <nav class="corriges-formats" aria-label="Formats d’exercices corrigés">
+        <nav class="catalogue-acces corriges-formats" aria-label="Formats d’exercices corrigés">
           <a class="btn btn--outline btn--sm" data-ton-format="commentaires-arret" href="#commentaires-arret">Commentaires d’arrêt</a>
           <a class="btn btn--outline btn--sm" data-ton-format="cas-pratiques" href="#cas-pratiques">Cas pratiques</a>
           <a class="btn btn--outline btn--sm" data-ton-format="dissertations" href="#dissertations">Dissertations</a>
+          <a class="btn btn--outline btn--sm catalogue-acces__packs" href="#packs-exercices">Voir les packs</a>
         </nav>
         <div class="trust-row">
           <span>Paiement sécurisé</span>
@@ -1092,7 +1095,7 @@
   <script src="assets/js/main.js?v=6710599a" defer></script>
   <script src="assets/js/portalis-achat.js?v=b6f0213b" defer></script>
   <script src="assets/js/catalogue-semestres.js?v=18d39167" defer></script>
-  <script src="assets/js/annee-catalogue.js?v=9862aa13" defer></script>
+  <script src="assets/js/annee-catalogue.js?v=c0e1cc7e" defer></script>
   <script src="assets/js/achat.js?v=bdfc3c56" defer></script>
   <script>
   /* Chatbot charge au premier signe d'activite (scroll/clic/touche) ou apres 4s, jamais au chargement initial */

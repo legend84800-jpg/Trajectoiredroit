@@ -4,7 +4,7 @@ const BESOINS = [
   {
     titre: "Comprendre mon cours",
     supports: [
-      { nom: "Fiche complète", href: "formations.html#a-l-unite", format: "Fiche complète ", unite: " / semestre ou matière" },
+      { nom: "Fiche complète", href: "formations.html", format: "Fiche complète ", unite: " / semestre ou matière" },
     ],
     contenu: "La fiche complète reprend le programme chapitre par chapitre, avec les règles et les arrêts à connaître.",
     lien: { nom: "Lire un extrait de fiche", href: "formations.html#extrait-fiche-contrats" },
