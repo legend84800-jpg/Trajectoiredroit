@@ -28,8 +28,8 @@ function navigateur({refus=false,search='?mode=corriger',connecte=true,abonnemen
     }
   }
   function node(id){
-    if(!nodes.has(id))nodes.set(id,{id,value:'',checked:false,hidden:false,disabled:false,textContent:'',style:{},events:{},dataset:{},children:[],classList:{toggle(){}},
-      addEventListener(n,fn){this.events[n]=fn;},replaceChildren(){this.children=[];},append(...a){this.children.push(...a);},prepend(...a){this.children.unshift(...a);},click(){this.events.click?.();},focus(){},scrollIntoView(){this.defilement=true;},setAttribute(){}});
+    if(!nodes.has(id))nodes.set(id,{id,value:'',checked:false,hidden:false,disabled:false,textContent:'',style:{setProperty(k,v){this[k]=v;}},events:{},dataset:{},children:[],classList:{toggle(){}},
+      addEventListener(n,fn){this.events[n]=fn;},replaceChildren(){this.children=[];},append(...a){this.children.push(...a);},prepend(...a){this.children.unshift(...a);},click(){this.events.click?.();},focus(){},scrollIntoView(){this.defilement=true;},setAttribute(k,v){this[k]=String(v);}});
     return nodes.get(id);
   }
   node('modeRediger').checked=true;
@@ -62,7 +62,15 @@ function navigateur({refus=false,search='?mode=corriger',connecte=true,abonnemen
       return {ok:true,json:async()=>({url:'https://checkout.stripe.com/c/pay/fixture'})};
     if(['synchroniser','retrouver_abonnement'].includes(body?.action))
       return {ok:true,json:async()=>({...state,actif:true,formule:'pro'})};
-    const data=url.includes('configuration')?{abonnementsOuverts:true,essai:essai?{jours:8,reponses:5}:null,formules:{portalis:{nom:'ExoDroit IA',prix:800,recharges:{}},classique:{nom:'Classique',prix:1200,recharges:{}},pro:{nom:'Pro',prix:1800,recharges:{}}}}:url==='/api/create-checkout'?{termine:true,etat:{...state,formule:'pro'}}:body?{reponse:'Une correction complète.\n\n## Estimation indicative · 14/20',etat:{...state,restant:59}}:state;
+    const config=require('../api/_portalis-config').configurationPublique();
+    const apresChangement={...state,formule:'pro'};
+    if(state.unite==='jetons'){
+      apresChangement.quota=config.formules.pro.jetonsMensuels;
+      apresChangement.restant=apresChangement.quota-state.utilise;
+    }
+    const data=url.includes('configuration')?{...config,essai:essai?config.essai:null}
+      :url==='/api/create-checkout'?{termine:true,etat:apresChangement}
+      :body?{reponse:'Une correction complète.\n\n## Estimation indicative · 14/20',etat:{...state,restant:59}}:state;
     return {ok:true,json:async()=>data};
   }});
   return {node,posts,destinations,historique,avancer,choisirExercice,echouerProchainImport:()=>{echecImport=true;},deconnecter:()=>changementSession('SIGNED_OUT',null)};
@@ -176,6 +184,8 @@ test('un visiteur peut découvrir les deux modes avant connexion sans lancer de 
 test('un abonné voit les 10 euros de différence avant de payer et retrouve ses 53 réponses en Élite',async()=>{
   const {node,posts}=navigateur({search:'',abonnement:{actif:true,formule:'portalis',restant:53,utilise:17,recharges:0,renouvellement:'2026-12-07T08:41:45Z'}});await attendre();
   assert.equal(node('quota').textContent,'Il te reste 53 réponses dans ton abonnement et 0 réponse dans tes recharges.');
+  assert.equal(node('jaugeJetons').hidden,true);
+  assert.equal(node('soldeRecharge').hidden,true);
   assert.equal(node('choisir-portalis').disabled,true);assert.equal(node('choisir-pro').textContent,'Passer à Élite');
   node('choisir-pro').events.click();
   assert.match(node('choixDetail').textContent,/10,00.*période en cours/);assert.match(node('choixDetail').textContent,/18,00.*par mois/);
@@ -185,6 +195,40 @@ test('un abonné voit les 10 euros de différence avant de payer et retrouve ses
   assert.match(node('quota').textContent,/53 réponses/);assert.equal(node('choisir-pro').disabled,true);assert.equal(node('payer').disabled,true);
   assert.equal(node('choixDetail').textContent,'18,00 € par mois');
   assert.equal(node('paiementMessage').textContent,'Ta nouvelle formule est disponible.');
+});
+test('le compteur en jetons affiche le solde du mois et les recharges séparément, même après un changement de formule',async()=>{
+  const abonnement={actif:true,formule:'classique',unite:'jetons',quota:3500000,utilise:1200000,restant:2300000,
+    recharges:7,renouvellement:'2027-02-03T15:30:00Z'};
+  const {node,deconnecter}=navigateur({search:'',abonnement});await attendre();
+  const jauge=node('jaugeJetons');
+  assert.equal(jauge.hidden,false);
+  assert.equal(jauge['aria-valuenow'],'2300000');
+  assert.equal(jauge['aria-valuemax'],'3500000');
+  assert.equal(jauge.textContent,'65,7 %');
+  assert.match(jauge['aria-valuetext'],/2\s300\s000 jetons/);
+  assert.match(node('quota').textContent,/2\s300\s000 jetons sur 3\s500\s000/);
+  assert.match(node('soldeRecharge').textContent,/7 réponses/);
+  assert.match(node('renouvellement').textContent,/3 février 2027/);
+  node('choisir-pro').events.click();
+  assert.match(node('choixCompte').textContent,/3\s800\s000 jetons/);
+  node('conditions').checked=true;
+  node('payer').click();await attendre();
+  assert.equal(jauge['aria-valuenow'],'3800000');
+  assert.equal(jauge['aria-valuemax'],'5000000');
+  assert.equal(jauge.textContent,'76 %');
+  assert.match(node('soldeRecharge').textContent,/7 réponses/);
+  deconnecter();await new Promise(r=>setTimeout(r,5));
+  assert.equal(jauge.hidden,true);
+  assert.equal(node('soldeRecharge').hidden,true);
+});
+test('le dernier jeton reste visible et les réponses achetées permettent de continuer à zéro',async()=>{
+  for(const [restant,recharges,desactive] of [[1,0,false],[0,7,false],[0,0,true]]){
+    const abonnement={actif:true,formule:'portalis',unite:'jetons',quota:2500000,restant,recharges};
+    const {node}=navigateur({search:'',abonnement});await attendre();
+    assert.equal(node('jaugeJetons').textContent,restant?'< 0,1 %':'0 %');
+    assert.equal(node('champs').disabled,desactive);
+    if(restant)assert.match(node('quota').textContent,/1 jeton sur/);
+  }
 });
 
 test('les liens de l’accueil préparent la carte pour la bonne formule après la connexion',async()=>{

@@ -117,14 +117,14 @@ async function crediterFacture(stripe,invoice,subscription) {
   const subscriptionId=id(facture.parent?.subscription_details?.subscription||facture.subscription);
   if (!subscriptionId) return false;
   const current=subscription||await synchroniser(stripe,subscriptionId);
-  if (!current || facture.status!=='paid'||facture.currency!=='eur') return false;
+  if (current?.status!=='active'||facture.status!=='paid'||facture.currency!=='eur') return false;
   if (subscriptionId!==current.id) return false;
   const plan=FORMULES[current.metadata.formule];
   // Une facture de prorata ou de régularisation n'ouvre pas une seconde période.
   if (!['subscription_create','subscription_cycle'].includes(facture.billing_reason)) return true;
   if (current.metadata.essai===ESSAI.version && facture.billing_reason==='subscription_create'
       && facture.amount_paid===0 && facture.total===0) return true;
-  if (current.metadata.essai===ESSAI.version && (current.status!=='active'||facture.amount_paid<=0)) return true;
+  if (current.metadata.essai===ESSAI.version && facture.amount_paid<=0) return true;
   const remise=(facture.total_discount_amounts||[]).reduce((total,discount)=>total+(discount.amount||0),0);
   if (!plan.prix || facture.amount_paid+remise<plan.prix) throw new Error('facture_portalis_montant');
   const line=facture.lines.data.find(l=>l.period && l.amount>=plan.prix);

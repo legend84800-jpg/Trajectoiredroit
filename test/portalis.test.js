@@ -167,6 +167,56 @@ test('ExoDroit IA examine les sources privées pendant la rédaction et débite 
     assert.deepEqual(ordre,['réserver','rédaction','contrôles','terminer']);
   });
 });
+test('une demande en jetons réserve un plafond et débite une seule fois les mesures réelles, cache compris',async()=>{
+  const appels=[];
+  const etat={actif:true,unite:'jetons',formule:'portalis',restant:2500000,recharges:0};
+  let copie;
+  const rpc=async(nom,args)=>{
+    appels.push(nom);
+    if(nom==='portalis_etat')return etat;
+    if(nom==='portalis_reserver'){
+      assert.equal(args.p_jetons,44000);
+      return copie?{code:'deja_terminee',reponse:copie}:{code:'reservee',formule:'portalis',jetonsDisponibles:etat.restant,recharges:0};
+    }
+    if(nom==='portalis_terminer'){
+      assert.equal(args.p_entree,1800);
+      assert.equal(args.p_sortie,200);
+      etat.restant-=args.p_entree+args.p_sortie;
+      copie=args.p_reponse;
+      return true;
+    }
+    assert.fail(nom);
+  };
+  const generation=charger('api/_portalis-generation.js',{'./_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc}},
+    {fetch:async url=>({ok:true,json:async()=>url.endsWith('count_tokens')?{input_tokens:2000}:{
+      stop_reason:'end_turn',content:[{type:'text',text:'Une réponse complète et utile pour cet exercice.'}],
+      usage:{input_tokens:1000,cache_read_input_tokens:500,cache_creation_input_tokens:300,output_tokens:200}
+    }})});
+  const body={exercice:'cas',demandeId:ID,texte:'Un sujet de cas pratique à résoudre en droit civil.'};
+  const premiere=await generation.generer(body,USER);
+  const reprise=await generation.generer(body,USER);
+  assert.equal(reprise.reponse,premiere.reponse);
+  assert.equal(reprise.etat.restant,2498000);
+  assert.equal(appels.filter(n=>n==='portalis_terminer').length,1);
+});
+test('une demande dont la lecture dépasse le solde rend la réservation avant tout appel de rédaction',async()=>{
+  const appels=[];
+  const rpc=async nom=>{
+    appels.push(nom);
+    if(nom==='portalis_etat')return {actif:true,formule:'classique',unite:'jetons',restant:500,recharges:0};
+    if(nom==='portalis_reserver')return {code:'reservee',formule:'classique',jetonsDisponibles:500,recharges:0};
+    return true;
+  };
+  const generation=charger('api/_portalis-generation.js',{'./_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc}},
+    {fetch:async url=>{
+      assert.ok(url.endsWith('count_tokens'));
+      return {ok:true,json:async()=>({input_tokens:800})};
+    }});
+  await assert.rejects(generation.generer({exercice:'cas',demandeId:ID,texte:'Un sujet de cas pratique à résoudre en droit civil.'},USER),
+    {code:'quota_insuffisant',status:409});
+  assert.equal(appels.filter(n=>n==='portalis_echouer').length,1);
+  assert.ok(!appels.includes('portalis_terminer'));
+});
 test('une réponse tronquée restitue la réservation et ne se termine jamais',async()=>{
   const calls=[];
   const generation=charger('api/_portalis-generation.js',{'./_portalis-store':{...require('../api/_portalis-store'),documents:async()=>[],rpc:async(name)=>{
@@ -316,8 +366,11 @@ test('les limites portent sur le texte brut et conservent les frontières des pa
   assert.ok(result.messages[0].content.length>30000);assert.match(result.messages[0].content,/<page numero="3">\n\n<\/page>/);
   doc.texte+='x';await assert.rejects(generation.preparer(body,USER),{code:'caracteres'});
   const config=require('../api/_portalis-config');
-  assert.equal(config.LIMITES.reponses,60);assert.equal(config.LIMITES.pages,10);assert.equal(config.LIMITES.caracteres,40000);assert.equal(config.LIMITES.jetonsEntree,20000);
+  assert.equal(config.LIMITES.pages,10);assert.equal(config.LIMITES.caracteres,40000);assert.equal(config.LIMITES.jetonsEntree,20000);
   assert.deepEqual(Object.values(config.FORMULES).map(p=>p.prix),[800,1200,1800]);
+  const publicConfig=config.configurationPublique();
+  assert.equal(publicConfig.limites.reponses,undefined);
+  assert.deepEqual(Object.values(publicConfig.formules).map(p=>p.jetonsMensuels),[2500000,3500000,5000000]);
   assert.equal(JSON.parse(lire('vercel.json')).functions['api/generer.js'].maxDuration,800);
 });
 test('la borne de 20 000 jetons et les comptes non entiers sont vérifiés avant réservation',async t=>{
@@ -344,11 +397,14 @@ test('seule une facture de période payée ouvre le quota, les proratas sont ign
   const calls=[];const config=require('../api/_portalis-config');
   const billing=charger('api/_portalis-billing.js',{'./_portalis-store':{...require('../api/_portalis-store'),rpc:async(name,args)=>calls.push({name,args})},
     './_portalis-config':{...config,FORMULES:{portalis:{prix:900,recharges:{20:300}}}}});
-  const subscription={id:'sub_fixture',metadata:{portalis:'abonnement',supabase_user_id:USER,formule:'portalis'}};
+  const subscription={id:'sub_fixture',status:'active',metadata:{portalis:'abonnement',supabase_user_id:USER,formule:'portalis'}};
   let invoice={id:'in_fixture',subscription:'sub_fixture',status:'open',currency:'eur',billing_reason:'subscription_cycle',amount_paid:900,lines:{data:[{amount:900,period:{start:100,end:200}}]}};
   const stripe={invoices:{retrieve:async()=>invoice}};
   assert.equal(await billing.crediterFacture(stripe,invoice,subscription),false);assert.equal(calls.length,0);
-  invoice={...invoice,status:'paid'};await billing.crediterFacture(stripe,invoice,subscription);
+  invoice={...invoice,status:'paid'};
+  assert.equal(await billing.crediterFacture(stripe,invoice,{...subscription,status:'past_due'}),false);
+  assert.equal(calls.length,0);
+  await billing.crediterFacture(stripe,invoice,subscription);
   assert.equal(calls[0].name,'portalis_crediter_periode');assert.equal(calls[0].args.p_facture,'in_fixture');
   invoice={...invoice,billing_reason:'subscription_update'};await billing.crediterFacture(stripe,invoice,subscription);assert.equal(calls.length,1);
 });

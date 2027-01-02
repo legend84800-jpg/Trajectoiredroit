@@ -240,6 +240,7 @@
   const exercices=[...document.querySelectorAll('input[name="exercice"]')];
   const exerciceCourant=()=>exercices.find(choix=>choix.checked);
   const compterReponses=n=>`${n} réponse${n>1?'s':''}`;
+  const compterJetons=n=>`${n.toLocaleString('fr-FR')} jeton${n>1?'s':''}`;
   const modes={rediger:'modeRediger',corriger:'modeCorriger','creer-fiche':'modeFiche','creer-sujets':'modeSujets'};
   const modeCourant=()=>Object.keys(modes).find(mode=>$(modes[mode]).checked)||'rediger';
   const exerciceDemande=()=>{
@@ -262,7 +263,37 @@
     }finally{clearTimeout(timer);controllers.delete(controller);}
   }
   const essaiDisponible=()=>!!config?.essai && !state?.actif && (!session||state?.essaiPossible===true) && !codeEnqueteActif();
-  const peutGenerer=()=>state?.actif && (!state.essai||state.restant>0);
+  const peutGenerer=()=>state?.actif && (state.restant>0||(!state.essai&&state.recharges>0));
+  function afficherSolde(){
+    const jauge=$('jaugeJetons'),recharge=$('soldeRecharge'),quota=$('quota');
+    const enJetons=state?.actif&&state.unite==='jetons'&&!compteurEnAttente;
+    jauge.hidden=!enJetons;
+    recharge.hidden=!enJetons;
+    if(!state?.formule)return;
+    if(compteurEnAttente){
+      quota.textContent='Le compteur doit être actualisé. Recharge la page pour le vérifier.';
+    }else if(!state.actif){
+      quota.textContent='Abonnement inactif';
+    }else if(state.essai){
+      quota.textContent=state.restant?`Il te reste ${compterReponses(state.restant)} sur 5.`:'Tes 5 réponses gratuites ont été utilisées.';
+    }else if(enJetons){
+      const {restant,quota:total}=state;
+      const proportion=100*restant/total;
+      const pourcentage=proportion>0&&proportion<0.1?'< 0,1 %'
+        :proportion>99.9&&proportion<100?'> 99,9 %'
+        :`${proportion.toLocaleString('fr-FR',{maximumFractionDigits:1})} %`;
+      jauge.style.setProperty('--solde',`${proportion}%`);
+      jauge.textContent=pourcentage;
+      jauge.setAttribute('aria-valuemax',total);
+      jauge.setAttribute('aria-valuenow',restant);
+      quota.textContent=`Il te reste ${compterJetons(restant)} sur ${total.toLocaleString('fr-FR')} ce mois-ci.`;
+      const pourcentageLu=pourcentage.replace('<','moins de').replace('>','plus de');
+      jauge.setAttribute('aria-valuetext',`${quota.textContent} Il reste ${pourcentageLu} du total.`);
+      recharge.textContent=state.recharges?`Tu as aussi ${compterReponses(state.recharges)} en recharge.`:'Tu n’as pas de recharge.';
+    }else{
+      quota.textContent=`Il te reste ${compterReponses(state.restant)} dans ton abonnement et ${compterReponses(state.recharges)} dans tes recharges.`;
+    }
+  }
   function renderState(){
     const actif=!!state?.actif;
     const essai=essaiDisponible();
@@ -277,6 +308,7 @@
     connexion.textContent=paiementEnRetour?'Activer mon abonnement':'Me connecter';
     $('retrouverAbonnement').hidden=!session||!state||actif||state.statut==='impaye'||!!carteEnRetour||!!state.commandeEnCours;
     $('abonnement').hidden=!state?.formule;
+    afficherSolde();
     $('champs').disabled=!peutGenerer()||working||importing;
     $('choixMode').disabled=working||importing;
     $('choixExercices').disabled=working||importing;
@@ -288,6 +320,7 @@
       actif?'Ton espace est prêt. Choisis ce que tu veux préparer.':
       state?.statut==='impaye'?'Ton paiement doit être régularisé. Ouvre la gestion de ton abonnement.':'Choisis une formule pour commencer à travailler ton exercice.';
     if(enEssai&&!state.restant)$('etat').textContent=state.resilieFin?'Tu as utilisé tes 5 réponses gratuites.':'Tu as utilisé tes 5 réponses gratuites. Tu pourras continuer dès le premier paiement.';
+    if(actif&&!enEssai&&!peutGenerer())$('etat').textContent=state.unite==='jetons'?'Tu as utilisé tous tes jetons du mois. Tu peux ajouter une recharge.':'Tu as utilisé toutes tes réponses du mois. Tu peux ajouter une recharge.';
     if(state?.commandeEnCours)$('etat').textContent='Ton abonnement est en cours de vérification. Actualise ton espace dans un instant.';
     if(!actif&&['essai','actif'].includes(state?.statut))$('etat').textContent='Ton paiement est en cours de vérification. Actualise ton espace dans un instant.';
     if(carteEnRetour&&!session)$('etat').textContent='Connecte-toi pour confirmer ton abonnement.';
@@ -301,12 +334,10 @@
     if(state?.formule){
       const plan=config?.formules?.[state.formule];
       $('formuleActive').textContent=nomsFormules[state.formule]||'ExoDroit IA';
-      $('quota').textContent=compteurEnAttente?'Le compteur doit être actualisé. Recharge la page pour le vérifier.':actif?`Il te reste ${compterReponses(state.restant)} dans ton abonnement et ${compterReponses(state.recharges)} dans tes recharges.`:'Abonnement inactif';
       const date=state.renouvellement?new Date(state.renouvellement).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
       $('renouvellement').textContent=date?(state.resilieFin?'Accès jusqu’au ':'Prochain renouvellement le ')+date:'';
       if(enEssai){
         $('formuleActive').textContent=`Essai gratuit · ${nomsFormules[state.formule]}`;
-        $('quota').textContent=state.restant?`Il te reste ${compterReponses(state.restant)} sur 5.`:'Tes 5 réponses gratuites ont été utilisées.';
         const fin=dateEssai(state.renouvellement);
         $('renouvellement').textContent=state.resilieFin?`Accès jusqu’au ${fin} · Aucun paiement prévu`:`Premier paiement de ${tarifMensuel(plan?.prix)} prévu le ${fin} (heure de Paris).`;
       }
@@ -346,7 +377,10 @@
     const difference=plan.prix-active.prix;
     const date=state?.renouvellement?new Date(state.renouvellement).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
     $('choixDetail').textContent=difference>0?`${euros(difference)} à payer pour la période en cours. La formule coûte ensuite ${euros(plan.prix)} par mois.`:`${euros(plan.prix)} par mois`;
-    $('choixCompte').textContent=difference>0?`Tes réponses restantes sont conservées. ${state.resilieFin?'Ton accès se termine toujours le ': 'Ton prochain renouvellement reste fixé au '}${date}.`:difference===0?'Cette formule est déjà active sur ton compte.':'Contacte Julien pour passer à une formule moins chère.';
+    const solde=state.unite==='jetons'&&difference>0
+      ?`Après paiement, il te restera ${compterJetons(plan.jetonsMensuels-state.utilise)} ce mois-ci. Tu gardes tes recharges.`
+      :'Tes réponses restantes sont conservées.';
+    $('choixCompte').textContent=difference>0?`${solde} ${state.resilieFin?'Ton accès se termine toujours le ': 'Ton prochain renouvellement reste fixé au '}${date}.`:difference===0?'Cette formule est déjà active sur ton compte.':'Contacte Julien pour passer à une formule moins chère.';
     $('payer').textContent=difference>0?`Payer ${euros(difference)} et changer de formule`:'Continuer vers le paiement';
     $('payer').disabled=!config.abonnementsOuverts||!plan.prix||difference<=0||!!boutonPaiement;
     if(scroll){
@@ -817,7 +851,7 @@
     try{
       const result=await api('/api/generer',{...demande,demandeId:id});
       if(current!==epoch)return;clearPending();if(result.etat)state=result.etat;compteurEnAttente=!result.etat;renderAnswer(result.reponse);
-      message('travailMessage',state.essai?'Ta réponse est prête.':'Ta réponse est prête. Un crédit a été utilisé.');
+      message('travailMessage','Ta réponse est prête.');
     }catch(error){
       if(current!==epoch)return;
       if(!error.code){message('travailMessage','La connexion a été interrompue. Recherche de ta réponse…');await recover(id,current);}

@@ -25,9 +25,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/portalis.css?v=b6d24ac7">
+  <link rel="stylesheet" href="assets/portalis.css?v=f7b0df41">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="assets/js/portalis.js?v=c561d44d" defer></script>
+  <script src="assets/js/portalis.js?v=eafb5a0e" defer></script>
   <script src="assets/js/portalis-achat.js?v=6e382f20" defer></script>
   <link rel="stylesheet" href="assets/exodroit-apercus.css?v=45b1caf0">
 </head>
@@ -182,7 +182,15 @@
       <p id="etat" class="workspace-state" role="status">Choisis une formule pour commencer. Si tu es déjà abonné, connecte-toi à ton espace.</p>
       <button id="retrouverAbonnement" type="button" class="text-button" hidden>Retrouver mon abonnement</button>
       <div id="abonnement" class="subscription" hidden>
-        <div><strong id="formuleActive"></strong><p id="quota"></p><p id="renouvellement"></p></div>
+        <div class="solde-abonnement">
+          <span id="jaugeJetons" class="jauge-jetons" role="meter" aria-label="Jetons disponibles ce mois-ci" aria-valuemin="0" hidden></span>
+          <div>
+            <strong id="formuleActive"></strong>
+            <p id="quota" role="status"></p>
+            <p id="soldeRecharge" hidden></p>
+            <p id="renouvellement"></p>
+          </div>
+        </div>
         <div class="gestion-liens">
           <button id="gerer" class="text-button" type="button">Gérer mon abonnement</button>
           <a id="resilierLien" href="#resilier" data-gestion="resilier">Résilier mon abonnement</a>
@@ -271,9 +279,15 @@
       <details><summary>Comment ExoDroit IA prépare-t-il mon corrigé ?</summary><p>ExoDroit IA suit les méthodes de correction de Trajectoire Droit, adaptées à chaque exercice. Pour un cas pratique, il explique la règle applicable puis l’applique aux faits. Le commentaire d’arrêt part du raisonnement du juge pour en analyser les conséquences.</p></details>
       <details><summary>Qu’est-ce qui change entre les formules ?</summary><p>Le niveau d’intelligence augmente d’une formule à l’autre. Les trois formules donnent accès aux mêmes exercices et acceptent les mêmes volumes de documents.</p></details>
       <details><summary>Que se passe-t-il après ma cinquième réponse gratuite ?</summary><p>Ton essai dure 8 jours. Si tu utilises tes 5 réponses avant la fin, tu attends le premier paiement pour envoyer une nouvelle demande. La date du premier paiement reste la même.</p></details>
-      <details><summary>Quand mes réponses se renouvellent-elles ?</summary><p>Elles se renouvellent au début de chaque nouvelle période mensuelle payée. Les réponses mensuelles inutilisées ne sont pas reportées. Les recharges restent séparées et sont utilisées après les réponses incluses.</p></details>
-      <details><summary>Comment passer à Expert ou à Élite ?</summary><p>Choisis ta nouvelle formule après t’être connecté. Le récapitulatif affiche la différence à payer pour la période en cours.</p><p>Tu gardes tes réponses restantes et ta date de renouvellement. Ton abonnement se renouvelle ensuite au prix de la nouvelle formule.</p></details>
-      <details><summary>Que se passe-t-il si une réponse échoue ?</summary><p>Le crédit réservé est restitué si la réponse ne se termine pas. Si ta connexion coupe après la génération, ton espace peut récupérer la réponse pendant 24 heures.</p></details>
+      <details>
+        <summary>Quand mon compteur passe-t-il aux jetons ?</summary>
+        <p>Un jeton est un petit morceau de texte. Pour chaque réponse, ExoDroit IA compte les jetons qu’il lit et ceux qu’il produit.</p>
+        <p>Si tu es déjà abonné, tu gardes tes réponses jusqu’à la fin du mois payé. Tu passes aux jetons au prochain renouvellement payé.</p>
+        <p>Si tu t’abonnes pour la première fois, regarde quand commence ton premier mois payé. S’il commence à partir du <strong>10 janvier 2027 à minuit, heure de Bogotá</strong>, tu reçois des jetons dès le premier mois. S’il commence avant, tu as des réponses jusqu’au premier renouvellement payé.</p>
+        <p>À la fin de ton mois payé, les jetons ou les réponses du mois expirent. Tu gardes les réponses de tes recharges avec ta formule active. <a href="cgu.html#exodroit">Voir le nombre de jetons par formule</a></p>
+      </details>
+      <details><summary>Comment passer à Expert ou à Élite ?</summary><p>Choisis ta nouvelle formule après t’être connecté. Le récapitulatif affiche la différence à payer pour la période en cours.</p><p>Tu gardes ta date de renouvellement et tes recharges. Si ton compteur indique des réponses, tu gardes tes réponses restantes. Si ton compteur indique des jetons, le site déduit les jetons déjà utilisés du total de ta nouvelle formule.</p></details>
+      <details><summary>Que se passe-t-il si la réponse s’interrompt ?</summary><p>Si ExoDroit IA ne termine pas ta réponse, tu retrouves le solde que tu avais avant l’envoi.</p><p>Si ta connexion coupe après l’enregistrement, tu peux retrouver ta réponse dans ton espace pendant 24 heures. Le site débite ton solde une seule fois.</p></details>
       <details><summary>Puis-je importer plusieurs documents ?</summary><p>Oui. Tu peux joindre jusqu’à 4 PDF de 10 Mo chacun. Ta demande peut contenir au total 10 pages et 40 000 caractères, espaces compris.</p><p>ExoDroit IA additionne les pages de tes PDF et celles du texte que tu colles. Pour le texte du sujet et de ta copie, chaque tranche de 4 000 caractères entamée compte pour une page. Ta consigne compte uniquement dans les 40 000 caractères.</p><p>Par exemple, ton PDF fait 8 pages et contient 32 000 caractères. Si tu laisses la consigne vide, tu peux encore coller 8 000 caractères, soit 2 pages.</p><p>Chaque PDF doit s’ouvrir sans mot de passe. ExoDroit IA accepte aussi les PDF scannés, car il reconnaît les mots sur les images.</p><p>Le texte importé expire après une heure. Pour joindre à nouveau ce PDF, il faut cliquer sur « Remplacer le PDF » à côté du fichier, puis sélectionner le fichier.</p></details>
       <details><summary>Comment résilier ?</summary><p>Ouvre <a href="#resilier" data-gestion="resilier">Résilier mon abonnement</a>. Vérifie les informations de ton contrat, puis confirme.</p><p>Si tu résilies avant la fin de l’essai, tu paies 0 €. Tu gardes tes réponses gratuites jusqu’à la date indiquée dans ton espace. Après le premier paiement, tu gardes l’accès jusqu’à la fin du mois payé.</p></details>
     </section>

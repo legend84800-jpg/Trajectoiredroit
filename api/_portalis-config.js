@@ -1,9 +1,9 @@
-const LIMITES = Object.freeze({ reponses: 60, documents: 4, caracteres: 40000, pages: 10, jetonsEleve: 50000, octetsPDF: 10 * 1024 * 1024, jetonsEntree: 20000, jetonsEntreeTotal: 300000, jetonsEntreeCorrection: 40000, jetonsEntreeRelecture: 40000, jetonsEntreeRelectureProjet: 80000 });
+const LIMITES = Object.freeze({ documents: 4, caracteres: 40000, pages: 10, jetonsEleve: 50000, octetsPDF: 10 * 1024 * 1024, jetonsEntree: 20000, jetonsEntreeTotal: 300000, jetonsEntreeCorrection: 40000, jetonsEntreeRelecture: 40000, jetonsEntreeRelectureProjet: 80000 });
 // Tarifs mensuels choisis par Julien, exprimés en centimes.
 const FORMULES = Object.freeze({
-  portalis: Object.freeze({ nom: "ExoDroit IA Classique", effort: "medium", prix: 800, recharges: {20:300,60:800} }),
-  classique: Object.freeze({ nom: "ExoDroit IA Expert", effort: "medium", prix: 1200, recharges: {20:400,60:1100} }),
-  pro: Object.freeze({ nom: "ExoDroit IA Élite", effort: "high", prix: 1800, recharges: {20:600,60:1600} }),
+  portalis: Object.freeze({ nom: "ExoDroit IA Classique", effort: "medium", prix: 800, jetonsMensuels: 2500000, recharges: {20:300,60:800} }),
+  classique: Object.freeze({ nom: "ExoDroit IA Expert", effort: "medium", prix: 1200, jetonsMensuels: 3500000, recharges: {20:400,60:1100} }),
+  pro: Object.freeze({ nom: "ExoDroit IA Élite", effort: "high", prix: 1800, jetonsMensuels: 5000000, recharges: {20:600,60:1600} }),
 });
 const ABONNEMENTS_OUVERTS = true;
 const ESSAI = Object.freeze({ jours:8, reponses:5, version:'8j5' });
@@ -23,7 +23,7 @@ function budgetSortie(exercice,formule,mode='rediger') {
 }
 function configurationPublique() {
   return {abonnementsOuverts:ABONNEMENTS_OUVERTS,essai:ABONNEMENTS_OUVERTS ? {jours:ESSAI.jours,reponses:ESSAI.reponses} : null,
-    limites:{jetonsEleve:LIMITES.jetonsEleve,jetonsEntreeTotal:LIMITES.jetonsEntreeTotal,documents:LIMITES.documents,reponses:LIMITES.reponses,caracteres:LIMITES.caracteres,pages:LIMITES.pages,octetsPDF:LIMITES.octetsPDF},
-    formules:Object.fromEntries(Object.entries(FORMULES).map(([code,p])=>[code,{nom:p.nom,prix:p.prix,recharges:p.recharges}]))};
+    limites:{jetonsEleve:LIMITES.jetonsEleve,jetonsEntreeTotal:LIMITES.jetonsEntreeTotal,documents:LIMITES.documents,caracteres:LIMITES.caracteres,pages:LIMITES.pages,octetsPDF:LIMITES.octetsPDF},
+    formules:Object.fromEntries(Object.entries(FORMULES).map(([code,p])=>[code,{nom:p.nom,prix:p.prix,jetonsMensuels:p.jetonsMensuels,recharges:p.recharges}]))};
 }
 module.exports = { ABONNEMENTS_OUVERTS, ESSAI, LIMITES, FORMULES, MODELE, UUID, EXERCICES_CREATION, formuleValide, budgetSortie, configurationPublique };

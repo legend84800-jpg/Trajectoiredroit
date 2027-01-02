@@ -239,13 +239,21 @@ async function generer(body,user) {
     if(dossier.input_tokens>LIMITES.jetonsEleve)throw tropLong();
   }
   if(compte.input_tokens>limiteEntree)throw tropLong();
-  const reservation=await rpc('portalis_reserver',{p_user:user,p_id:body.demandeId,p_empreinte:preparation.empreinte});
+  const demande={p_user:user,p_id:body.demandeId,p_empreinte:preparation.empreinte};
+  if(state.unite==='jetons'){
+    demande.p_jetons=compte.input_tokens+budgetSortie(body.exercice,state.formule,preparation.mode);
+  }
+  const reservation=await rpc('portalis_reserver',demande);
   if (reservation.code==='deja_terminee') return {reponse:reservation.reponse,etat:await rpc('portalis_etat',{p_user:user})};
+  if(reservation.code==='quota_epuise'&&state.unite==='jetons')
+    throw new ErreurPortalis('quota_epuise','Tu as utilisé tous tes jetons du mois. Tu peux ajouter une recharge.',409);
   const messages={en_cours:'Une réponse est déjà en cours. Attends sa fin.',quota_epuise:'Tes réponses sont utilisées. Tu peux ajouter une recharge.',essai_epuise:'Tu as utilisé tes 5 réponses gratuites.',pause_temporaire:'Plusieurs demandes ont échoué. Réessaie dans une heure.',demande_expiree:'Cette demande a expiré. Relance-la avec un nouvel identifiant.',abonnement_requis:'Ton abonnement doit être actif.',demande_invalide:'Cet identifiant de demande est déjà utilisé.'};
   if (reservation.code!=='reservee') throw new ErreurPortalis(reservation.code,messages[reservation.code]||'La demande ne peut pas être traitée.',409);
   const garde=maintenirReservation(()=>rpc('portalis_prolonger_relecture',{p_user:user,p_id:body.demandeId}),{
     signaler:()=>console.error('Portalis réservation à prolonger',{demandeId:body.demandeId})});
-  let etape='redaction',totalEntree=0,premiereRedaction=true;
+  let etape='redaction',totalEntree=0,estimationReprises=0,premiereRedaction=true;
+  const soldeInsuffisant=()=>new ErreurPortalis('quota_insuffisant',
+    `Il te reste ${reservation.jetonsDisponibles.toLocaleString('fr-FR')} jetons. Raccourcis ta demande ou ajoute une recharge.`,409);
   const mesures=new WeakMap();
   const appeler=async(endpoint,payload,timeout)=>{
     garde.verifier();
@@ -277,6 +285,7 @@ async function generer(body,user) {
     const resultat=await executer(endpoint,payload,timeout,()=>{
       // Si le flux a été interrompu, conserver le coût estimé de la tentative.
       totalEntree=verifierEntree(estimation,totalEntree);
+      estimationReprises+=estimation;
       verifierEntree(estimation,totalEntree);
     });
     if(resultat?.stop_reason==='model_context_window_exceeded')throw tropLong('contexte_modele');
@@ -295,6 +304,8 @@ async function generer(body,user) {
   };
   const tracer=()=>console.log?.('Portalis étape',{demandeId:body.demandeId,exercice:body.exercice,mode:preparation.mode,formule:reservation.formule,etape,dureeMs:Date.now()-debut});
   try {
+    if(reservation.jetonsDisponibles!=null&&!reservation.recharges&&compte.input_tokens>=reservation.jetonsDisponibles)
+      throw soldeInsuffisant();
     tracer();
     let decisions=[],usageRecherche={input_tokens:0,output_tokens:0};
     if(preparation.arrets.length){
@@ -412,10 +423,15 @@ async function generer(body,user) {
     for(const cle of ['input_tokens','output_tokens'])resultat.usage[cle]+=controle.usage[cle];
     if(corriger)correctionCopie.verifierCitations(reponse,preparation.sourcesCopie);
     // Certaines étapes renvoient leur propre bilan. Ne jamais additionner deux fois un même appel.
-    totalEntree=verifierEntree(Math.max(totalEntree,resultat.usage.input_tokens));
+    verifierEntree(Math.max(totalEntree,resultat.usage.input_tokens));
+    // Les estimations des flux interrompus servent au plafond technique. Le débit porte sur les mesures reçues.
+    const entree=verifierEntree(Math.max(totalEntree-estimationReprises,resultat.usage.input_tokens));
+    const sortie=resultat.usage.output_tokens;
     garde.verifier();await garde.arreter();etape='enregistrement';tracer();
     const termine=await rpc('portalis_terminer',{p_user:user,p_id:body.demandeId,p_reponse:reponse,
-      p_entree:totalEntree,p_sortie:resultat.usage.output_tokens});
+      p_entree:entree,p_sortie:sortie});
+    if (!termine&&reservation.jetonsDisponibles!=null&&entree+sortie>reservation.jetonsDisponibles)
+      throw soldeInsuffisant();
     if (!termine) throw new Error('reservation_expiree');
     if(controle.comparaison)console.log?.('Portalis relecture cas',{...controle.comparaison,formule:reservation.formule});
     let etat=null;

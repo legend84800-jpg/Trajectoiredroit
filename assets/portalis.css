@@ -338,3 +338,30 @@
 .answer-copy hr { margin: 24px 0; border: 0; border-top: 1px solid var(--line); }
 .answer-copy table { display: block; max-width: 100%; margin: 16px 0; overflow-x: auto; border-collapse: collapse; }
 .answer-copy th, .answer-copy td { padding: 8px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+
+.solde-abonnement {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.jauge-jetons {
+  display: grid;
+  place-items: center;
+  flex: 0 0 76px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--selected) 55%, transparent 56%),
+    conic-gradient(var(--navy) var(--solde), var(--line) 0);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+}
+.subscription #quota { color: var(--ink); }
+@media (max-width: 420px) {
+  .solde-abonnement { gap: 12px; }
+  .jauge-jetons { flex-basis: 64px; font-size: 13px; }
+}
