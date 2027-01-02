@@ -22,34 +22,51 @@
   }
   function filtrer() {
     var retraits = [], barres = [];
+    // Le choix de l’année peut déplacer une carte vers une autre grille.
+    document.querySelectorAll('[data-tjd-cartes-semestres] .catalogue-annees label').forEach(function (label) {
+      if (label.textContent !== annee) return;
+      var radio = document.getElementById(label.htmlFor);
+      if (radio && !radio.checked) radio.click();
+    });
+
+    function toutAfficher() {
+      retraits.forEach(function (bloc) { bloc.style.display = ''; });
+      barres.forEach(function (b) { b.remove(); });
+      document.removeEventListener('change', changerAnnee);
+      var url = new URL(window.location.href);
+      url.searchParams.delete('niveau');
+      window.history.replaceState(window.history.state, '', url);
+    }
+    function changerAnnee(event) {
+      var carte = event.target.closest('.catalogue-annees')?.closest('article[data-niveau]');
+      if (!carte || convient(carte)) return;
+      toutAfficher();
+      window.history.replaceState(window.history.state, '', '#' + carte.id);
+      carte.closest('.catalogue-semestres').scrollIntoView({ block: 'start' });
+    }
+    document.addEventListener('change', changerAnnee);
+
     document.querySelectorAll('[data-tjd-cartes-semestres]').forEach(function (grille) {
       var masques = [];
       Array.prototype.forEach.call(grille.children, function (bloc) {
         var articles = bloc.matches('article') ? [bloc] : Array.prototype.slice.call(bloc.querySelectorAll('article[data-niveau]'));
         if (!articles.length) return;
-        if (!articles.some(convient)) { masques.push(bloc); return; }
-        // Matière vendue pour plusieurs années : on ouvre l'édition de l'année demandée.
-        var label = Array.prototype.find.call(bloc.querySelectorAll('.catalogue-annees label'), function (l) { return l.textContent === annee; });
-        var radio = label && document.getElementById(label.htmlFor);
-        if (radio && !radio.checked) radio.click();
+        if (!articles.some(convient)) masques.push(bloc);
       });
-      // Une grille sans document pour cette année reste entière.
-      if (!masques.length || masques.length === grille.children.length) return;
+      var autresAnnees = grille.getAttribute('data-autres-annees');
+      var vide = masques.length === grille.children.length;
+      if (!masques.length || (vide && !autresAnnees)) return;
       masques.forEach(function (bloc) { bloc.style.display = 'none'; });
       retraits = retraits.concat(masques);
       var barre = document.createElement('p');
       barre.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 18px;font-weight:600';
-      barre.append('Documents de ' + annee);
+      barre.append(vide ? autresAnnees : 'Documents de ' + annee);
       var bouton = document.createElement('button');
       bouton.type = 'button';
       bouton.className = 'btn btn--outline btn--sm';
       bouton.textContent = 'Voir toutes les années';
       bouton.addEventListener('click', function () {
-        retraits.forEach(function (bloc) { bloc.style.display = ''; });
-        barres.forEach(function (b) { b.remove(); });
-        var url = new URL(window.location.href);
-        url.searchParams.delete('niveau');
-        window.history.replaceState(window.history.state, '', url);
+        toutAfficher();
         grille.scrollIntoView({ block: 'start' });
       });
       barre.append(bouton);

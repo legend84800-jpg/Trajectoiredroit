@@ -37,7 +37,9 @@ function projet(t) {
 test('la sortie conserve les pages, ressources et adresses du site et du jeu', (t) => {
   const p = projet(t);
   p.ecrire('.well-known/apple-developer-merchantid-domain-association', 'preuve de test');
+  p.ecrire('produit-template.html');
   const { sortie } = preparerPublication(p.racine);
+  assert.equal(fs.existsSync(path.join(sortie, 'produit-template.html')), false);
   for (const relatif of ['index.html', 'cours.html', 'assets/js/main.js', 'assets/style.css', 'apercus/page.webp', 'jeu/index.html', 'jeu/jeu.js', 'jeu/data/questions.json', 'robots.txt', 'sitemap.xml', 'llms.txt', '.well-known/apple-developer-merchantid-domain-association']) {
     assert.equal(fs.readFileSync(path.join(sortie, relatif), 'utf8'), fs.readFileSync(path.join(p.racine, relatif), 'utf8'), relatif);
   }

@@ -2,10 +2,18 @@
    Regroupe aussi les éditions d'un même support vendu en L1, en L2 et en L3. */
 (function () {
   var SUFFIXE = /\s+(?:\(S([12])\)|S([12]))$/;
+  // La consigne sous le titre ne fait pas partie du nom commun aux éditions.
+  function nomMatiere(titre) {
+    if (!titre.querySelector('.consigne-cas')) return titre.textContent.trim();
+    return titre.firstChild.textContent.trim().replace(/\s+L[123]$/, '');
+  }
+
   // Le titre garde son semestre entre parenthèses, même quand la carte porte aussi les boutons de choix.
   function titrer(carte, titre) {
-    var suffixe = carte.titre.textContent.trim().match(SUFFIXE);
+    var consigne = carte.titre.querySelector('.consigne-cas');
+    var suffixe = carte.titre.textContent.trim().match(SUFFIXE) || nomMatiere(carte.titre).match(SUFFIXE);
     carte.titre.textContent = titre + (suffixe ? ' (S' + (suffixe[1] || suffixe[2]) + ')' : '');
+    if (consigne) carte.titre.append(' ', consigne);
   }
 
   function creerGroupe(cartes, titre, apresChoix) {
@@ -77,6 +85,7 @@
     var groupe = document.createElement('div');
     groupe.className = 'catalogue-semestres';
     cartes[0].article.before(groupe);
+    var anneeGrille = groupe.parentElement.dataset.grilleAnnee;
     cartes.forEach(function (carte) {
       titrer(carte, titre);
       groupe.append(carte.article);
@@ -108,7 +117,9 @@
           var garderFocus = choix.contains(document.activeElement);
           var carte = option.cartes.find(function (c) { return disponibles.has(c.article); });
           if (!carte) return;
+          var grille = groupe.parentElement;
           afficher(disponibles, carte.article);
+          if (garderFocus && groupe.parentElement !== grille) groupe.scrollIntoView({ block: 'start' });
           if (garderFocus) radio.focus({ preventScroll: true });
           if (apresChoix) apresChoix(carte.article);
         });
@@ -147,6 +158,11 @@
       }
       groupe.hidden = !selection;
       var active = cartes.find(function (carte) { return carte.article === selection; });
+      // Sur la page des flashcards, chaque licence a son propre titre et sa propre grille.
+      if (active && anneeGrille) {
+        var grille = document.querySelector('[data-grille-annee="' + active.niveau + '"]');
+        if (grille && groupe.parentElement !== grille) grille.append(groupe);
+      }
       if (active && choix.previousElementSibling !== active.titre) active.titre.after(choix);
       cartes.forEach(function (carte) { carte.article.hidden = carte.article !== selection; });
       function actualiser(rangee) {
@@ -167,7 +183,8 @@
     }
 
     var articles = cartes.map(function (carte) { return carte.article; });
-    afficher(new Set(articles));
+    var initiale = cartes.find(function (carte) { return carte.niveau === anneeGrille; });
+    afficher(new Set(articles), initiale?.article);
     return {
       element: groupe,
       articles: articles,
@@ -181,7 +198,7 @@
     grille.querySelectorAll(':scope > article[data-catalogue-paire]').forEach(function (article) {
       var titre = article.querySelector('.product__title');
       if (!titre || !article.id) return;
-      var libelle = titre.textContent.trim();
+      var libelle = nomMatiere(titre);
       var suffixe = libelle.match(SUFFIXE);
       var semestre = article.dataset.catalogueSemestre || suffixe?.[1] || suffixe?.[2];
       if (semestre !== '1' && semestre !== '2') return;
@@ -220,7 +237,8 @@
         return a.article.hasAttribute('data-catalogue-sur-lien') - b.article.hasAttribute('data-catalogue-sur-lien')
           || (a.niveau + a.semestre).localeCompare(b.niveau + b.semestre);
       });
-      var groupe = creerGroupeAnnees(cartes, cartes[0].article.dataset.catalogueTitre || cartes[0].titre.textContent.trim().replace(SUFFIXE, ''), apresChoix);
+      var titre = cartes[0].article.dataset.catalogueTitre || nomMatiere(cartes[0].titre).replace(SUFFIXE, '');
+      var groupe = creerGroupeAnnees(cartes, titre, apresChoix);
       groupe.articles.forEach(function (article) { groupes.set(article, groupe); });
     });
     return groupes;
