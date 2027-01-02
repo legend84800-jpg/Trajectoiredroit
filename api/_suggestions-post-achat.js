@@ -10,7 +10,6 @@
 // Un pack n'est proposé que s'il ne contient rien de ce que l'étudiant possède
 // déjà : il ne repaie jamais un PDF qu'il a.
 
-const { createHash } = require("node:crypto");
 const PRODUITS = require("./_produits");
 const { selectionner } = require("./_supabase");
 const { recueils } = require("./_corriges-exercices");
@@ -168,19 +167,6 @@ const FAMILLES_PROPOSABLES = new Set([
 
 function proposable(p) {
   return p && !p.suspendu && p.prix > 0 && p.groupe && FAMILLES_PROPOSABLES.has(p.famille);
-}
-
-// Le groupe dépend du premier paiement. Une reconnexion ou un autre appareil
-// conserve le même groupe, sans enregistrer de donnée supplémentaire.
-function groupeCasContrats(premierPaiement) {
-  const debut = Date.parse("2027-01-02T02:45:00Z");
-  if (!premierPaiement || !/^cs_live_/.test(premierPaiement.session_id)
-    || !(premierPaiement.montant > 0) || !(Date.parse(premierPaiement.cree_le) >= debut)
-    || premierPaiement.produit_ids?.length !== 1 || premierPaiement.produit_ids[0] !== "maj-contrats-l2-s1") {
-    return null;
-  }
-  const empreinte = createHash("sha256").update("cas-contrats:" + premierPaiement.session_id).digest();
-  return empreinte[0] % 2 === 0 ? "avec" : "sans";
 }
 
 function detailComplement(id) {
@@ -503,7 +489,6 @@ function attributsObjetPostAchat(complementId, remise, maintenant = Date.now()) 
 }
 
 module.exports = {
-  groupeCasContrats,
   suggererSuiteSemestre,
   suggererComplements,
   CATALOGUE_ANALYSE,

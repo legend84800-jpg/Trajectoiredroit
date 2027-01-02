@@ -6,7 +6,7 @@
 const PRODUITS = require("./_produits");
 const { utilisateurDepuisJWT, selectionner } = require("./_supabase");
 const { construireLiensTelechargement } = require("./_liens-telechargement");
-const { groupeCasContrats, suggererComplements, suggererSuiteSemestre } = require("./_suggestions-post-achat");
+const { suggererComplements, suggererSuiteSemestre } = require("./_suggestions-post-achat");
 const { offresDeduction } = require("./_deduction-pack");
 const { VARIANTES } = require("./_essai-majeures");
 
@@ -155,20 +155,6 @@ module.exports = async (req, res) => {
     console.error("mes-telechargements suggestions indisponibles:", e.message);
   }
 
-  const cas = suggestions.find(s => s.id === "cas-pratique-contrats-l2-s1");
-  let essaiCasContrats = null;
-  if (cas) {
-    // Les commandes sont classées de la plus récente à la plus ancienne.
-    const premierPaiement = lignes.findLast(ligne => /^cs_live_/.test(ligne.session_id) && ligne.montant > 0);
-    const groupe = groupeCasContrats(premierPaiement);
-    const age = Date.now() - Date.parse(premierPaiement?.cree_le);
-    if (groupe && age >= 0 && age < 7 * 24 * 60 * 60 * 1000) {
-      // Retirer la carte habituelle dans les deux groupes pour éviter un doublon.
-      suggestions = suggestions.filter(s => s.id !== cas.id);
-      essaiCasContrats = { groupe, prix: cas.prix };
-    }
-  }
-
   let remise = null;
   const quinzeJours = 15 * 24 * 60 * 60 * 1000;
   const dernier = lignes.find((ligne) => /^cs_live_/.test(ligne.session_id || "")
@@ -217,5 +203,5 @@ module.exports = async (req, res) => {
     console.error("mes-telechargements déduction indisponible:", e.message);
   }
 
-  res.status(200).json({ achats, suggestions, remise, parrainage, deductions, suiteSemestre, essaiCasContrats });
+  res.status(200).json({ achats, suggestions, remise, parrainage, deductions, suiteSemestre });
 };

@@ -99,48 +99,6 @@ test('chaque essai mène au recueil de la même matière, avec le prix et le nom
   }
 });
 
-test('seul le premier achat des majeures de contrats ouvre l’essai pendant sept jours', async t => {
-  const premier = {
-    produit_ids: ['maj-contrats-l2-s1'], montant: 14.99,
-    cree_le: '2027-01-03T10:00:00Z', session_id: 'cs_live_factice_1',
-  };
-  const cas = 'cas-pratique-contrats-l2-s1';
-  const semaine = 7 * 24 * 60 * 60 * 1000;
-  let maintenant = Date.parse(premier.cree_le) + 1;
-  t.mock.method(Date, 'now', () => maintenant);
-  async function lire(lignes) {
-    const res = response();
-    await avecServeur(verified, () => handler({method:'POST', body:{accessToken:'jeton-factice'}}, res), lignes);
-    assert.equal(res.statusCode, 200);
-    return res.body;
-  }
-  for (const [session_id, groupe] of [['cs_live_factice_1', 'avec'], ['cs_live_factice_0', 'sans']]) {
-    const achat = {...premier, session_id};
-    const compte = await lire([achat]);
-    assert.deepEqual(compte.essaiCasContrats, {groupe, prix:1499});
-    assert.deepEqual((await lire([achat])).essaiCasContrats, compte.essaiCasContrats);
-    assert.equal(compte.achats[0].produits[0].fichiers.length, 2);
-    assert.ok(!compte.suggestions.some(s => s.id === cas));
-    assert.ok(compte.suggestions.some(s => s.id === 'maj-da-l2-s1'));
-  }
-  for (const achat of [
-    {...premier, cree_le:'2026-12-31T10:00:00Z'},
-    {...premier, session_id:'cs_test_factice'},
-    {...premier, montant:0},
-    {...premier, produit_ids:['maj-contrats-l2-s1', 'fiche-contrats-l2-s1']},
-  ]) {
-    assert.equal((await lire([achat])).essaiCasContrats, null);
-  }
-  const ancien = {...premier, session_id:'cs_live_factice_2', cree_le:'2026-12-31T10:00:00Z', produit_ids:['fiche-da-l2-s1']};
-  assert.equal((await lire([premier, ancien])).essaiCasContrats, null);
-  const rachat = {...premier, session_id:'cs_live_factice_3', produit_ids:[cas]};
-  assert.equal((await lire([rachat, premier])).essaiCasContrats, null);
-  maintenant = Date.parse(premier.cree_le) + semaine;
-  const apres = await lire([premier]);
-  assert.equal(apres.essaiCasContrats, null);
-  assert.ok(apres.suggestions.some(s => s.id === cas));
-});
-
 test('une adresse seule ne donne aucun accès aux achats',async()=>{
   await avecServeur(verified,async calls=>{
     const res=response(); await handler({method:'POST',body:{email:'victime@example.invalid',userId:'victime'}},res);

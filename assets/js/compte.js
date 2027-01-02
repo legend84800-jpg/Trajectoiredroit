@@ -154,8 +154,6 @@
       }
       var boite = document.getElementById("complementsBox");
       if (boite) boite.hidden = true;
-      var casContrats = document.getElementById("casContrats");
-      if (casContrats) casContrats.hidden = true;
       afficherParrainage(null);
     }
 
@@ -289,37 +287,22 @@
       "autre-matiere": "Même format, autre matière",
       "semestre-suivant": "Semestre suivant"
     };
-    function afficherComplements(suggestions, remise, essaiCasContrats){
+    function afficherComplements(suggestions, remise){
       var boite = document.getElementById("complementsBox");
       var liste = document.getElementById("complementsListe");
       if (!boite || !liste) return;
-      var casContrats = document.getElementById("casContrats");
-      if (casContrats) casContrats.hidden = true;
-      boite.hidden = !suggestions?.length;
-      if (boite.hidden && !essaiCasContrats) return;
+      if (!suggestions || !suggestions.length){ boite.hidden = true; return; }
       function euros(c){ return (c / 100).toFixed(2).replace(".", ",") + " €"; }
       function echapper(t){ return String(t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
       var pct = remise && remise.pourcentage ? remise.pourcentage : 0;
-      function prixAffiche(centimes){
-        if (!pct) return euros(centimes);
-        return "<s style=\"opacity:.7; font-weight:400\">" + euros(centimes) + "</s> " + euros(Math.round(centimes * (100 - pct) / 100));
-      }
-      document.getElementById("compteRemise").hidden = !remise?.code;
       if (remise && remise.code){
         try { localStorage.setItem("tjd_code_promo", JSON.stringify({ code: remise.code, expire: remise.expireLe * 1000 })); } catch (_) {}
         document.getElementById("compteRemiseCode").textContent = remise.code;
         document.getElementById("compteRemiseDate").textContent = remise.dateFin || "";
+        document.getElementById("compteRemise").hidden = false;
       }
-      if (casContrats && essaiCasContrats?.groupe === "avec"){
-        var bouton = casContrats.querySelector("button");
-        if (remise?.code) bouton.setAttribute("data-tjd-code", remise.code);
-        else bouton.removeAttribute("data-tjd-code");
-        document.getElementById("casContratsPrix").innerHTML = "· " + prixAffiche(essaiCasContrats.prix);
-        casContrats.hidden = false;
-      }
-      if (boite.hidden) return;
       liste.innerHTML = suggestions.map(function(s){
-        var prix = prixAffiche(s.prix);
+        var prix = pct ? "<s style=\"opacity:.7; font-weight:400\">" + euros(s.prix) + "</s> " + euros(Math.round(s.prix * (100 - pct) / 100)) : euros(s.prix);
         var libelle = LIBELLES_RAISON[s.raison] || "";
         var codeBouton = remise && remise.code ? " data-tjd-code=\"" + echapper(remise.code) + "\"" : "";
         return "<div style=\"display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:12px 0; border-top:1px solid var(--blue-100)\">" +
@@ -328,6 +311,7 @@
           (s.extrait ? "<a class=\"apercu-link\" href=\"" + echapper(s.extrait.url) + "\" data-apercu-direct aria-haspopup=\"dialog\" target=\"_blank\" rel=\"noopener\" data-apercu-alt=\"" + echapper(s.nom) + "\">" + echapper(s.extrait.libelle) + "</a>" : "") +
         "</div>";
       }).join("");
+      boite.hidden = false;
     }
 
     // Déduction du premier achat sur le pack de la matière (test A4, 10/12/2026).
@@ -510,7 +494,7 @@
         achatsReessayer.disabled = false;
       }
       jetonAchats = accessToken;
-      afficherComplements(data.suggestions, data.remise, data.essaiCasContrats);
+      afficherComplements(data && data.suggestions, data && data.remise);
       afficherDeduction(data && data.deductions);
       afficherSuiteSemestre(data && data.suiteSemestre, data && data.remise);
       afficherParrainage(data && data.parrainage);
@@ -522,10 +506,6 @@
         afficherAchatsFiltres();
       }
       afficherEtat("etatConnecte");
-      if (data.essaiCasContrats && !essaisVus.has("cas-contrats")){
-        mesurerEssai("CasContratsCompte", data.essaiCasContrats.groupe);
-        essaisVus.add("cas-contrats");
-      }
       if (achatsConserves) {
         lecteursAchats().forEach(function(lecteur){
           restaurerLecteur(lecteur, reprise.indexOf(lecteur) !== -1, generation);
